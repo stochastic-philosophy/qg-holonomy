@@ -1,4 +1,4 @@
-# 043-yhteenveto(Gemini Neon 4) — 043-yhteenveto(Gemini Neon 4)
+# 043-yhteenveto(Gemini Neon 4) — Yhteenveto II (029–043)
 
 ## Content
 Lauri Arvilommi:

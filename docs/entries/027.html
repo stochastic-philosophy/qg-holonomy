@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>027 — Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="026.html">&larr; Edellinen</a> &middot; <a href="028-yhteenveto.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">027</span> Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0 <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään A.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-yksittainen-4-simplikaatio-ei-voi-antaa-delta_t0">1. Yksittäinen 4-simplikaatio ei voi antaa (\delta_t=0)</a></li>
+<li><a href="#2-konkreettinen-epasaannollinen-4-simplikaatio-oikea-4-simplikaatio">2. Konkreettinen epäsäännöllinen 4-simplikaatio: oikea 4-simplikaatio</a></li>
+<li><a href="#3-nelja-oikeaa-4-simplikaatiota-saman-kolmion-ympari-antaa-delta_t0">3. Neljä oikeaa 4-simplikaatiota saman kolmion ympäri antaa (\delta_t=0)</a></li>
+<li><a href="#4-vastaus-q7b20hen">4. Vastaus Q7b20:hen</a></li>
+<li><a href="#5-merkitys">5. Merkitys</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein A-laskun. Ensin on pakko korjata yksi aiempi virhe: <strong>4D Regge-laskussa kolmion deficit angle on</strong></p>
+<p>[
+\delta_t=2\pi-\sum_{\sigma^4\supset t}\theta(\sigma^4,t),
+]</p>
+<p>missä jokainen kolmion sisältävä 4-simplikaatio antaa <strong>yhden</strong> dihedral-kulman (\theta) (kahden tetraedrin välillä, jotka sisältävät kolmion). Ei kahta. Aiempi (2\pi-2\theta) oli väärä.</p>
+<hr />
+<h2 id="1-yksittainen-4-simplikaatio-ei-voi-antaa-delta_t0">1. Yksittäinen 4-simplikaatio ei voi antaa (\delta_t=0)</h2>
+<p>Yksittäisessä 4-simplikaatiossa kolmio on kahden tetraedrin yhteinen, ja niiden välinen dihedral-kulma (\theta) toteuttaa (0&lt;\theta&lt;\pi). Siksi</p>
+<p>[
+\delta_t=2\pi-\theta&gt;\pi.
+]</p>
+<p>Ei ole olemassa epäsäännöllistäkään yksittäistä 4-simplikaatiota, jolla (\delta_t=0). Tämä on geometrinen este, ei laskuvirhe.</p>
+<h2 id="2-konkreettinen-epasaannollinen-4-simplikaatio-oikea-4-simplikaatio">2. Konkreettinen epäsäännöllinen 4-simplikaatio: oikea 4-simplikaatio</h2>
+<p>Otetaan (R^4):n standardikanta ja 4-simplikaatio, jonka kärjet ovat</p>
+<p>[
+v_0=0,\quad v_1=e_1,\quad v_2=e_2,\quad v_3=e_3,\quad v_4=e_4.
+]</p>
+<p>Särmäpituudet: neljä särmää pituus (1) (origosta (e_i):hin) ja kuusi särmää pituus (\sqrt2) ((e_i):stä (e_j):hin). Tämä on <strong>epäsäännöllinen</strong> (ei säännöllinen) 4-simplikaatio.</p>
+<p>Tarkastellaan kolmiota (t=(v_0,v_1,v_2)). Sitä sisältävät tetraedrit:</p>
+<p>[
+T_3=(v_0,v_1,v_2,v_3),\qquad T_4=(v_0,v_1,v_2,v_4).
+]</p>
+<p>Näiden hyperpinnat ovat (x_4=0) ja (x_3=0). Simplexin sisäpuolella (x_3\ge0), (x_4\ge0), joten näiden välinen dihedral-kulma on</p>
+<p>[
+\boxed{\;\theta=\frac{\pi}{2}\;}
+]</p>
+<p>täsmälleen.</p>
+<p>Yksittäiselle simplikaatiolle (\delta_t=2\pi-\pi/2=3\pi/2), ei nolla.</p>
+<h2 id="3-nelja-oikeaa-4-simplikaatiota-saman-kolmion-ympari-antaa-delta_t0">3. Neljä oikeaa 4-simplikaatiota saman kolmion ympäri antaa (\delta_t=0)</h2>
+<p>Liimataan neljä oikeaa 4-simplikaatiota saman kolmion (t) ympärille. Jokainen antaa dihedral-kulman (\pi/2), joten</p>
+<p>[
+\sum_{\sigma^4\supset t}\theta(\sigma^4,t)
+=4\cdot\frac{\pi}{2}=2\pi,
+]</p>
+<p>ja siksi</p>
+<p>[
+\boxed{\;\delta_t=2\pi-2\pi=0\;}
+]</p>
+<p><strong>eksaktisti.</strong> Tämä on paikallinen flatness yhden kolmion ympärillä.</p>
+<p>Vertailu säännölliseen 4-simplikaatioon: (\theta_{\rm reg}=\arccos(1/4)\approx1.3181) rad. Silloin</p>
+<p>[
+\delta_{\rm reg}(k)=2\pi-k\arccos(1/4),
+]</p>
+<p>ja (k=4) antaa (\delta\approx0.976) rad, (k=5) antaa (\delta\approx-0.307) rad. <strong>Millään kokonaisluvulla (k) ei tule nollaa.</strong> Siksi säännöllinen 4-simplikaatio ei kelpaa; tarvitaan epäsäännöllinen, ja oikea 4-simplikaatio antaa tarkalleen oikean kulman.</p>
+<h2 id="4-vastaus-q7b20hen">4. Vastaus Q7b20:hen</h2>
+<p><strong>Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden (\delta_t\to0)?</strong></p>
+<ul>
+<li><strong>Yksittäiselle 4-simplikaatiolle:</strong> ei. (\delta_t=2\pi-\theta&gt;\pi) aina.</li>
+<li><strong>Paikallisesti triangulaatiossa:</strong> kyllä. Oikea 4-simplikaatio antaa (\theta=\pi/2), ja neljä sellaista saman kolmion ympäri antaa (\delta_t=0) eksaktisti.</li>
+<li><strong>Säännöllisille simplikaatioille:</strong> ei. (2\pi/\arccos(1/4)\approx4.767) ei ole kokonaisluku.</li>
+<li><strong>Globaalisti koko 4D-triangulaatiolle:</strong> tämä on avoin ongelma. Yhden kolmion flatness ei takaa, että kaikki kolmiot ovat flatteja. Tarvitaan triangulaatio, jossa jokaisen kolmion ympärillä dihedral-kulmat summautuvat (2\pi):hen. Tällaisen olemassaolo ja tiheys 4D:ssä on tunnettu avoin ongelma (Brewin–Gentle).</li>
+</ul>
+<h2 id="5-merkitys">5. Merkitys</h2>
+<p>Tämä antaa ensimmäisen konkreettisen esimerkin siitä, että <strong>4D:ssä (\delta_t=0) on mahdollista paikallisesti, mutta vaatii epäsäännöllisiä simplikaatioita ja useita simplikaatioita saman kolmion ympäri.</strong> Se ei ratkaise globaalia kontinuontirajaa, mutta se osoittaa, ettei (\delta_t=0) ole geometrisesti mahdotonta — se vaatii vain oikean kombinatorisen ympäristön.</p>
+<p>Seuraava luonteva askel olisi yrittää liimata useita oikeita 4-simplikaatioita yhteen niin, että <strong>useampi kuin yksi kolmio</strong> on flat, ja katsoa, kuinka pitkälle paikallinen flatness voidaan viedä ennen kuin globaalit rajoitteet tulevat vastaan.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (15.4 kt)</summary><div class="thinking-body">We need answer Finnish. Need do A: search irregular 4-simplex with deficit angles zero all 10 triangles? Need clarify geometry. We need provide calculation/result. We cannot run Colab, but can reason. Need be careful: 4-simplex with 5 vertices in Euclidean R4, 10 edge lengths. Dihedral angles around each triangular face: In a 4-simplex alone, each triangle is shared by exactly 2 tetrahedra (the two 3-faces containing triangle). Deficit angle δ_t = 2π - sum over tetrahedra around triangle of dihedral angle. For a single 4-simplex, sum is 2 * internal dihedral angle between two tetrahedra at triangle. Thus δ=0 iff each dihedral angle = π. Impossible for nondegenerate 4-simplex: dihedral angle between tetrahedra inside simplex is &lt; π, typically &lt; π. So single 4-simplex cannot have δ=0. Wait in Regge calculus, in 4D deficit angle is around triangles; a triangle in a triangulation is shared by multiple 4-simplices. A single 4-simplex has each triangle shared by exactly 2 tetrahedra (within same simplex), but those tetrahedra are faces of same simplex; dihedral angle between them is internal angle. δ=2π - 2θ. To be zero θ=π, degenerate flat simplex. So no nondegenerate. Therefore Q7b20: no single 4-simplex with δ_t=0 all triangles. But question was &quot;epäsäännöllisiä 4-simplikaatioita, joiden δ_t→0&quot; maybe in triangulation with multiple 4-simplices around triangle. Need compute around triangle with k 4-simplices: δ=2π - sum dihedral angles from each incident 4-simplex. Need k≥3. Need find configuration with sum=2π. For regular 4-simplex θ=arccos(1/4)=75.52°, k=5 gives 377.6° &gt;360, k=4 gives 302.1 &lt;360. Need irregular angles. Existence of k=5 with average 72° or k=4 average 90° etc. Need maybe construct &quot;flat&quot; 4D triangulation using 4-simplices around triangle. We need answer: no single simplex; need multi-simplex; known existence? We can analyze.
+
+Need perhaps answer in Finnish, concise but detailed. Need explain lasku. Need possibly derive dihedral angle formula for 4-simplex in terms of edge lengths? Could show regular and perturb. Need see if there exists irregular 4-simplex whose dihedral angles around a given triangle can be chosen to sum 2π with multiple simplices. But A requested &quot;etsi epäsäännöllinen 4-simplikaatio, jolla δ_t=0&quot;. We can say impossible for single 4-simplex; the correct object is triangulation with ≥3 4-simplices around triangle. Then give concrete construction? Maybe can construct with 5 4-simplices around a triangle with dihedral angles 72° each? Is there a 4-simplex with a dihedral angle exactly 72°? Likely yes by continuity varying edge lengths. But all triangles? Need not all; one triangle. Need check.
+
+We need produce result: For one triangle in a 4-simplex, dihedral angle between two tetrahedra can range (0,π). By varying edge lengths, can achieve 72°. Then five 4-simplices around same triangle each with dihedral angle 72° give δ=0 around that triangle. But need global consistency of edge lengths across simplices; can glue? Around a single triangle, can have five 4-simplices sharing triangle and additional vertices; not necessarily a closed 4D manifold without other constraints. But local flatness around that triangle possible. Need mention gluing constraints and other triangles.
+
+Need maybe calculate explicit irregular 4-simplex with a dihedral angle = π/2? For k=4 average 90°. Easier? Need find explicit 4-simplex with one dihedral angle 90°. Could use orthogonal simplex? Coordinates: v0=0, v1=e1, v2=e2, v3=e3, v4=e4. This is a right 4-simplex. What are dihedral angles? Need compute. In n-simplex with orthogonal edges at v0, dihedral angle between tetrahedra? For right simplex, some dihedral angles 90? Need check. For triangle (2D right triangle), angle at vertex? Dihedral in 4D around triangle between two tetrahedra. If simplex has vertices 0,e1,e2,e3,e4, consider triangle (0,e1,e2). It is shared by tetrahedra (0,e1,e2,e3) and (0,e1,e2,e4). Their normals? The hyperplanes of these tetrahedra within 4D? Actually tetrahedra are 3D faces of 4-simplex; dihedral angle between them. In coordinate basis, hyperplanes spanned by e1,e2,e3 and e1,e2,e4. Their normals in R4 are e4 and e3 respectively. Angle between normals =90°, internal dihedral? Need internal dihedral angle between faces? For simplex, internal dihedral angle is angle between inward normals? For orthogonal simplex, likely π/2. Let&#x27;s verify: 4-simplex conv(0,e1,e2,e3,e4). Face opposite e4 is tetrahedron (0,e1,e2,e3), hyperplane x4=0. Face opposite e3 is (0,e1,e2,e4), hyperplane x3=0. Triangle (0,e1,e2) is intersection. Interior of simplex has x3≥0, x4≥0, x3+x4≤1? The two faces meet at right angle? In cross-section perpendicular to triangle, coordinates (x3,x4) with region x3≥0,x4≥0,x3+x4≤1; angle at origin between axes is 90°. So internal dihedral angle = π/2. Great! So right 4-simplex has dihedral angle π/2 at triangle (0,e1,e2). Therefore four such 4-simplices around a triangle each with θ=π/2 give sum 2π, δ=0. This is explicit irregular 4-simplex (orthoscheme? right simplex). Great. Need present.
+
+But check: In a single 4-simplex, deficit δ=2π-2θ=π for θ=π/2, not zero. Need four 4-simplices around triangle. The right simplex gives θ=π/2, and four around triangle sum 2π. So local flatness around one triangle possible with k=4. Need note other triangles in the gluing may not be flat; full flat 4D triangulation requires all triangles. But this answers existence of irregular simplex with suitable angle; δ=0 requires multiple simplices.
+
+Need maybe show formula for dihedral angle in right simplex. Coordinates:
+v0=0, v1=e1, v2=e2, v3=e3, v4=e4. Triangle t=(v0,v1,v2). Two tetrahedra containing t: T3=(v0,v1,v2,v3) and T4=(v0,v1,v2,v4). Their inward normals? Face T3 is hyperplane x4=0? Wait T3 itself is a face of simplex? In 4-simplex, T3=(0,e1,e2,e3) is face opposite v4, hyperplane x4=0. T4=(0,e1,e2,e4) is face opposite v3, hyperplane x3=0. Their dihedral angle inside simplex is angle between half-spaces x3≥0 and x4≥0: π/2. In general, dihedral angle can be computed via normals. Good.
+
+Need answer Q7b20: &quot;Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden δ_t→0?&quot; For single simplex no. For multi-simplex around triangle yes locally with right simplex and k=4. But need distinguish &quot;δ_t=0&quot; for a triangle in a triangulation. Need not &quot;→0&quot;. The right simplex has θ=π/2 exactly, so four simplices around triangle give δ=0 exactly. If want &quot;→0&quot; for regular simplex as k? Regular θ=arccos(1/4), k=5 gives δ=2π-5 arccos(1/4) ≈ 6.283-6.590=-0.307 rad negative; k=4 gives 0.976 rad positive. So no integer k regular gives zero. Irregular right simplex with k=4 gives exact zero for that triangle. Good.
+
+Need perhaps mention &quot;right 4-simplex&quot; has other dihedral angles not π/2? Let&#x27;s compute maybe some are π/2, some arccos? Need if gluing four right simplices around triangle can be consistent. It shares triangle (0,e1,e2); each simplex has two extra vertices. Four simplices around it require four extra vertices? In 4D, link of triangle is a 2-sphere (circle) in 3D normal space. Around a triangle, tetrahedra (3D faces) form a circle. Each 4-simplex contributes one dihedral angle between its two tetrahedra containing triangle. So four simplices each angle π/2 gives total 2π. The link is a quadrilateral with four right angles = flat square? Wait link of triangle in 4D is a 2-sphere? Actually normal space to triangle is 2D (since 4D - 2D = 2D). Link is S^1. Each 4-simplex around triangle contributes an interval (angle) in S^1. Four right angles sum 2π: closed circle. So local flatness yes. The vertices around triangle form a cycle in normal plane. Need gluing possible combinatorially: four 4-simplices share triangle; each has two new vertices? Wait a 4-simplex containing triangle has 2 additional vertices (since 2+2=4? 4-simplex has 5 vertices; triangle 3 vertices, plus 2). Around triangle, each 4-simplex contributes an edge between two vertices in link? The link of triangle in a 4-simplex is an edge (two additional vertices) with dihedral angle. Four simplices form a cycle of four edges in link. Need 8 additional vertex occurrences; can identify to form cycle of 4 vertices? For a triangulated 4-manifold, link of triangle is a triangulated circle (cycle) with edges corresponding to 4-simplices. A 4-simplex containing triangle has link edge between its two extra vertices. Four such edges form a 4-cycle with 4 vertices. So need 4 extra vertices around triangle. Can glue four 4-simplices in a ring. But edge lengths and geometry in normal plane need consistency; right simplex link edge length? Need not detail. Local gluing possible.
+
+Need maybe state &quot;this is local flatness around one triangle; full 4D flat triangulation (all triangles δ=0) is much stronger and remains open in general.&quot; This answers.
+
+Need include &quot;dihedral angle formula&quot; maybe not needed. But desired oververbosity 5. We can give concise.
+
+Need answer in Finnish. Structure:
+
+Oikaisu: yksi 4-simplikaatio ei voi antaa δ=0; δ=2π-2θ, θ&lt;π, so δ&gt;0.
+
+Explicit irregular simplex: right 4-simplex coordinates; triangle (0,e1,e2); dihedral angle between faces T3 and T4 = π/2.
+
+Single simplex δ=π.
+
+Four such around same triangle: sum 4*(π/2)=2π -&gt; δ=0 exact.
+
+Thus Q7b20 answer: yes locally, with irregular right simplex and k=4; no for single simplex; regular simplex k=4/5 doesn&#x27;t work.
+
+Caveats: global triangulation all triangles flat not guaranteed; gluing constraints; this is local. Also &quot;δ→0&quot; via regular simplex no; via right simplex exact zero for one triangle.
+
+New open questions? Maybe mention next: full 4D flat triangulation with all triangles zero; relation to EPRL scaling. But user asked A. We can end with what remains.
+
+Need maybe include formula for regular: δ_reg(k)=2π-k arccos(1/4). k=4 positive 0.976, k=5 negative -0.307. So no integer zero. Right simplex θ=π/2 k=4 zero. Good.
+
+Need mention &quot;right 4-simplex is irregular (edge lengths: 1 between origin and ei, sqrt2 between ei and ej)&quot;? Wait vertices 0,e1,e2,e3,e4: edges from 0 length1; edges between ei and ej length sqrt2. This is irregular? It has symmetry S4 but not all equal; yes irregular (not regular). Dihedral angle at triangle (0,e1,e2) between faces with e3 and e4 is π/2. Need compute edge lengths: 10 edges: 4 unit, 6 sqrt2. Good.
+
+Need maybe say &quot;this is orthoscheme/right simplex&quot;. Fine.
+
+Need answer &quot;Tehdään A&quot; not ask further? Could end with &quot;Seuraava askel olisi...&quot; optional.
+
+Need be accurate: In 4-simplex, triangle is shared by exactly two tetrahedra. For right simplex, triangle (0,e1,e2) is in faces opposite e3 and e4? Wait faces containing triangle: tetrahedron (0,e1,e2,e3) = face opposite e4; tetrahedron (0,e1,e2,e4)=face opposite e3. Yes. Dihedral angle between these faces inside simplex is π/2. Good.
+
+Need maybe note in Regge calculus deficit around triangle in triangulation is sum over all 4-simplices incident to triangle of dihedral angle between their two tetrahedral faces containing triangle. If k simplices, δ=2π - Σ θ_i. For one simplex, k=1? Actually each 4-simplex contributes one dihedral angle between its two tetrahedra containing triangle. In a triangulation, a triangle can be incident to multiple 4-simplices; each contributes one angle. For single simplex k=1, δ=2π-θ? Wait wait! Important: In a single 4-simplex, the triangle is shared by two tetrahedral faces within the same 4-simplex. The dihedral angle is between those two tetrahedra. In Regge deficit, sum is over all tetrahedra around triangle, i.e., all 3-faces containing triangle. In a single 4-simplex, there are exactly two tetrahedra containing triangle, so sum = θ (the dihedral angle between them), not 2θ. Wait I earlier said δ=2π-2θ. Need correct! Let&#x27;s revisit.
+
+In 2D: deficit at vertex = 2π - sum of angles of triangles around vertex. Each triangle contributes one angle. In 3D: deficit at edge = 2π - sum of dihedral angles of tetrahedra around edge. Each tetrahedron around edge contributes one dihedral angle between its two faces containing edge. In 4D: deficit at triangle = 2π - sum of dihedral angles of 4-simplices around triangle. Each 4-simplex around triangle contributes one dihedral angle between its two tetrahedral faces containing triangle. Thus for a single 4-simplex, k=1, δ=2π-θ, not 2π-2θ. Wait but a 4-simplex has two tetrahedra containing triangle, and their dihedral angle θ. The &quot;sum of dihedral angles around triangle&quot; includes that one angle. So δ=2π-θ. For regular θ=75.5°, δ=284.5° huge. But in a 4-simplex alone as a manifold with boundary? The triangle is interior? Actually a single 4-simplex has boundary; triangle is on boundary? A triangle (2-face) of a 4-simplex is on boundary (since not top-dimensional). It is not an interior triangle; in a closed triangulation, triangles are interior. In a single simplex, triangle is boundary face and deficit angle not meaningful same way. In a triangulation, each triangle is shared by k 4-simplices around it. Each 4-simplex contributes one dihedral angle between its two tetrahedra that contain triangle. So δ=2π-Σ_{simplices around t} θ_s. For regular 4-simplex, if k=5 around triangle, sum=5θ=377.6°, δ=-17.6° (negative). If k=4, sum=302.1°, δ=57.9°. No integer zero. For right simplex θ=π/2, k=4 sum=2π δ=0. Good. Need correct earlier statement &quot;single 4-simplex δ=2π-2θ&quot; in previous answer was wrong? In previous assistant said &quot;Yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten δ=2π-2θ&quot; That is likely wrong in Regge 4D? Let&#x27;s verify convention. In 4D Regge, deficit angle at triangle is δ_t = 2π - Σ_{σ^4⊃t} θ(σ^4,t), where θ is dihedral angle between the two tetrahedra of σ^4 meeting at t. Yes one per 4-simplex. So previous was wrong. Need in answer correct it explicitly: &quot;Korjaan aiemman: yksittäisessä 4-simplikaatiossa on yksi dihedral-kulma per kolmio, ei kaksi; δ=2π-θ, jos kolmio olisi sisäinen. Aiempi 2θ oli virhe.&quot; Good.
+
+But wait &quot;each triangle in a single 4-simplex is contained in exactly two tetrahedral faces&quot; and the dihedral angle is between them. The sum over tetrahedra around triangle would be θ? In 3D, around an edge in a tetrahedron, there are two triangular faces containing edge; deficit at edge in single tetrahedron = 2π - θ (one dihedral angle). Yes. For 4D, same.
+
+Need present correction. Good.
+
+Need answer &quot;A: etsi epäsäännöllinen 4-simplikaatio, jolla δ_t=0&quot; - but for single simplex δ=0 impossible because δ=2π-θ, θ&lt;π so δ&gt;π? Actually θ&lt;π, so δ&gt;π. Wait if θ can approach π, δ→π not 0. So single simplex cannot have δ=0 at all (δ≥π). Need multiple simplices. Good.
+
+Need include right simplex: θ=π/2, one simplex gives δ=3π/2. Four simplices around same triangle give δ=2π-4(π/2)=0. Good.
+
+Need maybe mention if k=3 with θ=2π/3 (120°) possible? Dihedral angle can be &gt;90? Internal dihedral in 4-simplex can approach π? Yes maybe. But right simplex enough.
+
+Need maybe include &quot;regular simplex no integer k&quot;: δ_reg(k)=2π - k arccos(1/4). k=4 δ≈0.976 rad (55.9°), k=5 δ≈-0.307 rad (-17.6°). So no exact zero. Irregular right simplex with k=4 exact.
+
+Need maybe mention &quot;full flat triangulation&quot; not just local. Need &quot;right simplex edge lengths: four 1, six sqrt2.&quot; It is irregular but symmetric.
+
+Need final in Finnish. Good.
+
+Need maybe mention &quot;δ_t→0&quot; vs exact. Answer: exact zero locally; no single simplex; global open.
+
+Let&#x27;s craft final. Use equations. Desired oververbosity 5. Include correction. End with &quot;Seuraava askel...&quot; maybe not necessary but okay.
+
+Need ensure not too long. Use sections.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

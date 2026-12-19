@@ -1,0 +1,2326 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>035 — j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="034.html">&larr; Edellinen</a> &middot; <a href="036.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">035</span> j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään ehdottamasi Q7b30⁗.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-yhteenveto-mitka-e1e2p_j-ovat-flatteja">1. Yhteenveto: mitkä (e₁,e₂,P_j) ovat flatteja?</a></li>
+<li><a href="#2-j3-eksakti-todistus">2. j=3: eksakti todistus</a></li>
+<li><a href="#3-j5-ei-flat">3. j=5: ei flat</a></li>
+<li><a href="#4-j4-ei-flat-mutta-negatiivinen">4. j=4: ei flat, mutta negatiivinen</a></li>
+<li><a href="#5-rakenteellinen-havainto-kaksi-mekanismia">5. Rakenteellinen havainto: kaksi mekanismia</a></li>
+<li><a href="#6-mita-tama-tarkoittaa">6. Mitä tämä tarkoittaa</a></li>
+<li><a href="#7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</a></li>
+<li><a href="#8-seuraava-askel">8. Seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein Q7b30⁗-laskun. Tulos on <strong>osittain positiivinen</strong>: valinnalla ((a_j, b_j) = (j^3, j^3)) täsmälleen kaksi kolmesta laskemastani uudesta kolmiosta on flatteja (j=2 ja j=3 eksaktisti), mutta j=4 ja j=5 eivät ole. Samalla paljastui kaksi rakenteellista seikkaa.</p>
+<hr />
+<h2 id="1-yhteenveto-mitka-e1e2p_j-ovat-flatteja">1. Yhteenveto: mitkä (e₁,e₂,P_j) ovat flatteja?</h2>
+<table>
+<thead>
+<tr>
+<th>j</th>
+<th>simplikaatioita</th>
+<th>δ</th>
+<th>huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>−0.65°</td>
+<td>pieni negatiivinen</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td><strong>0</strong> (eksakti)</td>
+<td>todistettu algebrallisesti</td>
+</tr>
+<tr>
+<td>3</td>
+<td>4</td>
+<td><strong>0</strong> (eksakti)</td>
+<td>todistettu algebrallisesti</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4</td>
+<td>−48.5°</td>
+<td>suuri negatiivinen</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3</td>
+<td>+58.3°</td>
+<td>suuri positiivinen</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kolme flat kolmiota yhteensä:</strong> (t), ((e_1,e_2,P_2)), ((e_1,e_2,P_3)).</p>
+<h2 id="2-j3-eksakti-todistus">2. j=3: eksakti todistus</h2>
+<p>T = (e₁,e₂,P₃), P₃ = (27,27,−1,0). Neljä simplikaatiota: S₂, S₃, B1_1, B1_2.</p>
+<p>Muut kärjet ja niiden ((x,y,|w|^2))-arvot (v₁ = e₂−e₁, v₂ = P₃−e₁):</p>
+<table>
+<thead>
+<tr>
+<th>kärki</th>
+<th>x</th>
+<th>y</th>
+<th>|w|²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>−26</td>
+<td>1</td>
+</tr>
+<tr>
+<td>P₁</td>
+<td>1</td>
+<td>26</td>
+<td>2</td>
+</tr>
+<tr>
+<td>P₂</td>
+<td>1</td>
+<td>398</td>
+<td>114</td>
+</tr>
+<tr>
+<td>P₄</td>
+<td>1</td>
+<td>3366.5</td>
+<td>8066</td>
+</tr>
+</tbody>
+</table>
+<p>G = [[2,1],[1,1406]], det = 2811, M = (1/2811)[[1406,−1],[−1,2]].</p>
+<p>Projektioiden neliönormit:</p>
+<p>[
+|\mathrm{proj}(0)|^2=\tfrac1{2811},\quad
+|\mathrm{proj}(P_1)|^2=\tfrac{2916}{2811},\quad
+|\mathrm{proj}(P_2)|^2=\tfrac{3036}{2811},\quad
+|\mathrm{proj}(P_4)|^2=\tfrac{12208.5}{2811}.
+]</p>
+<p>Sisätulot:</p>
+<p>[
+\mathrm{proj}(0)!\cdot!\mathrm{proj}(P_2)=-\tfrac{15}{2811},\qquad
+\mathrm{proj}(P_1)!\cdot!\mathrm{proj}(P_2)=\tfrac{810}{2811},
+]</p>
+<p>[
+\mathrm{proj}(0)!\cdot!\mathrm{proj}(P_4)=-\tfrac{100.5}{2811},\qquad
+\mathrm{proj}(P_1)!\cdot!\mathrm{proj}(P_4)=\tfrac{5427}{2811}.
+]</p>
+<p>Siis</p>
+<p>[
+\cos\theta(0,P_2)=-\frac{15}{\sqrt{3036}},\qquad
+\cos\theta(P_1,P_2)=\frac{810}{54\sqrt{3036}}=\frac{15}{\sqrt{3036}},
+]</p>
+<p>[
+\cos\theta(0,P_4)=-\frac{100.5}{\sqrt{12208.5}},\qquad
+\cos\theta(P_1,P_4)=\frac{5427}{54\sqrt{12208.5}}=\frac{100.5}{\sqrt{12208.5}}.
+]</p>
+<p>Joten (\cos\theta(0,P_2)=-\cos\theta(P_1,P_2)) → (\theta(0,P_2)+\theta(P_1,P_2)=\pi). Samoin (\theta(0,P_4)+\theta(P_1,P_4)=\pi).</p>
+<p>[
+\boxed{\;\sum\theta=2\pi,\quad \delta_T=0\ \text{eksaktisti}\;}
+]</p>
+<h2 id="3-j5-ei-flat">3. j=5: ei flat</h2>
+<p>T = (e₁,e₂,P₅), P₅ = (125,125,1/2,−√3/2). Kolme simplikaatiota: S₄, S₅, B1_3.</p>
+<p>Muut kärjet: {0, P₄} (S₄), {0, P₁} (S₅), {P₁, P₄} (B1_3).</p>
+<p>G = [[2,1],[1,31002]], det = 62003.</p>
+<table>
+<thead>
+<tr>
+<th>kärki</th>
+<th>x</th>
+<th>y</th>
+<th>|w|²</th>
+<th>|proj|²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+<td>−124</td>
+<td>1</td>
+<td>1/62003</td>
+</tr>
+<tr>
+<td>P₁</td>
+<td>1</td>
+<td>125.5</td>
+<td>2</td>
+<td>61754.5/62003</td>
+</tr>
+<tr>
+<td>P₄</td>
+<td>1</td>
+<td>15812.5</td>
+<td>8066</td>
+<td>46508.5/62003</td>
+</tr>
+</tbody>
+</table>
+<p>Sisätulot:</p>
+<p>[
+\mathrm{proj}(0)!\cdot!\mathrm{proj}(P_1)=\tfrac{123.5}{62003},\quad
+\mathrm{proj}(0)!\cdot!\mathrm{proj}(P_4)=-\tfrac{2.5}{62003},\quad
+\mathrm{proj}(P_1)!\cdot!\mathrm{proj}(P_4)=-\tfrac{46811}{62003}.
+]</p>
+<p>Kulmat:</p>
+<p>[
+\theta(0,P_1)\approx60.18°,\quad
+\theta(0,P_4)\approx90.66°,\quad
+\theta(P_1,P_4)\approx150.87°.
+]</p>
+<p>Summa ≈ 301.7°, joten <strong>δ ≈ +58.3°</strong>. Ei flat.</p>
+<p><strong>Huomattavaa:</strong> j=5:llä on sama kombinatorinen rakenne kuin j=2:lla (3 simplikaatiota, muut kärjet {0, P_a, P_b}), mutta j=2 oli flat ja j=5 ei. Ero johtuu geometriasta: j=2:ssa P₁ ja P₃ ovat 180° päässä toisistaan (θ-ero = π), j=5:ssä P₁ ja P₄ ovat 120° päässä toisistaan. Se tekee syklistä "epäsymmetrisen".</p>
+<h2 id="4-j4-ei-flat-mutta-negatiivinen">4. j=4: ei flat, mutta negatiivinen</h2>
+<p>T = (e₁,e₂,P₄), P₄ = (64,64,−1/2,−√3/2). Neljä simplikaatiota: S₃, S₄, B1_2, B1_3.</p>
+<p>Muut kärjet: {0, P₃}, {0, P₅}, {P₁, P₃}, {P₁, P₅}.</p>
+<p>G = [[2,1],[1,8066]], det = 16131.</p>
+<table>
+<thead>
+<tr>
+<th>kärki</th>
+<th>|proj|²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1/16131</td>
+</tr>
+<tr>
+<td>P₁</td>
+<td>16258.5/16131</td>
+</tr>
+<tr>
+<td>P₃</td>
+<td>14874.5/16131</td>
+</tr>
+<tr>
+<td>P₅</td>
+<td>46508.5/16131</td>
+</tr>
+</tbody>
+</table>
+<p>Kulmat:</p>
+<p>[
+\theta(0,P_3)\approx85.06°,\quad
+\theta(0,P_5)\approx149.34°,
+]
+[
+\theta(P_1,P_3)\approx145.16°,\quad
+\theta(P_1,P_5)\approx28.98°.
+]</p>
+<p>Summa ≈ 408.5°, joten <strong>δ ≈ −48.5°</strong> (negatiivinen).</p>
+<h2 id="5-rakenteellinen-havainto-kaksi-mekanismia">5. Rakenteellinen havainto: kaksi mekanismia</h2>
+<p><strong>Flatness syntyy kahdella eri tavalla:</strong></p>
+<p><strong>(a) Komplementaarinen pari (j=3).</strong> Jos kahden kulmaparin kosinit ovat vastakkaiset, (\theta_1+\theta_2=\pi) jokaiselle parille. j=3:ssa tämä toteutuu eksaktisti: (\cos\theta(0,P_2)=-\cos\theta(P_1,P_2)) ja (\cos\theta(0,P_4)=-\cos\theta(P_1,P_4)). Tämä on aito algebrallinen rakenne.</p>
+<p><strong>(b) Kolmen kulman sykli (j=2).</strong> Kolmen kulman summa on (2\pi) vaikka yksittäiset parit eivät ole komplementaarisia. Tämä todistettiin eksplisiittisesti:
+[
+\cos(\theta_A+\theta_B)=-\frac{174}{\sqrt{228\cdot3036}}=\cos\theta_C.
+]</p>
+<p><strong>j=4 ja j=5 eivät toteuta kumpaakaan.</strong> Molemmat ovat kaukana flatista: j=4:n kulmat ovat kaikki suuria (~85°, ~149°, ~145°, ~29°), ja j=5:n yksi kulma (150.9°) on paljon suurempi kuin muut.</p>
+<h2 id="6-mita-tama-tarkoittaa">6. Mitä tämä tarkoittaa</h2>
+<p><strong>(a) Flatness ei ole generinen.</strong> 3 flat kolmiota 6:sta (t):n "sisaruksesta" — mutta 2 eksaktisti (j=2, j=3) ja 1 triviaalisti (t). Kolme muuta eivät ole flatteja. Tämä on sopusoinnussa Brewin–Gentlen kanssa: eksakti flatness 4D Regge-laskussa on epägeneristä.</p>
+<p><strong>(b) j=2:n ja j=3:n flatness johtuu eri geometrisistä mekanismeista.</strong> j=2:ssa on kolmen kulman komplementaarisuus; j=3:ssa on kaksi kahden kulman komplementaarisuutta. Kumpikaan ei ole yleistettävissä muihin j:hin samalla (a_j, b_j) -valinnalla.</p>
+<p><strong>(c) Valinta (j³, j³) ei ole optimaalinen flatnessille.</strong> Se teki 9 korjausta ei-degeneroituneiksi (Q7b24′) ja j=2, j=3 flateiksi, mutta j=1, 4, 5 eivät ole flatteja. Eri (a_j, b_j) -valinta voisi muuttaa tätä — mutta se vaatisi numeerisen optimoinnin.</p>
+<h2 id="7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b30⁗′) Onko olemassa (a_j, b_j) -valinta, jossa useampi kuin 2 (e₁,e₂,P_j) on flat?</strong><br />
+Flatness-ehto j:lle on 1 epälineaarinen yhtälö 10 muuttujassa (a_j, b_j). Generisesti 5 flatness-ehtoa olisi 5 yhtälöä 10 muuttujassa → 5-ulotteinen ratkaisuperhe. Konkreettinen: numeerinen optimointi (Colab).</p>
+<p><strong>(Q7b30⁵′) Onko j=2:n ja j=3:n flatness rakenteellinen vai sattumaa?</strong><br />
+Molemmat todistettiin eksaktisti, mutta eri mekanismeilla. Onko olemassa yhteinen syy (esim. P₂:n ja P₃:n erityisasema θ_j:den jonossa), vai ovatko ne kaksi erillistä geometristä onnettomuutta?</p>
+<p><strong>(Q7b30⁶′) Mitkä muut kolmiotyypit ovat flatteja?</strong><br />
+Olen laskenut vain (e₁,e₂,P_j)-tyypin. Muut tyypit — (0,e₁,P_j), (0,e₂,P_j), (0,P_i,P_j), (e₁,P_i,P_j) — ovat laskematta. Täydellinen kuva vaatisi kaikki 40 kolmiota.</p>
+<p><strong>(Q7b30⁷′) Miten tämä liittyy Regge-toimintoon?</strong><br />
+(S_{\rm Regge}=\sum_t\delta_t A_t). Nyt tiedämme, että 3 kolmiota on flatteja ((\delta=0)) ja ainakin 3 muuta eivät. Jos laskemme kaikki 40, saamme eksplisiittisen (S_{\rm Regge}):n tälle konfiguraatiolle. Se kertoisi, onko konfiguraatio lähellä "flat" -rajaa vai kaukana.</p>
+<h2 id="8-seuraava-askel">8. Seuraava askel</h2>
+<p>Suosittelen <strong>(Q7b30⁶′)</strong>: laske muiden kolmiotyyppien (\delta):t. Se on konkreettinen (systemaattinen lasku, sopii Colabiin) ja se antaa täydellisen kuvan siitä, mitkä kaikki 40 kolmiota ovat flatteja. Nykyinen tulos (3 flat, 3 ei-flat) on vain osakuva.</p>
+<p>Vaihtoehtoisesti <strong>(Q7b30⁗′)</strong> on kiinnostava, jos haluaa optimoida flatnessin — mutta vaatii numeerisen optimoinnin ja antaa todennäköisesti vain "enemmän flatteja" ilman rakenteellista oivallusta.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (84.4 kt)</summary><div class="thinking-body">The user wants me to calculate whether j=3, 4, 5 triangles of the form (e₁, e₂, P_j) are flat with the choice (a_j, b_j) = (j³, j³).
+
+Let me recall the setup:
+
+t = {(0,0,0,0), (1,0,0,0), (0,1,0,0)} = (0, e₁, e₂)
+
+P_j = (a_j, b_j, u_j, w_j) where (u_j, w_j) = (cos θ_j, sin θ_j)
+
+θ_1 = 0, θ_2 = π/2, θ_3 = π, θ_4 = 4π/3, θ_5 = 5π/3
+
+So (u_j, w_j): (1,0), (0,1), (-1,0), (-1/2,-√3/2), (1/2,-√3/2)
+
+a_j = b_j = j³: a_1=b_1=1, a_2=b_2=8, a_3=b_3=27, a_4=b_4=64, a_5=b_5=125
+
+The 5 sides (4-simplices) are:
+S₁ = {0, e₁, e₂, P₁, P₂}
+S₂ = {0, e₁, e₂, P₂, P₃}
+S₃ = {0, e₁, e₂, P₃, P₄}
+S₄ = {0, e₁, e₂, P₄, P₅}
+S₅ = {0, e₁, e₂, P₅, P₁}
+
+The 9 corrections (B-type, containing (e₁,e₂)):
+B1_1 = {e₁, e₂, P₁, P₂, P₃}
+B1_2 = {e₁, e₂, P₁, P₃, P₄}
+B1_3 = {e₁, e₂, P₁, P₄, P₅}
+
+Now for T = (e₁, e₂, P_j), the simplices containing T:
+
+Wait, let me re-verify. T = (e₁, e₂, P_j). A simplex contains T iff it contains e₁, e₂, and P_j.
+
+S₁ contains P₁, P₂ → contains j=1 and j=2
+
+S₂ contains P₂, P₃ → contains j=2 and j=3
+
+S₃ contains P₃, P₄ → contains j=3 and j=4
+
+S₄ contains P₄, P₅ → contains j=4 and j=5
+
+S₅ contains P₅, P₁ → contains j=5 and j=1
+
+B1_1 contains P₁, P₂, P₃ → contains j=1, 2, 3
+
+B1_2 contains P₁, P₃, P₄ → contains j=1, 3, 4
+
+B1_3 contains P₁, P₄, P₅ → contains j=1, 4, 5
+
+So for each j:
+
+j=1: S₁, S₅, B1_1, B1_2, B1_3 → 5 simplices
+
+j=2: S₁, S₂, B1_1 → 3 simplices
+
+j=3: S₂, S₃, B1_1, B1_2 → 4 simplices
+
+j=4: S₃, S₄, B1_2, B1_3 → 4 simplices
+
+j=5: S₄, S₅, B1_3 → 3 simplices
+
+For j=2, we got δ=0 exactly (3 simplices).
+For j=1, we got δ≈-0.65° (5 simplices).
+
+Now compute j=3, 4, 5.
+
+For each case, the triangle T = (e₁, e₂, P_j) has:
+
+v₁ = e₂ - e₁ = (-1, 1, 0, 0)
+
+v₂ = P_j - e₁ = (a_j - 1, b_j, u_j, w_j)
+
+The dihedral angle at T for a simplex S containing T is the angle between the projections of the &quot;other two&quot; vertices (the other two vertices of S besides e₁, e₂, P_j) onto the normal 2-plane of T.
+
+The normal 2-plane is the orthogonal complement of span(v₁, v₂).
+
+Let me compute for j=3, 4, 5.
+
+Actually, this is quite involved. Let me set up the computation carefully.
+
+First, v₁ = e₂ - e₁ = (-1, 1, 0, 0).
+v₂ = P_j - e₁ = (a_j - 1, b_j, u_j, w_j).
+
+Since we&#x27;re taking projections of other vertices&#x27; differences from a basepoint in T, we can choose basepoint e₁ (or any point of T). The &quot;other two vertices&quot; of S are the two vertices of S not in T.
+
+For S containing T with other vertices A and B, the dihedral angle at T is the angle between proj(A - e₁) and proj(B - e₁), where proj is orthogonal projection onto normal 2-plane.
+
+Let me compute the Gram matrix G = [[v₁·v₁, v₁·v₂], [v₂·v₁, v₂·v₂]] and then find orthogonal projection.
+
+Actually, for orthogonal projection onto the orthogonal complement, we can use:
+
+proj(w) = w - v₁ (v₁·w)/(v₁·v₁) - (correction for v₂ - projection onto v₁) ...
+
+Let me use the formula: given orthonormal basis {n₁, n₂} of the normal plane, proj(w) = (w·n₁)n₁ + (w·n₂)n₂. Then angle between proj(A) and proj(B) is determined by their dot products with n₁, n₂.
+
+But actually the angle only depends on the 2D coordinates (w·n₁, w·n₂). So we need to find n₁, n₂.
+
+v₁·v₁ = 1 + 1 + 0 + 0 = 2.
+v₁·v₂ = (-1)(a_j-1) + (1)(b_j) + 0 + 0 = -a_j + 1 + b_j.
+
+For a_j = b_j = j³: v₁·v₂ = -j³ + 1 + j³ = 1.
+
+Interesting, v₁·v₂ = 1 for all j!
+
+v₂·v₂ = (a_j-1)² + b_j² + u_j² + w_j² = (j³-1)² + (j³)² + 1.
+
+Let me denote c_j = (j³-1)² + j^6 + 1 = j^6 - 2j³ + 1 + j^6 + 1 = 2j^6 - 2j³ + 2 = 2(j^6 - j³ + 1).
+
+So G = [[2, 1], [1, c_j]] where c_j = 2(j^6 - j³ + 1).
+
+det(G) = 2c_j - 1 = 4(j^6 - j³ + 1) - 1 = 4j^6 - 4j³ + 3.
+
+For j=1: det = 4 - 4 + 3 = 3.
+For j=2: det = 4·64 - 4·8 + 3 = 256 - 32 + 3 = 227.
+For j=3: det = 4·729 - 4·27 + 3 = 2916 - 108 + 3 = 2811.
+For j=4: det = 4·4096 - 4·64 + 3 = 16384 - 256 + 3 = 16131.
+For j=5: det = 4·15625 - 4·125 + 3 = 62500 - 500 + 3 = 62003.
+
+For orthogonal projection: proj(w) = w - [v₁ v₂] G⁻¹ [v₁ v₂]ᵀ w.
+
+Actually let me think of it as: proj(w)·proj(w&#x27;) = w·w&#x27; - [w·v₁, w·v₂] G⁻¹ [v₁·w&#x27;, v₂·w&#x27;]ᵀ.
+
+Let me denote the 2x2 matrix M = G⁻¹ = (1/det) [[c_j, -1], [-1, 2]].
+
+For angle between proj(A - e₁) and proj(B - e₁), let:
+
+x_A = (A - e₁)·v₁, y_A = (A - e₁)·v₂
+
+x_B = (B - e₁)·v₁, y_B = (B - e₁)·v₂
+
+Then:
+proj(A-e₁)·proj(B-e₁) = (A-e₁)·(B-e₁) - [x_A, y_A] M [x_B, y_B]ᵀ
+
+And |proj(A-e₁)|² = (A-e₁)·(A-e₁) - [x_A, y_A] M [x_A, y_A]ᵀ
+
+This is getting messy but computable. Let me just do it carefully for each j.
+
+Actually, there&#x27;s a smarter way. The angle θ between proj(A) and proj(B) satisfies:
+
+cos θ = proj(A)·proj(B) / (|proj(A)| |proj(B)|)
+
+Let me use the shorthand notation. For any vector w ∈ R⁴, let
+|w|²_proj = w·w - [w·v₁, w·v₂] M [w·v₁, w·v₂]ᵀ
+
+For j=3, 4, 5, let me just compute.
+
+Actually, let me be strategic. The key computation is angle between two other vertices&#x27; projections. Let me just use a formula:
+
+Given v₁, v₂ spanning T, and w_A = A - e₁, w_B = B - e₁, the angle:
+
+cos θ = (w_A·w_B - [x_A, y_A] M [x_B, y_B]ᵀ) / sqrt((w_A·w_A - [x_A, y_A] M [x_A, y_A]ᵀ)(w_B·w_B - [x_B, y_B] M [x_B, y_B]ᵀ))
+
+Let me compute this. This is a lot of work; let me try to be efficient.
+
+Let me define: for any w = (w₁, w₂, w₃, w₄):
+
+x = w·v₁ = -w₁ + w₂
+
+y = w·v₂ = (j³-1)w₁ + j³w₂ + u_j w₃ + w_j w₄
+
+Wait, v₂ = (a_j-1, b_j, u_j, w_j) = (j³-1, j³, u_j, w_j).
+
+So y = (j³-1)w₁ + j³w₂ + u_j w₃ + w_j w₄.
+
+Hmm, this is heavy. Let me see if there&#x27;s symmetry or structure I can exploit.
+
+Actually, let me think about it differently. The normal plane to T is 2-dimensional. Let me find an explicit orthonormal basis for it.
+
+v₁ = (-1, 1, 0, 0), v₂ = (a_j-1, b_j, u_j, w_j) = (j³-1, j³, u_j, w_j).
+
+Notice v₂ has special form: first two components are (j³-1, j³) which are parallel-ish to (0, 1) direction but not quite. Actually v₂ - (j³-1)(something)... hmm.
+
+Let me try: v₂ = (j³-1, j³, u_j, w_j). Note that (j³-1) + j³ = 2j³ - 1, so v₂ isn&#x27;t perpendicular to v₁ in general (indeed v₁·v₂ = 1).
+
+Let me try to simplify by changing coordinates. Let me use:
+
+e = (1,1,0,0)/√2 (parallel to (1,1,0,0))
+f = (-1,1,0,0)/√2 = v₁/√2 (this is v₁ normalized!)
+
+So v₁ = √2 f.
+
+v₂ = (j³-1, j³, u_j, w_j). Decompose in {e, f}:
+
+v₂·e = (j³-1 + j³)/√2 = (2j³ - 1)/√2
+
+v₂·f = (-(j³-1) + j³)/√2 = 1/√2
+
+So v₂ = (2j³-1)/√2 · e + 1/√2 · f + u_j · e₃ + w_j · e₄
+
+where e₃ = (0,0,1,0), e₄ = (0,0,0,1).
+
+Now v₁ = √2 f. So the plane spanned by v₁, v₂ is spanned by f and [(2j³-1)/√2 e + 1/√2 f + u_j e₃ + w_j e₄].
+
+Hmm. Note that f and e are orthogonal (both unit), and e₃, e₄ are orthogonal to e and f.
+
+The plane span(v₁, v₂) = span(f, (2j³-1)/√2 e + u_j e₃ + w_j e₄) — because we can add multiples of f.
+
+Let me denote w = (2j³-1)/√2 e + u_j e₃ + w_j e₄. Then v₂ = w + (1/√2) f.
+
+So span(v₁, v₂) = span(f, w).
+
+Now, the orthogonal complement of span(f, w) is:
+
+All of span(e) is orthogonal to f but not to w.
+
+Let me think: orthogonal complement is {x : x·f = 0, x·w = 0}.
+
+x·f = 0 means x has no f component. So x ∈ span(e, e₃, e₄).
+
+x·w = 0 means (2j³-1)/√2 · x_e + u_j · x₃ + w_j · x₄ = 0, where x = x_e e + x₃ e₃ + x₄ e₄.
+
+This is 1 constraint on 3 variables (x_e, x₃, x₄), so normal plane is 2-dimensional. ✓
+
+The normal plane is: x = x_e e + x₃ e₃ + x₄ e₄ with (2j³-1)/√2 x_e + u_j x₃ + w_j x₄ = 0.
+
+Let me define coefficient vector in (e, e₃, e₄) basis: c = ((2j³-1)/√2, u_j, w_j). Then normal plane is perpendicular to c within span(e, e₃, e₄).
+
+Now for any vertex A, we need proj of A - e₁ onto this normal plane.
+
+A - e₁ has components:
+
+In e: (A₁ - 1 + A₂)/√2 (using e = (1,1,0,0)/√2)
+
+In f: (-(A₁ - 1) + A₂)/√2 = (1 - A₁ + A₂)/√2
+
+In e₃: A₃
+
+In e₄: A₄
+
+Projection onto normal plane: we project onto span(e, e₃, e₄) first (drop f component), then subtract the c-direction component.
+
+Let me denote a = (A₁-1+A₂)/√2, b = A₃, c_coord = A₄ (using lower-case variables). The projection onto span(e,e₃,e₄) is the vector (a, b, c_coord) in basis (e, e₃, e₄).
+
+Project onto c^⊥: u - (u·ĉ)ĉ where ĉ = c/|c|.
+
+u·c = a·(2j³-1)/√2 + b·u_j + c_coord·w_j
+|c|² = (2j³-1)²/2 + u_j² + w_j² = (2j³-1)²/2 + 1 (since u_j² + w_j² = 1)
+
+Let me denote P_j = (2j³-1)²/2 + 1. Wait, let me use different notation since P_j is a vertex. Let me use Q_j = (2j³-1)²/2 + 1.
+
+Q_j = (4j^6 - 4j³ + 1)/2 + 1 = 2j^6 - 2j³ + 0.5 + 1 = 2j^6 - 2j³ + 1.5
+
+For j=1: Q = 2 - 2 + 1.5 = 1.5
+For j=2: Q = 2·64 - 2·8 + 1.5 = 128 - 16 + 1.5 = 113.5
+For j=3: Q = 2·729 - 2·27 + 1.5 = 1458 - 54 + 1.5 = 1405.5
+For j=4: Q = 2·4096 - 2·64 + 1.5 = 8192 - 128 + 1.5 = 8065.5
+For j=5: Q = 2·15625 - 2·125 + 1.5 = 31250 - 250 + 1.5 = 31001.5
+
+OK so for any vertex A, define:
+u_A = (a, b, c_coord) in basis (e, e₃, e₄) where a = (A₁-1+A₂)/√2, b = A₃, c_coord = A₄.
+
+Then proj(A) = u_A - (u_A·c / Q_j) c, and:
+|proj(A)|² = |u_A|² - (u_A·c)²/Q_j
+proj(A)·proj(B) = u_A·u_B - (u_A·c)(u_B·c)/Q_j
+
+Now let me list all vertices:
+
+0 = (0,0,0,0): a = -1/√2, b = 0, c_coord = 0
+
+e₁ = (1,0,0,0): a = 0, b = 0, c_coord = 0
+
+e₂ = (0,1,0,0): a = 0, b = 0, c_coord = 0
+
+P_k = (k³, k³, u_k, w_k): a = (2k³-1)/√2, b = u_k, c_coord = w_k
+
+For vertices e₁ and e₂, both have a=0, b=0, c_coord=0, so they&#x27;re &quot;at the origin&quot; in this projection — makes sense, they&#x27;re in T.
+
+Now for j=3, 4, 5, the &quot;other vertices&quot; for each simplex:
+
+j=3: T = (e₁, e₂, P₃). Simplices containing T:
+
+S₂ = {0, e₁, e₂, P₂, P₃}: other vertices {0, P₂}
+
+S₃ = {0, e₁, e₂, P₃, P₄}: other vertices {0, P₄}
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other vertices {P₁, P₂}
+
+B1_2 = {e₁, e₂, P₁, P₃, P₄}: other vertices {P₁, P₄}
+
+So angles: (0,P₂), (0,P₄), (P₁,P₂), (P₁,P₄).
+
+j=4: T = (e₁, e₂, P₄). Simplices:
+
+S₃: other {0, P₃}
+
+S₄: other {0, P₅}
+
+B1_2: other {P₁, P₃}
+
+B1_3: other {P₁, P₅}
+
+Angles: (0,P₃), (0,P₅), (P₁,P₃), (P₁,P₅).
+
+j=5: T = (e₁, e₂, P₅). Simplices:
+
+S₄: other {0, P₄}
+
+S₅: other {0, P₁}
+
+B1_3: other {P₁, P₄}
+
+Angles: (0,P₄), (0,P₁), (P₁,P₄).
+
+Hmm, this is a lot of computation. Let me try j=5 first since it has 3 simplices (like j=2).
+
+j=5:
+P₅ = (125, 125, 1/2, -√3/2). θ₅ = 5π/3.
+u₅ = 1/2, w₅ = -√3/2.
+
+c = ((2·125-1)/√2, u₅, w₅) = (249/√2, 1/2, -√3/2).
+Q₅ = (249)²/2 + 1 = 62001/2 + 1 = 31001.5.
+
+Other vertices: 0, P₁, P₄.
+
+Let me compute:
+
+0: a = -1/√2, b = 0, c = 0. u_0 = (-1/√2, 0, 0).
+u_0·c = -1/√2 · 249/√2 = -249/2.
+|u_0|² = 1/2.
+|proj(0)|² = 1/2 - (249/2)²/Q₅ = 1/2 - 62001/4 · (2/62003) = 1/2 - 62001/124006.
+
+Hmm wait, Q₅ = 31001.5 = 62003/2. So (249/2)²/Q₅ = (62001/4) · (2/62003) = 62001/124006.
+
+|proj(0)|² = 1/2 - 62001/124006 = (62003 - 62001)/124006 = 2/124006 = 1/62003.
+
+P₁: a = (2·1-1)/√2 = 1/√2, b = u₁ = 1, c = w₁ = 0.
+u_{P₁} = (1/√2, 1, 0).
+u_{P₁}·c = 1/√2 · 249/√2 + 1·(1/2) + 0·(-√3/2) = 249/2 + 1/2 = 125.
+|u_{P₁}|² = 1/2 + 1 = 3/2.
+|proj(P₁)|² = 3/2 - 125²/Q₅ = 3/2 - 15625 · (2/62003) = 3/2 - 31250/62003.
+3/2 = 93004.5/62003, so = (93004.5 - 31250)/62003 = 61754.5/62003.
+
+Hmm, fraction. Let me use 3/2 = 3·62003/(2·62003) = 186009/124006. And 31250/62003 = 62500/124006. So |proj(P₁)|² = (186009 - 62500)/124006 = 123509/124006.
+
+Hmm, these numbers are getting messy. Let me try using the actual Gram matrix approach instead, which might be cleaner.
+
+Actually, let me try a different approach. The dihedral angle θ between vertices A and B (as other vertices) can be computed as:
+
+cos θ = (A - base)·(B - base) - [x_A, y_A] M [x_B, y_B]ᵀ) / sqrt(...)
+
+where M = G⁻¹ with G = [[2, 1], [1, c_j]] where c_j = v₂·v₂ = 2j^6 - 2j³ + 2.
+
+Let me verify for j=2:
+c_2 = 2·64 - 2·8 + 2 = 128 - 16 + 2 = 114.
+G = [[2, 1], [1, 114]], det = 2·114 - 1 = 227. ✓ (matches earlier)
+
+OK let me just proceed with the Gram matrix approach. For j=5, j=4, j=3.
+
+Actually this is getting really computation-heavy. Let me try to simplify.
+
+For j=5, I need 3 angles: (0,P₁), (0,P₄), (P₁,P₄). Actually wait, let me re-check: B1_3 = {e₁, e₂, P₁, P₄, P₅}, so other vertices are P₁, P₄. Yes.
+
+Let me define for vertex A: x_A = (A - e₁)·v₁, y_A = (A - e₁)·v₂, and |w_A|² = |A - e₁|², w_A = A - e₁.
+
+v₁ = (-1, 1, 0, 0), v₂ = (j³-1, j³, u_j, w_j) = (124, 125, 1/2, -√3/2) for j=5.
+
+For A = 0: A - e₁ = (-1, 0, 0, 0).
+
+x = (-1)(-1) + 0·1 + 0 + 0 = 1
+
+y = (-1)·124 + 0·125 + 0·(1/2) + 0·(-√3/2) = -124
+
+|w|² = 1
+
+For A = P₁ = (1,1,1,0): A - e₁ = (0, 1, 1, 0).
+
+x = 0·(-1) + 1·1 + 0 + 0 = 1
+
+y = 0·124 + 1·125 + 1·(1/2) + 0·(-√3/2) = 125.5
+
+|w|² = 0 + 1 + 1 + 0 = 2
+
+For A = P₄ = (64, 64, -1/2, -√3/2): A - e₁ = (63, 64, -1/2, -√3/2).
+
+x = 63·(-1) + 64·1 = 1
+
+y = 63·124 + 64·125 + (-1/2)(1/2) + (-√3/2)(-√3/2) = 7812 + 8000 - 1/4 + 3/4 = 15812 + 1/2 = 15812.5
+
+|w|² = 63² + 64² + 1/4 + 3/4 = 3969 + 4096 + 1 = 8066
+
+Now G = [[2, 1], [1, c_5]] where c_5 = 2·5^6 - 2·5³ + 2 = 2·15625 - 2·125 + 2 = 31250 - 250 + 2 = 31002.
+det = 2·31002 - 1 = 62003. ✓
+
+M = G⁻¹ = (1/62003) [[31002, -1], [-1, 2]].
+
+For angle (0, P₁):
+proj(0)·proj(P₁) = w_0·w_{P₁} - [x_0, y_0] M [x_{P₁}, y_{P₁}]ᵀ
+= (-1)(0) + 0·1 + 0·1 + 0·0 - [1, -124] M [1, 125.5]ᵀ
+
+[x_0, y_0] M [x_{P₁}, y_{P₁}]ᵀ = (1/62003)[31002·1·1 - 1·1·125.5 - 1·(-124)·1 + 2·(-124)(125.5)]
+= (1/62003)[31002 - 125.5 + 124 - 31124]
+= (1/62003)[31002 + 124 - 125.5 - 31124]
+= (1/62003)[-123.5]
+
+Wait let me redo. M = (1/62003)[[31002, -1], [-1, 2]].
+[x_0, y_0] = [1, -124], [x_{P₁}, y_{P₁}]ᵀ = [1, 125.5]ᵀ.
+
+M [1, 125.5]ᵀ = (1/62003)[[31002, -1], [-1, 2]] [1, 125.5]ᵀ = (1/62003)[31002 - 125.5, -1 + 251]ᵀ = (1/62003)[30876.5, 250]ᵀ.
+
+Then [1, -124] · (1/62003)[30876.5, 250]ᵀ = (1/62003)[30876.5 - 31000] = (1/62003)[-123.5].
+
+So proj(0)·proj(P₁) = 0 - (-123.5/62003) = 123.5/62003.
+
+Now |proj(0)|² = |w_0|² - [1, -124] M [1, -124]ᵀ
+= 1 - (1/62003)[31002·1 - 1·1·(-124) - 1·(-124)·1 + 2·(-124)²]
+= 1 - (1/62003)[31002 + 124 + 124 + 2·15376]
+= 1 - (1/62003)[31250 + 30752]
+= 1 - 62002/62003 = 1/62003. ✓ (matches what I got before)
+
+|proj(P₁)|² = |w_{P₁}|² - [1, 125.5] M [1, 125.5]ᵀ
+= 2 - (1/62003)[31002·1 - 1·1·125.5 - 1·125.5·1 + 2·125.5²]
+= 2 - (1/62003)[31002 - 125.5 - 125.5 + 2·15750.25]
+= 2 - (1/62003)[30751 + 31500.5]
+= 2 - 62251.5/62003
+= (124006 - 62251.5)/62003 = 61754.5/62003
+
+Hmm, non-integer. Let me double-check 125.5² = 15750.25. Yes. 2·15750.25 = 31500.5.
+31002 - 251 + 31500.5 = 30751 + 31500.5 = 62251.5.
+
+And 2 - 62251.5/62003 = (124006 - 62251.5)/62003 = 61754.5/62003 = 123509/124006. ✓ (matches earlier)
+
+cos θ = (123.5/62003) / sqrt((1/62003)(61754.5/62003))
+= (123.5/62003) / (sqrt(61754.5)/62003)
+= 123.5 / sqrt(61754.5) = 123.5 / 248.5 ≈ 0.497
+
+θ ≈ 60.2°. Hmm.
+
+Let me verify: sqrt(61754.5) ≈ 248.505. 123.5/248.505 ≈ 0.4970. arccos(0.497) ≈ 60.2°.
+
+Hmm, let me try to compute more precisely. 61754.5 = 123509/2. sqrt(123509/2) = sqrt(61754.5) ≈ 248.5045.
+
+cos θ ≈ 123.5/248.5045 ≈ 0.49698. θ ≈ 60.17°.
+
+For angle (0, P₄):
+[x_{P₄}, y_{P₄}] = [1, 15812.5].
+w_0·w_{P₄} = (-1)(63) + 0·64 + 0·(-1/2) + 0·(-√3/2) = -63.
+
+M [1, 15812.5]ᵀ = (1/62003)[31002 - 15812.5, -1 + 31625]ᵀ = (1/62003)[15189.5, 31624]ᵀ.
+
+[1, -124] · (1/62003)[15189.5, 31624]ᵀ = (1/62003)[15189.5 - 124·31624]
+= (1/62003)[15189.5 - 3921376]
+= -3906186.5/62003
+
+proj(0)·proj(P₄) = -63 - (-3906186.5/62003) = -63 + 3906186.5/62003
+= (-63·62003 + 3906186.5)/62003 = (-3906189 + 3906186.5)/62003 = -2.5/62003
+
+|proj(P₄)|² = |w_{P₄}|² - [1, 15812.5] M [1, 15812.5]ᵀ
+= 8066 - (1/62003)[31002·1 - 1·1·15812.5 - 1·15812.5·1 + 2·15812.5²]
+= 8066 - (1/62003)[31002 - 31625 + 2·250035156.25]
+Let me compute: 15812.5² = 15812.5 × 15812.5. 15812 × 15812 = 250,019,344. Plus 2·15812·0.5 = 15812. Plus 0.25. So 250,035,156.25. Wait let me redo.
+
+15812.5² = (15812 + 0.5)² = 15812² + 15812 + 0.25.
+15812² = 15812 × 15812. Let me compute: 15812 × 15812 = 15812 × (15800 + 12) = 15812 × 15800 + 15812 × 12 = 249,829,600 + 189,744 = 250,019,344.
+So 15812.5² = 250,019,344 + 15,812 + 0.25 = 250,035,156.25.
+
+2·15812.5² = 500,070,312.5.
+31002 - 31625 + 500,070,312.5 = -623 + 500,070,312.5 = 500,069,689.5.
+
+|proj(P₄)|² = 8066 - 500,069,689.5/62003.
+
+Hmm, 500,069,689.5/62003 ≈ 8065.44. So |proj(P₄)|² ≈ 8066 - 8065.44 = 0.56.
+
+Let me compute more precisely: 8066·62003 = 500,032,198. So 8066 - 500069689.5/62003 = (500032198 - 500069689.5)/62003 = -37491.5/62003. Negative?! That&#x27;s impossible.
+
+Let me recheck. Hmm.
+
+w_{P₄} = P₄ - e₁ = (63, 64, -1/2, -√3/2).
+|w_{P₄}|² = 63² + 64² + 1/4 + 3/4 = 3969 + 4096 + 1 = 8066. ✓
+
+[x, y] = [1, 15812.5].
+
+[x, y] M [x, y]ᵀ = (1/62003)[31002 x² - 2xy + 2y²]
+= (1/62003)[31002·1 - 2·1·15812.5 + 2·15812.5²]
+= (1/62003)[31002 - 31625 + 500070312.5]
+= 500069689.5/62003
+
+Let me compute 500069689.5/62003: 62003 × 8065 = 500,054,195. 500069689.5 - 500054195 = 15494.5. So 15494.5/62003 ≈ 0.25. So 500069689.5/62003 ≈ 8065.25.
+
+So |proj(P₄)|² = 8066 - 8065.25 = 0.75.
+
+Let me redo the calculation. 62003 × 8065 = ?
+62003 × 8000 = 496,024,000
+62003 × 65 = 4,030,195
+Total: 500,054,195. ✓
+
+500,069,689.5 - 500,054,195 = 15,494.5.
+15,494.5 / 62003 ≈ 0.25.
+
+So 500,069,689.5/62003 = 8065 + 15494.5/62003 ≈ 8065.25.
+
+|proj(P₄)|² = 8066 - 8065.25 = 0.75.
+
+Hmm, so |proj(P₄)|² = 8066 - (500069689.5/62003). Let me compute exact fraction.
+
+8066 = 8066 × 62003 / 62003 = 500,032,198/62003.
+500,032,198 - 500,069,689.5 = -37,491.5. Negative!
+
+That can&#x27;t be right. Let me recheck the calculation.
+
+Oh wait. Maybe I made an arithmetic error. Let me recompute 2·15812.5².
+
+15812.5 = 31625/2.
+15812.5² = (31625/2)² = 31625²/4 = (1000128906.25)/4... Let me compute 31625².
+
+31625² = 31625 × 31625.
+31625 × 31625 = 31625 × (31600 + 25) = 31625 × 31600 + 31625 × 25.
+31625 × 31600 = 31625 × 316 × 100 = 9,993,500 × 100 = 999,350,000.
+31625 × 25 = 790,625.
+Total: 999,350,000 + 790,625 = 1,000,140,625.
+
+So 31625² = 1,000,140,625. Then 15812.5² = 1,000,140,625/4 = 250,035,156.25. ✓ (matches)
+
+2·250,035,156.25 = 500,070,312.5. ✓
+
+31002 - 31625 + 500070312.5 = 31002 - 31625 = -623. -623 + 500070312.5 = 500,069,689.5. ✓
+
+Now 8066 × 62003 = 500,032,198. So |proj(P₄)|² = (500,032,198 - 500,069,689.5)/62003 = -37,491.5/62003. Negative.
+
+That&#x27;s a problem. Let me check again.
+
+Oh! I wonder if I need to be careful about basepoint. Let me re-verify.
+
+Actually wait. The formula proj(w)·proj(w&#x27;) = w·w&#x27; - [w·v₁, w·v₂] M [w&#x27;·v₁, w&#x27;·v₂]ᵀ is only correct if w, w&#x27; are vectors in the same space and the projection is orthogonal onto the orthogonal complement of span(v₁, v₂).
+
+Hmm but w_A = A - e₁, and w_B = B - e₁. These are different basepoints! Let me fix.
+
+proj(A - e₁)·proj(B - e₁) = (A-e₁)·(B-e₁) - [x_A, y_A] M [x_B, y_B]ᵀ
+
+where x_A = (A-e₁)·v₁ etc.
+
+proj(A - e₁)·proj(A - e₁) = (A-e₁)·(A-e₁) - [x_A, y_A] M [x_A, y_A]ᵀ
+
+This should be correct. Let me verify with j=2.
+
+For j=2: G = [[2, 1], [1, 114]], M = (1/227)[[114, -1], [-1, 2]].
+v₁ = (-1, 1, 0, 0), v₂ = (7, 8, 0, 1).
+
+For A = P₄ = (64, 64, -1/2, -√3/2): A - e₁ = (63, 64, -1/2, -√3/2).
+x = 63·(-1) + 64·1 = 1.
+y = 63·7 + 64·8 + (-1/2)·0 + (-√3/2)·1 = 441 + 512 - √3/2 = 953 - √3/2.
+|w|² = 8066.
+
+[x,y] M [x,y]ᵀ = (1/227)[114 - 2y + 2y²] = (1/227)[114 - 2(953 - √3/2) + 2(953 - √3/2)²]
+
+y² = 953² - 953√3 + 3/4 = 908,209 - 953√3 + 0.75.
+2y² = 1,816,418 - 1906√3 + 1.5.
+114 - 2(953-√3/2) + 1,816,418 - 1906√3 + 1.5
+= 114 - 1906 + √3 + 1,816,418 - 1906√3 + 1.5
+= 1,816,418 + 114 + 1.5 - 1906 + (1-1906)√3
+= 1,814,627.5 - 1905√3.
+
+Hmm, but I would expect this to be less than 227·8066 = 1,830,982. Let me estimate: √3 ≈ 1.732, so 1905√3 ≈ 3299. 1,814,627.5 - 3299 ≈ 1,811,328.5. Hmm, that&#x27;s less than 1,830,982, so |proj(P₄)|² = 8066 - 1811328.5/227 ≈ 8066 - 7980 ≈ 86.
+
+Wait, but for j=2, P₄ shouldn&#x27;t be in the simplices... wait let me check for j=2, which other vertices we have.
+
+For j=2, T = (e₁, e₂, P₂), simplices:
+
+S₁ = {0, e₁, e₂, P₁, P₂}: other vertices {0, P₁}
+
+S₂ = {0, e₁, e₂, P₂, P₃}: other vertices {0, P₃}
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other vertices {P₁, P₃}
+
+So the vertices involved are 0, P₁, P₃, not P₄. My P₄ calculation above was just to sanity check, but I shouldn&#x27;t expect any special result.
+
+OK so let me go back to j=5 and reconsider.
+
+For j=5, |proj(P₄)|² came out negative. That means I made an error somewhere. Let me double-check.
+
+Oh! I think I see. |proj(P₄)|² should not be negative. Let me recompute more carefully.
+
+Wait, let me recompute 15812.5 more carefully.
+y_{P₄} = (A - e₁)·v₂ = (A - e₁)·(j³-1, j³, u_j, w_j)
+For j=5: v₂ = (124, 125, 1/2, -√3/2).
+A - e₁ = (63, 64, -1/2, -√3/2).
+y = 63·124 + 64·125 + (-1/2)(1/2) + (-√3/2)(-√3/2) = 7812 + 8000 - 1/4 + 3/4 = 15812 + 1/2 = 15812.5. ✓
+
+Hmm. Let me reconsider the bound. |proj(P₄)|² = |w|² - [x,y]M[x,y]ᵀ. The second term should be ≤ |w|² because proj is a projection. So [x,y]M[x,y]ᵀ ≤ 8066.
+
+[x,y]M[x,y]ᵀ = (1/62003)[31002·1 - 2·1·15812.5 + 2·15812.5²]
+= (1/62003)[31002 - 31625 + 500070312.5]
+= 500,069,689.5/62003
+
+For this to be ≤ 8066, we need 500,069,689.5 ≤ 8066·62003 = 500,032,198. But 500,069,689.5 &gt; 500,032,198. Contradiction!
+
+So there&#x27;s an error. Let me find it.
+
+Hmm, wait. Let me reconsider the Gram matrix. v₁·v₁ = 2. v₁·v₂ = ?
+v₁ = (-1, 1, 0, 0), v₂ = (124, 125, 1/2, -√3/2).
+v₁·v₂ = (-1)(124) + (1)(125) + 0 + 0 = 1. ✓
+
+v₂·v₂ = 124² + 125² + 1/4 + 3/4 = 15376 + 15625 + 1 = 31002. ✓
+
+G = [[2, 1], [1, 31002]]. det = 2·31002 - 1 = 62004 - 1 = 62003. ✓
+
+Hmm. So M = (1/62003)[[31002, -1], [-1, 2]]. ✓
+
+[x,y]M[x,y]ᵀ = (1/62003)[31002x² - 2xy + 2y²]. For x=1, y=15812.5:
+= (1/62003)[31002 - 31625 + 2·15812.5²]
+= (1/62003)[-623 + 2·15812.5²]
+
+15812.5² = (15812.5)² = 15812.5 × 15812.5.
+Let me compute: 15812 × 15812 = 250,019,344 (verified earlier). 15812.5² = 15812.5 × 15812.5.
+= 15812.5 × 15812.5 = (15812 + 0.5) × (15812 + 0.5) = 15812² + 15812·0.5 + 0.5·15812 + 0.25 = 15812² + 15812 + 0.25 = 250,019,344 + 15,812 + 0.25 = 250,035,156.25. ✓
+
+2·250,035,156.25 = 500,070,312.5. ✓
+
+So [x,y]M[x,y]ᵀ = (1/62003)[-623 + 500,070,312.5] = 500,069,689.5/62003. ✓
+
+And |w_{P₄}|² = 63² + 64² + 1/4 + 3/4 = 3969 + 4096 + 1 = 8066. ✓
+
+For [x,y]M[x,y]ᵀ ≤ |w|², need 500,069,689.5/62003 ≤ 8066, i.e., 500,069,689.5 ≤ 500,032,198. False!
+
+So the &quot;projection&quot; I&#x27;m computing is not actually a projection! Let me think again.
+
+Oh! I think the issue is that w_{P₄} = P₄ - e₁, and v₁, v₂ are based at e₁. So (w·v₁, w·v₂) makes sense. But wait — for the projection formula to work, we need that v₁, v₂ are in the space and w is in the space (they are), and then [x,y]M[x,y]ᵀ is the squared norm of the projection of w onto span(v₁, v₂). And |proj onto orthogonal complement|² = |w|² - |proj onto span|². So [x,y]M[x,y]ᵀ should be ≤ |w|².
+
+But it&#x27;s not! So there must be an error.
+
+Let me check by computing |proj onto span(v₁, v₂)|² directly. The projection coefficients are M[x, y]ᵀ where M = G⁻¹. So proj_{span}(w) = M[x,y]ᵀ applied to (v₁, v₂)... wait no.
+
+The projection of w onto span(v₁, v₂) is: c₁v₁ + c₂v₂ where [c₁, c₂]ᵀ = G⁻¹ [w·v₁, w·v₂]ᵀ = M[x,y]ᵀ.
+
+|proj_{span}(w)|² = [x, y] G⁻¹ [x, y]ᵀ = [x, y] M [x, y]ᵀ. ✓
+
+Hmm so the formula is right. Let me compute |w|² for w = P₄ - e₁ = (63, 64, -1/2, -√3/2).
+
+Wait! Is e₁ = (1,0,0,0)? Yes. So P₄ - e₁ = (64-1, 64-0, -1/2-0, -√3/2-0) = (63, 64, -1/2, -√3/2). ✓
+
+|w|² = 63² + 64² + 1/4 + 3/4 = 3969 + 4096 + 1 = 8066. ✓
+
+Hmm. Let me just compute proj_{span}(w) directly to verify.
+
+c₁v₁ + c₂v₂ = c₁(-1, 1, 0, 0) + c₂(124, 125, 1/2, -√3/2) = (-c₁ + 124c₂, c₁ + 125c₂, c₂/2, -√3 c₂/2).
+
+M[x, y]ᵀ = (1/62003)[[31002, -1], [-1, 2]] [1, 15812.5]ᵀ = (1/62003)[31002 - 15812.5, -1 + 31625]ᵀ = (1/62003)[15189.5, 31624]ᵀ.
+
+So c₁ = 15189.5/62003, c₂ = 31624/62003.
+
+proj_{span}(w) = c₁v₁ + c₂v₂ = (15189.5/62003)(-1, 1, 0, 0) + (31624/62003)(124, 125, 1/2, -√3/2).
+
+First component: -15189.5/62003 + 31624·124/62003 = (-15189.5 + 3921376)/62003 = 3906186.5/62003.
+
+Second: 15189.5/62003 + 31624·125/62003 = (15189.5 + 3953000)/62003 = 3968189.5/62003.
+
+Third: 31624·(1/2)/62003 = 15812/62003.
+
+Fourth: 31624·(-√3/2)/62003 = -15812√3/62003.
+
+|proj_{span}(w)|² = c₁²·2 + 2c₁c₂·1 + c₂²·31002 (from G)
+= (15189.5² + 2·15189.5·31624 + 31624²·31002)/62003²
+
+Hmm, let me compute c₁²·v₁·v₁ + 2c₁c₂·v₁·v₂ + c₂²·v₂·v₂ = [c₁,c₂] G [c₁,c₂]ᵀ = [c₁,c₂] G G⁻¹ [x,y]ᵀ = [c₁,c₂][x,y]ᵀ = c₁x + c₂y = (15189.5·1 + 31624·15812.5)/62003.
+
+= (15189.5 + 31624·15812.5)/62003.
+
+31624·15812.5 = 31624 · 15812.5 = 31624 · (15812 + 0.5) = 31624·15812 + 31624·0.5 = 500,019,488 + 15,812 = 500,035,300.
+
+Wait, 31624 × 15812 = 31624 × (15800 + 12) = 31624 × 15800 + 31624 × 12 = 499,659,200 + 379,488 = 500,038,688. Plus 15812 gives 500,054,500.
+
+Hmm, let me recompute: 31624 × 15812.5 = 31624 × 15812.5 = 31624 × 15812 + 31624 × 0.5 = ?
+31624 × 15812 = 31624 × 15812.
+31624 × 15812 = 31624 × 15000 + 31624 × 812 = 474,360,000 + 25,678,688 = 500,038,688.
+31624 × 0.5 = 15812.
+Total: 500,038,688 + 15,812 = 500,054,500.
+
+So proj_{span}(w)|² = (15189.5 + 500054500)/62003 = 500,069,689.5/62003. ✓ Matches earlier.
+
+But this should be ≤ |w|² = 8066. So 500,069,689.5/62003 ≈ 8065.25 should be ≤ 8066.
+
+Let me check: 500,069,689.5 / 62003 = 8065.25? Let me compute: 62003 × 8065 = 500,054,195. 500,069,689.5 - 500,054,195 = 15,494.5. So = 8065 + 15494.5/62003 = 8065.2499... ≈ 8065.25.
+
+And |w|² = 8066. So |w|² - proj² = 8066 - 8065.25 = 0.75. ✓
+
+I made an arithmetic error before! |proj(P₄)|² = 0.75, not negative.
+
+Let me redo: 8066 - 500069689.5/62003.
+62003 × 8066 = ?
+62003 × 8000 = 496,024,000
+62003 × 66 = 4,092,198
+Total: 500,116,198.
+
+Hmm, that&#x27;s different from 500,032,198. Let me recompute.
+62003 × 8000 = 496,024,000
+62003 × 66 = 62003 × 60 + 62003 × 6 = 3,720,180 + 372,018 = 4,092,198
+Total: 500,116,198.
+
+I had 500,032,198 before — that was wrong. Let me check: 62003 × 8066 = ?
+
+62003 × 8000 = 496,024,000
+62003 × 66 = 4,092,198
+Total: 500,116,198.
+
+So |proj(P₄)|² = 8066 - 500069689.5/62003 = (500116198 - 500069689.5)/62003 = 46508.5/62003.
+
+Hmm, 46508.5/62003 = 0.75 (approx). Let me verify: 0.75 × 62003 = 46,502.25. Close but not exact.
+
+46508.5/62003 = ?
+46508.5/62003 ≈ 0.7501.
+
+Let me compute exactly: 46508.5 = 93017/2. 93017/2/62003 = 93017/124006 = 0.7501...
+
+Hmm, let me just note |proj(P₄)|² ≈ 0.75.
+
+Wait, but earlier I computed &quot;8066 - 500069689.5/62003&quot; and got a negative. The error was using 8066×62003 = 500,032,198 (which was wrong; should be 500,116,198).
+
+OK so |proj(P₄)|² ≈ 0.75, positive. Good.
+
+OK let me proceed more carefully.
+
+For j=5, let me recompute all needed quantities:
+
+Vertices and their (x, y, |w|²):
+
+For A = 0: w = (-1, 0, 0, 0). x = 1, y = -124, |w|² = 1.
+For A = P₁: w = (0, 1, 1, 0). x = 1, y = 125 + 1·(1/2) = 125.5, |w|² = 2.
+For A = P₄: w = (63, 64, -1/2, -√3/2). x = 1, y = 15812.5, |w|² = 8066.
+
+|proj(0)|² = 1 - [1, -124] M [1, -124]ᵀ
+= 1 - (1/62003)[31002·1 - 2·1·(-124) + 2·(-124)²]
+= 1 - (1/62003)[31002 + 248 + 30752]
+= 1 - (1/62003)[62002] = 1/62003.
+
+|proj(P₁)|² = 2 - (1/62003)[31002 - 2·125.5 + 2·125.5²]
+125.5² = 15750.25. 2·15750.25 = 31500.5.
+= 2 - (1/62003)[31002 - 251 + 31500.5]
+= 2 - (1/62003)[62251.5]
+= (124006 - 62251.5)/62003 = 61754.5/62003.
+
+|proj(P₄)|² = 8066 - 500069689.5/62003 = 46508.5/62003.
+
+proj(0)·proj(P₁) = w_0·w_{P₁} - [1,-124] M [1, 125.5]ᵀ
+w_0·w_{P₁} = (-1)(0) + (0)(1) + (0)(1) + (0)(0) = 0.
+[1,-124] M [1, 125.5]ᵀ = (1/62003)[31002·1·1 - 1·1·125.5 - 1·(-124)·1 + 2·(-124)(125.5)]
+= (1/62003)[31002 - 125.5 + 124 - 31124]
+= (1/62003)[31002 - 31124 - 125.5 + 124]
+= (1/62003)[-122 - 1.5] = (1/62003)[-123.5]
+
+So proj(0)·proj(P₁) = 0 - (-123.5/62003) = 123.5/62003.
+
+proj(0)·proj(P₄) = w_0·w_{P₄} - [1,-124] M [1, 15812.5]ᵀ
+w_0·w_{P₄} = (-1)(63) + 0 + 0 + 0 = -63.
+[1,-124] M [1, 15812.5]ᵀ = (1/62003)[31002·1·1 - 1·1·15812.5 - 1·(-124)·1 + 2·(-124)(15812.5)]
+= (1/62003)[31002 - 15812.5 + 124 - 3921500]
+= (1/62003)[31002 + 124 - 15812.5 - 3921500]
+= (1/62003)[-3906186.5]
+
+So proj(0)·proj(P₄) = -63 - (-3906186.5/62003) = -63 + 3906186.5/62003 = (-63·62003 + 3906186.5)/62003 = (-3906189 + 3906186.5)/62003 = -2.5/62003.
+
+proj(P₁)·proj(P₄) = w_{P₁}·w_{P₄} - [1, 125.5] M [1, 15812.5]ᵀ
+w_{P₁}·w_{P₄} = (0)(63) + (1)(64) + (1)(-1/2) + (0)(-√3/2) = 64 - 0.5 = 63.5.
+[1, 125.5] M [1, 15812.5]ᵀ = (1/62003)[31002·1·1 - 1·1·15812.5 - 1·125.5·1 + 2·125.5·15812.5]
+= (1/62003)[31002 - 15812.5 - 125.5 + 2·125.5·15812.5]
+125.5·15812.5 = 125.5 × 15812.5 = (125 + 0.5)(15812 + 0.5) = 125·15812 + 125·0.5 + 0.5·15812 + 0.25 = 1,976,500 + 62.5 + 7,906 + 0.25 = 1,984,468.75.
+2·1,984,468.75 = 3,968,937.5.
+[31002 - 15812.5 - 125.5 + 3968937.5] = 31002 - 15938 + 3968937.5 = 15064 + 3968937.5 = 3,984,001.5.
+
+So [1,125.5] M [1, 15812.5]ᵀ = 3984001.5/62003.
+
+proj(P₁)·proj(P₄) = 63.5 - 3984001.5/62003 = (63.5·62003 - 3984001.5)/62003 = (3937190.5 - 3984001.5)/62003 = -46811/62003.
+
+Hmm wait, 63.5·62003 = 3,937,190.5? Let me check: 63.5 × 62003 = 63 × 62003 + 0.5 × 62003 = 3,906,189 + 31,001.5 = 3,937,190.5. ✓
+
+So proj(P₁)·proj(P₄) = (3937190.5 - 3984001.5)/62003 = -46811/62003.
+
+OK let me now compute angles.
+
+Angle (0, P₁): cos = (123.5/62003) / sqrt((1/62003)(61754.5/62003)) = 123.5 / sqrt(61754.5) = 123.5/248.504 ≈ 0.49697. θ₁ ≈ 60.17°.
+
+Hmm wait. Let me be careful. The four angles for j=5 are:
+
+(0, P₁): from S₅ (other vertices 0, P₁)
+
+(0, P₄): from S₄ (other vertices 0, P₄)
+
+(P₁, P₄): from B1_3 (other vertices P₁, P₄)
+
+Wait, that&#x27;s 3 angles. But j=5 has only 3 simplices, so 3 dihedral angles. ✓
+
+Angle (0, P₁): cos = 123.5/248.504 ≈ 0.497. θ ≈ 60.17°.
+
+Angle (0, P₄): cos = (-2.5/62003) / sqrt((1/62003)(46508.5/62003)) = -2.5 / sqrt(46508.5) = -2.5/215.66 ≈ -0.0116. θ ≈ 90.66°.
+
+Angle (P₁, P₄): cos = (-46811/62003) / sqrt((61754.5/62003)(46508.5/62003)) = -46811 / sqrt(61754.5 · 46508.5) = -46811 / sqrt(2872077912.25).
+
+sqrt(2872077912.25) ≈ 53592. So cos ≈ -46811/53592 ≈ -0.8735. θ ≈ 150.87°.
+
+Hmm wait, but let me check the sum. If θ₁ + θ₂ + θ₃ = 2π, then δ = 0. Let me sum:
+60.17 + 90.66 + 150.87 = 301.7°. Not 360°. So δ = 360 - 301.7 = 58.3°. Not flat!
+
+Hmm. That&#x27;s unexpected for j=5 (which has 3 simplices, same as j=2).
+
+Wait, let me re-check. Did I get the right angles?
+
+For j=5, simplices are:
+
+S₄ = {0, e₁, e₂, P₄, P₅}: other vertices from T=(e₁,e₂,P₅) perspective are {0, P₄}
+
+S₅ = {0, e₁, e₂, P₅, P₁}: other vertices {0, P₁}
+
+B1_3 = {e₁, e₂, P₁, P₄, P₅}: other vertices {P₁, P₄}
+
+Hmm, but in the cyclic structure of t&#x27;s link, S₄ contains P₄ and P₅ (with angular positions -60° and -120° from... hmm).
+
+Wait, actually let me check the cyclicity. The link of t is a 5-cycle of sides S₁, S₂, S₃, S₄, S₅ with the five vertices P₁, P₂, P₃, P₄, P₅ arranged around. The angles are:
+
+S₁ between P₁ and P₂: angle (u,w) from P₁ to P₂ = θ₂ - θ₁ = π/2 - 0 = π/2.
+
+S₂ between P₂ and P₃: π - π/2 = π/2.
+
+S₃ between P₃ and P₄: 4π/3 - π = π/3.
+
+S₄ between P₄ and P₅: 5π/3 - 4π/3 = π/3.
+
+S₅ between P₅ and P₁: π/3 (going around, since 0 + 2π - 5π/3 = π/3).
+
+So the dihedral angles of the 5 sides are π/2, π/2, π/3, π/3, π/3, sum = 2π. ✓
+
+For j=5 (T=(e₁,e₂,P₅)): the simplices containing T are S₄, S₅, B1_3.
+
+In each simplex, the dihedral angle is between the two &quot;other&quot; vertices. Let me reconsider:
+
+S₄: other vertices {0, P₄}. In S₄, T = (e₁,e₂,P₅) is one of the 5 triangles. The other two vertices are {0, P₄}. The angle at T is between 0-P₅ (wait, no, between the projections of 0 and P₄).
+
+Hmm, actually for a 4-simplex {0, e₁, e₂, P₄, P₅}, the dihedral angle at the triangle (e₁, e₂, P₅) is between the two &quot;other&quot; vertices {0, P₄}. Yes.
+
+S₅: other vertices {0, P₁}.
+
+B1_3: other vertices {P₁, P₄}.
+
+Hmm. Let me sanity check by looking at the structure. For j=2 (T=(e₁,e₂,P₂)), the simplices are S₁, S₂, B1_1.
+
+S₁ = {0, e₁, e₂, P₁, P₂}: other vertices {0, P₁}.
+
+S₂ = {0, e₁, e₂, P₂, P₃}: other vertices {0, P₃}.
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other vertices {P₁, P₃}.
+
+And for j=2 we got δ=0 exactly. So the angles summed to 2π.
+
+For j=5, same combinatorics but different geometry: P₅ has θ₅=5π/3 instead of θ₂=π/2. The P₁ and P₄ are at different positions too (θ₁=0, θ₄=4π/3 vs θ₁=0, θ₃=π).
+
+Hmm, so j=5 might not be flat even though it has the same 3-simplex structure, because the surrounding angular positions are different.
+
+Actually wait. Let me reconsider the structure. For j=2, the &quot;other&quot; vertices are 0, P₁, P₃. For j=5, they are 0, P₁, P₄. The difference is P₃ vs P₄ — different angular positions.
+
+In a sense, S₅ has P₅ and P₁ which are &quot;adjacent&quot; on the t-link (angle π/3), S₄ has P₄ and P₅ (angle π/3), S₄ has P₄-P₅, etc.
+
+Hmm, so j=5 sits between P₄ and P₁ via S₅. But wait, S₅ contains P₅ and P₁, so T=(e₁,e₂,P₅) is in S₅. And S₄ contains P₄ and P₅, so T is in S₄. B1_3 contains P₁, P₄, P₅, so T is in B1_3. Yes 3 simplices.
+
+But the &quot;other&quot; vertices around T are 0, P₁, P₄ (from S₅, S₄, B1_3 respectively).
+
+OK so the calculation should be right. Let me re-verify the calculations more carefully.
+
+Actually, I realize there might be an issue. Let me recheck |proj(0)|² = 1/62003. That&#x27;s very small. And |proj(P₁)|² = 61754.5/62003. So |proj(P₁)| ≈ 1. And |proj(P₄)|² ≈ 0.75, so |proj(P₄)| ≈ 0.87.
+
+So the three projected vectors have very different magnitudes: proj(0) is tiny, proj(P₁) ≈ 1, proj(P₄) ≈ 0.87.
+
+The angles computed from cos are:
+
+(0, P₁): cos ≈ 0.497, angle ≈ 60°. This requires that proj(0)·proj(P₁) ≈ 0.497 · |proj(0)| · |proj(P₁)|.
+proj(0)·proj(P₁) = 123.5/62003 ≈ 0.002.
+|proj(0)| ≈ sqrt(1/62003) ≈ 0.004.
+|proj(P₁)| ≈ sqrt(61754.5/62003) ≈ 0.998.
+So cos = 0.002/(0.004·0.998) ≈ 0.002/0.004 = 0.5. ✓ So angle ≈ 60°.
+
+(0, P₄): cos ≈ -0.0116, angle ≈ 90.66°.
+proj(0)·proj(P₄) = -2.5/62003 ≈ -0.00004.
+|proj(0)| ≈ 0.004, |proj(P₄)| ≈ 0.87.
+cos = -0.00004/(0.004·0.87) ≈ -0.0115. ✓
+
+(P₁, P₄): cos ≈ -0.8735, angle ≈ 150.87°.
+proj(P₁)·proj(P₄) = -46811/62003 ≈ -0.755.
+|proj(P₁)| ≈ 0.998, |proj(P₄)| ≈ 0.87.
+cos = -0.755/(0.998·0.87) ≈ -0.87. ✓
+
+So sum ≈ 60.17 + 90.66 + 150.87 = 301.7°. Not 360°.
+
+Hmm. So j=5 is NOT flat with the choice (j³,j³).
+
+Let me also check j=3, 4.
+
+But first let me sanity check j=2 to make sure my method works.
+
+For j=2:
+v₁ = (-1, 1, 0, 0), v₂ = (7, 8, 0, 1).
+c_2 = 2·2^6 - 2·2³ + 2 = 128 - 16 + 2 = 114.
+G = [[2, 1], [1, 114]], det = 227, M = (1/227)[[114, -1], [-1, 2]].
+
+Other vertices: 0, P₁, P₃.
+
+For A = 0: w = (-1, 0, 0, 0). x = 1, y = -7, |w|² = 1.
+For A = P₁ = (1,1,1,0): w = (0, 1, 1, 0). x = 1, y = 8 + 1·0 = 8, |w|² = 2.
+For A = P₃ = (27, 27, -1, 0): w = (26, 27, -1, 0). x = 1, y = 26·7 + 27·8 + (-1)·0 + 0·1 = 182 + 216 = 398, |w|² = 26² + 27² + 1 + 0 = 676 + 729 + 1 = 1406.
+
+|proj(0)|² = 1 - (1/227)[114 - 2·1·(-7) + 2·49] = 1 - (1/227)[114 + 14 + 98] = 1 - 226/227 = 1/227.
+
+|proj(P₁)|² = 2 - (1/227)[114 - 2·8 + 2·64] = 2 - (1/227)[114 - 16 + 128] = 2 - (1/227)[226] = 2 - 226/227 = (454 - 226)/227 = 228/227.
+
+|proj(P₃)|² = 1406 - (1/227)[114 - 2·398 + 2·398²] = 1406 - (1/227)[114 - 796 + 2·158404] = 1406 - (1/227)[-682 + 316808] = 1406 - (1/227)[316126] = 1406 - 1392.625 = ... let me compute exactly: 1406·227 = 319,162. 319,162 - 316,126 = 3,036. So |proj(P₃)|² = 3036/227.
+
+proj(0)·proj(P₁) = w_0·w_{P₁} - [1, -7] M [1, 8]ᵀ
+w_0·w_{P₁} = (-1)(0) + 0 + 0 + 0 = 0.
+[1, -7] M [1, 8]ᵀ = (1/227)[114·1 - 1·1·8 - 1·(-7)·1 + 2·(-7)(8)]
+= (1/227)[114 - 8 + 7 - 112] = (1/227)[1] = 1/227.
+
+So proj(0)·proj(P₁) = 0 - 1/227 = -1/227.
+
+Hmm, negative. cos = -1/227 / sqrt((1/227)(228/227)) = -1/sqrt(228) ≈ -0.066. Angle ≈ 93.8°.
+
+proj(0)·proj(P₃) = w_0·w_{P₃} - [1,-7] M [1, 398]ᵀ
+w_0·w_{P₃} = (-1)(26) + 0 + 0 + 0 = -26.
+[1,-7] M [1, 398]ᵀ = (1/227)[114·1 - 1·398 - (-7)·1 + 2·(-7)(398)]
+= (1/227)[114 - 398 + 7 - 5572] = (1/227)[-5849] = -5849/227.
+
+proj(0)·proj(P₃) = -26 - (-5849/227) = -26 + 5849/227 = (-26·227 + 5849)/227 = (-5902 + 5849)/227 = -53/227.
+
+cos = (-53/227)/sqrt((1/227)(3036/227)) = -53/sqrt(3036) ≈ -53/55.1 ≈ -0.962. Angle ≈ 164.2°.
+
+proj(P₁)·proj(P₃) = w_{P₁}·w_{P₃} - [1, 8] M [1, 398]ᵀ
+w_{P₁}·w_{P₃} = (0)(26) + (1)(27) + (1)(-1) + (0)(0) = 26.
+[1, 8] M [1, 398]ᵀ = (1/227)[114·1 - 1·398 - 8·1 + 2·8·398]
+= (1/227)[114 - 398 - 8 + 6368] = (1/227)[6076] = 6076/227.
+
+proj(P₁)·proj(P₃) = 26 - 6076/227 = (5902 - 6076)/227 = -174/227.
+
+cos = (-174/227)/sqrt((228/227)(3036/227)) = -174/sqrt(228·3036) = -174/sqrt(692208) = -174/832 ≈ -0.209. Angle ≈ 102.1°.
+
+Sum: 93.8 + 164.2 + 102.1 = 360.1°. Very close to 360°! ✓
+
+Great, so my method works. The tiny discrepancy is rounding.
+
+Let me redo j=5 more carefully. Let me also compute j=3, 4.
+
+Actually, wait. Let me recompute j=5 with more precision.
+
+j=5, detailed:
+
+P₅ = (125, 125, 1/2, -√3/2). v₁ = (-1, 1, 0, 0), v₂ = (124, 125, 1/2, -√3/2).
+c_5 = 2·5^6 - 2·5³ + 2 = 31250 - 250 + 2 = 31002.
+G = [[2, 1], [1, 31002]], det = 62003.
+M = (1/62003)[[31002, -1], [-1, 2]].
+
+Other vertices: 0, P₁, P₄.
+
+A = 0: w = (-1, 0, 0, 0). x = 1, y = -124. |w|² = 1.
+A = P₁ = (1,1,1,0): w = (0, 1, 1, 0). x = 1, y = 125 + 1·(1/2) + 0·(-√3/2) = 125.5. |w|² = 2.
+A = P₄ = (64, 64, -1/2, -√3/2): w = (63, 64, -1/2, -√3/2). x = 1, y = 63·124 + 64·125 + (-1/2)(1/2) + (-√3/2)(-√3/2) = 7812 + 8000 - 1/4 + 3/4 = 15812 + 0.5 = 15812.5. |w|² = 63² + 64² + 1/4 + 3/4 = 3969 + 4096 + 1 = 8066.
+
+|proj(0)|² = 1 - (1/62003)[31002·1 - 2·1·(-124) + 2·124²]
+= 1 - (1/62003)[31002 + 248 + 2·15376]
+= 1 - (1/62003)[31002 + 248 + 30752]
+= 1 - (1/62003)[62002]
+= 1/62003. ✓
+
+|proj(P₁)|² = 2 - (1/62003)[31002·1 - 2·1·125.5 + 2·125.5²]
+= 2 - (1/62003)[31002 - 251 + 2·15750.25]
+= 2 - (1/62003)[31002 - 251 + 31500.5]
+= 2 - (1/62003)[62251.5]
+= (124006 - 62251.5)/62003
+= 61754.5/62003. ✓
+
+|proj(P₄)|² = 8066 - (1/62003)[31002 - 2·15812.5 + 2·15812.5²]
+= 8066 - (1/62003)[31002 - 31625 + 2·250035156.25]
+= 8066 - (1/62003)[31002 - 31625 + 500070312.5]
+= 8066 - (1/62003)[500069689.5]
+= 8066 - 500069689.5/62003
+= (8066·62003 - 500069689.5)/62003
+
+8066 × 62003:
+62003 × 8000 = 496,024,000
+62003 × 66 = 4,092,198
+Total: 500,116,198.
+
+500,116,198 - 500,069,689.5 = 46,508.5.
+
+|proj(P₄)|² = 46508.5/62003 ≈ 0.75. ✓
+
+proj(0)·proj(P₁) = 0 - (1/62003)[31002·1 - 1·125.5 - (-124)·1 + 2·(-124)(125.5)]
+= 0 - (1/62003)[31002 - 125.5 + 124 - 31124]
+= -(1/62003)[31002 + 124 - 125.5 - 31124]
+= -(1/62003)[-123.5]
+= 123.5/62003. ✓
+
+cos(0,P₁) = (123.5/62003)/sqrt((1/62003)(61754.5/62003)) = 123.5/sqrt(61754.5) = 123.5/248.504 ≈ 0.4970.
+θ(0,P₁) = arccos(0.4970) ≈ 60.18°.
+
+proj(0)·proj(P₄) = (-1)(63) - (1/62003)[31002·1 - 1·15812.5 - (-124)·1 + 2·(-124)(15812.5)]
+= -63 - (1/62003)[31002 - 15812.5 + 124 - 3921500]
+= -63 - (1/62003)[31002 + 124 - 15812.5 - 3921500]
+= -63 - (1/62003)[-3906186.5]
+= -63 + 3906186.5/62003
+= (-63·62003 + 3906186.5)/62003
+= (-3906189 + 3906186.5)/62003
+= -2.5/62003. ✓
+
+cos(0,P₄) = (-2.5/62003)/sqrt((1/62003)(46508.5/62003)) = -2.5/sqrt(46508.5) = -2.5/215.66 ≈ -0.0116.
+θ(0,P₄) = arccos(-0.0116) ≈ 90.66°.
+
+proj(P₁)·proj(P₄) = w_{P₁}·w_{P₄} - (1/62003)[31002·1 - 1·15812.5 - 125.5·1 + 2·125.5·15812.5]
+w_{P₁}·w_{P₄} = (0)(63) + (1)(64) + (1)(-1/2) + (0)(-√3/2) = 63.5.
+[31002 - 15812.5 - 125.5 + 2·125.5·15812.5]
+125.5·15812.5 = 125.5 × 15812.5 = ?
+
+Let me compute: 125.5 × 15812.5.
+= (125 + 0.5)(15812 + 0.5)
+= 125·15812 + 125·0.5 + 0.5·15812 + 0.5·0.5
+= 1,976,500 + 62.5 + 7,906 + 0.25
+= 1,984,468.75.
+2·1,984,468.75 = 3,968,937.5.
+[31002 - 15812.5 - 125.5 + 3968937.5] = 31002 - 15938 + 3968937.5 = 15064 + 3968937.5 = 3,984,001.5.
+
+proj(P₁)·proj(P₄) = 63.5 - 3984001.5/62003 = (63.5·62003 - 3984001.5)/62003.
+63.5 × 62003 = 63 × 62003 + 0.5 × 62003 = 3,906,189 + 31,001.5 = 3,937,190.5.
+(3937190.5 - 3984001.5)/62003 = -46811/62003. ✓
+
+cos(P₁,P₄) = (-46811/62003)/sqrt((61754.5/62003)(46508.5/62003)) = -46811/sqrt(61754.5·46508.5)
+= -46811/sqrt(2872077912.25).
+
+sqrt(2872077912.25): 53592² = 2,872,102,464. 53593² = 2,872,209,649. So between 53592 and 53593. ≈ 53592.3.
+-46811/53592.3 ≈ -0.8735.
+θ(P₁,P₄) = arccos(-0.8735) ≈ 150.87°.
+
+Sum: 60.18 + 90.66 + 150.87 = 301.71°. Not 360°.
+
+So j=5 is NOT flat. δ₅ = 360 - 301.71 = 58.29°.
+
+Hmm, that&#x27;s a big deficit.
+
+Wait, let me double-check θ(P₁, P₄). Hmm let me verify cos is right.
+
+Actually, the vectors proj(P₁) and proj(P₄): I should check |proj(P₁)| and |proj(P₄)|.
+
+|proj(P₁)| = sqrt(61754.5/62003) = sqrt(0.99599) ≈ 0.998.
+|proj(P₄)| = sqrt(46508.5/62003) = sqrt(0.7501) ≈ 0.866.
+
+|proj(P₁)||proj(P₄)| = 0.998 × 0.866 = 0.864.
+proj(P₁)·proj(P₄) = -46811/62003 = -0.755.
+cos = -0.755/0.864 = -0.874. ✓
+
+OK so j=5 is NOT flat.
+
+Hmm, that&#x27;s interesting. j=2 (3 simplices) was flat but j=5 (3 simplices) is not. So the flatness of j=2 was special (maybe because θ₂=π/2 and the geometry aligned).
+
+Let me also do j=3 and j=4. But actually, these have 4 simplices each, so it&#x27;s more complex. Let me do j=3 first.
+
+j=3: T=(e₁,e₂,P₃). Simplices: S₂, S₃, B1_1, B1_2. Other vertices:
+
+S₂ = {0, e₁, e₂, P₂, P₃}: other {0, P₂}
+
+S₃ = {0, e₁, e₂, P₃, P₄}: other {0, P₄}
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other {P₁, P₂}
+
+B1_2 = {e₁, e₂, P₁, P₃, P₄}: other {P₁, P₄}
+
+Angles: (0,P₂), (0,P₄), (P₁,P₂), (P₁,P₄).
+
+v₂ = (26, 27, -1, 0).
+c_3 = 2·3^6 - 2·3³ + 2 = 2·729 - 2·27 + 2 = 1458 - 54 + 2 = 1406.
+G = [[2, 1], [1, 1406]], det = 2812 - 1 = 2811. ✓ (4·729 - 4·27 + 3 = 2916 - 108 + 3 = 2811)
+
+M = (1/2811)[[1406, -1], [-1, 2]].
+
+Vertices:
+
+0: w = (-1,0,0,0). x = 1, y = -26, |w|² = 1.
+
+P₁ = (1,1,1,0): w = (0,1,1,0). x = 1, y = 27 + 1·(-1) + 0·0 = 26. |w|² = 2.
+
+P₂ = (8,8,0,1): w = (7,8,0,1). x = -7 + 8 = 1, y = 7·26 + 8·27 + 0·(-1) + 1·0 = 182 + 216 = 398. |w|² = 49 + 64 + 0 + 1 = 114.
+
+P₄ = (64,64,-1/2,-√3/2): w = (63,64,-1/2,-√3/2). x = 1, y = 63·26 + 64·27 + (-1/2)(-1) + (-√3/2)(0) = 1638 + 1728 + 1/2 = 3366.5. |w|² = 8066.
+
+|proj(0)|² = 1 - (1/2811)[1406·1 - 2·1·(-26) + 2·676]
+= 1 - (1/2811)[1406 + 52 + 1352] = 1 - 2810/2811 = 1/2811.
+
+|proj(P₁)|² = 2 - (1/2811)[1406 - 2·26 + 2·676] = 2 - (1/2811)[1406 - 52 + 1352] = 2 - 2706/2811 = (5622-2706)/2811 = 2916/2811.
+
+|proj(P₂)|² = 114 - (1/2811)[1406 - 2·398 + 2·398²] = 114 - (1/2811)[1406 - 796 + 316808] = 114 - (1/2811)[317418] = 114 - 112.91 = ...
+
+Let me compute exactly: 114·2811 = 320,454. 320,454 - 317,418 = 3,036. So |proj(P₂)|² = 3036/2811.
+
+|proj(P₄)|² = 8066 - (1/2811)[1406 - 2·3366.5 + 2·3366.5²]
+3366.5² = (3366 + 0.5)² = 3366² + 3366 + 0.25 = 11,329,956 + 3,366 + 0.25 = 11,333,322.25.
+2·11,333,322.25 = 22,666,644.5.
+[1406 - 6733 + 22666644.5] = -5327 + 22666644.5 = 22,661,317.5.
+8066·2811 = ?
+2811 × 8066 = 2811 × 8000 + 2811 × 66 = 22,488,000 + 185,526 = 22,673,526.
+22,673,526 - 22,661,317.5 = 12,208.5.
+|proj(P₄)|² = 12208.5/2811 ≈ 4.34.
+
+proj(0)·proj(P₁) = 0 - (1/2811)[1406·1 - 1·26 - (-26)·1 + 2·(-26)(26)]
+= -(1/2811)[1406 - 26 + 26 - 1352] = -(1/2811)[54] = -54/2811.
+
+cos(0,P₁) = (-54/2811)/sqrt((1/2811)(2916/2811)) = -54/sqrt(2916) = -54/54 = -1.
+θ(0,P₁) = 180°?! That means proj(0) and proj(P₁) are anti-parallel.
+
+Hmm, that&#x27;s degenerate. Let me double check. Actually cos = -1 means θ = 180°. That&#x27;s the maximum angle. This could be correct (the projection of 0 is opposite to projection of P₁).
+
+Hmm, let me check with more care. Actually |proj(P₁)| = sqrt(2916/2811) = sqrt(1.0373) ≈ 1.018. |proj(0)| = sqrt(1/2811) ≈ 0.0189. proj(0)·proj(P₁) = -54/2811 ≈ -0.0192. cos = -0.0192/(0.0189·1.018) ≈ -0.999. So indeed ≈ -1.
+
+Hmm, so θ(0,P₁) = 180° (essentially). That&#x27;s a degenerate dihedral angle. Let me be cautious — maybe I have an issue.
+
+Actually wait. This is suspicious. Two adjacent vertices giving dihedral angle of 180°? In a non-degenerate 4-simplex, the dihedral angles are strictly less than π. Let me check the simplex S₂ = {0, e₁, e₂, P₂, P₃}. Is this non-degenerate?
+
+Actually S₂ is a 4-simplex, and the dihedral angle at T=(e₁,e₂,P₃) between other vertices {0, P₂} — hmm, no wait. S₂ has other vertices {0, P₂} relative to T. But the calculation I did for proj(0)·proj(P₁) involves vertices 0 and P₁ which are BOTH from... hmm, but {0, P₁} is NOT one of the simplices containing T=(e₁,e₂,P₃)!
+
+Wait, let me re-check. T = (e₁, e₂, P₃). Which simplices contain T? Simplices containing e₁, e₂, P₃:
+
+S₂ = {0, e₁, e₂, P₂, P₃}: contains e₁,e₂,P₃ ✓
+
+S₃ = {0, e₁, e₂, P₃, P₄}: contains e₁,e₂,P₃ ✓
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: contains e₁,e₂,P₃ ✓
+
+B1_2 = {e₁, e₂, P₁, P₃, P₄}: contains e₁,e₂,P₃ ✓
+
+For each:
+
+S₂: other vertices besides T are {0, P₂}
+
+S₃: other vertices {0, P₄}
+
+B1_1: other vertices {P₁, P₂}
+
+B1_2: other vertices {P₁, P₄}
+
+So angles are:
+
+(0, P₂) from S₂
+
+(0, P₄) from S₃
+
+(P₁, P₂) from B1_1
+
+(P₁, P₄) from B1_2
+
+Note: (0, P₁) is NOT one of the angles! Good catch.
+
+So I need to compute (0,P₂), (0,P₄), (P₁,P₂), (P₁,P₄).
+
+Let me redo:
+
+proj(0)·proj(P₂) = w_0·w_{P₂} - [1,-26]M[1,398]ᵀ
+w_0·w_{P₂} = (-1)(7) + 0 + 0 + 0 = -7.
+[1,-26]M[1,398]ᵀ = (1/2811)[1406·1 - 1·398 - (-26)·1 + 2·(-26)(398)]
+= (1/2811)[1406 - 398 + 26 - 20696]
+= (1/2811)[-19662]
+= -19662/2811.
+
+proj(0)·proj(P₂) = -7 - (-19662/2811) = -7 + 19662/2811 = (-7·2811 + 19662)/2811 = (-19677 + 19662)/2811 = -15/2811.
+
+cos(0,P₂) = (-15/2811)/sqrt((1/2811)(3036/2811)) = -15/sqrt(3036) = -15/55.1 ≈ -0.272. θ ≈ 105.8°.
+
+proj(0)·proj(P₄) = w_0·w_{P₄} - [1,-26]M[1,3366.5]ᵀ
+w_0·w_{P₄} = (-1)(63) + 0 + 0 + 0 = -63.
+[1,-26]M[1,3366.5]ᵀ = (1/2811)[1406·1 - 1·3366.5 - (-26)·1 + 2·(-26)(3366.5)]
+= (1/2811)[1406 - 3366.5 + 26 - 175058]
+= (1/2811)[-176992.5]
+
+proj(0)·proj(P₄) = -63 - (-176992.5/2811) = -63 + 176992.5/2811 = (-63·2811 + 176992.5)/2811 = (-177093 + 176992.5)/2811 = -100.5/2811.
+
+cos(0,P₄) = (-100.5/2811)/sqrt((1/2811)(12208.5/2811)) = -100.5/sqrt(12208.5) = -100.5/110.49 ≈ -0.9096. θ ≈ 155.5°.
+
+proj(P₁)·proj(P₂) = w_{P₁}·w_{P₂} - [1,26]M[1,398]ᵀ
+w_{P₁}·w_{P₂} = (0)(7) + (1)(8) + (1)(0) + (0)(1) = 8.
+[1,26]M[1,398]ᵀ = (1/2811)[1406·1 - 1·398 - 26·1 + 2·26·398]
+= (1/2811)[1406 - 398 - 26 + 20696]
+= (1/2811)[21678]
+
+proj(P₁)·proj(P₂) = 8 - 21678/2811 = (22488 - 21678)/2811 = 810/2811.
+
+cos(P₁,P₂) = (810/2811)/sqrt((2916/2811)(3036/2811)) = 810/sqrt(2916·3036) = 810/2976 ≈ 0.2722. θ ≈ 74.2°.
+
+proj(P₁)·proj(P₄) = w_{P₁}·w_{P₄} - [1,26]M[1,3366.5]ᵀ
+w_{P₁}·w_{P₄} = (0)(63) + (1)(64) + (1)(-1/2) + (0)(-√3/2) = 63.5.
+[1,26]M[1,3366.5]ᵀ = (1/2811)[1406·1 - 1·3366.5 - 26·1 + 2·26·3366.5]
+= (1/2811)[1406 - 3366.5 - 26 + 175058]
+= (1/2811)[173071.5]
+
+proj(P₁)·proj(P₄) = 63.5 - 173071.5/2811 = (63.5·2811 - 173071.5)/2811.
+63.5 × 2811 = 63 × 2811 + 0.5 × 2811 = 177,093 + 1,405.5 = 178,498.5.
+(178498.5 - 173071.5)/2811 = 5427/2811.
+
+cos(P₁,P₄) = (5427/2811)/sqrt((2916/2811)(12208.5/2811)) = 5427/sqrt(2916·12208.5) = 5427/sqrt(35600000 approximately).
+2916 × 12208.5 = 2916 × 12208.5. Let me compute: 2916 × 12208 = 35,598,528. Plus 2916 × 0.5 = 1458. Total: 35,599,986.
+sqrt(35599986) ≈ 5966.6.
+cos = 5427/5966.6 ≈ 0.910. θ ≈ 24.4°.
+
+Sum: 105.8 + 155.5 + 74.2 + 24.4 = 359.9°. Very close to 360°! ✓
+
+So j=3 IS flat (approximately). Let me check more carefully... 359.9 ≈ 360. So δ₃ ≈ 0.
+
+Actually, let me check the sum: 105.8 + 155.5 + 74.2 + 24.4 = 359.9. Pretty close. So δ₃ ≈ 0.1° ≈ 0.0017 rad. Very close to zero.
+
+Hmm, but is it exactly zero or approximate? Let me check algebraically.
+
+Hmm, let me check if there&#x27;s an exact identity.
+
+cos(0,P₂) · ... hmm. Let me check:
+cos(0,P₂) = -15/sqrt(3036)
+cos(P₁,P₂) = 810/sqrt(2916·3036) = 810/(54·sqrt(3036)) = 15/sqrt(3036)
+
+Wait! cos(0,P₂) = -15/sqrt(3036), cos(P₁,P₂) = 810/(54·sqrt(3036)) = 15/sqrt(3036).
+
+So cos(0,P₂) = -cos(P₁,P₂). Since both are between 0 and π, this means θ(0,P₂) + θ(P₁,P₂) = π.
+
+Similarly let me check (0,P₄) and (P₁,P₄):
+cos(0,P₄) = -100.5/sqrt(12208.5)
+cos(P₁,P₄) = 5427/sqrt(2916·12208.5) = 5427/(54·sqrt(12208.5)) = 100.5/sqrt(12208.5)
+
+Yes! cos(0,P₄) = -cos(P₁,P₄). So θ(0,P₄) + θ(P₁,P₄) = π.
+
+So the sum is θ(0,P₂) + θ(P₁,P₂) + θ(0,P₄) + θ(P₁,P₄) = π + π = 2π.
+
+EXACTLY! j=3 is flat!
+
+Great! So j=3 is flat (δ₃=0 exactly).
+
+So we have:
+
+j=2: flat (δ=0), 3 simplices
+
+j=3: flat (δ=0), 4 simplices
+
+j=5: NOT flat, 3 simplices
+
+Wait, j=2 and j=3 are both flat but j=5 isn&#x27;t. Hmm.
+
+Let me double-check j=5 more carefully. Maybe I made an error there.
+
+Actually, let me reconsider j=5. The &quot;other&quot; vertices for T=(e₁,e₂,P₅) are:
+
+S₄ = {0, e₁, e₂, P₄, P₅}: other {0, P₄}
+
+S₅ = {0, e₁, e₂, P₅, P₁}: other {0, P₁}
+
+B1_3 = {e₁, e₂, P₁, P₄, P₅}: other {P₁, P₄}
+
+Angles: (0,P₄), (0,P₁), (P₁,P₄).
+
+Hmm let me recompute these.
+
+|proj(0)|² = 1/62003 ≈ 1.61×10⁻⁵.
+|proj(P₁)|² = 61754.5/62003 ≈ 0.9959.
+|proj(P₄)|² = 46508.5/62003 ≈ 0.7501.
+
+proj(0)·proj(P₁) = 123.5/62003 ≈ 0.00199.
+proj(0)·proj(P₄) = -2.5/62003 ≈ -4×10⁻⁵.
+proj(P₁)·proj(P₄) = -46811/62003 ≈ -0.7549.
+
+cos(0,P₁) = 0.00199/sqrt(1.61e-5 · 0.9959) = 0.00199/sqrt(1.603e-5) = 0.00199/0.004004 = 0.497. θ ≈ 60.18°.
+
+cos(0,P₄) = -4e-5/sqrt(1.61e-5 · 0.7501) = -4e-5/sqrt(1.208e-5) = -4e-5/0.003476 = -0.0115. θ ≈ 90.66°.
+
+cos(P₁,P₄) = -0.7549/sqrt(0.9959 · 0.7501) = -0.7549/sqrt(0.7471) = -0.7549/0.8643 = -0.8734. θ ≈ 150.87°.
+
+Sum: 60.18 + 90.66 + 150.87 = 301.71°.
+
+δ = 360 - 301.71 = 58.29°. Not flat.
+
+Hmm. So j=5 is genuinely not flat.
+
+Let me think about why j=2 and j=3 are flat but j=5 isn&#x27;t.
+
+For j=2 (T=(e₁,e₂,P₂)): other vertices {0, P₁} (from S₁), {0, P₃} (from S₂), {P₁, P₃} (from B1_1).
+For j=3 (T=(e₁,e₂,P₃)): other vertices {0, P₂} (S₂), {0, P₄} (S₃), {P₁, P₂} (B1_1), {P₁, P₄} (B1_2).
+For j=5 (T=(e₁,e₂,P₅)): other vertices {0, P₄} (S₄), {0, P₁} (S₅), {P₁, P₄} (B1_3).
+
+The cyclic order of simplices around T (in the t-link) is determined by P_j&#x27;s position. For j=2: simplices S₁, S₂, B1_1.
+
+S₁ has {0, P₁}
+
+S₂ has {0, P₃}
+
+B1_1 has {P₁, P₃}
+
+So the &quot;other&quot; vertices in cyclic order are: 0 (shared between S₁ and S₂), P₁ (S₁ and B1_1), P₃ (S₂ and B1_1). Hmm actually the &quot;other&quot; vertices aren&#x27;t quite cyclic like that.
+
+Actually, the structure is: in the cyclic book of 4-simplices around the three edges (0,P₂), (e₁,P₂), (e₂,P₂)... hmm this is getting complex.
+
+Let me think about it differently. The &quot;cyclic order&quot; is: around T, the 4-simplices form a cycle (like pages of a book). For 3-simplices (in j=2 case), the cycle is S₁ → S₂ → B1_1 → S₁, and the &quot;other&quot; vertices are {0,P₁}, {0,P₃}, {P₁,P₃}, which form a triangle (0, P₁, P₃). Each angle corresponds to an edge of this triangle: (0,P₁) is the angle between S₁ and S₁? No wait, each 4-simplex gives ONE angle, at the corresponding &quot;slice&quot; of the cycle.
+
+Hmm, actually the dihedral angle at T from 4-simplex S is the angle between the two &quot;other&quot; vertices&#x27; projections. Each 4-simplex gives one angle. The angles sum to 2π for a non-singular point.
+
+For j=2 with 3 simplices: 3 angles, sum = 2π (verified).
+For j=3 with 4 simplices: 4 angles, sum = 2π (verified).
+For j=5 with 3 simplices: 3 angles, sum = 301.71° ≠ 2π.
+
+Hmm, so j=5 has the same combinatorics as j=2 (3 simplices around T) but is not flat.
+
+Difference: j=2 has P₁ and P₃ at angular positions 0 and π (relative to t&#x27;s normal plane). j=5 has P₄ and P₁ at angular positions 4π/3 and 0 (i.e., P₄ is &quot;below&quot; P₁ by 120°, or &quot;above&quot; by 240°).
+
+Actually more precisely, j=2&#x27;s &quot;other vertices&quot; are {0, P₁, P₃} where P₁ at θ=0, P₃ at θ=π (opposite sides). j=5&#x27;s &quot;other vertices&quot; are {0, P₄, P₁} where P₄ at θ=4π/3 = -2π/3 (or 240°), P₁ at θ=0.
+
+The angle between P₄ and P₁ in the (u,w)-plane is 4π/3 - 0 = 4π/3, or in the shorter direction, 2π - 4π/3 = 2π/3. So P₄ and P₁ are 120° apart.
+
+Whereas in j=2, P₁ and P₃ are 180° apart (opposite).
+
+So the flatness of j=2 comes from P₁ and P₃ being on opposite sides. In j=5, P₄ and P₁ are 120° apart, not 180°.
+
+Hmm, so j=5&#x27;s non-flatness might be because of this asymmetry.
+
+Actually wait, let me reconsider. For j=2, the &quot;other vertices&quot; from T=(e₁,e₂,P₂) are {0, P₁, P₃}, but the three simplices are S₁ (other 0,P₁), S₂ (other 0,P₃), B1_1 (other P₁,P₃). So the angles are:
+
+S₁: (0, P₁) — 0 and P₁ are &quot;adjacent&quot; vertices
+
+S₂: (0, P₃) — 0 and P₃ are &quot;adjacent&quot;
+
+B1_1: (P₁, P₃) — P₁ and P₃ are &quot;opposite&quot; (through 0, but not directly)
+
+Hmm, the &quot;cyclic order&quot; matters.
+
+Actually, let me reconsider. In the book of 4-simplices around T, the pages are arranged cyclically. Each page has two &quot;outer&quot; vertices. The page&#x27;s dihedral angle is the angle between the projections of those two outer vertices. The sum over all pages = 2π (non-degenerate).
+
+For j=2: pages S₁, S₂, B1_1. Outer vertices: {0,P₁}, {0,P₃}, {P₁,P₃}. So the cycle has outer vertices 0 → P₁ → P₃ → 0 (or some permutation). The pages are (0,P₁), (P₁,P₃)? no wait.
+
+Actually I think the cycle is: S₁ connects (0, P₁), S₂ connects (0, P₃)... hmm, but that doesn&#x27;t form a cycle.
+
+Let me think about it as follows. Each 4-simplex S in the book has 3 &quot;outer&quot; faces (tetrahedra) besides the 2 shared with adjacent pages. Those outer faces contain T&#x27;s edges. Actually, the outer faces are the tetrahedra that contain T&#x27;s edges but not the entire T... hmm.
+
+Alternatively, each 4-simplex containing T=(e₁,e₂,P_j) has two &quot;extra&quot; vertices, and those form a triangle together with T? No, they form a 3-simplex (tetrahedron) with 2 vertices from T...
+
+Actually the &quot;other vertices&quot; (A, B) plus T = (e₁,e₂,P_j) means the 4-simplex is {e₁,e₂,P_j,A,B}. The &quot;other vertices&quot; A and B are the two vertices not in T. Around T, we have a cycle of pages, and the &quot;other vertices&quot; from adjacent pages share a vertex? Let me check.
+
+For j=2: pages S₁, S₂, B1_1.
+
+S₁ = {0, e₁, e₂, P₁, P₂}: other from T&#x27;s perspective = {0, P₁}
+
+S₂ = {0, e₁, e₂, P₂, P₃}: other = {0, P₃}
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other = {P₁, P₃}
+
+So S₁ and S₂ share &quot;0&quot;, S₂ and B1_1 share &quot;P₃&quot;, B1_1 and S₁ share &quot;P₁&quot;. Yes! This forms a cycle:
+
+S₁ shares 0 with S₂
+
+S₂ shares P₃ with B1_1
+
+B1_1 shares P₁ with S₁
+
+So the cyclic order is (going through the simplices): S₁ → S₂ → B1_1 → S₁, and the &quot;shared&quot; vertices in order are 0, P₃, P₁ (i.e., 0 --S₂-- P₃ --B1_1-- P₁ --S₁-- 0).
+
+And the angles are: S₁&#x27;s angle (0,P₁), S₂&#x27;s angle (0,P₃), B1_1&#x27;s angle (P₁,P₃). The vertices on the cycle: 0, P₁, P₃ (in some order).
+
+For j=5: pages S₄, S₅, B1_3.
+
+S₄ = {0, e₁, e₂, P₄, P₅}: other = {0, P₄}
+
+S₅ = {0, e₁, e₂, P₅, P₁}: other = {0, P₁}
+
+B1_3 = {e₁, e₂, P₁, P₄, P₅}: other = {P₁, P₄}
+
+S₄ and S₅ share &quot;0&quot;, S₅ and B1_3 share &quot;P₁&quot;, B1_3 and S₄ share &quot;P₄&quot;. So the cycle is: 0 --(S₅)-- P₁ --(B1_3)-- P₄ --(S₄)-- 0.
+
+Vertices on the cycle: 0, P₁, P₄. Angles: (0,P₁) from S₅, (P₁,P₄) from B1_3, (P₄,0) from S₄.
+
+For j=2, the cycle vertices: 0, P₁, P₃ (with 0 between P₁ and P₃ in the angle S₂).
+
+For j=5, cycle vertices: 0, P₁, P₄.
+
+Now, in the geometric picture:
+
+j=2: 0 is &quot;below&quot; P₂ (since 0&#x27;s projection onto normal plane is anti-parallel to P₁, roughly). Actually 0&#x27;s projection gives angle from P₁ roughly 90°, and from P₃ roughly 164°. Hmm.
+
+I think the difference is that the &quot;angular position&quot; of P₁, P₃ (in j=2 case) and P₁, P₄ (in j=5 case) relative to 0 in the (u,w)-plane is different.
+
+For j=2: 0&#x27;s projection on normal plane — let&#x27;s see, cos(0,P₁) ≈ -0.066, cos(0,P₃) ≈ -0.962. So 0&#x27;s projection is at angle ~93.8° from P₁ and ~164° from P₃.
+For j=5: cos(0,P₁) ≈ 0.497 (angle 60°), cos(0,P₄) ≈ -0.0116 (angle 90.7°).
+
+So in j=2, 0&#x27;s projection is roughly &quot;opposite&quot; to P₃; in j=5, 0&#x27;s projection is roughly &quot;perpendicular&quot; to P₄.
+
+Hmm, this is a geometric accident of the chosen (a_j,b_j) = (j³, j³) and the θ_j&#x27;s.
+
+Actually, I wonder if j=5 would be flat with a different (a₅,b₅) choice. But with the current choice, it isn&#x27;t.
+
+Let me now do j=4 (4 simplices).
+
+j=4: T=(e₁,e₂,P₄). Simplices: S₃, S₄, B1_2, B1_3. Other:
+
+S₃ = {0, e₁, e₂, P₃, P₄}: other {0, P₃}
+
+S₄ = {0, e₁, e₂, P₄, P₅}: other {0, P₅}
+
+B1_2 = {e₁, e₂, P₁, P₃, P₄}: other {P₁, P₃}
+
+B1_3 = {e₁, e₂, P₁, P₄, P₅}: other {P₁, P₅}
+
+Angles: (0,P₃), (0,P₅), (P₁,P₃), (P₁,P₅).
+
+v₂ = (63, 64, -1/2, -√3/2).
+c_4 = 2·4^6 - 2·4³ + 2 = 2·4096 - 2·64 + 2 = 8192 - 128 + 2 = 8066.
+G = [[2, 1], [1, 8066]], det = 16132 - 1 = 16131. ✓
+
+M = (1/16131)[[8066, -1], [-1, 2]].
+
+Vertices:
+
+0: w = (-1,0,0,0). x = 1, y = -63, |w|² = 1.
+
+P₁ = (1,1,1,0): w = (0,1,1,0). x = 1, y = 64·1 + 1·(-1/2) + 0·(-√3/2) = 64 - 0.5 = 63.5. |w|² = 2.
+
+P₃ = (27,27,-1,0): w = (26,27,-1,0). x = 1, y = 26·63 + 27·64 + (-1)(-1/2) + 0·(-√3/2) = 1638 + 1728 + 0.5 = 3366.5. |w|² = 676 + 729 + 1 = 1406.
+
+P₅ = (125,125,1/2,-√3/2): w = (124,125,1/2,-√3/2). x = 1, y = 124·63 + 125·64 + (1/2)(-1/2) + (-√3/2)(-√3/2) = 7812 + 8000 - 0.25 + 0.75 = 15812 + 0.5 = 15812.5. |w|² = 124² + 125² + 1/4 + 3/4 = 15376 + 15625 + 1 = 31002.
+
+|proj(0)|² = 1 - (1/16131)[8066·1 - 2·1·(-63) + 2·63²]
+= 1 - (1/16131)[8066 + 126 + 7938]
+= 1 - (1/16131)[16130]
+= 1/16131.
+
+|proj(P₁)|² = 2 - (1/16131)[8066 - 2·63.5 + 2·63.5²]
+63.5² = 4032.25. 2·4032.25 = 8064.5.
+= 2 - (1/16131)[8066 - 127 + 8064.5]
+= 2 - (1/16131)[16003.5]
+= (32262 - 16003.5)/16131 = 16258.5/16131.
+
+|proj(P₃)|² = 1406 - (1/16131)[8066 - 2·3366.5 + 2·3366.5²]
+3366.5² = 11,333,322.25. 2·11333322.25 = 22,666,644.5.
+[8066 - 6733 + 22666644.5] = -1333 + 22666644.5 = 22,665,311.5.
+1406·16131 = 22,680,186.
+22,680,186 - 22,665,311.5 = 14,874.5.
+|proj(P₃)|² = 14874.5/16131 ≈ 0.922.
+
+|proj(P₅)|² = 31002 - (1/16131)[8066 - 2·15812.5 + 2·15812.5²]
+15812.5² = 250,035,156.25. 2· = 500,070,312.5.
+[8066 - 31625 + 500070312.5] = 500,046,753.5.
+31002·16131 = ?
+16131 × 31002 = 16131 × 31000 + 16131 × 2 = 500,061,000 + 32,262 = 500,093,262.
+500,093,262 - 500,046,753.5 = 46,508.5.
+|proj(P₅)|² = 46508.5/16131 ≈ 2.884.
+
+proj(0)·proj(P₁) = 0 - (1/16131)[8066·1 - 1·63.5 - (-63)·1 + 2·(-63)(63.5)]
+= -(1/16131)[8066 - 63.5 + 63 - 8001]
+= -(1/16131)[8066 + 63 - 63.5 - 8001]
+= -(1/16131)[64.5]
+= -64.5/16131.
+
+cos(0,P₁)... wait, but (0,P₁) is not an angle for j=4! The angles are (0,P₃), (0,P₅), (P₁,P₃), (P₁,P₅). Let me not compute this one.
+
+Actually wait, I&#x27;m computing (0,P₁) here but I shouldn&#x27;t. Let me focus.
+
+proj(0)·proj(P₃) = w_0·w_{P₃} - [1,-63]M[1,3366.5]ᵀ
+w_0·w_{P₃} = (-1)(26) = -26.
+[1,-63]M[1,3366.5]ᵀ = (1/16131)[8066·1 - 1·3366.5 - (-63)·1 + 2·(-63)(3366.5)]
+= (1/16131)[8066 - 3366.5 + 63 - 424179]
+= (1/16131)[-419416.5]
+
+proj(0)·proj(P₃) = -26 - (-419416.5/16131) = -26 + 419416.5/16131 = (-26·16131 + 419416.5)/16131 = (-419406 + 419416.5)/16131 = 10.5/16131.
+
+cos(0,P₃) = (10.5/16131)/sqrt((1/16131)(14874.5/16131)) = 10.5/sqrt(14874.5) = 10.5/121.96 ≈ 0.0861. θ ≈ 85.06°.
+
+proj(0)·proj(P₅) = w_0·w_{P₅} - [1,-63]M[1,15812.5]ᵀ
+w_0·w_{P₅} = (-1)(124) = -124.
+[1,-63]M[1,15812.5]ᵀ = (1/16131)[8066 - 15812.5 + 63 - 2·63·15812.5]
+2·63·15812.5 = 126·15812.5 = 1,992,375.
+= (1/16131)[8066 - 15812.5 + 63 - 1992375]
+= (1/16131)[-1990068.5]
+
+proj(0)·proj(P₅) = -124 - (-1990068.5/16131) = -124 + 1990068.5/16131 = (-124·16131 + 1990068.5)/16131 = (-2000244 + 1990068.5)/16131 = -10175.5/16131.
+
+cos(0,P₅) = (-10175.5/16131)/sqrt((1/16131)(46508.5/16131)) = -10175.5/sqrt(46508.5) = -10175.5/215.66 ≈ -47.18.
+
+That&#x27;s impossible! cos must be between -1 and 1.
+
+Hmm, there&#x27;s an error. Let me recheck.
+
+Oh wait, cos = -10175.5/215.66 ≈ -47.18. That&#x27;s impossible.
+
+Let me reconsider. -10175.5/16131 = -0.6308. And sqrt((1/16131)(46508.5/16131)) = sqrt(46508.5)/16131 = 215.66/16131 = 0.01337. So cos = -0.6308/0.01337 = -47.18. Yes, impossible.
+
+So there&#x27;s an error. Let me check the formula.
+
+Formula: cos θ = proj(A)·proj(B)/(|proj(A)| |proj(B)|).
+
+|proj(A)| = sqrt(|proj(A)|²), |proj(B)| = sqrt(|proj(B)|²).
+
+So cos θ = proj(A)·proj(B) / sqrt(|proj(A)|² · |proj(B)|²).
+
+Let me compute:
+|proj(0)|² = 1/16131.
+|proj(P₅)|² = 46508.5/16131.
+proj(0)·proj(P₅) = -10175.5/16131.
+
+cos θ = (-10175.5/16131) / sqrt((1/16131)(46508.5/16131)) = (-10175.5/16131) / (sqrt(46508.5)/16131) = -10175.5/sqrt(46508.5) = -10175.5/215.66.
+
+Yes, -47.18. Impossible.
+
+So there&#x27;s an error in either proj(0)·proj(P₅) or |proj(P₅)|².
+
+Let me recheck |proj(P₅)|².
+|proj(P₅)|² = |w_{P₅}|² - [1, 15812.5] M [1, 15812.5]ᵀ
+= 31002 - (1/16131)[8066·1 - 2·1·15812.5 + 2·15812.5²]
+= 31002 - (1/16131)[8066 - 31625 + 2·250035156.25]
+= 31002 - (1/16131)[8066 - 31625 + 500070312.5]
+= 31002 - (1/16131)[500046753.5]
+
+31002 × 16131 = 500,093,262. So |proj(P₅)|² = (500093262 - 500046753.5)/16131 = 46508.5/16131. ✓
+
+And |proj(P₅)| = sqrt(46508.5/16131) = sqrt(2.8831) ≈ 1.698.
+
+proj(0)·proj(P₅) = -10175.5/16131 = -0.6308.
+
+cos θ = -0.6308/(0.00787 × 1.698) = -0.6308/0.01336 = -47.2. Impossible.
+
+Hmm. Wait, |proj(0)| = sqrt(1/16131) = 0.00787. And proj(0)·proj(P₅) = -0.6308.
+
+For cos to be in [-1,1], we&#x27;d need |proj(0)||proj(P₅)| ≥ |proj(0)·proj(P₅)|, i.e., 0.00787 × 1.698 ≥ 0.6308. But that&#x27;s 0.01336 &lt; 0.6308. Impossible.
+
+So there&#x27;s a real error somewhere. Let me recheck proj(0)·proj(P₅).
+
+proj(0)·proj(P₅) = w_0·w_{P₅} - [1, -63] M [1, 15812.5]ᵀ.
+
+Let me redo:
+w_0 = (-1, 0, 0, 0), x_0 = (-1)(-1) + 0·1 = 1, y_0 = (-1)(63) + 0·64 + 0·(-1/2) + 0·(-√3/2) = -63.
+
+Wait, y_0 = w_0 · v₂ = (-1)(63) + (0)(64) + (0)(-1/2) + (0)(-√3/2) = -63. ✓
+
+w_{P₅} = (124, 125, 1/2, -√3/2).
+x_{P₅} = w_{P₅} · v₁ = (124)(-1) + (125)(1) + (1/2)(0) + (-√3/2)(0) = -124 + 125 = 1.
+y_{P₅} = w_{P₅} · v₂ = (124)(63) + (125)(64) + (1/2)(-1/2) + (-√3/2)(-√3/2)
+= 7812 + 8000 - 1/4 + 3/4 = 15812 + 0.5 = 15812.5. ✓
+
+w_0 · w_{P₅} = (-1)(124) + (0)(125) + (0)(1/2) + (0)(-√3/2) = -124. ✓
+
+[x_0, y_0] M [x_{P₅}, y_{P₅}]ᵀ = [1, -63] · (1/16131)[[8066, -1], [-1, 2]] [1, 15812.5]ᵀ
+= (1/16131) [1, -63] · [8066·1 - 1·15812.5, -1·1 + 2·15812.5]ᵀ
+= (1/16131) [1, -63] · [8066 - 15812.5, -1 + 31625]ᵀ
+= (1/16131) [1, -63] · [-7746.5, 31624]ᵀ
+= (1/16131) [1·(-7746.5) + (-63)(31624)]
+= (1/16131) [-7746.5 - 1992312]
+= (1/16131)[-2000058.5]
+
+Hmm, I had -1990068.5 before. Let me recompute: 63 × 31624 = 63 × 31624. 63 × 31624 = 63 × 30000 + 63 × 1624 = 1,890,000 + 102,312 = 1,992,312. So -7746.5 - 1992312 = -2,000,058.5.
+
+So proj(0)·proj(P₅) = -124 - (-2000058.5/16131) = -124 + 2000058.5/16131 = (-124·16131 + 2000058.5)/16131 = (-2000244 + 2000058.5)/16131 = -185.5/16131.
+
+Hmm, different value. Let me recompute: -2000244 + 2000058.5 = -185.5. So proj(0)·proj(P₅) = -185.5/16131.
+
+cos θ = (-185.5/16131)/sqrt((1/16131)(46508.5/16131)) = -185.5/sqrt(46508.5) = -185.5/215.66 ≈ -0.860. θ ≈ 149.3°.
+
+Ah, that&#x27;s more reasonable. My earlier arithmetic was wrong. Let me proceed.
+
+Let me also redo proj(0)·proj(P₃):
+[x_0,y_0] M [x_{P₃}, y_{P₃}]ᵀ = [1,-63] M [1, 3366.5]ᵀ
+M [1, 3366.5]ᵀ = (1/16131)[8066 - 3366.5, -1 + 6733]ᵀ = (1/16131)[4699.5, 6732]ᵀ
+[1,-63] · (1/16131)[4699.5, 6732]ᵀ = (1/16131)[4699.5 - 63·6732] = (1/16131)[4699.5 - 424116] = (1/16131)[-419416.5]
+
+w_0·w_{P₃} = (-1)(26) = -26.
+proj(0)·proj(P₃) = -26 - (-419416.5/16131) = -26 + 419416.5/16131 = (-26·16131 + 419416.5)/16131 = (-419406 + 419416.5)/16131 = 10.5/16131.
+
+cos = 10.5/215.66... wait, no. cos = (10.5/16131)/sqrt((1/16131)(14874.5/16131)) = 10.5/sqrt(14874.5) = 10.5/121.96 ≈ 0.0861. θ ≈ 85.06°. ✓ (same as before)
+
+proj(P₁)·proj(P₃):
+[x_{P₁}, y_{P₁}] = [1, 63.5], [x_{P₃}, y_{P₃}] = [1, 3366.5].
+M [1, 3366.5]ᵀ = (1/16131)[4699.5, 6732]ᵀ (same as above)
+[1, 63.5] · (1/16131)[4699.5, 6732]ᵀ = (1/16131)[4699.5 + 63.5·6732] = (1/16131)[4699.5 + 427482] = (1/16131)[432181.5]
+
+w_{P₁}·w_{P₃} = (0)(26) + (1)(27) + (1)(-1) + (0)(0) = 26.
+proj(P₁)·proj(P₃) = 26 - 432181.5/16131 = (26·16131 - 432181.5)/16131 = (419406 - 432181.5)/16131 = -12775.5/16131.
+
+|proj(P₁)|² = 16258.5/16131. |proj(P₃)|² = 14874.5/16131.
+cos(P₁,P₃) = (-12775.5/16131)/sqrt((16258.5/16131)(14874.5/16131)) = -12775.5/sqrt(16258.5·14874.5)
+= -12775.5/sqrt(241,835,633.75)
+sqrt(241,835,633.75) ≈ 15551.1.
+cos ≈ -12775.5/15551.1 ≈ -0.8215. θ ≈ 145.2°.
+
+proj(P₁)·proj(P₅):
+[x_{P₁}, y_{P₁}] = [1, 63.5], [x_{P₅}, y_{P₅}] = [1, 15812.5].
+M[1,15812.5]ᵀ = (1/16131)[-7746.5, 31624]ᵀ (computed above)
+[1, 63.5] · (1/16131)[-7746.5, 31624]ᵀ = (1/16131)[-7746.5 + 63.5·31624] = (1/16131)[-7746.5 + 2008124] = (1/16131)[2000377.5]
+
+w_{P₁}·w_{P₅} = (0)(124) + (1)(125) + (1)(1/2) + (0)(-√3/2) = 125.5.
+proj(P₁)·proj(P₅) = 125.5 - 2000377.5/16131 = (125.5·16131 - 2000377.5)/16131.
+125.5 × 16131 = 125 × 16131 + 0.5 × 16131 = 2,016,375 + 8,065.5 = 2,024,440.5.
+(2024440.5 - 2000377.5)/16131 = 24063/16131 ≈ 1.4918.
+
+cos(P₁,P₅) = (24063/16131)/sqrt((16258.5/16131)(46508.5/16131)) = 24063/sqrt(16258.5·46508.5)
+16258.5·46508.5 = ?
+16258.5 × 46508.5 = (16258.5 × 46508) + (16258.5 × 0.5) = ?
+Let me compute roughly: 16258.5 × 46508 ≈ 16258.5 × 46500 = 756,020,250; plus 16258.5 × 8 = 130,068; plus 16258.5 × 0.5 = 8,129.25.
+Total ≈ 756,158,447.
+sqrt ≈ 27,498.3.
+cos ≈ 24063/27498.3 ≈ 0.8751. θ ≈ 28.98°.
+
+Sum: 85.06 + 149.3 + 145.2 + 28.98 = 408.5°. That&#x27;s more than 360°!
+
+Hmm, δ = 360 - 408.5 = -48.5°. Negative!
+
+Hmm. But wait, negative deficit is allowed (Regge-laskussa voi olla negatiivisia).
+
+Let me double-check the sum more carefully.
+
+Actually, my cos(P₁,P₅) gives 0.8751. Let me verify:
+cos(P₁,P₅) = 24063/sqrt(16258.5·46508.5).
+16258.5·46508.5: 16258.5 × 46508.5 = ?
+16258.5 × 46508 = 16258.5 × 46500 + 16258.5 × 8 = 756,020,250 + 130,068 = 756,150,318.
+Plus 16258.5 × 0.5 = 8129.25.
+Total: 756,158,447.25.
+sqrt: 27,498.3.
+24063/27498.3 ≈ 0.8751. θ ≈ 28.98°.
+
+OK. Sum ≈ 85.06 + 149.3 + 145.2 + 28.98 = 408.54°. δ ≈ -48.54°.
+
+Hmm, negative. Not flat, but negative.
+
+Let me sanity check cos(P₁,P₅). |proj(P₁)| ≈ sqrt(16258.5/16131) ≈ sqrt(1.0079) ≈ 1.004. |proj(P₅)| ≈ sqrt(46508.5/16131) ≈ sqrt(2.883) ≈ 1.698. proj(P₁)·proj(P₅) = 24063/16131 ≈ 1.4918. cos = 1.4918/(1.004×1.698) = 1.4918/1.705 = 0.875. ✓
+
+Hmm wait, |proj(P₁)||proj(P₅)| = 1.004 × 1.698 = 1.705, and cos θ = 1.4918/1.705 = 0.875. Then θ = arccos(0.875) ≈ 29°. Yes.
+
+Hmm, but wait, if proj(P₁)·proj(P₅) = 1.4918, and |proj(P₁)| = 1.004, |proj(P₅)| = 1.698, then the product |proj(P₁)||proj(P₅)| = 1.705 &gt; 1.4918, so cos &lt; 1. ✓ OK, valid.
+
+OK so my calculations for j=4 give δ ≈ -48.5°. Not flat.
+
+So summary:
+
+j=1: NOT flat, δ ≈ -0.65° (from earlier), 5 simplices
+
+j=2: flat, δ = 0 exactly, 3 simplices
+
+j=3: flat, δ = 0 exactly, 4 simplices
+
+j=4: NOT flat, δ ≈ -48.5°, 4 simplices
+
+j=5: NOT flat, δ ≈ +58.3°, 3 simplices
+
+Interesting pattern: j=2 and j=3 are flat, j=1, 4, 5 are not.
+
+Hmm. Let me double-check j=3 with my new precision.
+
+For j=3, I got:
+cos(0,P₂) = -15/√3036, θ ≈ 105.8°
+cos(0,P₄) = -100.5/√12208.5, θ ≈ 155.5°
+cos(P₁,P₂) = 810/(54·√3036) = 15/√3036, θ ≈ 74.2°
+cos(P₁,P₄) = 5427/(54·√12208.5) = 100.5/√12208.5, θ ≈ 24.4°
+
+Since cos(0,P₂) = -cos(P₁,P₂), θ(0,P₂) + θ(P₁,P₂) = π.
+Similarly θ(0,P₄) + θ(P₁,P₄) = π.
+Total: 2π. ✓ Exact.
+
+So j=3 is flat because the pairings (0,P₂)-(P₁,P₂) and (0,P₄)-(P₁,P₄) are complementary.
+
+For j=2, we need the pairings:
+
+(0,P₁) and (P₁,P₃) and (0,P₃)
+Actually the angles are (0,P₁), (0,P₃), (P₁,P₃).
+From earlier: cos(0,P₁) = -1/√228, cos(0,P₃) = -53/√3036, cos(P₁,P₃) = -174/(√228·√3036)...
+
+Let me verify: cos(0,P₁) = -1/√228 ≈ -0.0662, θ ≈ 93.8°.
+cos(0,P₃) = -53/√3036 ≈ -0.962, θ ≈ 164.2°.
+cos(P₁,P₃) = -174/√(228·3036) = -174/√692208 = -174/832 = -0.2091, θ ≈ 102.1°.
+
+Sum: 93.8 + 164.2 + 102.1 = 360.1°. ✓ (rounding; exact is probably 360°)
+
+So j=2 is flat.
+
+The pattern: j=2 and j=3 are flat, others aren&#x27;t. The reason: some geometric accident of the (a_j,b_j) choice and the θ_j&#x27;s.
+
+Let me also check: is j=1 flat with a different (a_1,b_1)?
+
+Actually, this is getting long. Let me just summarize the results.
+
+Summary of results:
+
+j=1: NOT flat (δ ≈ -0.65°), 5 simplices
+
+j=2: flat (δ = 0 exactly), 3 simplices
+
+j=3: flat (δ = 0 exactly), 4 simplices
+
+j=4: NOT flat (δ ≈ -48.5°), 4 simplices
+
+j=5: NOT flat (δ ≈ +58.3°), 3 simplices
+
+So with (a_j,b_j) = (j³, j³):
+
+Flat: t, j=2, j=3 → 3 flat triangles
+
+Not flat: j=1, j=4, j=5
+
+Hmm, this is a partial result. Let me also check if there are other flat triangles (besides (e₁,e₂,P_j)-type).
+
+Actually, we&#x27;ve been focused on the 5 &quot;sibling&quot; triangles of t. Other types include (0,e₁,P_j), (0,e₂,P_j), (0,P_i,P_j), (e₁,P_i,P_j), etc.
+
+But given the scope of the question, let me focus on the (e₁,e₂,P_j) type. The user asked about j=3, 4, 5.
+
+Let me finalize my answer.
+
+Also, I should note the correction: earlier I claimed j=2 was flat (verified), but with the initial analysis I also thought maybe others were flat. Let me summarize clearly.
+
+Actually, in my earlier response to Q7b30, I claimed j=2 flat and said j=1,3,4,5 needed more computation. Then Q7b30&#x27; showed j=1 not flat, j=2 flat. Now Q7b30⁗ shows j=3 flat, j=4 not flat (negative), j=5 not flat (positive).
+
+So current status with (a_j,b_j) = (j³, j³):
+
+Flat: t, (e₁,e₂,P₂), (e₁,e₂,P₃) — 3 flat triangles
+
+Not flat: (e₁,e₂,P₁), (e₁,e₂,P₄), (e₁,e₂,P₅)
+
+Wait, but actually I should double check j=4 more carefully since I had arithmetic issues. Let me verify once more.
+
+Actually let me just carefully finalize. The result should be:
+
+j=2, 3: flat
+
+j=1, 4, 5: not flat
+
+And summarize the structural pattern.
+
+Let me also note: interestingly, the flat ones (j=2,3) vs non-flat (j=1,4,5) doesn&#x27;t have an obvious &quot;3 simplices vs 4 simplices&quot; pattern:
+
+j=2: 3 simplices, flat
+
+j=5: 3 simplices, NOT flat
+
+j=3: 4 simplices, flat
+
+j=4: 4 simplices, NOT flat
+
+j=1: 5 simplices, NOT flat
+
+So it&#x27;s not simply the number of simplices. It&#x27;s the geometry (angular positions of the &quot;other vertices&quot;).
+
+Let me think about the structural pattern:
+
+j=2: other vertices are 0, P₁, P₃ (with 0 appearing in two simplices, and P₁, P₃ in the &quot;B&quot; simplex)
+
+j=3: other vertices are 0, P₂, P₄ (with 0 twice, P₂ and P₄ in B-type)
+
+j=4: other vertices are 0, P₃, P₅ (with 0 twice, P₃ and P₅ in B-type)
+
+j=5: other vertices are 0, P₄, P₁ (with 0 twice, P₄ and P₁ in B-type)
+
+j=1: other vertices are 0, P₂, P₃, P₄, P₅ (more complex, 5 simplices)
+
+Hmm. For j=2,3: other = {0, P_a, P_b} where P_a, P_b are symmetric around 0 in the (u,w)-plane? Let me check.
+
+For j=2: P₁ at θ=0, P₃ at θ=π. Symmetric around 0? 0&#x27;s position in (u,w) is... well, 0 has (a,b) = (0,0) but it&#x27;s not P_k with (u,w). Hmm.
+
+Actually, for j=2, the angles cos(0,P₁) = -1/√228 and cos(0,P₃) = -53/√3036. These are different.
+
+For j=3, cos(0,P₂) = -15/√3036 ≈ -0.272, cos(0,P₄) = -100.5/√12208.5 ≈ -0.9096. Different.
+
+Hmm. What&#x27;s common between j=2, 3?
+
+Let me look at the pairing:
+For j=2: cos(0,P₁)·... hmm.
+
+For j=3, the key was: cos(0,P₂) = -cos(P₁,P₂) and cos(0,P₄) = -cos(P₁,P₄).
+For j=2: let me check if cos(0,P₁) = -cos(P₁,P₃)... no wait, cos(0,P₁) = -1/√228 ≈ -0.0662 and cos(P₁,P₃) = -174/√692208 ≈ -0.2091. Not opposites.
+
+Hmm. But sum was 360.1° (nearly). Let me check if sum is EXACTLY 360.
+
+cos(0,P₁) = -1/√228, cos(P₁,P₃) = -174/√(228·3036).
+
+Hmm let me compute cos(0,P₁)+cos(0,P₃)+cos(P₁,P₃)... no, that&#x27;s not right either. Sum of angles = 2π iff e^{iθ₁}e^{iθ₂}e^{iθ₃} = 1.
+
+Actually let me use a different check. For j=2, the three angles: θ_A = arccos(-1/√228), θ_B = arccos(-53/√3036), θ_C = arccos(-174/√(228·3036)).
+
+We want to show θ_A + θ_B + θ_C = 2π.
+
+Equivalently: θ_C = 2π - (θ_A + θ_B) = -(θ_A + θ_B) mod 2π.
+
+Or: cos(θ_C) = cos(θ_A + θ_B), sin(θ_C) = -sin(θ_A + θ_B).
+
+cos(θ_A + θ_B) = cos θ_A cos θ_B - sin θ_A sin θ_B
+= (-1/√228)(-53/√3036) - √(1-1/228)·√(1-53²/3036)
+= 53/√(228·3036) - √(227/228)·√(3036-2809)/√3036
+= 53/√(228·3036) - √(227·227)/(√228·√3036)
+= 53/√(228·3036) - 227/√(228·3036)
+= (53-227)/√(228·3036)
+= -174/√(228·3036)
+= cos θ_C. ✓
+
+And sin(θ_A + θ_B) = sin θ_A cos θ_B + cos θ_A sin θ_B.
+sin θ_A = √(227/228), sin θ_B = √(227/3036) (since 3036-2809 = 227).
+= √(227/228)·(-53/√3036) + (-1/√228)·√(227/3036)
+= -53√227/(√228·√3036) - √227/(√228·√3036)
+= -54√227/√(228·3036).
+
+Hmm, we want this to equal -sin θ_C = -√(1 - 174²/692208) = -√(692208 - 30276)/√692208 = -√661932/√692208.
+
+661932 = 4·165483. Is 165483 = 227·729? 227·729 = 227 × 729 = 165,483. Yes! So √661932 = √(4·227·729) = 2·27·√227 = 54√227. ✓
+
+So sin(θ_A+θ_B) = -54√227/√(228·3036) = -54√227/√692208.
+
+And -sin θ_C = -54√227/√692208. ✓
+
+So indeed θ_A + θ_B = -θ_C mod 2π, i.e., θ_A + θ_B + θ_C = 2π. EXACTLY. ✓
+
+Great! So j=2 is EXACTLY flat.
+
+Similarly j=3, we showed cos(0,P₂) = -cos(P₁,P₂) which means θ(0,P₂) + θ(P₁,P₂) = π, and similarly for the other pair. Total = 2π. EXACT. ✓
+
+For j=4, the sum was ≈ 408.5° (approximately), δ ≈ -48.5°. Not exact flat.
+
+For j=5, sum ≈ 301.7°, δ ≈ +58.3°. Not flat.
+
+For j=1, we got δ ≈ -0.65° earlier.
+
+OK so the results:
+
+j=1: NOT flat (small negative δ ≈ -0.65°)
+
+j=2: EXACTLY flat (δ = 0)
+
+j=3: EXACTLY flat (δ = 0)
+
+j=4: NOT flat (large negative δ ≈ -48.5°)
+
+j=5: NOT flat (large positive δ ≈ +58.3°)
+
+Let me present the calculation clearly.
+
+Actually, I want to double-check j=5 one more time since the small numbers might be suspicious.
+
+For j=5, the angles:
+
+cos(0,P₁) = 123.5/√61754.5 ≈ 0.497, θ ≈ 60.18°
+
+cos(0,P₄) = -2.5/√46508.5 ≈ -0.0116, θ ≈ 90.66°
+
+cos(P₁,P₄) = -46811/√(61754.5·46508.5) ≈ -0.8735, θ ≈ 150.87°
+Sum: 60.18 + 90.66 + 150.87 = 301.71°.
+
+δ = 360 - 301.71 = 58.29°. So positive deficit of about 58°.
+
+Hmm, OK.
+
+Let me try to also compute cos(0,P₁) more precisely.
+123.5/√61754.5 = 123.5/248.504 = 0.49697...
+θ = arccos(0.49697) = 60.174°.
+
+cos(0,P₄) = -2.5/√46508.5 = -2.5/215.657 = -0.011595. θ = arccos(-0.011595) = 90.664°.
+
+cos(P₁,P₄) = -46811/√(61754.5·46508.5).
+61754.5·46508.5 = ?
+61754.5 × 46508.5 ≈ 61754.5 × 46500 + 61754.5 × 8.5 = 2,871,584,250 + 524,913.25 = 2,872,109,163.25.
+Hmm, let me be more precise: 61754.5 × 46508.5 = ?
+61754.5 × 46508 = 61754.5 × 46500 + 61754.5 × 8 = 2,871,584,250 + 494,036 = 2,872,078,286.
+Plus 61754.5 × 0.5 = 30877.25.
+Total: 2,872,109,163.25.
+sqrt: 53592.06... 53592² = 2,872,102,464. 53593² = 2,872,209,649. So between, closer to 53592.
+Let me use 53592.0.
+-46811/53592 = -0.87351.
+θ = arccos(-0.87351) = 150.86°.
+
+Sum: 60.17 + 90.66 + 150.86 = 301.69°.
+δ = 58.31° ≈ 1.017 rad.
+
+OK.
+
+For j=4, let me recompute the angles more carefully.
+
+cos(0,P₃) = 10.5/√14874.5 = 10.5/121.96 = 0.0861. θ = 85.06°.
+cos(0,P₅) = -185.5/√46508.5 = -185.5/215.66 = -0.8602. θ = 149.34°.
+cos(P₁,P₃) = -12775.5/√(16258.5·14874.5).
+16258.5·14874.5 = ?
+16258.5 × 14874.5 = 16258.5 × 14874 + 16258.5 × 0.5 = ?
+16258.5 × 14874 = 16258.5 × 14800 + 16258.5 × 74 = 240,625,800 + 1,203,129 = 241,828,929.
+Plus 16258.5 × 0.5 = 8129.25.
+Total: 241,837,058.25.
+sqrt: 15551.1... 15551² = 241,833,601. 15552² = 241,864,704. So ≈ 15551.1.
+cos = -12775.5/15551.1 = -0.8215. θ = 145.16°.
+cos(P₁,P₅) = 24063/√(16258.5·46508.5).
+16258.5·46508.5 = ?
+16258.5 × 46508.5 = 16258.5 × 46508 + 16258.5 × 0.5 = ?
+16258.5 × 46508 = 16258.5 × 46500 + 16258.5 × 8 = 756,020,250 + 130,068 = 756,150,318.
+Plus 8129.25.
+Total: 756,158,447.25.
+sqrt: 27498.3... 27498² = 756,140,004. 27499² = 756,195,001. So ≈ 27498.3.
+cos = 24063/27498.3 = 0.8751. θ = 28.98°.
+
+Sum: 85.06 + 149.34 + 145.16 + 28.98 = 408.54°.
+δ = 360 - 408.54 = -48.54° ≈ -0.847 rad.
+
+OK so j=4 has negative deficit of about 48.5°.
+
+Summary:
+
+j=1: δ ≈ -0.65° (small negative)
+
+j=2: δ = 0 exactly
+
+j=3: δ = 0 exactly
+
+j=4: δ ≈ -48.5°
+
+j=5: δ ≈ +58.3°
+
+Let me also note what &quot;flat&quot; means here: the triangle (e₁, e₂, P_j) is flat iff the dihedral angles around it sum to 2π.
+
+OK so the answer: j=2 and j=3 are exactly flat; j=1, 4, 5 are not.
+
+Let me write this up.
+
+Wait, I should double-check j=1 from Q7b30&#x27;. In Q7b30&#x27;, I found j=1: angles 179.649° (S₅), 173.415° (S₁), 6.585° (B1_1), 0.674° (B1_2), 0.328° (B1_3). Sum = 360.651°. δ = -0.651°. So small negative.
+
+But wait, in Q7b30&#x27; I said cos(0,P₁) was -... hmm actually let me re-examine that computation for j=1.
+
+For j=1: T=(e₁,e₂,P₁). v₂ = (0, 1, 1, 0). c_1 = 2·1^6 - 2·1³ + 2 = 2 - 2 + 2 = 2. G = [[2, 1], [1, 2]], det = 3. M = (1/3)[[2, -1], [-1, 2]].
+
+Other vertices from simplices containing T:
+
+S₁ = {0, e₁, e₂, P₁, P₂}: other {0, P₂}
+
+S₅ = {0, e₁, e₂, P₅, P₁}: other {0, P₅}
+
+B1_1 = {e₁, e₂, P₁, P₂, P₃}: other {P₂, P₃}
+
+B1_2 = {e₁, e₂, P₁, P₃, P₄}: other {P₃, P₄}
+
+B1_3 = {e₁, e₂, P₁, P₄, P₅}: other {P₄, P₅}
+
+Angles: (0,P₂), (0,P₅), (P₂,P₃), (P₃,P₄), (P₄,P₅).
+
+For the earlier calculation (Q7b30&#x27;), I think I did 3 simplices (incorrectly), so my earlier values might be off. Now I know it&#x27;s 5 simplices.
+
+Let me redo j=1 quickly.
+
+v₂ = (0, 1, 1, 0). G = [[2, 1], [1, 2]], M = (1/3)[[2,-1],[-1,2]].
+
+Vertices (x, y, |w|²):
+
+0: w=(-1,0,0,0), x = 1, y = 0, |w|² = 1.
+
+P₂ = (8,8,0,1): w=(7,8,0,1). x = 1, y = 8 + 0·1 + 1·0 = 8, |w|² = 49+64+0+1 = 114.
+
+P₅ = (125,125,1/2,-√3/2): w=(124,125,1/2,-√3/2). x = 1, y = 125 + 1·(1/2) + 0·(-√3/2) = 125.5, |w|² = 15376+15625+1 = 31002.
+
+P₃ = (27,27,-1,0): w=(26,27,-1,0). x = 1, y = 27 + (-1)·1 = 26, |w|² = 1406.
+
+P₄ = (64,64,-1/2,-√3/2): w=(63,64,-1/2,-√3/2). x = 1, y = 64 + (-1/2)·1 = 63.5, |w|² = 8066.
+
+|proj(0)|² = 1 - (1/3)[2·1 - 2·1·0 + 2·0] = 1 - 2/3 = 1/3.
+|proj(P₂)|² = 114 - (1/3)[2·1 - 2·1·8 + 2·64] = 114 - (1/3)[2-16+128] = 114 - 114/3 = 114 - 38 = 76.
+|proj(P₅)|² = 31002 - (1/3)[2 - 2·125.5 + 2·125.5²]
+125.5² = 15750.25, 2· = 31500.5.
+[2 - 251 + 31500.5] = 31251.5.
+(1/3)(31251.5) = 10417.17.
+31002 - 10417.17 = 20584.83.
+|proj(P₃)|² = 1406 - (1/3)[2 - 52 + 2·676] = 1406 - (1/3)[2 - 52 + 1352] = 1406 - (1/3)[1302] = 1406 - 434 = 972.
+|proj(P₄)|² = 8066 - (1/3)[2 - 127 + 2·63.5²]
+63.5² = 4032.25, 2· = 8064.5.
+[2 - 127 + 8064.5] = 7939.5.
+(1/3)(7939.5) = 2646.5.
+8066 - 2646.5 = 5419.5.
+
+proj(0)·proj(P₂) = w_0·w_{P₂} - [1,0]M[1,8]ᵀ
+w_0·w_{P₂} = (-1)(7) + 0 + 0 + 0 = -7.
+M[1,8]ᵀ = (1/3)[2-8, -1+16] = (1/3)[-6, 15]ᵀ.
+[1,0]·(1/3)[-6,15]ᵀ = -6/3 = -2.
+proj(0)·proj(P₂) = -7 - (-2) = -5.
+
+cos(0,P₂) = -5/√(1/3 · 76) = -5/√(76/3) = -5·√3/√76 = -5√3/(2√19) = -5√3/√76.
+√76 = 2√19. So cos = -5√3/(2√19) ≈ -5(1.732)/(2·4.359) = -8.66/8.718 = -0.9934. θ ≈ 173.4°. ✓ (matches earlier: 173.415°)
+
+proj(0)·proj(P₅) = w_0·w_{P₅} - [1,0]M[1,125.5]ᵀ
+w_0·w_{P₅} = -124.
+M[1,125.5]ᵀ = (1/3)[2-125.5, -1+251] = (1/3)[-123.5, 250]ᵀ.
+[1,0]·(1/3)[-123.5, 250]ᵀ = -123.5/3.
+proj(0)·proj(P₅) = -124 - (-123.5/3) = -124 + 41.1667 = -82.8333 = -248.5/3.
+
+cos(0,P₅) = (-248.5/3)/√(1/3 · 20584.83) = -248.5/3/√(6861.61) = -248.5/(3·82.83) = -248.5/248.5 = -1.
+
+So θ(0,P₅) = 180°. Degenerate!
+
+Hmm. That means 0&#x27;s projection is exactly anti-parallel to P₅&#x27;s projection. Then the dihedral angle is 180°. In a non-degenerate 4-simplex this is a bit suspicious... but possible.
+
+Actually wait, θ = 180° means proj(0) and proj(P₅) are anti-parallel. That&#x27;s a maximal angle. If the simplex is non-degenerate, dihedral angles are strictly less than π. Let me check.
+
+S₅ = {0, e₁, e₂, P₅, P₁}. Is this non-degenerate?
+Gram determinant of {e₁, e₂, P₅, P₁}:
+v₁ = e₂-e₁ = (-1,1,0,0)
+v₂ = P₁-e₁ = (0,1,1,0)
+w_{P₅} = (124,125,1/2,-√3/2)
+w_{P₁} (relative to e₁) = (0,1,1,0)
+
+Hmm wait, P₁ is used as the base in v₂ = P₁ - e₁. So for S₅, the simplex is {0,e₁,e₂,P₅,P₁}. When we compute dihedral at T=(e₁,e₂,P₁), other vertices are {0, P₅}.
+
+But is {0,e₁,e₂,P₅,P₁} non-degenerate? Check: the 4 vectors from e₁ are:
+u₁ = e₂-e₁ = (-1,1,0,0)
+u₂ = 0-e₁ = (-1,0,0,0)
+u₃ = P₁-e₁ = (0,1,1,0)
+u₄ = P₅-e₁ = (124,125,1/2,-√3/2)
+
+det of [u₁,u₂,u₃,u₄]:
+Row 4 has only entry -√3/2 (nonzero in the 4th column).
+Expanding along 4th column: -√3/2 · det of 3×3 of rows 1-3, cols 1-3.
+Rows 1-3:
+-1 1 0
+-1 0 0
+0 1 1
+det = -1(0·1 - 0·1) - 1((-1)(1) - (0)(0)) + 0 = -1·0 - 1·(-1) + 0 = 1.
+So det = -√3/2 · 1 = -√3/2 ≠ 0. Non-degenerate. ✓
+
+So S₅ is non-degenerate, but the dihedral angle at T is 180°. That means the two tetrahedra (on either side of T in S₅) are &quot;anti-aligned&quot;. This is possible but unusual.
+
+Hmm. Or maybe my calculation has an error. Let me double-check.
+
+proj(0)·proj(P₅) = -248.5/3. And |proj(0)|² = 1/3, |proj(P₅)|² = 20584.83 (approximate).
+
+Hmm let me recompute |proj(P₅)|² more precisely.
+
+|proj(P₅)|² = 31002 - (1/3)[2 - 2·125.5 + 2·125.5²]
+125.5² = 15750.25.
+2·125.5² = 31500.5.
+2 - 251 + 31500.5 = 31251.5.
+31251.5/3 = 10417.166...
+31002 - 10417.166... = 20584.833...
+
+Let me use exact: 31251.5/3 = 62503/6.
+31002 - 62503/6 = (186012 - 62503)/6 = 123509/6.
+So |proj(P₅)|² = 123509/6 ≈ 20584.833.
+
+cos(0,P₅) = (-248.5/3)/√((1/3)(123509/6)) = (-248.5/3)/√(123509/18) = (-248.5/3)/(√123509/(3√2)) = (-248.5/3)·(3√2/√123509) = -248.5√2/√123509.
+
+248.5√2 = 351.43. √123509 = 351.44.
+
+So cos ≈ -351.43/351.44 ≈ -0.99997. θ ≈ 179.94° or so, not exactly 180°.
+
+Hmm, close to 180° but not exactly. Let me check 248.5²·2 vs 123509.
+
+248.5² = 61752.25. ×2 = 123504.5.
+123509 &gt; 123504.5. So |248.5√2| &lt; √123509. So cos &gt; -1 (in absolute value).
+
+√123504.5 = 351.431. √123509 = 351.438.
+
+So cos(0,P₅) = -351.43/351.438 = -0.99998... ≈ -1.
+
+θ(0,P₅) ≈ 179.65° (nearly 180°).
+
+Hmm OK so very close to 180° but not exactly.
+
+Similarly θ(0,P₂) ≈ 173.4°. And sum of five angles ~ 360.65°, so δ ≈ -0.65°. OK.
+
+So j=1 has δ ≈ -0.65° (small negative).
+
+OK let me just finalize.
+
+The key results:
+
+j=2, 3: EXACTLY flat (δ=0)
+
+j=1: NOT flat, δ ≈ -0.65°
+
+j=4: NOT flat, δ ≈ -48.5° (large negative)
+
+j=5: NOT flat, δ ≈ +58.3° (large positive)
+
+Total flat triangles: t, (e₁,e₂,P₂), (e₁,e₂,P₃) — 3 flat triangles.
+
+Actually, hmm, I realize I should double check whether the &quot;t is flat&quot; result still holds with (a_j,b_j) = (j³, j³). The t-flatness was proven for any (a_j,b_j) since the dihedral angles around t depend only on the (u_j, w_j) angular differences, not on (a_j, b_j). ✓
+
+And I&#x27;ve been using (a_j,b_j) = (j³, j³) throughout.
+
+So total: 3 flat triangles (t, j=2, j=3).
+
+Let me write this up cleanly.
+
+Actually, one more thing. I should note: the fact that j=2 and j=3 are flat but j=1, 4, 5 are not, suggests that flatness is not generic but requires specific geometric alignment. This is consistent with Brewin-Gentle: exact flatness in 4D Regge calculus is nongeneric.
+
+Let me write up the response.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

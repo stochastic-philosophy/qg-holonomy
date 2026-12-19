@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>004 — Comoving-koordinaatit ja geodeettinen poikkeama</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="003.html">&larr; Edellinen</a> &middot; <a href="005.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">004</span> Comoving-koordinaatit ja geodeettinen poikkeama <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>jos nyt jatetaan elastisen systeemin massa kunkin hiukkasen väliseksi aika-avaruuden dynamiikaksi eli ajateellaan että hiukkaset ovat paikoillaan mutta aika-avaruus niiden välillä venyy ja kutistuu.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#mika-toimii-kuvaus-comoving-koordinaateissa">Mikä toimii: kuvaus comoving-koordinaateissa</a></li>
+<li><a href="#mika-ei-toimi-hiukkaset-paikoillaan-aika-avaruus-venyy-niiden-valissa">Mikä ei toimi: “hiukkaset paikoillaan, aika-avaruus venyy niiden välissä”</a></li>
+<li><a href="#oikea-gr-vastine-ajatuksellesi">Oikea GR-vastine ajatuksellesi</a></li>
+<li><a href="#kvanttitasolla">Kvanttitasolla</a></li>
+<li><a href="#yhteenveto">Yhteenveto</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tämä on hyvä ajatusleikki, ja siinä on yksi toimiva uudelleenkuvaus sekä yksi kohta, joka ei toimi fysikaalisena mekanismina.</p>
+<h3 id="mika-toimii-kuvaus-comoving-koordinaateissa">Mikä toimii: kuvaus comoving-koordinaateissa</h3>
+<p>Yleisessä suhteellisuusteoriossa voidaan valita koordinaatit, joissa hiukkaset ovat likimain paikoillaan ja <strong>metrinen osa kuvaa niiden välistä etäisyyden muutosta</strong>. Esimerkiksi kosmologiassa galaksit ovat comoving-koordinaateissa “paikoillaan”, mutta skaalatekijä (a(t)) kasvaa:</p>
+<p>[
+ds^2=-c^2dt^2+a(t)^2 d\mathbf x^2 .
+]</p>
+<p>Tällöin kahden comoving-koordinaatin (\mathbf x_1,\mathbf x_2) välinen fysikaalinen etäisyys kasvaa, vaikka koordinaattietäisyys pysyy samana. Tämä on aitoa aika-avaruuden dynamiikkaa, ei pelkkä temppu, jos metriikka todella on tällainen ratkaisu Einsteinin yhtälöille.</p>
+<p>Mutta tämä on <strong>koordinaattikuvaus + taustan dynamiikka</strong>, ei sitä, että hiukkasten “väliin” syntyisi massaa. Massa/energia on jännitys-energiatensorissa (T_{\mu\nu}), ja sen kokonaisvaikutus näkyy Einsteinin yhtälöissä. Kahden hiukkasen välinen alue ei ole oma itsenäinen elastinen kappale.</p>
+<h3 id="mika-ei-toimi-hiukkaset-paikoillaan-aika-avaruus-venyy-niiden-valissa">Mikä ei toimi: “hiukkaset paikoillaan, aika-avaruus venyy niiden välissä”</h3>
+<p>Tässä on kolme ongelmaa:</p>
+<ol>
+<li>
+<p><strong>Massattomat hiukkaset eivät voi olla paikoillaan.</strong><br />
+   Fotonilla ei ole lepokehystä eikä paikkaoperaattoria samassa mielessä kuin massallisella hiukkasella. Jos hiukkanen on “paikoillaan”, se ei ole massaton fotoni. Massattoman hiukkasen maailmanviiva on nolla-maailmanviiva; se etenee aina valon nopeudella jossakin vertailukehyksessä.</p>
+</li>
+<li>
+<p><strong>“Hiukkasten välinen aika-avaruus” ei ole itsenäinen elastinen väliaine.</strong><br />
+   Yleisessä suhteellisuusteoriossa ei ole absoluuttista avaruutta, joka venyisi ja kutistuisi hiukkasten välissä kuin kumi. On metriikka, joka on koko aika-avaruuden rakenne. Sen paikallinen venymä/kutistuma näkyy <strong>tidalikenttänä</strong> eli geodeettisena poikkeamana. Lähellä oleville vapaasti putoaville hiukkasille pätee</p>
+</li>
+</ol>
+<p>[
+   \frac{D^2\xi^\mu}{d\tau^2}
+   =-R^\mu{}_{\alpha\nu\beta}u^\alpha \xi^\nu u^\beta,
+   ]</p>
+<p>missä (\xi^\mu) on hiukkasten välinen poikkeama ja (R) on Riemannin kaarevuustensori. Tämä on se oikea “venyy ja kutistuu” -ilmiö: vuorovesi, ei massa hiukkasten välissä.</p>
+<ol>
+<li><strong>Koordinaattien venyminen ei ole fysikaalista venymistä.</strong><br />
+   Voidaan aina valita koordinaatit, joissa etäisyys kasvaa tai pienenee ilman, että mikään fysikaalinen kaarevuus muuttuu. Fysikaalisia ovat esimerkiksi kellojen suhteelliset käynnit, valon kulkuaika, punasiirtymä ja geodeettinen poikkeama. Pelkkä “avaruus venyy välissä” ei riitä uudeksi massan lähteeksi.</li>
+</ol>
+<h3 id="oikea-gr-vastine-ajatuksellesi">Oikea GR-vastine ajatuksellesi</h3>
+<p>Ajatus “elastisen systeemin massa onkin hiukkasten välistä aika-avaruuden dynamiikkaa” muistuttaa lähinnä seuraavaa:</p>
+<ul>
+<li><strong>Sidotun systeemin invariantti massa</strong> sisältää myös sidosenergian ja jännitykset. Se ei ole pelkkä hiukkasten lepomassojen summa.</li>
+<li><strong>Kahden tai kolmen hiukkasen suhteellinen liike</strong> voidaan kuvata joko hiukkasten liikkeenä taustametriikassa tai comoving-koordinaateissa metriikan dynamiikkana. Nämä ovat saman tilanteen eri kuvauksia, eivät kaksi eri fysiikkaa.</li>
+<li><strong>Vuorovesi</strong> on se ilmiö, jossa aika-avaruuden kaarevuus venyttää ja kutistaa hiukkasten välistä etäisyyttä. Se syntyy koko systeemin energia-liikemäärästä, ei erikseen kunkin parin “välisestä massasta”.</li>
+<li><strong>Kokonaismassa</strong> eristetylle systeemille on asymptoottinen suure (esim. ADM- tai Bondi-massa), ei helposti määriteltävä “hiukkasten välinen massa”.</li>
+</ul>
+<h3 id="kvanttitasolla">Kvanttitasolla</h3>
+<p>Kvanttimekaniikassa tilanne on vielä vaikeampi: ei ole valmista teoriaa siitä, miten superpositiossa oleva energia kaareuttaa aika-avaruutta. Semiklassinen approksimaatio</p>
+<p>[
+G_{\mu\nu}\approx \frac{8\pi G}{c^4}\langle T_{\mu\nu}\rangle
+]</p>
+<p>ei ole täydellinen kvanttigravitaatio. Ajatus “aika-avaruus venyy hiukkasten välissä” ei siis anna valmista matemaattista työkalua kvanttimekaniikan ja relativistisen kaareutumisen yhdistämiseen; se on enemmän klassisen GR:n relationaalinen uudelleenkuvaus.</p>
+<h3 id="yhteenveto">Yhteenveto</h3>
+<p>Voit kyllä kuvata systeemiä niin, että hiukkaset ovat comoving-koordinaateissa paikoillaan ja niiden välinen metriikka muuttuu. Se on pätevä kuvaus tietyissä tapauksissa, esimerkiksi kosmologiassa. Mutta se ei tarkoita, että massa siirtyisi hiukkasten väliseen aika-avaruuteen tai että massattomat hiukkaset voisivat olla paikoillaan. Oikea fysikaalinen vastine on <strong>geodeettinen poikkeama ja vuorovesikenttä</strong>, joka syntyy koko energia-liikemäärän vaikutuksesta. “Venyminen ja kutistuminen hiukkasten välissä” on siis hyvä intuitio tidalivoimista, mutta ei itsessään uusi massan tai kvanttigravitaation mekanismi.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (5.4 kt)</summary><div class="thinking-body">We need answer Finnish. Need parse user: &quot;jos nyt jatetaan elastisen systeemin massa kunkin hiukkasen väliseksi aika-avaruuden dynamiikaksi eli ajateellaan että hiukkaset ovat paikoillaan mutta aika-avaruus niiden välillä venyy ja kutistuu.&quot; They propose reinterpret elastic system&#x27;s mass as spacetime dynamics between each particle: particles stationary but spacetime between stretches/contracts. Need answer: this is a change of description/frame? Need explain equivalence? In GR, relative distances changing can be described as particles moving in fixed spacetime or fixed coordinates and metric changing. But cannot arbitrary: metric dynamics sourced by stress-energy; need constraints; global spacetime; no absolute rest; &quot;particles at rest but space stretches between&quot; is cosmological expansion / metric deformation. For two/three particles, can use synchronous comoving coordinates where particles at fixed spatial coordinates and scale factor changes; but this is coordinate choice plus actual spacetime curvature/expansion. In vacuum? If massless particles stationary? Massless cannot be at rest in any frame. If &quot;particles fixed&quot; then their worldlines comoving; massless impossible. Also &quot;between particles&quot; spacetime doesn&#x27;t independently stretch/contract like elastic medium; GR no material medium, no absolute simultaneity, deformation between worldlines described by geodesic deviation (tidal tensor) not mass between. For finite system, relative acceleration from tidal field. Elastic analogy via Riemann curvature and geodesic deviation: separation ξ obeys D²ξ^μ/dτ² = -R^μ_{ανβ} u^α ξ^ν u^β. Stretching/contracting is tidal; mass-energy source via Einstein. Need mention if particles are stationary and spacetime between stretches, that&#x27;s coordinate gauge? In GR coordinate distances can change arbitrarily by gauge in vacuum; physical invariants are proper time, geodesic deviation, curvature. If actual stretching, it affects clocks and light travel; cannot just assign &quot;mass to interval&quot;. Need perhaps mention &quot;elastic system mass as spacetime dynamics between each particle&quot; not well-defined; energy is nonlocal in GR. Need mention Mach? Relationism? Need concise.
+
+Need answer in Finnish, address: can reinterpret elastic mass as spacetime dynamics between particles? We can say: yes as a dual/coordinate description in limited sense: pick comoving synchronous coordinates, particles at fixed labels, metric spatial part evolves; relative motion encoded in metric/scale factor. But:
+
+Not every elastic deformation is spacetime stretching; Newtonian elastic forces vs GR tidal.
+
+For actual spacetime stretching between stationary worldlines, need curvature sourced by stress-energy; if no source, vacuum curvature cannot be arbitrary? Vacuum Riemann can be nonzero (gravitational waves/weyl) but cannot support static stretch?
+
+Massless particles cannot be &quot;paikoillaan&quot;; null worldlines no rest frame. If stationary, they are not massless photons; maybe test particles with mass?
+
+&quot;Mass between each pair&quot; not localized; GR no local gravitational energy density; mass of system asymptotic or ADM.
+
+Coordinates: &quot;between&quot; depends on slicing; stretching coordinate distance could be gauge. Physical effect via proper distance measured along spacelike geodesics at given slice, but simultaneity convention; geodesic deviation for nearby free particles.
+
+If system elastic (bound), internal stresses/energy contribute; total invariant mass includes binding energy; reinterpret as tidal/curvature between constituents only if include stress-energy and boundary conditions. For isolated finite system, asymptotic mass includes all.
+
+Quantum? If go quantum, spacetime not classical elastic medium; need quantum gravity.
+
+Could mention &quot;geodesic deviation equation&quot; and &quot;Raychaudhuri&quot; for expansion/shear? Maybe enough.
+
+Answer structure: 1) what works: dual description/comoving coordinates; 2) what doesn&#x27;t: massless stationary, &quot;between&quot; not source, gauge; 3) correct GR analog: tidal tensor/geodesic deviation; 4) conclusion.
+
+Need not overdo. Desired oververbosity 5. Use Finnish. Maybe include equations. Let&#x27;s craft final in Finnish with clear tone. Need acknowledge &quot;elastisen systeemin massa&quot; maybe &quot;elastisen systeemin massa kunkin hiukkasen väliseksi aika-avaruuden dynamiikaksi&quot; is interesting but not new mechanism. Use &quot;venymä/kutistuma&quot; as tidal. Mention &quot;aika-avaruus ei ole elastinen väliaine&quot;; no &quot;between&quot; independent degrees. In GR metric is dynamical but not per pair.
+
+Need include if particles paikoillaan: In comoving coordinates, galaxies at fixed coordinates while space expands; but they are not truly stationary in absolute sense; expansion is global solution (FLRW), not arbitrary between pairs. For two particles, can choose coordinates; physical relative acceleration measured by proper distance and redshift; if spacetime flat and coordinates stretch, no physical effect. For three, relative angles? In curved spacetime, can choose foliation; triangle sum etc. Need maybe mention &quot;kolmen hiukkasen etäisyydet ja kulmat&quot; no invariant rigid triangle in curved spacetime; only operationally via light signals.
+
+Need answer likely: &quot;Tämä on mahdollista kuvauksena mutta ei uutena fysiikkana; se on koordinaattivalinta + geodesic deviation. Massa ei siirry hiukkasten väliin; massa on stress-energy tensorin ja asymptoottisen energian käsite.&quot; Include &quot;massattomat hiukkaset eivät voi olla paikoillaan&quot; important.
+
+Let&#x27;s final.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

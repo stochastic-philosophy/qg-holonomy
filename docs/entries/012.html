@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>012 — Q4: Kärkikaarevuus ei synny kolmiossa → tetraedri</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="011.html">&larr; Edellinen</a> &middot; <a href="013.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">012</span> Q4: Kärkikaarevuus ei synny kolmiossa → tetraedri <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Yritetään edistää Q4-vaihtoehtoa.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-paikalliset-kandidaatit-kolmen-kubitin-mallissa">1. Paikalliset kandidaatit kolmen kubitin mallissa</a></li>
+<li><a href="#2-mita-geometria-sanoo">2. Mitä geometria sanoo</a></li>
+<li><a href="#3-miksi-paikallinen-karkikaarevuus-ei-synny">3. Miksi paikallinen kärkikaarevuus ei synny</a></li>
+<li><a href="#4-uusi-avoin-kysymys-q4b">4. Uusi avoin kysymys Q4b</a></li>
+<li><a href="#5-seuraava-konkreettinen-askel-neljan-kubitin-tetraedri">5. Seuraava konkreettinen askel: neljän kubitin tetraedri</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein Q4:stä konkreettisen yrityksen. Tulos on osittain negatiivinen mutta hyödyllinen:</p>
+<p><strong>Kolmen kubitin kolmiossa ei ole paikallista kärkikaarevuutta. Se on rakenteellinen ongelma, ei laskuvirhe.</strong> Regge-laskussa deficit angle (\delta_i) vaatii kärjen ympärille useamman kolmion muodostaman suljetun pinnan. Yksi kolmio on pelkkä reuna, ei suljettu pinta. Siksi Q4 ei ole ratkaistavissa nykyisessä 3-kubitin mallissa, mutta voimme selvittää, miksi ja mitä tarvitaan.</p>
+<hr />
+<h2 id="1-paikalliset-kandidaatit-kolmen-kubitin-mallissa">1. Paikalliset kandidaatit kolmen kubitin mallissa</h2>
+<p>Käytän (\omega=1), (J=1/6), constraint (H|\Psi\rangle=0). Null-avaruus on 3-ulotteinen: (|a\rangle,|b\rangle,|c\rangle).</p>
+<p>Määrittelin aiemmin korrelaatioetäisyyden</p>
+<p>[
+d_{ij}=-\frac{1}{\kappa}\ln\frac{C_{ij}+3}{6},
+\qquad
+C_{ij}=\langle \vec\sigma^i!\cdot!\vec\sigma^j\rangle.
+]</p>
+<p>Kandidaatit kärkikohtaisiksi suureiksi:</p>
+<ul>
+<li>(q_i=\langle \sigma_z^i\rangle) (paikallinen spin)</li>
+<li>(H_i=\frac12\sigma_z^i) (paikallinen kellon energia)</li>
+<li>(E_i=H_i+\frac12\sum_{j\neq i}J\,C_{ij}) (puolet kytkentäenergiasta kullekin kärjelle)</li>
+</ul>
+<p>Taulukko:</p>
+<table>
+<thead>
+<tr>
+<th>tila</th>
+<th>(q_A,q_B,q_C)</th>
+<th>(H_A,H_B,H_C)</th>
+<th>(E_A,E_B,E_C)</th>
+<th>(C_{AB},C_{AC},C_{BC})</th>
+<th>etäisyydet</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>(</td>
+<td>a\rangle)</td>
+<td>((-1/3,-1/3,-1/3))</td>
+<td>((-1/6,-1/6,-1/6))</td>
+<td>((0,0,0))</td>
+<td>((1,1,1))</td>
+</tr>
+<tr>
+<td>(</td>
+<td>b\rangle)</td>
+<td>((0,0,1))</td>
+<td>((0,0,1/2))</td>
+<td>((-1/4,-1/4,1/2))</td>
+<td>((-3,0,0))</td>
+</tr>
+<tr>
+<td>(</td>
+<td>c\rangle)</td>
+<td>((2/3,2/3,-1/3))</td>
+<td>((1/3,1/3,-1/6))</td>
+<td>((1/4,1/4,-1/2))</td>
+<td>((1,-2,-2))</td>
+</tr>
+</tbody>
+</table>
+<p>missä (L=\ln(3/2)/\kappa).</p>
+<hr />
+<h2 id="2-mita-geometria-sanoo">2. Mitä geometria sanoo</h2>
+<p>Korrelaatioetäisyyksistä voidaan laskea kolmion kulmat kosinilauseella:</p>
+<p>[
+\cos\theta_i=
+\frac{d_{ij}^2+d_{ik}^2-d_{jk}^2}{2d_{ij}d_{ik}}.
+]</p>
+<ul>
+<li>(|a\rangle): tasasivuinen kolmio, (\theta_i=\pi/3) kaikille.</li>
+<li>(|c\rangle): tasakylkinen kolmio, sivu (AB=\ln(3/2)/\kappa), (AC=BC=\ln6/\kappa). Saadaan
+  [
+  \theta_C\approx 0.226\ \text{rad}\approx 13.0^\circ,
+  \qquad
+  \theta_A=\theta_B\approx 1.458\ \text{rad}\approx 83.5^\circ.
+  ]</li>
+<li>(|b\rangle): (d_{AB}=\infty), (d_{AC}=d_{BC}=\ln2/\kappa). <strong>Kolmioepäyhtälö ei toteudu:</strong> (\infty &gt; \ln2+\ln2). Kandidaattietäisyys ei ole metriikka tässä tilassa.</li>
+</ul>
+<p>Tämä on jo tärkeä havainto: <strong>Q2 (etäisyysoperaattorin valinta) on vakavampi ongelma kuin aluksi näytti.</strong> Valittu (d_{ij}) ei ole edes metriikka kaikissa constraint-tiloissa.</p>
+<hr />
+<h2 id="3-miksi-paikallinen-karkikaarevuus-ei-synny">3. Miksi paikallinen kärkikaarevuus ei synny</h2>
+<p>Yritin verrata (q_i):tä ja (E_i):tä kulmiin. Ei löydy yksikäsitteistä suhdetta:</p>
+<ul>
+<li>(|a\rangle): (q_i=-1/3) kaikille, kulmat (60^\circ).</li>
+<li>(|c\rangle): (q_C=-1/3), mutta kulma (C\approx 13^\circ); (q_A=q_B=2/3), kulmat (\approx83.5^\circ).</li>
+<li>(|b\rangle): geometria degeneroituu.</li>
+</ul>
+<p>Sama (q_i=-1/3) antaa siis eri kulman eri tilassa. (E_i):llä on sama ongelma: (|a\rangle):ssa (E_i=0) kaikille, (|c\rangle):ssa (A,B) positiivisia ja (C) negatiivinen, (|b\rangle):ssa taas eri kuvio. Yksikään yksittäisen kubitin odotusarvo ei ole relationaalinen suure, joka määräisi kärjen ympärillä olevan kulmadefektin.</p>
+<p>Lisäksi: <strong>yhdessä kolmiossa kulmien summa on aina (\pi)</strong>, koska kolmio on määritelty euklidiseksi etäisyyksistä. Siksi (\delta_i=2\pi-\sum\theta) ei ole mielekäs: tarvitaan vähintään kolme kolmiota kärjen ympärillä, jotta voidaan puhua suljetun pinnan kulmadefektistä. Kolmen kubitin kolmiossa on vain yksi silmukka, ja sen holonomia on globaali, ei kärkikohtainen.</p>
+<hr />
+<h2 id="4-uusi-avoin-kysymys-q4b">4. Uusi avoin kysymys Q4b</h2>
+<p>Paikallinen kaarevuus tarvitsee kärjen ympärille silmukan, joka koostuu useasta särmästä. Luonnollinen kvanttikandidaatti on <strong>kärjen ympäri kulkevien holonomioiden kommutaattori</strong>:</p>
+<p>[
+\delta_i \quad\leftrightarrow\quad
+\mathrm{Tr}\bigl(U_{ij}U_{jk}U_{ki}\bigr)
+\quad\text{tai}\quad
+[U_{ij},U_{ik}].
+]</p>
+<p>Reggessä (\delta_i) on skalaarinen kulma; kvanttimallissa holonomia on unitaarinen operaattori. Siksi tarvitaan jokin kuvaus unitaarisesta holonomiasta skalaariseksi kärkisuureeksi. Tämä on Q4b: <strong>mikä on se kuvaus, ja säilyykö se constraint-pinnalla?</strong></p>
+<hr />
+<h2 id="5-seuraava-konkreettinen-askel-neljan-kubitin-tetraedri">5. Seuraava konkreettinen askel: neljän kubitin tetraedri</h2>
+<p>Q4:n edistämiseksi tarvitaan vähintään neljä kubittia, jotta saadaan tetraedri: 4 kärkeä, 6 särmää, 4 kolmiota. Jokaisen kärjen ympärillä on kolme kolmiota, joten kulmadefekti on mielekäs.</p>
+<p>Malli:</p>
+<p>[
+H=\frac{\omega}{2}\sum_{i=1}^4\sigma_z^i
++J\sum_{1\le i&lt;j\le4}\vec\sigma^i!\cdot!\vec\sigma^j.
+]</p>
+<p>Kokonaisspinille (S):</p>
+<p>[
+\sum_{i&lt;j}\vec\sigma^i!\cdot!\vec\sigma^j
+=2\bigl(S(S+1)-3\bigr),
+]</p>
+<p>koska (N=4). Mahdollisia (S):n arvoja ovat (2,1,0), ja vastaavat summat ovat (6,-2,-6). Constraint (H=0) antaa siis ehdokkaat:</p>
+<ul>
+<li>(S=2): (m=-6J/\omega), joten (J/\omega=1/6) antaa (m=-1), ja (J/\omega=1/3) antaa (m=-2).</li>
+<li>(S=1): (m=2J/\omega), joten (J/\omega=1/2) antaa (m=1).</li>
+<li>(S=0): (m=6J/\omega), mutta (m=0), joten vain (J=0).</li>
+</ul>
+<p>Kiinnostavin tapaus on (J/\omega=1/2): silloin (S=1,m=1) -sektori on null-avaruus, ja se on moniulotteinen (useita (S=1)-multipleetteja). Siinä on jo degeneraatiota, jota voidaan verrata kolmen kubitin (|a\rangle,|b\rangle,|c\rangle)-tilanteeseen.</p>
+<p>Tetraedrissä voidaan sitten:</p>
+<ol>
+<li>Laskea kuusi korrelaatioetäisyyttä (d_{ij}) kullekin null-tilalle.</li>
+<li>Laskea neljä kolmiota ja niiden kulmat.</li>
+<li>Määritellä kärkikohtainen kulmadefekti (\delta_i=2\pi-\sum_{\text{kolmiot }i}\theta).</li>
+<li>Verrata (\delta_i):tä kandidaatteihin (q_i), (E_i) ja kärjen ympäri kulkevaan holonomiaan.</li>
+</ol>
+<p>Tämä on seuraava lasku, joka vie Q4:tä eteenpäin. Se on myös ensimmäinen malli, jossa paikallinen kaarevuus on ylipäätään määriteltävissä.</p>
+<p>Haluatko, että teen tetraedrilaskun seuraavaksi?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (16.9 kt)</summary><div class="thinking-body">We need answer in Finnish. Need advance Q4: vertex curvature in 3-qubit model. Need concrete calculations. We need define candidate local vertex curvature from qubit i, compare to edge lengths d_ij, see Regge-like relation. Need be careful. Let&#x27;s compute for states |a&gt;, |b&gt;, |c&gt;, maybe superposition. Need derive local quantities: &lt;σ_z^i&gt;, &lt;H_i&gt;, maybe local energy density, correlation sums, maybe &quot;deficit angle&quot; candidate as function of local spin expectation or local energy. Need compare to distances.
+
+Need parse model from previous: H = ω/2 sum σ_z + J sum σ·σ. Constraint H=0. J=ω/6 gives 3D null space with |a&gt;, |b&gt;, |c&gt; as defined. Need verify definitions and compute local expectations.
+
+Let&#x27;s set ω=1 for simplicity, J=1/6. Basis:
+|↑↑↓&gt; = (1,0,0)
+|↑↓↑&gt; = (0,1,0)
+|↓↑↑&gt; = (0,0,1)
+Wait previous |a&gt; = 1/√3(|↑↓↓&gt; + |↓↑↓&gt; + |↓↓↑&gt;) but in basis of m=-1/2? Hmm inconsistency: |a&gt; is S=3/2, m=-1/2? Let&#x27;s check: S=3/2,m=-1/2 states have two down one up: |↑↓↓&gt;, |↓↑↓&gt;, |↓↓↑&gt;. Yes basis should be those. But previous also used |a&gt; with |↑↓↓&gt; etc and |b&gt; with |↑↓↑&gt; - |↓↑↑&gt;, which are m=+1/2. Wait null space at J=ω/6? Let&#x27;s re-evaluate.
+
+Hamiltonian H = ω S_z + 3J for S=3/2, H=ω S_z -3J for S=1/2? Wait H=ω m + 3J for S=3/2; H=ω m -3J for S=1/2. For J=ω/6: H=ω(m+1/2) for S=3/2; H=ω(m-1/2) for S=1/2. Null: S=3/2 m=-1/2; S=1/2 m=+1/2. Yes m=-1/2 for S=3/2 (two down one up), m=+1/2 for S=1/2 (two up one down). So null space includes states with different S_z. Correct. Previous |a&gt; = 1/√3(|↑↓↓&gt;+|↓↑↓&gt;+|↓↓↑&gt;) = S=3/2,m=-1/2. |b&gt;, |c&gt; are S=1/2,m=+1/2 with two up one down: basis |↑↑↓&gt;, |↑↓↑&gt;, |↓↑↑&gt;. Good. So basis for all is 3 states with two down? Wait |a&gt; uses two down; |b&gt;,|c&gt; use two up. They are orthogonal by S_z. Fine. Need compute local expectations &lt;σ_z^i&gt; for each.
+
+For |a&gt;: symmetric one up two down. Each qubit P(up)=1/3, down=2/3. &lt;σ_z&gt;=1/3 - 2/3 = -1/3. All i same. &lt;H_i&gt; = ω/2 &lt;σ_z^i&gt; = -ω/6 each. Sum = -ω/2? Wait total H_i sum = ω S_z = ω m = -ω/2 for m=-1/2. Yes.
+
+For |b&gt; = 1/√2(|↑↓↑&gt; - |↓↑↑&gt;). Qubit C always up. A,B entangled singlet? Actually |↑↓&gt;-|↓↑&gt; on A,B times |↑&gt;_C. So &lt;σ_z^A&gt;=0, &lt;σ_z^B&gt;=0, &lt;σ_z^C&gt;=+1. &lt;H_i&gt;: A=0, B=0, C=ω/2. Sum=ω/2. Since S=1/2,m=+1/2, H_total=ω/2 -3J = ω/2 - ω/2=0. Good.
+
+For |c&gt; = 1/√6(2|↑↑↓&gt; - |↑↓↑&gt; - |↓↑↑&gt;). Need local &lt;σ_z&gt;. Let basis x=|↑↑↓&gt;, y=|↑↓↑&gt;, z=|↓↑↑&gt;. Coefficients (2/√6, -1/√6, -1/√6). Probabilities: 4/6, 1/6, 1/6. Qubit A up in x,y; down in z. P_A up = (4+1)/6=5/6, down=1/6 =&gt; &lt;σ_z^A&gt;=4/6=2/3. Qubit B up in x,z; down in y. P_B up=(4+1)/6=5/6 =&gt; 2/3. Qubit C up in y,z; down in x. P_C up=(1+1)/6=1/3, down=4/6 =&gt; &lt;σ_z^C&gt;= -1/3. Sum = 2/3+2/3-1/3=1. m=+1/2 gives sum σ_z=1. Good. &lt;H_i&gt;=ω/2 * values: A=ω/3, B=ω/3, C=-ω/6. Sum=ω/2. H_total=ω/2 -3J=0. Good.
+
+Distances from previous using C_ij:
+For |a&gt;: C_ij=+1 all; d = -1/κ ln((C+3)/6) = -ln(4/6)=ln(3/2)/κ all.
+For |b&gt;: C_AB=-3 =&gt; d_AB=∞; C_AC=C_BC=0 =&gt; d= -ln(3/6)=ln2/κ. Wait previous table said ( -3,0,0) yes.
+For |c&gt;: C_AB=1, C_AC=C_BC=-2 =&gt; d_AB=ln(3/2)/κ; d_AC=d_BC= -ln((1)/6)? (C+3=1 =&gt; -ln(1/6)=ln6)/κ. Wait C=-2 -&gt; (C+3)/6=1/6 -&gt; d=ln6/κ. So d_AB=ln(3/2)/κ, d_AC=d_BC=ln6/κ. Bigger.
+
+Need Q4: define vertex curvature candidate. In Regge, deficit angle at vertex related to sum of angles around vertex. In triangle, vertex angles determined by edge lengths via law of cosines. We can compute &quot;geometric deficit&quot; if triangle embeds in Euclidean plane: sum angles = π, so deficit = 2π - sum? For a single triangle not closed around vertex; in 2D triangulation, deficit at vertex = 2π - sum of incident triangle angles. For isolated triangle, maybe curvature = π - sum angles? Hmm. Need not overcomplicate. We can compute angle at vertex from d_ij using Euclidean law of cosines. Then compare to local quantum quantity. For each state, compute angles and see if candidate local quantity correlates. Need define &quot;vertex curvature&quot; from local expectations. Candidate: δ_i ∝ (⟨σ_z^i⟩ - 1/3?) or local energy ⟨H_i⟩ - average? Need see.
+
+Need compute triangle angles from d_ij for |a&gt;, |b&gt;, |c&gt;. But |b&gt; has infinite edge, degenerate. For |a&gt; equilateral: angles 60°, sum 180. For |c&gt;: sides AB=ln(3/2)/κ =0.405/κ; AC=BC=ln6/κ=1.792/κ. Isosceles with base AB small, equal long sides. Angle at C opposite AB small; angles at A,B near? Compute with sides: let a=BC=AC=L=ln6, b=AC? Standard: side opposite A is BC=L, opposite B AC=L, opposite C AB=s=ln(3/2). Angle C = arccos((L^2+L^2-s^2)/(2L^2)) = arccos(1 - s^2/(2L^2)). L=1.7918, s=0.4055. s/L=0.2263. cos C=1-0.0256=0.9744 =&gt; C≈0.226 rad=13.0°. Angles A=B=(π-C)/2≈83.5°. Sum 180. Deficit if around vertex with only one triangle: 2π - angle? Not meaningful. But local quantity maybe angle.
+
+For |b&gt; with d_AB=∞, triangle degenerate: side AB infinite, AC=BC=ln2. Angle at C? Opposite AB infinite -&gt; cos C = (L^2+L^2-∞)/(2L^2) -&gt; -∞ impossible. So no Euclidean triangle. Degenerate.
+
+Need local expectations for |a&gt;, |b&gt;, |c&gt;. Could define &quot;vertex charge&quot; q_i = ⟨σ_z^i⟩. For |a&gt;: all -1/3; |b&gt;: (0,0,1); |c&gt;: (2/3,2/3,-1/3). Need compare with angles: |a&gt; all equal. |c&gt; A,B equal 2/3, C -1/3, and angles A=B large, C small. So maybe angle at vertex decreases with q_i? A,B large angle with q=2/3; C small angle with q=-1/3. In |a&gt; q=-1/3 all but angles equal 60. Not monotonic across states. Need another candidate: local energy deviation from average? ⟨H_i⟩ = ω/2 q_i. Sum H_i = ω m. But total H=0 includes interactions. Local &quot;interaction energy&quot; maybe share of J sum: ⟨V_i⟩ = J∑{j≠i}⟨σ_i·σ_j⟩. Compute for states. For |a&gt;: each pair C=1, two pairs per vertex -&gt; sum 2, V_i=2J=ω/3. H_i=-ω/6, total local H_i+V_i=ω/6? But total H= sum H_i + sum{i&lt;j} V_{ij}; if distribute V_ij half to each vertex, local energy E_i = H_i + 1/2∑ V_ij. For |a&gt;: H_i=-ω/6, half sum V = J*1 =ω/6, E_i=0. Nice. For |b&gt;: A,B: H_i=0; C: H_C=ω/2. Correlations: C_AB=-3, C_AC=0, C_BC=0. Half sum V for A = J/2(-3+0)= -3J/2=-ω/4; E_A=-ω/4. B same. C: half sum = J/2(0+0)=0; E_C=ω/2. Sum E=0. For |c&gt;: correlations C_AB=1, C_AC=-2, C_BC=-2. J=ω/6. H_A=ω/3, H_B=ω/3, H_C=-ω/6. Half sum V for A = J/2(1-2)= -J/2=-ω/12; E_A=ω/3-ω/12=ω/4. B same. C: half sum V = J/2(-2-2)= -2J=-ω/3; E_C=-ω/6-ω/3=-ω/2. Sum=0. So local energy E_i: |a&gt; all 0; |b&gt; (-ω/4,-ω/4,ω/2); |c&gt; (ω/4,ω/4,-ω/2). Interesting sign flips. Compare angles: |c&gt; A,B large angle with positive E; C small with negative. |b&gt; degenerate. Not enough.
+
+Maybe define curvature candidate from local energy density and edge lengths via Regge: deficit angle ∝ local energy? In 2D Regge, Einstein-Hilbert action S = ∑ δ_i (area around vertex). Constraint? Could be δ_i ∝ E_i? Need not.
+
+Need present Q4 progress: we compute local candidates and see no simple relation; formulate new open question: vertex curvature not determined by single-qubit observables; need relational/three-body quantity. Perhaps define δ_i via &quot;angle defect&quot; from correlations using a quantum law of cosines. Need derive.
+
+Alternative: use correlation matrix as Gram matrix? For qubits, correlation C_ij = ⟨σ_i·σ_j⟩. Can define angle between spin vectors? For pure states, pair correlation. A vertex angle could be angle between edges in &quot;correlation geometry&quot;: at vertex i, edges to j,k; angle θ_i determined by C_ij, C_ik, C_jk via law of cosines if distances from C. But d already from C. Then angle defect. This is purely from correlations. Then compare to local spin expectation. For |a&gt;: equilateral. |c&gt;: as above. |b&gt;: degenerate. This is just Euclidean geometry from d. Vertex curvature would be δ_i = 2π - sum angles? Only one triangle. Not.
+
+Maybe define δ_i as deviation of angle sum around vertex from flat? In a single triangle, sum angles =π exactly by construction if d are Euclidean side lengths. So no curvature. Wait if d defined by C and C_ij for three qubits may not satisfy triangle inequality? For |c&gt;: sides 0.405,1.792,1.792 satisfies. |b&gt;: infinite. If triangle inequality satisfied, Euclidean triangle always flat. Curvature cannot arise from three points alone. Need at least 4 vertices/closed loop to define deficit. This is key: Q4 cannot be answered in single triangle; need tetrahedron or multiple triangles around vertex. A single triangle has no intrinsic curvature; Regge curvature requires cycle of triangles around vertex. So next step: extend to 4 qubits / tetrahedron, or at least multiple triangles sharing vertex. This is important.
+
+Need answer: Q4 attempt shows vertex curvature requires at least 4 qubits (a vertex with ≥3 incident edges forming closed surface) or a triangulated surface. In 3-qubit triangle, &quot;curvature&quot; reduces to one global holonomy; no local deficit angle. We can compute local candidates and show they don&#x27;t produce independent vertex curvatures because sum constraints. Need propose 4-qubit tetrahedron model. Compute maybe small? We can outline.
+
+Need perhaps calculate tetrahedron? Could be lengthy but possible. User asked advance Q4. We can do more: extend to 4 qubits and define vertex curvature via solid angle deficit? Need compute? Maybe we can set up and do first calculation. But desired oververbosity 5, concise but enough. We can present Q4 outcome and next concrete step. Need not solve all.
+
+Let&#x27;s craft Finnish response:
+
+State Q4: need local vertex curvature. In 3-qubit triangle impossible: one triangle has no intrinsic curvature; Regge deficit requires cycle of triangles around vertex. The holonomy is global.
+
+Still compute local candidates for three states. Table with &lt;σ_z&gt;, &lt;H_i&gt;, E_i (half-share), correlations, distances. Show no unique relation: |a&gt; all equal but q=-1/3; |c&gt; A,B q=2/3 angle large, C q=-1/3 angle small; |b&gt; degenerate. Candidate E_i flips sign between |b&gt; and |c&gt; while same? Need articulate.
+
+Candidate vertex curvature from local observables fails: single-qubit expectations are not relational; under permutation etc. Need three-body/edge quantities.
+
+A possible formal definition: &quot;quantum deficit&quot; via angle defect from correlation distances in a triangulated surface. But for triangle angle sum =π identically if Euclidean; so δ_i=0. Need tetrahedron.
+
+Propose 4-qubit tetrahedron model: H=ω/2∑σ_z + J∑{i&lt;j}σ·σ (complete graph K4). Constraint H=0. Need find null states? Could derive using total spin S. For 4 spin-1/2, S=2,1,0. Sum σ_i·σ_j = 2[S(S+1)-4*3/4]? Formula: ∑{i&lt;j} σ_i·σ_j = 2(S(S+1)-3N/4)? For N=4, sum = 2(S(S+1)-3). Check N=3: 2(S(S+1)-9/4). For S=3/2: S(S+1)=15/4 -&gt; 2(6/4)=3 yes. S=1/2: 3/4 -&gt;2(-6/4)=-3 yes. For N=4: S=2:6 -&gt;2(6-3)=6; S=1:2 -&gt;2(2-3)=-2; S=0:0 -&gt;2(-3)=-6. H=ω m + Jsum. Constraint m= -J/ω * sum. m values for N=4: S=2 m=-2,-1,0,1,2; S=1 m=-1,0,1; S=0 m=0. Need J/ω positive. For S=2 sum=6; m=-6J/ω must be within [-2,2] =&gt; J/ω≤1/3 and equal specific m. For S=1 sum=-2; m=2J/ω. For S=0 sum=-6; m=6J/ω but m=0 =&gt; J=0. So nontrivial null at J/ω =? S=2 m=-1 =&gt; J/ω=1/6; m=-2 =&gt;1/3. S=1 m=1 =&gt; J/ω=1/2; m? m=2J/ω. J=1/2 gives m=1. S=1 m? m=0 gives J=0. So J=1/6: S=2,m=-1 null. J=1/3: S=2,m=-2 null (all down). J=1/2: S=1,m=1 null. Good. Tetrahedron has multiple null states at J=1/6? S=2,m=-1 dimension? For N=4, S=2,m=-1 unique? Symmetric spin-2 multiplet, m=-1 one state. But there may be S=1? At J=1/6 S=1 m=2J/ω=1/3 not integer, no. So unique. At J=1/2 S=1,m=1; multiplicity? S=1 subspace has? For N=4, S=1 occurs? There are 3 S=1 multiplets? Dimension S=1 total =? N=4 decomposes: S=2 (5), S=1 (3*3=9?), S=0 (2). Actually 2 S=1? Let&#x27;s check: 2^4=16=5+3*? 5+9+2=16, so three S=1 multiplets. m=1 dimension 3. So 3D null at J=1/2. Could use.
+
+But maybe need not compute full tetrahedron. Say next step: write K4 constraint and compute vertex deficit from 6 edge distances and 4 triangles. That&#x27;s concrete.
+
+Need mention 3-qubit triangle has no local curvature; Q4 answer: local vertex curvature cannot be defined in current model; need tetrahedron. This is progress.
+
+Need include formulas for local candidates table. Let&#x27;s prepare table:
+State | q_A,q_B,q_C = &lt;σ_z&gt; | H_i/ω | E_i/ω (half share) | C pairs | d pairs.
+|a&gt;: (-1/3,-1/3,-1/3); H=(-1/6,-1/6,-1/6); E=(0,0,0); C=(1,1,1); d=(L,L,L) L=ln(3/2)/κ.
+|b&gt;: (0,0,1); H=(0,0,1/2); E=(-1/4,-1/4,1/2); C_AB=-3,C_AC=C_BC=0; d_AB=∞, d_AC=d_BC=ln2/κ.
+|c&gt;: (2/3,2/3,-1/3); H=(1/3,1/3,-1/6); E=(1/4,1/4,-1/2); C=(1,-2,-2); d_AB=ln(3/2)/κ, d_AC=d_BC=ln6/κ.
+
+Angles for |c&gt; from Euclidean side lengths: θ_C≈0.226 rad, θ_A=θ_B≈1.458 rad. |a&gt;: π/3 all. |b&gt;: degenerate.
+
+Need note E_i = H_i + (1/2)∑_{j≠i} J C_ij. Sum E_i=0 due constraint.
+
+No simple δ_i ∝ q_i or E_i: |a&gt; q=-1/3 all, angle 60; |c&gt; C q=-1/3 but angle 13; A/B q=2/3 angle 83.5. So same q gives different angle depending on context (a vs c C). E_i also context-dependent; |a&gt; E=0 all but angle 60; |c&gt; E positive gives large angle, negative small. But |b&gt; has E positive at C and degenerate. Need more.
+
+Also note if define δ_i=2π - sum incident angles, with one triangle sum angle at vertex? Actually incident angle at vertex for one triangle is θ_i; δ_i=2π-θ_i; not meaningful and not zero. But in a closed surface need sum over triangles. A single triangle has boundary, no intrinsic curvature. Emphasize.
+
+Need mention quantum angle could be defined from d via law of cosines; but d derived from C. For |c&gt; we did. Since triangle is Euclidean by construction, angle sum π identically; no curvature. The only nontrivial thing is holonomy from dynamics, not geometry from distances.
+
+Need answer in Finnish. Use &quot;Q4&quot; references. Provide next step. Maybe include &quot;jos haluat, seuraavaksi lasken K4-tetraedrin...&quot; But user asked to advance; we can present and ask.
+
+Need maybe say &quot;Q4 ei ole ratkaistavissa kolmen kubitin mallissa&quot; is important. But we did advance by showing why and what needed. Provide &quot;uusi avoin kysymys Q4b: mikä on kärkikohtainen kaarevuusoperaattori?&quot;.
+
+Let&#x27;s formulate final with sections.
+
+Need be careful with &quot;E_i&quot; distribution: interaction term V_ij=J σ_i·σ_j. Half-share E_i=H_i + 1/2∑ V_ij. Good.
+
+Need state &quot;ω=1&quot; in table.
+
+Need mention constraint H=0 with J=1/6 for |a,b,c&gt;. Good.
+
+Need maybe compute angles formula:
+For side lengths d_ij, angle at vertex i:
+cos θ_i = (d_ij^2+d_ik^2-d_jk^2)/(2 d_ij d_ik).
+For |c&gt;: d_AB=s=ln(3/2)/κ, d_AC=d_BC=L=ln6/κ. At C opposite AB:
+cos θ_C = (L^2+L^2-s^2)/(2L^2)=1 - s^2/(2L^2). With s=0.4055,L=1.7918 -&gt; cos=0.9744 θ=0.226 rad. A/B=(π-θ_C)/2=1.458 rad. Good.
+For |a&gt;: equilateral θ=π/3.
+For |b&gt;: infinite side -&gt; no Euclidean triangle. Could use degenerate limit: angle at C? If AB→∞, AC=BC=L, impossible. Triangle inequality fails: AB &gt; AC+BC. Wait infinite &gt; finite. So d is not a metric for |b&gt;. Important! The correlation distance with d=∞ violates triangle inequality with finite other sides. So candidate distance fails metric axiom in |b&gt;. This is another Q. Actually for |b&gt;, d_AB=∞, d_AC=d_BC=ln2 finite, triangle inequality ∞ ≤ finite+finite false. So d is not a metric. This is a strong finding. Need mention: candidate distance not metric on constraint space; |b&gt; gives infinite edge while other two finite, violating triangle inequality. Thus Q2 is more severe. But Q4: no geometry. Good.
+
+Need mention &quot;d_ij=-1/κ ln((C+3)/6)&quot; for C=-3 gives ∞. Could choose different mapping to avoid ∞; but still arbitrary. This reinforces Q2.
+
+Need conclude: Q4 progress = local curvature requires triangulated closed surface; current 3-qubit model lacks it; candidate local observables not sufficient; next step K4. Maybe propose exact K4 constraint details. Need maybe calculate K4 null at J/ω=1/2 has 3D, etc. We can outline. That is enough.
+
+Need final in Finnish, with math. Desired oververbosity 5, so moderate. Use bullet/table.
+
+Let&#x27;s draft final:
+
+&quot;Tein Q4:n konkreettisen yrityksen. Tulos: kolmen kubitin kolmiossa ei ole paikallista kärkikaarevuutta; se on rakenteellinen, ei laskuvirhe.&quot;
+
+Then sections.
+
+Need maybe say &quot;Reggessä δ_i vaatii vähintään kolme kolmiota kärjen ympärillä&quot; - for closed 2D surface, at least? A vertex in triangulated closed surface has at least 3 triangles. For tetrahedron each vertex has 3 triangles. Good.
+
+Need include local candidate table.
+
+Need mention &quot;q_i ei ole relationaalinen; se on yksittäisen kubitin odotusarvo, joka riippuu valitusta tilasta ja koko systeemistä.&quot;
+
+Need &quot;E_i&quot; sum zero but not local curvature.
+
+Need &quot;Uusi avoin kysymys Q4b: Onko kärkikaarevuus kolmen (tai useamman) särmän funktio, esim. holonomioiden kommutaattori kärjen ympäri? Regge δ_i on skalaari; kvanttimallissa luonnollinen kandidaatti on kärjen ympäri kulkevien holonomioiden kommutaattori [U_ij,U_ik] tai niiden jälki.&quot; This is a good new question.
+
+Need maybe mention &quot;holonomia kärjen ympäri&quot; in discrete gauge theory: curvature at vertex is product of link holonomies around plaquette. In our triangle, only one loop, no local plaquette. Need tetrahedron faces.
+
+Need answer &quot;Yritetään edistää Q4-vaihtoehtoa.&quot; So final should be direct.
+
+Let&#x27;s produce.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

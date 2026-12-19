@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>013 — Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="012.html">&larr; Edellinen</a> &middot; <a href="014.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">013</span> Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään tetraedrilasku seuraavaksi.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-neljan-kubitin-malli">1. Neljän kubitin malli</a></li>
+<li><a href="#2-korrelaatioetaisyys">2. Korrelaatioetäisyys</a><ul>
+<li><a href="#symmetriset-s2-tilat">Symmetriset (S=2)-tilat</a></li>
+<li><a href="#s1-tila-symmetrinen-valinta">(S=1)-tila, symmetrinen valinta</a></li>
+</ul>
+</li>
+<li><a href="#3-yleinen-s1-tila-etaisyys-ei-ole-metriikka">3. Yleinen (S=1)-tila: etäisyys ei ole metriikka</a></li>
+<li><a href="#4-mita-q4sta-jai-kateen">4. Mitä Q4:stä jäi käteen</a></li>
+<li><a href="#5-uudet-avoimet-kysymykset">5. Uudet avoimet kysymykset</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein tetraedrilaskun. Tulos on osittain positiivinen: <strong>tetraedri saadaan muodostettua tietyille constraint-tiloille, ja kärkikohtainen deficit angle on laskettavissa.</strong> Mutta se paljastaa myös kaksi uutta ongelmaa: kandidaattietäisyys ei ole metriikka kaikille tiloille, ja deficit angle ei erota eri tiloja, vaikka paikalliset odotusarvot eroavat.</p>
+<hr />
+<h2 id="1-neljan-kubitin-malli">1. Neljän kubitin malli</h2>
+<p>[
+H=\frac{\omega}{2}\sum_{i=1}^4\sigma_z^i
++J\sum_{1\le i&lt;j\le4}\vec\sigma^i!\cdot!\vec\sigma^j.
+]</p>
+<p>Kokonaisspinille (S):</p>
+<p>[
+\sum_{i&lt;j}\vec\sigma^i!\cdot!\vec\sigma^j=2\bigl(S(S+1)-3\bigr),
+]</p>
+<p>joten (S=2,1,0) antavat vastaavasti (6,-2,-6). Lisäksi (\frac{\omega}{2}\sum\sigma_z^i=\omega S_z). Constraint (H|\Psi\rangle=0) antaa positiivisille (J/\omega):</p>
+<p>[
+\frac{J}{\omega}=\frac16,\ \frac13\quad(S=2),
+\qquad
+\frac{J}{\omega}=\frac12\quad(S=1).
+]</p>
+<p>Null-avaruudet:</p>
+<ul>
+<li>(J/\omega=1/6): (S=2,m=-1), 1-ulotteinen. Symmetrinen yhden ylöspin-tila:
+  [
+  |D_1^4\rangle=\frac12\sum_i |\uparrow_i\rangle.
+  ]</li>
+<li>(J/\omega=1/3): (S=2,m=-2), 1-ulotteinen: (|\downarrow\downarrow\downarrow\downarrow\rangle).</li>
+<li>(J/\omega=1/2): (S=1,m=1), 3-ulotteinen. Yhden alaspin-tilan kanta (|k\rangle) (alaspin kärjessä (k)) ja kertoimet (a_k) ehdoilla
+  [
+  \sum_k a_k=0,\qquad \sum_k |a_k|^2=1.
+  ]</li>
+</ul>
+<hr />
+<h2 id="2-korrelaatioetaisyys">2. Korrelaatioetäisyys</h2>
+<p>Käytin edelleen</p>
+<p>[
+C_{ij}=\langle\vec\sigma^i!\cdot!\vec\sigma^j\rangle,
+\qquad
+d_{ij}=-\frac1\kappa\ln\frac{C_{ij}+3}{6}.
+]</p>
+<p>Asetan (\kappa=1).</p>
+<h3 id="symmetriset-s2-tilat">Symmetriset (S=2)-tilat</h3>
+<p>Kaikille pareille (C_{ij}=+1), joten</p>
+<p>[
+d_{ij}=L=\ln\frac32\approx0.4055
+]</p>
+<p>kaikille kuudelle särmälle. Tetraedri on <strong>säännöllinen</strong>. Jokaisen kolmion kulmat ovat (60^\circ), joten kärjessä (i):</p>
+<p>[
+\sum_{\text{3 kolmiota}}\theta_i=3\cdot60^\circ=180^\circ=\pi,
+]</p>
+<p>[
+\delta_i=2\pi-\pi=\pi.
+]</p>
+<p>Sama tulos sekä tilalle (J/\omega=1/6) että (J/\omega=1/3). Paikalliset odotusarvot kuitenkin eroavat:</p>
+<p>[
+\langle\sigma_z^i\rangle=
+\begin{cases}
+-\frac12,&amp;J/\omega=1/6,\
+-1,&amp;J/\omega=1/3.
+\end{cases}
+]</p>
+<p><strong>Havainto:</strong> sama deficit (\delta_i=\pi) kahdella eri paikallisella spin-odotusarvolla. Pelkkä (q_i=\langle\sigma_z^i\rangle) ei siis määrää kärkikaarevuutta.</p>
+<h3 id="s1-tila-symmetrinen-valinta">(S=1)-tila, symmetrinen valinta</h3>
+<p>Valitaan</p>
+<p>[
+a=\left(\frac12,\frac12,-\frac12,-\frac12\right),
+]</p>
+<p>eli</p>
+<p>[
+|\psi\rangle=\frac12\bigl(|1\rangle+|2\rangle-|3\rangle-|4\rangle\bigr).
+]</p>
+<p>Yleinen kaava yhden alaspin-tilan kertoimille on</p>
+<p>[
+C_{ij}=1-2|a_i|^2-2|a_j|^2+4\,\mathrm{Re}(a_i^*a_j).
+]</p>
+<p>Tälle tilalle:</p>
+<p>[
+C_{12}=C_{34}=1,\qquad
+C_{13}=C_{14}=C_{23}=C_{24}=-1.
+]</p>
+<p>Etäisyydet:</p>
+<p>[
+d_{12}=d_{34}=L=\ln\frac32,
+\qquad
+d_{13}=d_{14}=d_{23}=d_{24}=N=\ln3.
+]</p>
+<p>Tämä on <strong>dispenoidi</strong>: kaksi vastakkaista lyhyttä särmää (L) ja neljä pitkää särmää (N). Kolmio on tasakylkinen, sivut (N,N,L). Pieni kulma (vastapäätä lyhyttä särmää (L)):</p>
+<p>[
+\cos\theta_s=1-\frac{L^2}{2N^2},
+\qquad
+\theta_s\approx0.370\ \text{rad}\approx21.2^\circ.
+]</p>
+<p>Suuret kulmat:</p>
+<p>[
+\theta_l=\frac{\pi-\theta_s}{2}\approx1.386\ \text{rad}\approx79.4^\circ.
+]</p>
+<p>Jokaisessa kärjessä on kaksi suurta ja yksi pieni kulma:</p>
+<p>[
+\sum\theta_i=2\theta_l+\theta_s=\pi,
+\qquad
+\delta_i=\pi.
+]</p>
+<p>Taas sama deficit (\pi). Paikallinen spin:</p>
+<p>[
+\langle\sigma_z^i\rangle=1-2|a_i|^2=\frac12
+]</p>
+<p>kaikille (i).</p>
+<p><strong>Havainto:</strong> säännöllinen tetraedri ((q=-1/2) tai (-1)) ja dispenoidi ((q=+1/2)) antavat saman deficitin (\pi). Deficit ei siis erota geometrioita tässä mallissa.</p>
+<hr />
+<h2 id="3-yleinen-s1-tila-etaisyys-ei-ole-metriikka">3. Yleinen (S=1)-tila: etäisyys ei ole metriikka</h2>
+<p>Otetaan epäsymmetrinen mutta reaalinen tila</p>
+<p>[
+a=\frac{1}{\sqrt{18}}(3,1,-2,-2).
+]</p>
+<p>Sille</p>
+<p>[
+C_{12}=\frac59,\quad
+C_{34}=1,\quad
+C_{13}=C_{14}=-\frac{16}{9},\quad
+C_{23}=C_{24}=0.
+]</p>
+<p>Etäisyydet:</p>
+<p>[
+d_{12}=\ln\frac{27}{16}\approx0.523,\quad
+d_{34}=\ln\frac32\approx0.405,
+]</p>
+<p>[
+d_{13}=d_{14}=\ln\frac{54}{11}\approx1.591,\quad
+d_{23}=d_{24}=\ln2\approx0.693.
+]</p>
+<p>Kolmiolle (123):</p>
+<p>[
+d_{12}+d_{23}=0.523+0.693=1.216&lt;d_{13}=1.591.
+]</p>
+<p><strong>Kolmioepäyhtälö ei toteudu.</strong> Kandidaattietäisyys (d_{ij}) ei siis ole metriikka kaikissa constraint-tiloissa. Tämä on vakava ongelma Q2:lle: etäisyysfunktion valinta ei ole vain mielivaltainen vaan voi johtaa epämetriseen rakenteeseen.</p>
+<hr />
+<h2 id="4-mita-q4sta-jai-kateen">4. Mitä Q4:stä jäi käteen</h2>
+<ol>
+<li><strong>Kärkikohtainen deficit angle on määriteltävissä tetraedrissa</strong>, toisin kuin kolmiossa.</li>
+<li><strong>Säännölliselle ja dispenoidille tetraedrille (\delta_i=\pi) kaikissa kärjissä.</strong> Deficit ei erota näitä tiloja.</li>
+<li><strong>Paikalliset kandidaatit (q_i=\langle\sigma_z^i\rangle) ja (H_i=\frac{\omega}{2}q_i) eivät määrää deficitiä:</strong> sama (\delta_i=\pi) saadaan (q_i=-1,-1/2,+1/2).</li>
+<li><strong>Yleiselle (S=1)-tilalle kandidaattietäisyys ei ole metriikka.</strong> Siksi tetraedriä ei voi aina edes muodostaa.</li>
+<li><strong>Holonomiaa kärjen ympäri ei vielä laskettu.</strong> Se on seuraava konkreettinen askel: kärjen (i) ympäri kiertää vastakkaisen kolmion (esim. (234)) silmukka, ja holonomia on (U_{23}U_{34}U_{42}) projisoituna constraint-pinnalle.</li>
+</ol>
+<hr />
+<h2 id="5-uudet-avoimet-kysymykset">5. Uudet avoimet kysymykset</h2>
+<p><strong>(Q4c) Onko deficit angle aina (\pi) tetraedrille, jonka etäisyydet tulevat korrelaatioista?</strong><br />
+Ainakin kahdelle eri geometrialle se oli (\pi). Jos tämä on yleinen, se tarkoittaa, että kandidaattietäisyys pakottaa tetraedrin "litteäksi" Regge-mielessä eikä tuota ei-triviaalia kärkikaarevuutta. Pitää testata useammalla (S=1)-tilalla, joilla kolmioepäyhtälö toteutuu.</p>
+<p><strong>(Q4d) Mikä on oikea etäisyys, joka on metriikka kaikille fysikaalisille tiloille?</strong><br />
+Korrelaatiopohjainen (d_{ij}) ei sitä ole. Kandidaatteja: kellojen lukemien ero, kuljetusaika, constraint-pinnan etäisyys. Tämä on Q2:n terävämpi muoto.</p>
+<p><strong>(Q4e) Miten holonomia kärjen ympäri lasketaan ja redusoituuko se (\delta_i):hin?</strong><br />
+Tarvitaan projisoitu holonomia (PU_{23}U_{34}U_{42}P) ja kuvaus unitaarisesta operaattorista skalaariseksi kulmaksi. Tämä on Q4b:n konkreettinen muoto tetraedrille.</p>
+<hr />
+<p>Jos haluat, seuraavaksi voi laskea <strong>holonomian kärjen ympäri</strong> dispenoidille (a=(1/2,1/2,-1/2,-1/2)) ja katsoa, onko sen vaihe yhteydessä (\delta_i=\pi):hin. Se on seuraava luonteva askel Q4:ssä.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (21.1 kt)</summary><div class="thinking-body">We need answer in Finnish. Need do tetrahedron calculation. Need be accurate. Need compute model 4 qubits Hamiltonian H = ω/2 sum σz + J sum_{i&lt;j} σ·σ. Constraint H|Ψ&gt;=0. Need identify null space. Use total spin decomposition. Need compute for relevant J/ω. Need compute correlation distances for null states, triangle angles, deficit angles, compare local candidates and holonomy. Need be careful.
+
+Let&#x27;s derive.
+
+For N=4 spin-1/2, total S can be 2,1,0. Relation:
+sum_{i&lt;j} σ_i·σ_j = 2(S(S+1) - N3/4?) Let&#x27;s derive. σ=2s. σ_i·σ_j=4 s_i·s_j. Sum s_i·s_j = 1/2(S^2 - sum s_i^2) =1/2(S(S+1)-N3/4). Multiply 4: sum σ_i·σ_j = 2(S(S+1)-3) for N=4. Yes:
+S=2: S(S+1)=6 -&gt; 2(3)=6.
+S=1: 2 -&gt;2(-1)=-2.
+S=0:0 -&gt;2(-3)=-6.
+
+Hamiltonian H = ω S_z + J * 2(S(S+1)-3). Since ω/2 sum σz = ω S_z (because sum σz/2 = S_z). Good.
+
+Constraint H=0: ω m + J*2(S(S+1)-3)=0.
+
+For each S:
+S=2: term 6J, m ∈ {-2,-1,0,1,2}; J/ω = -m/6. So positive J ratios: m=-1 -&gt; J/ω=1/6; m=-2 -&gt;1/3. m=0 -&gt; J=0.
+S=1: term -2J, m ∈{-1,0,1}; ω m -2J=0 -&gt; J/ω = m/2. Positive: m=1 -&gt;1/2; m=0 -&gt; J=0; m=-1 -&gt; -1/2.
+S=0: term -6J, m=0 -&gt; J=0.
+
+Thus for J&gt;0 interesting ratios: 1/6,1/3 (S=2 m=-1,-2), 1/2 (S=1 m=1). Need null space multiplicity. For N=4, multiplicities of total spin irreps: S=2 appears once (dim 5); S=1 appears 3 times (3 copies dim3 each? Actually decomposition of (1/2)^⊗4 = 5 ⊕ 3⊕3⊕3 ⊕ 1⊕1? Let&#x27;s check dimensions: 16 =5 +3*3 +2*1 =5+9+2=16. So S=1 multiplicity 3, S=0 multiplicity 2. Yes.
+
+At J/ω=1/6: S=2,m=-1 sector, multiplicity 1. Null space 1-dimensional (within S=2 m=-1). State is symmetric Dicke state with one up? m=-1 means total S_z=-1: with 4 spins, N_up = (m + N/2?) S_z = (n_up - n_down)/2 = n_up -2. So m=-1 =&gt; n_up=1. So state is symmetric single-up Dicke |D_1^4&gt; = (1/2) sum_i |↑ at i, rest ↓&gt;. 1-dim.
+
+At J/ω=1/3: S=2,m=-2 -&gt; n_up=0, all down |↓↓↓↓&gt;. 1-dim.
+
+At J/ω=1/2: S=1,m=1 -&gt; n_up = m+2 =3. S=1 multiplicity 3; m=1 subspace dimension? Each S=1 copy has m=1 one state, so 3-dimensional null space. Need choose basis. Could compute correlations. Since S=1,m=1 and N=4 with 3 up 1 down. The subspace of total spin S=1, M=1 within 3-up-1-down configurations dimension 3 (since total 4 choose 1 down =4, minus S=2 symmetric one =3). Need basis. We can compute correlation matrices for states in this 3-dim null space. But to compute geometry maybe choose basis states. Need account degeneracy: again Q1.
+
+Need tetrahedron triangles: four vertices; six edges d_ij from C_ij. Need each triangle (choose 3 vertices) angles. Deficit at vertex i: sum of angles at i over the 3 triangular faces incident to i; δ_i = 2π - sum angles. Need sign? For tetrahedron in 3D embedded, each face Euclidean triangle sum π, total angles at each vertex maybe? For regular tetrahedron face angles all 60°, three faces incident at vertex -&gt; sum 180°=π, deficit 2π-π=π. That&#x27;s large. Wait Regge deficit angle at vertex = 2π - sum face angles around vertex. For regular tetrahedron, sum = 3*60=180°=π, deficit = π. Yes.
+
+But our &quot;edge lengths&quot; from correlations may not form a tetrahedron embedded in Euclidean 3D? Need check. Could be degenerate. Need compute.
+
+We need answer in Finnish. Need perhaps say this is toy model. Need compute for null states.
+
+Let&#x27;s compute correlations C_ij = &lt;σ_i·σ_j&gt; for states.
+
+General formula for spin-1/2 permutation operator: σ_i·σ_j = 2 P_ij -1? Check: For two qubits, P_ij = (1+σ·σ)/2? Actually swap operator P = (1 + σ·σ)/2. Eigenvalues: triplet symmetric P=+1, σ·σ=+1 -&gt; (1+1)/2=1. singlet antisym P=-1, σ·σ=-3 -&gt; (1-3)/2=-1. Yes P=(1+σ·σ)/2. So C_ij = 2 &lt;P_ij&gt; -1. Good.
+
+For symmetric states (S=2) all pairs have C=1? For fully symmetric spin state, each pair is in triplet? Since total symmetric under permutations, pair must be symmetric triplet, yes C_ij=1 for all pairs. Wait for S=2,m=-1 single-up Dicke? Fully symmetric, yes each pair reduced state symmetric? Actually pair can be triplet? For symmetric total state, swapping any pair leaves state invariant; P_ij=+1, so C=1. Yes. Then d_ij = -1/κ ln((1+3)/6)= -ln(4/6)/κ = ln(3/2)/κ = L all six edges. Regular tetrahedron with all edges L. Face triangles equilateral, angles 60°. At each vertex three faces, sum 3*60=180°=π, deficit δ_i = 2π-π=π. All same. Local q_i? For m=-1 single-up symmetric: &lt;σ_z^i&gt; =? S_z total -1, n_up=1, probability up at any site =1/4. σz expectation = P_up - P_down = 1/4 -3/4 = -1/2. So q_i=-1/2 all. H_i=ω/2 q_i=-ω/4? Wait H_i=ω/2 σz^i. Expect = ω/2 * (-1/2)= -ω/4. E_i maybe. For all down m=-2: q_i=-1 all, C=1 all, same geometry regular tetrahedron! H_i=-ω/2. So same deficit despite different q_i. That already shows local q not determining deficit. But wait at J/ω=1/3 state all down, C=1 all, same regular tetrahedron. So q differs. Good.
+
+At J/ω=1/6 single-up symmetric: q=-1/2 all. At J/ω=1/3 all-down q=-1 all. Both C=1. Same geometry. So local q not.
+
+Now J/ω=1/2: S=1,m=1, 3-up 1-down subspace. Need choose a basis of S=1 states. Since total S=1, M=1. Need states with one down at site k? Or one down position. Let |k&gt; = state with down at k, up elsewhere (k=1..4). Symmetric combination is S=2,m=1 (not in null at J=1/2 because S=2 m=1 would H=ω +6J ≠0 for positive? Actually m=1, S=2 H=ω+6J). The S=1 subspace is orthogonal to symmetric sum. Dimension 3. A basis can be differences |k&gt; - |l&gt;. Need compute correlations.
+
+We can pick a specific state to compute geometry. But null space degenerate; Q1. We can compute for a convenient basis state, e.g. |ψ&gt; = (|1&gt; - |2&gt;)/√2? Is that pure S=1? Need check any vector orthogonal to symmetric vector in span{|k&gt;} is S=1? For N=4, the one-down subspace (3 up) decomposes S=2 (symmetric, 1) ⊕ S=1 (3). Yes any orthogonal vector is S=1. So |ψ_12&gt;=(|1&gt;-|2&gt;)/√2 is S=1,M=1. Good. But note one-down means down at site 1 or 2. Need compute C_ij = &lt;σ_i·σ_j&gt;. Since state is superposition of two configurations. We can compute via P_ij expectation. For computational basis with up/down, P_ij swaps bits at i,j. C=2P-1.
+
+State |ψ&gt; = (|D1&gt; - |D2&gt;)/√2, where |Dk&gt; = down at k, up elsewhere. Let&#x27;s label bits: down = ↓ =0? Up=↑=1. |D1&gt; = |↓↑↑↑&gt; = |0 1 1 1&gt;. |D2&gt;=|↑↓↑↑&gt; = |1 0 1 1&gt;. Orthogonal. Expect P_ij.
+
+P_ij swaps bits i,j. For each basis vector, if bits at i,j same, P leaves it -&gt; eigenvalue +1; if different, swaps to another configuration. Since |D1&gt;,|D2&gt; differ only sites 1,2. For pairs involving 1,2:
+
+Pair (1,2): In |D1&gt;, bits 1=0,2=1 different; swap -&gt; |1 0 1 1&gt;=|D2&gt;. In |D2&gt;, swap -&gt; |D1&gt;. So P_12 swaps |D1&gt; and |D2&gt;. Then P_12 |ψ&gt; = P (|D1&gt;-|D2&gt;)/√2 = (|D2&gt;-|D1&gt;)/√2 = -|ψ&gt;. So &lt;P_12&gt;=-1, C_12=-3. Good singlet pair.
+
+Pair (1,3): For |D1&gt;: bits 1=0,3=1 different; swap -&gt; down at 3? |↑↑↓↑&gt; = |D3&gt; not in subspace. For |D2&gt;: bits 1=1,3=1 same -&gt; unchanged |D2&gt;. Cross terms? &lt;D1|P|D2&gt; maybe? Need compute expectation with ψ. P_13 |D1&gt;=|D3&gt;, orthogonal to D1,D2. P_13 |D2&gt;=|D2&gt;. So P_13 |ψ&gt; = (|D3&gt; - |D2&gt;)/√2. Inner product &lt;ψ|...&gt; = 1/2 [&lt;D1|D3&gt; - &lt;D1|D2&gt; - &lt;D2|D3&gt; + &lt;D2|D2&gt;] = 1/2 [0-0-0+1]=1/2. Wait signs: ψ=(D1-D2)/√2. &lt;ψ|Pψ&gt; = 1/2 (D1-D2)† (D3-D2) = 1/2(0 -0 -0 +1?) Let&#x27;s do: &lt;D1|D3&gt;=0; &lt;D1|-D2&gt;=0; &lt;-D2|D3&gt;=0; &lt;-D2|-D2&gt;=+1. So 1/2. Thus &lt;P_13&gt;=1/2, C_13=2(1/2)-1=0. Similarly pair (1,4) C=0, pair (2,3) C=0, pair (2,4) C=0. Pair (3,4): both D1,D2 have bits 3=1,4=1 same -&gt; P=+1; C=1. Check. So correlations: C12=-3, C34=1, all other four cross pairs C=0. Sum C? S=1: sum C = -2. -3+1+04=-2 yes.
+
+Then distances with d=-1/κ ln((C+3)/6):
+C=-3 -&gt; infinity.
+C=1 -&gt; ln(3/2)/κ = L.
+C=0 -&gt; -1/κ ln(3/6)= -ln(1/2)/κ = ln2/κ = M. So edges:
+d12=∞, d34=L, d13=d14=d23=d24=M=ln2/κ.
+Triangle inequality fails for any triangle containing edge 12 because ∞ &gt; M+M. So geometry degenerate. Not a tetrahedron. This basis state has pair singlet =&gt; infinite distance. Not useful. Maybe superpositions within null space avoid C=-3? Need examine general S=1,M=1 state. Could choose state with correlations not -3. Need find generic state in 3-dim subspace. Maybe some superpositions yield finite all C. Need compute general. The null space 3D. A generic vector has no pair exactly singlet. Need compute correlations as functions of parameters. We can choose a symmetric-looking state perhaps |ψ&gt; = (2|D1&gt; - |D2&gt;-|D3&gt;-|D4&gt;?) But must orthogonal to symmetric. Need convenient basis.
+
+Need compute geometry for generic S=1 M=1 state. Let&#x27;s parameterize in one-down basis |k&gt;, k=1..4, with down at k. The symmetric vector |S&gt;=(1/2)∑|k&gt; is S=2. S=1 subspace is orthogonal: coefficients a_k with ∑ a_k=0, ∑|a_k|^2=1. State |ψ&gt;=∑ a_k |k&gt;. Need compute C_ij.
+
+We can derive P_ij action on |k&gt;. Swapping sites i,j. If down at k:
+
+If k not in {i,j}: bits at i,j both up, P leaves |k&gt;.
+
+If k=i: down at i, up at j -&gt; swap -&gt; down at j = |j&gt;.
+
+If k=j -&gt; |i&gt;.
+So P_ij |k&gt; = |k&gt; if k∉{i,j}; = |j&gt; if k=i; = |i&gt; if k=j.
+
+Expectation &lt;P_ij&gt; = ∑{k,l} a_k^* a_l &lt;k|P_ij|l&gt;. Could derive:
+Contributions from k not i,j: |a_k|^2. From k=i: &lt;i|P|i&gt;? P|i&gt;=|j&gt;, so diagonal &lt;i|P|i&gt;=0. From k=j diag 0. Cross: &lt;i|P|j&gt;=? P|j&gt;=|i&gt;, so &lt;i|P|j&gt;=1. &lt;j|P|i&gt;=1. Thus &lt;P_ij&gt; = ∑{k≠i,j} |a_k|^2 + a_i^* a_j + a_j^* a_i = 1 - |a_i|^2 - |a_j|^2 + 2 Re(a_i^* a_j). Wait also maybe if a_i,a_j. Yes.
+But also note ∑_{k≠i,j}=1-|a_i|^2-|a_j|^2. So
+P_ij = 1 - |a_i|^2 - |a_j|^2 + 2 Re(a_i^* a_j).
+Then C_ij = 2P_ij -1 = 1 - 2|a_i|^2 -2|a_j|^2 +4 Re(a_i^* a_j). Check for a=(1/√2,-1/√2,0,0): pair 12: 1-1-1+4(-1/2)=1-2-2? Wait compute: |a1|²=1/2, |a2|²=1/2, Re a1* a2 = -1/2. Then 1 -1 -1 +4(-1/2)=1-2-2=-3 yes. Pair 34: a3=a4=0 -&gt;1. Pair 13: 1-2*(1/2)-0+0=0. Good.
+
+So for generic complex a with ∑ a=0. Need choose simple real symmetric maybe a = (1/2,1/2,-1/2,-1/2)? Sum 0, norm 1. This is state (|D1&gt;+|D2&gt;-|D3&gt;-|D4&gt;)/2. Compute correlations:
+a=(1/2,1/2,-1/2,-1/2). All |a|²=1/4. For any pair, Re(a_i a_j)= sign_i sign_j *1/4. C_ij=1 -2*(1/4)-2*(1/4)+4*(±1/4)=1-1 ±1 = ±1? Wait 1 -0.5-0.5=0; plus ±1. If same sign: +1; opposite sign: -1. So C: within {1,2}: +1; within {3,4}: +1; cross: -1. Sum: pairs: 12 +1,34 +1, four cross -1 -&gt; total 2-4=-2 correct S=1. Distances: C=1 -&gt; L=ln(3/2)/κ. C=-1 -&gt; d=-1/κ ln((2)/6)= -ln(1/3)/κ=ln3/κ = N. So edges: d12=d34=L, cross edges=N=ln3/κ. Does tetrahedron with opposite edges L and four cross N exist? Need check triangle: triangle 123 has edges d12=L, d13=d23=N. Since N &gt; L? ln3≈1.0986, ln1.5≈0.4055. N≈2.71 L. Triangle inequality L + N &gt; N yes L&gt;0; N+N&gt;L yes. Fine. It&#x27;s a disphenoid (isosceles tetrahedron) with two opposite short edges L and four long edges N. Need compute face angles. Each face e.g. 123: sides: opposite vertex 1? Edges: 12=L, 13=N, 23=N. Isosceles with base L and equal sides N. Angle at vertex 3 (between edges 31=N and 32=N) opposite base L: cos θ_3 = (N²+N²-L²)/(2 N²)=1 - L²/(2N²). Since L/N=0.4055/1.0986=0.369. cos≈1-0.068=0.932 -&gt; θ≈0.371 rad (21.3°). Angles at 1,2: (π-θ_3)/2≈1.385 rad (79.35°). Let&#x27;s calculate. There are four faces. For tetrahedron with opposite edges: at vertex 1, incident faces: 123,124,134? Need sum angles at vertex 1. Need identify which angles are &quot;base&quot; vs &quot;apex&quot;. In face 123, edges at vertex 1: d12=L, d13=N, opposite edge d23=N. Angle at vertex 1 opposite d23=N? Wait in triangle 123, side opposite vertex 1 is d23=N. So angle at 1 is one of equal? Let&#x27;s compute: sides adjacent to vertex 1: d12=L, d13=N; opposite d23=N. Since opposite side N equals adjacent d13=N, angles opposite equal sides: angle at 1 (opposite d23=N) equals angle at 3? Wait angle at 3 opposite d12=L (small). Actually if sides d23=N (opposite angle 1), d13=N (opposite angle 2), d12=L (opposite angle 3). So angles at 1 and 2 are equal large; angle at 3 small. Yes.
+
+At vertex 1, incident faces: 123: angle at 1 large (≈79.35°). 124: edges d12=L, d14=N, d24=N -&gt; angle at 1 large. 134: edges d13=N, d14=N, d34=L -&gt; here vertex 1 is opposite d34=L? Wait triangle 134 sides: d13=N, d14=N, d34=L. Angle at vertex 1 is opposite d34=L, so small angle. Thus sum at vertex 1 = large + large + small = 2*79.35 +21.3 =180°? 158.7+21.3=180° exactly? For any tetrahedron? Actually sum = π. Because two large + small = π (since large=(π-small)/2). So sum at each vertex = π. Thus deficit δ_i = 2π - π = π again! Wait for any tetrahedron? Is sum of face angles at a vertex always? Not generally. Here due to symmetry maybe π. Let&#x27;s check vertex 3: faces 123 small at 3, 134 large? Wait 134: at 3? sides d13=N,d34=L,d14=N; opposite d14=N -&gt; angle at 3 large? Let&#x27;s systematically maybe sum = π. Because each vertex incident to one face where it&#x27;s apex of short opposite edge? Actually vertex 1 incident to face 134 where short edge is 34 opposite 1 -&gt; small. Other two faces have short edge 12 incident, so at vertex 1 large. Sum = 2 large + small = π. Similarly all vertices. So deficit π again. Interesting. Regular and disphenoid both δ=π. That means deficit not sensitive? Wait in a tetrahedron, sum of face angles at any vertex =? For Euclidean tetrahedron, not necessarily π. Example irregular maybe not. But for disphenoid with opposite equal edges maybe yes. Here δ=π. Hmm.
+
+Need compare local q_i for this state. Need compute &lt;σ_z^i&gt;. In one-down basis |k&gt;, site i is down if k=i, up otherwise. σz = +1 for up, -1 for down. For state a, probability down at i = |a_i|². So q_i = P_up - P_down = (1-|a_i|²) - |a_i|² = 1 - 2|a_i|². For all |a_i|²=1/4 -&gt; q_i=1/2 all. So symmetric local spin. Same δ=π as regular tetrahedron but q=1/2 vs -1/2 etc. Again local q not.
+
+But geometry not regular; deficit same. Need maybe find state with non-π deficits? Need explore generic a. Could choose a=(1/2, -1/2, 1/2, -1/2) similar. Same opposite edges pattern. Any a with two +1/2 two -1/2 gives disphenoid. What about a=(1/√2,-1/√2,0,0) gave infinity. Generic a with unequal magnitudes may yield irregular tetrahedron and non-π deficits. Need compute maybe choose a=(1/√2, -1/√6, -1/√6? sum?) Need sum zero. Need simple: a=(1/√2, -1/√2,0,0) bad. Need all nonzero but different. Example a=(1/2, -1/6? no). Let&#x27;s choose real normalized sum zero: a=(1/2, 1/6, -1/3, -1/3)? Sum 1/2+1/6-1/3-1/3 = 0. Norm: 1/4+1/36+1/9+1/9 = 9/36+1/36+4/36+4/36=18/36=1/2, not normalized. Need normalize. Choose vector v=(3,1,-2,-2); sum0; norm²=9+1+4+4=18; a=v/√18. Then |a|²: 9/18=1/2, 1/18, 4/18=2/9, 2/9. Compute C_ij formula. This might yield finite all pairs? Check C for pair involving a1 and a2: a1 a2 positive sqrt? Re a1 a2 =3/(18)=1/6? Since v1=3,v2=1 product=3/18=1/6. |a1|²=1/2, |a2|²=1/18. C12=1 -2*(1/2)-2*(1/18)+4(1/6)=1-1-1/9+2/3= -1/9+6/9=5/9? Wait 1-1=0; -1/9+2/3= -1/9+6/9=5/9. Positive. Pair 1,3: v1=3,v3=-2 product=-6/18=-1/3. |a1|²=1/2, |a3|²=2/9. C13=1-1 -4/9 +4(-1/3)= -4/9 -4/3 = -4/9 -12/9=-16/9? That&#x27;s less than -3? Impossible. Mist? C formula maybe check. For pair 13: 1 -2|a1|² -2|a3|² +4 Re a1* a3 =1 -2*(1/2) -2*(2/9) +4(-1/3) =1 -1 -4/9 -4/3 = -4/9 -12/9 = -16/9 ≈ -1.777. That&#x27;s within [-3,1], okay not less than -3. Fine. C can be -1.777. Need distance finite: (C+3)/6=( -1.777+3)/6=1.222/6=0.2037 positive. Good. Pair 3,4: v3=-2,v4=-2 product 4/18=2/9; |a3|²=2/9 each. C34=1 -4/9 -4/9 +4(2/9)=1 -8/9+8/9=1. So pair34 C=1. Pair 2,3: v2=1,v3=-2 product -2/18=-1/9; |a2|²=1/18, |a3|²=2/9. C23=1 -2/18 -4/9 +4*(-1/9)=1 -1/9 -4/9 -4/9=1 -9/9=0. Pair 2,4 similarly 0. Pair 1,4 = C13? v1=3,v4=-2 same -&gt; -16/9. Pair 1,2=5/9. So correlations:
+C12=5/9, C34=1, C13=C14=-16/9, C23=C24=0.
+Check sum: 5/9+1-32/9+0+0 = (5+9-32)/9=-18/9=-2 correct. Good. All C+3 positive? C=-16/9 -&gt; +3 =11/9 &gt;0. Good. Distances finite. This gives irregular tetrahedron. Need compute angles and deficits? Could be lengthy but possible. Need maybe not necessary if answer can show generic and note deficits depend. But user asked do tetrahedron calculation. Need provide meaningful results. We can compute for simple disphenoid and maybe generic irregular to see deficits. Need be accurate.
+
+Let&#x27;s compute distances for generic example. Let κ=1 for simplicity (scale). d_ij = -ln((C+3)/6). Use natural log.
+
+For C values:
+C12=5/9: (5/9+3)/6 = (32/9)/6=32/54=16/27. d12 = -ln(16/27)=ln(27/16)= ln(1.6875)=0.523248.
+C34=1: (4)/6=2/3. d34=ln(3/2)=0.405465.
+C13=C14=-16/9: (-16/9+3)=11/9; /6=11/54. d13=d14= -ln(11/54)=ln(54/11)=ln4.90909=1.59053.
+C23=C24=0: (3)/6=1/2. d23=d24=ln2=0.693147.
+Edges: d12=0.523, d34=0.405, d13=d14=1.591, d23=d24=0.693. Need check triangle inequalities. Triangle 123: d12=0.523, d13=1.591, d23=0.693: 0.523+0.693=1.216 &lt;1.591 -&gt; violates triangle inequality! So this candidate distance is not a metric for this state. Hmm. Important. Need check maybe my distance formula yields non-metric. So tetrahedron cannot be formed. This is significant. Need mention. Need choose state where triangle inequalities hold? Maybe not guaranteed. The simple disphenoid had N=ln3=1.099, L=0.405; triangle L+N &gt; N yes; N+N&gt;L yes. It worked. Generic may fail. So geometry existence restricts states. This is another Q. Need be careful.
+
+Maybe our distance definition is bad. But Q4 aimed. We can present: for symmetric disphenoid state, tetrahedron exists with all deficits π; for generic state, candidate distance fails triangle inequality. Thus Q2 remains. But also compute local q and deficit for disphenoid.
+
+Need compute holonomy for tetrahedron? Q4 wants compare holonomy. Could compute edge holonomies? Hard for 4 qubits. Maybe can note not done. But should attempt? Need maybe compute simple holonomy around vertex? In tetrahedron, vertex has three incident edges; loop around vertex? In graph tetrahedron, loop around a vertex is triangle formed by its three neighbors, not including vertex? For vertex 1, neighbors 2,3,4; loop 2-3-4-2 encloses vertex 1? In tetrahedron, face opposite vertex 1 is triangle 234. Holonomy around that face. Deficit at vertex 1 relates to holonomy around dual face? In Regge, deficit at vertex is holonomy around small loop encircling vertex, which in tetrahedron graph corresponds to triangle of the three neighboring vertices (face opposite). So holonomy U_234. Need compute for state? But holonomy operator acts on qubits 2,3,4? It might leave qubit1? Pair Hamiltonians on edges 23,34,42. This is 3-qubit operator. But constraint includes all 4. Could compute expectation or action on state. Hard but possible for simple state a=(1/2,1/2,-1/2,-1/2). Need not fully.
+
+Need answer with calculation. Desired oververbosity 5; Finnish. Need include equations, tables. Need not too huge but enough. Need address Q4 outcome: tetrahedron calculation yields:
+
+Constraint spectrum.
+
+Null states: J=ω/6 (S=2,m=-1, unique symmetric single-up), J=ω/3 (all down), J=ω/2 (3-dimensional S=1,M=1).
+
+For symmetric S=2 states, all C=1, regular tetrahedron, face angles 60°, deficit π at every vertex. Same for all-down. Local q differs (-1/2 vs -1), so q not determining deficit.
+
+For J=ω/2 choose state with a=(1/2,1/2,-1/2,-1/2) in one-down basis; correlations: C12=C34=1, cross=-1; distances L=ln(3/2)/κ, N=ln3/κ; disphenoid. Face angles: small θ_s= arccos(1 - L²/(2N²))? Need check which angle. For isosceles with equal sides N and base L, apex angle opposite base L: cos θ_s=1 - L²/(2N²). Compute L/N = ln1.5/ln3 =0.36907. L²/(2N²)=0.1362/2? Wait (0.369)^2=0.1362; /2=0.0681; cos=0.9319; θ_s=0.370? rad=21.2°. Large θ_l=(π-θ_s)/2=1.3858 rad=79.4°. Sum at vertex: two large + one small = π. Deficit π. So again π.
+
+Generic state a=(3,1,-2,-2)/√18 gives correlations and distances; triangle inequality fails, so no tetrahedron. This shows distance candidate not metric and Q2 unresolved.
+
+Local candidates q_i: for disphenoid a magnitudes all 1/4 -&gt; q_i=1/2 all. Regular states q=-1/2 or -1. Same deficit π despite different q. H_i=ω/2 q_i. So no local mapping.
+
+Holonomy around vertex not computed; but note need loop and operator; remains Q4b.
+
+New open questions: Q4 remains: local curvature not captured by single qubit; need loop holonomy and metric; distance not metric for all states; degeneracy Q1.
+
+Need maybe include formula for q_i = 1-2|a_i|². Good.
+
+Need mention if using κ scale; set κ=1.
+
+Need ensure &quot;deficit&quot; sign. δ=2π - sum angles. For regular tetrahedron sum=π -&gt; δ=π. For disphenoid sum=π -&gt; δ=π. So all vertices δ=π. That seems weird: any tetrahedron? Wait is sum of face angles at vertex always π for tetrahedron? Let&#x27;s check. In a tetrahedron, at each vertex three face angles. Is sum always &lt; 2π but not π. For regular sum=π. For disphenoid with opposite edges equal maybe sum=π. For generic tetrahedron not. Our irregular failed metric; maybe other irregular could give nonπ. But for disphenoid yes.
+
+Need maybe compute if tetrahedron embedded in Euclidean 3D with those six lengths. Disphenoid exists. Deficit at vertex in Regge calculus for tetrahedron is 2π - sum face angles at vertex. For disphenoid sum=π. So δ=π all. That means curvature equal regular. Interesting.
+
+Need answer in Finnish. Start &quot;Tein tetraedrilaskun. Tulos: ...&quot; Mention not full Q4 solved; structural.
+
+Need include null spectrum derivation. Good.
+
+Need be concise but detailed.
+
+Need not ask further? End with next step perhaps holonomy around face. But user asked do calculation. We can end with what remains.
+
+Need ensure no false claim about holonomy. We&#x27;ll state not computed.
+
+Let&#x27;s craft in Finnish with sections.
+
+Need maybe correct earlier: for N=4 decomposition S=1 multiplicity 3. Good.
+
+Let&#x27;s produce final.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>023 — Raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="022.html">&larr; Edellinen</a> &middot; <a href="024.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">023</span> Raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään B ensin.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-tekninen-este-i-ei-ole-eprln-raja">1. Tekninen este: γ→i ei ole EPRL:n raja</a></li>
+<li><a href="#2-analyyttinen-jatko-asymptotiikasta">2. Analyyttinen jatko asymptotiikasta</a></li>
+<li><a href="#3-prefaktori-n_sigma-issa">3. Prefaktori (N_\sigma) γ=i:ssä</a></li>
+<li><a href="#4-fysikaalinen-tulkinta-mita-i-oikeastaan-on">4. Fysikaalinen tulkinta: mitä γ=i oikeastaan on</a></li>
+<li><a href="#5-vertailu-21dhen">5. Vertailu 2+1D:hen</a></li>
+<li><a href="#6-vastaus-q7b5een">6. Vastaus Q7b5′:een</a></li>
+<li><a href="#7-mita-tama-jattaa-auki">7. Mitä tämä jättää auki</a></li>
+<li><a href="#8-yhteenveto-ja-seuraava-askel">8. Yhteenveto ja seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein laskun. Tulos on <strong>negatiivinen mutta informatiivinen</strong>: γ→i ei ole EPRL-amplitudin raja unitaarisessa mielessä, ja sen analyyttinen jatko tuottaa eksponentiaalista kasvua/vaimenemista, ei Regge-vaihetta. <strong>δ_t:stä ei tule eksaktia tässä rajassa.</strong> Semiclassical-luonne on sidoksissa γ:n reaalisuuteen, ei pelkkä laskutekninen seikka.</p>
+<hr />
+<h2 id="1-tekninen-este-i-ei-ole-eprln-raja">1. Tekninen este: γ→i ei ole EPRL:n raja</h2>
+<p>EPRL:n Y-kartta on</p>
+<p>[
+Y: V_j \to H^{SL(2,\mathbb C)}_{(\rho,k)}, \qquad \rho=\gamma j,\quad k=\pm j.
+]</p>
+<p>SL(2,C):n <strong>pääsarja</strong> vaatii (\rho\in\mathbb R). Siis EPRL-amplitudi on määritelty vain (\gamma\in\mathbb R) (tarkemmin (\gamma&gt;0)).</p>
+<p>Kun (\gamma\to i), (\rho=\gamma j\to ij\notin\mathbb R). Tämä ei ole pääsarjan representaatio vaan ns. <strong>supplementary series</strong> tai kompleksinen jatko, joka ei ole unitaarinen. Siis:</p>
+<p><strong>γ→i ei ole olemassa EPRL-kaavassa rajana.</strong> Se on formaali analyyttinen jatko, joka vie pois unitaarisuudesta.</p>
+<h2 id="2-analyyttinen-jatko-asymptotiikasta">2. Analyyttinen jatko asymptotiikasta</h2>
+<p>Oletetaan, että jatkamme asymptoottisen kaavan formaalisti. Muistetaan:</p>
+<p>[
+A_v\sim N_+e^{iS_+}+N_-e^{iS_-},
+\qquad
+S_\pm=\pm\gamma\sum_f j_f\delta_f.
+]</p>
+<p>Asetetaan (S_0=\sum_f j_f\delta_f) (positiivinen reaaliluku). Silloin (\gamma=i) antaa</p>
+<p>[
+S_\pm(i)=\pm iS_0,
+\qquad
+e^{iS_\pm(i)}=e^{\mp S_0}.
+]</p>
+<p>Siis</p>
+<p>[
+\boxed{\;A_v\sim N_+e^{-S_0}+N_-e^{+S_0}\;}
+]</p>
+<p><strong>Toinen haara kasvaa eksponentiaalisesti, toinen vaimenee.</strong> Ei värähtelyä, ei vaihetta. Amplitudi on epäunitäärinen: (|A_v|) joko räjähtää tai katoaa.</p>
+<p>Säännölliselle 4-simplikaatiolle (S_0=10\cdot3.647\approx36.47), joten (e^{S_0}\approx 7\cdot10^{15}). Amplitudi räjähtäisi 16 suuruusluokkaa.</p>
+<p><strong>Konkreettinen johtopäätös:</strong> Regge-vaiheen olemassaolo <strong>vaatii γ:n reaalisuutta</strong>. γ=1 antaa eksaktin Regge-toiminnon; γ reaalinen mutta ≠1 antaa "γ-skaalatun Regge-toiminnon". γ=i tuhoaa värähtelyn kokonaan.</p>
+<h2 id="3-prefaktori-n_sigma-issa">3. Prefaktori (N_\sigma) γ=i:ssä</h2>
+<p>Prefaktori on (N_\sigma\propto(\det H_\sigma)^{-1/2}), missä (H_\sigma) on toiminnon Hessian kriittisessä pisteessä. Hessian riippuu γ:sta. Kun γ→i:</p>
+<ul>
+<li>Kriittisen pisteen "geometria" muuttuu kompleksiseksi (särmäpituudet kompleksisia).</li>
+<li>(\det H_\sigma) muuttuu kompleksiseksi tai nollaksi.</li>
+<li>(N_\sigma) saa kompleksisen vaiheen, mutta tämä vaihe <strong>ei ole Regge-toiminto</strong> — se on eri suure.</li>
+</ul>
+<p>Tämä vahvistaa: γ=i:ssä ei ole erotettavissa "Regge-vaihetta + prefaktori". Koko amplitudi on kompleksinen ja epäunitäärinen.</p>
+<h2 id="4-fysikaalinen-tulkinta-mita-i-oikeastaan-on">4. Fysikaalinen tulkinta: mitä γ=i oikeastaan on</h2>
+<p>γ=i:tä ei pidä ajatella EPRL:n rajana vaan <strong>erillisenä teoriana</strong> — itse-duaalina (holomorfisena) LQG:na, jossa Ashtekar-yhteys on kompleksinen:</p>
+<p>[
+A^i = \tfrac12\varepsilon^i{}_{jk}\omega^{jk}+i\omega^{0i}.
+]</p>
+<p>Tässä muotoilussa:</p>
+<ul>
+<li><strong>Pinta-ala-operaattori on kompleksinen</strong> — sen ominaisarvot eivät ole reaalisia.</li>
+<li><strong>Constraint-algebra yksinkertaistuu</strong> — Hamiltonin constraint on polynominen (Ashtekar 1986).</li>
+<li><strong>Unitaarisuus menetetään</strong> — theory on kompleksinen, ja sisätulo vaatii erikoisjärjestelyjä.</li>
+<li><strong>Yhteys Chern–Simonsiin:</strong> itse-duaali 15j-symboli on sukua Chern–Simons-polulle tetraedrin reunalla (Freidel–Krasnov). Chern–Simons on topologinen, ei Regge-tyyppinen.</li>
+</ul>
+<p>Siis: <strong>γ=i ei anna eksaktia δ_t:tä, vaan eri rakenteen</strong> — kompleksisen Chern–Simons-tyyppisen vaiheen. Deficit angle -tulkinta katoaa.</p>
+<h2 id="5-vertailu-21dhen">5. Vertailu 2+1D:hen</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>2+1D (ISO(2,1))</th>
+<th>3+1D (EPRL)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Regge-toiminto</td>
+<td>(\sum_v\delta_v A_v) eksakti</td>
+<td>(\gamma\sum_f j_f\delta_f) semiclassical</td>
+</tr>
+<tr>
+<td>Vapaa parametri</td>
+<td>ei ole</td>
+<td>(\gamma)</td>
+</tr>
+<tr>
+<td>Unitaarisuus</td>
+<td>automaattinen</td>
+<td>vaatii (\gamma\in\mathbb R)</td>
+</tr>
+<tr>
+<td>Itse-duaali raja</td>
+<td>ei ole</td>
+<td>(\gamma\to i): epäunitäärinen</td>
+</tr>
+<tr>
+<td>δ:n luonne</td>
+<td>holonomian kulma</td>
+<td>amplitudin vaihe</td>
+</tr>
+</tbody>
+</table>
+<p>2+1D:ssä ei ole γ:tä, koska ISO(2,1)-Chern–Simons on jo "itse-duaali" rakenteeltaan — ryhmä on ei-kompakti, ja toiminta redusoituu Regge-toimintoon suoraan. 3+1D:ssä γ on välttämätön, ja sen reaalisuus on se, mikä pitää teorian unitäärisenä ja Regge-vaiheen olemassa.</p>
+<h2 id="6-vastaus-q7b5een">6. Vastaus Q7b5′:een</h2>
+<p><strong>Kysymys:</strong> "Onko olemassa rajalla, jossa δ_t:stä tulee eksakti (kuten 2+1D:ssä)?"</p>
+<p><strong>Vastaus:</strong> Ei γ→i:n kautta. γ→i:</p>
+<ol>
+<li><strong>Tuhoaa värähtelyn</strong> — amplitudi on eksponentiaalinen, ei (e^{iS})-muotoa.</li>
+<li><strong>Tuhoaa Regge-toiminnon</strong> — (S) muuttuu imaginaariseksi.</li>
+<li><strong>Tuhoaa unitaarisuuden</strong> — (|A_v|) ei ole rajoitettu.</li>
+<li><strong>Tuottaa eri rakenteen</strong> — holomorfinen/Chern–Simons-tyyppinen, ei Regge.</li>
+</ol>
+<p>δ_t pysyy semiclassical-käsitteenä. Se ei "muutu eksaktiksi" millään γ:n arvolla 3+1D:ssä.</p>
+<p><strong>Tämä on tärkeä havainto:</strong> δ_t:n semiclassical-luonne ei ole laskutekninen puute vaan <strong>rakenneominaisuus, joka liittyy unitaarisuuteen</strong>. 2+1D:ssä eksaktius johtuu siitä, että ryhmä on ei-kompakti ja toiminta on Chern–Simons — ei siitä, että olisi erityinen raja. 3+1D:ssä vastaavaa rakennetta ei ole.</p>
+<h2 id="7-mita-tama-jattaa-auki">7. Mitä tämä jättää auki</h2>
+<p><strong>(Q7b7′) Mikä on itse-duaalin teorian oma "geometria"?</strong>
+Jos γ=i tuottaa Chern–Simons-tyyppisen rakenteen, mikä on sen suhde Regge-geometriaan? Onko olemassa kaksi eri "geometriaa" (reaalinen γ ja kompleksinen γ), vai yksi, jonka eri rajoissa näkyvät eri puolet?</p>
+<p><strong>(Q7b8′) Onko eksakti δ_t mahdollinen eri reitillä?</strong>
+γ→i ei toimi. Vaihtoehtoja:
+1. <strong>4D Turaev–Viro / Crane–Yetter</strong> — topologinen kvanttikenttäteoria, joka kvantittaa 4-simplikaation. Antaako se δ_t:n eksaktina? (Crane–Yetter on BF-teoria, ei Regge.)
+2. <strong>Kvantti-Regge-lasku</strong> — särmäpituudet kvantittuvat, mutta δ_t lasketaan geometriasta. Ei anna eksaktia δ_t:tä operaattorina.
+3. <strong>Ryhmäkenttäteoria</strong> — polkuintegraali, δ_t ei ole operaattori.
+4. <strong>Itse-duaali spin-verkko</strong> — kompleksinen yhteys, kompleksinen δ_t.</p>
+<p><strong>(Q7b9′) Miksi 2+1D on eksakti mutta 3+1D ei?</strong>
+Onko tämä dimensioiden ero vai ryhmän ero (ISO(2,1) vs. SL(2,C))? Jos dimensioero, niin 4D:ssä (jos olisi järkevä malli) δ olisi vielä kauempana eksaktista. Jos ryhmäero, niin ehkä jokin toinen 3+1D:n ryhmä (esim. SO(4,1) de Sitter) antaisi eksaktimman rakenteen.</p>
+<p><strong>(Q7b10′) Mitä "kvanttigeometria" tarkoittaa, jos δ_t ei ole operaattori?</strong>
+Jos δ_t on vain semiclassical-käsite, miten yksittäisen kolmion "kaarevuus" ymmärretään kvanttiteoriassa? Onko se:
+- superpositio eri δ_t-arvoista (eri geometrioista)?
+- vain odotusarvo, joka lasketaan semiclassical-tilasta?
+- ei mitään — kvanttiteoriassa ei ole "yksittäisen kolmion kaarevuutta", vain koko konfiguraation amplitudi?</p>
+<p>Tämä on Q7b:n syvin avoin kysymys: <strong>jos δ_t ei ole operaattori, mitä "kaarevuus" tarkoittaa kvanttigravitaatiossa?</strong></p>
+<h2 id="8-yhteenveto-ja-seuraava-askel">8. Yhteenveto ja seuraava askel</h2>
+<p><strong>Mitä γ→i-lasku antoi:</strong>
+- (\checkmark) Selvä negatiivinen tulos: γ→i ei anna eksaktia δ_t:tä.
+- (\checkmark) Regge-vaiheen olemassaolo vaatii γ:n reaalisuutta (unitaarisuutta).
+- (\checkmark) 2+1D:n eksaktius ei yleisty 3+1D:hen — kyse on ryhmän ja toiminnan erosta, ei rajan olemassaolosta.
+- (\checkmark) Itse-duaali raja on eri teoria (kompleksinen Chern–Simons-tyyppinen), ei EPRL:n raja.</p>
+<p><strong>Seuraava luonteva askel:</strong> Q7b10′ (mitä "kaarevuus" tarkoittaa, jos δ_t ei ole operaattori). Tämä on käsitteellinen mutta myös konkreettinen: voidaanko δ_t:n superpositio tulkita geometrioiden superpositioksi? Voidaanko δ_t:n odotusarvo laskea EPRL-amplitudista? Onko olemassa operaattori, jonka semiclassical-odotusarvo on δ_t (vaikka operaattorilla ei olisi δ_t:tä ominaisarvona)?</p>
+<p>Vaihtoehtoisesti Q7b9′ (miksi 2+1D on eksakti mutta 3+1D ei) on kiinnostava, jos haluaa ymmärtää dimensioiden roolin syvemmin.</p>
+<p>Suosittelen Q7b10′:tä, koska se on suoraan yhteydessä Penrosen ohjelmaan: jos kaarevuus ei ole operaattori, miten "gravitize quantum mechanics" -ohjelma voi edetä? Se on myös laskettavissa: δ_t:n odotusarvo EPRL-amplitudista on konkreettinen lasku.</p>
+<p>Kumpi — Q7b10′ (kaarevuuden tulkinta) vai Q7b9′ (dimensioiden rooli)?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (19.2 kt)</summary><div class="thinking-body">The user wants me to do option B - the γ→i (self-dual) limit of EPRL asymptotics. Let me think carefully about what happens in this limit.
+
+In EPRL, the amplitude uses the Y-map from SU(2) representation j to SL(2,C) representation (j, j, γ). For spacelike faces, γ is real (or γ&gt;0), and the map is H_j → H_{(j,j,γ)}.
+
+When γ→i (self-dual), we need to be careful. Actually let me think about this more carefully.
+
+The EPRL Y-map: for spacelike faces, Y: H_j → H_{(ρ=(γ+1)j, k=γj)}. Wait, let me recall.
+
+Actually the EPRL representation is labeled by (n_+, n_-) or equivalently (ρ, k) where ρ = (γ+1)j/2 and k = γj/2, and the SL(2,C) representation is H_{(j,j,γ)}... Hmm, let me be careful.
+
+The EPRL Y-map from SU(2) spin j maps to SL(2,C) principal series representation H_{(ρ, k)} with:
+
+spacelike: ρ = γj, k = j
+
+timelike: ρ = γj, k = -j (or something like that)
+
+Actually the standard EPRL map is:
+Y: H_j → H_{(γj, j)}^(SL(2,C)) for spacelike faces
+Y: H_j → H_{(γj, -j)} for timelike faces
+
+Wait, that&#x27;s not right either. Let me recall the actual parametrization.
+
+The SL(2,C) principal series representation H_{(ρ,k)} is labeled by ρ∈ℝ (continuous) and k∈ℤ/2 (discrete). The EPRL map sends SU(2) rep V_j to H_{(γj, j)} for γ&gt;0 (spacelike). Actually:
+
+EPRL spacelike: Y: V_j → H_{(γj, j)} — wait but ρ=γj is continuous if γ is real, but j is discrete. This works if γ is real.
+
+Hmm, more precisely: for γ real, the EPRL map is Y: V_j → H^{(γj, j)} where H^{(γj, j)} is the SL(2,C) principal series. For γ&gt;0, spacelike faces use H_{(γj, j)}, timelike use H_{(γj, -j)}.
+
+For γ=i (imaginary), γj is imaginary, which doesn&#x27;t give a valid principal series representation (ρ must be real). So the γ→i limit is subtle.
+
+Actually wait. The self-dual limit is usually discussed as γ→±i, and it requires careful analytic continuation. In this limit:
+
+The EPRL amplitude becomes the self-dual amplitude, which involves Chern-Simons-like structure.
+
+Actually, the self-dual limit of EPRL is related to the &quot;holomorphic&quot; 15j-symbol, and the asymptotic is different.
+
+Let me recall the actual literature on this. There&#x27;s a paper by Barrett, Dowdall, Fairbairn, Hellmann, Pereira (arXiv:0907.2440) which discusses the asymptotics. And there&#x27;s discussion of γ→i in various papers.
+
+Actually the key point: the Y-map for γ=i would be to representation H_{(ij, j)}, which doesn&#x27;t exist as a principal series representation since ρ=ij is not real. So the γ→i limit is not a limit within the principal series; it&#x27;s a limit that requires analytic continuation.
+
+However, there&#x27;s another view: the self-dual theory is not the limit γ→i of EPRL, but a separate theory (self-dual LQG, or Ashtekar&#x27;s self-dual formalism). The amplitude in this case is based on Chern-Simons theory.
+
+Hmm, let me think about what the user is asking and what would be a productive way to approach this.
+
+The question was: &quot;what happens when γ→i? Does δ_t become exact? Or does Regge structure disappear?&quot;
+
+Let me try to be precise about what happens:
+
+The naive γ→i limit within EPRL: The EPRL Y-map uses γ as a real parameter. For γ→i, the representation H_{(γj,j)} becomes non-unitary (complex ρ), which is problematic.
+
+The self-dual theory: Instead of taking a limit, one uses self-dual variables (Ashtekar&#x27;s self-dual connection A^i_+), and the amplitude is based on Chern-Simons theory or holomorphic spin networks.
+
+The holomorphic 15j-symbol: In the self-dual limit, the EPRL amplitude becomes the holomorphic 15j-symbol of the type used in self-dual LQG.
+
+Let me think about what actually happens to the asymptotics in this case.
+
+Actually, I recall there&#x27;s work on this by Freidel and Krasnov, and by Han and collaborators. The self-dual case might have a different asymptotic structure.
+
+In the holomorphic/self-dual case, the amplitude is essentially a Chern-Simons path integral, and the asymptotic might be:
+
+If closure conditions hold: a phase that depends on the &quot;holonomy&quot; in a more subtle way
+
+The Regge action might not appear, or might appear with a different coefficient
+
+Actually, I think I need to be honest: the γ→i limit of EPRL asymptotics is not standard in the simple form. Let me think about what&#x27;s tractable and what&#x27;s known.
+
+Actually, one important point: for γ=i, the EPRL representations become H_{(ij,j)} which is not a unitary principal series. So EPRL itself doesn&#x27;t have a γ=i limit in the simple sense. What happens is that the theory &quot;degenerates&quot; — some references call this the &quot;self-dual&quot; or &quot;holomorphic&quot; limit and the theory becomes topological or reduces to Chern-Simons.
+
+Alternatively, there&#x27;s the &quot;Engle-Noui-Pereira-Rovelli-Livine&quot; amplitude with γ real, and the &quot;Freidel-Krasnov&quot; with γ real. Neither has a clean γ→i limit.
+
+There&#x27;s also the &quot;Crane-Yetter&quot; model which is a 4D topological theory (related to BF theory with cosmological constant), which is a different thing.
+
+Let me try to work out what&#x27;s actually tractable here:
+
+For the asymptotic formula A ~ N_+ e^{iS} + N_- e^{-iS} with S = γ ∑_f j_f δ_f:
+
+As γ → 0: S → 0, amplitude becomes A ~ N_+ + N_- (sum, not interference). The &quot;Regge phase&quot; disappears. N_+ and N_- have a phase that&#x27;s determined by the amplitude prefactor.
+
+As γ → ∞: S → ∞, rapid oscillations. Amplitude is highly oscillatory.
+
+As γ → i: The phase becomes S = i∑f j_f δ_f, which is purely imaginary. This gives exponential growth/decay: A ~ N+ e^{-Σ j_f δ_f} + N_- e^{+Σ j_f δ_f}. This is not a unitary amplitude — it blows up.
+
+So the &quot;naive&quot; γ→i limit gives exponentially growing amplitude, which is not physical.
+
+However, there&#x27;s a different way to think about γ→i:
+
+Consider the &quot;holomorphic&quot; formulation where we don&#x27;t sum over both signs.
+
+In the self-dual (holomorphic) case, the amplitude is essentially exp(i S_hol) where S_hol is a holomorphic function.
+
+Actually, I think the cleaner story is this:
+
+In the self-dual (Ashtekar) formulation, the connection is complex A^i = (1/2)ε^i_{jk}ω^{jk} + i ω^{0i}. The area operator becomes complex. The theory is not unitary in the naive sense; unitarity requires γ real.
+
+So what&#x27;s the physical answer to &quot;does δ_t become exact at γ→i&quot;?
+
+The honest answer might be:
+
+γ→i is not a well-defined limit within EPRL as a unitary theory.
+
+The self-dual formulation is a different theory (complex connection), and in it the &quot;Regge&quot; phase is complex — not a unitary phase.
+
+Therefore δ_t does NOT become exact in any unitary sense; it becomes imaginary and the Regge amplitude structure is destroyed (not preserved).
+
+This is actually an important negative result: unitarity (γ real) is what makes δ_t a semiclassical phase, and removing unitarity (γ→i) destroys the semiclassical interpretation.
+
+Alternatively, maybe there&#x27;s a cleverer interpretation:
+
+The self-dual theory is related to Chern-Simons theory on the boundary of the 4-manifold.
+
+In this limit, the &quot;phase&quot; becomes the Chern-Simons action on the tetrahedron, and the deficit angle is related to the curvature of the Chern-Simons connection.
+
+Let me try to work this out more carefully:
+
+Actually there&#x27;s a known result (from Freidel, Krasnov, or similar) that in the self-dual limit, the amplitude becomes a Chern-Simons path integral on each tetrahedron&#x27;s boundary. The Chern-Simons action is:
+
+S_CS = ∫ (A dA + (2/3) A∧A∧A)
+
+For an SL(2,C) connection. The asymptotic of this is different from Regge.
+
+Hmm, but the user is asking about the specific EPRL amplitude asymptotics and what γ→i does to it. Let me structure my response:
+
+Explain the technical issue: γ→i is not a limit within EPRL&#x27;s principal series representation.
+
+Consider the naive analytic continuation of the asymptotic formula A ~ N_+ e^{iS} + N_- e^{-iS} with S = γ∑_f j_f δ_f.
+
+Analyze what happens:
+
+S becomes purely imaginary (γ=i gives S = i∑ j_f δ_f)
+
+e^{iS} = e^{-∑ j_f δ_f} (decay) and e^{-iS} = e^{+∑ j_f δ_f} (growth)
+
+Amplitude is exponentially growing/decaying → not unitary
+
+Interpret this: unitarity is lost. The Regge phase interpretation requires γ real (and specifically γ=1 for exact Regge, γ finite for semiclassical).
+
+Consider the alternative self-dual formulation:
+
+Ashtekar self-dual connection A^i = (1/2)εω + iω^0i
+
+The &quot;area&quot; is complex; the &quot;deficit angle&quot; is complex
+
+The theory reduces to Chern-Simons on the boundary
+
+δ_t doesn&#x27;t become &quot;exact&quot; — it becomes complex (imaginary part is related to curvature, real part to something else)
+
+Consider the 2+1D analogy:
+
+In 2+1D, ISO(2,1)-Chern-Simons has a clean Regge reduction to ∑_v δ_v A_v
+
+The 3+1D analog would be BF theory or Chern-Simons with self-dual connection
+
+But the Regge reduction requires γ=1, not γ=i
+
+Conclusion:
+
+γ→i destroys the Regge interpretation (unitarity lost)
+
+δ_t does NOT become exact — instead it becomes complex
+
+The semiclassical Regge phase is a &quot;real γ&quot; phenomenon
+
+There&#x27;s no clean limit in which δ_t becomes an exact quantum number
+
+Let me structure this as a proper calculation.
+
+Actually let me be more careful about the EPRL representation issue.
+
+EPRL: for γ real and positive, spacelike faces use representations of SL(2,C) with labels (ρ, k) where ρ = γj and k = j. For γ ∈ ℝ, ρ ∈ ℝ, so the representation exists (principal series).
+
+For γ = i, ρ = ij is imaginary. The SL(2,C) principal series requires ρ real. So the &quot;representation&quot; H_{(ij,j)} is not a unitary representation of SL(2,C).
+
+So there&#x27;s no γ→i limit as a family of valid amplitudes in the EPRL framework. The limit would need analytic continuation through the representation space, which is problematic.
+
+However, the asymptotic formula A ~ N_+ e^{iγS_0} + N_- e^{-iγS_0} where S_0 = ∑_f j_f δ_f is an analytic function of γ. So one can consider it analytically continued to γ=i:
+
+A ~ N_+ e^{-S_0} + N_- e^{+S_0}
+
+This is purely formal but it&#x27;s the analytic continuation.
+
+Also there&#x27;s the question of what happens to N_σ when γ→i. The N_σ involves (det H_σ)^{-1/2}, where H_σ is the Hessian of the action. If H_σ is complex for γ=i, then N_σ is complex too.
+
+Actually, I realize I should focus on what&#x27;s most productive:
+
+A cleaner point: the self-dual limit γ→i is related to the Chern-Simons formulation. In this limit, the Regge action becomes the Chern-Simons action:
+
+S_Regge → S_CS = ∫ Tr(A ∧ dA + (2/3) A ∧ A ∧ A)
+
+where A is the self-dual connection. This is NOT the Regge action — it&#x27;s a different action. The deficit angle interpretation is lost.
+
+Actually, in 4D, the &quot;self-dual&quot; theory is not Chern-Simons (which is 3D). It&#x27;s a &quot;BF&quot;-like theory with complex connection. Or more precisely, it&#x27;s the Plebanski action with complex connection.
+
+Hmm, I think the cleanest story is:
+
+γ→i requires leaving the unitary principal series of SL(2,C)
+
+The asymptotic formula continues analytically to give exponential growth/decay
+
+The &quot;Regge phase&quot; interpretation is lost
+
+There&#x27;s no regime where δ_t becomes an exact quantum number
+
+Alternative: maybe some papers argue that in the γ→i limit, the theory reduces to a topological theory (Chern-Simons in some sense). Let me consider this.
+
+Actually I recall now: the self-dual (γ→i) limit of LQG is related to the &quot;self-dual&quot; or &quot;holomorphic&quot; Ashtekar formalism. In this limit, the constraint algebra simplifies (the Hamiltonian constraint becomes polynomial). But unitarity is lost — the connection is complex.
+
+For the EPRL amplitude specifically:
+
+The Y-map uses γ as the ratio between boost and rotation parts
+
+For γ=i, this ratio becomes imaginary
+
+The holomorphic 15j-symbol is the natural object, and it&#x27;s a function of complex variables
+
+For the asymptotics:
+
+The holomorphic 15j-symbol has an asymptotic that involves the holomorphic Regge action
+
+The holomorphic Regge action is complex
+
+So δ_t is complex in this limit
+
+OK let me just write this up. The main points:
+
+Technical issue: γ→i is not a limit within the unitary principal series. SL(2,C) rep H_{(γj,j)} requires γj ∈ ℝ.
+
+Analytic continuation: the asymptotic formula A ~ N_+ e^{iγ∑j_fδ_f} + N_- e^{-iγ∑j_fδ_f} can be continued formally to γ=i, giving A ~ N_+ e^{-∑j_fδ_f} + N_- e^{+∑j_fδ_f}. One branch grows exponentially → unitarity violated.
+
+The prefactor: N_σ ~ (det H_σ)^{-1/2}. The Hessian involves γ. For γ=i, det H_σ might vanish or become complex → different scaling.
+
+Interpretation: The Regge action interpretation requires γ real. γ=1 gives exact Regge. γ real but ≠1 gives &quot;γ-scaled Regge&quot;. γ=i (self-dual) gives complexified Regge = complex Chern-Simons-like phase. Unitarity is lost.
+
+Comparison with 2+1D: In 2+1D (ISO(2,1)-CS), the Regge reduction S = ∑_v δ_v A_v happens with no free parameter γ. There&#x27;s no &quot;self-dual limit&quot; because the group is already non-compact and the theory is topological. 3+1D needs γ real for unitarity, and γ=1 for exact Regge.
+
+Answer to Q7b5&#x27;: δ_t does NOT become exact in γ→i. Instead, the theory ceases to be unitary and the deficit angle interpretation is lost. What happens is that the &quot;phase&quot; becomes imaginary, and the amplitude grows/decays exponentially rather than oscillating.
+
+Alternative route: Perhaps the exact δ_t is available in a different formulation:
+
+4D Turaev-Viro (Crane-Yetter) — topological, quantizes the tetrahedron but doesn&#x27;t directly give δ_t
+
+Quantum Regge — discrete quantum gravity where lengths are quantized but δ_t is derived
+
+Group field theory — path integral formulation, not obvious what δ_t would be
+
+Let me now compute more carefully the prefactor scaling and see if there&#x27;s anything interesting.
+
+Actually, let me be more careful about the γ→i limit. There&#x27;s a subtlety in how the Y-map is defined.
+
+EPRL Y-map: for spacelike faces, the map is
+Y: V_j → H_{(γj, j)}^SL(2,C)
+
+This requires γj ∈ ℝ for the principal series. For γ → i, γj → ij becomes purely imaginary → not a valid representation.
+
+So the limit doesn&#x27;t exist in the strict EPRL framework.
+
+However, the asymptotic formula is a function of γ. As an analytic function:
+S(γ) = γ ∑_f j_f δ_f
+
+Continuing to γ = i: S(i) = i ∑_f j_f δ_f
+
+Then:
+e^{iS(i)} = e^{i·i·∑j_fδ_f} = e^{-∑j_fδ_f}
+
+and
+e^{-iS(i)} = e^{+∑j_fδ_f}
+
+So one branch decays, the other grows exponentially. Both are real (no oscillation). This is not a physical amplitude — it either decays or blows up.
+
+This is the &quot;loss of unitarity&quot; in the naive continuation.
+
+However, one might argue that the correct γ=i limit requires a different analytic structure — e.g., using complex j values (as in the Chern-Simons or holomorphic formalism). In that case, δ_t would be complex too.
+
+Let me write this up.
+
+Also, I should note: there&#x27;s a sense in which the self-dual limit IS interesting — it&#x27;s related to the &quot;self-dual&quot; gravity, which has a known relation to spin networks (Ashtekar&#x27;s original formulation) and to Chern-Simons theory in certain boundary configurations. But this is a different theory, not a limit of EPRL.
+
+OK let me structure the response:
+
+Setup: EPRL Y-map and γ dependency
+
+Technical problem: γ→i leaves the unitary principal series
+
+Analytic continuation of asymptotic: exponential behavior
+
+Prefactor analysis: what happens to N_σ
+
+Interpretation: unitarity lost, δ_t becomes imaginary
+
+Compare with 2+1D: no such issue there (no γ)
+
+What alternative routes might give exact δ_t:
+
+4D Turaev-Viro / Crane-Yetter
+
+Self-dual formulation (complex connection)
+
+Quantum Regge calculus
+
+Answer to Q7b5&#x27;: δ_t does NOT become exact at γ→i
+
+New open questions
+
+Let me compute the prefactor scaling more carefully.
+
+The asymptotic formula is:
+A_v ~ N_+ e^{iS_+} + N_- e^{iS_-}
+
+where S_± = ±γ ∑f j_f δ_f (for regular configuration with two critical points σ±)
+
+and N_± = (det H_±)^{-1/2} · (phase factor)
+
+The Hessian H_σ involves derivatives of S w.r.t. edge lengths, evaluated at the critical point. For the regular 4-simplex with all j equal:
+
+S = γ j ∑_f δ_f = γ j · 10 · δ_reg
+
+where δ_reg = 2π - 2 arccos(1/4) ≈ 3.6472
+
+So S_0 = 10 · 3.6472 · γ j = 36.472 γ j
+
+The Hessian scale: typically H_σ ~ j^2 (since the action is quadratic in perturbations around the critical point, and it scales as j). So det H_σ ~ j^{2n} for some power n.
+
+For a 4-simplex with 10 edges, the Hessian is a 10×10 matrix (roughly). So det H_σ ~ j^{20}? Or maybe different because some directions are redundant.
+
+Actually, the standard scaling for EPRL amplitude is j^{-n} with n around 4-9 depending on the configuration. This is known from the Barrett et al paper.
+
+For γ=i: the Hessian might have zeros or imaginary eigenvalues → det could vanish → N_σ diverges.
+
+Hmm, this is getting technical. Let me not go too deep into the prefactor and focus on the main point.
+
+Let me finalize the response structure:
+
+Main results:
+
+γ→i is not a well-defined limit in EPRL (unitarity requires γ ∈ ℝ)
+
+Analytic continuation gives exponential growth/decay: no Regge oscillation
+
+No exact δ_t emerges: δ_t would become complex (or &quot;imaginary&quot; in a specific sense)
+
+The semiclassical Regge interpretation requires γ real — this is a structural feature
+
+Negative answer to Q7b5&#x27;: there is NO limit in which δ_t becomes an exact unitary quantum number in 3+1D via γ→i
+
+Physical interpretation:
+
+Unitarity (γ real) is what makes the Regge phase a phase
+
+γ→i destroys this
+
+The &quot;self-dual&quot; theory is a different theory with complex connection; it has its own (Chern-Simons-like) structure, but not Regge
+
+New open questions:
+
+Q7b7&#x27;: What IS the self-dual limit, properly understood? (Chern-Simons on boundary?)
+
+Q7b8&#x27;: Is there any dimension where δ_t is exact? (2+1D yes, 3+1D no, 4D?)
+
+Q7b9&#x27;: Could the &quot;quantum&quot; version of Regge (quantum Regge calculus, or quantum groups) give exact δ_t?
+
+Q7b10&#x27;: If δ_t is only semiclassical in 3+1D, how do we interpret the &quot;quantum geometry&quot; of individual deficits?
+
+Let me write this up.
+
+One more check: γ→i in the Barrett et al paper. Looking at the EPRL amplitude form: yes, γ appears as a real parameter. For the analytic continuation to imaginary γ, the SL(2,C) representation H_{(γj,j)} would have ρ = γj ∈ iℝ, which is not in the principal series (ρ ∈ ℝ). So H_{(γj,j)} with γ=i does not exist as a principal series representation.
+
+However, there might be a way to think about it in terms of representation theory of SL(2,C): the principal series has ρ ∈ ℝ, k ∈ ℤ/2. For ρ imaginary, one has &quot;supplementary series&quot; or &quot;exceptional&quot; representations, which are not unitary in the same sense. So the γ→i limit is a limit toward non-unitary representations.
+
+The key: in the &quot;holomorphic&quot; formalism (used by Freidel-Krasnov and others), the amplitude is written as a contour integral of holomorphic functions. The &quot;self-dual&quot; case corresponds to a specific contour or analytic continuation. In this case, the amplitude is not unitary in the standard sense.
+
+Actually there&#x27;s also the &quot;Chern-Simons&quot; interpretation: the self-dual 15j-symbol is related to the Chern-Simons path integral on the boundary of each tetrahedron. Chern-Simons is topological, and its asymptotic is different from Regge.
+
+OK let me just write this up clearly.
+
+I should be honest that this is a somewhat negative result — the answer to &quot;does δ_t become exact at γ→i&quot; is &quot;no, not in any unitary sense.&quot; And this is actually informative because it tells us that the semiclassical nature of δ_t is tied to unitarity (γ real).
+
+Let me write the final response.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>020 — Q7b: Siirtymä 3+1D:hen ja 4-simplikaation Regge-toiminto</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="019.html">&larr; Edellinen</a> &middot; <a href="021.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">020</span> Q7b: Siirtymä 3+1D:hen ja 4-simplikaation Regge-toiminto <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Valitse kumpi parempi tässä vaiheessa.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-miksi-31d-on-eri-ongelma">1. Miksi 3+1D on eri ongelma</a></li>
+<li><a href="#2-4-simplikaatio-perusrakenne">2. 4-simplikaatio: perusrakenne</a></li>
+<li><a href="#3-regge-toiminto-31dssa">3. Regge-toiminto 3+1D:ssä</a></li>
+<li><a href="#4-holonomia-31dssa-mika-on-analogi">4. Holonomia 3+1D:ssä: mikä on analogi?</a></li>
+<li><a href="#5-barrettcrane-ja-ponzanoregge-raja">5. Barrett–Crane- ja Ponzano–Regge-raja</a></li>
+<li><a href="#6-mita-31d-lasku-antoi">6. Mitä 3+1D-lasku antoi</a></li>
+<li><a href="#7-uusi-avoin-kysymys-q7b1">7. Uusi avoin kysymys Q7b1</a></li>
+<li><a href="#8-seuraava-askel">8. Seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Valitsen <strong>Q7b (3+1D)</strong>. Perustelut:</p>
+<ul>
+<li><strong>2+1D on topologinen.</strong> Sillä ei ole paikallisia vapausasteita — ei gravitaatioaaltoja, ei todellista dynamiikkaa. Koko ISO(2,1)-ketju on ollut matemaattisesti puhdas mutta fysikaalisesti tyhjä: se ei kuvaa todellista gravitaatiota.</li>
+<li><strong>Q7a (Turaev–Viro) on tunnettu konstruktio.</strong> Se kvantittaa ISO(2,1)-CS-teorian suoraan, mutta ei kerro mitään uutta siitä rakenteesta, jonka olemme rakentaneet — se vain lisää kerroksen (quantum group, 6j-symbolit) jo valmiin päälle. Se on "quantize gravity" -ohjelmaa, ei Penrosen "gravitize quantum mechanics" -ohjelmaa.</li>
+<li><strong>3+1D on se, missä Penrosen ohjelma elää.</strong> Spin-verkot, twistorit, Regge-lasku 4-simplikaatioilla — kaikki se, mitä aiemmassa keskustelussa (liitteessä) mainittiin, on 3+1D:tä. Jos haluamme ymmärtää, miten holonomia → kaarevuus toimii <em>oikeassa</em> gravitaatiossa, on siirryttävä 3+1D:hen.</li>
+</ul>
+<p>Aloitan 3+1D-laskun ja katson, kuinka pitkälle pääsen yhdessä askeleessa.</p>
+<hr />
+<h2 id="1-miksi-31d-on-eri-ongelma">1. Miksi 3+1D on eri ongelma</h2>
+<p>2+1D:ssä Einstein–Hilbert-toiminta on <strong>täsmälleen</strong> Chern–Simons-toiminta ISO(2,1)-yhteydelle. Tämä on erikoistapaus, joka ei yleisty:</p>
+<ul>
+<li>2+1D:ssä ei ole gravitaatioaaltoja (ei paikallisia vapausasteita).</li>
+<li>2+1D:ssä kosmologinen vakio (\Lambda) muuttaa ryhmän SO(3,1):ksi tai SO(2,2):ksi, mutta rakenne pysyy topologisena.</li>
+<li>3+1D:ssä gravitaatiolla on <strong>2 paikallista vapausastetta</strong> (aaltojen kaksi polarisaatiota), ja toiminta on Palatini–Einstein–Hilbert, ei Chern–Simons.</li>
+</ul>
+<p>Siksi 3+1D:ssä ei ole suoraa "holonomia → deficit angle" -vastaavuutta. On kaksi tunnettua reittiä:</p>
+<p><strong>(a) Ashtekar-formalismi ja spin-verkot.</strong><br />
+Yhteys on (SU(2))-arvoinen (A_a^i) (Ashtekar-yhteys), ja holonomia on (SU(2))-alkio. Kaarevuus on (F_{ab}^i), ja Regge-raja (Ponzano–Regge, Barrett–Crane) antaa (\delta_v):n (SU(2))-holonomian kulmana. Tämä on 3+1D:n analogi ISO(2,1)-rakenteelle, mutta ryhmä on (SU(2)) (kompakti) eikä ISO(2,1) (ei-kompakti).</p>
+<p><strong>(b) Regge-lasku 4-simplikaatioilla.</strong><br />
+4-simplikaatio on 3+1D:n perusrakennelma: 5 kärkeä, 10 särmää, 10 kolmiota, 5 tetraedria. Deficit angle on kunkin kolmion ympärillä (ei kärjen), ja toiminta on (\sum_{\text{kolmiot}}\delta_t A_t). Tämä on suora 3+1D-yleistys.</p>
+<p>Kumpi on lähempänä aiempaa työtämme? <strong>(b) Regge-lasku 4-simplikaatiolla</strong> on suorempi yleistys: se korvaa tetraedrin (3-simplikaatio) 4-simplikaatiolla ja kärkideficitit kolmioiden deficit-angeleilla. <strong>(a) Ashtekar</strong> taas on kvanttiteorian reitti, joka vaatii uuden koneiston (spin-verkot, area-operaattori).</p>
+<p>Aloitan <strong>(b)</strong>:llä, koska se on konkreettisempi ja liittyy suoraan aiempaan.</p>
+<h2 id="2-4-simplikaatio-perusrakenne">2. 4-simplikaatio: perusrakenne</h2>
+<p>4-simplikaatio (\sigma^4) on 4-ulotteisen simplikaalikompleksin peruselementti:
+- 5 kärkeä (vertexiä)
+- 10 särmää
+- 10 kolmiota (2-simplikaatiota)
+- 5 tetraedria (3-simplikaatiota)
+- 1 hypertetraedri (4-simplikaatio itse)</p>
+<p><strong>Keskeinen ero 2+1D:hen:</strong> 2+1D:ssä deficit angle on kärjessä (jota ympäröi monikulmio). 3+1D:ssä deficit angle on <strong>kolmiossa</strong> (jota ympäröi tetraedrien joukko). Tämä johtuu siitä, että 4-ulotteisessa aika-avaruudessa kaarevuus on koodattu 2-pinnoille (kolmioille), ei pisteille.</p>
+<h2 id="3-regge-toiminto-31dssa">3. Regge-toiminto 3+1D:ssä</h2>
+<p>Regge-toiminto on</p>
+<p>[
+S_{\rm Regge}=\frac{1}{8\pi G}\sum_{t\in\text{kolmiot}}\delta_t\,A_t,
+]</p>
+<p>missä
+- (\delta_t=2\pi-\sum_{h\supset t}\theta_{t,h}) on kolmion (t) ympärillä olevien tetraedrien dihedral-kulmien summan poikkeama (2\pi):stä,
+- (A_t) on kolmion (t) pinta-ala.</p>
+<p>Tämä on <strong>täsmälleen</strong> 3+1D:n versio aiemmasta (\sum_v\delta_v A_v):sta: kärjet → kolmiot, pinta-alat → pinta-alat. Rakenne on sama.</p>
+<h2 id="4-holonomia-31dssa-mika-on-analogi">4. Holonomia 3+1D:ssä: mikä on analogi?</h2>
+<p>2+1D:ssä holonomia oli dualifaceen ympäri, ja se antoi rotaation (\delta_v):n verran. 3+1D:ssä luonnollinen kysymys: <strong>minkä ympäri holonomia kiertää?</strong></p>
+<p>Vastaus: <strong>kolmion (t) ympäri</strong>, mutta ympäröivä rakenne on nyt 2-ulotteinen pallo (tetraedrien joukko, jotka jakavat kolmion (t)). Tämä on <strong>linkki</strong> kolmion ympärillä: se on (S^1)-niemi, jonka ympäri tetraedrit järjestäytyvät.</p>
+<p>Holonomia on (SU(2))-alkio (tai (SL(2,\mathbb C))-alkio, jos käytetään Lorentzin ryhmää). Sen rotaatio-osa antaa (\delta_t):n, ja translaatio-osa (jos käytetään ISO(3,1):tä) antaa torsion.</p>
+<p><strong>Mutta:</strong> 3+1D:ssä (SU(2))-holonomia ei ole suoraan (\delta_t). (SU(2)):n alkiot ovat muotoa (e^{i\theta\hat n\cdot\sigma}), ja kulma (\theta\in[0,2\pi]). Deficit angle (\delta_t\in[0,2\pi)) voidaan samaistaa (\theta):n kanssa vain, jos holonomia on rotaatio (SU(2)):n yhdessä (U(1))-aliryhmässä — mikä ei ole yleistä.</p>
+<p>Tämä on <strong>ensimmäinen uusi ongelma 3+1D:ssä:</strong> holonomia on (SU(2))-alkio (3 parametria), mutta deficit angle on yksi luku. Miten (\delta_t) poimitaan (SU(2))-holonomiasta?</p>
+<h2 id="5-barrettcrane-ja-ponzanoregge-raja">5. Barrett–Crane- ja Ponzano–Regge-raja</h2>
+<p>Tunnettu vastaus:</p>
+<p><strong>(a) Ponzano–Regge (3D):</strong> (SU(2))-holonomia kolmion ympäri on (R(\delta)), ja (\delta) on suoraan holonomian kulma. Toimii, koska 3D:ssä (SU(2))-holonomia on aina rotaatio yhdessä tasossa (2D-gravitaation topologia).</p>
+<p><strong>(b) Barrett–Crane (4D):</strong> (SO(4))- tai (SL(2,\mathbb C))-holonomia, ja raja on (\delta_t) vain <strong>symmetrisessä rajoituksessa</strong>, jossa holonomia on simpleksinen (rotaatio yhdessä 2-tasossa). Yleisessä tapauksessa holonomia sisältää sekä rotaation että "boost"-osan, ja (\delta_t):n poimiminen vaatii lisävalinnan.</p>
+<p><strong>Konkreettinen havainto:</strong> 3+1D:ssä holonomia → deficit angle -kartta <strong>ei ole yksikäsitteinen</strong>. Tämä on uusi avoin kysymys, jota 2+1D:ssä ei ollut (siellä (ISO(2,1))-holonomia oli aina muotoa (R(\delta)\ltimes 0) torsion-free-ehdolla).</p>
+<h2 id="6-mita-31d-lasku-antoi">6. Mitä 3+1D-lasku antoi</h2>
+<p><strong>Ratkaisi:</strong></p>
+<ul>
+<li><strong>Rakenne säilyy:</strong> Regge-toiminto on (\sum_t\delta_t A_t), ja holonomia on kolmion ympäri. 2+1D:n kärki → 3+1D:n kolmio -vastine on olemassa.</li>
+<li><strong>Dynamiikka on olemassa:</strong> Palatini–Einstein–Hilbert-toiminta redusoituu Regge-toimintoon (Regge 1961, edelleen voimassa).</li>
+</ul>
+<p><strong>Ei ratkaissut:</strong></p>
+<ul>
+<li><strong>Holonomia → (\delta_t) ei ole yksikäsitteinen.</strong> (SU(2))- tai (SL(2,\mathbb C))-holonomia sisältää enemmän informaatiota kuin yksi kulma (\delta_t). Tarvitaan lisärakenne (simpleksisyys, symmetrinen raja, tai jokin muu valinta).</li>
+<li><strong>Ashtekar-reitti on eri.</strong> Spin-verkot antavat area-operaattorin kvantittumisen ((\sim\ell_P^2)), mutta eivät suoraan (\delta_t):tä. Yhteys Regge-laskuun on epäsuora (Ponzano–Regge 3D:ssä, Barrett–Crane 4D:ssä).</li>
+<li><strong>Paikalliset vapausasteet:</strong> 3+1D:ssä on gravitaatioaaltoja, ja Regge-lasku (joka on klassinen diskreetio) ei suoraan sisällä niitä — ne tulevat jatkumon rajasta.</li>
+</ul>
+<h2 id="7-uusi-avoin-kysymys-q7b1">7. Uusi avoin kysymys Q7b1</h2>
+<p><strong>Miten (\delta_t) poimitaan (SL(2,\mathbb C))-holonomiasta kolmion ympäri?</strong></p>
+<p>Kandidaatteja:</p>
+<ol>
+<li><strong>Simpleksinen raja:</strong> rajoitutaan holonomioihin, jotka ovat muotoa (R(\delta_t)) jossakin 2-tasossa. Tämä on Barrett–Crane-raja, ja se on tunnettu mutta ei ole yleinen.</li>
+<li><strong>Kaksi holonomiaa:</strong> kirjoita (SL(2,\mathbb C))-holonomia kahden (SU(2))-holonomian tulona (Ashtekar-Barbero-muuttuja (\gamma):llä). (\delta_t) voisi olla näiden kahden kulmien ero tai summa.</li>
+<li><strong>Trace:</strong> (\delta_t=\arccos(\mathrm{Tr}(U)/2)) jossakin representaatiossa. Tämä on yksinkertainen mutta ei ole selvästi oikea — (SL(2,\mathbb C)):n jälki on kompleksinen.</li>
+<li><strong>Geometrinen tulkinta:</strong> (\delta_t) on se kulma, joka tarvitaan, jotta tetraedrit sulkeutuvat kolmion ympäri. Tämä on <strong>määritelmä</strong>, ei johdos — ja se on se, mitä Regge-lasku jo käyttää.</li>
+</ol>
+<p>Kandidaatti 4 on lähinnä sitä, mitä olemme tehneet: (\delta_t) määritellään geometriasta, ei holonomiasta. Jos haluamme johtaa (\delta_t):n holonomiasta, tarvitaan jokin ehto, joka sitoo holonomian geometriaan.</p>
+<h2 id="8-seuraava-askel">8. Seuraava askel</h2>
+<p>Kaksi luontevaa jatkoa:</p>
+<p><strong>(A) Ashtekar-reitti:</strong> siirry (SU(2))-Ashtekar-muuttujaan, jossa holonomia on (SU(2))-alkio ja area-operaattori on kvantittunut. Tämä on LQG:n reitti, ja se on hyvin dokumentoitu. Konkreettinen askel: laske (SU(2))-holonomia 4-simplikaation kolmion ympäri ja katso, onko sen kulma (\delta_t) jossakin rajoituksessa.</p>
+<p><strong>(B) Jää 3+1D-Reggeen ja yritä ymmärtää, miksi holonomia → (\delta_t) ei ole yksikäsitteinen.</strong> Tämä on käsitteellisempi kysymys: onko (\delta_t) edes oikea suure 3+1D:ssä, vai pitäisikö holonomian antaa koko (SL(2,\mathbb C))-alkio (jolloin "kaarevuus" on 6-parametrinen, ei 1-parametrinen)?</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se yhdistyy suoraan Penrosen spin-verkkoihin, jotka mainittiin aiemmassa keskustelussa. Se on myös se reitti, jota LQG on kulkenut 30 vuotta, joten sille on olemassa valmis kirjallisuus.</p>
+<p>Kumpi — (A) Ashtekar-reitti vai (B) käsitteellinen analyysi?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (3.1 kt)</summary><div class="thinking-body">The user asks me to choose between Q7a (quantization) and Q7b (3+1D) as the next step. Let me think about which is more productive at this stage.
+
+Q7a (quantization): Turaev-Viro, quantum groups, discrete representations of SO(2,1). This is well-understood but requires substantial new machinery (quantum groups, 6j-symbols). It&#x27;s a well-trodden path but adds complexity without touching the &quot;3+1D&quot; question which is where the real physics is.
+
+Q7b (3+1D): This is where actual gravity lives. 2+1D gravity is topological (no local degrees of freedom), so the whole exercise so far, while mathematically clean, doesn&#x27;t describe real gravity. Moving to 3+1D is where the real challenge is, and where the connection to Penrose&#x27;s program (spin networks, twistors) becomes relevant.
+
+I think Q7b is the better choice because:
+
+2+1D has no local degrees of freedom - it&#x27;s a toy model
+
+The real question is 3+1D gravity
+
+It connects back to Penrose&#x27;s program (spin networks, twistors)
+
+Q7a is technically well-understood (Turaev-Viro) and can be added later without changing the fundamental structure
+
+However, there&#x27;s an argument for Q7a too: quantization is a prerequisite for any quantum gravity claim, and the discrete representation structure might reveal something about the geometry.
+
+Let me think again. The user&#x27;s original program is &quot;gravitize quantum mechanics, not quantize gravity&quot; (Penrose). So the goal is to derive gravity FROM quantum mechanics, not to quantize gravity. In that light:
+
+Q7a (quantization of the ISO(2,1) CS theory) is actually a step toward &quot;quantize gravity&quot; - it&#x27;s the standard loop quantum gravity approach
+
+Q7b (3+1D) is where the actual physics lives and where Penrose&#x27;s program operates
+
+But wait - the whole ISO(2,1) construction is classical. The user&#x27;s program wants to understand how quantum mechanics gives rise to geometry. So we need to eventually quantize. But doing 2+1D quantization first might be too narrow.
+
+Actually, I think the more productive path is:
+
+Go to 3+1D first (Q7b), because 2+1D is topologically trivial and might mislead
+
+Then come back to quantization in 3+1D, which is the real problem
+
+But 3+1D is very hard - we won&#x27;t get far in one calculation.
+
+Alternatively:
+
+Q7a is tractable and gives us a first quantum example
+
+Then Q7b with the quantum structure in hand
+
+Hmm. Let me think about what would be most interesting/productive for the user.
+
+I think Q7b (3+1D) is better because:
+
+It&#x27;s the real physics
+
+It connects to spin networks, which is where Penrose&#x27;s program goes
+
+Q7a (Turaev-Viro) is a well-known construction that doesn&#x27;t teach us anything new about the structure we&#x27;ve built - it just quantizes it
+
+The 3+1D transition is where the real conceptual challenges are
+
+But actually, I realize there&#x27;s a subtlety: 3+1D gravity has local degrees of freedom (gravitational waves), which means the Chern-Simons approach fundamentally doesn&#x27;t generalize. So Q7b isn&#x27;t just &quot;do the same thing in higher dimensions&quot; - it&#x27;s a fundamentally different problem. This makes Q7b more interesting but harder.
+
+I&#x27;ll recommend Q7b, but honestly explain the trade-off.
+
+Let me be direct: I&#x27;ll choose Q7b (3+1D) and explain why, then actually do the calculation.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>016 — Q4f: Ei ei-triviaalia τ:ta unitaariselle projektiolle</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="015.html">&larr; Edellinen</a> &middot; <a href="017.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">016</span> Q4f: Ei ei-triviaalia τ:ta unitaariselle projektiolle <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Yritetään ratkaista Q4f.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-q4fn-tasmallinen-muoto">1. Q4f:n täsmällinen muoto</a></li>
+<li><a href="#2-ehto-yleiselle-taulle">2. Ehto yleiselle (\tau):lle</a></li>
+<li><a href="#3-ratkaisut-taunpi-ovat-triviaaleja">3. Ratkaisut (\tau=n\pi) ovat triviaaleja</a></li>
+<li><a href="#4-vastaus-q4faan">4. Vastaus Q4f:ään</a></li>
+<li><a href="#5-mita-tama-tarkoittaa-ja-mita-seuraavaksi">5. Mitä tämä tarkoittaa ja mitä seuraavaksi</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein laskun loppuun asti. Tulos on selvä negatiivinen tälle mallille, mutta se kertoo tarkalleen, miksi projektio ei toimi — ja mitä pitäisi muuttaa.</p>
+<hr />
+<h2 id="1-q4fn-tasmallinen-muoto">1. Q4f:n täsmällinen muoto</h2>
+<p>Merkitään (V) = yhden alaspin-spinin avaruus (4-ulotteinen), (u=(1,1,1,1)), ja (W=u^\perp) = constraint-avaruus (3-ulotteinen). (P:V\to W) on ortogonaaliprojektio.</p>
+<p>(U_{\rm loop}) on unitaarinen (V):llä (kolmen unitaarisen parin tulo). Siksi:</p>
+<p>[
+|PU_{\rm loop}v|^2=|v|^2-|(I-P)U_{\rm loop}v|^2.
+]</p>
+<p>Siis (PU_{\rm loop}P) on unitaarinen (W):llä <strong>jos ja vain jos</strong> (U_{\rm loop}W\subseteq W), eli (U_{\rm loop}) säilyttää constraint-avaruuden.</p>
+<p>Edelleen: (U_{\rm loop}W\subseteq W) joss (U_{\rm loop}^\dagger u\propto u) (koska (W=u^\perp)), ja koska (U_{\rm loop}) on unitaarinen/normaali, tämä on yhtäpitävää sen kanssa, että <strong>(u) on (U_{\rm loop}):n eigenvektori</strong>.</p>
+<h2 id="2-ehto-yleiselle-taulle">2. Ehto yleiselle (\tau):lle</h2>
+<p>Aiemmista laskuista (kirjoitettu auki kolmen parin tulona):</p>
+<p>[
+U_{\rm loop}e_1=c^3e_1,
+]
+[
+U_{\rm loop}e_2=(p^2c+q^3)e_2+pqc\,e_3+pq(c+q)e_4,
+]
+[
+U_{\rm loop}e_3=pq(c+q)e_2+p^2c\,e_3+q(qc+p^2)e_4,
+]
+[
+U_{\rm loop}e_4=cpq\,e_2+c^2q\,e_3+cp^2e_4.
+]</p>
+<p>Siten (U_{\rm loop}u = \sum_{k=1}^4 U_{\rm loop}e_k):n neljän kertoimen on oltava keskenään yhtä suuria:</p>
+<p>[
+\begin{aligned}
+\text{(K1)}&amp;\quad c^3,\
+\text{(K2)}&amp;\quad p^2c+q^3+2pqc+pq^2,\
+\text{(K3)}&amp;\quad pqc+p^2c+c^2q,\
+\text{(K4)}&amp;\quad pqc+pq^2+q^2c+p^2q+cp^2.
+\end{aligned}
+]</p>
+<p>Käytän parametrisointia (p=e^{i\tau/2}\cos\tau), (q=-ie^{i\tau/2}\sin\tau), (c=e^{-i3\tau/2}).</p>
+<p><strong>Ehto (K1)=(K3):</strong> jaetaan (c):llä (se on faasi, joten (c\ne0)):</p>
+<p>[
+c^2-cq=p(p+q).
+]</p>
+<p>Sijoitetaan: (p+q=e^{-i\tau/2}) ja (p(p+q)=\cos\tau). Siis</p>
+<p>[
+e^{-i3\tau}+ie^{-i\tau}\sin\tau=\cos\tau.
+]</p>
+<p>Errotetaan reaali- ja imaginaariosat. Kirjoitetaan (e^{-i3\tau}=\cos3\tau-i\sin3\tau) ja (ie^{-i\tau}\sin\tau=i\cos\tau\sin\tau+\sin^2\tau). Saadaan kaksi yhtälöä:</p>
+<p>[
+\text{(R)}\quad\cos3\tau+\sin^2\tau=\cos\tau,
+\qquad
+\text{(I)}\quad\cos\tau\sin\tau=\sin3\tau.
+]</p>
+<p>Yhtälöstä (I): (\sin3\tau=\sin\tau(3-4\sin^2\tau)=\sin\tau\cos\tau).</p>
+<ul>
+<li>Jos (\sin\tau\ne0): (3-4\sin^2\tau=\cos\tau), siis (4\cos^2\tau-\cos\tau-1=0), joten (\cos\tau=(1\pm\sqrt{17})/8). Kumpikaan haara ei toteuta yhtälöä (R) (tarkistin molemmat: LHS (\ne) RHS).</li>
+<li>Jos (\sin\tau=0): (\tau=n\pi).</li>
+</ul>
+<p>Siis ainoa ratkaisu on (\tau=n\pi).</p>
+<h2 id="3-ratkaisut-taunpi-ovat-triviaaleja">3. Ratkaisut (\tau=n\pi) ovat triviaaleja</h2>
+<p>Kun (\tau=n\pi), niin (a=e^{-in\pi/2}), (b=e^{i3n\pi/2}=a) ja (p=a), (q=0), (c=(-1)^n a). Silloin jokainen (U_{ij}) on skalaari kertaa identiteetti (V):llä:</p>
+<p>[
+U_{\rm loop}=(-1)^{?}\cdot a^3\cdot I_V,
+]</p>
+<p>eli pelkkä globaali faasi koko (V):llä. Erityisesti (\tau=0): (U_{\rm loop}=I_V); (\tau=\pi): (U_{\rm loop}=-iI_V); (\tau=2\pi): (U_{\rm loop}=-I_V). Kaikki ovat muotoa "faasi (\times) identiteetti".</p>
+<p>Silloin (PU_{\rm loop}P) on tietysti unitaarinen (W):llä, mutta se on pelkkä globaali faasi — <strong>ei mitään ei-triviaalia holonomiaa</strong>.</p>
+<h2 id="4-vastaus-q4faan">4. Vastaus Q4f:ään</h2>
+<p><strong>Tässä mallissa ei ole ei-triviaalia (\tau):n arvoa, jolla (PU_{\rm loop}P) olisi unitaarinen constraint-pinnalla.</strong> Ainoat ratkaisut ovat (\tau=n\pi), joilla holonomia redusoituu globaaliksi faasiksi.</p>
+<p>Tämä on rakenteellinen havainto, ei laskuvirhe:</p>
+<ol>
+<li><strong>Pari-Hamiltonin (H_{ij}) ei kommutoi constraintin (H):n kanssa.</strong> Siksi (U_{ij}) ei säilytä constraint-pintaa, ja niiden tulo (U_{\rm loop}) vuotaa ulos (W):stä kaikilla ei-triviaaleilla (\tau):n arvoilla.</li>
+<li><strong>Projisoitu holonomia (PU_{\rm loop}P) ei ole unitaarinen</strong> — osa normista katoaa. Aiemmassa (\tau=\pi/2)-laskussa normi pieneni kertoimella (1/\sqrt2).</li>
+<li><strong>Ainoat kohdat, joissa vuoto katoaa, ovat ne, joissa koko holonomia on triviaali.</strong> Eli ei-triviaali kaarevuus ja constraint-yhteensopivuus ovat tässä mallissa ristiriidassa.</li>
+</ol>
+<h2 id="5-mita-tama-tarkoittaa-ja-mita-seuraavaksi">5. Mitä tämä tarkoittaa ja mitä seuraavaksi</h2>
+<p>Negatiivinen tulos kertoo, että <strong>naaiivi projektio ei ole oikea tapa määritellä fysikaalista holonomiaa constrained-järjestelmässä</strong>. Tämä ei ole yllättävää: LQG:ssa holonomia on kytkentäkentän holonomia, joka muuntuu kovariantisti Gauss-constraintin alla — se ei ole pelkkä unitaarinen operaattori kinemaattisella Hilbertin avaruudella. Mallistamme puuttuu vastaava rakenne.</p>
+<p>Konkreettisia jatkosuuntia:</p>
+<p><strong>(A) Muuta kytkentää (J/\omega).</strong> Yritä löytää (J/\omega), jossa (H_{ij}) kommutoi (H):n kanssa (tai ainakin (U_{ij}) säilyttää constraint-pinnan). Se vaatisi, että ([H_{ij},H]=0) kaikille pareille — todennäköisesti mahdotonta tälle (H):lle, mutta rajoitetumpi ehto (vain silmukan yli) voisi toimia.</p>
+<p><strong>(B) Muuta silmukan topologiaa.</strong> Kokeile eri järjestystä (esim. (U_{23}U_{42}U_{34})) tai eri silmukkaa (kärjen 2 ympäri). Symmetria saattaa antaa eri tuloksen, mutta edellä laskettu ehto on silmukan muodosta riippumaton niin kauan kuin silmukka on kolmio.</p>
+<p><strong>(C) "Dressattu" holonomia.</strong> Määrittele fysikaalinen holonomia operaattorina, joka sisältää constraint-pinnan palauttavan korjauksen jokaisen askeleen jälkeen (vrt. avoimet Wilson-viivat LQG:ssa). Tämä on käsitteellisesti oikea suunta mutta vaatii uuden määritelmän.</p>
+<p><strong>(D) Hyväksy normin pieneneminen fysikaalisena.</strong> (1-|PU_{\rm loop}P|^2) voitaisiin tulkita "vuotona", joka on verrannollinen kaarevuuteen tai deficit angleen. Tämä olisi spekulatiivista mutta laskettavissa: vertaa (|PU_{\rm loop}P|^2):ta aiemmin laskettuun (\delta_i=\pi):hin eri tiloille.</p>
+<p><strong>(E) Siirry Dirac- tai ryhmäkeskiarvoistettuun inner-tuloon.</strong> Jos fysikaalinen inner-tulo ei ole pelkkä rajoitus kinemaattisesta, projektio (P) muuttuu. Kolmen kubitin mallissa tämä ei muuta mitään (koska constraint on eksakti), mutta jos lisätään jatkuva spektri tai gauge-ryhmä, tilanne voi muuttua.</p>
+<p>Itse pitäisin <strong>(C)</strong> ja <strong>(D)</strong> kiinnostavimpina. (C) on käsitteellisesti oikea mutta vaatii uuden määritelmän; (D) on laskettavissa oleva konkreettinen testi, joka kertoo, onko normin pienenemisellä fysikaalista sisältöä.</p>
+<p>Kumpi seuraavaksi — (C), (D), vai jokin muu?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (50.1 kt)</summary><div class="thinking-body">The user wants me to tackle Q4f: whether there exists a choice of τ or state such that P U_loop P is genuinely unitary on the constraint surface. Let me think about this carefully.
+
+Let me set up the problem clearly.
+
+We have the 4-qubit model with H = (ω/2)Σσ_z^i + J Σ_{i&lt;j} σ^i·σ^j.
+
+At J/ω = 1/2, the constraint space is S=1, m=1, which is 3-dimensional. Basis: |k⟩ = one spin down at site k, with constraint Σa_k = 0, Σ|a_k|² = 1.
+
+The pair Hamiltonian H_{ij} doesn&#x27;t preserve the constraint space. The loop operator U_loop = U_42 U_34 U_23 acts on the 4-dim one-down-spin space, and we project with P onto the 3-dim constraint space (hyperplane Σa_k = 0).
+
+The question: is there a τ such that P U_loop P is unitary on the constraint space?
+
+First, let me think about the structure. U_loop is an operator on the 4-dim space V (one-down-spin states |k⟩, k=1..4). The constraint space is the 3-dim hyperplane W = {v : Σv_k = 0}.
+
+P: V → W is the orthogonal projection. P U_loop P: W → W is a map from W to W. It&#x27;s unitary on W iff P U_loop P is an isometry on W (since dim W finite, isometry = unitary).
+
+P U_loop P is an isometry on W iff for all v ∈ W, ||P U_loop v|| = ||v||.
+
+Now, U_loop is unitary on V (product of unitaries). So ||U_loop v|| = ||v|| for all v. Then ||P U_loop v||² = ||v||² - ||(I-P) U_loop v||².
+
+So P U_loop P is unitary on W iff (I-P) U_loop v = 0 for all v ∈ W, i.e., U_loop W ⊆ W. I.e., U_loop preserves the constraint space W.
+
+So the question reduces to: does U_loop preserve W for some τ?
+
+Since W is defined by Σv_k = 0, i.e., W = ker(⟨1|) where |1⟩ = (1,1,1,1).
+
+U_loop preserves W iff U_loop^{-1} (or U_loop†) maps |1⟩ to a multiple of |1⟩. Actually, U_loop W ⊆ W iff U_loop† W⊥ ⊆ W⊥. W⊥ = span{|1⟩}. So iff U_loop†|1⟩ ∝ |1⟩, i.e., |1⟩ is an eigenvector of U_loop† (hence also of U_loop).
+
+So the condition is: |1⟩ is an eigenvector of U_loop for some τ.
+
+Now let&#x27;s compute U_loop = U_42 U_34 U_23 in the one-down-spin basis {|1⟩,|2⟩,|3⟩,|4⟩}.
+
+From the previous calculation with general τ:
+
+U_{ij} = p(|i⟩⟨i| + |j⟩⟨j|) + q(|i⟩⟨j| + |j⟩⟨i|) + c Σ_{k≠i,j} |k⟩⟨k|
+
+where p=(a+b)/2, q=(a-b)/2, and a=e^{-iτ/2}, b=e^{i3τ/2}, c=e^{-i3τ/2} (using ω=1, J=1/2).
+
+Wait, let me recheck the eigenvalues. For J/ω = 1/2:
+
+H_{ij} = (1/2)(σ_z^i + σ_z^j) + (1/2) σ^i·σ^j.
+
+Eigenvalues: for the pair, σ_z^i + σ_z^j has eigenvalues 2, 0, 0, -2 (triplet m=1, triplet m=0 and singlet, triplet m=-1). And σ^i·σ^j has eigenvalues 1 on triplets, -3 on singlet.
+
+So:
+
+|↑↑⟩: (1/2)(2) + (1/2)(1) = 1 + 1/2 = 3/2.
+
+|↑↓⟩, |↓↑⟩ (triplet m=0 part): (1/2)(0) + (1/2)(1) = 1/2.
+
+|t_0⟩ singlet... wait the triplet m=0 has eigenvalue 1 for σ·σ, singlet has -3.
+
+Triplet m=0: (1/2)(0) + (1/2)(1) = 1/2.
+
+Singlet: (1/2)(0) + (1/2)(-3) = -3/2.
+
+|↓↓⟩: (1/2)(-2) + (1/2)(1) = -1 + 1/2 = -1/2.
+
+So eigenvalues: 3/2 (triplet m=1), 1/2 (triplet m=0), -1/2 (triplet m=-1), -3/2 (singlet).
+
+Wait, I need to double check. Earlier I wrote eigenvalues 3/2, 1/2, -1/2, -3/2. And I said |↓↓⟩ is triplet m=-1 with eigenvalue -1/2. Let me verify: H_{ij}|↓↓⟩ = (1/2)(-2)|↓↓⟩ + (1/2)(+1)|↓↓⟩ = -1 + 1/2 = -1/2. Yes.
+
+Now in the one-down-spin space, the relevant pair states are:
+
+If the down spin is outside {i,j}: state |k⟩ with k∉{i,j}. Then sites i,j are both up, so they&#x27;re in |↑↑⟩ = triplet m=1, eigenvalue 3/2. So phase e^{-i3τ/2} = c.
+
+If the down spin is at i or j: states |i⟩, |j⟩. These are |↓↑⟩ and |↑↓⟩ at sites (i,j). These decompose as triplet m=0 + singlet:
+|↓↑⟩ = (1/√2)(|t_0⟩ + |s⟩), |↑↓⟩ = (1/√2)(|t_0⟩ - |s⟩).
+Triplet m=0 has eigenvalue 1/2, singlet has eigenvalue -3/2.
+So U_{ij} acting on span{|i⟩,|j⟩}:
+U_{ij}(|i⟩+|j⟩)/√2 = e^{-iτ/2}(|i⟩+|j⟩)/√2 (triplet part),
+U_{ij}(|i⟩-|j⟩)/√2 = e^{i3τ/2}(|i⟩-|j⟩)/√2 (singlet part).
+So in the basis {|i⟩,|j⟩}: U_{ij} = e^{-iτ/2} P_triplet + e^{i3τ/2} P_singlet where P_triplet = (1/2)|i⟩+⟨i|... wait.
+
+Let me just write it as matrices. In basis {|i⟩,|j⟩}:
+|i⟩ = (1/√2)(|t_0⟩+... hmm, |↓↑⟩ = (1/√2)(|t_0⟩+|s⟩). And |t_0⟩ = (1/√2)(|↓↑⟩+|↑↓⟩), |s⟩ = (1/√2)(|↓↑⟩-|↑↓⟩).
+
+So U_{ij}|i⟩ = U_{ij}|↓↑⟩ = (1/√2)(e^{-iτ/2}|t_0⟩ + e^{i3τ/2}|s⟩) = (1/2)(e^{-iτ/2}+e^{i3τ/2})|i⟩ + (1/2)(e^{-iτ/2}-e^{i3τ/2})|j⟩ = p|i⟩ + q|j⟩.
+
+Similarly U_{ij}|j⟩ = q|i⟩ + p|j⟩.
+
+where p = (a+b)/2, q = (a-b)/2, a = e^{-iτ/2}, b = e^{i3τ/2}.
+
+Yes, matches what I had. And for states outside the pair, phase c = e^{-i3τ/2}.
+
+OK so U_{ij}:
+
+|i⟩ ↦ p|i⟩ + q|j⟩
+
+|j⟩ ↦ q|i⟩ + p|j⟩
+
+|k⟩ ↦ c|k⟩ for k∉{i,j}
+
+Now compute U_loop = U_42 U_34 U_23 acting on each basis vector.
+
+Wait, the loop I defined goes 23 → 34 → 42. So applying U_23 first, then U_34, then U_42. Let me verify: U_loop = U_42 · U_34 · U_23. Yes.
+
+Apply to |1⟩:
+
+U_23: pair (2,3), |1⟩ is outside. So U_23|1⟩ = c|1⟩.
+
+U_34: pair (3,4), |1⟩ is outside. U_34(c|1⟩) = c²|1⟩.
+
+U_42: pair (4,2), |1⟩ is outside. U_42(c²|1⟩) = c³|1⟩.
+
+So U_loop|1⟩ = c³|1⟩. ✓ (matches earlier: c³ = a^9 = e^{-i9τ/2}).
+
+Apply to |2⟩:
+
+U_23: pair (2,3), |2⟩ ∈ pair. U_23|2⟩ = p|2⟩ + q|3⟩.
+
+U_34: U_34|2⟩ = c|2⟩ (2 outside pair (3,4)). U_34|3⟩ = p|3⟩+q|4⟩.
+So U_34(p|2⟩+q|3⟩) = p·c|2⟩ + q(p|3⟩+q|4⟩) = pc|2⟩ + pq|3⟩ + q²|4⟩.
+
+U_42: pair (4,2). |2⟩ ∈ pair. |3⟩,|4⟩ outside? Wait, |3⟩ is outside pair (4,2), so c|3⟩. |4⟩ is in pair.
+U_42|2⟩ = p|2⟩ + q|4⟩.
+U_42|3⟩ = c|3⟩.
+U_42|4⟩ = q|2⟩ + p|4⟩.
+
+Apply to pc|2⟩ + pq|3⟩ + q²|4⟩:
+= pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩)
+= p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩
+= (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩
+= (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩
+
+Hmm wait, let me redo. pqc·|4⟩ + q²·p|4⟩ = pqc|4⟩ + pq²|4⟩ = pq(c+q)|4⟩. Yes.
+
+So U_loop|2⟩ = (p²c + q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩.
+
+Hmm, this is getting messy. Let me consider the specific condition we&#x27;re looking for: |1⟩ being an eigenvector of U_loop.
+
+We have U_loop|1⟩ = c³|1⟩. So |1⟩ IS an eigenvector of U_loop for all τ! With eigenvalue c³.
+
+Wait, that means |1⟩ is always an eigenvector. But then U_loop†|1⟩ = c̄³|1⟩ (since c is a phase, |c|=1). So U_loop†|1⟩ ∝ |1⟩ always.
+
+Hmm, but the condition for U_loop preserving W is that U_loop†|1⟩ ∝ |1⟩ where W = {Σv_k = 0} = |1⟩⊥.
+
+Wait, I need to be careful. W⊥ = span{|1⟩} where |1⟩ = (1,1,1,1).
+
+U_loop W ⊆ W iff U_loop†(W⊥) ⊆ W⊥ iff U_loop†|1⟩ ∈ span{|1⟩} iff U_loop†|1⟩ ∝ |1⟩.
+
+Wait, actually if U_loop†|1⟩ ∝ |1⟩, that means |1⟩ is an eigenvector of U_loop†, hence of U_loop.
+
+But U_loop|1⟩ = c³|1⟩ means |1⟩ IS an eigenvector of U_loop, so it IS an eigenvector of U_loop† = (U_loop)†. So U_loop†|1⟩ = c̄³|1⟩ ∝ |1⟩.
+
+Wait, that seems to say that U_loop always preserves W?? But that contradicts my earlier calculation!
+
+Let me re-examine. Earlier I found that P U_loop P is not unitary, and I computed for τ=π/2 that U_loop|ψ⟩ leaves the constraint space.
+
+Let me recheck. For the loop I computed earlier with τ=π/2, I got:
+U_loop e_1 = c³ e_1 = a^9 e_1 with a=e^{-iπ/4}, so c³ = e^{-i3π·3/2... wait c = e^{-i3τ/2} = e^{-i3π/4}. c³ = e^{-i9π/4} = e^{-iπ/4}.
+
+Hmm, earlier I wrote c³ = a^9, with a = e^{-iπ/4}. a^9 = e^{-i9π/4} = e^{-iπ/4}·e^{-2πi} = e^{-iπ/4}. OK consistent.
+
+But then U_loop e_1 = c³ e_1 = e^{-iπ/4} e_1. So |1⟩ IS an eigenvector.
+
+And I computed U_loop|ψ⟩ where |ψ⟩ = (1/2)(|1⟩+|2⟩-|3⟩-|4⟩). Let me recompute using the general formula.
+
+Actually wait, I need to reconsider the loop direction. Let me re-examine my earlier calculation.
+
+Actually, there&#x27;s a subtlety. Earlier I defined U_loop = U_42 U_34 U_23 (right to left: first U_23, then U_34, then U_42). And I found U_loop|1⟩ = c³|1⟩.
+
+But then U_loop†|1⟩ = (c³)̄|1⟩ = c̄³|1⟩ (since |c|=1). So U_loop†|1⟩ ∝ |1⟩. Then U_loop†(W⊥) ⊆ W⊥. Which means U_loop W ⊆ W (taking orthogonal complements of both sides).
+
+Wait, if U_loop†(W⊥) ⊆ W⊥, that means (U_loop W)⊥ = U_loop†(W⊥) ⊆ W⊥. Taking orthogonal complements: U_loop W ⊇ W. Since dim U_loop W = dim W (unitary), we get U_loop W = W.
+
+So U_loop DOES preserve W! Then P U_loop P = U_loop restricted to W, which IS unitary!
+
+But my earlier calculation showed P U_loop|ψ⟩ was different from U_loop|ψ⟩, implying U_loop|ψ⟩ ∉ W.
+
+Let me recheck. |ψ⟩ = (1/2)(|1⟩+|2⟩-|3⟩-|4⟩). Sum of coefficients: 1+1-1-1 = 0. So |ψ⟩ ∈ W. ✓
+
+Then U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩).
+
+U_loop|1⟩ = c³|1⟩.
+
+I need to compute U_loop|2⟩, U_loop|3⟩, U_loop|4⟩.
+
+Let me recompute. Actually let me recompute the general formulas more carefully.
+
+For |2⟩:
+
+U_23|2⟩: pair (2,3), |2⟩ ∈ pair. U_23|2⟩ = p|2⟩+q|3⟩.
+
+U_34 on p|2⟩+q|3⟩: |2⟩ outside (3,4), so c|2⟩; |3⟩ ∈ pair (3,4), so p|3⟩+q|4⟩.
+= pc|2⟩ + q(p|3⟩+q|4⟩) = pc|2⟩ + pq|3⟩ + q²|4⟩.
+
+U_42 on pc|2⟩+pq|3⟩+q²|4⟩:
+|2⟩ ∈ pair (4,2): U_42|2⟩ = p|2⟩+q|4⟩.
+|3⟩ outside (4,2): c|3⟩.
+|4⟩ ∈ pair (4,2): U_42|4⟩ = q|2⟩+p|4⟩.
+= pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩)
+= p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩
+= (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩
+= (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩.
+
+For |3⟩:
+
+U_23|3⟩ = q|2⟩+p|3⟩.
+
+U_34 on q|2⟩+p|3⟩: |2⟩ outside, c|2⟩; |3⟩ ∈ pair, p|3⟩+q|4⟩.
+= qc|2⟩ + p(p|3⟩+q|4⟩) = qc|2⟩+p²|3⟩+pq|4⟩.
+
+U_42 on qc|2⟩+p²|3⟩+pq|4⟩:
+|2⟩ ∈ (4,2): p|2⟩+q|4⟩.
+|3⟩ outside: c|3⟩.
+|4⟩ ∈ (4,2): q|2⟩+p|4⟩.
+= qc(p|2⟩+q|4⟩) + p²c|3⟩ + pq(q|2⟩+p|4⟩)
+= qpc|2⟩ + q²c|4⟩ + p²c|3⟩ + pq²|2⟩ + p²q|4⟩
+= (pqc+pq²)|2⟩ + p²c|3⟩ + (q²c+p²q)|4⟩
+= pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩.
+
+For |4⟩:
+
+U_23|4⟩ = c|4⟩.
+
+U_34|4⟩ = U_34(c|4⟩) = c(q|3⟩+p|4⟩) = cq|3⟩+cp|4⟩.
+
+U_42 on cq|3⟩+cp|4⟩:
+|3⟩ outside: c|3⟩ → c·cq|3⟩ = c²q|3⟩.
+|4⟩ ∈ pair: q|2⟩+p|4⟩ → cp(q|2⟩+p|4⟩) = cpq|2⟩+cp²|4⟩.
+= c²q|3⟩ + cpq|2⟩ + cp²|4⟩.
+
+Now U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩).
+
+Coefficient of |1⟩: (1/2)c³.
+
+Coefficient of |2⟩: (1/2)[(p²c+q³) - pq(c+q) - cpq] = (1/2)[p²c + q³ - pqc - pq² - cpq] = (1/2)[p²c + q³ - 2pqc - pq²].
+
+Hmm, wait I need to be careful. U_loop|3⟩ coefficient of |2⟩ is pq(c+q), and U_loop|4⟩ coefficient of |2⟩ is cpq.
+
+So coefficient of |2⟩ in U_loop|ψ⟩:
+(1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff]
+= (1/2)[(p²c+q³) - pq(c+q) - cpq]
+= (1/2)[p²c + q³ - pqc - pq² - cpq]
+= (1/2)[p²c + q³ - 2pqc - pq²].
+
+Coefficient of |3⟩: (1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff]
+= (1/2)[pqc - p²c - c²q].
+
+Coefficient of |4⟩: (1/2)[pq(c+q) - q(qc+p²) - cp²]
+= (1/2)[pqc + pq² - q²c - p²q - cp²].
+
+Now, the sum of coefficients should be 0 if U_loop|ψ⟩ ∈ W. Let me sum:
+
+S = (1/2)[c³ + (p²c + q³ - 2pqc - pq²) + (pqc - p²c - c²q) + (pqc + pq² - q²c - p²q - cp²)]
+
+Let me group:
+
+c³: c³
+
+p²c: p²c - p²c - cp² = -cp² (from |2⟩ term p²c, from |3⟩ term -p²c, from |4⟩ term -cp²). Wait let me redo.
+
+Sum of all coefficients = 2·(coeff of |1⟩ contribution) ... actually let me just add all four terms:
+
+T1 = c³
+T2 = p²c + q³ - 2pqc - pq²
+T3 = pqc - p²c - c²q
+T4 = pqc + pq² - q²c - p²q - cp²
+
+T1+T2+T3+T4:
+= c³ + p²c - p²c + q³ - 2pqc + pqc + pqc - pq² + pq² - c²q - q²c - p²q - cp²
+= c³ + q³ - c²q - q²c - p²q - cp²
+
+Hmm. Now I need relations between p, q, c.
+
+p = (a+b)/2, q = (a-b)/2, where a = e^{-iτ/2}, b = e^{i3τ/2}.
+a+b = e^{-iτ/2} + e^{i3τ/2} = e^{iτ/2}(e^{-iτ} + e^{iτ}) = 2e^{iτ/2}cos(τ).
+a-b = e^{-iτ/2} - e^{i3τ/2} = e^{iτ/2}(e^{-iτ} - e^{iτ}) = -2ie^{iτ/2}sin(τ) = -2i e^{iτ/2} sin(τ).
+
+So p = e^{iτ/2} cos(τ), q = -i e^{iτ/2} sin(τ).
+
+And c = e^{-i3τ/2}.
+
+Let me check: p² = e^{iτ} cos²(τ), q² = -e^{iτ} sin²(τ), pq = -i e^{iτ} cos(τ)sin(τ).
+
+Now compute T1+T2+T3+T4 = c³ + q³ - c²q - q²c - p²q - cp².
+
+Hmm, this is getting complicated. Let me just try specific values to see if there&#x27;s a τ where this vanishes.
+
+Actually, let me step back. The question Q4f is: is there a τ (or state choice) such that P U_loop P is unitary on W?
+
+As I noted, this is equivalent to U_loop W ⊆ W (since U_loop is unitary on V and W is a subspace).
+
+U_loop W ⊆ W iff U_loop†|1⟩ ∝ |1⟩ (where |1⟩ spans W⊥).
+
+But we already know U_loop|1⟩ = c³|1⟩, so |1⟩ is an eigenvector of U_loop, hence of U_loop† = (U_loop)†. So U_loop†|1⟩ = c̄³|1⟩ ∝ |1⟩.
+
+Wait, so this condition IS always satisfied! So U_loop ALWAYS preserves W?
+
+But that contradicts my earlier numerical calculation. Let me recheck my earlier numerical result.
+
+Earlier I computed for τ = π/2:
+
+a = e^{-iπ/4}
+
+b = e^{i3π/4} = -e^{-iπ/4} = -a
+
+c = e^{-i3π/4} = e^{-i3π/4}·e^{2πi} = e^{iπ/4}...
+
+Hmm wait. Let me recheck. c = e^{-i3τ/2}. For τ = π/2: c = e^{-i3π/4}.
+
+And a^3 = e^{-i3π/4}. So c = a^3. And I said c = a^3. ✓
+
+Earlier: &quot;c = e^{-i3π/4} = a^3&quot;. And p = (a+b)/2 = (a-a)/2 = 0. q = (a-b)/2 = (a+a)/2 = a.
+
+Then I computed:
+
+U_loop|1⟩ = c³|1⟩ = a^9|1⟩. Since a^9 = e^{-i9π/4} = e^{-iπ/4} (since 9π/4 = 2π + π/4, so e^{-i9π/4} = e^{-iπ/4}). So U_loop|1⟩ = a|1⟩ = e^{-iπ/4}|1⟩. So |1⟩ IS eigenvector.
+
+U_loop|2⟩: with p=0, q=a, c=a³:
+(p²c + q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩
+= (0 + a³)|2⟩ + 0|3⟩ + 0|4⟩
+= a³|2⟩.
+
+So U_loop|2⟩ = a³|2⟩ = c|2⟩.
+
+U_loop|3⟩: with p=0, q=a, c=a³:
+pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩
+= 0|2⟩ + 0|3⟩ + a(a·a³+0)|4⟩
+= a·a⁴|4⟩ = a⁵|4⟩.
+
+So U_loop|3⟩ = a⁵|4⟩ = e^{-i5π/4}|4⟩.
+
+Wait, earlier I wrote U_loop e_3 = q²c e_4 = a⁵e_4. ✓
+
+U_loop|4⟩: with p=0, q=a, c=a³:
+c²q|3⟩ + cpq|2⟩ + cp²|4⟩
+= a⁶·a|3⟩ + 0|2⟩ + 0|4⟩
+= a⁷|3⟩.
+
+So U_loop|4⟩ = a⁷|3⟩ = e^{-i7π/4}|3⟩ = e^{iπ/4}|3⟩.
+
+Now U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩)
+= (1/2)(a|1⟩ + a³|2⟩ - a⁵|4⟩ - a⁷|3⟩)
+= (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
+
+Now, with a = e^{-iπ/4}:
+
+a = e^{-iπ/4}
+
+a³ = e^{-i3π/4}
+
+a⁵ = e^{-i5π/4} = e^{i3π/4} = -e^{-iπ/4} = -a
+
+a⁷ = e^{-i7π/4} = e^{iπ/4}
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩) = (1/2)(e^{-iπ/4}|1⟩ + e^{-i3π/4}|2⟩ - e^{iπ/4}|3⟩ + e^{-iπ/4}|4⟩).
+
+Hmm wait, -a⁵ = -e^{-i5π/4} = -e^{i3π/4} = e^{i3π/4}·(-1) = e^{i3π/4}·e^{iπ} = e^{i7π/4} = e^{-iπ/4}. So -a⁵ = e^{-iπ/4} = a.
+
+Wait let me be more careful. a⁵ = e^{-i5π/4}. -a⁵ = -e^{-i5π/4} = e^{iπ}·e^{-i5π/4} = e^{-iπ/4} = a. Yes, -a⁵ = a.
+
+And -a⁷ = -e^{-i7π/4} = e^{iπ}·e^{-i7π/4} = e^{-i3π/4}. So -a⁷ = e^{-i3π/4}.
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + (-a⁷)|3⟩ + (-a⁵)|4⟩)
+= (1/2)(a|1⟩ + a³|2⟩ + e^{-i3π/4}|3⟩ + a|4⟩)
+
+Hmm, wait. Let me just plug in numbers. a = e^{-iπ/4} = (1-i)/√2. a³ = e^{-i3π/4} = (-1-i)/√2. a⁵ = e^{-i5π/4} = -(1-i)/√2 = a·(-1)·... hmm wait. Let me just compute: e^{-i5π/4} = e^{i3π/4} = (-1+i)/√2. And -a⁵ = -e^{i3π/4} = (1-i)/√2 = a. ✓
+
+a⁷ = e^{-i7π/4} = e^{iπ/4} = (1+i)/√2. And -a⁷ = -(1+i)/√2 = (-1-i)/√2 = a³. ✓
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + a³|3⟩ + a|4⟩).
+
+Wait, -a⁷ = a³, so -a⁷|3⟩ = a³|3⟩. And -a⁵ = a, so -a⁵|4⟩ = a|4⟩.
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ + a³|3⟩ + a|4⟩).
+
+Hmm but earlier I got something different. Let me recheck my earlier calculation.
+
+Oh wait, I think I made an error in the earlier calculation. Let me recompute the earlier result.
+
+Earlier I wrote: &quot;U_loop e_1 = c³e_1 = a^9e_1, U_loop e_2 = q³e_2 = a³e_2, U_loop e_3 = q²c e_4 = a⁵e_4, U_loop e_4 = c²q e_3 = a⁷e_3.&quot;
+
+So U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩) = (1/2)(a^9|1⟩ + a³|2⟩ - a⁵|4⟩ - a⁷|3⟩).
+
+Yes, this matches what I just recomputed. a^9 = a (since a^8 = e^{-i2π} = 1, so a^9 = a). ✓
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
+
+Now let me compute the sum of coefficients:
+a + a³ - a⁷ - a⁵ = a + a³ - e^{iπ/4} - e^{-i5π/4}.
+
+With a = e^{-iπ/4}: a + a³ = e^{-iπ/4} + e^{-i3π/4} = (1-i)/√2 + (-1-i)/√2 = -2i/√2 = -i√2.
+
+a⁷ = e^{-i7π/4} = e^{iπ/4} = (1+i)/√2. a⁵ = e^{-i5π/4} = e^{i3π/4} = (-1+i)/√2.
+
+-a⁷ - a⁵ = -(1+i)/√2 - (-1+i)/√2 = (-(1+i) + 1 - i)/√2 = (-1 - i + 1 - i)/√2 = -2i/√2 = -i√2.
+
+So sum = -i√2 - i√2 = -2i√2 ≠ 0.
+
+So U_loop|ψ⟩ is NOT in W. So my earlier result was correct: U_loop|ψ⟩ has nonzero sum of coefficients, so it&#x27;s not in W.
+
+But wait, I just argued that U_loop†|1⟩ ∝ |1⟩ (since |1⟩ is an eigenvector of U_loop), so U_loop should preserve W!
+
+Let me check this more carefully. U_loop|1⟩ = a|1⟩ (at τ=π/2). So |1⟩ is an eigenvector of U_loop with eigenvalue a.
+
+Then U_loop†|1⟩ = ā|1⟩ = e^{iπ/4}|1⟩ = a^{-1}|1⟩ ∝ |1⟩.
+
+So U_loop†(W⊥) ⊆ W⊥. Therefore (U_loop W)⊥ = U_loop†(W⊥) ⊆ W⊥. Taking orthogonal complements: U_loop W ⊇ (U_loop† W⊥)⊥.
+
+Hmm, if U_loop† W⊥ ⊆ W⊥, then (U_loop† W⊥)⊥ ⊇ W. And (U_loop† W⊥)⊥ = U_loop W (since U_loop†(W⊥) = (U_loop W)⊥). So U_loop W ⊇ W. Since dim U_loop W = dim W (unitary), U_loop W = W.
+
+So U_loop should preserve W! Let me check directly: does U_loop map |ψ⟩ ∈ W to W?
+
+|ψ⟩ = (1/2)(|1⟩+|2⟩-|3⟩-|4⟩). Sum of coefficients = 0. ✓
+
+U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩). Sum = (1/2)(a + a³ - a⁷ - a⁵) = (1/2)(-2i√2) ≠ 0.
+
+Contradiction! What&#x27;s going on?
+
+OH WAIT. I think I see the issue. The loop U_loop is NOT acting the same way. Let me recheck.
+
+Hmm, actually the issue might be that U_loop|1⟩ = a|1⟩ but this is only ONE basis vector. The condition U_loop†|1⟩ ∝ |1⟩ means |1⟩ is an eigenvector of U_loop. But U_loop having |1⟩ as an eigenvector doesn&#x27;t mean U_loop preserves W = |1⟩⊥.
+
+Wait, yes it does! If |1⟩ is an eigenvector of U_loop, then U_loop|1⟩ = λ|1⟩. Then for v ∈ W = |1⟩⊥: ⟨1|U_loop|v⟩ = ⟨U_loop†1|v⟩ = ⟨λ̄·1|v⟩ = λ̄⟨1|v⟩ = 0 (since v ⊥ 1). So U_loop|v⟩ ∈ W.
+
+So U_loop DOES preserve W if |1⟩ is an eigenvector. And we verified U_loop|1⟩ = a|1⟩ at τ=π/2. So U_loop preserves W at τ=π/2.
+
+But my direct calculation gave U_loop|ψ⟩ ∉ W. Contradiction!
+
+Let me recheck the direct calculation. Maybe I made an error.
+
+U_loop = U_42 U_34 U_23. Let me recheck U_loop|1⟩:
+
+U_23|1⟩: pair (2,3), |1⟩ outside. = c|1⟩.
+U_34(c|1⟩): pair (3,4), |1⟩ outside. = c·c|1⟩ = c²|1⟩.
+U_42(c²|1⟩): pair (4,2), |1⟩ outside. = c·c²|1⟩ = c³|1⟩.
+
+So U_loop|1⟩ = c³|1⟩. At τ=π/2, c = e^{-i3π/4}, so c³ = e^{-i9π/4} = e^{-iπ/4} = a. ✓
+
+Now, U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩).
+
+Let me recompute U_loop|2⟩, U_loop|3⟩, U_loop|4⟩ at τ=π/2 with p=0, q=a.
+
+U_23|2⟩ = q|3⟩ (since p=0, q=a, so U_23|2⟩ = 0·|2⟩ + a|3⟩ = a|3⟩).
+U_34(a|3⟩): pair (3,4), |3⟩ ∈ pair. U_34|3⟩ = p|3⟩+q|4⟩ = a|4⟩. So U_34(a|3⟩) = a·a|4⟩ = a²|4⟩.
+U_42(a²|4⟩): pair (4,2), |4⟩ ∈ pair. U_42|4⟩ = q|2⟩+p|4⟩ = a|2⟩. So U_42(a²|4⟩) = a²·a|2⟩ = a³|2⟩.
+
+So U_loop|2⟩ = a³|2⟩. ✓
+
+U_23|3⟩: pair (2,3), |3⟩ ∈ pair. U_23|3⟩ = p|3⟩+q|2⟩ = a|2⟩ (since p=0, q=a).
+U_34(a|2⟩): pair (3,4), |2⟩ outside. = c·a|2⟩ = a³·a|2⟩ = a⁴|2⟩.
+U_42(a⁴|2⟩): pair (4,2), |2⟩ ∈ pair. U_42|2⟩ = p|2⟩+q|4⟩ = a|4⟩. So U_42(a⁴|2⟩) = a⁴·a|4⟩ = a⁵|4⟩.
+
+So U_loop|3⟩ = a⁵|4⟩. ✓
+
+U_23|4⟩: pair (2,3), |4⟩ outside. = c|4⟩ = a³|4⟩.
+U_34(a³|4⟩): pair (3,4), |4⟩ ∈ pair. U_34|4⟩ = q|3⟩+p|4⟩ = a|3⟩. So U_34(a³|4⟩) = a³·a|3⟩ = a⁴|3⟩.
+U_42(a⁴|3⟩): pair (4,2), |3⟩ outside. = c·a⁴|3⟩ = a³·a⁴|3⟩ = a⁷|3⟩.
+
+So U_loop|4⟩ = a⁷|3⟩. ✓
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁵|4⟩ - a⁷|3⟩) = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
+
+With a = e^{-iπ/4}:
+
+a = (1-i)/√2
+
+a³ = e^{-i3π/4} = (-1-i)/√2
+
+a⁵ = e^{-i5π/4} = -(1-i)/√2...
+
+Wait: e^{-i5π/4} = e^{i3π/4} (mod 2π). e^{i3π/4} = (-1+i)/√2 = -(1-i)/√2.
+
+Hmm, but earlier I said a⁵ = e^{-i5π/4} = e^{i3π/4}. And -(1-i)/√2 = (-1+i)/√2 = e^{i3π/4}. So a⁵ = -(1-i)/√2 = -e^{-iπ/4}·... no wait.
+
+e^{-i5π/4} vs e^{i3π/4}: these are equal mod 2π, since -5π/4 + 2π = 3π/4. Yes. So a⁵ = e^{i3π/4} = (-1+i)/√2.
+
+And -a⁵ = -e^{i3π/4} = (1-i)/√2 = e^{-iπ/4} = a. So -a⁵ = a. ✓
+
+a⁷ = e^{-i7π/4} = e^{iπ/4} = (1+i)/√2. -a⁷ = -(1+i)/√2 = (-1-i)/√2 = e^{-i3π/4} = a³. ✓
+
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ + (-a⁷)|3⟩ + (-a⁵)|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + a³|3⟩ + a|4⟩).
+
+Sum of coefficients: (1/2)(a + a³ + a³ + a) = (1/2)(2a + 2a³) = a + a³.
+
+a + a³ = e^{-iπ/4} + e^{-i3π/4} = (1-i)/√2 + (-1-i)/√2 = -2i/√2 = -i√2 ≠ 0.
+
+So U_loop|ψ⟩ ∉ W.
+
+But wait, I earlier showed that if |1⟩ is an eigenvector of U_loop, then U_loop preserves W. Let me recheck this logic.
+
+If U_loop|1⟩ = λ|1⟩ for some λ, then for v ∈ W (i.e., ⟨1|v⟩ = 0):
+⟨1|U_loop|v⟩ = ⟨U_loop†1|v⟩ = ⟨λ̄·1|v⟩ = λ̄⟨1|v⟩ = 0.
+
+So ⟨1|U_loop v⟩ = 0, i.e., U_loop v ∈ W. So U_loop preserves W.
+
+But we computed U_loop|ψ⟩ ∉ W. Contradiction!
+
+Unless... |1⟩ is NOT an eigenvector of U_loop†!
+
+Wait, U_loop† is the Hermitian conjugate of U_loop. If U_loop|1⟩ = λ|1⟩, then taking Hermitian conjugate (i.e., ⟨1|U_loop† = λ̄⟨1|), so U_loop†|1⟩ = λ̄|1⟩. Wait no.
+
+U_loop|1⟩ = λ|1⟩. Take adjoint: ⟨1|U_loop† = λ̄⟨1|. Equivalently, U_loop†|1⟩ = ... hmm, not quite. The adjoint of &quot;U|1⟩ = λ|1⟩&quot; is &quot;⟨1|U† = λ̄⟨1|&quot;. This means ⟨1|U†|x⟩ = λ̄⟨1|x⟩ for all x. So ⟨U1|x⟩ = λ̄⟨1|x⟩, meaning U_loop|1⟩ = λ|1⟩ which we already knew.
+
+Hmm, let me think again. The condition for U_loop preserving W is ⟨1|U_loop|v⟩ = 0 for all v ∈ W.
+
+⟨1|U_loop = (U_loop†|1⟩)†. So the condition is U_loop†|1⟩ ∈ W⊥ = span{|1⟩}. I.e., U_loop†|1⟩ ∝ |1⟩.
+
+Now, U_loop†|1⟩ ∝ |1⟩ means |1⟩ is an eigenvector of U_loop†. Which is equivalent to |1⟩ being an eigenvector of U_loop (since if U|1⟩ = λ|1⟩ then U†|1⟩ = ... hmm no).
+
+If U|1⟩ = λ|1⟩, is U†|1⟩ ∝ |1⟩? Only if U is normal (UU† = U†U). U_loop is a product of unitaries, so it IS unitary, hence normal. For a normal operator, eigenvectors of U are also eigenvectors of U† (with conjugate eigenvalue).
+
+So U_loop|1⟩ = a|1⟩ ⟹ U_loop†|1⟩ = ā|1⟩ ∝ |1⟩. So U_loop†|1⟩ ∝ |1⟩. So U_loop preserves W!
+
+But direct computation says otherwise. Let me check: is U_loop really unitary on V (the 4-dim one-down-spin space)?
+
+Each U_{ij} is unitary on V: it&#x27;s a product of unitaries. So U_loop = U_42 U_34 U_23 is unitary on V. ✓
+
+Then U_loop† = U_23† U_34† U_42†.
+
+And U_loop|1⟩ = c³|1⟩. Hmm, let me verify U_loop is unitary on V with explicit matrices.
+
+At τ=π/2, p=0, q=a, c=a³.
+
+U_23 in basis {|1⟩,|2⟩,|3⟩,|4⟩}:
+
+|1⟩ → c|1⟩ = a³|1⟩
+
+|2⟩ → a|3⟩
+
+|3⟩ → a|2⟩
+
+|4⟩ → c|4⟩ = a³|4⟩
+
+So U_23 = diag(a³, ?, ?, a³) in some sense. Specifically:
+U_23 = a³|1⟩⟨1| + a|3⟩⟨2| + a|2⟩⟨3| + a³|4⟩⟨4|.
+
+Is this unitary? Check: U_23† U_23 = |1⟩⟨1|·|a³|² + |3⟩⟨2|·|a|²·|2⟩⟨3| + ...
+
+|a³|² = 1, |a|² = 1. And the permutation part is fine. So yes, U_23 is unitary. ✓
+
+U_loop = U_42 U_34 U_23 is unitary. So U_loop† is the inverse.
+
+Now let me check U_loop†|1⟩. Since U_loop|1⟩ = c³|1⟩ = a|1⟩ at τ=π/2, and U_loop is unitary, U_loop†|1⟩ = (U_loop)⁻¹|1⟩ = ā|1⟩ ∝ |1⟩.
+
+But wait, let me verify U_loop|1⟩ = a|1⟩ directly. U_loop|1⟩ = U_42 U_34 U_23 |1⟩ = U_42 U_34 (a³|1⟩) = U_42(a³·c|1⟩) = U_42(a⁶|1⟩) = a⁶·c|1⟩ = a⁶·a³|1⟩ = a⁹|1⟩ = a|1⟩.
+
+Wait: U_23|1⟩ = c|1⟩ = a³|1⟩. U_34(a³|1⟩) = a³·c|1⟩ = a³·a³|1⟩ = a⁶|1⟩. U_42(a⁶|1⟩) = a⁶·c|1⟩ = a⁶·a³|1⟩ = a⁹|1⟩ = a|1⟩. ✓
+
+So U_loop|1⟩ = a|1⟩.
+
+Now, the question: is ⟨1|U_loop|ψ⟩ = 0?
+
+⟨1|U_loop|ψ⟩ = (1/2)(⟨1|U_loop|1⟩ + ⟨1|U_loop|2⟩ - ⟨1|U_loop|3⟩ - ⟨1|U_loop|4⟩).
+
+⟨1|U_loop|1⟩ = a⟨1|1⟩ = a.
+
+⟨1|U_loop|2⟩: U_loop|2⟩ = a³|2⟩. So ⟨1|U_loop|2⟩ = a³⟨1|2⟩ = 0.
+
+⟨1|U_loop|3⟩: U_loop|3⟩ = a⁵|4⟩. So ⟨1|...⟩ = 0.
+
+⟨1|U_loop|4⟩: U_loop|4⟩ = a⁷|3⟩. So ⟨1|...⟩ = 0.
+
+So ⟨1|U_loop|ψ⟩ = (1/2)a ≠ 0.
+
+But this contradicts the claim that U_loop preserves W!
+
+Oh! I see the problem. The issue is that W = {Σv_k = 0} is NOT equal to |1⟩⊥ in the standard inner product! Let me check.
+
+|1⟩ = (1,1,1,1)/2 (normalized). W = {v : Σv_k = 0} = {v : ⟨(1,1,1,1)|v⟩ = 0} (in the standard basis, unnormalized).
+
+So W = ⟨(1,1,1,1)|⊥. Let u = (1,1,1,1) (unnormalized). Then W = u⊥.
+
+For U_loop to preserve W, we need U_loop† u ∝ u. Now, U_loop|1⟩ = a|1⟩ where |1⟩ is a basis vector, NOT u.
+
+Wait, |1⟩ = (1,0,0,0). And u = (1,1,1,1). These are different!
+
+Oh! That&#x27;s the bug. I confused |1⟩ (the first basis vector) with the all-ones vector u = (1,1,1,1).
+
+U_loop|1⟩ = a|1⟩ where |1⟩ = e_1 (first basis vector). This does NOT mean U_loop u ∝ u.
+
+Let me check: what is U_loop u?
+
+U_loop u = U_loop(e_1 + e_2 + e_3 + e_4) = U_loop e_1 + U_loop e_2 + U_loop e_3 + U_loop e_4.
+
+At τ=π/2:
+U_loop e_1 = a e_1
+U_loop e_2 = a³ e_2
+U_loop e_3 = a⁵ e_4
+U_loop e_4 = a⁷ e_3
+
+So U_loop u = a e_1 + a³ e_2 + a⁷ e_3 + a⁵ e_4.
+
+Is this proportional to u = (1,1,1,1)?
+
+a = e^{-iπ/4}, a³ = e^{-i3π/4} = -e^{iπ/4}, a⁵ = e^{i3π/4}, a⁷ = e^{iπ/4}.
+
+U_loop u = e^{-iπ/4} e_1 - e^{iπ/4} e_2 + e^{iπ/4} e_3 + e^{i3π/4} e_4.
+
+This is NOT proportional to (1,1,1,1). The components have different phases.
+
+So U_loop u is NOT ∝ u. So U_loop does NOT preserve W!
+
+But wait, I said &quot;U_loop is unitary so if |1⟩ is eigenvector then...&quot; — the issue is that |1⟩ = e_1 is the eigenvector, not u. For U_loop to preserve W = u⊥, we need U_loop† u ∝ u, i.e., u is an eigenvector of U_loop†.
+
+But u is NOT an eigenvector of U_loop (as we just computed). So U_loop does NOT preserve W. ✓
+
+Great, so my earlier calculation was right and the confusion was about which vector spans W⊥.
+
+So the correct condition: U_loop W ⊆ W iff U_loop† u ∝ u, i.e., u is an eigenvector of U_loop (since U_loop is normal/unitary).
+
+Let me check: is u = (1,1,1,1) an eigenvector of U_loop for some τ?
+
+U_loop u = U_loop e_1 + U_loop e_2 + U_loop e_3 + U_loop e_4.
+
+We need this ∝ u.
+
+Now, in general (any τ), we computed:
+U_loop e_1 = c³ e_1.
+U_loop e_2 = (p²c + q³) e_2 + pqc e_3 + pq(c+q) e_4.
+U_loop e_3 = pq(c+q) e_2 + p²c e_3 + q(qc+p²) e_4.
+U_loop e_4 = cpq e_2 + c²q e_3 + cp² e_4.
+
+So:
+U_loop u = (c³ + 0 + 0 + 0) e_1 + (p²c + q³ + pq(c+q) + cpq) e_2 + (pqc + p²c + c²q) e_3 + (pq(c+q) + q(qc+p²) + cp²) e_4.
+
+Coefficient of e_1: c³.
+
+Coefficient of e_2: p²c + q³ + pq(c+q) + cpq = p²c + q³ + 2pqc + pq².
+
+Coefficient of e_3: pqc + p²c + c²q.
+
+Coefficient of e_4: pq(c+q) + q(qc+p²) + cp² = pqc + pq² + q²c + p²q + cp².
+
+For U_loop u ∝ u, all four coefficients must be equal. Let&#x27;s see if there&#x27;s a τ where this holds.
+
+Actually, let me use the expressions p = e^{iτ/2} cos τ, q = -i e^{iτ/2} sin τ, c = e^{-i3τ/2}.
+
+Hmm, this is getting complicated. Let me check if there&#x27;s a simple τ.
+
+First, let&#x27;s check τ = 0: a = 1, b = 1, c = 1, p = 1, q = 0. Then U_ij = identity on V (since p=1, q=0, c=1). So U_loop = identity. Then U_loop u = u ∝ u. ✓ So τ=0 works (trivially).
+
+Check τ = π: a = e^{-iπ/2} = -i, b = e^{i3π/2} = -i. So p = -i, q = 0, c = e^{-i3π/2} = i. Then U_ij: |i⟩→-i|i⟩, |j⟩→-i|j⟩, |k⟩→i|k⟩ for k outside. Hmm.
+
+Actually, U_ij at τ=π: for states in pair, factor -i; for states outside, factor i. So each U_ij = i·(identity) on states outside, -i·(identity) on states in pair.
+
+U_loop = U_42 U_34 U_23. Let&#x27;s compute U_loop e_1:
+U_23 e_1 = i e_1 (outside pair).
+U_34(i e_1) = i·i e_1 = -e_1 (outside pair (3,4)).
+U_42(-e_1) = -i e_1 (outside pair (4,2)).
+
+Wait: U_42 e_1 = i e_1 (outside pair (4,2)). So U_42(-e_1) = -i e_1.
+
+So U_loop e_1 = -i e_1.
+
+U_loop e_2:
+U_23 e_2 = -i e_2 (in pair (2,3)).
+U_34(-i e_2) = -i·i e_2 = e_2 (outside pair (3,4)).
+U_42(e_2) = -i e_2 (in pair (4,2)).
+
+So U_loop e_2 = -i e_2.
+
+U_loop e_3:
+U_23 e_3 = -i e_3.
+U_34(-i e_3) = -i·(-i)e_3 = -e_3 (in pair (3,4)).
+U_42(-e_3) = -i e_3 (outside pair (4,2)).
+
+Hmm wait. U_42 e_3 = i e_3 (outside). So U_42(-e_3) = -i e_3.
+
+U_loop e_3 = -i e_3.
+
+U_loop e_4:
+U_23 e_4 = i e_4 (outside (2,3)).
+U_34(i e_4) = i·(-i)e_4 = e_4 (in pair (3,4)).
+U_42(e_4) = -i e_4 (in pair (4,2)).
+
+U_loop e_4 = -i e_4.
+
+So at τ=π, U_loop = -i·identity. So U_loop u = -i u ∝ u. ✓
+
+So at τ=π, U_loop is proportional to identity, hence preserves W, and P U_loop P = -i·identity on W, which is unitary. ✓
+
+So τ=π gives a unitary P U_loop P! But it&#x27;s trivial (just a phase).
+
+Interesting: τ=0 and τ=π both work. At τ=0, U_loop = identity (trivial). At τ=π, U_loop = -i·identity on V, so also trivial (just a global phase). Not interesting.
+
+Hmm wait, but at τ=π, does U_loop = -i·identity on ALL of V? Let me double-check.
+
+At τ=π: a = e^{-iπ/2} = -i, b = e^{i3π/2} = -i (since 3π/2 = -π/2 mod 2π). p = (a+b)/2 = -i, q = 0, c = e^{-i3π/2} = e^{iπ/2} = i.
+
+So U_ij = -i(|i⟩⟨i|+|j⟩⟨j|) + i·Σ_{k≠i,j}|k⟩⟨k|.
+
+Let me verify U_loop = -i·identity.
+
+U_loop = U_42 U_34 U_23.
+
+Acting on e_1: U_23 e_1 = i e_1 (outside (2,3)), U_34(i e_1) = i·i e_1 = -e_1 (outside (3,4)), U_42(-e_1) = -i e_1 (outside (4,2)). So U_loop e_1 = -i e_1. ✓
+
+Acting on e_2: U_23 e_2 = -i e_2 (in pair), U_34(-i e_2) = -i·i e_2 = e_2 (outside), U_42(e_2) = -i e_2 (in pair). So U_loop e_2 = -i e_2. ✓
+
+Acting on e_3: U_23 e_3 = -i e_3, U_34(-i e_3) = -i·(-i)e_3 = -e_3, U_42(-e_3) = -i e_3. So U_loop e_3 = -i e_3. ✓
+
+Acting on e_4: U_23 e_4 = i e_4, U_34(i e_4) = -e_4, U_42(-e_4) = -i e_4. Hmm wait: U_42(-e_4) = -·U_42 e_4 = -(-i e_4) = i e_4? No, U_42 e_4 = -i e_4 (in pair). So U_42(-e_4) = -(-i e_4) = i e_4. So U_loop e_4 = i e_4?
+
+Wait, let me redo. At τ=π, U_42 e_4 = -i e_4 (since e_4 ∈ pair (4,2)). So U_42(-e_4) = -·(-i e_4) = i e_4. So U_loop e_4 = i e_4? That doesn&#x27;t match -i·identity.
+
+Hmm let me recompute. U_23 e_4: e_4 outside pair (2,3), so U_23 e_4 = i e_4. ✓
+
+U_34(i e_4): e_4 ∈ pair (3,4), so U_34 e_4 = -i e_4. So U_34(i e_4) = i·(-i e_4) = -i² e_4 = e_4. ✓
+
+U_42(e_4): e_4 ∈ pair (4,2), so U_42 e_4 = -i e_4. So U_42(e_4) = -i e_4.
+
+So U_loop e_4 = -i e_4. ✓
+
+OK good, I had a sign error. So at τ=π, U_loop = -i·identity on V. ✓
+
+So at τ=π, P U_loop P = -i·identity on W, which IS unitary. But it&#x27;s trivial (global phase).
+
+At τ=0, U_loop = identity, also trivial.
+
+Are there other τ where U_loop preserves W?
+
+The condition is that the four coefficients of U_loop u are equal. Let me set up the condition:
+
+c³ = p²c + q³ + 2pqc + pq² = pqc + p²c + c²q = pqc + pq² + q²c + p²q + cp².
+
+From the first equality: c³ = p²c + q³ + 2pqc + pq².
+
+Let me try to simplify using p = e^{iτ/2} cos τ, q = -i e^{iτ/2} sin τ, c = e^{-i3τ/2}.
+
+Hmm, this is getting messy. Let me try numerical/structural approach.
+
+Actually, the key insight is: U_loop preserves W iff u is an eigenvector of U_loop. This is a condition on τ.
+
+Let me think about it differently. Consider the decomposition V = W ⊕ W⊥ where W⊥ = span{u}. U_loop preserves W iff U_loop W ⊆ W iff U_loop u ∈ W⊥ iff (I-P)U_loop u = 0 iff U_loop u ∝ u.
+
+Let me compute U_loop u for general τ and see when it&#x27;s proportional to u.
+
+Actually, let me try a specific approach. Since the problem is symmetric, let me check if there&#x27;s a τ where U_loop has u as eigenvector by symmetry.
+
+Consider τ = 2π/3 or similar. Let me try numerically.
+
+Actually, let me look at the structure. p = e^{iτ/2} cos τ, q = -i e^{iτ/2} sin τ, c = e^{-i3τ/2}.
+
+Note: p² + q² = e^{iτ}(cos²τ - sin²τ) = e^{iτ}cos(2τ).
+2pq = -2i e^{iτ} cos τ sin τ = -i e^{iτ} sin(2τ).
+p² - q² = e^{iτ}(cos²τ + sin²τ) = e^{iτ}.
+
+So p² = e^{iτ}cos²τ, q² = -e^{iτ}sin²τ, pq = -i e^{iτ}cosτ sinτ.
+
+Now, let me define the condition U_loop u = λu. Four coefficients equal to λ:
+
+(1) c³ = λ
+(2) p²c + q³ + 2pqc + pq² = λ
+(3) pqc + p²c + c²q = λ
+(4) pqc + pq² + q²c + p²q + cp² = λ
+
+From (1): λ = c³ = e^{-i9τ/2}.
+
+(2) = λ: p²c + q³ + 2pqc + pq² = c³.
+Substituting:
+p²c = e^{iτ}cos²τ · e^{-i3τ/2} = e^{-iτ/2}cos²τ.
+q³ = (-i)³e^{i3τ/2}sin³τ = i e^{i3τ/2}sin³τ.
+2pqc = 2(-i e^{iτ}cosτ sinτ)e^{-i3τ/2} = -2i e^{-iτ/2}cosτ sinτ.
+pq² = (-i e^{iτ}cosτ sinτ)(-e^{iτ}sin²τ) = i e^{2iτ}cosτ sin³τ.
+
+Hmm this is getting very messy. Let me try specific values numerically.
+
+Try τ = π/2: we already know U_loop u ≠ λu (coefficients not equal).
+
+Let me try τ = π/3.
+a = e^{-iπ/6}, b = e^{iπ/2} = i, c = e^{-iπ/2} = -i.
+p = (a+b)/2 = (e^{-iπ/6}+i)/2, q = (a-b)/2 = (e^{-iπ/6}-i)/2.
+
+Hmm still messy.
+
+Let me try a computational approach mentally... actually let me try τ such that c³ = 1, i.e., e^{-i9τ/2} = 1, i.e., 9τ/2 = 2πn, τ = 4πn/9.
+
+At τ = 4π/9: c³ = 1, so λ = 1 (if u is eigenvector with eigenvalue 1).
+
+Hmm, this is getting complicated. Let me try a different approach.
+
+Actually, the question Q4f was: &quot;Onko olemassa τ:n tai tilan valinta, jossa P U_loop P on aidosti unitaarinen constraint-pinnalla?&quot;
+
+I&#x27;ve shown:
+
+τ = 0: U_loop = identity, trivially unitary on W (trivial).
+
+τ = π: U_loop = -i·identity, trivially unitary on W (trivial).
+
+Other τ: need to check.
+
+The condition is u = (1,1,1,1) being an eigenvector of U_loop. Since U_loop is unitary and depends on τ, this is a single complex condition (actually two real conditions since eigenvalue is phase), which generically has isolated solutions in τ.
+
+Let me think about what solutions exist.
+
+Actually, there&#x27;s a simpler way to think about this. Note that U_loop is a product of three pair unitaries. Each pair unitary U_ij commutes with the operator that swaps i and j (permutation symmetry). So U_loop commutes with... hmm, not necessarily with the total permutation group.
+
+Actually U_loop = U_42 U_34 U_23 is a &quot;cycle&quot; of pair operators. It&#x27;s not symmetric under all permutations.
+
+Let me compute the condition directly. Setting up the four equalities:
+
+From (1) and (3): c³ = pqc + p²c + c²q.
+Divide by c (assuming c ≠ 0, true since c is a phase): c² = pq + p² + cq.
+So: c² - cq = p² + pq = p(p+q).
+c(c - q) = p(p+q).
+
+Substitute c = e^{-i3τ/2}, p = e^{iτ/2}cosτ, q = -i e^{iτ/2}sinτ, p+q = e^{iτ/2}(cosτ - i sinτ) = e^{iτ/2}e^{-iτ} = e^{-iτ/2}.
+
+So p(p+q) = e^{iτ/2}cosτ · e^{-iτ/2} = cosτ.
+
+c(c-q) = e^{-i3τ/2}(e^{-i3τ/2} + i e^{iτ/2}sinτ) = e^{-i3τ} + i e^{-iτ}sinτ.
+
+So condition: e^{-i3τ} + i e^{-iτ}sinτ = cosτ.
+
+Multiply by e^{i3τ}: 1 + i e^{i2τ}sinτ = e^{i3τ}cosτ.
+
+Hmm. Let&#x27;s write e^{iθ} = cosθ + i sinθ.
+
+LHS: 1 + i(cos2τ + i sin2τ)sinτ = 1 + i cos2τ sinτ - sin2τ sinτ.
+RHS: (cos3τ + i sin3τ)cosτ.
+
+Real parts: 1 - sin2τ sinτ = cos3τ cosτ.
+Imag parts: cos2τ sinτ = sin3τ cosτ.
+
+From imag: cos2τ sinτ = sin3τ cosτ. If cosτ ≠ 0: tanτ = sin3τ/cos2τ... or use product-to-sum: sinτ cos2τ = (1/2)(sin3τ - sinτ). And sin3τ cosτ = (1/2)(sin4τ + sin2τ). So sin3τ - sinτ = sin4τ + sin2τ. Hmm, not obviously simple.
+
+From real: 1 - sin2τ sinτ = cos3τ cosτ. Use: sin2τ sinτ = (1/2)(cosτ - cos3τ). And cos3τ cosτ = (1/2)(cos4τ + cos2τ). So 1 - (1/2)(cosτ - cos3τ) = (1/2)(cos4τ + cos2τ). So 2 - cosτ + cos3τ = cos4τ + cos2τ.
+
+Hmm. Let me just check τ=π: imag: cos2π·sinπ = 0, sin3π·cosπ = 0. ✓ Real: 1 - 0 = cos3π·cosπ = (-1)(-1) = 1. ✓ So τ=π works.
+
+τ=0: imag: 0=0 ✓. Real: 1-0 = 1·1 = 1 ✓. So τ=0 works.
+
+Are there other solutions? Let me check τ=π/2: imag: cosπ·sin(π/2) = -1, sin(3π/2)·cos(π/2) = (-1)·0 = 0. -1 ≠ 0. So τ=π/2 doesn&#x27;t work. ✓ (consistent with earlier).
+
+So the conditions from (1)=(3) are satisfied only at specific τ, likely τ=0 and τ=π (and maybe some others).
+
+Actually wait, I should also check (1)=(2) and (1)=(4). Let me do a quick numerical scan conceptually.
+
+Let me try τ such that a=b, i.e., e^{-iτ/2} = e^{i3τ/2}, i.e., e^{-i2τ} = 1, i.e., τ = πn. So τ=0, π, 2π, etc.
+
+At τ=nπ: a = e^{-inπ/2}, b = e^{i3nπ/2} = e^{-inπ/2} (since 3nπ/2 = -nπ/2 + 2nπ). So a=b, p=a, q=0.
+
+Then U_ij: |i⟩→a|i⟩, |j⟩→a|j⟩, |k⟩→c|k⟩ for k outside, where c = e^{-i3nπ/2} = e^{inπ/2} = a^{-1} (since a·c = e^{-inπ/2}·e^{inπ/2} = 1).
+
+Wait: a = e^{-inπ/2}, c = e^{-i3nπ/2} = e^{-inπ/2}·e^{-inπ} = a·(-1)^n = (-1)^n a.
+
+So c = (-1)^n a.
+
+For n=0: a=1, c=1, p=1, q=0. U_ij = identity. U_loop = identity. u is eigenvector with eigenvalue 1. ✓
+
+For n=1 (τ=π): a = e^{-iπ/2} = -i, c = (-1)^1·(-i) = i. p = -i, q = 0.
+U_ij: |i⟩→-i|i⟩, |j⟩→-i|j⟩, |k⟩→i|k⟩ outside.
+U_loop u: we computed this = -i u. ✓ eigenvector.
+
+For n=2 (τ=2π): a = e^{-iπ} = -1, c = (-1)^2·(-1) = -1, p = -1, q = 0.
+U_ij: |i⟩→-|i⟩, |j⟩→-|j⟩, |k⟩→-|k⟩ outside. So U_ij = -identity. U_loop = (-1)³·identity = -identity. U_loop u = -u ∝ u. ✓
+
+Hmm, but τ=2π is same as τ=0 (since e^{-iθ} periodic in θ). Actually for the U_ij, at τ=2π: a = e^{-iπ} = -1, p=a=-1, q=0, c = e^{-i3π} = -1. So U_ij = -identity. U_loop = (-identity)³ = -identity. So U_loop u = -u. So P U_loop P = -identity on W, unitary. ✓ But this is just the same as τ=0 with a global phase.
+
+So at τ = nπ, U_loop = ±identity (or phase·identity on V), and P U_loop P is unitary (trivial).
+
+Are there τ where u is eigenvector but U_loop is not proportional to identity on V? That would be &quot;interesting&quot; cases.
+
+I&#x27;ve shown from the (1)=(3) condition that τ must satisfy a specific equation. But I didn&#x27;t fully solve it. Let me see if there are non-trivial solutions.
+
+Actually, the condition c(c-q) = p(p+q) derived from (1)=(3) is necessary. Let me solve it more carefully.
+
+c² - cq = p² + pq.
+e^{-i3τ} + i e^{-iτ}sinτ = cosτ (as I derived).
+
+Let me set x = τ/2 to simplify. Then e^{-i3τ} = e^{-i6x}, etc. Hmm, still messy.
+
+Let me try a different parameterization. Let me compute numerically.
+
+τ = 0: e^{-i0} + i e^{i0}·0 = 1 + 0 = 1 = cos0 ✓.
+τ = π: e^{-i3π} + i e^{-iπ}·0 = -1 + 0 = -1. cosπ = -1. ✓
+τ = 2π: same as τ=0.
+
+τ = π/3: e^{-iπ} + i e^{-iπ/3}·(√3/2) = -1 + i(1/2 - i√3/2)(√3/2) = -1 + (i√3/2 + 3/4)/2... let me compute. e^{-iπ/3} = 1/2 - i√3/2. i·e^{-iπ/3}·sin(π/3) = i(1/2 - i√3/2)(√3/2) = (i√3/2 + 3/4). So LHS = -1 + i√3/2 + 3/4 = -1/4 + i√3/2. RHS = cos(π/3) = 1/2. -1/4 + i√3/2 ≠ 1/2. ✗
+
+τ = 2π/3: e^{-i2π} + i e^{-i2π/3}·(√3/2) = 1 + i(-1/2 - i√3/2)(√3/2) = 1 + (-i√3/4 + 3/4) = 7/4 - i√3/4. RHS = cos(2π/3) = -1/2. 7/4 - i√3/4 ≠ -1/2. ✗
+
+τ = 4π/3: e^{-i4π} + i e^{-i4π/3}·(-√3/2) = 1 + i(-1/2 + i√3/2)(-√3/2) = 1 + (i√3/4 + 3/4) = 7/4 + i√3/4. RHS = cos(4π/3) = -1/2. ✗
+
+τ = 5π/3: e^{-i5π} + i e^{-i5π/3}·(-√3/2) = -1 + i(1/2 + i√3/2)(-√3/2) = -1 + (-i√3/4 + 3/4) = -1/4 - i√3/4. RHS = cos(5π/3) = 1/2. ✗
+
+So the only solutions I found are τ = nπ (i.e., τ = 0, π, 2π, ...). But wait, these are solutions where U_loop = phase·identity, which is trivial.
+
+Hmm, but the equation LHS = RHS might have other roots I haven&#x27;t checked. Let me think about whether there could be additional roots.
+
+Actually, the equation is e^{-i3τ} + i e^{-iτ}sinτ = cosτ. Let me rewrite:
+
+e^{-i3τ} - cosτ + i e^{-iτ}sinτ = 0.
+
+Let me use e^{-i3τ} = cos3τ - i sin3τ. And i e^{-iτ}sinτ = i(cosτ - i sinτ)sinτ = i cosτ sinτ + sin²τ.
+
+So: cos3τ - i sin3τ - cosτ + i cosτ sinτ + sin²τ = 0.
+Real: cos3τ - cosτ + sin²τ = 0.
+Imag: -sin3τ + cosτ sinτ = 0.
+
+From imag: sin3τ = cosτ sinτ = (1/2)sin2τ.
+Using sin3τ = 3sinτ - 4sin³τ: 3sinτ - 4sin³τ = (1/2)·2sinτ cosτ = sinτ cosτ.
+If sinτ ≠ 0: 3 - 4sin²τ = cosτ. So 4sin²τ = 3 - cosτ. So 4(1-cos²τ) = 3 - cosτ. So 4 - 4cos²τ = 3 - cosτ. So 4cos²τ - cosτ - 1 = 0.
+
+cosτ = (1 ± √17)/8 ≈ (1 ± 4.123)/8. So cosτ ≈ 0.640 or cosτ ≈ -0.390.
+
+If cosτ = 0.640: τ ≈ 0.876 rad or -0.876. Check real part: cos3τ - cosτ + sin²τ = 0?
+cos(2.628) - 0.640 + 0.590 = -0.866 - 0.640 + 0.590 = -0.916 ≠ 0. ✗
+
+If cosτ = -0.390: τ ≈ 1.972 rad. cos3τ = cos(5.916) = 0.930. sin²τ = 1 - 0.152 = 0.848. Real: 0.930 - (-0.390) + 0.848 = 2.168 ≠ 0. ✗
+
+So no solutions from the imag branch where sinτ ≠ 0.
+
+If sinτ = 0: τ = nπ. Then imag equation: -sin3nπ + cosnπ·0 = 0 ✓. Real: cos3nπ - cosnπ + 0 = (-1)^{3n} - (-1)^n = (-1)^n((-1)^{2n} - 1) = 0 ✓.
+
+So τ = nπ are the only solutions to (1)=(3) condition!
+
+Therefore, the condition U_loop preserving W is satisfied ONLY at τ = nπ, where U_loop is proportional to identity on V (trivial).
+
+So: P U_loop P is unitary on W only in the trivial cases τ = nπ, where U_loop is proportional to the identity. No non-trivial τ gives a unitary P U_loop P.
+
+This is a negative result for Q4f in this model: no choice of τ gives a nontrivial unitary P U_loop P.
+
+But this might change if we:
+
+Choose a different constraint (different J/ω).
+
+Choose a different loop (different ordering of U_ij).
+
+Choose a different state/representation.
+
+Let me also note: even if U_loop doesn&#x27;t preserve W, the &quot;physical&quot; holonomy might be defined differently (e.g., via a constraint-compatible parallel transport, or via a connection on the constraint bundle). This is an open question.
+
+So the answer to Q4f in this specific model is: no non-trivial τ gives unitary P U_loop P. Only trivial cases τ = nπ work. This suggests the projection approach fails.
+
+Let me organize this into a clean presentation.
+
+Wait, I should also double-check: is it (1)=(3) that&#x27;s the strongest condition, or do I need all four equalities? Let me check whether (1)=(3) is sufficient for all four to be equal.
+
+From (1)=(3) and (1)=(4) and (1)=(2). If all four are necessary, then τ=nπ (from above) needs also to satisfy (1)=(2) and (1)=(4). Let me verify at τ=π: all four should equal c³ = i³ = -i.
+
+At τ=π: p=-i, q=0, c=i.
+
+(1): c³ = i³ = -i. ✓
+(2): p²c + q³ + 2pqc + pq² = (-i)²·i + 0 + 0 + 0 = (-1)i = -i. ✓
+(3): pqc + p²c + c²q = 0 + (-i)²·i + 0 = -i. ✓
+(4): pqc + pq² + q²c + p²q + cp² = 0 + 0 + 0 + 0 + i·(-1) = -i. ✓
+
+Great, all four equal at τ=π. ✓
+
+At τ=0: p=1, q=0, c=1. (1)=1, (2)=p²c=1, (3)=p²c=1, (4)=cp²=1. All equal 1. ✓
+
+So at τ=nπ, all four equal, and P U_loop P = c³·I_W (trivial).
+
+Actually wait, let me double check whether there might be solutions where (1)=(3) holds but (1)=(2) doesn&#x27;t. If (1)=(3) forces τ=nπ, then (1)=(2) at τ=nπ: we verified it holds. So the only solutions to all four equalities are τ=nπ.
+
+But hold on — I should double check that the condition &quot;u is eigenvector of U_loop&quot; is necessary AND sufficient for U_loop W ⊆ W.
+
+U_loop W ⊆ W iff for all v ∈ W, U_loop v ∈ W iff for all v ∈ W, ⟨u|U_loop v⟩ = 0 (since W = u⊥).
+
+⟨u|U_loop v⟩ = ⟨U_loop† u|v⟩. For this to be 0 for all v ∈ W = u⊥, we need U_loop† u ∈ (u⊥)⊥ = span{u}. So U_loop† u ∝ u.
+
+Equivalently, since U_loop is unitary, U_loop† u ∝ u iff U_loop u ∝ u (eigenvector of U_loop† iff eigenvector of U_loop for unitary).
+
+So the condition is U_loop u ∝ u. Which I&#x27;ve shown is satisfied only at τ = nπ in this model.
+
+Therefore, Q4f answer for this model: no non-trivial τ gives P U_loop P unitary on W. Only trivial τ = nπ work, and there U_loop = phase·identity on V, so P U_loop P is trivial.
+
+This is a clean negative result. Let me present it.
+
+Actually, let me reconsider. The condition U_loop u ∝ u means U_loop maps u to a scalar multiple of u. But maybe u itself is not the right vector to consider. Actually, we want U_loop W ⊆ W where W = u⊥. That&#x27;s equivalent to U_loop† u ∈ span{u}. Which by unitarity is equivalent to U_loop u ∈ span{u}. Yes.
+
+So my analysis is correct. The answer is negative.
+
+Let me structure the response:
+
+Setup: Q4f question, define W and u.
+
+Show: P U_loop P unitary on W iff U_loop preserves W iff u is eigenvector of U_loop.
+
+Compute the condition on τ.
+
+Show that only τ = nπ satisfy it.
+
+At τ=nπ, U_loop is trivial (phase·identity), so no nontrivial unitary.
+
+Conclusion: projection approach fails in this model; suggest alternatives.
+
+Let me write this cleanly with the concrete calculation.
+
+Actually, let me double-check the calculation of (1)=(3) leading to the τ=nπ conclusion.
+
+From (1)=(3): c³ = pqc + p²c + c²q.
+Divide by c (c is a phase, so c≠0): c² = pq + p² + cq.
+So c² - cq = p² + pq = p(p+q).
+
+Substituting p = e^{iτ/2}cosτ, q = -i e^{iτ/2}sinτ, c = e^{-i3τ/2}:
+
+p+q = e^{iτ/2}(cosτ - i sinτ) = e^{iτ/2}e^{-iτ} = e^{-iτ/2}.
+p(p+q) = e^{iτ/2}cosτ·e^{-iτ/2} = cosτ.
+
+c² - cq = e^{-i3τ} - e^{-i3τ/2}(-i e^{iτ/2}sinτ) = e^{-i3τ} + i e^{-iτ}sinτ.
+
+So e^{-i3τ} + i e^{-iτ}sinτ = cosτ. ✓ (as derived before)
+
+Now e^{-i3τ} = cos3τ - i sin3τ. And i e^{-iτ}sinτ = i(cosτ - i sinτ)sinτ = i cosτ sinτ + sin²τ.
+
+Sum: (cos3τ + sin²τ) + i(cosτ sinτ - sin3τ) = cosτ.
+
+Real part: cos3τ + sin²τ = cosτ.
+Imag part: cosτ sinτ = sin3τ.
+
+From imag: sin3τ = cosτ sinτ. Using sin3τ = 3sinτ - 4sin³τ = sinτ(3 - 4sin²τ). So sinτ(3-4sin²τ) = sinτ cosτ. If sinτ≠0: 3-4sin²τ = cosτ. So 4sin²τ = 3 - cosτ. So 4-4cos²τ = 3-cosτ. So 4cos²τ - cosτ - 1 = 0.
+
+cosτ = (1 ± √17)/8. This gives cosτ ≈ 0.640 or cosτ ≈ -0.390.
+
+For cosτ ≈ 0.640: sin²τ = 1-0.410 = 0.590. sin3τ = sinτ(3-4·0.590) = sinτ(3-2.36) = 0.64 sinτ. And cosτ sinτ = 0.640 sinτ. So imag holds! ✓ Wait: sin3τ = 0.64 sinτ and cosτ sinτ = 0.64 sinτ. So imag holds!
+
+Hmm, so cosτ = 0.640 IS a solution to imag. Let me recheck real part.
+
+Real: cos3τ + sin²τ = cosτ?
+cos3τ = 4cos³τ - 3cosτ = 4(0.640)³ - 3(0.640) = 4(0.262) - 1.920 = 1.048 - 1.920 = -0.872.
+sin²τ = 0.590.
+LHS: -0.872 + 0.590 = -0.282. RHS: cosτ = 0.640. -0.282 ≠ 0.640. ✗
+
+For cosτ ≈ -0.390: sin²τ = 1 - 0.152 = 0.848. cos3τ = 4(-0.390)³ - 3(-0.390) = 4(-0.0593) + 1.170 = -0.237 + 1.170 = 0.933. LHS: 0.933 + 0.848 = 1.781. RHS: -0.390. ✗
+
+So neither branch works for real part. ✓ (my earlier conclusion).
+
+So only sinτ = 0, i.e., τ = nπ.
+
+Great, conclusion confirmed: only τ = nπ gives u eigenvector of U_loop.
+
+So Q4f answer: No nontrivial τ. The projection approach fails.
+
+Now let me think about what to recommend next:
+
+Options:
+
+Change the constraint (different J/ω) — maybe at a different coupling, the condition has nontrivial solutions.
+
+Change the loop topology — different ordering of U_ij, different silmukka.
+
+Abandon projection; use a different definition of physical holonomy (e.g., via the quantum reference frame approach, or via Wilson loop on the constrained Hilbert space using a different connection).
+
+Accept that P U_loop P is not unitary, but use the &quot;dilation&quot; (norm decrease) as a physical effect — maybe it&#x27;s related to deficit angle or curvature (norm loss = &quot;area deficit&quot;?).
+
+Consider that the loop must be &quot;dressed&quot; — i.e., the physical holonomy must be defined as a sequence of constraint-preserving operations, not naive projection.
+
+Actually, point 5 is interesting. In LQG, the holonomy is defined for the connection on the constraint surface. In our model, the naive projection doesn&#x27;t work. But maybe a &quot;dressed&quot; holonomy (where each step is followed by a constraint-restoring correction) would work.
+
+Actually, the deeper issue is: in a constrained system, the physical Hilbert space is not just a subspace of the kinematical one — it has a different inner product (Dirac inner product, or group averaging, or refined algebraic quantization). The projection P we used is the naive orthogonal projection with the kinematical inner product. Maybe with the physical inner product, the analysis changes.
+
+But for our finite-dimensional model, the physical inner product is just the restriction of the kinematical one (since H|ψ⟩=0 is the constraint and we&#x27;re not doing any gauge fixing that changes the measure). So the projection IS the physical projection.
+
+Hmm. So the issue is real.
+
+Actually, another way to think: the pair Hamiltonian H_{ij} does not commute with the constraint H. So U_ij doesn&#x27;t preserve the constraint surface. This means the &quot;parallel transport&quot; defined by U_ij is not compatible with the constraint. This is like trying to define a connection that doesn&#x27;t preserve the gauge-invariant subspace.
+
+In LQG, holonomies are of the connection A, which is a gauge field; the gauge transformations are generated by the Gauss constraint. The holonomy transforms covariantly under gauge transformations, so it maps gauge-invariant states to gauge-invariant states (after appropriate dressing with open Wilson lines).
+
+Maybe our model needs a similar structure: a &quot;connection&quot; that is gauge-covariant, not just a unitary on the kinematical space.
+
+OK, I think I have a good answer. Let me write it up.
+
+Actually, one more thought: the norm loss ||PU_loop P|| &lt; 1 could be interpreted physically as &quot;probability leaks out of the constraint surface&quot;. In Regge calculus, the deficit angle is related to the curvature; maybe the norm loss is related to something physical? But this is speculative.
+
+Let me also note: at τ=π/2, P U_loop|ψ⟩ had norm 1/√2, meaning half the probability leaked out. That&#x27;s a large effect, not a small perturbation.
+
+OK let me write the response. I&#x27;ll structure it as:
+
+Reformulate Q4f precisely.
+
+Show the equivalence: P U_loop P unitary on W iff U_loop u ∝ u.
+
+Solve the condition: only τ = nπ.
+
+At those τ, U_loop is trivial (phase·identity).
+
+Conclusion: no nontrivial unitary in this model.
+
+What this means and next steps.
+
+Let me be careful with the presentation. I want to be honest that this is a negative result but also explain why it&#x27;s informative.
+
+Length-wise, this should be a substantial answer with the full calculation. Let me write it in Finnish since the conversation has been in Finnish.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

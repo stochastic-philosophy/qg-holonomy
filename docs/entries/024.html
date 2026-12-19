@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>024 — Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="023.html">&larr; Edellinen</a> &middot; <a href="025.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">024</span> Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia) <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään Q7b10.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-oikaisu-_t-on-operaattori-kinemaattisella-tasolla">1. Oikaisu: δ_t on operaattori kinemaattisella tasolla</a></li>
+<li><a href="#2-miksi-_t-ei-ole-fysikaalinen-observaabeli">2. Miksi δ_t ei ole fysikaalinen observaabeli</a></li>
+<li><a href="#3-analogia-klassiseen-graan">3. Analogia klassiseen GR:ään</a></li>
+<li><a href="#4-eprl-miksi-_t-nakyy-vaiheena">4. EPRL: miksi δ_t näkyy vaiheena</a></li>
+<li><a href="#5-koherentit-tilat-_tn-terava-arvo">5. Koherentit tilat: δ_t:n terävä arvo</a></li>
+<li><a href="#6-mita-geometrioiden-superpositio-tarkoittaa">6. Mitä "geometrioiden superpositio" tarkoittaa</a></li>
+<li><a href="#7-vastaus-q7b10hen">7. Vastaus Q7b10:hen</a></li>
+<li><a href="#8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</a></li>
+<li><a href="#9-seuraava-askel">9. Seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein Q7b10-laskun. Se pakotti ensin korjaamaan yhden aiemman väitteeni: <strong>δ_t ei itse asiassa ole "ei-operaattori" — se on operaattori kinemaattisella tasolla, mutta ei fysikaalinen observaabeli.</strong> Tämä tarkennus muuttaa koko kysymyksen asettelua.</p>
+<hr />
+<h2 id="1-oikaisu-_t-on-operaattori-kinemaattisella-tasolla">1. Oikaisu: δ_t on operaattori kinemaattisella tasolla</h2>
+<p>Spin-verkossa (|j_e,i_v\rangle):</p>
+<ul>
+<li>särmien spinit (j_e) määräävät pinta-alat (A_e=8\pi\gamma\ell_P^2\sqrt{j_e(j_e+1)}),</li>
+<li>kärkien intertwinerit (i_v) määräävät dihedral-kulmat.</li>
+</ul>
+<p>4-valentille intertwinerille avaruus on (\min(j_1,j_2,j_3,j_4)+1)-ulotteinen. Dihedral-kulma on funktio intertwineristä, ja siksi <strong>se on operaattori, jonka spektri on diskreetti (äärellinen kiinteille spineille)</strong>.</p>
+<p>4-simplikaatiossa (\delta_t=2\pi-2\theta_t), missä (\theta_t) on kahden tetraedrin välinen dihedral-kulma kolmion (t) ympäri. Siis (\delta_t) on funktio intertwinereista ja siten operaattori.</p>
+<p><strong>Aiempi väite "δ_t ei ole operaattori" oli epätarkka.</strong> Tarkka tilanne on monimutkaisempi, ja se on Q7b10:n ydin.</p>
+<h2 id="2-miksi-_t-ei-ole-fysikaalinen-observaabeli">2. Miksi δ_t ei ole fysikaalinen observaabeli</h2>
+<p>Kolme eri syytä, jotka on erotettava:</p>
+<p><strong>(a) Ei ole kanonista dihedral-kulmaoperaattoria.</strong><br />
+Intertwiner-avaruudessa voidaan valita eri recoupling-skeemoja (kytke (j_1) ja (j_2) ensin, tai (j_1) ja (j_3)). Eri valinnat antavat eri operaattoreita, jotka <strong>eivät kommutoi keskenään</strong>. Ei ole yhtä "oikeaa" (\delta_t)-operaattoria — on perhe operaattoreita, jotka vastaavat eri kysymyksiä ("kulma särmien 1 ja 2 välillä" vs. "kulma särmien 1 ja 3 välillä").</p>
+<p><strong>(b) δ_t ei kommutoi Hamiltonin constraintin kanssa.</strong><br />
+(H|\Psi\rangle=0) on kvanttiversio Einsteinin yhtälöistä. Se ei aseta (\delta_t=0), vaan suhteen (\delta_t):n ja muiden suureiden (pinta-alat, ekstrinsinen kaarevuus) välille — aivan kuten klassinen Regge-lasku: (\partial S/\partial l_e=0) antaa suhteen (\delta_t):n ja geometrian välille, ei (\delta_t=0).</p>
+<p><strong>(c) Ei ole diffeomorfismi-invariantti.</strong><br />
+LQG:ssä ei ole paikallisia observaabeleita diff-invarianssin takia. (\delta_t) on paikallinen (yhden kolmion) suure, joten se ei ole fysikaalinen observaabeli samassa mielessä kuin asymptoottinen massa tai pinta-ala koko pinnalla.</p>
+<h2 id="3-analogia-klassiseen-graan">3. Analogia klassiseen GR:ään</h2>
+<p>Tämä on tärkeä: <strong>tyhjiössä Einsteinin yhtälöt sanovat (R_{\mu\nu}=0), mutta (R_{\mu\nu\rho\sigma}\neq0) (Weyl).</strong> Gravitaatioaallot ovat tyhjiöratkaisuja, joissa Ricci-karevuus on nolla mutta Riemann-karevuus ei.</p>
+<p>Samoin LQG:ssä:</p>
+<ul>
+<li>(H|\Psi\rangle=0) sanoo "kokonaiskaarevuus = 0" (integroidusti, smeerattuna).</li>
+<li>Mutta paikallinen (\delta_t\neq0) on sallittua — se on "Weyl-kaarevuuden" analogi.</li>
+<li>Fysikaalinen tila on superpositio eri (\delta_t)-konfiguraatioista, jotka kaikki toteuttavat constraintin.</li>
+</ul>
+<p>Tämä selittää, miksi (\delta_t) ei ole "nolla fysikaalisissa tiloissa" — se on <strong>constraintin alainen</strong>, ei pakotettu nollaan.</p>
+<h2 id="4-eprl-miksi-_t-nakyy-vaiheena">4. EPRL: miksi δ_t näkyy vaiheena</h2>
+<p>EPRL-amplitudi on <strong>polkuintegraali</strong> (spin foam), ei kanoninen tila. Amplitudi on funktio reunadatasta ((j_f,n_f)):</p>
+<ul>
+<li>(\delta_t) määräytyy reunadatasta koherenttien tilojen kautta (geometria rekonstruoidaan (n_f):stä).</li>
+<li>Vaihe on (e^{i\gamma\sum_f j_f\delta_f}).</li>
+<li>(\delta_t) on siis <strong>syöte</strong>, ei tulos.</li>
+</ul>
+<p>Ero kanoniseen kuvaan:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Kanoninen</th>
+<th>EPRL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>δ_t:n rooli</td>
+<td>operaattori (intertwiner)</td>
+<td>vaihe (funktio reunadatasta)</td>
+</tr>
+<tr>
+<td>Superpositio</td>
+<td>summa intertwinereista</td>
+<td>summa sisäisistä spineistä</td>
+</tr>
+<tr>
+<td>Fysikaalinen tila</td>
+<td>(H</td>
+<td>\Psi\rangle=0)</td>
+</tr>
+<tr>
+<td>δ_t:n arvo</td>
+<td>ei määrätty, constrained</td>
+<td>määrätty reunadatasta</td>
+</tr>
+</tbody>
+</table>
+<p>Nämä ovat <strong>sama fysiikka eri kuvauksissa</strong>, mutta δ_t:n tulkinta vaihtelee.</p>
+<h2 id="5-koherentit-tilat-_tn-terava-arvo">5. Koherentit tilat: δ_t:n terävä arvo</h2>
+<p>Koherentti tila (|j,n\rangle) on superpositio eri intertwinereista, mutta keskittynyt klassiseen dihedral-kulmaan. Semiclassical-rajassa:</p>
+<p>[
+\langle \delta_t\rangle \to \delta_t^{\rm classical},\qquad
+\Delta\delta_t\to0.
+]</p>
+<p>Siis: <strong>δ_t:llä on terävä arvo koherenteissa tiloissa, mutta ei yleisissä kvanttitiloissa.</strong> Tämä on täsmälleen sama tilanne kuin asemalla fotonille: ei ole asemaoperaattoria, mutta koherenteilla tiloilla on terävä "asema" (Newton–Wigner).</p>
+<h2 id="6-mita-geometrioiden-superpositio-tarkoittaa">6. Mitä "geometrioiden superpositio" tarkoittaa</h2>
+<p>Yleinen spin-verkko-tila:</p>
+<p>[
+|\Psi\rangle=\sum_{j,i}c_{j,i}|j,i\rangle.
+]</p>
+<p>Tämä on superpositio eri geometrioista:</p>
+<ul>
+<li>eri pinta-alat (eri (j_e)),</li>
+<li>eri kulmat (eri (i_v)),</li>
+<li>eri (\delta_t)-arvot.</li>
+</ul>
+<p>"Kaarevuuden superpositio" = superpositio eri (\delta_t)-konfiguraatioista. Tämä on <strong>LQG:n versio Penrosen "geometrioiden superpositiosta"</strong>, mutta ei ole sama asia kuin "aika-avaruuden metriikan superpositio" — se on spin-verkko-baasissa tehty superpositio, joka semiclassical-rajassa vastaa metriikan superpositiota.</p>
+<h2 id="7-vastaus-q7b10hen">7. Vastaus Q7b10:hen</h2>
+<p><strong>Mitä "kaarevuus" tarkoittaa, jos δ_t ei ole (fysikaalinen) operaattori?</strong></p>
+<ol>
+<li><strong>Kinemaattisesti:</strong> δ_t <strong>on</strong> operaattori (funktio intertwinereista), diskreetti spektri, mutta ei kanoninen — perhe operaattoreita eri recoupling-skeemoilla.</li>
+<li><strong>Fysikaalisesti:</strong> δ_t on <strong>constraintin alainen</strong>, ei vapaa observaabeli. (H|\Psi\rangle=0) sallii (\delta_t\neq0) samalla tavalla kuin tyhjiön Einsteinin yhtälöt sallivat Weyl-karevuuden.</li>
+<li><strong>Semiclassical:</strong> δ_t:llä on terävä arvo koherenteissa tiloissa, ja se redusoituu klassiseen Regge-deficit-angleen.</li>
+<li><strong>EPRL:ssä:</strong> δ_t on vaihe, ei ominaisarvo, koska EPRL on polkuintegraali eikä kanoninen tila.</li>
+<li><strong>"Geometrioiden superpositio":</strong> superpositio eri (\delta_t)-konfiguraatioista (eri intertwinereista), ei superpositio metriikoista.</li>
+</ol>
+<p><strong>Ydinvastaus:</strong> δ_t on olemassa oleva kvanttisuure, mutta se ei ole fysikaalinen observaabeli samassa mielessä kuin pinta-ala. Se on <strong>constraintin alainen kinemaattinen suure</strong>, joka saa terävän arvon vain semiclassical-tiloissa. "Kaarevuus" kvanttigravitaatiossa ei ole ominaisarvo vaan <strong>constraintin ja semiclassical-rajauksen yhteisvaikutus</strong>.</p>
+<h2 id="8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b11) Onko olemassa gauge-invariantti versio δ_t:stä?</strong><br />
+Jos (\delta_t) ei ole diff-invariantti, voidaanko se "dressata" jollakin rakenteella (esim. suhteessa asymptoottiseen rajaan tai suhteessa toiseen kolmioon)? Tämä olisi LQG:n versio "relational observablesta".</p>
+<p><strong>(Q7b12) Miten (\delta_t):n epäterävyys skaalautuu?</strong><br />
+Koherentissa tilassa (\Delta\delta_t\sim 1/\sqrt{j}). Voidaanko tämä johtaa eksplisiittisesti? Se antaisi "kvanttifluktuaation" kaarevuudelle ja olisi verrattavissa gravitaatioaaltojen amplitudiin.</p>
+<p><strong>(Q7b13) Onko (\delta_t):n superpositio fysikaalisesti eri asia kuin metriikan superpositio?</strong><br />
+Penrosen ohjelmassa "superpositio kahdesta aika-avaruudesta" on eri asia kuin LQG:n "superpositio spin-verkoista". Ovatko ne yhteensopivia jossakin rajassa? Tämä on koko keskustelun alkuperäinen kysymys.</p>
+<p><strong>(Q7b14) Miten (\delta_t) liittyy Hamiltonin constraintin spektriin?</strong><br />
+(H|\Psi\rangle=0) on eksakti constraint, mutta (H):lla on jatkuva spektri. Onko olemassa approksimatiivisia ominaistiloja, joissa (\delta_t) on lähes terävä ja (H):n odotusarvo on lähes nolla? Tämä olisi "semiclassical constraint-tila".</p>
+<p><strong>(Q7b15) Miksi 2+1D:ssä δ_v on eksakti mutta 3+1D:ssä δ_t on vain semiclassical?</strong><br />
+Tämä jäi aiemmin auki (Q7b9′). Nyt voidaan täsmentää: 2+1D:ssä ei ole Hamiltonin constraintia (teoria on topologinen), joten δ_v on vapaa operaattori. 3+1D:ssä H on olemassa, ja se sitoo δ_t:n muihin suureisiin. <strong>Eksaktius 2+1D:ssä johtuu constraintin puutteesta, ei dimensiosta sinänsä.</strong></p>
+<h2 id="9-seuraava-askel">9. Seuraava askel</h2>
+<p>Kaksi luontevaa jatkoa:</p>
+<p><strong>(A) Q7b11: gauge-invariantti δ_t.</strong><br />
+Yritä rakentaa relationaalinen observaabeli: (\delta_{t_1}-\delta_{t_2}) (kahden kolmion ero) tai (\delta_t) suhteessa asymptoottiseen rajaan. Tämä on konkreettinen ja se vastaa suoraan LQG:n relational-observable-kirjallisuutta.</p>
+<p><strong>(B) Q7b14: semiclassical constraint-tila.</strong><br />
+Yritä rakentaa tila, jossa sekä (H|\Psi\rangle\approx0) että (\delta_t) on terävä. Tämä on vaikeampi mutta suoraan yhteydessä Penrosen ohjelmaan: "superpositio aika-avaruuksista" vs. "semiclassical constraint-tila".</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa ensimmäisen gauge-invariantin version (\delta_t):stä — mikä on välttämätön, jos haluamme puhua "kaarevuudesta" fysikaalisena suureena.</p>
+<p>Kumpi — (A) relationaalinen δ_t vai (B) semiclassical constraint-tila?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (37.2 kt)</summary><div class="thinking-body">The user wants me to tackle Q7b10: what does &quot;curvature&quot; mean if δ_t is not an operator? Can δ_t&#x27;s superposition be interpreted as superposition of geometries? Can δ_t&#x27;s expectation value be computed from EPRL amplitude? Is there an operator whose semiclassical expectation value is δ_t?
+
+This is a conceptual but also concrete question. Let me think about how to approach it.
+
+Key points:
+
+In LQG, there IS no local curvature operator - the constraints ensure that the physical Hilbert space has vanishing curvature (in the sense that the connection is flat in the bulk for the Ashtekar connection, or more precisely, the physical states satisfy the quantum Einstein equations).
+
+The &quot;curvature&quot; in LQG comes from holonomies around loops. The area operator has discrete spectrum, but there&#x27;s no corresponding &quot;curvature operator&quot; with discrete eigenvalues δ_t.
+
+In the EPRL amplitude, δ_t appears as the phase of the semiclassical amplitude. It&#x27;s not an operator eigenvalue.
+
+However, there are candidate operators: the holonomy around a loop IS an operator. Its &quot;angle&quot; (in the sense of arccos(Tr/2)) could be a curvature operator. But this doesn&#x27;t commute with area.
+
+There&#x27;s also the question: in the EPRL amplitude (which is a path integral, not a canonical Hilbert space state), &quot;superposition of geometries&quot; means superposition of different spin configurations j_f.
+
+Let me think about this carefully:
+
+Canonical picture: spin network state |j_e, i_v⟩. The &quot;geometry&quot; is determined by the spins j_e (via area) and intertwiners (via angles). There&#x27;s no operator for δ_t because δ_t is a function of the geometry (angles between faces).
+
+However: the dihedral angle operator. In LQG, there IS a dihedral angle operator - it&#x27;s related to the intertwiner. For a 4-valent intertwiner (which is what we have in 4-simplex), the angle between two faces is encoded in the intertwiner labels.
+
+Wait, let me recall: in LQG, for a 4-valent vertex (like in a tetrahedron), the intertwiner space has dimension dim = min(j_1,j_2,j_3,j_4)+1. The intertwiner labels are essentially the &quot;dihedral angles&quot; of the dual tetrahedron. So in a certain sense, there IS a dihedral angle operator - it&#x27;s the intertwiner label.
+
+But δ_t is not just a dihedral angle; it&#x27;s 2π minus the sum of dihedral angles around a triangle. In a 4-simplex, a triangle is shared by 2 tetrahedra, so δ_t = 2π - 2θ_dihedral. So δ_t IS a function of the dihedral angle.
+
+Hmm, so maybe δ_t CAN be an operator in LQG? Let me think...
+
+Actually, the issue is subtler. In LQG:
+
+The physical Hilbert space has the constraints imposed.
+
+The dihedral angle operator exists kinematically (intertwiner label).
+
+But the physical states satisfy the Hamiltonian constraint, which enforces the quantum Einstein equations.
+
+There&#x27;s a tension: the Hamiltonian constraint is a sum over faces, and in the physical state the curvature is &quot;smeared&quot; or &quot;quantum&quot;.
+
+Wait, but actually in LQG the Hamiltonian constraint is exactly the quantization of the curvature! The Hamiltonian constraint H[N] is essentially N^a F_{ab} E^b. So in some sense, the curvature IS the Hamiltonian constraint, and physical states satisfy H|Ψ⟩ = 0, meaning the expectation value of the curvature is zero (in the sense that the constraint vanishes).
+
+So there&#x27;s a paradox: if the curvature is zero on physical states, how does classical geometry emerge?
+
+Resolution: the curvature is not pointwise zero; it&#x27;s integrated against a smearing function and vanishes for physical states, but the state can still be a superposition of geometries with non-zero curvature, as long as the constraint is satisfied. And in semiclassical states, the expectation value of the curvature is small but the fluctuations are non-zero.
+
+Wait, actually, the Hamiltonian constraint generates time evolution. In the canonical picture, physical states satisfy H|Ψ⟩=0, which means the state is &quot;frozen&quot;. This is the problem of time. The curvature is then not observable in the strict sense.
+
+Let me reconsider. In LQG:
+
+Kinematic Hilbert space: spin networks, area operator discrete, dihedral angle operator discrete.
+
+Physical Hilbert space: states satisfying Gauss, diffeo, Hamiltonian constraints.
+
+The Hamiltonian constraint is essentially the curvature operator (smeared).
+
+So on physical states, curvature is constrained to be zero in a certain sense.
+
+But: the Hamiltonian constraint has a continuous spectrum (it&#x27;s not like the area operator which has discrete spectrum). The physical states are in the kernel of H, which is a continuous set of states. The &quot;curvature&quot; is then not a discrete quantum number but a constraint.
+
+This is the deep issue: in 3+1D LQG, curvature is not an observable with discrete eigenvalues - it&#x27;s a constraint. In 2+1D, curvature IS an observable (holonomy around a puncture) because the theory is topological and there are no local degrees of freedom.
+
+So the answer to Q7b10 is something like:
+
+In LQG 3+1D, δ_t is not an operator with discrete eigenvalues because curvature is a constraint (Hamiltonian constraint), not an observable.
+
+Kinematically (before constraints), there IS a dihedral angle operator from the intertwiner.
+
+Semiclassically, coherent states can have expectation values that approach classical δ_t.
+
+The EPRL amplitude is a path integral (or a spin foam amplitude), and the &quot;superposition of geometries&quot; is a sum over spin configurations.
+
+There&#x27;s a &quot;geometric&quot; operator (coherent state projector) whose expectation value gives classical geometry, but δ_t itself is not a discrete quantum number.
+
+Let me structure the answer:
+
+Section 1: What δ_t is in LQG - kinematic vs physical
+Section 2: Dihedral angle operator (kinematic)
+Section 3: Curvature as Hamiltonian constraint
+Section 4: Physical states and δ_t
+Section 5: Semiclassical states and EPRL
+Section 6: What &quot;superposition of geometries&quot; means
+Section 7: New open questions
+
+Let me do this carefully.
+
+Actually, I want to be careful about what&#x27;s true in LQG:
+
+Area operator A(S) for a surface S: discrete spectrum, eigenvalues 8πγℓ_P² √(j(j+1)).
+
+Volume operator V(R): discrete spectrum.
+
+Dihedral angle operator: for a 4-valent vertex, there&#x27;s an operator for the angle between two edges. But this is a bit subtle - the &quot;angle&quot; is not directly an operator; rather, the intertwiner space encodes the angles. For a 4-valent vertex, the intertwiner space has dimension min(j1,j2,j3,j4)+1, and the intertwiner basis can be labeled by the &quot;intermediate spin&quot; in a recoupling scheme. The dihedral angle in a semiclassical state relates to this recoupling label.
+
+Actually, more precisely: in LQG, the &quot;angle operator&quot; is constructed from the flux operators E. For two edges e1, e2 meeting at a vertex, the angle between them is arccos(E1·E2/|E1||E2|). This is a well-defined operator (constructed from the flux operators). Its spectrum is discrete.
+
+Wait, but E1·E2 doesn&#x27;t commute with |E1|, |E2| in general? Actually, for edges meeting at a vertex, the fluxes commute with each other (different edges), but the &quot;angle&quot; involves products. The angle operator has been studied (e.g., by Major, by Freidel-Krasnov, etc.).
+
+Hmm, let me think. The flux operators E_i for different faces commute (they&#x27;re smeared over different surfaces). So E1·E2 is an operator. The angle arccos(E1·E2/|E1||E2|) is a nonlinear function of commuting operators, so it&#x27;s also well-defined (via functional calculus on the joint spectrum).
+
+Wait, but |E1| = √(E1·E1) and the eigenvalues are discrete. So the joint spectrum of (|E1|, |E2|, E1·E2) is discrete. The angle operator has discrete spectrum.
+
+So there IS a dihedral angle operator with discrete spectrum! Then δ_t = 2π - 2θ is also an operator with discrete spectrum.
+
+But wait, this is kinematic. The Hamiltonian constraint is different.
+
+Let me reconsider. The issue is:
+
+Kinematically: yes, there are angle operators with discrete spectra.
+
+Physically: the Hamiltonian constraint enforces a relation between angles and areas. Physical states satisfy H|Ψ⟩ = 0, which means δ_t is constrained.
+
+In fact, the Hamiltonian constraint in LQG is essentially:
+
+H[N] = ∫ N (F_ab^i ε_i^{jk} E^a_j E^b_k)/√(det E)
+
+which is the quantization of the &quot;curvature times area&quot; - essentially Regge action!
+
+So the Hamiltonian constraint is (semiclassically) exactly the Regge action. Physical states satisfy H|Ψ⟩ = 0, meaning the Regge action vanishes (in some smeared sense).
+
+But this is subtle: H is a constraint operator, not an observable. Its &quot;eigenvalue&quot; is not physical - physical states have H|Ψ⟩ = 0. So the expectation value ⟨Ψ|H|Ψ⟩ = 0 for physical states.
+
+Then δ_t: is it an observable or a constraint?
+
+δ_t is a function of the dihedral angles, which are kinematic operators. On physical states, δ_t is not constrained to a specific value - rather, the constraint relates δ_t to other quantities (areas, extrinsic curvature).
+
+So my conclusion:
+
+δ_t IS an operator with discrete spectrum (kinematically).
+
+On physical states, it&#x27;s not a free quantum number - the Hamiltonian constraint relates it to other quantities.
+
+In semiclassical states, δ_t approaches its classical value (which is determined by classical geometry).
+
+In EPRL amplitude, δ_t appears as the phase - because the amplitude is the path integral, which is a sum over spin configurations, and δ_t is a function of spins.
+
+So the &quot;superposition of geometries&quot; means:
+
+Superposition of spin configurations = superposition of different δ_t values.
+
+In EPRL, this is a sum over j_f with phases e^{iγjδ}.
+
+The amplitude is not an eigenstate of any δ_t operator - it&#x27;s a coherent superposition.
+
+Now the question of &quot;what is curvature if it&#x27;s not an operator&quot; - I think the answer is:
+
+Kinematically: curvature (= δ_t) IS an operator (function of dihedral angles).
+
+Physically: on constraint surface, δ_t is constrained by the Hamiltonian constraint, which relates it to areas and extrinsic curvature.
+
+In EPRL path integral: δ_t appears as the phase of each term, and the full amplitude is a superposition.
+
+But there&#x27;s a subtlety: in LQG, the Hamiltonian constraint is a constraint, not a &quot;δ_t = 0&quot; equation. The classical Hamiltonian constraint is:
+
+H = ∫ N (F_ab + ...) = 0
+
+which is the &quot;quantum Einstein equation&quot;. At the classical level, this relates curvature to other quantities. So δ_t is not fixed to zero; it&#x27;s related to areas and extrinsic curvature.
+
+Let me think about this more carefully. In Regge calculus, the Regge action is:
+
+S = ∑ δ_t A_t
+
+The variation with respect to edge lengths gives the Regge equations, which are the discrete Einstein equations. The Regge equations do NOT set δ_t = 0 - they relate δ_t to the areas and edge lengths.
+
+So on physical states:
+
+The constraint H|Ψ⟩ = 0 doesn&#x27;t set δ_t = 0.
+
+It sets a relation: variation of S with respect to spin = 0.
+
+δ_t is determined by the geometry, not set to zero.
+
+So δ_t is a &quot;kinematic operator&quot; that on physical states takes specific values (determined by constraint equations).
+
+Let me now think about what the answer to Q7b10 is:
+
+Q7b10: Can curvature be interpreted if δ_t is not an operator?
+
+Answer: δ_t actually IS an operator (kinematically), constructed from dihedral angles (which are functions of flux operators). But:
+
+It&#x27;s not gauge-invariant (doesn&#x27;t commute with Hamiltonian constraint).
+
+It&#x27;s not a complete observable - it doesn&#x27;t give the full geometry.
+
+On physical states, it&#x27;s constrained (via H|Ψ⟩ = 0).
+
+In EPRL amplitude, it appears as a phase, not as a discrete quantum number.
+
+But wait, there&#x27;s a deeper point. In LQG, the &quot;angle operator&quot; is studied but there&#x27;s ambiguity:
+
+The flux operators for different edges commute (different surfaces).
+
+But at a vertex, the edges meet at a point - and the flux operators need to be smeared over surfaces. For a 4-valent vertex, you need 4 surfaces meeting at the vertex.
+
+The dihedral angle involves the flux vectors, which are defined by smearing over small spheres around the vertex.
+
+The angle operator&#x27;s spectrum is discrete but has degeneracies.
+
+Actually there IS literature on this: e.g., &quot;Angle operator in LQG&quot; by Freidel, Krasnov, etc. Let me recall:
+
+Rovelli-Roukema 1995: area operator
+
+Ashtekar-Lewandowski 1998: rigorous construction
+
+Freidel-Krasnov 2000s: dihedral angle from flux
+
+Dittrich-Speziale: angle operators
+
+The key result: the dihedral angle operator exists kinematically. Its semiclassical expectation value in a coherent state is the classical angle.
+
+So the resolution to Q7b10 is something like:
+
+δ_t IS an operator in LQG (kinematic), constructed from flux operators.
+
+On physical states, it&#x27;s constrained by Hamiltonian constraint.
+
+The EPRL amplitude gives the &quot;transition amplitude&quot; between boundary states, and δ_t appears as phase because the boundary state is a coherent state.
+
+The &quot;curvature&quot; of a single triangle is not a physical observable (gauge-variant), but in semiclassical states it has expectation value equal to classical δ_t.
+
+Superposition of δ_t values = superposition of geometries.
+
+Let me also address: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
+
+EPRL amplitude is a function of boundary data (spins, coherent states).
+
+δ_t is a function of spins (via coherent states).
+
+So δ_t is not directly computable from amplitude - it&#x27;s an input.
+
+But: the coherent state |j, n⟩ has expectation values of flux operators that give area and dihedral angle.
+
+Alternatively: if we consider the amplitude as a function of spins, we can compute:
+
+δ_t(j) = ? from the coherent states used in the boundary.
+
+The coherent states are |j_f, n_f⟩, and the &quot;geometry&quot; is reconstructed from the n_f. δ_t is then a function of the n_f&#x27;s.
+
+So the answer is:
+
+δ_t is determined by the boundary coherent states, not by the amplitude.
+
+The amplitude&#x27;s phase depends on δ_t, but δ_t is an input to the amplitude.
+
+In the sum over interior spins, δ_t fluctuates.
+
+Wait, this is important: EPRL amplitude is defined on boundary (10 faces of 4-simplex), with coherent states on each face. The spins j_f are boundary data. δ_t is determined by the boundary geometry (via closure and coherent states).
+
+So in the path integral picture: boundary data → δ_t determined → amplitude phase = γ∑j_f δ_t.
+
+In the canonical picture: state |j_e, i_v⟩ → δ_t determined by intertwiner → this is the &quot;geometry&quot; encoded in the state.
+
+So actually:
+
+In EPRL path integral: δ_t is a function of boundary data (spins, coherent states).
+
+In LQG canonical: δ_t is a function of spin network data (spins, intertwiners).
+
+In both, δ_t is not an independent operator but a derived quantity.
+
+But then: &quot;is δ_t an operator?&quot; The answer is yes, because it&#x27;s a function of operators (flux, area). But on a fixed spin network state, δ_t has a definite value (in the coherent state basis).
+
+Hmm, but actually: the coherent state is not an eigenstate of the dihedral angle operator. It&#x27;s a superposition of different dihedral angle eigenvalues (which correspond to different intertwiners). The semiclassical limit is where this superposition is sharply peaked.
+
+So the correct picture:
+
+Kinematic Hilbert space: states have discrete δ_t values (via intertwiners).
+
+Coherent states: superpositions of different δ_t, sharply peaked around classical values.
+
+EPRL amplitude: sum over δ_t configurations with phases e^{iγjδ_t}.
+
+Physical states: superpositions of geometries, constrained by Hamiltonian.
+
+Now let me try to address the conceptual question: &quot;If δ_t is not an operator, what is curvature?&quot;
+
+I think the answer is: δ_t IS an operator kinematically (function of flux operators). But it&#x27;s not a physical observable, for two reasons:
+
+It&#x27;s not gauge-invariant (doesn&#x27;t commute with Hamiltonian constraint).
+
+It&#x27;s not a complete observable (gives only one aspect of geometry).
+
+So &quot;curvature&quot; in LQG is:
+
+A kinematic operator (function of fluxes).
+
+Constrained on physical states (via H|Ψ⟩ = 0).
+
+Semiclassical expectation value = classical δ_t.
+
+Not a discrete quantum number (in contrast to area, which IS discrete).
+
+Wait, but if δ_t is a function of flux operators, and flux operators have discrete spectra, then δ_t should ALSO have discrete spectrum. Let me check this...
+
+Actually, this is subtle. The dihedral angle involves arccos(E1·E2/|E1||E2|). The flux operators E1, E2 commute with each other. But |E1| = √(E1·E1), which is a function of E1. So all three (E1, E2, angle) can be simultaneously diagonalized.
+
+The joint spectrum of E1, E2 is discrete (since E1, E2 have discrete spectra). So the angle has discrete spectrum.
+
+But then... is δ_t discrete?
+
+Hmm, but let&#x27;s recall: the area operator has discrete spectrum 8πγℓ_P²√(j(j+1)). The flux operator has discrete spectrum too. But the angle operator... actually there&#x27;s a paper by Major showing the angle operator has continuous spectrum in some formulations, discrete in others, depending on how you define it.
+
+Let me think again. The angle is arccos(E1·E2/(|E1||E2|)). If E1 and E2 are both eigenvalues with discrete magnitudes, then E1·E2 is also discrete (since E1·E2 = |E1||E2|cos(θ)). But the angle θ itself...
+
+If |E1| and |E2| are eigenvalues (discrete) and E1·E2 is also an eigenvalue (discrete), then cos(θ) = E1·E2/(|E1||E2|) is a ratio of discrete eigenvalues, which is generally discrete. So θ is discrete.
+
+But wait - there&#x27;s a subtlety with the flux operator. The flux operator is E(S) = ∫_S *E, smeared over a surface S. For a 4-valent vertex, you have 4 edges meeting at a point, and you smear flux over 4 surfaces (one for each edge). The flux operators for different surfaces DO NOT necessarily commute (if the surfaces intersect).
+
+Actually, for a 4-valent vertex in a graph, the fluxes are smeared over small spheres around the vertex. Each edge e_i has a flux E_i = ∫_{S_i} *E where S_i is a small surface intersecting edge e_i once. The surfaces S_i are different (one for each edge), and they can be chosen to not intersect (except at the vertex).
+
+But wait, they DO intersect at the vertex! So the flux operators don&#x27;t commute in the naive sense. However, in the spin network representation, the flux operators are diagonalized by the spin network basis (up to ordering ambiguities).
+
+Actually, in LQG, the flux operators for different edges at a vertex commute with each other (this is a nontrivial result). The commutation relations are:
+
+{E_i^a, E_j^b} = 0 for i≠j (different edges)
+
+So E1, E2, E3, E4 all commute. Then the angle between any pair is a function of commuting operators.
+
+Therefore, the dihedral angle operator IS well-defined and has discrete spectrum.
+
+But here&#x27;s the catch: the &quot;angle&quot; in the spin network basis is NOT simply related to j&#x27;s. The spin network basis diagonalizes the areas |E_i| = 8πγℓ_P²√(j_i(j_i+1)), but not the dot products E_i·E_j. The dot products are related to the intertwiner.
+
+For a 4-valent vertex, the intertwiner space has dimension min(j1,j2,j3,j4)+1. The intertwiner basis can be chosen such that one of the dot products (say E1·E2) is diagonal. But then the other dot products are not diagonal simultaneously.
+
+So: you can choose a basis where E1·E2 is diagonal, but then E1·E3 is not. You can&#x27;t simultaneously diagonalize all dot products.
+
+Hmm, wait. Let me think again. For a 4-valent vertex, the closure condition is E1+E2+E3+E4 = 0. This reduces the degrees of freedom. The space of solutions is parametrized by 2 numbers (say, the lengths |E1|, |E2|, |E3|, |E4| satisfying the closure, plus the &quot;shape&quot; of the tetrahedron). The shape is encoded in the intertwiner.
+
+The intertwiner space for 4-valent vertex has dimension min(j1,j2,j3,j4)+1. The intertwiner labels the &quot;channel&quot; in which the recoupling is done. Different intertwiners correspond to different dihedral angles.
+
+So: the intertwiner quantum number (say, k = |j1-j2|, ..., j1+j2) is essentially the &quot;dihedral angle&quot; quantum number. In the semiclassical limit, k determines the dihedral angle.
+
+Therefore: the dihedral angle IS an operator (function of intertwiners), but its spectrum depends on the recoupling scheme. There&#x27;s no unique &quot;dihedral angle operator&quot; - it depends on which pair of edges you&#x27;re measuring.
+
+For δ_t: it&#x27;s 2π - 2θ_dihedral. In a 4-simplex, each triangle is shared by 2 tetrahedra, so δ_t = 2π - 2θ_dihedral. If the dihedral angle has discrete spectrum, then δ_t has discrete spectrum.
+
+But: this is KINEMATIC. On physical states (satisfying H|Ψ⟩=0), the dihedral angle is constrained.
+
+OK so let me structure the answer:
+
+Q7b10: What does curvature mean if δ_t is not an operator?
+
+Answer:
+
+Kinematically, δ_t IS an operator (function of intertwiner/flux). Its spectrum is discrete in a given recoupling scheme.
+
+But δ_t is not a &quot;complete&quot; or gauge-invariant observable. It doesn&#x27;t commute with Hamiltonian constraint, and different choices of which dihedral angle to measure give different operators.
+
+On physical states, δ_t is constrained by H|Ψ⟩=0, but not set to zero.
+
+In EPRL amplitude, δ_t is a phase, not a quantum number. This is because the amplitude is a path integral sum, not a canonical state.
+
+In coherent states, δ_t has sharp value (semiclassical limit).
+
+&quot;Superposition of geometries&quot; = superposition of different δ_t configurations (different intertwiners/spins).
+
+So the resolution is: curvature IS an operator, but it&#x27;s not a unique/complete observable in the canonical theory, and in the path integral it appears as phase rather than eigenvalue.
+
+Now let me think about what &quot;superposition of geometries&quot; means:
+
+In LQG spin network state |j_e, i_v⟩:
+
+Spins j_e determine areas.
+
+Intertwiners i_v determine dihedral angles.
+
+A general state is a superposition: ∑ c_{j,i} |j,i⟩.
+
+This is a superposition of different geometries (different areas AND different angles).
+
+In coherent state |j_e, n_e⟩:
+
+Sharp areas, sharp &quot;flux vectors&quot; n_e.
+
+Dihedral angles are determined by n_e (sharp in the coherent state approximation).
+
+Coherent state is a superposition of spin network states with different intertwiners.
+
+In EPRL amplitude:
+
+Sum over interior spins (and intertwiners).
+
+Boundary data (j_f, n_f) is fixed.
+
+The amplitude is a function of boundary data.
+
+&quot;Superposition&quot; is in the interior.
+
+OK so my answer should be something like:
+
+δ_t IS an operator (kinematically): function of intertwiners/flux.
+
+Not a complete observable: depends on recoupling scheme, not gauge-invariant.
+
+On physical states: constrained, not set to zero.
+
+In EPRL: appears as phase because path integral, not canonical state.
+
+Coherent states: sharp δ_t (semiclassical).
+
+Superposition of geometries = superposition of intertwiners = superposition of δ_t values.
+
+Let me structure the answer:
+
+Section 1: Is δ_t an operator? (Yes, kinematically - via dihedral angle operator from intertwiners)
+Section 2: Why is it not a unique observable? (Recoupling scheme, gauge-invariance)
+Section 3: What happens on physical states? (Constrained by H|Ψ⟩=0)
+Section 4: Why does EPRL show δ_t as phase? (Path integral vs canonical)
+Section 5: Coherent states and semiclassical geometry
+Section 6: What &quot;superposition of geometries&quot; means
+Section 7: New open questions
+
+Let me write this. Also, I need to be careful to be honest: I should acknowledge that some of these are subtle points in LQG and that my presentation is a simplification.
+
+Actually, I realize I should also check: is the dihedral angle operator really discrete? Let me think again.
+
+In LQG, the flux operator has discrete spectrum. The dihedral angle is a function of fluxes. So it should be discrete. But wait - the dihedral angle involves arccos of a ratio. For a ratio of discrete quantities, the arccos is generally discrete (since arccos is continuous but the input is discrete).
+
+Hmm, but actually: the intertwiner space is finite-dimensional for fixed j&#x27;s. So the dihedral angle, being a function of the intertwiner, has FINITE spectrum (for fixed j&#x27;s). For different j&#x27;s, the spectrum is different.
+
+So: kinematically, δ_t is an operator with discrete (and finite, for fixed j&#x27;s) spectrum. But the spectrum depends on the spins j&#x27;s, so as an operator on the full kinematic Hilbert space, it&#x27;s discrete but not bounded.
+
+Wait, is δ_t bounded? δ_t = 2π - 2θ_dihedral, with θ_dihedral ∈ [0, π]. So δ_t ∈ [0, 2π]. Bounded.
+
+But θ_dihedral depends on the spins via the intertwiner. For fixed spins, the intertwiner space is finite, so θ_dihedral has finite spectrum.
+
+For different spins, different spectra. So δ_t as an operator on the full kinematic Hilbert space is bounded but its spectrum is a union of finite sets.
+
+OK so δ_t IS an operator with discrete spectrum, kinematically.
+
+Now, why does EPRL show δ_t as phase rather than eigenvalue?
+
+Because:
+
+EPRL is a path integral (or spin foam) amplitude.
+
+The amplitude is a function of boundary data (spins j_f and coherent states n_f).
+
+For fixed boundary data, δ_t is determined (via coherent state approximation).
+
+The phase is e^{iγ∑jδ}.
+
+There&#x27;s no &quot;eigenvalue&quot; - it&#x27;s a phase.
+
+But the canonical picture is different:
+
+Spin network state |j, i⟩.
+
+Intertwiner i determines δ_t.
+
+State is superposition of i.
+
+If the state is a coherent state, it&#x27;s peaked at a specific i (and thus specific δ_t).
+
+So: in canonical picture, δ_t is a &quot;quantum number&quot; (via i). In path integral picture, it&#x27;s a phase.
+
+These should be equivalent in the semiclassical limit, but the interpretation differs.
+
+Let me also address: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
+
+EPRL amplitude A_v(j_f, n_f) is a function of boundary data.
+
+δ_t is determined by the boundary data (via coherent states): δ_t = δ_t(n_f).
+
+So δ_t is an input, not an output.
+
+However: if we consider the amplitude as a function of spins and take expectation values, we can compute ⟨δ_t⟩ = ∑_j |A|² δ_t(j) / ∑_j |A|². But this is a semiclassical average, not a canonical expectation value.
+
+Hmm, this is subtle. Let me not overcomplicate.
+
+Let me also think about the physical state interpretation:
+
+On physical states, H|Ψ⟩ = 0. The Hamiltonian constraint is a sum over vertices (in spin foam language). In the canonical picture, H|Ψ⟩ = 0 constrains the state.
+
+The &quot;curvature&quot; in the physical state is then:
+
+Not an operator with discrete eigenvalues.
+
+A constraint that vanishes.
+
+But the state can have non-zero curvature &quot;locally&quot; (as fluctuation) as long as the constraint is satisfied globally.
+
+This is like the uncertainty principle: H = 0 on physical states, but locally (for a single triangle), δ_t ≠ 0.
+
+OK let me write the answer now.
+
+I&#x27;ll structure it as:
+
+Kysymyksen tarkennus: mitä &quot;δ_t ei ole operaattori&quot; tarkoittaa?
+
+Kinemaattinen tilanne: δ_t ON operaattori (intertwiner/dihedral angle)
+
+Miksi se ei ole fysikaalinen observaabeli: kolme syytä
+
+EPRL-amplitudi: miksi δ_t näkyy vaiheena
+
+Semiclassical-tila: koherentit tilat ja δ_t:n terävä arvo
+
+&quot;Geometrioiden superpositio&quot;: mitä se tarkoittaa
+
+Vastaus Q7b10:hen
+
+Uudet avoimet kysymykset
+
+Let me also think about: is there an operator whose semiclassical expectation value is δ_t?
+
+Yes: the dihedral angle operator (constructed from intertwiners) has semiclassical expectation value = classical δ_t in a coherent state. But:
+
+It&#x27;s not unique (depends on which dihedral angle).
+
+It&#x27;s not gauge-invariant (doesn&#x27;t commute with H).
+
+It&#x27;s not complete (gives only angle, not area).
+
+So δ_t is a &quot;kinematic observable&quot; but not a &quot;physical observable&quot;.
+
+OK now let me write the actual answer. I&#x27;ll be honest about which parts are known and which are open.
+
+Actually wait - let me double check one thing. In LQG, the dihedral angle operator:
+
+Actually, the key papers are:
+
+Rovelli-Roukema 1995: area and volume
+
+Ashtekar-Lewandowski 1997-98: rigorous framework
+
+Freidel-Krasnov 2000s: angle operators
+
+Dittrich-Speziale 2004: angle operators
+
+Major 1999: angle operator
+
+There is a known issue: the angle operator&#x27;s spectrum is continuous in some formulations! Let me recall...
+
+Actually, I think the issue is: the flux operators E1, E2 don&#x27;t commute in general if the surfaces intersect. For a 4-valent vertex, the 4 flux operators are smeared over small spheres around the vertex, and these spheres DO intersect. So E1 and E2 don&#x27;t commute.
+
+Hmm, this complicates things. Let me think again.
+
+In LQG, the flux operator E(S) is smeared over a surface S. For a 4-valent vertex, we need 4 surfaces S1, S2, S3, S4 (one for each edge), all meeting at the vertex. These surfaces intersect at the vertex.
+
+But in the spin network representation, the flux operators are diagonalized by the spin network states (up to ordering ambiguities). The commutation relations between fluxes for different edges at a vertex are subtle.
+
+Actually, I recall now: for a 4-valent vertex, the fluxes E1, E2, E3, E4 satisfy closure E1+E2+E3+E4 = 0. The quantum algebra is the &quot;spin network algebra&quot;. The commutators are:
+
+[E_i^a, E_j^b] = i ℏ δ_ij ε^{ab}_c E_i^c (for the same edge)
+
+and for different edges:
+
+[E_i^a, E_j^b] = 0 (i≠j)
+
+So different edges DO commute! And the angle between two edges is a function of commuting operators.
+
+But wait: if |E_i| has discrete spectrum (which it does), then the angle arccos(E_i·E_j/(|E_i||E_j|)) has discrete spectrum (as a function of commuting operators with discrete spectra).
+
+Hmm, but there&#x27;s a subtlety: the &quot;flux&quot; E_i is a vector in 3D space, and |E_i| has discrete spectrum, but the DIRECTION of E_i is continuous! So E_i = |E_i| n_i where n_i is a unit vector with continuous spectrum.
+
+Then E_i·E_j = |E_i||E_j| cos(θ_ij), and cos(θ_ij) = n_i·n_j has continuous spectrum!
+
+So the angle operator has continuous spectrum!
+
+Wait, but then the angle is not discrete. Let me reconsider.
+
+In LQG:
+
+Area |E_i| = 8πγℓ_P² √(j_i(j_i+1)): discrete spectrum.
+
+Flux direction n_i: continuous spectrum (like position on S²).
+
+Angle θ_ij = arccos(n_i·n_j): continuous spectrum.
+
+But wait: for a 4-valent vertex with closure E1+E2+E3+E4 = 0, the directions n_i are constrained. And the intertwiner space is finite-dimensional for fixed |E_i|.
+
+Hmm, so the direction of E_i is not independent of the intertwiners. Let me think...
+
+For a 4-valent vertex:
+
+|E_1|, |E_2|, |E_3|, |E_4| are discrete (spins).
+
+The closure ∑E_i = 0 constrains the directions.
+
+The space of solutions is parametrized by the intertwiner (finite-dimensional for fixed spins).
+
+So the directions are NOT continuous independent variables - they are encoded in the finite-dimensional intertwiner space.
+
+So the angle θ_ij, being a function of the intertwiner, has FINITE (hence discrete) spectrum for fixed spins.
+
+But wait: the flux E_i is smeared over a surface S_i. The flux vector has components E_i^a (a=1,2,3). The |E_i| = √(∑_a (E_i^a)²) has discrete spectrum. The &quot;direction&quot; n_i = E_i/|E_i| is not a well-defined operator (division by |E_i|).
+
+Hmm, this is getting into technical subtleties. Let me simplify.
+
+The standard result is:
+
+Area operator: discrete spectrum.
+
+Dihedral angle operator (for 4-valent vertex): discrete spectrum (finite for fixed spins).
+
+But the angle operator&#x27;s spectrum depends on the recoupling scheme.
+
+I think the correct statement is: the dihedral angle operator has discrete spectrum, but its eigenbasis depends on the recoupling scheme (which pair of edges you&#x27;re measuring). Different pairs give different, non-commuting operators.
+
+For δ_t in 4-simplex: δ_t = 2π - 2θ_t where θ_t is the dihedral angle between two tetrahedra sharing triangle t. This involves the intertwiners of the vertices.
+
+Hmm, but this is getting complicated. Let me focus on the conceptual answer.
+
+I think the conceptual answer is:
+
+δ_t IS an operator (kinematically) - function of intertwiner/flux operators. It has discrete spectrum for fixed spins.
+
+But δ_t is not a unique observable - different choices of which pair of faces to use give different operators, and these don&#x27;t commute.
+
+On physical states, δ_t is constrained - H|Ψ⟩ = 0 relates δ_t to areas and extrinsic curvature.
+
+In EPRL, δ_t appears as phase - because the path integral sums over interior configurations, and each configuration contributes e^{iγ∑jδ}.
+
+Coherent states - superpositions of different intertwiners, sharply peaked at classical δ_t.
+
+Superposition of geometries - superposition of different δ_t (and different areas) configurations.
+
+What &quot;curvature&quot; means - it&#x27;s a kinematic operator that&#x27;s constrained physically, sharp in semiclassical states, fluctuating in quantum states.
+
+Let me now write this up properly.
+
+Also, I should note a deep issue: on physical states, the Hamiltonian constraint is H|Ψ⟩ = 0. The &quot;curvature&quot; is not &quot;zero&quot; - it&#x27;s a constraint that relates curvature to other quantities. In classical GR, Einstein equations say G_μν = 8πG T_μν. In vacuum, G_μν = 0, meaning Ricci curvature is zero. But Riemann curvature can be non-zero (Weyl curvature = gravitational waves).
+
+So even in vacuum, there is &quot;curvature&quot; (Weyl), but Ricci curvature is zero. This is the analog of: δ_t is constrained by H|Ψ⟩=0, but δ_t can still be non-zero (like Weyl curvature in vacuum).
+
+Actually, the Regge action is S = ∑ δ_t A_t, and the Regge equations are ∂S/∂l_e = 0, which gives relations between δ_t, A_t, and l_e. These are the discrete Einstein equations. They don&#x27;t set δ_t = 0; they determine it.
+
+OK let me write the answer.
+
+Let me structure:
+
+Q7b10: Mitä &quot;kaarevuus&quot; tarkoittaa, jos δ_t ei ole operaattori?
+
+Oikaisu: δ_t ON operaattori kinemaattisella tasolla. Väite &quot;δ_t ei ole operaattori&quot; oli epätarkka. Tarkka tilanne on:
+
+1. Kinemaattinen taso: δ_t on operaattori
+
+Spin-verkossa |j_e, i_v⟩:
+
+Särmien spinit j_e määräävät pinta-alat.
+
+Kärkien intertwinerit i_v määräävät dihedral-kulmat.
+
+4-valentille intertwinerille avaruus on (min(j)+1)-ulotteinen.
+
+Dihedral-kulmaoperaattori on funktio intertwinereista, ja sen spektri on diskreetti (äärellinen kiinteille spineille).
+
+Mutta: ei ole yhtä kanonista dihedral-kulmaoperaattoria. Intertwiner-kannassa voidaan valita eri recoupling-skeemoja, ja eri valinnat antavat eri operaattoreita, jotka eivät kommutoi keskenään.
+
+2. Fysikaalinen taso: δ_t on constraint
+
+Hamiltonin constraint H|Ψ⟩ = 0 on kvanttiversio Einsteinin yhtälöistä. Se ei aseta δ_t = 0, vaan suhteen δ_t:n ja muiden suureiden (pinta-alat, ekstrinsinen kaarevuus) välille - aivan kuten klassinen Regge-lasku: ∂S/∂l_e = 0 antaa suhteen δ_t:n ja geometrian välille, ei δ_t = 0.
+
+Vertailu: tyhjiössä Einsteinin yhtälöt sanovat Ricci = 0, mutta Weyl ≠ 0 (gravitaatioaallot). Samoin H|Ψ⟩ = 0 sanoo &quot;kokonaiskaarevuus = 0&quot; mutta paikallinen δ_t ≠ 0 on sallittua.
+
+3. EPRL-amplitudi: δ_t on vaihe
+
+EPRL on polkuintegraali (spin foam), ei kanoninen tila. Amplitudi on funktio reunadatasta (j_f, n_f). δ_t määräytyy reunadatasta (koherenttien tilojen kautta), ja vaihe on e^{iγ∑j_fδ_f}. δ_t on siis syöte, ei tulos.
+
+4. Koherentit tilat: δ_t:n terävä arvo
+
+Koherentti tila |j, n⟩ on superpositio eri intertwinereista, mutta keskittynyt klassiseen dihedral-kulmaan. Semiclassical-rajassa ⟨δ_t⟩ → klassinen δ_t.
+
+5. &quot;Geometrioiden superpositio&quot;
+
+Yleinen spin-verkko-tila |Ψ⟩ = ∑ c_{j,i} |j,i⟩ on superpositio eri geometrioista (eri pinta-alat, eri kulmat). &quot;Kaarevuuden superpositio&quot; = superpositio eri δ_t-arvoista.
+
+6. Vastaus: mitä &quot;kaarevuus&quot; tarkoittaa?
+
+Kinemaattisesti: operaattori (funktio intertwinereista), diskreetti spektri.
+
+Fysikaalisesti: constraint (H|Ψ⟩=0), ei vapaa observaabeli.
+
+Semiclassical: terävä arvo koherenteissa tiloissa.
+
+EPRL:ssä: vaihe, ei ominaisarvo.
+
+&quot;Kaarevuus&quot; ei ole yksi luku vaan rakenne: δ_t:t eri kolmioille, constrained by H.
+
+7. Uudet avoimet kysymykset
+
+...
+
+Let me also add: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
+
+Answer:
+
+EPRL amplitude A(j_f, n_f) is a function of boundary data.
+
+δ_t is a function of boundary data (via coherent states).
+
+So δ_t is an input to the amplitude, not an output.
+
+But: if you want ⟨δ_t⟩ in a state, you need a state, not an amplitude.
+
+EPRL gives transition amplitudes between states; to get ⟨δ_t⟩ you need to specify the state.
+
+OK, let me also think about: is there a &quot;curvature operator&quot; in LQG that&#x27;s gauge-invariant?
+
+The Hamiltonian constraint IS the curvature operator (smeared). On physical states, it&#x27;s zero. So &quot;gauge-invariant curvature&quot; is zero on physical states - like Ricci curvature in vacuum.
+
+But the &quot;Weyl curvature&quot; analog: there&#x27;s no local gauge-invariant curvature operator in LQG (no local observables at all, due to diffeomorphism invariance).
+
+So δ_t is not gauge-invariant. It&#x27;s a kinematic quantity that becomes sharp in semiclassical states.
+
+OK let me write the answer now. I&#x27;ll aim for something like 800-1200 words in Finnish.
+
+One more thing to add: the analogy with classical GR. In vacuum, R_μν = 0 but R_μνρσ ≠ 0 (Weyl). So &quot;curvature&quot; is not zero even on-shell. In LQG, &quot;curvature&quot; (δ_t) is constrained but not zero.
+
+Also: the &quot;superposition of geometries&quot; in LQG is a superposition of spin networks with different spins and intertwiners. This is NOT the same as Penrose&#x27;s &quot;superposition of spacetimes&quot; (which would be a superposition of different metrics). In LQG, the superposition is in the spin network basis, which corresponds to different discrete geometries. Whether this is &quot;superposition of spacetimes&quot; in Penrose&#x27;s sense is subtle.
+
+Let me now write.
+
+Actually, one important point I want to make: the question &quot;what does curvature mean if δ_t is not an operator&quot; has an analogy in standard QM: &quot;what does position mean if there&#x27;s no position operator?&quot; (e.g., for photons). Answer: position is not a fundamental observable, but there are position-like operators (Newton-Wigner) that are useful in certain limits. Similarly, δ_t is a useful semiclassical quantity but not a fundamental observable.
+
+OK, writing now.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

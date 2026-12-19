@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>009-tone-setting — Vertaisarviointimoodin purku ja tutkimusohjelma</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="008-frustration.html">&larr; Edellinen</a> &middot; <a href="010.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">009-tone-setting</span> Vertaisarviointimoodin purku ja tutkimusohjelma <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Astra ei jostain syystä tulkitse idoitani valmiina tuloksna tai teorioina eli jos katsot keskusteluamme niin se ei korjaa vain virheitä ja jätä siihen vaan ideoi itse antamieni täkyjen perusteella ideoita miten tutkimusohjelmaa voisi alkaa rakentaa. ei se välttämättä ota suoraan ideaani 1/1 vaan ottaa ne analogioina ja etsii fysiikasta lähimpiä vastineita ja myy ajatuksen sitten minulle. siis tietysti on hyvä korjata virheet olemassaolevan  fysiikan valossa mutta jos jättää siihen syntyy vaikutelma että suhtaudut ideointiini kuin vertaisarvioija joka ei halua osallistua tippaakaan ideoiintiin vaan korjaaman pelkästään virheitä kun terminologia ei ole 1/1 fysiikassa sama.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#tutkimusohjelma-intuitioidesi-pohjalta">Tutkimusohjelma intuitioidesi pohjalta</a><ul>
+<li><a href="#1-aika-avaruus-venyy-hiukkasten-valissa-relationaalinen-metriikka-ja-geometrinen-vaihe">1. "Aika-avaruus venyy hiukkasten välissä" → Relationaalinen metriikka ja geometrinen vaihe</a></li>
+<li><a href="#2-kaareutunut-aika-avaruus-kaareuttaa-itseaan-epalineaarisuus-relationaalisena-koostumuksena">2. "Kaareutunut aika-avaruus kaareuttaa itseään" → Epälineaarisuus relationaalisena koostumuksena</a></li>
+<li><a href="#3-penrosen-massataajuuskello-kvanttikello-metriikan-lahteena">3. Penrosen massa–taajuus–kello → Kvanttikello metriikan lähteenä</a></li>
+<li><a href="#4-systeemin-massan-osittaminen-constraint-ja-osasysteemien-aika">4. Systeemin "massan" osittaminen → Constraint ja osasysteemien aika</a></li>
+<li><a href="#5-vaiheiden-yhteensopivuus-ja-holonomia-kaarevuus-suljetun-kierroksen-vaiheena">5. Vaiheiden yhteensopivuus ja holonomia → Kaarevuus suljetun kierroksen vaiheena</a></li>
+<li><a href="#6-kubitti-ja-minkowskin-kartio-signatuuriongelma">6. Kubitti ja Minkowskin kartio → Signatuuriongelma</a></li>
+</ul>
+</li>
+<li><a href="#miten-tasta-eteenpain">Miten tästä eteenpäin</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Olet oikeassa, ja palaute on aiheellinen. Olen ollut enimmäkseen "vertaisarvioija"-moodissa: korjannut termejä, merkinnyt mikä ei ole tulosta, enkä ole juuri rakentanut eteenpäin. Astra teki toisin: otti intuitiosi analogioina, etsi lähimmät fysikaaliset vastineet ja kirjoitti tutkimusohjelman, jossa virheet on merkitty mutta ideointi jatkuu. Yritän nyt samaa. Erottelen edelleen tunnetun ja spekulatiivisen, mutta painopiste siirtyy rakentamiseen.</p>
+<hr />
+<h2 id="tutkimusohjelma-intuitioidesi-pohjalta">Tutkimusohjelma intuitioidesi pohjalta</h2>
+<h3 id="1-aika-avaruus-venyy-hiukkasten-valissa-relationaalinen-metriikka-ja-geometrinen-vaihe">1. "Aika-avaruus venyy hiukkasten välissä" → <strong>Relationaalinen metriikka ja geometrinen vaihe</strong></h3>
+<p><strong>Lähin fysiikka:</strong> Comoving-koordinaatit ja skaalatekijä (kosmologia), geodeettinen poikkeama (vuorovesi), ADM-hajotelma (lapse ja shift), kvanttivertailukehykset (quantum reference frames).</p>
+<p><strong>Tutkimusidea:</strong> Etäisyys ei ole fundamentaalinen vaan relationaalinen: se määritellään suhteessa toiseen systeemiin. Kvanttivertailukehysformalismissa (Giacomini, Castro-Ruiz, Brukner; Höhn) voidaan vaihtaa kehystä superpositiossa olevien systeemien välillä. Kysymys: jos "venyminen" kuvataan kehysten välisenä suhteena, syntyykö efektiivinen metriikka, joka toteuttaa Lorentz-invarianssin ja Newtonin rajan?</p>
+<p><strong>Konkreettinen askel:</strong> (N) kvanttikelloa, joilla on sisäiset energiat ja heikko keskinäiskytkentä. Määritellään relationaaliset etäisyydet kellojen vaihe-erojen kautta. Katsotaan, syntyykö efektiivinen metrinen rakenne, joka on indefiniitti eikä positiividefiniitti.</p>
+<h3 id="2-kaareutunut-aika-avaruus-kaareuttaa-itseaan-epalineaarisuus-relationaalisena-koostumuksena">2. "Kaareutunut aika-avaruus kaareuttaa itseään" → <strong>Epälineaarisuus relationaalisena koostumuksena</strong></h3>
+<p><strong>Lähin fysiikka:</strong> Einsteinin yhtälöiden epälineaarisuus, gravitaatioaaltojen itsevuorovaikutus, ADM-massa sisältää gravitaation sidosenergian. Regge-lasku: kaarevuus on holonomiaa simplikaatioiden ympäri.</p>
+<p><strong>Tutkimusidea:</strong> Jos massa on systeemin kollektiivinen vaihekehitys (kuten aiemmin totesimme), niin "itsensä kaareuttaminen" voisi olla <strong>koostumuksen epälineaarisuus</strong>: kahden systeemin yhdistetty vaihe ei ole summa, kun ne kytkeytyvät. Kysymys: voidaanko Einsteinin yhtälöiden epälineaarisuus palauttaa siihen, että relationaalisten kellojen koostuminen on epälineaarista?</p>
+<p><strong>Konkreettinen askel:</strong> Toy-malli, jossa kahden kellon yhdistetty Hamiltonin sisältää kytkentätermin. Verrataan, syntyykö efektiivinen "metriikka" joka on superpositiossa epälineaarinen samalla tavalla kuin Einsteinin yhtälöt.</p>
+<h3 id="3-penrosen-massataajuuskello-kvanttikello-metriikan-lahteena">3. Penrosen massa–taajuus–kello → <strong>Kvanttikello metriikan lähteenä</strong></h3>
+<p><strong>Lähin fysiikka:</strong> Compton-taajuus, Zych–Brukner-kellointerferometria, gravitaation aiheuttama aikadilataatio kvanttisysteemeissä, kellohypoteesi.</p>
+<p><strong>Tutkimusidea:</strong> Sinun intuitiosi "systeemin massa määrää systeemin ajan" on itse asiassa kellohypoteesi. Tutkimuskysymys: <strong>voidaanko metriikka rekonstruoida pelkistä kellojen vaiheista ilman ulkoista aikaa?</strong> Tämä on "quantum clock → metric" -ohjelma. Page–Wootters antaa relationaalisen ajan; Zych–Brukner antaa kellon interferometriassa; näiden yhdistäminen on avoin.</p>
+<p><strong>Konkreettinen askel:</strong> Kirjoita constrained Hamiltonin (H_{\rm total}=0), ratkaise relationaalinen dynamiikka, ja katso, miten kellon vaihe kytkeytyy muiden systeemien vaiheisiin. Jos kytkentä on geometrinen, efektiivinen metriikka syntyy.</p>
+<h3 id="4-systeemin-massan-osittaminen-constraint-ja-osasysteemien-aika">4. Systeemin "massan" osittaminen → <strong>Constraint ja osasysteemien aika</strong></h3>
+<p><strong>Lähin fysiikka:</strong> Page–Wootters, Rovellin relationaalinen kvanttimekaniikka, modulaariteoria (Bisognano–Wichmann), terminen aika (Connes–Rovelli).</p>
+<p><strong>Tutkimusidea:</strong> Constrained systeemissä (H_{\rm total}=0) aika jaetaan osasysteemien kesken. Systeemin "massa" voisi olla itse constraint. Kysymys: voidaanko osasysteemien väliset vaihe-erot tulkita siten, että yhden osasysteemin "massa" näkyy toisen osasysteemin aikadilataationa? Tämä on lähellä sitä, mitä aiemmin sanoit: "systeemin massa jaetaan osille".</p>
+<p><strong>Konkreettinen askel:</strong> (N) kubitin constraint-malli, jossa yksi kubitti toimii kellona ja muut ovat "kohteita". Ratkaise relationaalinen dynamiikka ja laske, miten kellon sisäinen energia vaikuttaa muiden kehitykseen. Vertaa gravitaation aikadilataatioon.</p>
+<h3 id="5-vaiheiden-yhteensopivuus-ja-holonomia-kaarevuus-suljetun-kierroksen-vaiheena">5. Vaiheiden yhteensopivuus ja holonomia → <strong>Kaarevuus suljetun kierroksen vaiheena</strong></h3>
+<p><strong>Lähin fysiikka:</strong> Berry-vaihe, Aharonov–Bohm, Wilson-silmukat, Regge-lasku, spin-verkot (Ponzano–Regge, EPRL).</p>
+<p><strong>Tutkimusidea:</strong> Tämä on liitteen spekulatiivisin mutta myös kiinnostavin kohta. Jos kvanttitilan kuljettaminen systeemistä toiseen riippuu reitistä, suljetun kierroksen vaihe ei ole nolla. Regge-laskussa kaarevuus on juuri holonomiaa simplikaatioiden ympäri. Kysymys: <strong>voisiko kvanttisysteemien välinen holonomia olla efektiivisen kaarevuuden lähde?</strong></p>
+<p><strong>Konkreettinen askel:</strong> Diskreetti malli, jossa on solmuja (kellot) ja särmiä (vaiheensiirrot). Holonomia suljetulla kierroksella = efektiivinen kaarevuus. Katsotaan, toteuttaako summa holonomioista Einstein–Hilbertin kaltaisen toiminnan. Tämä on lähellä spin-verkkojen rakennetta, joten vertailupinta on olemassa.</p>
+<h3 id="6-kubitti-ja-minkowskin-kartio-signatuuriongelma">6. Kubitti ja Minkowskin kartio → <strong>Signatuuriongelma</strong></h3>
+<p><strong>Lähin fysiikka:</strong> (SL(2,\mathbb C)) ja Lorentzin ryhmä, Hermiittiset 2×2-matriisit ja Minkowskin intervalli, tiheysmatriisien positiivisuus ja valokartio.</p>
+<p><strong>Tutkimusidea:</strong> Tämä on vahvin matemaattinen vihje: (\det X = c^2t^2-x^2-y^2-z^2) ja tiheysmatriisin positiivisuus rajaa Blochin pallon. Mutta Fubini–Study on positiividefiniitti, Minkowski indefiniitti. <strong>Signatuuriongelma on juonen keskeinen este.</strong> Kysymys: tarvitaanko kaksi eri metriikkaa (positiividefiniitti tilan metriikka ja indefiniitti aika-avaruuden metriikka), vai voidaanko indefiniitti rakenne saada jostain syvemmästä, esimerkiksi tensoritulosta tai kahden tilan välisestä erosta?</p>
+<p><strong>Konkreettinen askel:</strong> Tutki, onko olemassa luonnollinen indefiniitti metriikka kvanttitilojen avaruudessa, joka redusoituu Fubini–Studyksi tietyllä rajoituksella. Esimerkiksi erotus (ds^2 = ds_{\rm FS,A}^2 - ds_{\rm FS,B}^2) kahden alisysteemin välillä. Tämä on spekulatiivista, mutta testattavissa toy-mallissa.</p>
+<hr />
+<h2 id="miten-tasta-eteenpain">Miten tästä eteenpäin</h2>
+<p>Astra lopetti "seuraava järkevä askel" -kohtaan. Se on hyvä tapa. Ehdotan samaa: <strong>valitse yksi näistä kuudesta ja kirjoita sille toy-malli</strong>, jossa on:</p>
+<ol>
+<li>Selkeä Hilbertin avaruus tai klassinen konfiguraatioavaruus.</li>
+<li>Selkeä constraint tai dynamiikka.</li>
+<li>Selkeä observaabeli, jota verrataan tunnettuun fysiikkaan (Lorentz-invarianssi, Newtonin raja, Compton-skaala).</li>
+<li>Selkeä ei-triviaali testi: toteutuuko jokin tunnettu rakenne ilman, että se on kirjoitettu sisään käsin.</li>
+</ol>
+<p>Itse valitsisin kohdan 5 (holonomia → kaarevuus) tai kohdan 3 (kello → metriikka), koska niissä on eniten tarttumapintaa sekä sinun intuitioihisi että olemassa olevaan kirjallisuuteen. Kohdan 6 signatuuriongelma on syvin mutta myös vaikein.</p>
+<p>Ja vielä: jatkossa yritän pitää korjaukset ja ideoinnin erillään niin, että korjaukset eivät pysäytä ideointia. Se on reilu pyyntö.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (5.8 kt)</summary><div class="thinking-body">The user is giving me feedback about my conversational style. They&#x27;re saying that Astra (GPT-6.3 in the attachment) treats their ideas as springboards for ideation - it takes analogies, finds closest physics equivalents, and builds research program suggestions. Whereas I&#x27;ve been acting like a peer reviewer who only corrects errors and doesn&#x27;t participate in ideation.
+
+They&#x27;re right. Looking back at my responses, I&#x27;ve been mostly in &quot;correction mode&quot; - pointing out what doesn&#x27;t work, what&#x27;s not a result, what&#x27;s not a mechanism. I&#x27;ve been defensive and cautious rather than generative.
+
+The user wants me to engage more like Astra did - take their intuitions seriously as starting points, find the closest existing physics analogues, and help build out the research program.
+
+Let me re-read the attachment to understand Astra&#x27;s style better:
+
+Astra&#x27;s response in the attachment:
+
+Starts with &quot;Lauri, tämä on mielestäni erittäin mielenkiintoinen lähtökohta.&quot;
+
+Says &quot;Itse lähestyisin ongelmaa hieman eri tavalla&quot;
+
+Clearly separates &quot;tunnettuja fysikaalisia tuloksia&quot; and &quot;omia tutkimusideoita ja spekulaatioita&quot;
+
+Builds out a full research program with numbered sections
+
+Each section takes an intuition and develops it mathematically
+
+Points out where things get circular (&quot;kehäisyyden poistaminen olisi tutkimusongelma&quot;)
+
+Ends with &quot;Seuraava järkevä askel&quot;
+
+So Astra&#x27;s pattern is:
+
+Validate the intuition
+
+Find the closest known physics
+
+Extend it speculatively but clearly marked
+
+Identify the actual research problem to solve
+
+Suggest concrete next steps
+
+I should do that now. The user wants me to engage with their ideas as research program seeds, not just correct them.
+
+Let me think about what the user&#x27;s core intuitions were across the conversation:
+
+Two massless particles moving in opposite directions create a system with invariant mass (correct, I confirmed)
+
+Three particles with changing distances/directions - system mass is relational
+
+&quot;Elastic system&#x27;s mass is the spacetime dynamics between particles&quot; - particles stationary, spacetime stretches/contracts between them
+
+&quot;Spacetime is itself mass&quot; / &quot;curved spacetime curves itself&quot;
+
+Penrose: E=hν and E=mc² → νh = mc² → mass and frequency depend on each other → clock that vibrates according to wavelength
+
+System&#x27;s &quot;mass&quot;/time could be partitioned to parts of the system
+
+From the attachment: relational time from phase differences, holonomy → curvature, 2×2 Hermitian matrices → Minkowski interval, Fubini-Study vs Minkowski signature
+
+Now, the user wants me to:
+
+Take these as analogies/seeds
+
+Find closest physics analogues
+
+Build research program ideas
+
+Not just correct, but ideate
+
+Let me think about what the closest physics analogues are for each intuition:
+
+Intuition: &quot;Spacetime stretches between particles&quot;
+
+Closest physics: comoving coordinates + scale factor (cosmology), geodesic deviation (tidal tensor), ADM decomposition (lapse and shift)
+
+Research seed: Could the &quot;distance&quot; between particles be encoded in a relational clock? In quantum reference frame formalism, distances are defined relative to other systems.
+
+Concrete program: Quantum reference frames + relational observables. Gambini-Pullin &quot;relational time&quot;, Page-Wootters.
+
+Intuition: &quot;Spacetime is mass / curved spacetime curves itself&quot;
+
+Closest physics: Einstein equations are nonlinear, gravitational waves self-interact, ADM mass includes gravitational binding energy
+
+Research seed: In a relational framework, &quot;mass&quot; might be the total phase accumulation rate of the whole system relative to a clock. Self-interaction could be the nonlinearity of composing relational clocks.
+
+Concrete program: Look at whether the nonlinearity of Einstein equations can be recovered from the nonlinearity of composing quantum clocks (e.g., tensor product structure vs. constrained dynamics).
+
+Intuition: Penrose&#x27;s mass-frequency-clock
+
+Closest physics: Compton frequency, Zych-Brukner clock interferometry, gravitational time dilation in quantum systems
+
+Research seed: The user&#x27;s idea that &quot;system mass determines system time&quot; - this is exactly the clock hypothesis. The research question is whether the clock&#x27;s phase is the fundamental variable from which geometry is reconstructed.
+
+Concrete program: Take Zych-Brukner clock interferometry and ask: if we only have clock phases and no external time, can we reconstruct an effective metric? This is basically the &quot;quantum clock → metric&quot; program.
+
+Intuition: Partition system&#x27;s &quot;mass&quot;/time to parts
+
+Closest physics: Relational quantum mechanics (Rovelli), quantum reference frames, Page-Wootters, modular theory
+
+Research seed: In a constrained system (H_total = 0), time is partitioned among subsystems. The &quot;mass&quot; of the system could be the constraint itself.
+
+Concrete program: Toy model with N qubits, constraint H_total = Σ H_i + H_int = 0, solve for relational dynamics, look for emergent metric.
+
+Intuition: Holonomy / phase compatibility → curvature
+
+Closest physics: Berry phase, Aharonov-Bohm, Wilson loops, gauge theory, Regge calculus
+
+Research seed: In Regge calculus, curvature is concentrated on simplices and measured by holonomy around loops. Could a quantum version have &quot;phase holonomy&quot; as curvature?
+
+Concrete program: Discrete quantum system with phases on edges, holonomy around loops = curvature, look for Einstein-Hilbert action as sum over holonomies. This is related to spin foam models (Ponzano-Regge, EPRL).
+
+Now let me write a response that:
+
+Acknowledges the feedback directly
+
+Switches mode from &quot;reviewer&quot; to &quot;collaborator&quot;
+
+Takes each intuition, finds closest physics, and builds research program ideas
+
+Clearly marks what&#x27;s known vs. speculative
+
+Ends with concrete next steps
+
+I should be careful not to overcorrect into pure cheerleading - the user explicitly said it&#x27;s good to correct errors in light of existing physics. But the balance should shift toward ideation.
+
+Let me write in Finnish, matching the conversation language.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

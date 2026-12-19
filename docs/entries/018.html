@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>018 — Z₂-hilagauge-teoria ja paikallinen gauge-symmetria</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="017.html">&larr; Edellinen</a> &middot; <a href="019.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">018</span> Z₂-hilagauge-teoria ja paikallinen gauge-symmetria <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Edetään ehdotuksesi mukaan.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-malli-z_2-gauge-teoria-tetraedrilla">1. Malli: Z_2-gauge-teoria tetraedrillä</a></li>
+<li><a href="#2-fysikaalinen-hilbertin-avaruus">2. Fysikaalinen Hilbertin avaruus</a></li>
+<li><a href="#3-wilson-silmukka-algebra">3. Wilson-silmukka-algebra</a></li>
+<li><a href="#4-karkikohtainen-deficit-angle">4. Kärkikohtainen "deficit angle"</a></li>
+<li><a href="#5-paralleeli-regge-laskuun">5. Paralleeli Regge-laskuun</a></li>
+<li><a href="#6-mita-tama-ratkaisi-ja-mita-ei">6. Mitä tämä ratkaisi ja mitä ei</a></li>
+<li><a href="#7-seuraava-luonteva-askel-iso21-gauge-teoria">7. Seuraava luonteva askel: ISO(2,1)-gauge-teoria</a></li>
+<li><a href="#8-yhteenveto-q4sta">8. Yhteenveto Q4:stä</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein laskun. Z_2-gauge-teoria tetraedrillä on pieni, täysin laskettavissa oleva malli, jossa on <strong>aito paikallinen gauge-symmetria ja Wilson-viivat</strong>. Tulos on, että paralleeli Regge-laskuun syntyy mutta vain kinemaattisella tasolla; dynamiikka ja metriikka puuttuvat edelleen, ja jatko osoittaa kohti ISO(2,1)-gauge-teoriaa.</p>
+<hr />
+<h2 id="1-malli-z_2-gauge-teoria-tetraedrilla">1. Malli: Z_2-gauge-teoria tetraedrillä</h2>
+<ul>
+<li>6 särmää, kullakin Z_2-muuttuja (\sigma_e^z\in{\pm1})</li>
+<li>4 tahkoa, kullakin Wilson-silmukka
+  [
+  W_f=\prod_{e\in\partial f}\sigma_e^z
+  ]</li>
+<li>4 kärkeä, kussakin Gauss-laki
+  [
+  G_v=\prod_{e\ni v}\sigma_e^z=q_v
+  ]
+  missä (q_v\in{\pm1}) on Z_2-varaus kärjessä (pure gauge: (q_v=+1)).</li>
+</ul>
+<p>Kärjet 1,...,4, särmät (12),(13),(14),(23),(24),(34). Riippumattomia Gauss-lakeja on 3 (tulo kaikista neljästä = 1 identtisesti suljetulla pinnalla, joten yksi on redundantti, ja suljetulla pinnalla kokonaisvaraus (\prod_v q_v=1)).</p>
+<h2 id="2-fysikaalinen-hilbertin-avaruus">2. Fysikaalinen Hilbertin avaruus</h2>
+<ul>
+<li>Ennen constraintia: (2^6=64)</li>
+<li>3 riippumatonta Gauss-lakia</li>
+<li>Fysikaalinen avaruus: (2^6/2^3=8)-ulotteinen</li>
+</ul>
+<p>Tämä on pieni ja eksakti.</p>
+<h2 id="3-wilson-silmukka-algebra">3. Wilson-silmukka-algebra</h2>
+<p>Neljä (W_f):ää ((f=123,124,134,234)) toteuttavat reunasuhteen (simplikaalinen (\partial^2=0)):</p>
+<p>[
+W_{123}\,W_{124}\,W_{134}\,W_{234}=1.
+]</p>
+<p>Siis 3 riippumatonta (W_f):ää, kukin (\pm1). Ne virittävät 8-ulotteisen fysikaalisen avaruuden: (2^3=8). ✓</p>
+<p><strong>Konkreettinen havainto:</strong> fysikaalinen avaruus on täsmälleen Wilson-silmukoiden yhteisten ominaistilojen joukko. Yksi tila on (W_f=(+,+,+,+)) ("ei vuota") ja 7 muuta ovat eri vuokonfiguraatioita.</p>
+<h2 id="4-karkikohtainen-deficit-angle">4. Kärkikohtainen "deficit angle"</h2>
+<p>Duaalinen Wilson-silmukka kärjen (v) ympäri on määritelmällisesti</p>
+<p>[
+D_v=\prod_{e\ni v}\sigma_e^z = G_v = q_v.
+]</p>
+<p>Siis:</p>
+<ul>
+<li><strong>Pure gauge ((q_v=+1)):</strong> (D_v=+1), "deficit angle = 0". Kärkikaarevuus on triviaali Gauss-lain takia.</li>
+<li><strong>Varaus (q_v=-1):</strong> (D_v=-1), "deficit angle = π".</li>
+</ul>
+<p>Regge-tetraedri: jokaisessa kärjessä (\delta_v=\pi) (3 × 60° = 180°, (\delta=2\pi-\pi=\pi)). Summa (\sum_v\delta_v=4\pi) (Gauss–Bonnet). Tämä vastaa <strong>Z_2-tilaa, jossa (q_v=-1) kaikille (v)</strong>. Kokonaisvaraus (\prod_v q_v=+1) ✓.</p>
+<h2 id="5-paralleeli-regge-laskuun">5. Paralleeli Regge-laskuun</h2>
+<table>
+<thead>
+<tr>
+<th>Regge-tetraedri</th>
+<th>Z_2-gauge-teoria tetraedrillä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 kärkeä, (\delta_v)</td>
+<td>4 kärkeä, duaalinen (D_v=G_v)</td>
+</tr>
+<tr>
+<td>(\sum_v\delta_v=4\pi)</td>
+<td>(\prod_v D_v=1) (automaattinen)</td>
+</tr>
+<tr>
+<td>3 riippumatonta (\delta_v)</td>
+<td>3 riippumatonta Gauss-lakia</td>
+</tr>
+<tr>
+<td>4 tahkoa, "tahokulmat"</td>
+<td>4 (W_f), (\prod_f W_f=1)</td>
+</tr>
+<tr>
+<td>3 riippumatonta (W_f)</td>
+<td>3 riippumatonta (W_f)</td>
+</tr>
+</tbody>
+</table>
+<p>Kärkikohtainen deficit angle on duaalinen Wilson-silmukka, ja <strong>täsmälleen sama rakenne</strong> (4 objektia, 3 riippumatonta) löytyy sekä Regge-laskusta että Z_2-gauge-teoriasta. Yhteys on kuitenkin <strong>kinemaattinen</strong>: (D_v) on varaus, ei geometrinen suure.</p>
+<h2 id="6-mita-tama-ratkaisi-ja-mita-ei">6. Mitä tämä ratkaisi ja mitä ei</h2>
+<p><strong>Ratkaisi:</strong></p>
+<ul>
+<li>Dressausongelma (Q4f) <strong>katoaa</strong>: Wilson-silmukat ovat automaattisesti gauge-invariantteja, ei projektiota tarvita, unitaarisuus säilyy.</li>
+<li>Kärkikohtainen "kaarevuus" on olemassa ja laskettavissa: (D_v=q_v).</li>
+<li>Paikallinen gauge-symmetria antaa LQG:n kaltaisen rakenteen.</li>
+</ul>
+<p><strong>Ei ratkaissut:</strong></p>
+<ul>
+<li><strong>Metriikka:</strong> Z_2-gauge-teoriassa särmillä ei ole pituutta, tahoilla ei ole kulmaa. (\delta_v=\pi) on vain nimitys varaukselle (q_v=-1).</li>
+<li><strong>Dynamiikka:</strong> Kogut–Susskind-Hamiltonin
+  [
+  H=-J\sum_f W_f - h\sum_e \sigma_e^x
+  ]
+  ei suosi "säännöllistä tetraedriä" ((W_f=-1) kaikille (f)) missään parametrirajalla. Se on vain yksi 8 tilasta.</li>
+<li><strong>Yhteys Einsteinin yhtälöihin:</strong> Gauss-laki (G_v=q_v) on <strong>kinemaattinen</strong> rakenne (constraint), ei dynamiikka. Einsteinin yhtälö on differentiaaliyhtälö, ei constraint.</li>
+<li><strong>Yhteys Regge-toimintaan:</strong> Regge-toiminta (S=\sum_v\delta_v A_v) vaatii tahojen pinta-alat (A_v), joita Z_2-mallissa ei ole.</li>
+</ul>
+<h2 id="7-seuraava-luonteva-askel-iso21-gauge-teoria">7. Seuraava luonteva askel: ISO(2,1)-gauge-teoria</h2>
+<p>Z_2 (tai U(1)) on liian köyhä: se antaa vain "varauksen kärjessä", ei "kulmadefektiä". Se mitä Regge-laskussa tarvitaan on <strong>kiertymä</strong>, ja kiertymä vaatii <strong>ei-abelilaisen</strong> gauge-ryhmän.</p>
+<p>2+1-ulotteisessa gravitaatiossa Einstein–Hilbert-toiminta on täsmälleen <strong>ISO(2,1)-Chern–Simons-teoria</strong> (tai SO(2,1)×SO(2,1)):</p>
+<p>[
+S=\int \mathrm{Tr}!\left(A\wedge dA+\tfrac23 A\wedge A\wedge A\right),
+\qquad
+A\in\mathfrak{iso}(2,1).
+]</p>
+<p>Tetraedrillä:</p>
+<ul>
+<li>kullakin särmällä (g_e\in \mathrm{ISO}(2,1)) (rotaatio + translaatio)</li>
+<li>kunkin tahon holonomia (g_f=\prod_{e\in\partial f}g_e) = kiertymä + käännös</li>
+<li><strong>kiertymäosan kulma</strong> on suoraan verrannollinen Regge-deficit-angleen (\delta_v) (duaalisesti)</li>
+<li>translaatio-osa = torsion</li>
+</ul>
+<p>Tämä on <strong>täsmälleen se rakenne, jota tarvitaan</strong>: paikallinen gauge-symmetria, ei-abelilainen holonomia, kulma joka redusoituu Regge-deficit-angleen, ja (2+1)D:ssä jopa dynaaminen toiminta valmiina.</p>
+<p>Se on kuitenkin <strong>eri malli</strong> kuin Z_2: siinä on jatkuva gauge-ryhmä, ja holonomia on 6-parametrinen ISO(2,1)-alkio. Lasku on raskaampi, mutta periaatteessa suora: vaihda Z_2 → ISO(2,1), laske holonomiat, poimi kiertymäkulmat, vertaa Regge-laskuun.</p>
+<h2 id="8-yhteenveto-q4sta">8. Yhteenveto Q4:stä</h2>
+<p>Z_2-tetraedri antoi:</p>
+<ul>
+<li>(\checkmark) paikallinen gauge-symmetria</li>
+<li>(\checkmark) Wilson-silmukat, dressaus, unitaarisuus</li>
+<li>(\checkmark) kärkikohtainen "kaarevuus" = (q_v)</li>
+<li>(\checkmark) täsmällinen vastaavuus Regge-laskun <strong>rakenteeseen</strong> (4 kohdetta, 3 riippumatonta)</li>
+<li>(\times) metriikka (särmäpituudet puuttuvat)</li>
+<li>(\times) dynamiikka (ei toimintoa, ei Einsteinin yhtälöitä)</li>
+<li>(\times) yhteys Regge-toimintaan (pinta-alat puuttuvat)</li>
+</ul>
+<p>Seuraava askel on siis <strong>ISO(2,1)-gauge-teoria tetraedrillä</strong>: siinä on ei-abelilainen holonomia, joka redusoituu Regge-deficit-angleen, ja 2+1D:ssä on valmis Chern–Simons-toiminta. Se on ensimmäinen malli tässä ketjussa, jossa <strong>sekä kinematiikka että dynamiikka</strong> ovat olemassa ja Regge-raja on ymmärrettävissä.</p>
+<p>Jos haluat, seuraavaksi voi laskea ISO(2,1)-holonomian yhdelle taholle ja näyttää, että sen rotaatio-osa on (\delta_v) ja että Chern–Simons-toiminta redusoituu Regge-toimintoon.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (59.9 kt)</summary><div class="thinking-body">The user wants me to proceed with the U(1) lattice gauge theory on a tetrahedron calculation. Let me work through this carefully.
+
+Setup:
+
+Tetrahedron: 4 vertices, 6 edges
+
+U(1) gauge field: phase θ_e ∈ [0, 2π) on each edge
+
+Gauss law at each vertex: product of phases around vertex = 1
+
+Physical Hilbert space: gauge-invariant states
+
+Wilson loop around vertex v: W_v = product of phases around loop
+
+Deficit angle δ_v = arg W_v
+
+Let me set up the notation carefully.
+
+The tetrahedron has vertices {1,2,3,4}. Edges are (ij) for 1≤i&lt;j≤4. Let me denote edge variables θ_{ij} with orientation i→j, so θ_{ji} = -θ_{ij}.
+
+Gauss law at each vertex v: sum of outgoing θ&#x27;s = 0 (mod 2π).
+
+At vertex 1: θ_{12} + θ_{13} + θ_{14} = 0
+
+At vertex 2: θ_{21} + θ_{23} + θ_{24} = 0, i.e., -θ_{12} + θ_{23} + θ_{24} = 0
+
+At vertex 3: θ_{31} + θ_{32} + θ_{34} = 0, i.e., -θ_{13} - θ_{23} + θ_{34} = 0
+
+At vertex 4: θ_{41} + θ_{42} + θ_{43} = 0, i.e., -θ_{14} - θ_{24} - θ_{34} = 0
+
+Check: sum of all 4 equations = 0 identically. So there are 3 independent Gauss laws.
+
+6 edges - 3 independent Gauss laws = 3-dimensional physical configuration space (classically).
+
+Quantum mechanically: Hilbert space L²([0,2π)^6) with gauge constraint. Physical Hilbert space = gauge-invariant functions.
+
+Dimensions: Naively continuous (infinite-dimensional Hilbert space). But we can use a discrete version (Z_N gauge theory) to make it finite.
+
+Let me use Z_N gauge theory on the tetrahedron. Edge variables θ_e ∈ {0, 2π/N, ..., 2π(N-1)/N}, or equivalently group elements g_e ∈ Z_N.
+
+For Z_N gauge theory on tetrahedron:
+
+6 edges, each with Z_N variable
+
+Gauss law at 4 vertices: g_{i1} g_{i2} g_{i3} = 1 (with appropriate orientation)
+
+3 independent Gauss laws (since product around tetrahedron is trivial)
+
+Physical Hilbert space dimension: N^6 / N^3 = N^3
+
+Wait, more carefully. The gauge transformations: N^4 possible but one constraint (product of all Gauss laws is automatically satisfied), so N^3 independent gauge transformations. Physical Hilbert space dimension = N^6 / N^3 = N^3.
+
+Wait, but that&#x27;s the dimension of the space of functions on configurations satisfying Gauss law. Let me reconsider.
+
+Actually for Z_N gauge theory:
+
+Hilbert space before constraint: N^6 (basis = 6 edge variables each in Z_N)
+
+Gauss law at vertex v: constraint operator G_v = product of edge variables at v
+
+The gauge group is Z_N^4 / Z_N (one relation) = Z_N^3
+
+Physical Hilbert space dimension: N^6 / N^3 = N^3
+
+For the U(1) continuum limit (or actually in U(1) proper), the physical Hilbert space is infinite-dimensional (functions on 3-dimensional space).
+
+Now, Wilson loops:
+
+Around vertex 1: edges (12), (23), (13). Wilson loop W_1 = exp(i(θ_{12} + θ_{23} - θ_{13})) = exp(i(θ_{12} + θ_{23} + θ_{31})).
+
+Wait, need to be careful about orientation.
+
+Let me set up: vertex 1 is surrounded by face (2,3,4). The loop around vertex 1 goes through the three edges that form triangle 234. Hmm, no.
+
+Actually the loop &quot;around vertex 1&quot; in the tetrahedron: vertex 1 is connected to vertices 2, 3, 4 by edges (12), (13), (14). The link of vertex 1 is a triangle. In the dual picture, a loop around vertex 1 (in the dual lattice) corresponds to the dual plaquette = boundary of face (234).
+
+Hmm, let me think again. In lattice gauge theory on tetrahedron:
+
+Vertices: 1,2,3,4
+
+Edges: 6
+
+Faces (plaquettes): 4 triangles
+
+Wilson loop around face (234) = exp(i(θ_{23} + θ_{34} + θ_{42})) where θ_{42} = -θ_{24}.
+
+For U(1) gauge theory, the Wilson loop around a plaquette is gauge-invariant.
+
+Now: the Gauss law at vertex 1 is θ_{12} + θ_{13} + θ_{14} = 0. This is a constraint on the edges emanating from vertex 1.
+
+Wait, actually let me reconsider. There&#x27;s a subtlety: in standard lattice gauge theory:
+
+Gauss law at vertex v: sum of outgoing E-field = ρ_v (charge at v)
+
+For pure gauge theory without matter: ρ_v = 0
+
+In the dual picture, &quot;Wilson loop around vertex v&quot; in the dual lattice = Wilson loop around the corresponding plaquette in the primal lattice.
+
+Wait no. Let me be precise.
+
+In 3+1 D lattice gauge theory on a spatial lattice (here just a tetrahedron as spatial manifold):
+
+Gauge field on edges (links)
+
+Gauss law at each vertex: div E = 0
+
+Wilson loops are around plaquettes (faces)
+
+So the Wilson loop around face (234) is W_{234} = exp(i(θ_{23} + θ_{34} + θ_{42})).
+The Wilson loop around face (134) is W_{134} = exp(i(θ_{13} + θ_{34} - θ_{14})).
+Wait: face (134) has edges (13), (34), (41). θ_{41} = -θ_{14}. So W_{134} = exp(i(θ_{13} + θ_{34} - θ_{14})).
+
+Hmm, but the user says &quot;Wilson loop around vertex&quot; and &quot;deficit angle δ_v&quot;. Let me reconcile this with Regge calculus.
+
+In Regge calculus:
+
+Deficit angle at vertex v: δ_v = 2π - sum of angles at v
+
+For a tetrahedron, the sum of solid angles... actually in 3D Regge calculus, deficit angles are at vertices (codimension-3 structures) and curvature is on edges (codimension-2).
+
+Hmm, in 3D gravity, curvature is on edges (deficit angles on edges). But for a tetrahedron as a 2D surface embedded in 3D, curvature is at vertices.
+
+Let me use 2D interpretation: tetrahedron surface = sphere = 2D triangulated manifold.
+
+4 vertices, 6 edges, 4 faces
+
+Vertices are where curvature lives (deficit angles)
+
+Euler characteristic: V - E + F = 4 - 6 + 4 = 2 ✓ (sphere)
+
+So &quot;vertex v&quot; has deficit angle δ_v = 2π - sum of angles at v.
+
+In U(1) lattice gauge theory on this 2D triangulation:
+
+Gauge field on edges (6 edges)
+
+Gauss law at each vertex
+
+Wilson loops around faces (4 faces)
+
+Hmm, but &quot;Wilson loop around vertex&quot; would be a loop in the dual lattice around vertex v. In the dual lattice, vertices of dual are faces of primal; dual edges are edges crossing primal edges.
+
+Actually, for 2D lattice gauge theory on surface, the natural dual picture: plaquette variables live on faces. Vertex curvature is related to the dual plaquette (which surrounds vertex v in dual lattice).
+
+Let me just be concrete. Let&#x27;s use Z_N gauge theory on tetrahedron as a 2D surface.
+
+Setup:
+
+6 edges with Z_N variables θ_e
+
+4 vertices, each with Gauss law
+
+3 independent Gauss laws (product = 1)
+
+Gauge-invariant operators: Wilson loops around faces. There are 4 faces, but only 3 independent Wilson loops (product of all 4 = product of all edges with orientations... let me check).
+
+Actually: Wilson loop around face f = product of edge phases around f. For tetrahedron, the 4 face loops satisfy: product of all 4 = product of all 6 edges squared (each edge appears in 2 faces with opposite orientations, so product = 1). So there are 3 independent Wilson loops.
+
+Actually let me verify:
+
+Face 123: θ_{12} + θ_{23} - θ_{13}
+
+Face 124: θ_{12} + θ_{24} - θ_{14}
+
+Face 134: θ_{13} + θ_{34} - θ_{14}
+
+Face 234: θ_{23} + θ_{34} - θ_{24}
+
+Sum of face 123 + face 124 - face 134 + face 234:
+(θ_{12} + θ_{23} - θ_{13}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{23} + θ_{34} - θ_{24})
+= 2θ_{12} + 2θ_{23} - 2θ_{13} + 2θ_{14} - 2θ_{14} + 2θ_{34} - 2θ_{34} + 2θ_{24} - 2θ_{24}
+Wait, let me redo:
+= θ_{12} + θ_{23} - θ_{13} + θ_{12} + θ_{24} - θ_{14} - θ_{13} - θ_{34} + θ_{14} + θ_{23} + θ_{34} - θ_{24}
+= 2θ_{12} + 2θ_{23} - 2θ_{13} - θ_{34} + θ_{34} - θ_{24} + θ_{24} - θ_{14} + θ_{14}
+= 2θ_{12} + 2θ_{23} - 2θ_{13}
+
+Hmm, that&#x27;s not zero. Let me try with orientations differently.
+
+Actually the standard relation: sum over faces of (oriented edge sum) = 0 when edges are counted with orientation.
+
+For each edge e = (ij), it appears in two faces: (ijk) and (ijl). In face (ijk) with cyclic orientation, e appears as θ_{ij}; in face (ijl) with cyclic orientation, e appears as θ_{ji} = -θ_{ij}. So in the sum, θ_{ij} cancels.
+
+So: F_{123} + F_{124} + F_{134} + F_{234} = 0 where each F_f = sum of oriented edge phases around face f (with cyclic orientation).
+
+Let me set it up: for face (i,j,k) with i&lt;j&lt;k, define orientation as i→j→k→i. So:
+
+F_{123} = θ_{12} + θ_{23} + θ_{31} = θ_{12} + θ_{23} - θ_{13}
+
+F_{124} = θ_{12} + θ_{24} + θ_{41} = θ_{12} + θ_{24} - θ_{14}
+
+F_{134} = θ_{13} + θ_{34} + θ_{41} = θ_{13} + θ_{34} - θ_{14}
+
+F_{234} = θ_{23} + θ_{34} + θ_{42} = θ_{23} + θ_{34} - θ_{24}
+
+Sum: F_{123} + F_{124} + F_{134} + F_{234}... hmm let me just compute:
+= θ_{12}+θ_{23}-θ_{13} + θ_{12}+θ_{24}-θ_{14} + θ_{13}+θ_{34}-θ_{14} + θ_{23}+θ_{34}-θ_{24}
+= 2θ_{12} + 2θ_{23} - θ_{13}+θ_{13} + θ_{24}-θ_{24} - 2θ_{14} + 2θ_{34}
+= 2θ_{12} + 2θ_{23} - 2θ_{14} + 2θ_{34}
+
+Not zero. That&#x27;s weird.
+
+Oh, I think the issue is that I need to use consistent orientation. In 2D, all faces should be oriented consistently (e.g., all counterclockwise viewed from outside). For a tetrahedron, we can&#x27;t orient all faces as &quot;i&lt;j&lt;k&quot; — some need to be reversed.
+
+Let me try orienting outward: face (ijk) oriented so that the outward normal points away. If we place the tetrahedron in 3D with vertex 4 on top and vertices 1,2,3 in a triangle below (counterclockwise viewed from above/outside of that face):
+
+Face 123: viewed from outside (below), should be oriented 1→2→3 (if 1,2,3 are counterclockwise viewed from below)
+
+Face 124: outward normal points toward... this is getting complex.
+
+Alternative: use the boundary of tetrahedron as a 2-chain. The boundary of the 3-simplex [1234] is:
+∂[1234] = [234] - [134] + [124] - [123] (using standard simplicial boundary with orientation)
+
+So if we orient consistently via boundary, then:
+F_{234} - F_{134} + F_{124} - F_{123} = 0
+
+where each F is oriented edge sum with the induced orientation.
+
+Let me compute F_{234} with orientation 2→3→4→2: θ_{23} + θ_{34} + θ_{42} = θ_{23} + θ_{34} - θ_{24}
+F_{134} with orientation 1→3→4→1: θ_{13} + θ_{34} + θ_{41} = θ_{13} + θ_{34} - θ_{14}
+F_{124} with orientation 1→2→4→1: θ_{12} + θ_{24} + θ_{41} = θ_{12} + θ_{24} - θ_{14}
+F_{123} with orientation 1→2→3→1: θ_{12} + θ_{23} + θ_{31} = θ_{12} + θ_{23} - θ_{13}
+
+F_{234} - F_{134} + F_{124} - F_{123}:
+= (θ_{23} + θ_{34} - θ_{24}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{12} + θ_{23} - θ_{13})
+= θ_{23} + θ_{34} - θ_{24} - θ_{13} - θ_{34} + θ_{14} + θ_{12} + θ_{24} - θ_{14} - θ_{12} - θ_{23} + θ_{13}
+= 0 ✓
+
+Good. So with consistent orientation (all faces oriented as boundary), the sum of face loops = 0. Thus only 3 independent face loops.
+
+Now, the &quot;vertex deficit angle&quot; is a different thing. For a 2D triangulated manifold, the deficit angle at vertex v is:
+δ_v = 2π - sum of angles of faces meeting at v
+
+In terms of the U(1) gauge theory, if we think of &quot;angle&quot; as &quot;connection&quot;, then the sum of angles of faces meeting at v = 2π - (dual plaquette phase around v).
+
+Hmm, but for the U(1) gauge theory on the tetrahedron as a spatial slice, there isn&#x27;t a natural map to geometric deficit angle — the U(1) phases are abstract.
+
+Let me reframe. The question was about whether there&#x27;s a U(1) lattice gauge theory structure where &quot;deficit angle at vertex&quot; naturally appears. Let me look at this from the dual perspective.
+
+Dual picture: In the dual lattice, vertices of dual = faces of tetrahedron (4 of them), edges of dual = edges of tetrahedron (6), faces of dual = vertices of tetrahedron (4 of them).
+
+The dual plaquette corresponding to primal vertex v: surrounded by the 3 faces meeting at v. The dual plaquette phase = sum of edge phases around the boundary of dual plaquette.
+
+Actually in 2D, the relation: at each primal vertex v, the sum of face phases around it = dual plaquette phase. Let me set this up.
+
+Take vertex 1. The 3 faces meeting at 1 are: 123, 124, 134. Around vertex 1 (in the dual lattice), the plaquette phase is:
+
+D_1 = sum of edge phases around v_1 in dual lattice
+
+Hmm, actually in 2D U(1) gauge theory, there&#x27;s a nice duality: Wilson loops around primal faces ↔ &#x27;t Hooft operators at primal vertices, and vice versa.
+
+Let me approach it from the &quot;electric&quot; perspective. Actually let me just be concrete with a Z_N calculation.
+
+Z_N gauge theory on tetrahedron:
+
+Hilbert space before constraint: N^6 (one Z_N variable per edge)
+
+Gauge constraint at 4 vertices: 3 independent
+
+Physical Hilbert space: N^3
+
+Basis of physical Hilbert space: choose 3 independent &quot;Wilson loop&quot; operators. For instance, Wilson loops around faces 123, 124, 134 (any 3 faces except one). These 3 are independent.
+
+Alternatively, choose &quot;vertex operators&quot; — the electric flux at each vertex = sum of outgoing E-fields. But by Gauss law, this is zero!
+
+Wait, that&#x27;s for pure gauge theory. Gauss law says E-flux at each vertex = 0. So no vertex operator.
+
+Hmm. Let me think again about the deficit angle interpretation.
+
+Actually I think the correct Regge-calculus correspondence is:
+
+Wilson loop around face ↔ curvature at face? No, face is 2D — no curvature in 2D.
+
+In 2D Regge calculus: deficit angles are at vertices.
+
+For 2D triangulated surface, curvature = deficit angle at vertex. In U(1) gauge theory on the dual lattice, &quot;Wilson loop around vertex v&quot; (in the dual) = dual plaquette around v = related to deficit angle at v.
+
+But in primal U(1) gauge theory: Wilson loops are around faces.
+
+So there&#x27;s a dual relation:
+
+Primal: Wilson loop around face = gauge-invariant
+
+Dual: Wilson loop around dual face = Wilson loop around primal vertex = related to curvature
+
+This dual relation is the natural correspondence.
+
+In primal picture:
+
+Edge variables θ_{ij}
+
+Gauss law at vertices
+
+Wilson loop around face f = exp(i sum_{e∈f} θ_e) = gauge-invariant
+
+In dual picture:
+
+Face variables φ_f
+
+Constraint at each dual vertex (i.e., at each face of primal)... hmm.
+
+OK let me just do the concrete computation and see what emerges.
+
+Let me use Z_N. For N large (continuum limit), or just write U(1) formulas.
+
+U(1) gauge theory on tetrahedron, 6 edges, 4 faces, 4 vertices.
+
+Gauss law at vertex v: sum_{e∋v} θ_e = 0 (mod 2π) with oriented signs.
+
+Physical Hilbert space: gauge-invariant functions.
+
+Wilson loops: 4 face loops F_1, F_2, F_3, F_4 with F_1 + F_2 + F_3 + F_4 = 0 (with proper orientation). So 3 independent.
+
+Now: &quot;vertex deficit angle&quot;. In Regge calculus on tetrahedron surface:
+
+Vertices: 4, each with deficit angle δ_v
+
+Sum of deficit angles: sum_v δ_v = 4π (Gauss-Bonnet)
+
+For regular tetrahedron (all face angles 60°): each vertex has 3 faces × 60° = 180°, δ_v = 2π - π = π. Sum = 4π ✓
+
+So δ_v = π for regular tetrahedron.
+
+Now in U(1) gauge theory, is there a natural operator at vertex v that gives something like a &quot;phase deficit&quot;?
+
+Consider: at vertex v, the 3 faces meeting at v. Each face f has Wilson loop W_f. Hmm, but that doesn&#x27;t directly give vertex quantity.
+
+Actually the correct dual quantity:
+
+Dual plaquette around vertex v = sum of dual edge phases around v
+
+In primal language: this is the product of primal edge phases emanating from v with signs
+
+For U(1) gauge theory: the &quot;dual&quot; of a Wilson loop is a &#x27;t Hooft loop, and these don&#x27;t commute.
+
+Hmm, let me reconsider. Maybe the more natural correspondence in U(1) gauge theory on a triangulated surface is:
+
+Wilson loop around face f: W_f = exp(i φ_f), where φ_f = sum of edge phases around face f.
+
+Then gauge invariance of W_f is automatic (since gauge transformations on edges don&#x27;t change closed loop phases).
+
+At vertex v, the deficit angle might correspond to sum of phases of faces meeting at v:
+δ_v^{U(1)} = sum_{f ∋ v} φ_f (with signs)
+
+But this is a combination of face Wilson loops, so it&#x27;s gauge-invariant.
+
+For tetrahedron:
+
+Vertex 1: faces 123, 124, 134 meet. δ_1 = φ_{123} + φ_{124} + φ_{134} (with signs)
+
+Using the boundary orientation: φ_{123} = θ_{12} + θ_{23} - θ_{13}, etc.
+
+Sum: φ_{123} + φ_{124} + φ_{134} = (θ_{12}+θ_{23}-θ_{13}) + (θ_{12}+θ_{24}-θ_{14}) + (θ_{13}+θ_{34}-θ_{14}) = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Hmm, not obviously related to Gauss law at vertex 1 (θ_{12} + θ_{13} + θ_{14} = 0).
+
+Let me try a different combination. Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0.
+
+If we define δ_1 = φ_{123} + φ_{124} + φ_{134} (sum of face Wilson loops meeting at v_1, with each contributing once with proper orientation):
+
+Using proper orientation for faces: I need to be careful.
+
+Actually the correct formula: at vertex v, the &quot;angular deficit&quot; is:
+δ_v = 2π - sum of &quot;face angles&quot; at v
+
+In U(1) gauge theory on the dual lattice, this becomes:
+δ_v^{U(1)} = sum of phases around dual plaquette at v
+
+Which in primal language is:
+δ_v^{U(1)} = sum of primal edge phases around v (weighted appropriately)
+
+But primal edge phases around v = sum of outgoing θ&#x27;s = Gauss law = 0 (for pure gauge theory)!
+
+So: for pure U(1) gauge theory on tetrahedron, the &quot;geometric deficit angle&quot; at each vertex is zero — trivially, by Gauss law.
+
+Hmm, that&#x27;s degenerate. In pure gauge theory (no matter), the deficit angle at each vertex vanishes automatically.
+
+So this doesn&#x27;t give a nontrivial Regge-like structure.
+
+The issue: in pure U(1) gauge theory, Gauss law is a constraint that eliminates the &quot;curvature at vertex&quot; (or rather, forces it to zero).
+
+This is the deep parallel to GR: Einstein equation at vertex = 0 in vacuum → curvature at vertex = 0 in vacuum (in 2D, this means flat vertices).
+
+To get nontrivial deficit angles, we need matter, i.e., nonzero E-flux at vertices.
+
+Hmm, so the model with pure U(1) gauge theory on tetrahedron doesn&#x27;t give nontrivial deficit angles.
+
+But wait — that&#x27;s actually a good analogy to GR! In GR, the Einstein equation relates curvature to matter stress-energy. In vacuum (T=0), curvature vanishes (except gravitational waves).
+
+For our tetrahedron model: in pure U(1) gauge theory, Gauss law = 0 implies curvature at vertex = 0.
+
+To get nontrivial deficit angles: add matter (charges at vertices).
+
+OK so let me refine. The user wants to see if there&#x27;s a natural &quot;deficit angle&quot; from U(1) gauge theory on tetrahedron. Answer:
+
+For pure U(1) gauge theory: Gauss law at each vertex forces &quot;deficit angle&quot; = 0 trivially.
+
+For U(1) gauge theory with charges at vertices: Gauss law at v = q_v, and &quot;deficit angle&quot; at v = q_v (up to normalization).
+
+This is actually a nice analogy: in GR, Einstein equation says curvature at v is proportional to matter density at v. In U(1) gauge theory on triangulated surface, Gauss law at v says &quot;curvature&quot; (flux) at v is proportional to charge at v.
+
+But it&#x27;s a mathematical analogy, not a derivation. Let me think about what to compute.
+
+Actually I want to reconsider the calculation. Let me think about what &quot;deficit angle&quot; means in 2D U(1) gauge theory more carefully.
+
+Take U(1) gauge field A on a 2D surface (spatial slice). At each vertex v with edges e_1, e_2, e_3 emanating, the &quot;flux&quot; through v is F_v = sum of A·dl around small loop enclosing v. This is the &quot;curvature&quot; at v in the sense of holonomy around v.
+
+But in pure gauge theory, the classical equation of motion (Gauss law constraint) is F_v = 0. So curvature is zero.
+
+Quantum mechanically, F_v is not necessarily zero pointwise (it&#x27;s an operator), but the physical states satisfy F_v = 0 as constraint.
+
+Hmm, in 2D U(1) gauge theory, the electric field is a 1-form, and Gauss law says div E = 0. On a 2D surface, this means E is determined by a scalar field (in the dual formulation) — E = *dφ for some scalar φ.
+
+But the &quot;curvature&quot; of the gauge connection is dA (a 2-form), which in 2D is a top form. Its integral around a vertex = ∮_v A = F_v.
+
+If Gauss law = 0 (no charge), then F_v = 0 for all vertices... but F_v is a 2-form integrated over a point — that&#x27;s not right.
+
+Let me be careful: in 2D, curvature F = dA is a 2-form. In a discrete triangulation:
+
+A is a 1-cochain on edges (a 1-form discretized)
+
+F is a 2-cochain on faces (a 2-form discretized): F_f = sum of A around face f
+
+So curvature lives on faces, not vertices. Vertex doesn&#x27;t have intrinsic curvature in 2D (it&#x27;s codimension-3).
+
+Hmm, so &quot;vertex deficit angle&quot; in Regge calculus on a 2D surface embedded in 3D is different from intrinsic curvature. In intrinsic 2D geometry:
+
+Vertices can have curvature (deficit angle) — this is intrinsic curvature
+
+In terms of U(1) gauge field: A is a connection on edges. Curvature dA is on faces. But &quot;deficit angle at vertex&quot; would correspond to &quot;dual&quot; curvature — related to the dual 1-form.
+
+OK there&#x27;s a duality. Let me think again.
+
+In 2D, U(1) gauge theory has a dual description: the dual of A is a scalar field σ (magnetic potential). In this dual description:
+
+Wilson loop around face f: exp(i∫f dA) = exp(i∮{∂f} A) — gauge-invariant
+
+Dual variable: electric field E on edges (dual 1-form), and E = *dσ (Hodge dual of scalar)
+
+Actually: in 2D, Gauss law div E = 0 implies E = *dσ (dual of gradient of scalar). So the dual description has a scalar field σ at each face, and E_e = σ_{f_1} - σ_{f_2} (difference across edge e).
+
+At vertex v: &quot;electric flux&quot; around v = sum of E&#x27;s = sum of (σ_{f_1} - σ_{f_2}) = 0 automatically (telescoping around vertex)... no wait, that&#x27;s Gauss law = 0.
+
+Hmm.
+
+OK let me just accept: pure U(1) gauge theory on tetrahedron has trivial &quot;vertex deficit angle&quot; (zero). The correspondence to Regge calculus requires matter.
+
+So the U(1) tetrahedron model gives:
+
+Gauge-invariant operators: Wilson loops around faces (3 independent out of 4)
+
+Physical Hilbert space: 3-dimensional (for Z_N, or infinite for U(1))
+
+No natural &quot;vertex deficit angle&quot; operator unless matter is added
+
+This is a negative result for the vertex-deficit-angle program in the pure gauge case.
+
+But wait — there is a way to get vertex operators: they&#x27;re not gauge-invariant, but we can dress them. Or use a different correspondence.
+
+Alternatively: use the dual 2D gauge theory. Dual of U(1) gauge theory in 2D is a &quot;magnetic scalar&quot; — a boson living at vertices (dual of faces).
+
+In the dual description:
+
+Dual gauge field is a scalar σ at each primal face (dual vertex)
+
+Dual Gauss law at each dual vertex (primal face f): sum of σ differences = 0
+
+Hmm, this is dual to the same thing.
+
+OK let me just do the concrete calculation for the tetrahedron Z_N gauge theory and present the results clearly, including the observation that:
+
+Physical Hilbert space is 3-dimensional (in Z_N form, or infinite for U(1)).
+
+There are 3 independent Wilson loops (face loops).
+
+Pure gauge theory → no natural vertex-deficit angle (Gauss law = 0 at each vertex).
+
+To get a nontrivial &quot;vertex curvature&quot;, need charges (matter).
+
+And then the natural interpretation:
+
+Analogy to GR:
+
+In 2D Regge calculus, deficit angle at vertex v = 2π - sum of angles of faces at v
+
+In U(1) gauge theory on tetrahedron, &quot;curvature&quot; = Wilson loop around face
+
+These are DUAL objects (face ↔ vertex via duality)
+
+Gauss law at v (pure gauge theory) = &quot;vertex curvature = 0&quot; (dual to triviality of certain combinations)
+
+Actually let me check: is the &quot;deficit angle at v&quot; dual to the &quot;Wilson loop around dual face&quot; or something?
+
+In 2D Regge calculus: deficit angle at vertex v is intrinsic curvature. In 2D U(1) gauge theory on the DUAL lattice:
+
+Dual lattice has faces ↔ primal vertices
+
+Dual edges cross primal edges
+
+Dual gauge field: A* on dual edges (equivalently, on primal edges, just relabeled)
+
+So: &quot;deficit angle at v&quot; in primal ↔ &quot;curvature on dual face v&quot; — which is Wilson loop around dual face v = &quot;dual Wilson loop around v.&quot;
+
+Dual Wilson loop around v = exp(i sum of dual edge phases around v) = exp(i sum of primal edge phases around v with signs).
+
+For tetrahedron: around vertex v, there are 3 edges emanating. So &quot;dual Wilson loop around v&quot; = exp(i(θ_{ij} + θ_{ik} + θ_{il})) (with signs) = exp(i * Gauss law at v) = exp(0) = 1 (by Gauss law).
+
+So the &quot;dual Wilson loop&quot; is trivially 1 by Gauss law. That&#x27;s why vertex deficit angle vanishes in pure gauge theory!
+
+To get nontrivial: add charge at vertex. Then Gauss law = q_v, and &quot;dual Wilson loop&quot; = exp(i q_v), which is the &quot;curvature&quot; at vertex.
+
+This is a nice analog of Einstein equation: curvature at point = matter density at point.
+
+OK so the calculation to present:
+
+Setup: Z_N gauge theory on tetrahedron, or U(1).
+
+Physical Hilbert space: 3-dim for Z_N (or infinite for U(1) in some sense).
+
+Wilson loops around faces: 3 independent, generate physical Hilbert space.
+
+Gauss law at each vertex: pure gauge → 0 flux → trivial &quot;dual Wilson loop&quot; at vertex → trivial &quot;vertex curvature&quot;.
+
+With matter (charge q_v at vertex): Gauss law = q_v, dual Wilson loop = exp(i q_v) → &quot;deficit angle&quot; = q_v (up to 2π normalization).
+
+So the U(1) tetrahedron model gives a clean parallel to Einstein equation at the level of &quot;curvature = matter density&quot;, but not at the level of &quot;dynamical geometry&quot;.
+
+The &quot;dynamical geometry&quot; is missing because we haven&#x27;t yet related the U(1) connection to a metric. In GR, connection and metric are related (Levi-Civita connection is determined by metric). In U(1) gauge theory on tetrahedron, there&#x27;s no metric — just abstract phases.
+
+To connect: we could try to define &quot;length&quot; from U(1) phases... but this is precisely the &quot;distance operator&quot; problem we already encountered in the spin model.
+
+So the U(1) model doesn&#x27;t solve the distance problem either. It just gives cleaner Wilson loop structure.
+
+Let me also compute the &quot;quantum&quot; version to see what happens.
+
+For Z_N gauge theory:
+
+Basis states: |θ_{12}, θ_{13}, ..., θ_{34}⟩ with θ_e ∈ Z_N
+
+Dimension: N^6
+
+Gauss constraint: G_v |ψ⟩ = 0 for each vertex v (3 independent)
+
+Physical Hilbert space dimension: N^3
+
+Ground state (or rather, physical states) span 3-dim space.
+
+Wilson loops: W_f = exp(i φ_f) diagonal in θ basis.
+
+The &quot;dual Wilson loop&quot; around vertex v: exp(i sum of θ_e around v) = exp(i q_v). For pure gauge theory q_v = 0 (Gauss law), so dual Wilson loop = 1.
+
+Hmm so indeed trivial.
+
+Wait, but I want to double-check: is the dual Wilson loop around vertex v = exp(i sum of θ_e at v) or something else?
+
+Let me think. In 2D U(1) gauge theory:
+
+Primal Wilson loop: W(C) = exp(i∮_C A) for closed curve C
+
+Dual Wilson loop: dual to &#x27;t Hooft loop, defined by exp(i ∮_{C*} Ã) where Ã is dual gauge field.
+
+But in 2D, U(1) gauge theory is dual to a scalar field theory. So the dual Wilson loop = exp(i σ) where σ is the dual scalar.
+
+Actually the relation: E = *dσ (electric field on edges = dual of gradient of σ at faces).
+
+Gauss law at v: sum of E around v = 0 → sum of (σ_{f+} - σ_{f-}) around v = 0 → telescoping = 0.
+
+Wait, let me set it up more carefully.
+
+In 2D triangulation: edges e, faces f, vertices v. Each edge has two adjacent faces (or one, if on boundary).
+
+Hodge dual: *A is a 1-form on the dual lattice. E_e is defined on edges, *E_f is defined on dual edges (crossing primal edges).
+
+Gauss law: divergence of E at each vertex = 0: sum of E_e over edges emanating from v = 0.
+
+In dual description: E_e = σ_{f_+} - σ_{f_-} where f_± are faces on either side of edge e.
+
+For tetrahedron: each edge borders 2 faces. So E_e = σ_{f_+} - σ_{f_-}.
+
+Then: Gauss law at vertex v: sum of E_e over the 3 edges at v = sum of (σ differences) = telescoping? Let me check for vertex 1:
+
+Edges at 1: (12), (13), (14).
+
+Edge (12): faces 123 and 124. E_{12} = σ_{123} - σ_{124}.
+
+Edge (13): faces 123 and 134. E_{13} = σ_{123} - σ_{134}.
+
+Edge (14): faces 124 and 134. E_{14} = σ_{124} - σ_{134}.
+
+Sum: (σ_{123}-σ_{124}) + (σ_{123}-σ_{134}) + (σ_{124}-σ_{134}) = 2σ_{123} - 2σ_{134}
+
+Hmm not zero. So my dual setup has an orientation issue.
+
+Let me try: define E_e as the difference of dual scalar φ_f across edge e with orientation. Let edges have orientation i→j. Let faces have orientation.
+
+Hmm, this is getting fiddly. Let me just check: for a closed surface (sphere), Gauss-Bonnet / dual consistency requires certain identities.
+
+Actually let me just directly compute the &quot;dual Wilson loop around vertex v&quot; as:
+
+D_v = exp(i sum of θ_e · sign) where the sum is over edges emanating from v with appropriate signs.
+
+For vertex 1:
+D_1 = exp(i(θ_{12} + θ_{13} + θ_{14})) — with sign convention: edges outgoing from v have + sign, edges incoming have - sign.
+
+Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0 (if we orient all edges as outgoing from vertex 1 with their &quot;own&quot; orientation).
+
+Actually Gauss law says: sum of outward fluxes = charge at v. For pure gauge, charge = 0, so sum of outgoing θ&#x27;s = 0.
+
+Therefore D_1 = exp(i * 0) = 1. Trivially.
+
+So vertex &quot;deficit angle&quot; = 0.
+
+OK so the result is:
+
+Pure U(1) gauge theory on tetrahedron: vertex deficit angles are trivially zero (by Gauss law). Face Wilson loops are nontrivial (3 independent). No metric, no distance, no vertex curvature.
+
+Add matter (charges q_v at vertices): Gauss law at v = q_v, so vertex deficit angle = q_v (up to normalization). This parallels Einstein equation: curvature at point = matter density at point.
+
+But even then, no metric (no distance), no dynamics (no Einstein-Hilbert action analog), just kinematics.
+
+Hmm. So the U(1) tetrahedron model gives clean parallel to the CONSTRAINT structure of GR (Gauss law ↔ Einstein constraint) but not to the DYNAMICS.
+
+Let me think about whether we can add dynamics. We could add a &quot;Yang-Mills&quot; action: S = sum_f F_f^2 (Kogut-Susskind Hamiltonian).
+
+Then the dynamics: H = (g^2/2) sum_e E_e^2 + (1/g^2) sum_f (1 - cos(F_f))
+
+Wait, the Kogut-Susskind Hamiltonian is:
+H = (g^2/2) sum_e E_e^2 - (1/g^2) sum_f cos(F_f) (in strong coupling limit)
+
+Or similar. This is a dynamics for the U(1) gauge theory. It doesn&#x27;t come from GR but is an internal dynamics.
+
+Hmm, so we could study the U(1) gauge theory on tetrahedron with Kogut-Susskind Hamiltonian and see what happens to &quot;vertex deficit angle&quot; dynamics. But this is a detour from the GR correspondence.
+
+Let me step back. What can the U(1) tetrahedron model give us?
+
+Clean Wilson loop structure (standard)
+
+Gauss law at vertices: pure gauge → zero curvature
+
+Constraint algebra: Gauss laws commute with each other, generate gauge transformations
+
+Physical Hilbert space: 3-dimensional (for Z_N)
+
+Nontrivial: comparison to Regge calculus where deficit angle is at vertex
+
+The correspondence to Regge calculus is:
+
+Regge: deficit angle at vertex (intrinsic 2D curvature)
+
+U(1) gauge: Gauss law at vertex (= &quot;no charge&quot; = &quot;no curvature&quot;)
+
+Adding matter: Gauss law ≠ 0, deficit angle = charge
+
+So we can say: the U(1) tetrahedron model has the right CONSTRAINT STRUCTURE to support a Regge-like interpretation (Gauss law = curvature at vertex = 0 for pure gauge, = matter density for matter), but no METRIC (no distance, no angle).
+
+And: the &quot;dressage&quot; (Wilson-viiva) works naturally here — because Wilson loops ARE gauge-invariant.
+
+But: we still have the distance problem. Distance in Regge calculus is the edge length. In U(1) gauge theory, edge length is not naturally defined.
+
+So: U(1) tetrahedron model gives a cleaner home for &quot;vertex curvature&quot; but doesn&#x27;t solve the &quot;curvature → metric&quot; step.
+
+Let me think about how to present this.
+
+Actually, I realize I should also address the &quot;dressage&quot; question specifically. The user wanted to see if &quot;dressed holonomy&quot; works in a proper gauge structure. In U(1) gauge theory:
+
+Wilson loops are automatically gauge-invariant. So &quot;dressing&quot; = making Wilson loop = trivial (it&#x27;s already invariant).
+
+More generally: any gauge-variant operator (like e^{iθ_e} for one edge) needs dressing with Wilson line to become gauge-invariant: e^{iθ_e} · W(P) where P is a path.
+
+In LQG, the dressage of a matter field uses a Wilson line to make it gauge-invariant. In our U(1) tetrahedron model:
+
+If we add a matter field at vertex 1, its phase ψ_1 transforms under gauge transformation at vertex 1.
+
+To make gauge-invariant: ψ_1 → ψ_1 · exp(i ∫_{path} A) for any path from vertex 1 to... wherever ψ is invariant.
+
+If ψ is gauge-invariant only at one point, then dressing is impossible without another reference.
+
+Alternatively: add two matter fields at vertices 1 and 2. Then ψ_1† ψ_2 is gauge-invariant only if gauge transformation at 1 and 2 are the same — but they&#x27;re not (they&#x27;re independent). So ψ_1† ψ_2 · W(path from 1 to 2) is gauge-invariant. That&#x27;s the standard dressage.
+
+So dressage works in U(1) gauge theory on tetrahedron — standard. The issue is: it requires matter, and it requires a &quot;reference&quot; (the Wilson line between vertices provides the gauge-invariant coupling).
+
+OK let me structure the response:
+
+Setup: U(1) or Z_N gauge theory on tetrahedron
+
+Dimension count: physical Hilbert space
+
+Wilson loops around faces: 3 independent
+
+Gauss law at vertices: &quot;vertex curvature&quot; = 0 (pure) or = charge (with matter)
+
+Comparison to Regge: clean parallel to constraint structure
+
+Dressage: works naturally (Wilson lines)
+
+What&#x27;s missing: metric, distance, dynamics
+
+Let me compute the Z_N case concretely for small N to see.
+
+For Z_N gauge theory on tetrahedron:
+
+|ψ⟩ = sum over configurations c ∈ (Z_N)^6 satisfying Gauss laws at vertices
+
+Physical Hilbert space dimension = N^3
+
+Actually let me verify: total states = N^6. Gauss law at 4 vertices with 3 independent constraints → N^3 dimensional physical Hilbert space. ✓
+
+For N=2 (Z_2 gauge theory on tetrahedron):
+
+2^6 = 64 total states
+
+2^3 = 8 physical states
+
+Physical Hilbert space is 8-dimensional
+
+For N=2, this is the toric code on a sphere — trivial topological phase. Actually wait, is this the same as toric code?
+
+Toric code is Z_2 gauge theory on a 2D lattice. Tetrahedron is a 2-sphere (as surface). Z_2 gauge theory on a 2-sphere = trivial (no ground state degeneracy beyond 1). Actually: genus-0 surface has 2^{2g} = 1 ground state degeneracy. So for tetrahedron, ground state degeneracy = 1.
+
+But excited states exist: flux loops (Wilson loops around faces) can be nontrivial.
+
+For Z_2 on tetrahedron: 4 faces, 3 independent Wilson loops. Physical Hilbert space is 8-dim. Ground state (no flux) is unique. 7 excited states.
+
+Hmm, let me verify: in Z_2 gauge theory, gauge transformations g_v are ±1 at each vertex. Wilson loop around face f: exp(iπ sum of θ_e) — for Z_2, θ_e ∈ {0, π}, so e^{iθ_e} ∈ {+1, -1}.
+
+Ground state: all Wilson loops = +1 (no flux). 1 state.
+Excited: some loops = -1. 7 more states.
+
+Physical Hilbert space 8-dim = 1 (trivial) + 7 (nontrivial). ✓
+
+Actually wait, are there constraints among Wilson loops? For Z_2: product of all 4 Wilson loops = 1 (from boundary relation). So 4 loops with 1 constraint = 3 independent. Each can be ±1. So 2^3 = 8 states. ✓
+
+OK so for Z_2 tetrahedron:
+
+8 states, 4 loops with 1 relation
+
+Ground state: all +1
+
+7 excitations
+
+This is a small, fully calculable model.
+
+Now, &quot;vertex curvature&quot; in Z_2: dual to Wilson loop around dual face = Wilson loop around vertex.
+
+Dual Wilson loop around vertex v: product of edge phases around v. For Z_2: product of edge phases around v = product of outgoing θ_e.
+
+Hmm, in Z_2, Gauss law at v: product of outgoing phases = 1 (or -1 for charge). For pure gauge theory, = 1, so dual Wilson loop = 1 (trivial).
+
+So vertex curvature is trivial by Gauss law in pure Z_2 gauge theory. Same as U(1).
+
+OK so this is the pattern: pure gauge theory = zero curvature at vertex. Need matter for nontrivial curvature.
+
+Let me think about what would be interesting to compute more explicitly.
+
+Actually, let me look at the &quot;loop&quot; structure: in Z_2 gauge theory on tetrahedron, the Wilson loops W_f (f = face) generate an algebra. Are they independent operators?
+
+W_{123} · W_{124} · W_{134} · W_{234} = 1 (boundary relation). So algebra generated by 4 W&#x27;s with 1 relation.
+
+Each W_f is hermitian with eigenvalues ±1 (in Z_2). W_f and W_g commute (diagonal in θ basis).
+
+Algebra: (Z_2)^3. 8 states. ✓
+
+So the &quot;holonomy algebra&quot; is (Z_2)^3.
+
+Hmm OK. So the algebra is: 3 independent commuting Z_2 operators generating 8-dim space.
+
+Comparison to Regge: if δ_v are &quot;vertex deficit angles&quot; and there are 4 vertices, but the constraint (Gauss-Bonnet) is sum_v δ_v = 4π, then there should be 3 independent δ_v&#x27;s. This matches the 3 independent Wilson loops (with a different index labeling).
+
+Actually for Regge tetrahedron: 4 vertices, 4 deficit angles, Gauss-Bonnet: sum = 4π → 3 independent. Same as our 3 independent Wilson loops!
+
+So there&#x27;s a correspondence:
+
+4 vertices, 4 deficit angles with sum_v δ_v = 4π → 3 independent
+
+4 faces, 4 Wilson loops with product = 1 → 3 independent
+
+But wait, these have different labels (vertices vs faces). The correspondence is via duality: vertex ↔ dual face.
+
+So: deficit angle at vertex v ↔ Wilson loop around dual face v ↔ (in primal) some combination of Wilson loops around primal faces adjacent to v.
+
+Hmm, let me try to write the &quot;vertex deficit angle&quot; in U(1) language more carefully.
+
+In Regge calculus, deficit angle at vertex v:
+δ_v = 2π - sum_{f ∋ v} θ_f^{Regge}
+
+where θ_f^{Regge} is the angle of face f at vertex v. Sum over the 3 faces meeting at v.
+
+In U(1) gauge theory, faces f have Wilson loops W_f = exp(i φ_f). The analog of &quot;angle of face f at vertex v&quot; would be... not obvious.
+
+Alternative: In U(1) gauge theory, &quot;curvature at vertex v&quot; could be defined as the dual Wilson loop D_v = exp(i sum of A around v in dual sense) = exp(i sum of θ_e at v) = exp(i * Gauss law at v) = 1.
+
+But that&#x27;s trivial. So we need to dress this or change definitions.
+
+Hmm. Let me think differently.
+
+In 2D, Gauss law at vertex v says: sum of E on edges at v = 0.
+
+In U(1) gauge theory with both electric and magnetic fields:
+
+E = electric field (dual to A): E = *F (in 2D, *F is 0-form)
+
+A = gauge field on edges
+
+F = dA = magnetic field on faces
+
+Gauss law: div E = 0 at each vertex
+
+Bianchi identity: dF = 0 (automatic since F = dA)
+
+For pure gauge theory (no matter): E = *dσ for some scalar σ (dual formulation). Then div E = 0 automatically.
+
+The &quot;curvature at vertex v&quot; in GR would correspond to... in Regge, it&#x27;s deficit angle. In U(1) gauge theory, is there a corresponding quantity?
+
+I think the correspondence is:
+
+GR curvature at vertex ↔ Regge deficit angle
+
+In U(1) gauge theory on the DUAL lattice, curvature at dual vertex (dual face) ↔ dual Wilson loop
+
+In PRIMAL U(1) gauge theory: dual Wilson loop around vertex v = exp(i * Gauss law) = 1
+
+So &quot;curvature at vertex&quot; is dual to &quot;magnetic field on face&quot; in the dual description. In the primal description, it&#x27;s the electric field on the boundary of the dual face (which is the set of edges at vertex v).
+
+Since Gauss law at v = 0 for pure gauge, curvature at v = 0.
+
+Hmm OK. So the pattern is clear.
+
+Let me now think: does the Z_N tetrahedron model give nontrivial &quot;dressing&quot;? The issue was whether there&#x27;s a canonical dressing in the U(1) framework.
+
+In U(1) gauge theory, dressing of a charged matter field at vertex v requires a Wilson line from v to another charged field or to infinity. This is standard.
+
+In tetrahedron (closed surface): a single charge at vertex v cannot be screened → physical states must have total charge = 0. So dressing is &quot;charge at v_1 + anticharge at v_2 + Wilson line from v_1 to v_2&quot;. Standard.
+
+For pure gauge theory: no dressing needed (Wilson loops are already gauge-invariant).
+
+So: the U(1) tetrahedron model has standard dressing structure. The &quot;dressage problem&quot; of the spin model doesn&#x27;t appear here because there&#x27;s proper gauge symmetry.
+
+But: the metric is still missing. U(1) gauge theory has no metric — just abstract phases. In GR, the metric is fundamental and determines the Levi-Civita connection. In U(1) gauge theory, the &quot;connection&quot; A_e is independent of any metric.
+
+So the correspondence is:
+
+Gauge connection A_e ↔ Levi-Civita connection (both are connections)
+
+Curvature F_f ↔ Riemann tensor (both are curvature)
+
+Gauss law ↔ Einstein constraint
+
+Matter charge ↔ matter stress-energy
+
+But: metric is missing. So we don&#x27;t have distance, we don&#x27;t have Levi-Civita as derived from metric, we don&#x27;t have dynamics from Einstein-Hilbert action.
+
+This is the limitation.
+
+OK let me structure the response.
+
+Actually, I realize there&#x27;s one more thing I should compute: what&#x27;s the &quot;dressed holonomy&quot; in U(1) gauge theory, explicitly?
+
+In the spin model, we had to project onto constraint surface, which broke unitarity.
+
+In U(1) gauge theory, Wilson loops are automatically gauge-invariant (no dressing needed), so unitarity is preserved.
+
+If we have a non-gauge-invariant operator (like e^{iθ_e} at one edge), we dress it: e^{iθ_e} → e^{iθ_e} · (Wilson line from e to ... reference). This is unitary and gauge-invariant.
+
+So dressing works, no unitarity breaking.
+
+But the issue is: the &quot;holonomy&quot; (Wilson loop) doesn&#x27;t correspond to &quot;deficit angle&quot; in a metric sense.
+
+Hmm. Let me think about a concrete computation.
+
+Actually the more natural thing: in U(1) gauge theory on tetrahedron, what is the &quot;dressed holonomy around vertex v&quot;?
+
+Since vertex v is surrounded by 3 faces, we can build a &quot;dressed vertex operator&quot; as product of Wilson loops around faces meeting at v:
+
+D_v = W_{f_1} · W_{f_2} · W_{f_3}
+
+where f_1, f_2, f_3 are the faces meeting at v.
+
+For vertex 1: faces 123, 124, 134. So D_1 = W_{123} W_{124} W_{134}.
+
+Using the primal expressions: W_{123} = e^{i(θ_{12}+θ_{23}-θ_{13})}, etc.
+
+Sum of exponents: φ_{123} + φ_{124} + φ_{134} = (θ_{12}+θ_{23}-θ_{13}) + (θ_{12}+θ_{24}-θ_{14}) + (θ_{13}+θ_{34}-θ_{14}) = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Using Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0 → θ_{14} = -θ_{12} - θ_{13}
+
+So: 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2(-θ_{12} - θ_{13}) = 4θ_{12} + 2θ_{13} + θ_{23} + θ_{24} + θ_{34}
+
+Not obviously simple. Let me try using all Gauss laws.
+
+Gauss at 1: θ_{12} + θ_{13} + θ_{14} = 0
+Gauss at 2: -θ_{12} + θ_{23} + θ_{24} = 0 → θ_{23} + θ_{24} = θ_{12}
+Gauss at 3: -θ_{13} - θ_{23} + θ_{34} = 0 → θ_{34} = θ_{13} + θ_{23}
+Gauss at 4: -θ_{14} - θ_{24} - θ_{34} = 0 → redundant
+
+Sum: φ_{123} + φ_{124} + φ_{134} = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Using θ_{23} + θ_{24} = θ_{12}: = 2θ_{12} + θ_{12} + θ_{34} - 2θ_{14} = 3θ_{12} + θ_{34} - 2θ_{14}
+
+Using θ_{34} = θ_{13} + θ_{23}: = 3θ_{12} + θ_{13} + θ_{23} - 2θ_{14}
+
+Using θ_{14} = -θ_{12} - θ_{13}: = 3θ_{12} + θ_{13} + θ_{23} + 2θ_{12} + 2θ_{13} = 5θ_{12} + 3θ_{13} + θ_{23}
+
+Hmm, this is a specific combination of edge phases. It&#x27;s gauge-invariant (since it&#x27;s a product of Wilson loops).
+
+But it&#x27;s not zero, and it&#x27;s not obviously a &quot;deficit angle.&quot;
+
+Hmm, but wait: I want the &quot;sum of face phases around v with signs&quot; that corresponds to &quot;sum of face angles at v&quot;. Let me try a different combination:
+
+At vertex 1: sum of &quot;face angles at v_1&quot; in Regge calculus = 3 × 60° = 180° = π (for regular tetrahedron).
+
+In U(1) gauge theory, &quot;face angle at v&quot; = ??? There&#x27;s no natural definition.
+
+So we&#x27;re stuck: no natural &quot;face angle&quot; in U(1) gauge theory.
+
+OK so conclusion:
+
+U(1) tetrahedron model: physical Hilbert space 3-dim for Z_N (or infinite for U(1)), 8 states for Z_2. Clean.
+
+Wilson loops: 4 faces, 3 independent. Standard gauge-invariant operators.
+
+Vertex curvature: dual to Wilson loop around dual face = Gauss law at v = 0 for pure gauge. To get nontrivial curvature at v, need charge at v (matter).
+
+Dressage: works cleanly (Wilson lines). No unitarity breaking.
+
+Missing: metric (distance), dynamics (Einstein-Hilbert action analog).
+
+Deep parallel to GR: Gauss law at v = 0 ↔ Einstein constraint R_v = 0 in vacuum. With matter: Gauss law = q_v ↔ Einstein equation R_v = 8πG T_v.
+
+But this is a KINEMATIC parallel, not a DERIVATION of GR from U(1).
+
+Now what would be a good next step?
+
+Options:
+(a) Add matter to tetrahedron model: charge q_v at each vertex, Gauss law = q_v, &quot;vertex deficit angle&quot; = q_v. Compute the spectrum of &quot;deficit angles&quot; and compare to Regge.
+
+(b) Add dynamics: Kogut-Susskind Hamiltonian, study quantum states with &quot;curvature&quot;.
+
+(c) Try to derive metric from U(1) gauge field: but this is the &quot;distance problem&quot; we&#x27;ve been stuck on.
+
+(d) Compare to real U(1) gauge theory in physics (electromagnetism): what&#x27;s the &quot;metric&quot; there? In EM, the metric is a background (Minkowski). So &quot;U(1) gauge theory doesn&#x27;t determine metric&quot; — consistent with the fact that in physics, EM lives on a fixed background.
+
+Actually (d) is interesting: in real physics, U(1) gauge theory (electromagnetism) does NOT determine the metric. The metric is independent. So trying to derive metric from U(1) gauge field is like trying to derive gravity from electromagnetism — which is why Kaluza-Klein and string theory need extra dimensions.
+
+So the U(1) tetrahedron model faces the SAME fundamental problem as any gauge theory: it doesn&#x27;t determine the metric.
+
+This is actually a deep observation for the research program: the &quot;curvature → metric&quot; step is not naturally realized in standard gauge theories. Something more is needed — e.g., the gauge field must be a connection on the frame bundle (like in GR), or it must be related to the metric via a fundamental relation (like in Einstein-Cartan or Palatini formulation).
+
+Hmm. That&#x27;s a research direction: use Palatini / Einstein-Cartan formulation, where connection and metric are independent, and the field equations relate them.
+
+For tetrahedron: could use &quot;teleparallel gravity&quot; formulation, where curvature = torsion, and connection = frame field. But this is a huge detour.
+
+Let me just present the U(1) tetrahedron results and then discuss what it reveals.
+
+Actually, another thought: maybe I should reconsider what &quot;vertex deficit angle&quot; means in the U(1) context.
+
+In 2D Regge calculus:
+
+Deficit angle at v: δ_v = 2π - sum of face angles at v
+
+This is INTRINSIC curvature at v (scalar curvature density concentrated at v)
+
+In 2D U(1) gauge theory:
+
+The gauge field A is a connection on the U(1) bundle
+
+Curvature F = dA is the field strength (also called &quot;curvature&quot;)
+
+At face f: F_f = sum of A around face f
+
+Wilson loop W_f = exp(iF_f)
+
+So &quot;curvature&quot; in U(1) gauge theory lives on FACES, not vertices.
+
+Compare: Regge deficit angle lives on VERTICES.
+
+So the natural correspondence is: U(1) curvature F_f ↔ Regge deficit angle δ_v with f ↔ v via duality (face ↔ dual vertex).
+
+In dual 2D Regge calculus (dual triangulation):
+
+Faces of primal = vertices of dual
+
+Deficit angles at dual vertices = curvature of dual
+
+These correspond to primal face areas
+
+Hmm, so the correspondence is actually:
+
+Primal U(1) curvature F_f on face f ↔ Dual 2D Regge deficit angle at dual vertex = dual face f
+
+Where &quot;dual face f&quot; is the dual vertex corresponding to primal face f. Hmm, this is getting confusing.
+
+Let me try: in 2D, if the primal is a triangulation, dual is another triangulation (typically hexagons, but conceptually similar). Curvature in primal = F_f on primal face; curvature in dual = deficit angle at dual vertex.
+
+Since primal face f ↔ dual vertex f: F_f and δ_{f} correspond.
+
+So: curvature in U(1) gauge theory on primal ↔ deficit angle in Regge calculus on dual.
+
+If the tetrahedron is self-dual (it&#x27;s not, but topologically similar), then F_f ↔ δ_{f}, i.e., the &quot;curvature at face f&quot; is the &quot;deficit angle at vertex f.&quot;
+
+For tetrahedron: 4 faces, 4 vertices. If we identify face f with opposite vertex v (for tetrahedron, each face is opposite a unique vertex), then:
+
+F_{123} ↔ deficit angle at vertex 4
+
+F_{124} ↔ deficit angle at vertex 3
+
+F_{134} ↔ deficit angle at vertex 2
+
+F_{234} ↔ deficit angle at vertex 1
+
+With F_{123} + F_{124} + F_{134} + F_{234} = 0 (boundary relation), sum of δ_v = 0? No, sum of δ_v = 4π (Gauss-Bonnet).
+
+So the correspondence is not direct. Let me try: δ_v = 2π - (sum of face angles at v)... in U(1), face angles at v are not defined.
+
+Alternatively: δ_v = π - F_{opposite face}? For regular tetrahedron, F_{123} = 0 (no flux), δ_4 = π. So δ_4 = π - F_{123}? Then sum of δ = 4π - sum of F = 4π - 0 = 4π ✓. But if F ≠ 0, then sum of δ ≠ 4π.
+
+Hmm, so this doesn&#x27;t match either.
+
+I think the honest conclusion is: the U(1) tetrahedron model is a valid lattice gauge theory, but it does not directly correspond to Regge calculus. The &quot;curvature at vertex&quot; analog is trivial (zero for pure gauge), and the &quot;curvature at face&quot; analog has no natural metric interpretation.
+
+The parallels are at the level of:
+
+Gauss law at vertex ↔ Einstein constraint (kinematic)
+
+Wilson loop (gauge-invariant observable) ↔ holonomy (Regge)
+
+Gauge algebra structure
+
+But no derivation of metric from gauge field, and no derivation of dynamics.
+
+Let me now just write the response clearly. I&#x27;ll do:
+
+Concrete calculation for Z_2 tetrahedron (easiest to see).
+
+General Z_N / U(1).
+
+What the parallel to GR gives.
+
+What&#x27;s missing (metric, dynamics).
+
+Next steps.
+
+Actually let me also think: could we ADD metric-like structure? E.g., assign each edge a length L_e, and relate to U(1) phase via something? But this is arbitrary, same as before.
+
+Or: could we use &quot;dual&quot; of U(1) gauge theory = &quot;magnetic&quot; scalar field on faces. Then the metric might come from the gradient of the scalar. Hmm.
+
+Actually: in 2D, U(1) gauge theory is dual to a free scalar field. The scalar lives on dual vertices = primal faces. If we say &quot;scalar field on faces&quot; → &quot;coordinates of dual vertices&quot;, then the dual triangulation has a natural &quot;coordinate&quot; from the scalar. But this is a stretch.
+
+Hmm. Let me think about what&#x27;s the most honest and helpful thing to present.
+
+I think:
+
+Compute Z_2 tetrahedron: 8 states, Wilson loops, etc.
+
+Show &quot;vertex curvature&quot; = 0 (pure gauge) or = charge (with matter).
+
+Discuss parallels to GR.
+
+Identify the missing pieces: metric, dynamics.
+
+Suggest next: add matter (charges) and compute &quot;deficit angles&quot; as charges. Or add Kogut-Susskind Hamiltonian.
+
+Let me also try to compute something nontrivial for the Z_2 case with matter. Actually, let me see if I can do a clean computation.
+
+For Z_2 gauge theory on tetrahedron with a Z_2 charge at each vertex:
+
+Charge at vertex v: n_v ∈ {0, 1} (Z_2 valued)
+
+Gauss law: (product of outgoing phases) × e^{iπ n_v} = 1, i.e., sum of phases + π n_v = 0 (mod 2π)
+
+In Z_2: product of edge phases (outgoing from v) × (-1)^{n_v} = 1
+
+Hmm, Z_2 gauge field: e^{iθ_e} ∈ {±1}. Z_2 charge: q_v ∈ {±1}.
+
+Gauss law: (product of edge phases at v) × q_v = 1
+
+For total charge: sum of all q_v = 1 (on closed surface, total charge must be zero). So configurations with total charge ≠ 0 are not allowed.
+
+For tetrahedron: 4 vertices with charges, sum = 0 (in Z_2 = product = 1). So q_1 q_2 q_3 q_4 = 1. 3 independent charges.
+
+For each charge assignment (8 possible), there&#x27;s a gauge sector.
+
+Physical Hilbert space dimension: N^6 / N^3 (gauge) × (charge sector)... wait, charges are external parameters, not summed over.
+
+With fixed charges q_v, physical Hilbert space dimension: N^6 / N^3 = N^3 (same as pure gauge). But the &quot;deficit angle&quot; (dual Wilson loop) at v = q_v (nontrivial, since we set q_v).
+
+So: deficit angle at v = q_v (or π if q_v = -1, 0 if q_v = +1, for Z_2).
+
+Hmm, wait: dual Wilson loop at v = product of edge phases at v = (gauge constraint) × q_v = 1 × q_v = q_v.
+
+Actually: Gauss law says (product of edge phases at v) × q_v = 1. Wait, I need to be careful with sign convention.
+
+Standard Z_2 Gauss law: (product of σ_z at v) = q_v. If we set q_v = 1 for no charge, q_v = -1 for charge.
+
+Then: dual Wilson loop at v = product of σ_z at v = q_v.
+
+For pure gauge: q_v = 1, dual Wilson loop = 1 (trivial).
+For charge at v: q_v = -1, dual Wilson loop = -1 (nontrivial).
+
+So &quot;vertex deficit angle&quot; = &quot;charge at v&quot; in this model. This IS nontrivial when matter is added.
+
+But: this is just the gauge constraint, not a &quot;geometric&quot; deficit angle. The &quot;deficit angle&quot; is a re-interpretation, not a derivation from geometry.
+
+For the Regge comparison: δ_v = π for regular tetrahedron. In Z_2 language: δ_v = π corresponds to Wilson loop = -1. If we set q_v = -1, we get &quot;deficit angle = π&quot; — matches regular tetrahedron!
+
+So: Z_2 gauge theory with charge at each vertex (q_v = -1 for all v) gives dual Wilson loop = -1 at each vertex, corresponding to δ_v = π (regular tetrahedron).
+
+Sum: 4 × π = 4π ✓ (Gauss-Bonnet).
+
+Nice! This works as a &quot;Regge&quot; analogy.
+
+But: this is a pure kinematic assignment. We set q_v = -1 by hand. Nothing derives it from dynamics. And &quot;deficit angle&quot; is just a relabeling of the charge.
+
+Let me compute more concretely.
+
+For Z_2 tetrahedron with q_v = -1 at all 4 vertices:
+
+Gauss law at each v: (product of σ_z at v) = -1
+
+Total charge: 4 × (-1) = +1, so sum = 0 mod 2 ✓ (allowed)
+
+Physical Hilbert space: N^6 / N^3 = 8 states
+
+These 8 states: labeled by face Wilson loops W_f ∈ {±1}, with constraint (product of 4 W) = 1 (to be verified)
+
+Actually the constraint on Wilson loops might involve the charges. Let me check.
+
+Boundary relation: W_{123} W_{124} W_{134} W_{234} = (product of all face loops) — earlier we showed this = 1 (with proper orientation).
+
+But if charges are inserted, does this change?
+
+Hmm, the boundary relation is a purely kinematic identity of Wilson loops (from the fact that ∂² = 0 on chain complex). It doesn&#x27;t change with charges.
+
+So: 4 Wilson loops with product = 1 → 3 independent → 8 states. ✓
+
+For each state (choice of 3 independent Wilson loops), the 4th is determined.
+
+Now: does this match Regge with δ_v = π? In Regge, δ_v = π for all 4 vertices (regular tetrahedron). But we have 3 independent Wilson loops = 3 independent &quot;deficit angles&quot;. So there&#x27;s a 1-to-1 match if we identify W_f ↔ δ_{f*} (dual).
+
+For regular tetrahedron: W_f = -1 for all faces (if we interpret δ_{f*} = π as W_f = e^{iπ} = -1). Then 4 × (-1) = +1 = product constraint ✓.
+
+So: regular tetrahedron ↔ all Wilson loops = -1 state in Z_2 gauge theory. And this is 1 of the 8 states. ✓
+
+The other 7 states correspond to other geometries (with non-regular tetrahedron).
+
+Now: which geometry corresponds to which state?
+
+W_f = (+,+,+,+): &quot;flat tetrahedron&quot; — but we can&#x27;t have flat tetrahedron in 3D! Wait, tetrahedron on sphere topologically must have sum δ_v = 4π. If all W_f = +1, then δ_{f*} = 0 for all f, so sum δ = 0 ≠ 4π. Contradiction?
+
+Hmm, but the sum rule is different for primal vs dual. Let me check.
+
+Actually: for tetrahedron, &quot;sum of deficit angles at vertices = 4π&quot; is for the primal. In dual, &quot;sum of curvature at dual vertices&quot; = 4π too (same manifold).
+
+But we&#x27;re not computing &quot;curvature at dual vertices&quot; — we&#x27;re computing Wilson loops around faces. Which is curvature on face f (primal) = curvature at dual vertex f*.
+
+So sum of Wilson loop &quot;curvatures&quot; = sum of (dual curvature) = 4π.
+
+But Wilson loops are just phases (Wilson loops = exp(i∮A)), and the &quot;sum&quot; of them isn&#x27;t necessarily 4π.
+
+Wait, in Z_2, each Wilson loop is ±1. The &quot;sum&quot; isn&#x27;t π times something.
+
+I think the correspondence &quot;sum of deficit angles = 4π&quot; doesn&#x27;t translate directly to &quot;sum of Wilson loop phases = 4π&quot; because the correspondence is only at the level of &quot;kinematics&quot;: Wilson loop is gauge-invariant observable, deficit angle is geometric quantity. Different objects.
+
+OK let me just present this carefully:
+
+Z_2 tetrahedron: 8 states, 4 Wilson loops with product = 1 constraint.
+
+&quot;Vertex deficit angle&quot; analog = dual Wilson loop = Gauss law at v = charge at v. For pure gauge, trivially 0.
+
+With charge q_v = -1 at each vertex: dual Wilson loop = -1 = &quot;δ_v = π&quot; (regular tetrahedron analogy).
+
+But this is a KINEMATIC assignment, not derived from dynamics.
+
+Missing: metric, dynamics.
+
+Now: could we ADD dynamics (Kogut-Susskind Hamiltonian) and see if the state with q_v = -1 is preferred?
+
+Kogut-Susskind Hamiltonian for Z_2:
+H = -J sum_f (product of σ_z around face f) - h sum_e σ_x(e)
+
+Ground state: superposition of configurations, not just Wilson loop eigenstates.
+
+Hmm, so adding dynamics gives different physics. The ground state would be some superposition.
+
+But the ground state won&#x27;t have definite &quot;deficit angles&quot; — it&#x27;s a superposition.
+
+So even with dynamics, we don&#x27;t get definite &quot;geometries.&quot;
+
+Unless we add a &quot;classical limit&quot; or some selection rule.
+
+OK, I think the presentation should be:
+
+Concrete Z_2 calculation.
+
+What parallels to Regge / GR exist (kinematic).
+
+What&#x27;s missing (metric, dynamics, derivation).
+
+Next steps: add matter (charge), compute &quot;deficit angle&quot; spectrum.
+
+Let me also try to see if there&#x27;s something more interesting:
+
+In Z_2 gauge theory, the &quot;electric&quot; and &quot;magnetic&quot; sectors:
+
+Electric: σ_x(e) operators
+
+Magnetic: σ_z(e) around faces (Wilson loops)
+
+Commutation: [σ_x(e), W_f] = ±... nontrivial if e ∈ ∂f.
+
+This is the standard Z_2 lattice gauge theory structure.
+
+For tetrahedron: 6 edges, 4 faces. Each edge belongs to 2 faces, each face has 3 edges.
+
+Electric operators: 6 σ_x(e). Magnetic: 4 W_f. But Gauss law: 4 constraints (3 independent), so 3 independent &quot;electric&quot; operators remain at vertices... hmm no.
+
+Let me reconsider. In Z_2 gauge theory, Gauss law at v says: product of σ_z(e) at v = q_v (charge).
+
+If q_v = 1 (no charge), then product of σ_z(e) at v = 1. This is a constraint on the magnetic sector.
+
+Wait, actually in Z_2 gauge theory, Gauss law involves σ_z: G_v = ∏_{e∋v} σ_z(e). Constraint: G_v |ψ⟩ = q_v |ψ⟩.
+
+So Gauss law constrains the magnetic sector (σ_z eigenstates).
+
+For pure gauge (q_v = 1): G_v |ψ⟩ = |ψ⟩ for all v. This restricts the magnetic configurations.
+
+Physical states: superpositions of σ_z eigenstates satisfying G_v = 1.
+
+Dimension: 2^6 / 2^3 = 8. ✓ (3 independent Gauss laws)
+
+Energy eigenstates: Kogut-Susskind H = -J sum_f (∏_{e∈∂f} σ_z(e)) - h sum_e σ_x(e).
+
+Ground state: depends on J/h.
+
+For strong coupling (J &gt;&gt; h): magnetic eigenstates are favored, ground state is a magnetic eigenstate (no flux). Wilson loops W_f = +1.
+
+For weak coupling (J &lt;&lt; h): electric eigenstates favored, ground state is a superposition of many magnetic configs.
+
+In neither case is &quot;regular tetrahedron&quot; (W_f = -1 all f) the ground state.
+
+So dynamics doesn&#x27;t select &quot;regular tetrahedron&quot; in this model.
+
+OK.
+
+Let me also think: could we add a &quot;metric&quot; from some additional structure?
+
+In Regge calculus, edge lengths are the metric data. In Z_2 gauge theory, edges have &quot;phase&quot; σ_z = ±1, no length.
+
+Hmm. Unless we add a scalar field on edges to represent length. But then it&#x27;s a new field, not from gauge theory.
+
+OK, final structure:
+
+Let me also mention: in 2+1D U(1) gauge theory (i.e., 3D spacetime with 2 spatial dimensions), there&#x27;s a possibility of relating to 2+1D gravity via Chern-Simons. But this is a specific case, and it&#x27;s topological, not Regge.
+
+Actually: in 2+1D, Einstein-Hilbert gravity IS a Chern-Simons theory (with gauge group ISO(2,1) or SO(2,1) × SO(2,1)). The &quot;connection&quot; is the spin connection + frame field.
+
+In 2+1D pure gauge theory with group ISO(2,1): this IS 2+1D gravity. So &quot;U(1) gauge theory on tetrahedron&quot; could be seen as a 2+1D spacetime toy model where the 2D spatial slice is the tetrahedron and time is another direction.
+
+But ISO(2,1) ≠ U(1). The &quot;gauge group&quot; for gravity is much richer.
+
+So: if we want to see gravity emerge from lattice gauge theory, we need non-abelian gauge group (ISO(2,1) for 2+1D). U(1) is too simple.
+
+For 2+1D gravity: Pontryagin action ∫ Tr(F ∧ F) with F = dA + A², A = connection for ISO(2,1).
+
+For tetrahedron discretization: this would be &quot;ISO(2,1) gauge theory on tetrahedron&quot; — each edge has a group element g_e ∈ ISO(2,1) (rotation + translation).
+
+Then: holonomy around face = product of g_e&#x27;s = curvature + torsion.
+
+For 2+1D gravity: &quot;curvature&quot; = deficit angle at vertex (in 2D spatial slice). &quot;Torsion&quot; = ...
+
+This is the proper direction: replace U(1) by ISO(2,1) and get 2+1D gravity.
+
+For our model: this is a big step but conceptually clear.
+
+Hmm, but the user asked to proceed with the U(1) tetrahedron. Let me first do that, then point toward ISO(2,1).
+
+OK let me structure my response:
+
+1. Setup: Z_2 gauge theory on tetrahedron
+6 edges with Z_2 (σ_z = ±1)
+
+4 faces, each with Wilson loop W_f
+
+4 vertices with Gauss law G_v
+
+2. Physical Hilbert space
+Before constraint: 2^6 = 64
+
+3 independent Gauss laws
+
+Physical: 2^3 = 8
+
+3. Wilson loop algebra
+4 W_f with product = 1 (boundary)
+
+3 independent
+
+Eigenvalues ±1
+
+4. &quot;Vertex deficit angle&quot;
+Dual Wilson loop at v = product of σ_z at v = G_v = q_v
+
+Pure gauge: q_v = 1 (trivial)
+
+Charge q_v = -1: &quot;δ_v = π&quot; (analog to regular tetrahedron)
+
+5. Comparison to Regge
+Regge tetrahedron: 4 vertices, 4 δ_v with sum = 4π, 3 independent
+
+Z_2 tetrahedron: 4 faces, 4 W_f with product = 1, 3 independent
+
+Match via duality face ↔ vertex
+
+6. What&#x27;s missing
+No metric (edge lengths)
+
+No dynamics (Kogut-Susskind doesn&#x27;t select regular tetrahedron)
+
+No derivation of GR from gauge theory (needs non-abelian gauge group ISO(2,1))
+
+7. Next step: ISO(2,1) gauge theory for 2+1D gravity
+Replace U(1) with ISO(2,1) (Poincaré group in 2+1D)
+
+Edge holonomy = rotation + translation
+
+Curvature around face ↔ deficit angle
+
+Torsion ↔ ...
+
+Let me write this out now.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

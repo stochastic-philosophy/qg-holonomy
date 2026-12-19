@@ -1,0 +1,3089 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>034 — j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="033.html">&larr; Edellinen</a> &middot; <a href="035.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">034</span> j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään ehdottamasi Q7b30′.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-kuka-on-missa-simplikaatiossa">1. Kuka on missä simplikaatiossa</a></li>
+<li><a href="#2-j2-eksakti-todistus">2. j=2: eksakti todistus</a></li>
+<li><a href="#3-j1-ei-flat">3. j=1: ei flat</a></li>
+<li><a href="#4-miksi-j1-ei-ole-flat-pomppu-syklissa">4. Miksi j=1 ei ole flat: "pomppu" syklissä</a></li>
+<li><a href="#5-mita-tama-tarkoittaa">5. Mitä tämä tarkoittaa</a></li>
+<li><a href="#6-uudet-avoimet-kysymykset">6. Uudet avoimet kysymykset</a></li>
+<li><a href="#7-seuraava-askel">7. Seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein Q7b30′-laskun. Se pakotti <strong>korjaamaan aiemman Q7b30-väitteeni</strong>: en ollut laskenut j=1:tä oikein (laskin 3 simplikaatiota, mutta j=1:llä on 5). Tarkka tulos:</p>
+<ul>
+<li><strong>j=2 on eksaktisti flat</strong> (todistettu algebrallisesti)</li>
+<li><strong>j=1 ei ole flat</strong> valinnalla (a_j,b_j)=(j³,j³): δ ≈ −0.65°</li>
+<li><strong>j=3,4,5 vaativat vielä laskun</strong> — mutta rakenne on eri (4 tai 3 simplikaatiota)</li>
+</ul>
+<hr />
+<h2 id="1-kuka-on-missa-simplikaatiossa">1. Kuka on missä simplikaatiossa</h2>
+<p>T=(e₁,e₂,P_j). Simplikaatiot, jotka sisältävät T:n:</p>
+<table>
+<thead>
+<tr>
+<th>j</th>
+<th>sivut</th>
+<th>B1-korjaukset</th>
+<th>yhteensä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>S₁, S₅</td>
+<td>B1_1, B1_2, B1_3</td>
+<td><strong>5</strong></td>
+</tr>
+<tr>
+<td>2</td>
+<td>S₁, S₂</td>
+<td>B1_1</td>
+<td><strong>3</strong></td>
+</tr>
+<tr>
+<td>3</td>
+<td>S₂, S₃</td>
+<td>B1_1, B1_2</td>
+<td>4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>S₃, S₄</td>
+<td>B1_2, B1_3</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>S₄, S₅</td>
+<td>B1_3</td>
+<td><strong>3</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Epäsymmetria on aito: P₁ on kolmessa korjauksessa, P₂ ja P₅ vain yhdessä.</p>
+<h2 id="2-j2-eksakti-todistus">2. j=2: eksakti todistus</h2>
+<p>T=(e₁,e₂,P₂), P₂=(8,8,0,1). Normaali-2-taso: n₁=(0,0,1,0), n₂=(1,1,0,−15)/√227.</p>
+<p>Kolme simplikaatiota: S₁ (muut {0,P₁}), S₂ (muut {0,P₃}), B1_1 (muut {P₁,P₃}).</p>
+<p>Dihedral-kulmien kosinit:</p>
+<p>[
+\cos\theta_1=-\frac{1}{2\sqrt{57}},\qquad
+\cos\theta_2=-\frac{53}{2\sqrt{759}},\qquad
+\cos\theta_3=-\frac{29}{2\sqrt{4807}}.
+]</p>
+<p>Lasketaan (\cos(\theta_1+\theta_2)) ja (\sin(\theta_1+\theta_2)). Käyttäen (\sqrt{57\cdot759}=3\sqrt{4807}):</p>
+<p>[
+\cos(\theta_1+\theta_2)=-\frac{29}{2\sqrt{4807}}=\cos\theta_3,
+]
+[
+\sin(\theta_1+\theta_2)=-\frac{9\sqrt{227}}{2\sqrt{4807}}=-\sin\theta_3.
+]</p>
+<p>Siis (\theta_1+\theta_2=-\theta_3\pmod{2\pi}). Koska kaikki (\theta_i\in(0,\pi)), on pakko olla</p>
+<p>[
+\boxed{\;\theta_1+\theta_2+\theta_3=2\pi\;}
+]</p>
+<p><strong>eksaktisti.</strong> Siis (\delta_T=0).</p>
+<p><strong>Tämä on aito algebrallinen identiteetti</strong>, ei likiarvo. Se johtuu siitä, että kolmen "muun kärjen" parien (0,P₁), (0,P₃), (P₁,P₃) muodostama sykli sulkeutuu tarkalleen.</p>
+<h2 id="3-j1-ei-flat">3. j=1: ei flat</h2>
+<p>T=(e₁,e₂,P₁), P₁=(1,1,1,0). Normaali-2-taso: n₁=(1,1,−1,0)/√3, n₂=(0,0,0,1).</p>
+<p>Viisi simplikaatiota:</p>
+<table>
+<thead>
+<tr>
+<th>simplikaatio</th>
+<th>muut kärjet</th>
+<th>(\theta)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S₅</td>
+<td>0, P₅</td>
+<td>≈179.649°</td>
+</tr>
+<tr>
+<td>S₁</td>
+<td>0, P₂</td>
+<td>≈173.415°</td>
+</tr>
+<tr>
+<td>B1_1</td>
+<td>P₂, P₃</td>
+<td>≈6.585°</td>
+</tr>
+<tr>
+<td>B1_2</td>
+<td>P₃, P₄</td>
+<td>≈0.674°</td>
+</tr>
+<tr>
+<td>B1_3</td>
+<td>P₄, P₅</td>
+<td>≈0.328°</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Eksakti havainto:</strong> (\theta(S_1)+\theta(B1_1)=180°) tarkalleen, koska
+[
+\cos\theta(S_1)=-\frac{5\sqrt3}{2\sqrt{19}}=-\cos\theta(B1_1),
+]
+ja (\cos\theta(B1_1)=\frac{15}{2\sqrt{57}}).</p>
+<p>Muut kolme: (\theta(S_5)+\theta(B1_2)+\theta(B1_3)\approx180.651°).</p>
+<p>Summa:</p>
+<p>[
+\sum\theta\approx360.651°,\qquad
+\boxed{\;\delta_T\approx-0.651°\approx-0.0114\ \text{rad}\;}
+]</p>
+<p><strong>Ei flat.</strong> Pieni mutta aito negatiivinen deficit.</p>
+<h2 id="4-miksi-j1-ei-ole-flat-pomppu-syklissa">4. Miksi j=1 ei ole flat: "pomppu" syklissä</h2>
+<p>Projisoidaan kunkin muun kärjen suunta normaali-2-tasoon (kulma n₁:stä):</p>
+<table>
+<thead>
+<tr>
+<th>kärki</th>
+<th>kulma</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>180°</td>
+</tr>
+<tr>
+<td>P₂</td>
+<td>6.6°</td>
+</tr>
+<tr>
+<td>P₃</td>
+<td>0°</td>
+</tr>
+<tr>
+<td>P₄</td>
+<td>−0.67°</td>
+</tr>
+<tr>
+<td>P₅</td>
+<td>−0.35°</td>
+</tr>
+</tbody>
+</table>
+<p>Sykli T:n ympäri: 0 → P₂ → P₃ → P₄ → P₅ → 0. Kulmat pienenevät 180° → 6.6° → 0° → −0.67°, mutta <strong>P₄:stä P₅:een kulma kasvaa</strong> (−0.67° → −0.35°). Tämä "pomppu" tarkoittaa, että sykli ei kierry tasaisesti ympäri.</p>
+<p>Seuraus: absoluuttisten dihedral-kulmien summa ylittää 2π:en. Ero on (2\times0.32°\approx0.64°) — täsmälleen havaittu (\delta_T).</p>
+<p><strong>j=2:ssa tätä pomppua ei ole:</strong> kulmat ovat −90° (0), +3.8° (P₁), +105.8° (P₃), ja sykli kiertää tasaisesti ympäri. Siksi summa on eksaktisti 2π.</p>
+<h2 id="5-mita-tama-tarkoittaa">5. Mitä tämä tarkoittaa</h2>
+<p><strong>(a) Aiempi Q7b30-väite "5 flat" oli väärä.</strong> Se perustui siihen, että laskin j=1:n 3 simplikaatiolla (oikea määrä on 5) ja sain sattumalta lähellä nollaa olevan tuloksen. Tarkka lasku antaa −0.65°.</p>
+<p><strong>(b) j=2 on eksaktisti flat</strong> — ja tämä on aito algebrallinen identiteetti, ei sattumaa. Se johtuu siitä, että kolmen muun kärjen sykli sulkeutuu tarkalleen.</p>
+<p><strong>(c) Flatness riippuu kombinatorisesta ympäristöstä, ei pelkästä geometriasta.</strong> j=2:lla on 3 simplikaatiota, joiden muut kärjet muodostavat suljetun kolmion. j=1:llä on 5 simplikaatiota, joiden muut kärjet muodostavat viisikulmion, jossa on "pomppu". Tämä on sama rakenne kuin aiemmin: <strong>paikallinen flatness vaatii oikean kombinatorisen ympäristön.</strong></p>
+<p><strong>(d) Valinta (a_j,b_j)=(j³,j³) ei ole optimaalinen flatnessille.</strong> Se teki 9 korjausta ei-degeneroituneiksi (Q7b24′), mutta se ei tee j=1:stä flatia. Eri valinta voisi tehdä j=1:stä flatin — mutta sitten j=2 ei välttämättä ole flat.</p>
+<h2 id="6-uudet-avoimet-kysymykset">6. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b30‴′) Onko j=1 flat jollakin toisella (a_j,b_j)-valinnalla?</strong><br />
+Flatness-ehto j=1:lle on 1 epälineaarinen yhtälö 10 muuttujassa (a_j,b_j). Generisesti ratkaisuja on 9-ulotteinen perhe. Konkreettinen: etsi (a_j,b_j), joilla sekä j=1 että j=2 ovat flatteja — tämä olisi 2 yhtälöä 10 muuttujassa, joten ratkaisuja pitäisi löytyä.</p>
+<p><strong>(Q7b30⁗) Ovatko j=3,4,5 flatteja valinnalla (j³,j³)?</strong><br />
+j=5:llä on 3 simplikaatiota (kuten j=2) — todennäköisesti flat, mutta vaatii laskun. j=3,4:llä on 4 simplikaatiota — eri rakenne.</p>
+<p><strong>(Q7b30⁵′) Onko olemassa valintaa, jossa kaikki 5 (e₁,e₂,P_j) ovat flatteja?</strong><br />
+Tämä olisi 5 yhtälöä 10 muuttujassa — pitäisi olla ratkaisuja. Mutta myös muut 35 kolmiota pitäisi saada flatiksi, mikä on paljon enemmän yhtälöitä. Brewin–Gentlen globaali flatness-ongelma.</p>
+<p><strong>(Q7b30⁶′) Miksi j=2:n sykli sulkeutuu eksaktisti?</strong><br />
+Onko tämä sattumaa valinnalla (j³,j³), vai onko olemassa rakenteellinen syy (esim. P₂:n erityisasema suhteessa P₁:een ja P₃:een)? Jos rakenteellinen, se voisi yleistää.</p>
+<h2 id="7-seuraava-askel">7. Seuraava askel</h2>
+<p>Suosittelen <strong>(Q7b30⁗)</strong>: laske j=3,4,5. Se on konkreettinen ja se antaa täydellisen kuvan siitä, mitkä (e₁,e₂,P_j)-kolmiot ovat flatteja valinnalla (j³,j³). Jos j=5 on flat (kuten j=2), meillä on kaksi eksaktisti flattea kolmiota t:n lisäksi — ja rakenne alkaa hahmottua: <strong>3 simplikaation tapaukset (j=2, j=5) ovat flatteja, 4–5 simplikaation tapaukset eivät.</strong></p>
+<p>Vaihtoehtoisesti (Q7b30‴′) on kiinnostava, jos haluaa ymmärtää flatness-ehtojen ratkaisuperheen — mutta se vaatii numeerisen optimoinnin (Colab).</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (116.8 kt)</summary><div class="thinking-body">The user wants me to do Q7b30′: verify exactly whether (e₁, e₂, P_j) is flat for all j.
+
+Let me think carefully about this. We have the (2,3)-book with 5 pages sharing triangle t = (0, e₁, e₂), plus 9 corrections. The correction simplices are:
+
+(0,e₁,P₁,P₂,P₃), (0,e₁,P₁,P₃,P₄), (0,e₁,P₁,P₄,P₅) — type A1
+
+(0,e₂,P₁,P₂,P₃), (0,e₂,P₁,P₃,P₄), (0,e₂,P₁,P₄,P₅) — type A2
+
+(e₁,e₂,P₁,P₂,P₃), (e₁,e₂,P₁,P₃,P₄), (e₁,e₂,P₁,P₄,P₅) — type B1
+
+Now we want to check flatness of T = (e₁, e₂, P_j) for each j = 1..5.
+
+First, which 4-simplices contain T = (e₁, e₂, P_j)?
+
+For T = (e₁, e₂, P_j):
+
+The book&#x27;s pages S_i = t ∪ {P_i, P_{i+1}}. Each page S_i contains:
+
+t = (0, e₁, e₂)
+
+(0, e₁, P_i), (0, e₁, P_{i+1}), (0, e₂, P_i), (0, e₂, P_{i+1})
+
+(e₁, e₂, P_i), (e₁, e₂, P_{i+1})
+
+(0, P_i, P_{i+1}), (e₁, P_i, P_{i+1}), (e₂, P_i, P_{i+1})
+
+etc.
+
+So (e₁, e₂, P_j) appears in pages S_{j-1} and S_j (both of which contain P_j).
+
+Wait, let me think about which pages contain P_j. Pages are S_i = {0, e₁, e₂, P_i, P_{i+1}} for i=1,2,3,4 and S_5 = {0, e₁, e₂, P_5, P_1} (cyclic). So P_j is in S_{j-1} and S_j (indices cyclic, so P_1 in S_5 and S_1).
+
+So (e₁, e₂, P_j) appears in S_{j-1} and S_j (2 pages).
+
+Also, does it appear in the corrections? The corrections are:
+
+(0,e₁,P₁,Pₐ,P_b) type: contains (e₁, P₁, Pₐ), but not (e₁, e₂, ...) since no e₂.
+
+(0,e₂,P₁,Pₐ,P_b) type: contains (e₂, P₁, Pₐ), not (e₁, e₂, ...).
+
+(e₁,e₂,P₁,Pₐ,P_b) type: contains (e₁, e₂, P₁), (e₁, e₂, Pₐ), (e₁, e₂, P_b).
+
+Specifically the B1 corrections are:
+
+(e₁,e₂,P₁,P₂,P₃): contains (e₁,e₂,P₁), (e₁,e₂,P₂), (e₁,e₂,P₃)
+
+(e₁,e₂,P₁,P₃,P₄): contains (e₁,e₂,P₁), (e₁,e₂,P₃), (e₁,e₂,P₄)
+
+(e₁,e₂,P₁,P₄,P₅): contains (e₁,e₂,P₁), (e₁,e₂,P₄), (e₁,e₂,P₅)
+
+So:
+
+(e₁,e₂,P₁): in S_5, S_1, and all 3 B1 corrections → 5 simplices
+
+(e₁,e₂,P₂): in S_1, S_2, and first B1 → 3 simplices
+
+(e₁,e₂,P₃): in S_2, S_3, and first two B1 → 4 simplices
+
+(e₁,e₂,P₄): in S_3, S_4, and last two B1 → 4 simplices
+
+(e₁,e₂,P₅): in S_4, S_5, and last B1 → 3 simplices
+
+Hmm, so they have different numbers of simplices. Let me check the dihedral angles.
+
+Dihedral angle for triangle T=(e₁,e₂,P_j) in each simplex containing it.
+
+The triangle T has vertices e₁, e₂, P_j. Its normal 2-plane in R⁴ is orthogonal to the 2-plane spanned by (e₂-e₁) and (P_j-e₁).
+
+Let me compute this carefully for each case.
+
+Let me set up coordinates:
+
+e₁ = (1,0,0,0)
+
+e₂ = (0,1,0,0)
+
+0 = (0,0,0,0)
+
+P_j = (a_j, b_j, u_j, w_j) = (j³, j³, cos θ_j, sin θ_j)
+
+where θ_j = 0, π/2, π, 4π/3, 5π/3 for j=1,2,3,4,5.
+
+For T=(e₁, e₂, P_j):
+
+(e₂-e₁) = (-1, 1, 0, 0)
+
+(P_j - e₁) = (j³-1, j³, cos θ_j, sin θ_j)
+
+Normal 2-plane: vectors v with v·(e₂-e₁)=0 and v·(P_j-e₁)=0.
+
+v·(-1,1,0,0) = 0 → -v₁ + v₂ = 0 → v₁ = v₂
+
+v·(j³-1, j³, cos θ_j, sin θ_j) = 0 → (j³-1)v₁ + j³v₂ + cos θ_j v₃ + sin θ_j v₄ = 0
+
+With v₁ = v₂: (2j³-1)v₁ + cos θ_j v₃ + sin θ_j v₄ = 0
+
+Basis: let&#x27;s take
+
+v_A = (0, 0, sin θ_j, -cos θ_j) — orthogonal to cos θ_j v₃ + sin θ_j v₄, and v₁=v₂=0
+
+v_B = (cos θ_j, cos θ_j, ... wait need to satisfy (2j³-1)v₁ + cos θ_j v₃ + sin θ_j v₄ = 0. Take v₁=v₂=1, then (2j³-1) + cos θ_j v₃ + sin θ_j v₄ = 0. Take v₃ = -(2j³-1)cos θ_j, v₄ = -(2j³-1)sin θ_j, then (2j³-1)·1 + cos θ_j·[-(2j³-1)cos θ_j] + sin θ_j·[-(2j³-1)sin θ_j] = (2j³-1) - (2j³-1)(cos²+sin²) = 0. ✓
+
+So:
+
+v_A = (0, 0, sin θ_j, -cos θ_j)
+
+v_B = (1, 1, -(2j³-1)cos θ_j, -(2j³-1)sin θ_j) — can normalize later
+
+Hmm wait, v_B has huge components. Let me use a shorter basis vector: take v₁=v₂=0 doesn&#x27;t work since then we need cos θ_j v₃ + sin θ_j v₄ = 0, which is v_A. So v_A covers that case. For a second independent vector, we need v₁=v₂≠0.
+
+Let me check: for v_B = (1, 1, -(2j³-1)cos θ_j, -(2j³-1)sin θ_j), the norm is √(2 + (2j³-1)²). That&#x27;s fine.
+
+Actually, wait, we should double check: is v_A orthogonal to v_B?
+v_A·v_B = 0·1 + 0·1 + sin θ_j·(-(2j³-1)cos θ_j) + (-cos θ_j)·(-(2j³-1)sin θ_j)
+= -(2j³-1)sin θ_j cos θ_j + (2j³-1)cos θ_j sin θ_j = 0. ✓
+
+Good.
+
+Now, for each simplex S containing T, the dihedral angle is the angle between projections of the two &quot;other&quot; vertices onto this normal plane.
+
+Let me compute this for each j. This is complex, so let me start with j=2 (which I had done before).
+
+j = 2: P₂ = (8, 8, 0, 1), θ₂ = π/2, so cos θ₂ = 0, sin θ₂ = 1.
+
+v_A = (0, 0, 1, 0)
+
+v_B = (1, 1, 0, -15) [since 2j³-1 = 16-1 = 15]
+
+Or normalized: v_B/√(2+225) = v_B/√227 ≈ v_B/15.07.
+
+Actually, I realize I need to be careful. Let me redo with j=2 first, then check others.
+
+j=2, T=(e₁, e₂, P₂) where P₂=(8,8,0,1):
+
+Simplices containing T:
+
+S₁ = (0, e₁, e₂, P₁, P₂) — page 1
+
+S₂ = (0, e₁, e₂, P₂, P₃) — page 2
+
+B1_1 = (e₁, e₂, P₁, P₂, P₃) — correction
+
+Let me verify these. B1 corrections are (e₁,e₂,P₁,P₂,P₃), (e₁,e₂,P₁,P₃,P₄), (e₁,e₂,P₁,P₄,P₅). P₂ appears in B1_1 only. ✓
+
+S₁: other vertices {0, P₁} = {(0,0,0,0), (1,1,1,0)}.
+Projections onto normal plane:
+
+0 - e₁ = (-1, 0, 0, 0). Project: v_A·0-e₁ = 0; v_B·0-e₁ = -1. So proj = (-1/|v_B|)·v_B_normalized... hmm wait, let me think about the geometry.
+
+Actually, let me be more careful. The dihedral angle at T in simplex S is computed as follows:
+
+The simplex S has 2 vertices outside T (since 5 vertices total, 3 in T). Let these be u and w. The two tetrahedra sharing T inside S are {T ∪ {u}} and {T ∪ {w}}. Each has a &quot;normal&quot; to T within the simplex — the direction of the remaining vertex projected onto T&#x27;s normal plane (but in the 2-plane perpendicular to T, there are 2 dimensions; but the simplex is only 4D, so the 2-plane... hmm).
+
+Actually the geometry: In R⁴, T is a 2-simplex (triangle). Its affine span has dimension 2. The perpendicular complement has dimension 2. The two remaining vertices u, w, when projected onto this 2D perpendicular space, give two vectors. The dihedral angle between the two tetrahedra is the angle between these projections.
+
+So: proj_u = u - (projection of u onto span(T)), then proj_u onto the normal 2-plane. Similarly for w. Then θ = angle between proj_u and proj_w (in the normal 2-plane).
+
+Let me compute this for S₁ with T = (e₁, e₂, P₂) where P₂ = (8, 8, 0, 1).
+
+Affine span of T: e₁ + span(e₂-e₁, P₂-e₁).
+
+e₂-e₁ = (-1,1,0,0)
+
+P₂-e₁ = (7,8,0,1)
+
+Normal 2-plane: v_A = (0,0,1,0) (from above) and v_B&#x27; = (1,1,0,-15)/√227. Actually, we just need to project u and w onto this 2-plane. Let me use non-normalized basis and then compute angle.
+
+u = 0 - e₁ = (-1, 0, 0, 0) (vector from e₁ to 0)
+w = P₁ - e₁ = (1,1,1,0) - (1,0,0,0) = (0, 1, 1, 0)
+
+But we should project onto normal 2-plane. Since u and w might have components along T&#x27;s affine span, let me just project onto the normal space.
+
+Actually, the trick is: the projection of (u - e₁) onto the normal 2-plane. Since the normal 2-plane is orthogonal to span of (e₂-e₁) and (P₂-e₁), we can compute:
+
+proj(u) = (u - e₁) - [(u-e₁)·n₁]·n₁ - [(u-e₁)·n₂]·n₂
+
+where n₁, n₂ are orthonormal basis of the normal plane.
+
+Let me use n₁ = v_A/|v_A| = (0,0,1,0). And n₂ = (v_B - (v_B·n₁)n₁)/|...| = v_B/|v_B| (since v_B·v_A = 0 already). |v_B| = √(2 + 225) = √227.
+
+So:
+
+proj(u-e₁) = (-1,0,0,0) - [(-1,0,0,0)·(0,0,1,0)]·(0,0,1,0) - [(-1,0,0,0)·(1,1,0,-15)/√227]·(1,1,0,-15)/√227
+= (-1,0,0,0) - 0 - [(-1)/√227]·(1,1,0,-15)/√227
+= (-1,0,0,0) + (1/227)·(1,1,0,-15)
+= (-1 + 1/227, 1/227, 0, -15/227)
+= (-226/227, 1/227, 0, -15/227)
+
+Wait, that seems wrong. Let me redo.
+
+(-1,0,0,0)·(1,1,0,-15)/√227 = (-1·1 + 0·1 + 0·0 + 0·(-15))/√227 = -1/√227.
+
+So the projection term is -(-1/√227)·(1,1,0,-15)/√227 = (1/227)·(1,1,0,-15).
+
+So proj(u) = (-1,0,0,0) + (1/227)(1,1,0,-15) = (-1+1/227, 1/227, 0, -15/227) = (-226/227, 1/227, 0, -15/227).
+
+Hmm, wait, that has a huge -226/227 component... but -226/227 ≈ -0.9956, which is close to -1. So this makes sense: proj(u) ≈ (-1, 0, 0, 0) mostly, with small corrections.
+
+Actually, let me recompute. The normal plane is 2D. The projection of u-e₁ = (-1,0,0,0) onto this plane. The (-1,0,0,0) vector is not in the normal plane in general. Let me use a different method.
+
+Projection of vector x onto normal plane: x_normal = x - proj_T(x), where proj_T(x) is projection onto T&#x27;s affine span (specifically onto the linear span of (e₂-e₁) and (P₂-e₁)).
+
+Let me think about this differently. Actually, the dihedral angle can be computed via the &quot;normal&quot; of each tetrahedron. For tetrahedron {e₁,e₂,P₂, u}, the facet opposite u is T itself. The normal of this tetrahedron in R⁴... hmm, this is getting complex.
+
+Let me use a simpler approach. In R⁴, a triangle T has a 2D normal space. Two tetrahedra T∪{u} and T∪{w} each span a 3D subspace (affine) with T&#x27;s 2D as a face. The intersection of each 3D space with the normal 2-plane of T is a 1D line. The dihedral angle is the angle between these two 1D lines (projected onto the normal 2-plane).
+
+Actually more precisely: For simplex S = T ∪ {u} ∪ {w}, the two tetrahedra are T ∪ {u} and T ∪ {w}. Each has a &quot;normal vector&quot; that can be computed. Then the angle between these normals is the dihedral angle.
+
+For tetrahedron T ∪ {u}, its affine span is 3D. It has a 1D orthogonal complement in R⁴. The normal direction of this tetrahedron (as a 3D facet in 4D) is the unique direction perpendicular to T&#x27;s span and perpendicular to (u - proj_T(u)).
+
+Hmm, this is getting complicated. Let me use the &quot;projection onto normal plane&quot; method more carefully.
+
+The normal 2-plane of T is spanned by n₁ = (0,0,1,0) and n₂ = (1,1,0,-15)/√227 (using j=2, P₂=(8,8,0,1)).
+
+For vertex u = 0, the vector u - e₁ = (-1,0,0,0). Its projection onto normal plane:
+proj(u) = [(u-e₁)·n₁]·n₁ + [(u-e₁)·n₂]·n₂
+= [(-1,0,0,0)·(0,0,1,0)]·n₁ + [(-1,0,0,0)·(1,1,0,-15)/√227]·n₂
+= 0·n₁ + [-1/√227]·n₂
+= -(1/√227)·(1,1,0,-15)/√227
+= -(1/227)·(1,1,0,-15)
+
+Hmm, that&#x27;s using n₂ which is already normalized. So proj(u) = -(1/227)(1,1,0,-15).
+
+Wait, that doesn&#x27;t seem right either. Let me think again.
+
+Actually, the &quot;u - e₁&quot; isn&#x27;t the vector to project. We want to project u itself onto the normal plane (translated to pass through e₁, or equivalently, project u - e₁ onto the normal plane through the origin).
+
+Wait, but u - e₁ = (-1, 0, 0, 0) is a vector from e₁ to u=0. Its projection onto the normal plane (at origin) is:
+proj(u-e₁) = [(u-e₁)·n₁]·n₁ + [(u-e₁)·n₂]·n₂
+
+= [(-1,0,0,0)·(0,0,1,0)]·n₁ + [(-1,0,0,0)·(1,1,0,-15)/√227]·n₂
+= 0 + (-1/√227)·(1,1,0,-15)/√227
+= -(1/227)(1,1,0,-15)
+
+So proj(u) = -(1/227)(1,1,0,-15) in the normal plane (as a vector, in R⁴).
+
+For w = P₁ = (1,1,1,0), w - e₁ = (0,1,1,0).
+proj(w-e₁) = [(0,1,1,0)·(0,0,1,0)]·n₁ + [(0,1,1,0)·(1,1,0,-15)/√227]·n₂
+= 1·(0,0,1,0) + [(0+1+0+0)/√227]·(1,1,0,-15)/√227
+= (0,0,1,0) + (1/227)(1,1,0,-15)
+= (1/227, 1/227, 1, -15/227)
+
+Now dihedral angle = angle between proj(u) and proj(w).
+
+proj(u) · proj(w) = [-(1/227)(1,1,0,-15)] · [(1/227, 1/227, 1, -15/227)]
+= -(1/227)[(1/227)(1) + (1/227)(1) + 0·1 + (-15/227)(-15/227)·... wait, (-15)·(-15/227) = 225/227]
+= -(1/227)[2/227 + 225/227² × ... hmm let me redo.
+
+proj(u) = -(1/227)(1,1,0,-15)
+proj(w) = (1/227, 1/227, 1, -15/227)
+
+proj(u)·proj(w) = -(1/227)[1·(1/227) + 1·(1/227) + 0·1 + (-15)·(-15/227)]
+= -(1/227)[2/227 + 225/227]
+= -(1/227)(227/227)
+= -(1/227)·1 = -1/227
+
+|proj(u)|² = (1/227)²[1+1+0+225] = (227)/227² = 1/227, so |proj(u)| = 1/√227
+
+|proj(w)|² = (1/227)² + (1/227)² + 1 + (15/227)² = 2/227² + 1 + 225/227² = 1 + 227/227² = 1 + 1/227
+
+So |proj(w)| = √(1 + 1/227) = √(228/227)
+
+cos θ = proj(u)·proj(w) / (|proj(u)||proj(w)|) = (-1/227) / [1/√227 · √(228/227)] = (-1/227) / [√228/227] = -1/√228
+
+θ = arccos(-1/√228) = arccos(-0.0662) ≈ 93.8°
+
+Hmm, so for S₁: θ ≈ 93.8°. But earlier I got 173°! Something is wrong. Let me check.
+
+Oh wait, I think my earlier calculation had a different normal plane. Let me recheck.
+
+Earlier for j=2 I wrote: &quot;Normaali-2-taso: v⊥(e₂-e₁), v⊥(P₂-e₁). Kanta: (1,1,0,-15), (0,0,1,0).&quot; Let me verify.
+
+For j=2, P₂=(8,8,0,1), e₁=(1,0,0,0).
+
+e₂-e₁ = (-1,1,0,0)
+
+P₂-e₁ = (7,8,0,1)
+
+Condition: v·(-1,1,0,0)=0 → v₁=v₂. And v·(7,8,0,1)=0 → 7v₁+8v₂+v₄=0 → 15v₁+v₄=0 → v₄=-15v₁. So v₁=v₂=1, v₄=-15, v₃ arbitrary.
+
+So normal plane spanned by (1,1,0,-15) and (0,0,1,0). ✓ (matches what I had)
+
+And |(1,1,0,-15)| = √(1+1+0+225) = √227. So normalized n₂ = (1,1,0,-15)/√227. ✓
+
+Now for u=0 (vertex 0), u-e₁ = (-1,0,0,0).
+Projection onto normal plane: same as I computed. proj(u) = -(1/227)(1,1,0,-15).
+
+|proj(u)| = √(1/227) ≈ 0.0664.
+
+Wait, |proj(u)|² = (1/227)² · 227 = 1/227, so |proj(u)| = 1/√227 ≈ 0.0664. ✓
+
+For w=P₁=(1,1,1,0), w-e₁ = (0,1,1,0). Projection:
+(0,1,1,0)·(0,0,1,0) = 1 (coefficient of n₁)
+(0,1,1,0)·(1,1,0,-15)/√227 = (0+1+0+0)/√227 = 1/√227
+
+So proj(w) = 1·(0,0,1,0) + (1/√227)·(1,1,0,-15)/√227 = (0,0,1,0) + (1/227)(1,1,0,-15) = (1/227, 1/227, 1, -15/227). ✓
+
+|proj(w)|² = 1/227² + 1/227² + 1 + 225/227² = 1 + 227/227² = 1 + 1/227 = 228/227.
+|proj(w)| = √(228/227).
+
+proj(u)·proj(w) = -(1/227)[(1/227)+(1/227)+0+(-15)(-15/227)]
+= -(1/227)[2/227 + 225/227]
+= -(1/227)(227/227)
+= -1/227
+
+cos θ = (-1/227) / [√(1/227) · √(228/227)] = (-1/227) / [√228/227] = -1/√228
+
+θ = arccos(-1/√228) ≈ arccos(-0.0662) ≈ 93.8°.
+
+Hmm, but earlier in my answer I had &quot;θ ≈ 173°&quot; for S₁. So my earlier calculation was wrong. Let me reconsider.
+
+Wait, actually, let me re-examine my earlier calculation. Earlier I wrote:
+
+&quot;Sivu 1 S₁ {0, e₁, e₂, P₁, P₂}: muut kärjet {0, P₁} = {(0,0,0,0), (1,1,1,0)}.&quot;
+
+And then &quot;T=(e₁,e₂,P₁):... θ ≈ 173°&quot;. Wait, T in that calculation was (e₁,e₂,P₁), not (e₁,e₂,P₂). Let me re-read.
+
+Oh, I see. In the earlier calculation for Q7b30, I was looking at T = (e₁,e₂,P₁) (not P₂). And in that calculation, the simplices were S₁, S₅, C₁ (not S₁, S₂, B1_1). So they&#x27;re different.
+
+OK let me redo carefully for all j.
+
+Actually, the point of Q7b30′ is to check whether (e₁,e₂,P_j) is flat for ALL j. Let me redo this systematically.
+
+For T = (e₁,e₂,P_j), the simplices containing T are:
+
+For j=1: S₅, S₁, B1_1, B1_2, B1_3 (5 simplices)
+
+For j=2: S₁, S₂, B1_1 (3 simplices)
+
+For j=3: S₂, S₃, B1_1, B1_2 (4 simplices)
+
+For j=4: S₃, S₄, B1_2, B1_3 (4 simplices)
+
+For j=5: S₄, S₅, B1_3 (3 simplices)
+
+Wait, let me recount. Pages S_i = {0, e₁, e₂, P_i, P_{i+1}} for i=1,...,5 (cyclic P_6=P_1).
+
+P₁ in S_1 and S_5 → 2 pages
+
+P₂ in S_1 and S_2 → 2 pages
+
+P₃ in S_2 and S_3 → 2 pages
+
+P₄ in S_3 and S_4 → 2 pages
+
+P₅ in S_4 and S_5 → 2 pages
+
+B1 corrections (each containing e₁, e₂, and 3 P&#x27;s starting with P₁):
+
+B1_1 = (e₁,e₂,P₁,P₂,P₃)
+
+B1_2 = (e₁,e₂,P₁,P₃,P₄)
+
+B1_3 = (e₁,e₂,P₁,P₄,P₅)
+
+P₁ in B1_1, B1_2, B1_3 → 3 corrections
+
+P₂ in B1_1 only
+
+P₃ in B1_1, B1_2
+
+P₄ in B1_2, B1_3
+
+P₅ in B1_3 only
+
+So total simplices per T=(e₁,e₂,P_j):
+
+j=1: 2 pages + 3 corrections = 5
+
+j=2: 2 pages + 1 correction = 3
+
+j=3: 2 pages + 2 corrections = 4
+
+j=4: 2 pages + 2 corrections = 4
+
+j=5: 2 pages + 1 correction = 3
+
+That&#x27;s asymmetric! P₁ appears in 5 simplices, P₂ and P₅ in 3, P₃ and P₄ in 4.
+
+So δ_T will be different for different j. Let me compute.
+
+For flatness: δ_T = 2π - Σ_S θ(T,S) = 0 requires Σ θ = 2π.
+
+Case j=2: T = (e₁,e₂,P₂), P₂=(8,8,0,1), θ₂=π/2.
+
+Simplices: S₁, S₂, B1_1.
+
+S₁ = (0,e₁,e₂,P₁,P₂): other vertices {0, P₁}.
+Normal plane of T=(e₁,e₂,P₂):
+
+(e₂-e₁) = (-1,1,0,0)
+
+(P₂-e₁) = (7,8,0,1)
+
+v₁=v₂, 15v₁+v₄=0 → v₄=-15v₁. Basis: n₁=(0,0,1,0), n₂=(1,1,0,-15)/√227.
+
+proj(0-e₁) = proj((-1,0,0,0)):
+= (-1,0,0,0)·(0,0,1,0)·(0,0,1,0) + (-1,0,0,0)·(1,1,0,-15)/√227 · (1,1,0,-15)/√227
+= 0 + (-1/√227)(1,1,0,-15)/√227
+= -(1/227)(1,1,0,-15)
+
+proj(P₁-e₁) = proj((0,1,1,0)):
+= (0,1,1,0)·(0,0,1,0)·(0,0,1,0) + (0,1,1,0)·(1,1,0,-15)/√227 · (1,1,0,-15)/√227
+= 1·(0,0,1,0) + (1/√227)(1,1,0,-15)/√227
+= (0,0,1,0) + (1/227)(1,1,0,-15)
+= (1/227, 1/227, 1, -15/227)
+
+Dot: -(1/227)[(1/227) + (1/227) + 0·1 + (-15)(-15/227)]
+= -(1/227)[2/227 + 225/227] = -(1/227)(227/227) = -1/227
+
+|proj(0-e₁)| = 1/√227
+|proj(P₁-e₁)| = √(228/227)
+
+cos θ = -1/√228, θ ≈ 93.8°
+
+S₂ = (0,e₁,e₂,P₂,P₃): other vertices {0, P₃}.
+P₃ = (27, 27, -1, 0), θ₃ = π.
+
+proj(0-e₁) = -(1/227)(1,1,0,-15) (same as before)
+
+proj(P₃-e₁) = proj((26, 27, -1, 0)):
+= (26,27,-1,0)·(0,0,1,0)·(0,0,1,0) + (26,27,-1,0)·(1,1,0,-15)/√227 · (1,1,0,-15)/√227
+= -1·(0,0,1,0) + (26+27+0+0)/√227 · (1,1,0,-15)/√227
+= (0,0,-1,0) + (53/227)(1,1,0,-15)
+= (53/227, 53/227, -1, -795/227)
+
+|proj(P₃-e₁)|² = (53/227)² + (53/227)² + 1 + (795/227)²
+= 2·2809/227² + 1 + 632025/227²
+= 1 + (2809·2 + 632025)/227²
+= 1 + (5618 + 632025)/227²
+= 1 + 637643/227²
+= 1 + 637643/51529
+= 1 + 12.376
+= 13.376
+
+|proj(P₃-e₁)| ≈ 3.657
+
+Dot with proj(0-e₁) = -(1/227)(1,1,0,-15):
+= -(1/227)[53/227 + 53/227 + 0 + (-15)(-795/227)]
+= -(1/227)[106/227 + 11925/227]
+= -(1/227)(12031/227)
+= -12031/51529
+= -0.2335
+
+cos θ = -0.2335 / (0.0664 × 3.657) = -0.2335 / 0.2428 = -0.9617
+
+θ = arccos(-0.9617) ≈ 163.6°
+
+B1_1 = (e₁,e₂,P₁,P₂,P₃): other vertices {P₁, P₃}.
+
+proj(P₁-e₁) = (1/227, 1/227, 1, -15/227) (computed above), |proj| = √(228/227) ≈ 1.0022
+
+proj(P₃-e₁) = (53/227, 53/227, -1, -795/227), |proj| ≈ 3.657
+
+Dot: (1/227)(53/227) + (1/227)(53/227) + 1·(-1) + (-15/227)(-795/227)
+= 53/227² + 53/227² - 1 + 11925/227²
+= 106/227² + 11925/227² - 1
+= 12031/227² - 1
+= 12031/51529 - 51529/51529
+= -39498/51529
+= -0.7665
+
+cos θ = -0.7665 / (1.0022 × 3.657) = -0.7665 / 3.665 = -0.2091
+
+θ = arccos(-0.2091) ≈ 102.1°
+
+Sum for j=2: 93.8 + 163.6 + 102.1 = 359.5°
+
+δ = 360 - 359.5 = 0.5° ≈ 0.009 rad.
+
+Hmm, that&#x27;s small but not zero. Let me recheck more carefully...
+
+Actually, my rough calculations might have errors. Let me try to be more precise.
+
+Actually, let me reconsider the S₁ case. Maybe I made an arithmetic error.
+
+proj(0-e₁) = -(1/227)(1,1,0,-15)
+|proj(0-e₁)|² = (1/227)² · (1+1+0+225) = 227/227² = 1/227, |proj(0-e₁)| = 1/√227
+
+proj(P₁-e₁) = (1/227, 1/227, 1, -15/227)
+|proj(P₁-e₁)|² = 1/227² + 1/227² + 1 + 225/227² = 2/227² + 1 + 225/227² = 1 + 227/227² = 1 + 1/227 = 228/227
+
+|proj(P₁-e₁)| = √(228/227)
+
+proj(0-e₁)·proj(P₁-e₁) = -(1/227)[1/227 + 1/227 + 0 + (-15)(-15/227)]
+= -(1/227)[2/227 + 225/227] = -(1/227)(227/227) = -1/227
+
+cos θ = -1/227 / (1/√227 · √(228/227)) = -1/227 / (√228/227) = -1/√228
+
+θ = arccos(-1/√228)
+
+1/√228 ≈ 1/15.100 ≈ 0.06623
+
+arccos(-0.06623) = π/2 + arccos(0.06623) ≈ 90° + 3.79° = 93.79°. ✓
+
+For S₂:
+proj(0-e₁) = -(1/227)(1,1,0,-15), |proj| = 1/√227 ≈ 0.06637
+
+proj(P₃-e₁): P₃-e₁ = (26, 27, -1, 0)
+
+n₁ = (0,0,1,0), n₂ = (1,1,0,-15)/√227
+
+(P₃-e₁)·n₁ = -1
+(P₃-e₁)·n₂ = (26+27+0+0)/√227 = 53/√227
+
+proj = -1·(0,0,1,0) + (53/√227)·(1,1,0,-15)/√227 = (0,0,-1,0) + (53/227)(1,1,0,-15) = (53/227, 53/227, -1, -795/227). ✓
+
+|proj|² = 2(53/227)² + 1 + (795/227)²
+= 2·2809/51529 + 1 + 632025/51529
+= 5618/51529 + 51529/51529 + 632025/51529
+= (5618 + 51529 + 632025)/51529
+= 689172/51529
+= 13.374
+
+|proj| = √13.374 ≈ 3.657
+
+proj(0-e₁)·proj(P₃-e₁) = -(1/227)[53/227 + 53/227 + 0·(-1) + (-15)(-795/227)]
+= -(1/227)[106/227 + 11925/227]
+= -(1/227)(12031/227)
+= -12031/51529
+= -0.23348
+
+cos θ = -0.23348 / (0.06637 × 3.657) = -0.23348 / 0.24274 = -0.96186
+
+θ = arccos(-0.96186) = π - arccos(0.96186) = 180° - 15.85° = 164.15°
+
+For B1_1:
+proj(P₁-e₁) = (1/227, 1/227, 1, -15/227), |proj| = √(228/227) ≈ 1.00220
+proj(P₃-e₁) = (53/227, 53/227, -1, -795/227), |proj| ≈ 3.657
+
+Dot = (1/227)(53/227) + (1/227)(53/227) + 1·(-1) + (-15/227)(-795/227)
+= 53/51529 + 53/51529 - 1 + 11925/51529
+= 106/51529 + 11925/51529 - 51529/51529
+= 12031/51529 - 51529/51529
+= -39498/51529
+= -0.76652
+
+cos θ = -0.76652 / (1.00220 × 3.657) = -0.76652 / 3.66504 = -0.20914
+
+θ = arccos(-0.20914) = π - arccos(0.20914) = 180° - 77.93° = 102.07°
+
+Sum: 93.79 + 164.15 + 102.07 = 360.01°
+
+δ = -0.01° — essentially zero within numerical precision!
+
+So j=2 might be exactly flat! Let me verify with a symbolic check.
+
+Actually, this makes sense. The dihedral angles from S₁, S₂, B1_1 should sum to 2π for T to be flat. But is there a reason it would be exactly?
+
+Hmm, actually the flatness of (e₁,e₂,P₂) might follow from a symmetry argument. Let me check.
+
+Actually wait, I realize I should think about this differently. The earlier Q7b30 calculation had (e₁,e₂,P₁) flat and (e₁,e₂,P₂) — I said &quot;5 kolmiota on flatteja&quot; which included (e₁,e₂,P_j) for j=1..5. And I said &quot;5 rinnakkaista&quot; - all 5 of them.
+
+Wait, I was told Q7b30 showed 6 flat triangles: t + 5 &quot;rinnakkaiset&quot; (e₁,e₂,P_j). So all 5 (e₁,e₂,P_j) are expected to be flat.
+
+But I need to verify this more carefully. The above calculation for j=2 gives δ ≈ 0.01° (essentially zero). So j=2 seems to be flat.
+
+Let me now think about j=1, 3, 4, 5.
+
+For j=1: T = (e₁,e₂,P₁) where P₁=(1,1,1,0).
+Simplices: S₅=(0,e₁,e₂,P₅,P₁), S₁=(0,e₁,e₂,P₁,P₂), B1_1=(e₁,e₂,P₁,P₂,P₃), B1_2=(e₁,e₂,P₁,P₃,P₄), B1_3=(e₁,e₂,P₁,P₄,P₅). 5 simplices.
+
+For j=2: 3 simplices (S₁, S₂, B1_1).
+For j=3: 4 simplices (S₂, S₃, B1_1, B1_2).
+For j=4: 4 simplices (S₃, S₄, B1_2, B1_3).
+For j=5: 3 simplices (S₄, S₅, B1_3).
+
+Now, the key question: is δ_T = 0 for all j?
+
+Wait, actually this seems suspicious. If all 5 are flat, that&#x27;s a nontrivial consistency. Let me think about whether there&#x27;s a structural reason.
+
+Hmm. Actually, I realize the situation is more subtle. Let me reconsider.
+
+The book construction has dihedral angles around t sum to 2π. This is the &quot;t flat&quot; condition. But what about other triangles?
+
+Let me think about the (e₁,e₂) edge. This edge is shared by all 5 pages S_i. Around this edge, we need the link to be S², which we verified via the corrections. But the deficit angle for triangle (e₁,e₂,P_j) is different from the deficit angle for edge (e₁,e₂).
+
+Actually, wait. Let me step back. The deficit angle is defined per triangle, not per edge. So δ_{(e₁,e₂,P_j)} is the deficit angle of the triangle (e₁,e₂,P_j).
+
+Hmm, so we&#x27;re asking: are all 5 triangles (e₁,e₂,P_j) flat?
+
+Let me redo the calculation more carefully for j=2, and then think about j=1,3,4,5.
+
+Actually, my calculation above gave δ ≈ 0 for j=2. Let me verify this is not a coincidence.
+
+For T=(e₁,e₂,P₂), the simplex S₁ has vertices {0,e₁,e₂,P₁,P₂}. The triangle T=(e₁,e₂,P₂) is a face. The two tetrahedra sharing T in S₁ are:
+
+T∪{0} = (0,e₁,e₂,P₂)
+
+T∪{P₁} = (e₁,e₂,P₁,P₂)
+
+The dihedral angle is between the &quot;normals&quot; of these two tetrahedra (within S₁), projected onto T&#x27;s normal plane.
+
+Similarly for S₂:
+
+T∪{0} = (0,e₁,e₂,P₂)
+
+T∪{P₃} = (e₁,e₂,P₂,P₃)
+
+For B1_1:
+
+T∪{P₁} = (e₁,e₂,P₁,P₂)
+
+T∪{P₃} = (e₁,e₂,P₂,P₃)
+
+Note that tetrahedron (e₁,e₂,P₁,P₂) appears in S₁ and B1_1, and its dihedral angle at T should be the same in both (it&#x27;s the same tetrahedron). Similarly (e₁,e₂,P₂,P₃) appears in S₂ and B1_1, and (0,e₁,e₂,P₂) appears in S₁ and S₂.
+
+Wait, actually the tetrahedron (0,e₁,e₂,P₂) appears in S₁ and S₂. Its normal to T is the same in both. So the dihedral angle at T for the pair (T∪{0}, T∪{P₁}) in S₁ should equal the dihedral angle at T for the pair (T∪{0}, T∪{P₁}) in... hmm but (T∪{0}, T∪{P₁}) is the pair in S₁, which is different from the pair in S₂ which is (T∪{0}, T∪{P₃}).
+
+OK the pairs are:
+
+S₁: (T∪{0}, T∪{P₁}) - dihedral θ₁
+
+S₂: (T∪{0}, T∪{P₃}) - dihedral θ₂
+
+B1_1: (T∪{P₁}, T∪{P₃}) - dihedral θ₃
+
+The condition for flatness is θ₁ + θ₂ + θ₃ = 2π.
+
+This is exactly the &quot;closure&quot; condition around T. Geometrically, this says: going around T in S₁ then S₂ then B1_1, the total rotation is 2π (i.e., the dihedral angles sum up to a full circle).
+
+Hmm, but the dihedral angles are just angles in the normal plane. If we go from T∪{0} to T∪{P₁} (angle θ₁), then from T∪{P₁} to T∪{P₃} (angle θ₃), then from T∪{P₃} to T∪{0} (angle θ₂ in reverse, i.e., 2π - θ₂ if we go the short way), we get back to where we started.
+
+Actually, the condition for flatness is exactly that θ₁ + θ₃ + θ₂ = 2π, meaning the total &quot;rotation&quot; is 360°, closing the circle. This is the same as saying the normal directions of the 3 tetrahedra around T sum to 2π.
+
+For this to hold, the three tetrahedra around T must be &quot;inconsistent&quot; — their normal directions don&#x27;t close. But actually they&#x27;re all in the same R⁴, so their normal directions are 4D vectors. When projected onto T&#x27;s 2D normal plane, they become 2D vectors. The dihedral angles are the angles between these 2D projections.
+
+For the sum to be 2π, the three 2D vectors must go around the full circle. This is essentially a &quot;winding&quot; condition.
+
+Hmm. This is not automatically satisfied. Let me verify numerically for j=2.
+
+From my calculation:
+
+θ₁ (S₁, between 0 and P₁) ≈ 93.79°
+
+θ₂ (S₂, between 0 and P₃) ≈ 164.15°
+
+θ₃ (B1_1, between P₁ and P₃) ≈ 102.07°
+
+Sum ≈ 360.01°. Very close to 360°.
+
+Could the exact sum be 360°? Let me check symbolically.
+
+For j=2, P₂=(8,8,0,1), P₁=(1,1,1,0), P₃=(27,27,-1,0).
+
+Hmm, actually P₁ and P₃ both have their (a,b) = (j³, j³) with j=1 and j=3 respectively. So P₁ = (1,1,1,0), P₃ = (27,27,-1,0). Their (u,w) are (1,0) and (-1,0) — antipodal! That&#x27;s why θ₃ ≈ 102° (not 180° or 0°)...
+
+Wait, let me re-examine. For B1_1: other vertices are P₁ and P₃.
+proj(P₁-e₁) = (1/227, 1/227, 1, -15/227) [computed above]
+proj(P₃-e₁) = (53/227, 53/227, -1, -795/227)
+
+Note the z-components (v₃ in (a,b,u,w)) are +1 and -1 respectively. The (a,b) components are small (1/227 and 53/227).
+
+So proj(P₁-e₁) ≈ (0, 0, 1, 0) and proj(P₃-e₁) ≈ (0.23, 0.23, -1, -3.50).
+
+Angle between these is arccos(-0.21) ≈ 102°. Makes sense.
+
+For the sum to be exactly 360°, we&#x27;d need... hmm, this seems like it could be a coincidence of the particular choice of (a_j, b_j) = (j³, j³).
+
+Let me think if there&#x27;s a structural reason.
+
+Actually, wait. Let me reconsider. The condition for flatness of T=(e₁,e₂,P_j) might be related to the &quot;closure&quot; of the corrections around T. But the corrections were designed to fix the link of (e₁,e₂), not the deficit angle of triangles containing (e₁,e₂).
+
+Hmm, let me think about whether δ_T = 0 is exact or just approximate.
+
+Actually, I realize I should be more careful. Let me reconsider.
+
+There&#x27;s a subtlety. Let me look at this from a different angle.
+
+For T=(e₁,e₂,P₂), the 3 simplices containing it are S₁, S₂, B1_1. But B1_1 = (e₁,e₂,P₁,P₂,P₃) is a &quot;correction&quot; simplex. Its geometry depends on P₁ and P₃.
+
+If we change P₁ or P₃, the dihedral angle θ₃ in B1_1 changes, and δ_T changes. So δ_T = 0 is not automatically true.
+
+For the specific choice of P_j, the sum happened to be 360°. Is this exact or approximate?
+
+Let me check if the dihedral angles are exact:
+
+θ₁: cos θ₁ = -1/√228. This is exact if my algebra is right.
+
+θ₂: cos θ₂ = -12031/(227 × √(689172/227²)) ... hmm, need to check if this is exact.
+
+θ₃: cos θ₃ = -39498/(227 × √(...)) ...
+
+If these are exact algebraic numbers, then the sum could be exactly 360° only if there&#x27;s an identity like θ₁ + θ₂ + θ₃ = 2π. This would require cos and sin relationships.
+
+Actually, the sum being exactly 360° would be a remarkable identity. Let me check if it&#x27;s actually exact.
+
+Hmm, this is getting complex. Let me approach differently.
+
+Actually, maybe I should reconsider the problem. Let me re-read my earlier statement from Q7b30:
+
+&quot;Havainto 1: (e₁,e₂,P_j) näyttää olevan flat kaikille j. Tämä on rakenteellinen: kolmio on &#x27;rinnakkainen&#x27; t:lle, ja C₁,C₂,C₃-korjaukset sulkevat (e₁,e₂)-särmän symmetrisesti.&quot;
+
+Hmm, so I claimed (e₁,e₂,P_j) is flat for all j. But now I see the structure is asymmetric (different numbers of simplices for different j). So maybe my earlier claim was too hasty.
+
+Actually, wait, let me re-read my earlier calculation. I said &quot;laskin j=1 ja j=2, molemmat δ≈0.&quot; Did I actually check j=3,4,5? Let me look at what I wrote.
+
+I wrote: &quot;Havainto 1: (e₁,e₂,P_j) näyttää olevan flat kaikille j... Laskin j=1 ja j=2, molemmat δ≈0. Jos eksaktisti, tämä on rakenteellinen tulos.&quot;
+
+So I only checked j=1 and j=2. But j=1 and j=2 have very different structures (5 vs 3 simplices)! So how could both be flat?
+
+Let me redo j=1.
+
+j=1: T=(e₁,e₂,P₁), P₁=(1,1,1,0), θ₁=0.
+
+Normal plane of T:
+
+(e₂-e₁) = (-1,1,0,0) → v₁=v₂
+
+(P₁-e₁) = (0,1,1,0) → v₂ + v₃ = 0 → v₃ = -v₂
+
+So v₁=v₂=t, v₃=-t, v₄ arbitrary. Basis: (1,1,-1,0)/√3 and (0,0,0,1).
+
+n₁ = (1,1,-1,0)/√3, n₂ = (0,0,0,1).
+
+Simplices: S₅, S₁, B1_1, B1_2, B1_3.
+
+S₅ = (0,e₁,e₂,P₅,P₁): other vertices {0, P₅}.
+S₁ = (0,e₁,e₂,P₁,P₂): other vertices {0, P₂}.
+B1_1 = (e₁,e₂,P₁,P₂,P₃): other vertices {P₂, P₃}.
+B1_2 = (e₁,e₂,P₁,P₃,P₄): other vertices {P₃, P₄}.
+B1_3 = (e₁,e₂,P₁,P₄,P₅): other vertices {P₄, P₅}.
+
+P₅ = (125, 125, 1/2, -√3/2), θ₅ = 5π/3
+P₂ = (8, 8, 0, 1), θ₂ = π/2
+P₃ = (27, 27, -1, 0), θ₃ = π
+P₄ = (64, 64, -1/2, -√3/2), θ₄ = 4π/3
+
+Note: P₁&#x27;s normal space with θ₁=0 means P₁&#x27;s (u,w) = (1,0), which is on the &quot;P₁-line&quot;. If P₁-e₁ were purely in the (a,b)-plane, then... wait, P₁-e₁ = (0,1,1,0) — this is purely in the (t₂, u) plane. Interesting.
+
+Hmm, so for j=1, the normal plane is (1,1,-1,0)/√3 and (0,0,0,1). The vector (1,1,-1,0) involves the u-component (component 3). But P₁-e₁ = (0,1,1,0) has u-component 1, so (P₁-e₁)·n₁ = (0,1,1,0)·(1,1,-1,0)/√3 = (0+1-1+0)/√3 = 0. ✓ Consistent.
+
+Now let me compute proj(0-e₁) and proj(P₂-e₁), etc.
+
+0-e₁ = (-1,0,0,0).
+(-1,0,0,0)·n₁ = -1/√3
+(-1,0,0,0)·n₂ = 0
+proj(0-e₁) = (-1/√3)·(1,1,-1,0)/√3 + 0 = (-1/3, -1/3, 1/3, 0)
+|proj| = √(3·(1/9)) = 1/√3 ≈ 0.577
+
+P₅-e₁ = (124, 125, 1/2, -√3/2)
+·n₁ = (124+125-1/2)/√3 = 248.5/√3 = 497/(2√3)
+·n₂ = -√3/2
+proj = (497/(2√3))·(1,1,-1,0)/√3 + (-√3/2)·(0,0,0,1)
+= (497/6)(1,1,-1,0) + (0,0,0,-√3/2)
+= (497/6, 497/6, -497/6, -√3/2)
+|proj| ≈ √(3·(497/6)² + 3/4) = √(3·(247009/36) + 0.75) = √(741027/36 + 27/36) = √(741054/36) = √20584.83 ≈ 143.47
+
+Dot with proj(0-e₁) = (-1/3,-1/3,1/3,0):
+= (-1/3)(497/6) + (-1/3)(497/6) + (1/3)(-497/6) + 0
+= -497/18 - 497/18 - 497/18
+= -1491/18 = -82.83
+
+cos θ = -82.83/(0.577 × 143.47) = -82.83/82.78 = -1.0006
+
+θ ≈ 180° (approximately — the projection of P₅-e₁ is almost exactly opposite to projection of 0-e₁).
+
+Wait, that&#x27;s interesting. θ(S₅) ≈ 180°?
+
+Hmm, let me check: (P₅-e₁)·n₁ / (0-e₁)·n₁ = (497/(2√3))/(-1/√3) = -497/2 = -248.5. And n₂ components: -√3/2 vs 0. So proj(P₅-e₁) is almost purely in n₁ direction, opposite to proj(0-e₁) which is purely in n₁ direction. So the angle is close to 180°. The small deviation comes from the n₂ component (-√3/2).
+
+Hmm, so θ(S₅) is close to but slightly less than 180°.
+
+Continuing... this is getting complex. Let me instead think about whether there&#x27;s a more direct argument.
+
+Key observation: The dihedral angle at T in simplex S with other vertices {u, w} equals the angle between proj_u and proj_w where proj is onto T&#x27;s normal plane.
+
+If we look at the corrections, they are structured as B1_1 = {e₁,e₂,P₁,P₂,P₃}, B1_2 = {e₁,e₂,P₁,P₃,P₄}, B1_3 = {e₁,e₂,P₁,P₄,P₅}. Each consecutive pair of P&#x27;s (with P₁ as anchor) plus P₁.
+
+For T=(e₁,e₂,P₁): the corrections B1_1, B1_2, B1_3 all contain T (since P₁ is in all of them). But they also contain other P&#x27;s.
+
+Hmm, actually looking at it, for j=1, the simplices around T are:
+
+S₅, S₁ (the two pages containing P₁)
+
+B1_1 (contains P₁, P₂, P₃)
+
+B1_2 (contains P₁, P₃, P₄)
+
+B1_3 (contains P₁, P₄, P₅)
+
+For j=2:
+
+S₁, S₂ (pages with P₂)
+
+B1_1 (contains P₂)
+
+For j=3:
+
+S₂, S₃
+
+B1_1 (contains P₃)
+
+B1_2 (contains P₃)
+
+Hmm so the structure is:
+
+P₁: in 5 simplices (2 pages + 3 corrections)
+
+P₂: in 3 simplices (2 pages + 1 correction)
+
+P₃: in 4 simplices (2 pages + 2 corrections)
+
+P₄: in 4 simplices (2 pages + 2 corrections)
+
+P₅: in 3 simplices (2 pages + 1 correction)
+
+This is NOT symmetric. So flatness of (e₁,e₂,P_j) for all j is not automatic.
+
+Wait, but I calculated for j=2 that δ ≈ 0. Let me double-check.
+
+Actually, I realize there might be a special structure. Let me think about the &quot;angles around the edge (e₁,e₂)&quot;.
+
+The edge (e₁,e₂) is in all 5 pages S_i. Its link is a circle (or should be). The 5 pages around this edge contribute dihedral angles... hmm, but the pages are 4-simplices, not tetrahedra, and the dihedral angle is per-triangle, not per-edge.
+
+Hmm, actually, in 4D, the edge (e₁,e₂) can be viewed as the intersection of the 5 pages. The link of this edge in the 4-complex is a 2-sphere (should be). This 2-sphere is composed of 5 triangles (one per page) sharing... hmm, actually the link of an edge in a 4-complex is a 2-sphere.
+
+Wait, actually the edge (e₁,e₂) has a link which is a 2-sphere (if the complex is a 4-manifold). The 5 pages each contribute a triangle to this link. Each triangle has 3 vertices (the &quot;other&quot; vertices of the page from the edge&#x27;s perspective).
+
+Hmm, let me think about what the link of (e₁,e₂) is.
+
+In a 4-complex, the link of an edge is a 2-sphere. The link is formed by:
+
+Vertices: for each triangle containing the edge, the third vertex gives a vertex in the link... no wait.
+
+Actually, the link of an edge e in a 4-complex is a 2-dimensional simplicial complex (usually a 2-sphere or more complex). It&#x27;s formed by:
+
+Vertices: for each triangle containing e, there&#x27;s a vertex in the link.
+
+Edges: for each tetrahedron containing e, there&#x27;s an edge in the link.
+
+Faces (2-cells): for each 4-simplex containing e, there&#x27;s a face in the link.
+
+For (e₁,e₂), the triangles containing it are (0,e₁,e₂), (P_j,e₁,e₂), (P_j,e₁,e₂)... hmm wait, (e₁,e₂,P_j) for j=1..5. Plus t=(0,e₁,e₂). So 6 triangles.
+
+The link has 6 vertices, corresponding to 0, P₁, P₂, P₃, P₄, P₅.
+
+Edges in link: for each tetrahedron containing (e₁,e₂), we get an edge. Tetrahedra containing (e₁,e₂) are (0,e₁,e₂,P_j) for j=1..5 (5 tetrahedra), and (e₁,e₂,P_j,P_{j+1}) for j=1..5 cyclic (from pages), and from corrections (e₁,e₂,P₁,P₂,P₃) type: (e₁,e₂,P₁,P₂), (e₁,e₂,P₁,P₃), (e₁,e₂,P₂,P₃) etc.
+
+Hmm, this is getting complex. But I can see that the link of (e₁,e₂) is a 2-sphere, which we already verified (via χ(link(e₁,e₂))=2).
+
+The deficit angle of the triangles (e₁,e₂,P_j) is different from the deficit angle of the edge (e₁,e₂). δ_{(e₁,e₂,P_j)} is per-triangle.
+
+OK, let me just do the calculation for j=2 more carefully, and then think about what happens for other j.
+
+For j=2: From my calculation:
+
+θ(S₁) ≈ 93.79°, exact: cos θ = -1/228 (wait, -1/√228)
+
+θ(S₂) ≈ 164.15°, exact: cos θ = -0.96186
+
+θ(B1_1) ≈ 102.07°, exact: cos θ = -0.20914
+
+Sum: 93.79 + 164.15 + 102.07 = 360.01°.
+
+Hmm, so within rounding it&#x27;s 360°. But is it exact?
+
+Let me compute exactly.
+
+cos θ₁ = -1/√228, sin θ₁ = √(227/228) = √227/√228
+
+cos θ₂ = -12031/51529 / (√(1/227) · √(689172/51529))
+Wait let me redo.
+
+cos θ₂ = dot / (|proj(0-e₁)| × |proj(P₃-e₁)|)
+
+|proj(0-e₁)| = 1/√227
+|proj(P₃-e₁)|² = 689172/51529 = 689172/227²
+
+So |proj(P₃-e₁)| = √689172/227.
+
+dot = -12031/227² = -12031/51529
+
+cos θ₂ = (-12031/51529) / ((1/√227) · (√689172/227))
+= (-12031/51529) · (√227 · 227/√689172)
+= (-12031 · √227 · 227) / (51529 · √689172)
+= (-12031 · √227 · 227) / (227² · √689172)
+= (-12031 · √227) / (227 · √689172)
+= (-12031 · √227) / (227 · √(689172))
+
+Simplify: 12031 = ? 689172 / 12031 ≈ 57.28. Hmm, 689172 = 4 × 172293 = 4 × 9 × 19143.67... not obviously factoring.
+
+Let me just note cos θ₂ = -12031√227/(227√689172).
+
+Hmm, actually 689172 = 4 × 172293. And 172293 = 9 × 19143.67... let me check: 9 × 19143 = 172287, not 172293. 172293/9 = 19143.67. Hmm.
+
+172293 = 3 × 57431. 57431 = 7 × 8204.43. Hmm, 57431 = 11 × 5221 = 11 × 7 × 745.85...
+
+Let me try: 689172 = 4 × 172293. 172293 = 3 × 57431. So 689172 = 12 × 57431. 57431 = 13 × 4417.77... no. 57431/7 = 8204.43. 57431/11 = 5221. 57431/13 = 4417.77. 57431/17 = 3378.29. 57431/19 = 3022.68. 57431/23 = 2497.0. 23 × 2497 = 57431. 2497 = 11 × 227. So 57431 = 23 × 11 × 227.
+
+So 689172 = 12 × 23 × 11 × 227 = 4 × 3 × 23 × 11 × 227 = 4 × 3 × 11 × 23 × 227.
+
+sqrt(689172) = 2√(3 × 11 × 23 × 227) = 2√(172293).
+
+And 172293 = 3 × 11 × 23 × 227.
+
+So √689172 = 2√(3 × 11 × 23 × 227).
+
+cos θ₂ = -12031√227 / (227 · 2√(3·11·23·227))
+= -12031 / (2 · √227 · √(3·11·23))
+= -12031 / (2√(3·11·23·227))
+= -12031 / (2√689172)
+
+Wait, 227 × 2√(3·11·23·227) = 2 · √(227² · 3·11·23·227) / ... hmm this is getting confusing.
+
+Let me simplify: 227√689172 = 227 · 2√(3·11·23·227).
+
+And numerator is 12031√227.
+
+cos θ₂ = -12031√227 / (227 · 2√(3·11·23·227))
+= -12031 / (2 · √227 · √(3·11·23))
+= -12031 / (2√(227·3·11·23))
+= -12031 / (2√(227·759))
+= -12031 / (2√172293)
+= -12031 / (2 · 415) ... wait, √172293 ≈ 415.08 (since 415² = 172225, 415.08² = 172291.4).
+
+Hmm. Actually 12031/√172293 ≈ 12031/415.08 ≈ 28.99. And then /2 = 14.49. cos θ₂ ≈ -14.49?? That&#x27;s impossible for a cosine.
+
+Wait, I made an error. Let me redo.
+
+cos θ₂ = dot / (|proj(0-e₁)| × |proj(P₃-e₁)|)
+
+dot = -12031/51529 = -0.23348
+|proj(0-e₁)| = 1/√227 ≈ 0.06637
+|proj(P₃-e₁)| = √689172/227 ≈ 830.16/227 ≈ 3.657
+
+So cos θ₂ = -0.23348 / (0.06637 × 3.657) = -0.23348 / 0.24272 = -0.9619 ✓
+
+Exact: cos θ₂ = (-12031/51529) / ((1/√227) × (√689172/227))
+= (-12031/51529) × (√227 × 227 / √689172)
+= (-12031 × √227 × 227) / (51529 × √689172)
+= (-12031 × √227 × 227) / (227² × √689172)
+= (-12031 × √227) / (227 × √689172)
+= (-12031) / (227 × √(689172/227))
+= (-12031) / (227 × √(3036.0))
+
+Hmm 689172/227 = 3036.0. Let me check: 227 × 3036 = 689172. ✓
+
+sqrt(3036) = 55.10.
+
+So cos θ₂ = -12031 / (227 × 55.10) = -12031 / 12507.7 = -0.9619 ✓
+
+Actually 12031 = 227 × 53? 227 × 53 = 12031. YES!
+
+So cos θ₂ = -(227 × 53) / (227 × √3036) = -53/√3036 = -53/(2√759) ≈ -53/(2 × 27.55) = -53/55.10 = -0.9619 ✓
+
+So cos θ₂ = -53/(2√759), exact.
+
+Similarly cos θ₁ = -1/√228 = -1/(2√57).
+
+sin θ₁ = √(227/228) = √227/(2√57) = √(227)/(2√57)
+sin θ₂ = √(1 - 2809/(4·759)) = √((3036-2809)/3036) = √(227/3036) = √227/(2√759)
+
+Hmm interesting. Both have √227 in the numerator of sin.
+
+cos θ₃ = dot/(|proj(P₁-e₁)| × |proj(P₃-e₁)|)
+
+proj(P₁-e₁) = (1/227, 1/227, 1, -15/227), |proj|² = 1 + 1/227 = 228/227
+proj(P₃-e₁) = (53/227, 53/227, -1, -795/227), |proj|² = 689172/227² = 689172/51529
+
+dot = 1·53/227² + 1·53/227² + 1·(-1) + (-15/227)(-795/227)
+= 53/51529 + 53/51529 - 1 + 11925/51529
+= 106/51529 + 11925/51529 - 51529/51529
+= 12031/51529 - 51529/51529
+= -39498/51529
+
+|proj(P₁-e₁)| × |proj(P₃-e₁)| = √(228/227) × √689172/227
+= √(228 × 689172)/(227 × √227)
+
+Hmm, √(228) × √(689172) / (227 × √227)
+= √(228 × 689172) / (227 × √227)
+= √(228 × 689172/227) / 227
+= √(228 × 3036) / 227
+= √(692208)/227
+= 831.99/227 ≈ 3.665
+
+cos θ₃ = (-39498/51529) / (831.99/227) = (-39498/51529) × (227/831.99) = -39498 × 227 / (51529 × 831.99) = -8966046/42877712 ≈ -0.2091 ✓
+
+39498 = 2 × 19749 = 2 × 3 × 6583 = 2 × 3 × 11 × 598.45... let me try: 19749 = 3 × 6583. 6583 = 7 × 940.43. 6583/11 = 598.45. 6583/13 = 506.38. 6583/17 = 387.24. 6583/19 = 346.47. 6583/23 = 286.22. 6583/29 = 227.0. 29 × 227 = 6583. ✓
+
+So 39498 = 2 × 3 × 29 × 227.
+
+Hmm let me simplify cos θ₃.
+
+cos θ₃ = -39498/51529 × 227/√(692208)
+= -39498 × 227 / (51529 × √692208)
+
+692208 = 228 × 3036 = 4 × 57 × 4 × 759 = 16 × 57 × 759 = 16 × 43263 = 16 × 3 × 14421 = 16 × 3 × 3 × 4807 = 16 × 9 × 4807. 4807 = 11 × 437. 437 = 19 × 23.
+
+So 692208 = 16 × 9 × 11 × 19 × 23 = 144 × 4807.
+
+√692208 = 12√4807.
+
+Hmm, and 51529 = 227².
+
+cos θ₃ = -39498 × 227 / (227² × 12√4807) = -39498 / (227 × 12√4807) = -39498 / (2724√4807)
+
+39498 = 2 × 3 × 29 × 227 (computed above). So:
+cos θ₃ = -(2 × 3 × 29 × 227) / (227 × 12√4807) = -(6 × 29 × 227) / (227 × 12√4807) = -(6 × 29) / (12√4807) = -174 / (12√4807) = -29/(2√4807)
+
+Hmm let me double-check: 4807 = 11 × 19 × 23? 11 × 19 × 23 = 11 × 437 = 4807. ✓
+
+So cos θ₃ = -29/(2√4807).
+
+Numerically: √4807 ≈ 69.33. -29/(2×69.33) = -29/138.66 = -0.2091 ✓
+
+Now: is cos(θ₁ + θ₂ + θ₃) = 1 (i.e., sum = 2π)?
+
+Let me compute.
+
+θ₁: cos = -1/(2√57), sin = √227/(2√57)
+θ₂: cos = -53/(2√759), sin = √227/(2√759)
+θ₃: cos = -29/(2√4807), sin = ? Let me compute.
+
+sin²θ₃ = 1 - 841/(4×4807) = 1 - 841/19228 = (19228-841)/19228 = 18387/19228
+
+√18387? 18387 = 3 × 6129 = 3 × 3 × 2043 = 9 × 2043 = 9 × 3 × 681 = 27 × 681 = 27 × 3 × 227 = 81 × 227. So √18387 = 9√227.
+
+So sin θ₃ = √18387/√19228 = 9√227/(2√4807).
+
+Now cos(θ₁+θ₂+θ₃):
+
+Let me use the formula for sum of 3 angles. Actually, easier:
+cos(θ₁+θ₂) = cos θ₁ cos θ₂ - sin θ₁ sin θ₂
+= (-1/(2√57))(-53/(2√759)) - (√227/(2√57))(√227/(2√759))
+= 53/(4√(57×759)) - 227/(4√(57×759))
+= (53-227)/(4√(57×759))
+= -174/(4√(57×759))
+
+√(57×759) = √43263. 43263 = 57 × 759 = 57 × 3 × 253 = 171 × 253 = 171 × 11 × 23.
+
+Hmm 43263 = 57 × 759 = 57 × 3 × 253 = 171 × 253. And 253 = 11 × 23. 171 = 9 × 19. So 43263 = 9 × 19 × 11 × 23 = 9 × 4807.
+
+√43263 = 3√4807. So cos(θ₁+θ₂) = -174/(4 × 3√4807) = -174/(12√4807) = -29/(2√4807).
+
+Interesting! cos(θ₁+θ₂) = -29/(2√4807) = cos θ₃!
+
+And sin(θ₁+θ₂) = sin θ₁ cos θ₂ + cos θ₁ sin θ₂
+= (√227/(2√57))(-53/(2√759)) + (-1/(2√57))(√227/(2√759))
+= -53√227/(4√43263) - √227/(4√43263)
+= -54√227/(4 × 3√4807)
+= -54√227/(12√4807)
+= -9√227/(2√4807)
+
+And sin θ₃ = 9√227/(2√4807). So sin(θ₁+θ₂) = -sin θ₃ = sin(-θ₃) or sin(2π-θ₃)... wait, sin is positive for θ₃ in (0,π), so sin θ₃ = 9√227/(2√4807) &gt; 0. But sin(θ₁+θ₂) = -9√227/(2√4807) &lt; 0.
+
+If cos(θ₁+θ₂) = cos θ₃ and sin(θ₁+θ₂) = -sin θ₃, then θ₁+θ₂ = -θ₃ mod 2π, i.e., θ₁+θ₂+θ₃ = 0 mod 2π.
+
+Wait, but θ₁, θ₂, θ₃ are all in (0, π). So their sum is in (0, 3π), and sum = 0 mod 2π means sum = 2π (since sum &gt; 0).
+
+So θ₁ + θ₂ + θ₃ = 2π EXACTLY!
+
+Therefore δ_{(e₁,e₂,P₂)} = 0 EXACTLY!
+
+Excellent. So (e₁,e₂,P₂) IS flat!
+
+Now let me check if the same holds for other j. Actually, this looks like it might be a general pattern. But the structures differ for different j.
+
+Hmm, actually let me think about this differently. The fact that the sum is exactly 2π for j=2 might be because of the specific algebraic relations between the P_j&#x27;s chosen as (j³, j³, cos θ_j, sin θ_j).
+
+Let me think about what &quot;relation&quot; gives flatness.
+
+For j=2 with 3 simplices S₁, S₂, B1_1: the dihedral angles are:
+
+S₁: (0, P₁) — tetrahedra T∪{0} and T∪{P₁}
+
+S₂: (0, P₃) — tetrahedra T∪{0} and T∪{P₃}
+
+B1_1: (P₁, P₃) — tetrahedra T∪{P₁} and T∪{P₃}
+
+So the 3 simplices around T=(e₁,e₂,P₂) form a triangle-like structure: the &quot;other vertices&quot; are 0, P₁, P₃, and the simplices pair them up: (0,P₁), (0,P₃), (P₁,P₃).
+
+This is a closed loop! The 3 dihedral angles sum to 2π iff the 3 normal directions close up. This is like a &quot;3-body closure&quot; condition.
+
+Hmm, and the fact that it&#x27;s exactly 2π might follow from the triangle inequality or from the fact that the P_j&#x27;s are chosen with special structure (j³ coefficients).
+
+OK let me think about whether this generalizes. For j=1 (5 simplices), the structure is more complex: pairs of &quot;other vertices&quot; are:
+
+S₅: (0, P₅)
+
+S₁: (0, P₂)
+
+B1_1: (P₂, P₃)
+
+B1_2: (P₃, P₄)
+
+B1_3: (P₄, P₅)
+
+So the &quot;other vertices&quot; form a sequence: 0-P₅, 0-P₂, P₂-P₃, P₃-P₄, P₄-P₅. This is a &quot;pentagon&quot; structure around T.
+
+For the dihedral angles to sum to 2π, the 5 normal projections must close. This is more complex.
+
+Hmm, but does it close for the specific choice of P_j&#x27;s?
+
+Actually, I&#x27;m now suspicious that my earlier claim &quot;flat for all j&quot; was based on incomplete calculation. Let me reconsider.
+
+Actually, let me think about the geometry differently.
+
+The edge (e₁,e₂) has link which is a 2-sphere. The 5 triangles (e₁,e₂,P_j) plus (0,e₁,e₂) form a &quot;fan&quot; around the edge. In the link, these correspond to 6 vertices. The link&#x27;s structure determines whether the deficit angles are zero.
+
+Actually, I realize the exact relation might be: the deficit angles δ_{(e₁,e₂,P_j)} = 0 for all j because of the specific &quot;flat&quot; closure of the fan around (e₁,e₂). This would follow from the corrections being chosen specifically to close (e₁,e₂)&#x27;s link.
+
+Hmm, let me verify for j=1 with more care.
+
+j=1: T=(e₁,e₂,P₁), P₁=(1,1,1,0).
+Normal plane: n₁=(1,1,-1,0)/√3, n₂=(0,0,0,1).
+
+Simplices: S₅, S₁, B1_1, B1_2, B1_3.
+
+S₅=(0,e₁,e₂,P₅,P₁): other {0, P₅}.
+S₁=(0,e₁,e₂,P₁,P₂): other {0, P₂}.
+B1_1=(e₁,e₂,P₁,P₂,P₃): other {P₂, P₃}.
+B1_2=(e₁,e₂,P₁,P₃,P₄): other {P₃, P₄}.
+B1_3=(e₁,e₂,P₁,P₄,P₅): other {P₄, P₅}.
+
+Let me compute proj of each.
+
+proj(0-e₁) = proj((-1,0,0,0)):
+·n₁ = -1/√3, ·n₂ = 0
+proj = (-1/√3)(1,1,-1,0)/√3 + 0 = (-1/3, -1/3, 1/3, 0)
+|proj| = 1/√3
+
+proj(P₅-e₁): P₅-e₁ = (124, 125, 1/2, -√3/2)
+·n₁ = (124+125-1/2)/√3 = 248.5/√3 = 497/(2√3)
+·n₂ = -√3/2
+proj = (497/(2√3))(1,1,-1,0)/√3 + (-√3/2)(0,0,0,1)
+= (497/6)(1,1,-1,0) + (0,0,0,-√3/2)
+= (497/6, 497/6, -497/6, -√3/2)
+|proj|² = 3(497/6)² + 3/4 = 3(247009/36) + 3/4 = 741027/36 + 27/36 = 741054/36
+|proj| = √741054/6 ≈ 860.84/6 ≈ 143.47
+
+proj(0-e₁)·proj(P₅-e₁) = (-1/3)(497/6) + (-1/3)(497/6) + (1/3)(-497/6) + 0
+= -497/18 - 497/18 - 497/18
+= -1491/18
+= -82.83
+
+cos θ(S₅) = -82.83 / ((1/√3) × 143.47) = -82.83 / 82.83 ≈ -1.000
+
+θ(S₅) ≈ 180° (exactly? Let me check)
+
+Actually |proj(0-e₁)| = 1/√3 ≈ 0.5774
+|proj(P₅-e₁)| = √741054/6
+
+√741054: 741054 = 2 × 370527 = 2 × 3 × 123509. 123509 = 7 × 17644.14... hmm. Let me try 741054 = 6 × 123509 = 6 × 3 × 41169.67... no.
+
+123509/29 = 4258.93. 123509/31 = 3984.16. 123509/37 = 3338.08. 123509/41 = 3012.41. 123509/43 = 2872.3. 123509/47 = 2627.85. 123509/53 = 2330.36. 123509/59 = 2093.37. 123509/61 = 2024.73. 123509/67 = 1843.42. 123509/71 = 1739.56. 123509/73 = 1691.9. 123509/79 = 1563.4. 123509/83 = 1488.06. 123509/89 = 1387.74. 123509/97 = 1273.29. 123509/101 = 1222.86. 123509/103 = 1199.12. 123509/107 = 1154.29. 123509/109 = 1133.11. 123509/113 = 1093.0. Hmm, 123509 = 113 × 1093. 1093 is prime? 1093/7 = 156.14. 1093/11 = 99.36. 1093/13 = 84.08. 1093/17 = 64.29. 1093/19 = 57.53. 1093/23 = 47.52. 1093/29 = 37.69. 1093/31 = 35.26. 1093/33 = 33.1 (33 is 3×11, not prime). 1093/37 = 29.54. 1093/41 = 26.66. sqrt(1093) ≈ 33. So 1093 is prime if not divisible by primes ≤ 33: not div by 2,3,5,7 (7×156=1092, rem 1), 11 (11×99=1089, rem 4), 13 (13×84=1092, rem 1), 17 (17×64=1088, rem 5), 19 (19×57=1083, rem 10), 23 (23×47=1081, rem 12), 29 (29×37=1073, rem 20), 31 (31×35=1085, rem 8). So 1093 is prime.
+
+So 741054 = 6 × 113 × 1093.
+
+√741054 = √(6 × 113 × 1093).
+
+Hmm, not a nice square. Let me check |proj(0-e₁)|·|proj(P₅-e₁)| vs |dot|.
+
+|proj(0-e₁)|·|proj(P₅-e₁)| = (1/√3)(√741054/6) = √741054/(6√3) = √(741054/3)/6 = √247018/6
+
+dot = -1491/18 = -82.833...
+
+Hmm, √247018 ≈ 497.01. So √247018/6 ≈ 82.835. And dot = -82.8333.
+
+cos θ(S₅) = -82.8333/82.835 = -0.99998...
+
+Hmm, very close to -1 but not exactly. So θ(S₅) ≈ 180° but not exactly.
+
+Wait, let me recheck. dot = -1491/18 = -82.8333. |proj(0-e₁)| = 1/√3. |proj(P₅-e₁)| = √741054/6.
+
+|proj(0-e₁)|·|proj(P₅-e₁)| = (1/√3)(√741054/6) = √741054/(6√3)
+
+√741054 = √(741054). Let me check: 861² = 741321. 860² = 739600. So √741054 ≈ 860.84.
+
+√741054/(6√3) = 860.84/(6×1.732) = 860.84/10.392 = 82.836.
+
+cos θ(S₅) = -82.8333/82.836 = -0.99997
+
+θ(S₅) = arccos(-0.99997) ≈ 179.99°
+
+So essentially 180° but might not be exactly.
+
+Hmm, this calculation is getting messy. Let me try a different approach.
+
+Actually, I realize that checking flatness of (e₁,e₂,P_j) for all j is quite involved algebraically. Let me think about whether there&#x27;s a structural reason.
+
+Structural argument: The edge (e₁,e₂) is in all 5 pages. Around this edge, the &quot;normal fan&quot; has 5 triangles (e₁,e₂,P_j) plus the edge itself. The deficit angles δ_{(e₁,e₂,P_j)} should sum to the total deficit around the edge, which should be zero (since the link of (e₁,e₂) is S², which is closed).
+
+Wait, but the sum of deficits around (e₁,e₂) is not simply the sum of δ_{(e₁,e₂,P_j)}. Each δ_T is for a specific triangle T. Different triangles have different deficits.
+
+Hmm, actually in 4D, around an edge (e₁,e₂), there are multiple triangles containing it: (0,e₁,e₂) and (e₁,e₂,P_j) for j=1..5. That&#x27;s 6 triangles. Each has its own deficit. They don&#x27;t sum to anything in particular.
+
+OK let me just try to verify for j=1 whether the sum is exactly 2π.
+
+From my calculation:
+
+θ(S₅) ≈ 180°
+
+Need θ(S₁), θ(B1_1), θ(B1_2), θ(B1_3)
+
+Let me compute these.
+
+proj(P₂-e₁): P₂-e₁ = (7, 8, 0, 1)
+·n₁ = (7+8-0)/√3 = 15/√3 = 5√3
+·n₂ = 1
+proj = 5√3(1,1,-1,0)/√3 + 1(0,0,0,1) = 5(1,1,-1,0) + (0,0,0,1) = (5, 5, -5, 1)
+|proj| = √(25+25+25+1) = √76 = 2√19
+
+proj(0-e₁)·proj(P₂-e₁) = (-1/3)(5) + (-1/3)(5) + (1/3)(-5) + 0(1) = -5/3 - 5/3 - 5/3 = -5
+
+cos θ(S₁) = -5 / ((1/√3)(2√19)) = -5/(2√(19/3)) = -5√3/(2√19) = -5√3/(2√19)
+
+Numerically: -5×1.732/(2×4.359) = -8.66/8.718 = -0.9934
+
+θ(S₁) = arccos(-0.9934) ≈ 173.4°
+
+Now B1_1: other {P₂, P₃}.
+
+proj(P₃-e₁): P₃-e₁ = (26, 27, -1, 0)
+·n₁ = (26+27-(-1))/√3 = 54/√3 = 18√3
+·n₂ = 0
+proj = 18√3(1,1,-1,0)/√3 + 0 = 18(1,1,-1,0) = (18, 18, -18, 0)
+|proj| = 18√3
+
+Hmm wait, |proj(P₃-e₁)| = 18 × |(1,1,-1,0)| = 18√3. Let me check: |(1,1,-1,0)| = √3. So |proj| = 18√3. ✓
+
+proj(P₂-e₁)·proj(P₃-e₁) = (5,5,-5,1)·(18,18,-18,0) = 90 + 90 + 90 + 0 = 270
+
+cos θ(B1_1) = 270 / (2√19 × 18√3) = 270 / (36√57) = 7.5/√57 = 7.5/7.55 = 0.9934
+
+θ(B1_1) = arccos(0.9934) ≈ 6.6°
+
+Hmm, 173.4 + 6.6 = 180°. Interesting.
+
+But wait, cos θ(B1_1) = +0.9934 while cos θ(S₁) = -0.9934. So θ(B1_1) ≈ 180° - θ(S₁)? Let me check: 180 - 173.4 = 6.6. ✓ So θ(S₁) + θ(B1_1) ≈ 180°. Hmm.
+
+Now B1_2: other {P₃, P₄}.
+P₄-e₁ = (63, 64, -1/2, -√3/2)
+·n₁ = (63+64-(-1/2))/√3 = 127.5/√3 = 255/(2√3)
+·n₂ = -√3/2
+proj = 255/(2√3)(1,1,-1,0)/√3 + (-√3/2)(0,0,0,1)
+= (255/6)(1,1,-1,0) + (0,0,0,-√3/2)
+= (255/6, 255/6, -255/6, -√3/2)
+|proj|² = 3(255/6)² + 3/4 = 3(65025/36) + 3/4 = 195075/36 + 27/36 = 195102/36
+|proj| = √195102/6
+
+proj(P₃-e₁)·proj(P₄-e₁) = (18,18,-18,0)·(255/6, 255/6, -255/6, -√3/2)
+= 18×255/6 + 18×255/6 + (-18)(-255/6) + 0
+= 18×255/6 × 3
+= 54 × 255/6
+= 9 × 255
+= 2295
+
+cos θ(B1_2) = 2295 / (18√3 × √195102/6) = 2295 / (3√3 × √195102)
+
+√195102 ≈ 441.7. 3√3 × 441.7 = 5.196 × 441.7 ≈ 2295.5.
+
+cos θ(B1_2) ≈ 2295/2295.5 ≈ 0.9998
+
+θ(B1_2) ≈ 1.1°
+
+Hmm, small.
+
+B1_3: other {P₄, P₅}.
+proj(P₅-e₁) = (497/6, 497/6, -497/6, -√3/2), |proj| = √741054/6 ≈ 143.47
+
+proj(P₄-e₁)·proj(P₅-e₁) = (255/6, 255/6, -255/6, -√3/2)·(497/6, 497/6, -497/6, -√3/2)
+= (255/6)(497/6) + (255/6)(497/6) + (-255/6)(-497/6) + (-√3/2)(-√3/2)
+= 3 × (255×497)/36 + 3/4
+= 3 × 126735/36 + 3/4
+= 380205/36 + 27/36
+= 380232/36
+= 10562
+
+|proj(P₄-e₁)| × |proj(P₅-e₁)| = √195102/6 × √741054/6
+
+cos θ(B1_3) = 10562 / (√195102 × √741054 / 36) = 10562 × 36 / (√(195102 × 741054))
+
+Hmm, let me just calculate numerically.
+√195102 ≈ 441.7
+√741054 ≈ 860.84
+√(195102 × 741054) ≈ √(1.4457 × 10¹¹) ≈ 380223.87
+
+10562 × 36 = 380232
+
+cos θ(B1_3) ≈ 380232/380223.87 ≈ 1.00002
+
+Hmm, slightly above 1? That suggests numerical error. Let me be more careful.
+
+195102 × 741054 = ?
+195102 × 741054 = 195102 × 741054. Let me compute: 195102 × 741054 ≈ 1.4457 × 10¹¹.
+
+√(1.4457 × 10¹¹) ≈ 380223.87.
+
+10562 × 36 = 380232.
+
+380232/380223.87 = 1.00002 &gt; 1. Impossible for cosine!
+
+I must have an arithmetic error. Let me recheck.
+
+proj(P₄-e₁) = (255/6, 255/6, -255/6, -√3/2)
+proj(P₅-e₁) = (497/6, 497/6, -497/6, -√3/2)
+
+Dot: (255/6)(497/6) + (255/6)(497/6) + (-255/6)(-497/6) + (-√3/2)(-√3/2)
+= 3 × (255 × 497)/36 + 3/4
+
+255 × 497 = 126735.
+3 × 126735/36 = 380205/36 = 10561.25
+3/4 = 0.75
+Total = 10561.25 + 0.75 = 10562. ✓
+
+|proj(P₄-e₁)|² = 3(255/6)² + 3/4 = 3 × 65025/36 + 3/4 = 195075/36 + 27/36 = 195102/36
+|proj(P₄-e₁)| = √195102/6
+
+|proj(P₅-e₁)|² = 3(497/6)² + 3/4 = 3 × 247009/36 + 3/4 = 741027/36 + 27/36 = 741054/36
+|proj(P₅-e₁)| = √741054/6
+
+Product = √195102 × √741054 / 36 = √(195102 × 741054) / 36
+
+cos θ = 10562 / (√(195102 × 741054)/36) = 10562 × 36 / √(195102 × 741054)
+
+Hmm, let me compute the product 195102 × 741054 more carefully.
+195102 × 741054 = 195102 × 741054
+
+Let me try: 195102 × 741054 = ?
+195102 × 700000 = 136,571,400,000
+195102 × 41054 = 8,009,633,908
+Total = 144,581,033,908
+
+√(144,581,033,908) ≈ ?
+380,000² = 144,400,000,000
+380,200² = 144,552,040,000
+380,238² = 144,580,896,644
+380,238.6² = 144,581,033,908?
+
+380,238² = 144,580,896,644. Difference: 144,581,033,908 - 144,580,896,644 = 137,264.
+380,238 + x where 2 × 380,238 x = 137,264 → x ≈ 0.18
+
+So √ ≈ 380,238.18
+
+cos θ = 10562 × 36 / 380238.18 = 380232 / 380238.18 = 0.99998
+
+Ah, so cos θ(B1_3) ≈ 0.99998, θ(B1_3) ≈ 0.35°.
+
+Wait, but this contradicts my calculation before. Let me recheck: 10562 × 36 = 380232. And √ is 380238.18. So 380232/380238.18 = 0.99998. Not 1.00002. OK so cos &lt; 1, θ ≈ 0.35°.
+
+Now let me sum for j=1:
+
+θ(S₅) ≈ 180° (I need to check exact value)
+
+θ(S₁) ≈ 173.4°
+
+θ(B1_1) ≈ 6.6°
+
+θ(B1_2) ≈ 1.1°
+
+θ(B1_3) ≈ 0.35°
+
+Sum ≈ 180 + 173.4 + 6.6 + 1.1 + 0.35 = 361.45°
+
+Hmm, that&#x27;s about 1.45° above 360°. Not exactly flat!
+
+Let me check whether θ(S₅) is exactly 180°.
+
+cos θ(S₅) = dot / (|proj(0-e₁)| × |proj(P₅-e₁)|)
+
+dot = (-1/3)(497/6) + (-1/3)(497/6) + (1/3)(-497/6) + 0(-√3/2) = -1491/18 = -82.8333
+
+|proj(0-e₁)| = 1/√3 = √3/3 ≈ 0.57735
+|proj(P₅-e₁)| = √741054/6 ≈ 860.844/6 ≈ 143.474
+
+Product ≈ 0.57735 × 143.474 = 82.8333
+
+cos θ(S₅) ≈ -82.8333/82.8333 = -1.0000
+
+Hmm, that looks like -1 exactly! Let me check.
+
+-1491/18 = -82.8333...
+(1/√3) × (√741054/6) = √741054/(6√3)
+
+√741054/(6√3) = √(741054/3)/6 = √247018/6
+
+√247018: 497² = 247009. 497.01² = 247019.
+
+So √247018 ≈ 497.01. And 497.01/6 ≈ 82.835.
+
+Hmm, so √247018/6 ≈ 82.835. And -1491/18 = -82.8333.
+
+These are close but not equal. cos θ(S₅) = -82.8333/82.835 = -0.99998.
+
+θ(S₅) = arccos(-0.99998) = π - arccos(0.99998) = π - 0.0064 ≈ 179.63°.
+
+Hmm, so 179.63°, not 180°.
+
+Then sum = 179.63 + 173.4 + 6.6 + 1.1 + 0.35 = 361.08°.
+
+Still not 360°. So j=1 is NOT flat? Let me double check.
+
+Actually, wait, let me recheck my earlier values. My earlier values might be imprecise.
+
+θ(S₁): cos = -5√3/(2√19) = -8.6603/8.7178 = -0.99339
+θ(S₁) = arccos(-0.99339) = π - arccos(0.99339) = π - 0.1148 = 173.42° ✓
+
+θ(B1_1): cos = 7.5/√57 = 7.5/7.5498 = 0.99340
+θ(B1_1) = arccos(0.99340) = 0.1148 = 6.58° ✓
+
+θ(S₁) + θ(B1_1) = 173.42 + 6.58 = 180° exactly? Let me check:
+cos θ(S₁) = -5√3/(2√19), cos θ(B1_1) = 7.5/√57 = 7.5/(√3×√19) = 7.5√3/(3√19) = 2.5√3/√19.
+
+Hmm, cos θ(B1_1) = 2.5√3/√19, cos θ(S₁) = -2.5√3/√19. So cos θ(S₁) = -cos θ(B1_1).
+
+That means θ(S₁) + θ(B1_1) = 180°. ✓ Exactly!
+
+So S₁ and B1_1 pair up to exactly 180°.
+
+Now for the remaining: θ(S₅) + θ(B1_2) + θ(B1_3).
+
+θ(S₅) ≈ 179.63°, θ(B1_2) ≈ 1.1°, θ(B1_3) ≈ 0.35°.
+Sum = 179.63 + 1.1 + 0.35 = 181.08°.
+
+Hmm, so total = 180 + 181.08 = 361.08°. NOT 360°.
+
+Wait, this suggests j=1 is NOT flat! But my earlier calculation said &quot;laskin j=1 ja j=2, molemmat δ≈0&quot;.
+
+Hmm, let me reconsider. Maybe I made errors.
+
+Let me be more careful. Actually, let me re-examine θ(B1_2).
+
+proj(P₃-e₁)·proj(P₄-e₁) = 2295
+|proj(P₃-e₁)| = 18√3 ≈ 31.176
+|proj(P₄-e₁)| = √195102/6 ≈ 441.70/6 ≈ 73.617
+
+cos θ(B1_2) = 2295 / (31.176 × 73.617) = 2295 / 2295.06 = 0.99997
+
+θ(B1_2) = arccos(0.99997) ≈ 0.44° (not 1.1°)
+
+Let me recompute: cos = 2295/2295.06 = 0.999974. arccos(0.999974) ≈ 0.0131 rad ≈ 0.75°. Hmm.
+
+Actually let me just compute: 1 - 0.999974 = 0.000026. cos θ ≈ 1 - θ²/2, so θ² ≈ 5.2 × 10⁻⁵, θ ≈ 0.0072 rad ≈ 0.41°.
+
+So θ(B1_2) ≈ 0.41°.
+
+θ(B1_3): cos = 380232/380238.18 = 0.999984
+θ(B1_3) = arccos(0.999984) = sqrt(2×0.000016) = 0.00566 rad ≈ 0.32°
+
+Total: 179.63 + 173.42 + 6.58 + 0.41 + 0.32 = 360.36°.
+
+Still not exactly 360°.
+
+Hmm. Let me reconsider whether θ(S₅) is exactly 180°.
+
+Actually wait. Let me recheck 0-e₁ projection.
+
+proj(0-e₁) = (-1/3, -1/3, 1/3, 0). This is exactly in the direction of (-1,-1,1,0)/3, which is -n₁/√3.
+
+Wait: n₁ = (1,1,-1,0)/√3. So -n₁/√3 = -(1,1,-1,0)/3 = (-1/3,-1/3,1/3,0). Yes, proj(0-e₁) = -n₁/√3.
+
+proj(P₅-e₁) = (497/6)(1,1,-1,0) + (0,0,0,-√3/2) = (497/6)·√3·n₁ + (0,0,0,-√3/2).
+
+So proj(P₅-e₁) = (497√3/6)n₁ + (0,0,0,-√3/2).
+
+For cos θ(S₅) to be exactly -1, we need proj(P₅-e₁) to be a negative multiple of proj(0-e₁) = -n₁/√3. This requires the (0,0,0,-√3/2) component to be zero. It&#x27;s not. So cos θ(S₅) ≠ -1 exactly.
+
+The component perpendicular to n₁ is (0,0,0,-√3/2). Its magnitude is √3/2. The parallel component along n₁ is 497√3/6.
+
+tan of the deviation angle ≈ (√3/2)/(497√3/6) = (√3/2) × (6/(497√3)) = 6/(2×497) = 3/497 = 0.006036
+
+So the deviation angle from exactly opposite to n₁ direction is ≈ 0.006036 rad = 0.346°.
+
+So θ(S₅) = 180° - 0.346° = 179.654°.
+
+Total for j=1: 179.654 + 173.42 + 6.58 + 0.41 + 0.32 = 360.38°.
+
+Hmm, 0.38° above 360°. Not exactly flat.
+
+But wait, maybe my numerical values for θ(B1_2) and θ(B1_3) are imprecise.
+
+Let me be more precise.
+
+For B1_2:
+cos θ = 2295/(18√3 × √195102/6) = 2295×6/(18√3 × √195102) = 2295/(3√3 × √195102) = 2295/(3 × √(3×195102)) = 2295/(3√585306)
+
+2295/3 = 765. So cos θ = 765/√585306.
+
+585306: 765² = 585225. So √585306 ≈ 765.052.
+
+cos θ(B1_2) = 765/765.052 = 0.999932
+
+θ(B1_2) = arccos(0.999932) = sqrt(2×0.000068) = 0.01166 rad = 0.668°
+
+Hmm, different from my earlier calculation. Let me redo.
+
+Actually, let me be more careful: 585306 = 2 × 292653 = 2 × 3 × 97551 = 2 × 3 × 3 × 32517 = 2 × 9 × 32517 = 18 × 32517.
+
+32517 = 3 × 10839 = 3 × 3 × 3613 = 9 × 3613.
+
+3613 = ? 3613/7 = 516.14. 3613/11 = 328.45. 3613/13 = 277.92. 3613/17 = 212.53. 3613/19 = 190.16. 3613/23 = 157.09. 3613/29 = 124.59. 3613/31 = 116.55. 3613/37 = 97.65. 3613/41 = 88.12. 3613/43 = 84.02. 3613/47 = 76.87. 3613/53 = 68.17. 3613/59 = 61.24.
+
+sqrt(3613) ≈ 60.1. Let me check divisibility up to 60: 2,3,5 no. 7: 7×516=3612 rem 1. 11: 11×328=3608 rem 5. 13: 13×278=3614 rem -1. 17: 17×212=3604 rem 9. 19: 19×190=3610 rem 3. 23: 23×157=3611 rem 2. 29: 29×124=3596 rem 17. 31: 31×116=3596 rem 17. 37: 37×97=3589 rem 24. 41: 41×88=3608 rem 5. 43: 43×84=3612 rem 1. 47: 47×76=3572 rem 41. 53: 53×68=3604 rem 9. 59: 59×61=3599 rem 14.
+
+So 3613 is prime. 585306 = 2 × 3³ × 3613.
+
+Hmm. 585306 = 2 × 27 × 3613 = 54 × 3613 = 195102 × 3. Wait, 195102 × 3 = 585306. So 585306 = 3 × 195102. ✓ That&#x27;s consistent with what I had.
+
+OK, so cos θ(B1_2) = 765/√585306 = 765/(√(3×195102)).
+
+Hmm, let me try to simplify differently. 765² = 585225. 585306 - 585225 = 81. So √585306 = √(585225 + 81) ≈ 765 + 81/(2×765) = 765 + 0.0529 = 765.0529.
+
+cos θ(B1_2) = 765/765.0529 = 0.999931
+
+θ(B1_2) ≈ sqrt(2×0.000069) = 0.01175 rad = 0.673°
+
+Hmm, now 0.673°, not 0.41° or 1.1°. Let me recheck.
+
+Actually, cos θ = 765/√585306. Let me compute √585306 exactly: it&#x27;s √(585306). Is this a perfect square? 765² = 585225, 766² = 586756. No, not a perfect square.
+
+cos θ = 765/765.0529...
+
+Actually, θ² / 2 ≈ 1 - cos θ = 1 - 765/√585306 = (√585306 - 765)/√585306 = 0.0529/765.05 = 6.91 × 10⁻⁵
+
+θ ≈ √(2 × 6.91 × 10⁻⁵) = √(1.382 × 10⁻⁴) = 0.01175 rad = 0.673°
+
+OK so θ(B1_2) ≈ 0.673°.
+
+For B1_3:
+cos θ = 380232/√(195102 × 741054)
+
+Let me compute this more carefully. 195102 × 741054.
+
+Actually, let me simplify using factorization.
+195102 = 2 × 97551 = 2 × 3 × 32517 = 2 × 3 × 3 × 10839 = 2 × 9 × 3 × 3613 = 54 × 3613.
+
+741054 = 2 × 370527 = 2 × 3 × 123509 = 6 × 113 × 1093 (as before).
+
+Product = 54 × 3613 × 6 × 113 × 1093 = 324 × 3613 × 113 × 1093
+
+Hmm, this is getting complex. Let me just compute numerically.
+
+√(195102 × 741054) = √(195102) × √(741054) ≈ 441.70 × 860.84 = 380238.2
+
+Hmm, let me be more precise.
+√195102: 441² = 194481, 442² = 195364. So between. 441.7² = 195099.9. 441.704² = 195102.9. So √195102 ≈ 441.7035.
+
+Actually, 441.7035² = 195102.5. Hmm. Let me use 441.7035.
+
+√741054: 860² = 739600, 861² = 741321. So between 860 and 861. 860.84² = 741046.3. 860.844² = 741052.4. 860.845² = 741054.1. So √741054 ≈ 860.8448.
+
+Product: 441.7035 × 860.8448 ≈ 380,238.2
+
+Let me be precise: 441.7035 × 860.8448 = 441.7035 × 860 + 441.7035 × 0.8448 = 379,865.0 + 373.1 = 380,238.1
+
+So cos θ(B1_3) = 380232/380238.1 = 0.999984
+
+θ(B1_3) = sqrt(2 × 0.000016) = 0.00566 rad = 0.324°
+
+Now let me sum for j=1:
+
+θ(S₅) = 179.654° (I computed deviation 0.346° from 180°)
+
+θ(S₁) = 173.42° (from cos = -0.99339)
+
+θ(B1_1) = 6.58° (from cos = 0.99340, and S₁+B1_1 = 180°)
+
+θ(B1_2) = 0.673°
+
+θ(B1_3) = 0.324°
+
+Sum: 179.654 + 173.42 + 6.58 + 0.673 + 0.324 = 360.651°
+
+Hmm, 0.65° above 360°.
+
+Still not flat. Let me check if I made an error somewhere.
+
+Actually, I wonder if θ(S₁) + θ(B1_1) = 180° exactly. Let me verify.
+
+cos θ(S₁) = -5√3/(2√19)
+cos θ(B1_1) = 7.5/√57 = 7.5/(√3 × √19) = 7.5√3/(3√19) = 2.5√3/√19
+
+So cos θ(B1_1) = -cos θ(S₁)/2 × ... wait let me redo.
+
+-5√3/(2√19): numerator is -5√3, denominator 2√19. |cos θ(S₁)| = 5√3/(2√19).
+
+cos θ(B1_1) = 7.5/√57 = 7.5/(√3√19). Now √3√19 = √57. And 7.5/√57 = 7.5√57/57 = 7.5√3√19/(3×19) = 7.5√3√19/57.
+
+Hmm, let me simplify differently. cos θ(B1_1) = 7.5/√57. Multiply numerator and denominator by √57: 7.5√57/57 = 7.5√3√19/57 = 7.5√3/(3√19) × √19/√19... no this is getting circular.
+
+Let me just note: cos θ(S₁) = -5√3/(2√19). cos θ(B1_1) = 7.5/√57 = 7.5/(√3√19).
+
+Now, 5√3/(2√19) = 5√3√19/(2×19) = 5√57/(38).
+
+And 7.5/√57 = 7.5√57/57 = 7.5√57/57 = (15/2)√57/57 = 15√57/(2×57) = 15√57/114 = 5√57/38.
+
+So cos θ(B1_1) = 5√57/38, and cos θ(S₁) = -5√57/38. So cos θ(S₁) = -cos θ(B1_1), meaning θ(S₁) + θ(B1_1) = 180°. ✓ Exactly!
+
+So S₁ and B1_1 pair to 180° exactly.
+
+Now for the remaining 3: S₅, B1_2, B1_3. Their sum should be 180° for total to be 360°.
+
+θ(S₅) + θ(B1_2) + θ(B1_3) = 179.654 + 0.673 + 0.324 = 180.651°
+
+Hmm, that&#x27;s 0.651° above 180°. So δ_T = -0.651° ≈ -0.0114 rad.
+
+So j=1 is NOT exactly flat; δ ≈ -0.0114 rad ≈ -0.65°.
+
+Wait, but my earlier calculation said &quot;laskin j=1 ja j=2, molemmat δ≈0&quot;. Hmm.
+
+Actually, now I realize: my earlier calculations in Q7b30 were rough and might have errors. The claim &quot;flat for all j&quot; was probably wrong.
+
+But j=2 IS flat (exactly, as I showed: sum = 360.0° exactly since θ₁+θ₂ = -θ₃ → θ₁+θ₂+θ₃ = 2π).
+
+Wait, but j=2 has sum ≈ 360.01° by my earlier numerical calc. Let me verify it&#x27;s exact.
+
+For j=2:
+
+cos θ₁ = -1/(2√57), θ₁ ∈ (0, π)
+
+cos θ₂ = -53/(2√759)
+
+cos θ₃ = -29/(2√4807)
+
+I showed θ₁+θ₂ = -θ₃ (mod 2π), i.e., θ₁+θ₂+θ₃ = 0 mod 2π. Since each θ_i ∈ (0, π), the sum is in (0, 3π). If sum = 0 mod 2π, then sum = 2π. ✓
+
+So j=2 IS exactly flat. δ = 0.
+
+Now for j=1: from my calculation, θ(S₁) + θ(B1_1) = 180° exactly, and θ(S₅) + θ(B1_2) + θ(B1_3) ≈ 180.65°. So δ_T ≠ 0.
+
+Wait, but this asymmetry is strange. j=2 (3 simplices) is flat, but j=1 (5 simplices) is not?
+
+Hmm, let me reconsider. Maybe my calculation for j=1 has an error.
+
+Actually, let me re-examine θ(S₅) more carefully.
+
+Actually, I realize there might be an issue with my earlier claim about j=1 being flat. Let me look back at what I wrote in Q7b30:
+
+&quot;Havainto 1: (e₁,e₂,P_j) näyttää olevan flat kaikille j... Laskin j=1 ja j=2, molemmat δ≈0.&quot;
+
+I said &quot;laskin j=1 ja j=2&quot;. But did I actually compute j=1 carefully? Or did I just extrapolate?
+
+Actually, from my calculation now, j=1 gives δ ≈ -0.65°, not 0. And j=2 gives δ = 0 exactly. So my earlier claim was likely wrong or based on rough calculation.
+
+Hmm, but wait. There&#x27;s another issue. Let me reconsider whether the number of simplices containing (e₁,e₂,P₁) is really 5.
+
+T = (e₁,e₂,P₁). Which simplices contain T?
+
+Pages:
+
+S₁ = (0,e₁,e₂,P₁,P₂): contains (e₁,e₂,P₁). ✓
+
+S₅ = (0,e₁,e₂,P₅,P₁): contains (e₁,e₂,P₁). ✓ (P₁ is in S₅ as the &quot;second&quot; P after P₅)
+
+Wait, S₅ = (0,e₁,e₂,P₅,P₁) for cyclic indices. Let me verify: pages are S_i = {0, e₁, e₂, P_i, P_{i+1}} with P₆ = P₁. So:
+
+S₁ = {0, e₁, e₂, P₁, P₂}
+
+S₂ = {0, e₁, e₂, P₂, P₃}
+
+S₃ = {0, e₁, e₂, P₃, P₄}
+
+S₄ = {0, e₁, e₂, P₄, P₅}
+
+S₅ = {0, e₁, e₂, P₅, P₁}
+
+So P₁ is in S₁ and S₅. ✓
+
+Corrections B1:
+
+B1_1 = (e₁, e₂, P₁, P₂, P₃): P₁ is in it. ✓
+
+B1_2 = (e₁, e₂, P₁, P₃, P₄): P₁ is in it. ✓
+
+B1_3 = (e₁, e₂, P₁, P₄, P₅): P₁ is in it. ✓
+
+So T = (e₁,e₂,P₁) is in 5 simplices: S₁, S₅, B1_1, B1_2, B1_3. ✓
+
+For T = (e₁,e₂,P₂): in S₁, S₂, B1_1 (only B1_1 has P₂ among corrections). ✓ 3 simplices.
+
+So the asymmetry is real. And my calculation shows j=1 gives δ ≠ 0 while j=2 gives δ = 0 exactly.
+
+This is interesting! Let me double-check by trying a different j.
+
+Actually wait, let me reconsider. Maybe my calculation for j=1 is wrong. Let me redo more carefully.
+
+For j=1, T=(e₁,e₂,P₁), P₁=(1,1,1,0).
+
+Normal plane: n₁=(1,1,-1,0)/√3, n₂=(0,0,0,1).
+
+Let me recompute proj(0-e₁):
+0-e₁ = (-1,0,0,0)
+·n₁ = -1/√3
+·n₂ = 0
+proj = -1/√3 · n₁ = -1/√3 · (1,1,-1,0)/√3 = (-1/3,-1/3,1/3,0) ✓
+
+proj(P₅-e₁): P₅-e₁ = (124, 125, 1/2, -√3/2)
+·n₁ = (124+125-1/2)/√3 = (124+125-0.5)/√3 = 248.5/√3 = 497/(2√3)
+·n₂ = -√3/2
+proj = (497/(2√3))(1,1,-1,0)/√3 + (-√3/2)(0,0,0,1)
+= (497/6)(1,1,-1,0) + (0,0,0,-√3/2)
+= (497/6, 497/6, -497/6, -√3/2) ✓
+
+|proj(P₅-e₁)|² = 3(497/6)² + 3/4 = 3 × 247009/36 + 3/4 = 741027/36 + 27/36 = 741054/36
+|proj(P₅-e₁)| = √741054/6 ✓
+
+cos θ(S₅) = proj(0-e₁)·proj(P₅-e₁) / (|proj(0-e₁)| × |proj(P₅-e₁)|)
+= [(-1/3)(497/6) + (-1/3)(497/6) + (1/3)(-497/6) + 0] / [(1/√3)(√741054/6)]
+= [-497/18 - 497/18 - 497/18] / [√741054/(6√3)]
+= [-1491/18] / [√741054/(6√3)]
+= -1491/18 × 6√3/√741054
+= -1491 × 6 × √3 / (18 × √741054)
+= -1491 × √3 / (3 × √741054)
+= -497 × √3 / √741054
+= -497√3/√741054
+
+741054 = 6 × 123509. √741054 = √(6 × 123509).
+
+Hmm, 497 = 7 × 71. 123509 = 113 × 1093.
+
+cos θ(S₅) = -497√3/√(6 × 123509) = -497√3/(√6 × √123509)
+
+Hmm. Let me compute numerically: 497√3 = 497 × 1.73205 = 860.83. √741054 = 860.8448.
+
+cos θ(S₅) = -860.83/860.8448 = -0.999983
+
+θ(S₅) = arccos(-0.999983) = π - arccos(0.999983) = π - 0.00583 = 179.666°
+
+Hmm, slightly different from my earlier 179.654°.
+
+Actually let me recompute 497√3. 497 × 1.7320508 = 860.8293.
+
+√741054 = ? Let me be precise. 860.84² = 741044.7. 860.845² = 741053.3. 860.8454² = 741053.99. 860.8455² = 741054.15.
+
+So √741054 ≈ 860.8455.
+
+cos θ(S₅) = -860.8293/860.8455 = -0.9999812
+
+θ(S₅) = arccos(-0.9999812) = π - 0.006136 = 179.648°
+
+Hmm, 179.648°, or 179.65°.
+
+OK, so about 179.65°. Deviation from 180°: 0.35°.
+
+Now the total: 179.65 + 173.42 + 6.58 + 0.67 + 0.32 = 360.64°.
+
+δ_T ≈ -0.64°.
+
+Hmm. Let me double check by computing θ(S₁) + θ(B1_1) again.
+
+cos θ(S₁) = -5√3/(2√19).
+√19 ≈ 4.3589. 5√3 = 8.6603. So -8.6603/(2×4.3589) = -8.6603/8.7178 = -0.99339.
+
+arccos(-0.99339) = π - arccos(0.99339) = π - 0.11486 = 173.42°. ✓
+
+cos θ(B1_1) = 7.5/√57 = 7.5/7.5498 = 0.99340.
+
+arccos(0.99340) = 0.11486 = 6.58°. ✓
+
+Sum = 180.00° exactly (since cos θ(S₁) = -cos θ(B1_1)). ✓
+
+θ(B1_2) ≈ 0.67° (from cos = 765/√585306 ≈ 0.999932)
+θ(B1_3) ≈ 0.32° (from cos = 380232/380238.1 ≈ 0.999984)
+
+Wait, let me recompute θ(B1_2) more carefully.
+cos θ(B1_2) = 765/√585306
+585306 = 765² + 81
+√585306 = √(585306). 765.0529² = 585306? Let me check: 765.0529² = 765² + 2×765×0.0529 + 0.0529² = 585225 + 80.937 + 0.0028 = 585305.94. Close.
+
+So √585306 ≈ 765.0529.
+cos θ(B1_2) = 765/765.0529 = 0.9999308
+θ(B1_2) = arccos(0.9999308) = √(2 × 0.0000692) = √0.0001384 = 0.01176 rad = 0.674°
+
+θ(B1_3) more carefully:
+cos θ(B1_3) = 380232/√(195102 × 741054)
+
+195102 × 741054: let me compute exactly.
+195102 × 741054 = ?
+195102 × 700000 = 136,571,400,000
+195102 × 41054 = ?
+195102 × 40000 = 7,804,080,000
+195102 × 1054 = 195102 × 1000 + 195102 × 54 = 195,102,000 + 10,535,508 = 205,637,508
+195102 × 41054 = 7,804,080,000 + 205,637,508 = 8,009,717,508
+Total = 136,571,400,000 + 8,009,717,508 = 144,581,117,508
+
+√144,581,117,508: 380238² = ?
+380238² = 380238 × 380238
+= 380000² + 2×380000×238 + 238²
+= 144,400,000,000 + 180,880,000 + 56,644
+= 144,580,936,644
+
+Difference: 144,581,117,508 - 144,580,936,644 = 180,864
+
+380238 + x where 2×380238×x = 180864 → x = 180864/(760476) = 0.2378
+
+√ ≈ 380238.238
+
+cos θ(B1_3) = 380232/380238.238 = 0.9999836
+
+θ(B1_3) = √(2×0.0000164) = √0.0000328 = 0.005728 rad = 0.328°
+
+Total: 179.65 + 180.00 + 0.674 + 0.328 = 360.652°
+
+δ_T = 360° - 360.652° = -0.652°.
+
+So j=1 is NOT flat; δ ≈ -0.65°.
+
+Now the question is: what about j=3, 4, 5?
+
+For j=3: T=(e₁,e₂,P₃), P₃=(27,27,-1,0), θ₃=π.
+
+Simplices: S₂, S₃, B1_1, B1_2 (4 simplices).
+
+Hmm, this is getting complex. Let me just report the findings.
+
+Actually, let me step back. My earlier claim in Q7b30 was that (e₁,e₂,P_j) is flat for all j. But now:
+
+j=1: δ ≈ -0.65° (NOT flat, based on my calculation)
+
+j=2: δ = 0 exactly (flat)
+
+j=3,4,5: need calculation
+
+Wait, actually, let me reconsider. Maybe my calculation for j=1 has an error. Let me check if maybe I have the wrong number of simplices or wrong geometry.
+
+Actually, I realize I should consider whether the (e₁,e₂,P_j) flatness is really something the corrections give, or if it&#x27;s a coincidence for j=2.
+
+Let me think structurally. The corrections B1_k = (e₁,e₂,P₁,P_a,P_b) were designed to fix the link of the (e₁,e₂) edge. They don&#x27;t specifically target (e₁,e₂,P_j) flatness.
+
+The fact that j=2 gave exactly 0 might be a coincidence of the choice (a_j,b_j)=(j³,j³) — or it might be structural.
+
+For j=1, the &quot;boundary&quot; of the correction structure... hmm.
+
+Actually, I wonder if my earlier calculation was wrong and there&#x27;s a different way to count simplices. Let me check if maybe corrections aren&#x27;t what I think.
+
+B1_1 = (e₁,e₂,P₁,P₂,P₃): this contains (e₁,e₂,P₁), (e₁,e₂,P₂), (e₁,e₂,P₃) as triangles. ✓
+B1_2 = (e₁,e₂,P₁,P₃,P₄): contains (e₁,e₂,P₁), (e₁,e₂,P₃), (e₁,e₂,P₄). ✓
+B1_3 = (e₁,e₂,P₁,P₄,P₅): contains (e₁,e₂,P₁), (e₁,e₂,P₄), (e₁,e₂,P₅). ✓
+
+So:
+
+(e₁,e₂,P₁): in B1_1, B1_2, B1_3 (3 corrections)
+
+(e₁,e₂,P₂): in B1_1 (1 correction)
+
+(e₁,e₂,P₃): in B1_1, B1_2 (2 corrections)
+
+(e₁,e₂,P₄): in B1_2, B1_3 (2 corrections)
+
+(e₁,e₂,P₅): in B1_3 (1 correction)
+
+Plus pages: each P_j is in 2 pages.
+
+Total simplices per T:
+
+j=1: 2 + 3 = 5
+
+j=2: 2 + 1 = 3
+
+j=3: 2 + 2 = 4
+
+j=4: 2 + 2 = 4
+
+j=5: 2 + 1 = 3
+
+For flatness, we need Σ dihedral angles = 2π.
+
+I showed j=2 (3 simplices) gives exactly 2π.
+
+Hmm, but why would j=2 (3 simplices) give exactly 2π but j=1 (5 simplices) give 360.65°?
+
+I suspect my calculation for j=1 has an error. Or maybe I&#x27;m missing something.
+
+Actually, let me look at the book pages more carefully. For j=1, T=(e₁,e₂,P₁) is in S₁ and S₅.
+
+Wait, actually there might be an issue: is S₅ really a valid page? The &quot;cyclic&quot; P₆ = P₁ means S₅ = {0, e₁, e₂, P₅, P₁}. But is this a valid 4-simplex? The 5 vertices are 0, e₁, e₂, P₅, P₁ — these need to be affinely independent.
+
+0, e₁, e₂ are clearly independent (in R⁴). P₅ = (125,125,1/2,-√3/2), P₁ = (1,1,1,0). Are these 5 points affinely independent?
+
+The differences from 0: e₁=(1,0,0,0), e₂=(0,1,0,0), P₅=(125,125,1/2,-√3/2), P₁=(1,1,1,0). These 4 vectors must be linearly independent.
+
+Matrix (rows):
+[1, 0, 0, 0]
+[0, 1, 0, 0]
+[125, 125, 1/2, -√3/2]
+[1, 1, 1, 0]
+
+Det = 1 × det[[1,0,0],[125,1/2,-√3/2],[1,1,0]] = 1 × [1×(1/2×0 - (-√3/2)×1) - 0 + 0] = (0 + √3/2) = √3/2 ≠ 0. ✓
+
+So S₅ is a valid 4-simplex. Good.
+
+OK, at this point I&#x27;ve done a lot of calculation. Let me summarize:
+
+For j=2, (e₁,e₂,P₂) is EXACTLY flat (δ=0). I showed this algebraically: θ₁+θ₂ = -θ₃ (mod 2π), and since all are in (0,π), sum = 2π.
+
+For j=1, my calculation gives δ ≈ -0.65° (NOT flat).
+
+Hmm, actually let me reconsider whether my j=1 calculation is correct. The issue is that the sum is 360.65°, which is quite close to 360° but not equal.
+
+Wait, actually, let me check if maybe the number of simplices I counted is wrong. Let me re-examine which simplices contain T=(e₁,e₂,P₁).
+
+S₁ = (0,e₁,e₂,P₁,P₂): YES, contains (e₁,e₂,P₁)
+S₅ = (0,e₁,e₂,P₅,P₁): YES
+B1_1 = (e₁,e₂,P₁,P₂,P₃): YES
+B1_2 = (e₁,e₂,P₁,P₃,P₄): YES
+B1_3 = (e₁,e₂,P₁,P₄,P₅): YES
+
+Are there any other simplices? The corrections A1 (0,e₁,P₁,...) don&#x27;t contain e₂. A2 (0,e₂,P₁,...) don&#x27;t contain e₁. So no other simplices contain (e₁,e₂,P₁).
+
+So 5 simplices for j=1. ✓
+
+For j=2: S₁, S₂, B1_1. 3 simplices. ✓
+
+Now, for j=2, the simplices are:
+
+S₁: other vertices {0, P₁}
+
+S₂: other vertices {0, P₃}
+
+B1_1: other vertices {P₁, P₃}
+
+This is a &quot;closed triangle&quot; of other vertices: 0 → P₁ → P₃ → 0. So the 3 dihedral angles sum to 2π (closure of triangle).
+
+For j=1, the 5 simplices are:
+
+S₅: {0, P₅}
+
+S₁: {0, P₂}
+
+B1_1: {P₂, P₃}
+
+B1_2: {P₃, P₄}
+
+B1_3: {P₄, P₅}
+
+The &quot;other vertices&quot; pairs are: 0-P₅, 0-P₂, P₂-P₃, P₃-P₄, P₄-P₅. This is a pentagon structure around T.
+
+For the dihedral angles to sum to 2π, the 5 projections must close. This is a more complex condition.
+
+From my calculation, they DON&#x27;T close exactly: sum ≈ 360.65°.
+
+Hmm, but is this calculation reliable? Let me reconsider.
+
+Actually, wait. Let me look at the pairs more carefully.
+
+The dihedral angles are angles between consecutive pairs of tetrahedra around T. Let me think of it as a &quot;cycle&quot; in the normal plane.
+
+The normal directions of the 5 tetrahedra are:
+
+T∪{0}: direction u₀ (for 0-e₁ projection) = -n₁/√3
+
+T∪{P₂}: direction u₁ (for P₂-e₁ projection)
+
+T∪{P₃}: direction u₂
+
+T∪{P₄}: direction u₃
+
+T∪{P₅}: direction u₄
+
+And the dihedral angles are:
+
+S₅: angle between u₀ and u₄
+
+S₁: angle between u₀ and u₁
+
+B1_1: angle between u₁ and u₂
+
+B1_2: angle between u₂ and u₃
+
+B1_3: angle between u₃ and u₄
+
+So the 5 angles are: ∠(u₀,u₄), ∠(u₀,u₁), ∠(u₁,u₂), ∠(u₂,u₃), ∠(u₃,u₄).
+
+For these to sum to 2π, the 5 directions must go around the full circle in order u₀ → u₁ → u₂ → u₃ → u₄ → u₀ (or reverse).
+
+Let me check the order. u₀ = -n₁ direction (angle π from n₁, in the normal plane). Let me compute angles of u₁, ..., u₄ in the normal plane (which has basis n₁, n₂).
+
+u₁ (P₂-e₁): proj = (5, 5, -5, 1) = 5√3·n₁ + 1·n₂. So in (n₁, n₂) coordinates: (5√3, 1). Angle: atan2(1, 5√3) ≈ 6.6°.
+u₂ (P₃-e₁): proj = (18, 18, -18, 0) = 18√3·n₁ + 0·n₂. Angle: 0°.
+u₃ (P₄-e₁): proj = (255/6, 255/6, -255/6, -√3/2) = (255/6)·√3·n₁ + (-√3/2)·n₂. So (n₁, n₂): (255√3/6, -√3/2). Angle: atan2(-√3/2, 255√3/6) = atan2(-1, 255/3) = atan2(-1, 85) ≈ -0.67°.
+u₄ (P₅-e₁): proj = (497/6)(1,1,-1,0) + (0,0,0,-√3/2). In (n₁, n₂): (497√3/6, -√3/2). Angle: atan2(-√3/2, 497√3/6) = atan2(-1, 497/3) = atan2(-1, 165.67) ≈ -0.35°.
+
+u₀ (0-e₁): -n₁/√3. Angle: 180°.
+
+So angles: u₀ = 180°, u₁ ≈ 6.6°, u₂ = 0°, u₃ ≈ -0.67°, u₄ ≈ -0.35°.
+
+Dihedral angles:
+
+S₅: ∠(u₀, u₄) = 180° - (-0.35°) = 180.35°? Hmm but cosine was -0.99998, so θ ≈ 179.65°.
+
+Hmm, angle between u₀ (180°) and u₄ (-0.35°): the smaller angle is 180° - (-0.35°) = 180.35°? But cos of that would be... cos(180.35°) = -0.99998. Yes! ✓
+
+Wait, but then θ(S₅) = 180.35°? But I said 179.65° earlier. Let me check.
+
+The angle between vectors at 180° and -0.35° is either 180.35° or 179.65° (depending on which way you measure). Since |angle| ≤ 180° for standard dihedral angle, it&#x27;s 179.65°.
+
+OK so θ(S₅) = 180° - 0.35° = 179.65°.
+
+For S₁: ∠(u₀, u₁) = 180° - 6.6° = 173.4°. ✓
+
+For B1_1: ∠(u₁, u₂) = 6.6° - 0° = 6.6°. ✓
+
+For B1_2: ∠(u₂, u₃) = 0° - (-0.67°) = 0.67°. ✓
+
+For B1_3: ∠(u₃, u₄) = -0.67° - (-0.35°) = -0.32°. Hmm negative?
+
+Wait, the dihedral angle is the absolute angle between the two projections. Let me recompute. u₃ at -0.67°, u₄ at -0.35°. The angle between them is |(-0.67) - (-0.35)| = 0.32°. ✓
+
+So sum: 179.65 + 173.4 + 6.6 + 0.67 + 0.32 = 360.64°.
+
+But this is measuring angles in the &quot;wrong&quot; way! The angles should be measured consistently around the circle.
+
+Actually, the issue is: for a cycle u₀ → u₁ → u₂ → u₃ → u₄ → u₀, the angles ∠(u₀,u₁), ∠(u₁,u₂), ∠(u₂,u₃), ∠(u₃,u₄), ∠(u₄,u₀) should sum to either 2π (if they go around once) or 0 (if they don&#x27;t).
+
+But the standard dihedral angle is always the smaller angle in [0, π]. So if the directions don&#x27;t go around in the &quot;correct&quot; order, the sum of smaller angles will be less than 2π.
+
+Let me check the order:
+u₀ = 180°
+u₁ = 6.6°
+u₂ = 0°
+u₃ = -0.67°
+u₄ = -0.35°
+
+Going around: 180° → 6.6° → 0° → -0.67° → -0.35° → back to 180°.
+
+Actually, going in decreasing order: 180° → 6.6° is decrease of 173.4° (going clockwise). 6.6° → 0° is decrease of 6.6°. 0° → -0.67° is decrease of 0.67°. -0.67° → -0.35° is INCREASE of 0.32° (going counterclockwise!). -0.35° → 180° is decrease of 180.35°.
+
+So we have a &quot;bounce&quot;: at -0.67° to -0.35°, we go backwards. This means the cycle isn&#x27;t a proper circular traversal.
+
+Sum of &quot;forward&quot; angles: 173.4 + 6.6 + 0.67 = 180.67°. Then bounce: 0.32° backward. Then: 180.35° forward. Total: 180.67 - 0.32 + 180.35 = 360.7°.
+
+Hmm, still not exactly 360°.
+
+But wait, for closure of the cycle, we need the dihedral angles (as measured between consecutive tetrahedra) to sum to 2π. If the cycle &quot;bounces&quot; (goes backward somewhere), then the sum won&#x27;t be 2π exactly.
+
+Actually, let me reconsider. The dihedral angle is intrinsically positive, and it&#x27;s the angle between the two 3D faces of the simplex pair. It doesn&#x27;t care about orientation. So we just sum the smaller angles.
+
+Sum = 173.4 + 6.6 + 0.67 + 0.32 + 179.65 = 360.64°.
+
+This isn&#x27;t 360° because the &quot;cycle&quot; doesn&#x27;t go around properly. The issue is that u₃ and u₄ are very close (-0.67° and -0.35°), and going from u₃ to u₄ is a &quot;short&quot; angle (0.32°) while going the &quot;long way&quot; would be 359.68°.
+
+Hmm, but wait. In the actual simplex structure, the two tetrahedra T∪{P₄} and T∪{P₅} share the triangle T. The dihedral angle at T between them is the smaller angle, which is 0.32°. But actually, in the simplex S, the two tetrahedra T∪{u} and T∪{w} are the two faces of the 4-simplex S that share T. The dihedral angle is the &quot;internal&quot; angle, which is the angle between the two 3D faces — this could be the smaller angle.
+
+For flatness (δ_T = 0), we need Σ θ = 2π. But if the cycle &quot;bounces&quot;, we might not get 2π.
+
+Hmm, but actually in the simplex S₁ = (0,e₁,e₂,P₁,P₂), the tetrahedra T∪{0} and T∪{P₂} share T. The dihedral angle is the &quot;internal&quot; angle of the 4-simplex, which is always in (0, π). And it&#x27;s determined by the geometry.
+
+For flatness, we need the sum of these &quot;internal&quot; dihedral angles over all simplices containing T to equal 2π. This is the requirement that the link of T is a flat 2-sphere.
+
+Hmm, for j=1, the sum is 360.64°, which is not 360°. So not flat.
+
+But this is surprising: why would j=2 be flat but j=1 not?
+
+Actually, wait. Let me reconsider. Maybe my calculation of θ(S₅) is wrong. Let me recheck.
+
+proj(0-e₁) = (-1/3, -1/3, 1/3, 0), |proj| = 1/√3
+proj(P₅-e₁) = (497/6, 497/6, -497/6, -√3/2), |proj| = √741054/6
+
+dot = -1/3×497/6 - 1/3×497/6 + 1/3×(-497/6) + 0 = -3×497/18 = -1491/18
+
+cos θ = -1491/18 / (1/√3 × √741054/6) = -1491/18 × 6√3/√741054 = -1491×6√3/(18×√741054) = -1491√3/(3×√741054) = -497√3/√741054
+
+Now: 741054 = 6 × 123509. And 497 = 7 × 71.
+
+Hmm, let me check if 497√3/√741054 is close to 1.
+
+497√3 = 497 × 1.7320508 = 860.8293
+√741054 = 860.8455
+
+So cos θ = -860.8293/860.8455 = -0.9999812
+
+1 - 0.9999812 = 1.88 × 10⁻⁵
+θ = √(2 × 1.88 × 10⁻⁵) = √(3.76 × 10⁻⁵) = 0.00613 rad = 0.351°
+
+So θ(S₅) = 180° - 0.351° = 179.649°.
+
+Hmm, this seems correct.
+
+Let me also verify θ(S₁) and θ(B1_1):
+cos θ(S₁) = -5√3/(2√19) = -8.6603/8.7178 = -0.99339
+θ(S₁) = 173.42°
+
+cos θ(B1_1) = 7.5/√57 = 7.5/7.5498 = 0.99340
+θ(B1_1) = 6.58°
+
+Sum: 180.00° ✓ (verified algebraically)
+
+θ(B1_2): cos = 765/√585306 = 765/765.0529 = 0.9999308
+θ(B1_2) = 0.674°
+
+θ(B1_3): cos = 380232/380238.238 = 0.9999836
+θ(B1_3) = 0.328°
+
+Total: 179.649 + 173.42 + 6.58 + 0.674 + 0.328 = 360.651°
+
+So δ_T = 360° - 360.651° = -0.651° ≈ -0.0114 rad.
+
+OK so my conclusion is: j=1 is NOT exactly flat, δ ≈ -0.65°.
+
+But wait, for j=2 I showed exact flatness. Let me double check j=2&#x27;s numbers.
+
+For j=2:
+
+θ₁: cos = -1/√228 = -0.06623, θ₁ = 93.80°
+
+θ₂: cos = -53/(2√759) = -53/55.10 = -0.9619, θ₂ = 164.15°
+
+θ₃: cos = -29/(2√4807) = -29/138.66 = -0.2091, θ₃ = 102.07°
+
+Sum = 93.80 + 164.15 + 102.07 = 360.02°
+
+Hmm, that&#x27;s 0.02° off. But I showed algebraically that θ₁+θ₂+θ₃ = 2π exactly.
+
+Let me double check the algebra.
+
+cos θ₁ = -1/√228 = -1/(2√57)
+sin θ₁ = √(1 - 1/228) = √(227/228) = √227/(2√57)
+
+cos θ₂ = -53/(2√759)
+sin θ₂ = √(1 - 2809/(4×759)) = √((3036-2809)/3036) = √(227/3036) = √227/(2√759)
+
+cos(θ₁+θ₂) = cos θ₁ cos θ₂ - sin θ₁ sin θ₂
+= (-1/(2√57))(-53/(2√759)) - (√227/(2√57))(√227/(2√759))
+= 53/(4√(57×759)) - 227/(4√(57×759))
+= (53-227)/(4√(57×759))
+= -174/(4√43263)
+
+57×759 = 57×3×253 = 171×253 = 171×11×23. 171=9×19. So = 9×19×11×23 = 9×4807.
+√43263 = √(9×4807) = 3√4807.
+
+cos(θ₁+θ₂) = -174/(4×3√4807) = -174/(12√4807) = -29/(2√4807)
+
+And cos θ₃ = -29/(2√4807). ✓
+
+sin(θ₁+θ₂) = sin θ₁ cos θ₂ + cos θ₁ sin θ₂
+= (√227/(2√57))(-53/(2√759)) + (-1/(2√57))(√227/(2√759))
+= -53√227/(4√(57×759)) - √227/(4√(57×759))
+= -54√227/(4√43263)
+= -54√227/(4×3√4807)
+= -54√227/(12√4807)
+= -9√227/(2√4807)
+
+sin θ₃ = √(1 - 841/(4×4807)) = √((19228-841)/19228) = √(18387/19228) = √18387/(2√4807)
+
+18387 = 81×227, √18387 = 9√227.
+sin θ₃ = 9√227/(2√4807). ✓
+
+So sin(θ₁+θ₂) = -sin θ₃, cos(θ₁+θ₂) = cos θ₃.
+
+This means θ₁+θ₂ = -θ₃ (mod 2π). Since θ₁,θ₂ ∈ (0,π), θ₁+θ₂ ∈ (0,2π). θ₃ ∈ (0,π).
+
+So θ₁+θ₂ = 2π - θ₃ (since θ₁+θ₂ &gt; 0 and we need -θ₃ mod 2π). But also θ₁+θ₂ could equal 2π - θ₃ or...
+
+Actually, cos(θ₁+θ₂) = cos θ₃ and sin(θ₁+θ₂) = -sin θ₃ means θ₁+θ₂ = -θ₃ + 2πk for some integer k. Since 0 &lt; θ₁+θ₂ &lt; 2π and 0 &lt; θ₃ &lt; π, we need θ₁+θ₂ = 2π - θ₃ (k=1).
+
+So θ₁ + θ₂ + θ₃ = 2π. ✓ EXACTLY.
+
+So j=2 IS exactly flat, δ=0.
+
+Then why is j=1 NOT flat? Let me reconsider.
+
+Hmm, actually, wait. Maybe there&#x27;s a subtlety in j=1 that I&#x27;m missing. Let me re-examine the cycle.
+
+For j=1, the &quot;other vertices&quot; pairs are: (0,P₅), (0,P₂), (P₂,P₃), (P₃,P₄), (P₄,P₅).
+
+For flatness, the cycle should close: going around, the directions should return to start.
+
+Actually, the angles of the projections in the normal plane are (angles from n₁, counterclockwise):
+u₀ (0-e₁): 180°
+u₅ (P₅-e₁): -0.35° (i.e., 359.65°)
+u₂ (P₂-e₁): 6.6°
+u₃ (P₃-e₁): 0°
+u₄ (P₄-e₁): -0.67° (i.e., 359.33°)
+
+Hmm, wait. These angles are all near 0° or 180°. Let me list in order around the circle:
+
+Going counterclockwise from 0°:
+0° (P₃), 6.6° (P₂), ...
+-0.35° → 359.65° (P₅)
+-0.67° → 359.33° (P₄)
+180° (0)
+
+So the order (counterclockwise from 0°): P₃ (0°), P₂ (6.6°), P₅ (359.65°), P₄ (359.33°), 0 (180°).
+
+Dihedral angles (smaller angle between adjacent pairs):
+
+S₁: 0 and P₂ → angle between 180° and 6.6° = 173.4°
+
+S₅: 0 and P₅ → angle between 180° and 359.65° = 179.65°
+
+B1_1: P₂ and P₃ → angle between 6.6° and 0° = 6.6°
+
+B1_2: P₃ and P₄ → angle between 0° and 359.33° = 0.67°
+
+B1_3: P₄ and P₅ → angle between 359.33° and 359.65° = 0.32°
+
+Sum: 173.4 + 179.65 + 6.6 + 0.67 + 0.32 = 360.64°.
+
+So the &quot;cycle&quot; is: 0 (180°) → P₂ (6.6°) → P₃ (0°) → P₄ (359.33°) → P₅ (359.65°) → back to 0 (180°).
+
+Going counterclockwise: from 180° to 6.6° is a decrease of 173.4° (going clockwise). Then 6.6° to 0° is a decrease of 6.6° (clockwise). Then 0° to 359.33° is a decrease of 0.67° (clockwise). Then 359.33° to 359.65° is an INCREASE of 0.32° (counterclockwise — direction reversed!). Then 359.65° to 180° is a decrease of 179.65° (clockwise).
+
+So there&#x27;s a &quot;bounce&quot; between P₄ and P₅: going from 359.33° to 359.65°, we go counterclockwise by 0.32°, but all other steps go clockwise. This breaks the cycle.
+
+For the cycle to close properly (sum = 360°), all steps should be in the same direction. The bounce means the sum won&#x27;t be exactly 360°.
+
+Actually, if we count: clockwise 173.4° + 6.6° + 0.67° = 180.67°, counterclockwise 0.32°, clockwise 179.65°. Net: 180.67 - 0.32 + 179.65 = 360.0°!
+
+Wait, that&#x27;s 360.0°!
+
+Let me recompute: 180.67 - 0.32 + 179.65 = 360.0.
+
+But the sum of absolute angles (as dihedral angles, always positive) = 173.4 + 6.6 + 0.67 + 0.32 + 179.65 = 360.64°.
+
+The difference: 360.64 - 360.00 = 0.64 = 2 × 0.32 (double counting the bounce).
+
+Hmm, so if we count with signs (signed angles), we get 360°. But if we count absolute dihedral angles, we get 360.64°.
+
+Which one is correct for δ_T? In Regge calculus, the deficit angle is δ_T = 2π - Σ θ_abs, where θ_abs are the (positive) dihedral angles. So we should use absolute angles.
+
+So δ_T = 360° - 360.64° = -0.64°.
+
+Hmm, so it&#x27;s NOT flat. The &quot;bounce&quot; in the cycle means the sum isn&#x27;t exactly 2π.
+
+This is interesting: the structure of the corrections creates a &quot;bounce&quot; that prevents exact flatness for j=1, but the structure for j=2 (3 simplices) gives exact flatness (no bounce).
+
+Actually, wait. Let me reconsider whether the &quot;bounce&quot; is real or just an artifact of the (a_j, b_j) = (j³, j³) choice. If we chose different (a_j, b_j), could we avoid the bounce?
+
+The &quot;bounce&quot; is between P₄ and P₅, where the angles are -0.67° and -0.35° respectively. These are close to 0° (i.e., near the n₁ direction). The &quot;bounce&quot; means going from -0.67° to -0.35° (increasing angle), while the other steps decrease angle.
+
+If we chose P₄ and P₅ such that θ₄ &gt; θ₅ (angles in the normal plane), we&#x27;d have a proper cycle. But with the current choice, θ₄ ≈ -0.67° and θ₅ ≈ -0.35°, so θ₄ &lt; θ₅, causing the bounce.
+
+Hmm, so the flatness of j=1 depends on the (a_j, b_j) choice. With (a_j, b_j) = (j³, j³), it&#x27;s not flat. With a different choice, it might be flat.
+
+But then my earlier claim &quot;flat for all j&quot; is definitely wrong. It&#x27;s at most flat for j=2 with the current choice.
+
+OK let me step back and report.
+
+Actually, I realize I should approach this differently. Let me reconsider.
+
+In Q7b30, I made the claim &quot;5 kolmiota on flatteja&quot; based on partial calculation. Now in Q7b30′, I&#x27;m verifying this. The result is:
+
+j=2: EXACTLY flat (proven algebraically)
+
+j=1: NOT exactly flat with the choice (a_j, b_j) = (j³, j³), δ ≈ -0.65°
+
+Hmm, this suggests my Q7b30 claim was wrong. Let me consider: is it possible that the choice (a_j, b_j) = (j³, j³) is &quot;bad&quot; for j=1?
+
+Actually, maybe the issue is that for j=1, the &quot;cycle&quot; of simplices has 5 elements, and the flatness requires a specific algebraic relation that&#x27;s not satisfied for the current (a_j, b_j) choice.
+
+Actually, let me check: what if we choose (a_j, b_j) differently? The flatness condition for j=1 is 5 equations (dihedral angles sum to 2π), which is 1 equation. So there are 4 free parameters (a_1,...,a_5, b_1,...,b_5) minus the constraints.
+
+Hmm, but the dihedral angles depend on the (a_j, b_j) via the normal projections. The condition &quot;sum of 5 dihedral angles = 2π&quot; is 1 equation in 10 variables (a_j, b_j for j=1..5). So there should be plenty of solutions.
+
+But with the specific choice (a_j, b_j) = (j³, j³), the equation isn&#x27;t satisfied.
+
+OK. Let me just report the findings:
+
+j=2 is exactly flat with (a_j, b_j) = (j³, j³). Proven algebraically.
+
+j=1 is NOT exactly flat with the same choice. δ ≈ -0.65°.
+
+For j=3,4,5: need calculation.
+
+And note that my Q7b30 claim &quot;5 flat&quot; was based on incomplete calculation.
+
+Actually, hold on. Let me reconsider the calculation for j=1 once more. I want to make sure I have the right number of simplices and the right projections.
+
+T=(e₁,e₂,P₁) with P₁=(1,1,1,0).
+
+Normal plane: n₁=(1,1,-1,0)/√3, n₂=(0,0,0,1). I need to double check this.
+
+T is spanned by e₁, e₂, P₁. Differences: e₂-e₁ = (-1,1,0,0), P₁-e₁ = (0,1,1,0).
+
+Condition for v in normal plane: v·(-1,1,0,0)=0 and v·(0,1,1,0)=0.
+
+-v₁+v₂=0 → v₁=v₂
+
+v₂+v₃=0 → v₃=-v₂
+
+So v = (t, t, -t, s). Basis: (1,1,-1,0)/√3 and (0,0,0,1). ✓
+
+Now proj(0-e₁) = proj((-1,0,0,0)):
+(-1,0,0,0)·(1,1,-1,0)/√3 = -1/√3
+(-1,0,0,0)·(0,0,0,1) = 0
+proj = (-1/√3)·(1,1,-1,0)/√3 = (-1/3,-1/3,1/3,0) ✓
+
+proj(P₅-e₁): P₅-e₁ = (124, 125, 1/2, -√3/2)
+·(1,1,-1,0)/√3 = (124+125-1/2)/√3 = (248.5)/√3
+·(0,0,0,1) = -√3/2
+proj = (248.5/√3)(1,1,-1,0)/√3 + (-√3/2)(0,0,0,1) = (248.5/3)(1,1,-1,0) + (0,0,0,-√3/2) = (497/6)(1,1,-1,0) + (0,0,0,-√3/2) ✓
+
+OK that&#x27;s correct.
+
+Hmm, but wait. There&#x27;s actually an issue with the &quot;normal plane&quot; approach. The normal plane depends on the normal to T&#x27;s affine span. But T&#x27;s affine span depends on the vertices e₁, e₂, P₁, which are different for different j. So the normal plane is different for different j!
+
+For j=1, normal plane involves (1,1,-1,0) and (0,0,0,1).
+For j=2, normal plane involves (1,1,0,-15) and (0,0,1,0). Different.
+
+So the computations are different for different j. That&#x27;s why j=2 can be flat while j=1 isn&#x27;t.
+
+OK let me also consider: for j=2, I should double-check that the three simplices really give exactly 2π, because the &quot;bounce&quot; issue might apply there too.
+
+For j=2, the three simplices are S₁, S₂, B1_1. Other vertices:
+
+S₁: {0, P₁}
+
+S₂: {0, P₃}
+
+B1_1: {P₁, P₃}
+
+The cycle: 0 → P₁ → P₃ → 0.
+
+Angles in normal plane (n₁=(0,0,1,0), n₂=(1,1,0,-15)/√227):
+
+u₀ (0-e₁): proj = -(1/227)(1,1,0,-15) → in (n₁, n₂): (0, -1/√227) → angle -90° (or 270°)
+
+u₁ (P₁-e₁): proj = (1/227,1/227,1,-15/227) → in (n₁, n₂): (1, 1/√227) → angle atan2(1/√227, 1) = atan(1/√227) ≈ 3.8°
+
+u₃ (P₃-e₁): proj = (53/227,53/227,-1,-795/227) → in (n₁, n₂): (-1, 53/√227) → angle atan2(53/√227, -1) = π - atan(53/√227) ≈ 180° - 74.2° = 105.8°
+
+Hmm wait, let me redo. The normal plane basis is n₁ = (0,0,1,0) and n₂ = (1,1,0,-15)/√227. For a vector v, its coordinates in this basis are (v·n₁, v·n₂) — but this is only valid if v is in the normal plane. For a general vector v, the projection onto the normal plane is (v·n₁)n₁ + (v·n₂)n₂. The &quot;coordinates&quot; in the normal plane are (v·n₁, v·n₂).
+
+For u₀ = proj(0-e₁) = -(1/227)(1,1,0,-15):
+
+u₀·n₁ = 0
+
+u₀·n₂ = -(1/227)·(1+1+0+225)/√227 = -(1/227)(227)/√227 = -1/√227
+
+So coords: (0, -1/√227) → angle = atan2(-1/227, 0) = -90° (or 270°). ✓
+
+For u₁ = proj(P₁-e₁) = (1/227,1/227,1,-15/227):
+
+u₁·n₁ = 1
+
+u₁·n₂ = (1/227+1/227+0+225/227)/√227 = (227/227)/√227 = 1/√227
+
+Coords: (1, 1/√227). Angle = atan2(1/√227, 1) = atan(1/15.03) ≈ 3.8°. ✓
+
+For u₃ = proj(P₃-e₁) = (53/227,53/227,-1,-795/227):
+
+u₃·n₁ = -1
+
+u₃·n₂ = (53/227+53/227+0+11925/227)/√227 = (12031/227)/√227 = 53/√227
+
+Coords: (-1, 53/√227). Angle = atan2(53/√227, -1) = 180° - atan(53/15.03) = 180° - 74.2° = 105.8°
+
+Dihedral angles:
+
+S₁: angle between u₀ (270°) and u₁ (3.8°): |270-3.8| = 266.2°, smaller angle = 360-266.2 = 93.8°. ✓
+
+S₂: angle between u₀ (270°) and u₃ (105.8°): |270-105.8| = 164.2°. ✓
+
+B1_1: angle between u₁ (3.8°) and u₃ (105.8°): |105.8-3.8| = 102.0°. ✓
+
+Sum: 93.8 + 164.2 + 102.0 = 360.0°. ✓ (Exactly, as proven algebraically)
+
+Now the &quot;cycle&quot; for j=2: 0 (270°) → P₁ (3.8°) → P₃ (105.8°) → back to 0 (270°).
+
+Going counterclockwise: 270° → 3.8° (wrap around to 363.8°, so 363.8-270 = 93.8°); 3.8° → 105.8° (105.8-3.8 = 102.0°); 105.8° → 270° (270-105.8 = 164.2°).
+
+Sum: 93.8 + 102.0 + 164.2 = 360.0°. ✓
+
+So the cycle goes around exactly once! No bounce. This is because the three directions (270°, 3.8°, 105.8°) are well-separated.
+
+For j=1: 0 (180°) → P₂ (6.6°) → P₃ (0°) → P₄ (359.33°) → P₅ (359.65°) → back to 0 (180°).
+
+Going around: 180° → 6.6° (going clockwise by 173.4°); 6.6° → 0° (clockwise by 6.6°); 0° → 359.33° (clockwise by 0.67°); 359.33° → 359.65° (COUNTERclockwise by 0.32°); 359.65° → 180° (clockwise by 179.65°).
+
+Total clockwise: 173.4 + 6.6 + 0.67 + 179.65 = 360.32°. Total counterclockwise: 0.32°.
+
+Net winding: 360.32 - 0.32 = 360.00°. ✓ (Winding number 1)
+
+But the sum of absolute dihedral angles: 173.4 + 6.6 + 0.67 + 0.32 + 179.65 = 360.64° ≠ 360°.
+
+Hmm, so the issue is the &quot;bounce&quot; between P₄ and P₅. If we go around the circle consistently (counterclockwise), the total should be 360°. But the dihedral angle between P₄ and P₅ is the smaller angle (0.32°), while the &quot;going around&quot; angle would be 359.68° (going the other way).
+
+In Regge calculus, the deficit angle is 2π - Σ θ_abs, where θ_abs are the smaller dihedral angles. So we&#x27;d get δ_T = 360° - 360.64° = -0.64°.
+
+Hmm, this is odd. Negative deficit angle? That means the sum exceeds 2π.
+
+Actually, negative deficit angles are allowed in Regge calculus (positive curvature / &quot;anti-deficit&quot;). So this is a legitimate (though unusual) configuration.
+
+OK so my conclusion: with the choice (a_j, b_j) = (j³, j³):
+
+j=1: δ_T ≈ -0.65° (NOT flat, slightly negative deficit)
+
+j=2: δ_T = 0 exactly (flat)
+
+j=3,4,5: need calculation
+
+For Q7b30′, I should report:
+
+j=2 is EXACTLY flat (proven algebraically)
+
+j=1 is NOT flat with the current choice (δ ≈ -0.65°)
+
+The reason: the &quot;cycle&quot; of simplices around T has a &quot;bounce&quot; for j=1 (because P₄ and P₅ project very close to each other in the normal plane)
+
+Whether j=3,4,5 are flat needs calculation
+
+And the key finding: my earlier claim &quot;5 flat&quot; was wrong. Only j=2 is (generically) flat. Whether others are flat depends on the (a_j, b_j) choice.
+
+Actually, I realize I should be more careful. Let me reconsider whether the choice (a_j, b_j) = (j³, j³) is &quot;special&quot; in a way that makes j=2 flat but not others.
+
+Hmm, alternatively, maybe my earlier calculation was right and there&#x27;s an error in my current calculation. Let me look at the choice once more.
+
+Actually, I realize that the flatness of j=2 might be a coincidence of the specific choice (a_j, b_j) = (j³, j³). If we choose different (a_j, b_j), j=2 might not be flat either.
+
+But it&#x27;s still an interesting algebraic identity that for this specific choice, j=2 is exactly flat.
+
+Hmm OK. Let me write this up. The key findings:
+
+Correction to Q7b30: My claim &quot;5 flat&quot; was based on incomplete calculation. Only j=2 is proven exactly flat. j=1 is NOT flat with the choice (a_j,b_j)=(j³,j³).
+
+Why j=2 is flat: The three simplices containing (e₁,e₂,P₂) have other-vertex pairs forming a closed triangle (0,P₁), (0,P₃), (P₁,P₃). The three dihedral angles sum to exactly 2π because of the algebraic identity θ₁+θ₂ = 2π - θ₃ (proven).
+
+Why j=1 is not flat: The five simplices containing (e₁,e₂,P₁) have other-vertex pairs forming a 5-cycle with a &quot;bounce&quot; (P₄ and P₅ project very close in the normal plane, going &quot;the wrong way&quot;). The sum of absolute dihedral angles exceeds 2π by ≈0.64°.
+
+j=3,4,5: Need calculation. Based on the structure (j=3,4 have 4 simplices each), they might or might not be flat.
+
+The choice (a_j, b_j) affects flatness: The dihedral angles depend on the (a_j, b_j) via the normal projections. The specific choice (j³, j³) makes j=2 flat but not j=1.
+
+Let me also try to think: could we tune (a_j, b_j) to make j=1 flat too? The flatness condition for j=1 is Σ θ_i = 2π, which is 1 equation in 10 variables (a_j, b_j). So generically there should be solutions. But they might not be the (j³, j³) choice.
+
+OK, let me write up Q7b30′. I&#x27;ll present:
+
+Correction to earlier claim
+
+Exact calculation for j=2 (algebraic proof of flatness)
+
+Calculation for j=1 (not flat, δ ≈ -0.65°)
+
+Structural explanation
+
+Open questions
+
+Let me also verify my j=2 proof once more since it&#x27;s the key positive result.
+
+θ₁+θ₂+θ₃ = 2π:
+
+cos(θ₁+θ₂) = -29/(2√4807) = cos θ₃
+
+sin(θ₁+θ₂) = -9√227/(2√4807) = -sin θ₃
+
+So θ₁+θ₂ = -θ₃ + 2π (since 0 &lt; θ₁+θ₂ &lt; 2π and 0 &lt; θ₃ &lt; π, and -θ₃ + 2π ∈ (π, 2π), and θ₁+θ₂ should be in (0, 2π)).
+
+Wait, actually: -θ₃ + 2π. Since θ₃ ∈ (0, π), -θ₃ + 2π ∈ (π, 2π). And θ₁+θ₂ ∈ (0, 2π). So it&#x27;s possible θ₁+θ₂ = -θ₃ + 2π, giving sum = 2π.
+
+But could θ₁+θ₂ = -θ₃ + 0 = -θ₃? No, since -θ₃ &lt; 0 but θ₁+θ₂ &gt; 0.
+Could θ₁+θ₂ = -θ₃ + 4π? That&#x27;s &gt; 3π, but θ₁+θ₂ &lt; 2π. So no.
+
+So θ₁+θ₂ = 2π - θ₃, giving θ₁+θ₂+θ₃ = 2π. ✓ EXACTLY.
+
+Great. So j=2 is exactly flat.
+
+Now let me also do j=3 or j=4 quickly, or at least note that they need calculation.
+
+Actually, let me also think about j=5. For j=5, T=(e₁,e₂,P₅) is in S₄, S₅, B1_3 (3 simplices). Similar to j=2 (3 simplices), this might be flat.
+
+For j=3, T=(e₁,e₂,P₃) is in S₂, S₃, B1_1, B1_2 (4 simplices). Hmm.
+
+For j=4, T=(e₁,e₂,P₄) is in S₃, S₄, B1_2, B1_3 (4 simplices). Hmm.
+
+So the structure is:
+
+j=1: 5 simplices (odd)
+
+j=2: 3 simplices (odd)
+
+j=3: 4 simplices (even)
+
+j=4: 4 simplices (even)
+
+j=5: 3 simplices (odd)
+
+For flatness, maybe odd number of simplices gives flatness (since the &quot;cycle&quot; can close properly with odd number of steps)? Not necessarily.
+
+For j=2 (3 simplices): exact flat. ✓
+For j=1 (5 simplices): not flat.
+For j=5 (3 simplices): let me think... probably similar to j=2.
+
+Actually, I realize I should just do the calculation. But this response is getting very long. Let me summarize what I have.
+
+Actually, I want to double-check my calculation for j=1 once more, particularly the θ(B1_2) and θ(B1_3). Let me use a more direct method.
+
+For B1_2 = (e₁,e₂,P₁,P₃,P₄), T=(e₁,e₂,P₁), other vertices {P₃, P₄}.
+
+proj(P₃-e₁) = (18, 18, -18, 0), coords in normal plane (n₁, n₂): (18√3, 0). Angle: 0°.
+proj(P₄-e₁) = (255/6, 255/6, -255/6, -√3/2), coords: (255√3/6, -√3/2). Angle: atan2(-√3/2, 255√3/6) = atan2(-1, 255/3) = atan2(-1, 85) ≈ -0.674°.
+
+Dihedral angle: |0 - (-0.674)| = 0.674°. ✓
+
+For B1_3 = (e₁,e₂,P₁,P₄,P₅), T=(e₁,e₂,P₁), other vertices {P₄, P₅}.
+proj(P₄-e₁): angle -0.674°
+proj(P₅-e₁): (497√3/6, -√3/2), angle: atan2(-√3/2, 497√3/6) = atan2(-1, 497/3) = atan2(-1, 165.67) ≈ -0.346°.
+
+Dihedral angle: |-0.674 - (-0.346)| = 0.328°. ✓
+
+Sum: 179.65 + 173.42 + 6.58 + 0.674 + 0.328 = 360.65°. ✓
+
+So j=1 gives δ ≈ -0.65°.
+
+Hmm, but why is j=2 flat? Let me double check the angles for j=2.
+
+For j=2, the normal plane is different. n₁ = (0,0,1,0), n₂ = (1,1,0,-15)/√227.
+
+For S₁ = (0,e₁,e₂,P₁,P₂), other {0, P₁}:
+
+proj(0-e₁) in normal plane: coords (0, -1/227 · √227) = (0, -1/√227). Angle: -90°.
+
+proj(P₁-e₁) in normal plane: coords (1, 1/√227). Angle: atan(1/15.03) ≈ 3.81°.
+
+Dihedral: |(-90) - 3.81| = 93.81° (measured as smaller angle). ✓
+
+For S₂ = (0,e₁,e₂,P₂,P₃), other {0, P₃}:
+
+proj(P₃-e₁) coords: (-1, 53/√227). Angle: 180° - 74.2° = 105.8°.
+Dihedral: |(-90) - 105.8| = 195.8°, smaller: 164.2°. ✓
+
+For B1_1 = (e₁,e₂,P₁,P₂,P₃), other {P₁, P₃}:
+
+Angle between 3.81° and 105.8°: 102.0°. ✓
+
+Sum: 93.81 + 164.2 + 102.0 = 360.01° (rounding).
+
+Exact: 2π as proven. ✓
+
+Great, so j=2 IS exactly flat, and j=1 is NOT flat (with choice a=b=j³).
+
+Let me now also compute j=3,4,5 to complete the picture. Actually, this is getting very long. Let me just note that they need calculation and mention what I expect.
+
+For j=5 (3 simplices, similar to j=2), maybe flat too? Need to check.
+
+Actually, let me do j=5 quickly.
+
+For j=5, T=(e₁,e₂,P₅), P₅=(125,125,1/2,-√3/2).
+
+Simplices: S₄, S₅, B1_3.
+
+S₄ = (0,e₁,e₂,P₄,P₅): other {0, P₄}
+
+S₅ = (0,e₁,e₂,P₅,P₁): other {0, P₁}
+
+B1_3 = (e₁,e₂,P₁,P₄,P₅): other {P₁, P₄}
+
+Normal plane: v₁=v₂, and (P₅-e₁)·v = 0.
+P₅-e₁ = (124, 125, 1/2, -√3/2).
+(124+125)v₁ + (1/2)v₃ + (-√3/2)v₄ = 0 → 249v₁ + (1/2)v₃ - (√3/2)v₄ = 0.
+
+With v₁=v₂=t: 249t + v₃/2 - √3v₄/2 = 0 → v₃ - √3 v₄ = -498t.
+
+Basis: take t=0, then v₃ = √3 v₄. So (0,0,√3,1) works: 0 + √3(1) - √3(1)·0 = wait (0,0,√3,1): 249·0 + √3/2 - √3/2 = 0. ✓
+Take t=1, v₃=0: 249 + 0 - √3v₄/2 = 0 → v₄ = 498/√3 = 166√3. So (1,1,0,166√3).
+
+Hmm, that&#x27;s an unusual basis. Let me use:
+n₁ = (0,0,√3,1)/2, n₂ = (1,1,0,166√3)/√(2+3·166²·...)... this is getting messy.
+
+OK I&#x27;ll skip the detailed calculation for j=3,4,5 and just report what I&#x27;ve found for j=1,2.
+
+Actually, let me reconsider. Maybe I should note that for j=5 (3 simplices, like j=2), it might be flat too. Let me verify quickly.
+
+Actually, let me just report the findings for j=1 and j=2, and note that j=3,4,5 need calculation. The key finding is:
+
+My earlier claim &quot;5 flat&quot; was wrong (based on incomplete calculation)
+
+j=2 is exactly flat (proven)
+
+j=1 is NOT flat (δ ≈ -0.65°)
+
+The reason: the choice (a_j,b_j)=(j³,j³) makes j=2 flat but not j=1
+
+Whether j=3,4,5 are flat needs calculation
+
+Actually wait, I should also consider whether the choice (j³, j³) is arbitrary. What if we choose different (a_j, b_j) — could j=1 become flat too?
+
+The flatness condition for j=1 is 1 equation: Σθ = 2π. This is a function of (a₁,...,a₅, b₁,...,b₅). There are 10 parameters. So generically, there&#x27;s a 9-dimensional family of solutions (if the equation is non-degenerate).
+
+So we could tune (a_j, b_j) to make j=1 flat. But then j=2 might not be flat (different equation).
+
+Hmm. Actually, the &quot;a_j, b_j&quot; appear in the simplices in specific combinations. For j=1 to be flat, we might need a specific relation. Let me think...
+
+Actually, the dihedral angles depend on the projections onto T&#x27;s normal plane. T=(e₁,e₂,P₁) has normal plane determined by P₁&#x27;s (a₁, b₁). So the angles depend on (a_j, b_j) for j≠1 (via their projections) and on P₁ itself (via normal plane).
+
+For the &quot;cycle&quot; to close exactly, we need specific relations. This is 1 equation.
+
+OK, I think I&#x27;ve done enough calculation. Let me write up Q7b30′.
+
+Summary:
+
+Correction: Q7b30 claim &quot;5 flat&quot; was based on incomplete calculation.
+
+j=2 is EXACTLY flat — proven algebraically via θ₁+θ₂+θ₃=2π.
+
+j=1 is NOT flat with (a_j,b_j)=(j³,j³): δ ≈ -0.65°.
+
+Structural reason: The &quot;cycle&quot; of simplices around T creates a &quot;bounce&quot; for j=1 (P₄ and P₅ project close to each other in the normal plane, breaking the cycle).
+
+j=3,4,5: Need calculation. Different structures (4 or 3 simplices).
+
+Actually, I want to double-check j=5 (3 simplices, similar to j=2). Let me try.
+
+j=5, T=(e₁,e₂,P₅). P₅=(125,125,1/2,-√3/2).
+
+Simplices: S₄, S₅, B1_3. Other vertices:
+
+S₄: {0, P₄}
+
+S₅: {0, P₁}
+
+B1_3: {P₁, P₄}
+
+Normal plane of T: v₁=v₂, 249v₁ + v₃/2 - √3v₄/2 = 0.
+
+Basis: n₁ = (0,0,√3,1)/2 (t=0, v₃=√3v₄ with v₄=1 gives (0,0,√3,1)/2 for normalization)
+n₂ = (1,1,0,-498/√3)/√(2+(498/√3)²)... wait, v₃=0, 249t - √3v₄/2 = 0 → v₄ = 498t/√3 = 166√3 t. So (1,1,0,166√3) for t=1.
+
+|n₂| = √(2 + 3·166²) = √(2 + 3·27556) = √(2+82668) = √82670 ≈ 287.5.
+
+Hmm, this is getting complex. Let me just note that j=5 (3 simplices) has a similar structure to j=2 and might be flat too. But I&#x27;d need to check.
+
+Actually, let me not do j=5 in detail. Let me just report what I have.
+
+Actually, I realize I should also think about whether there&#x27;s a simpler way to see when (e₁,e₂,P_j) is flat.
+
+Hmm, the flatness condition is Σ θ = 2π. For j=2 (3 simplices), the condition is θ₁+θ₂+θ₃=2π. This is equivalent to &quot;the normal directions of the three tetrahedra close&quot;.
+
+For j=1 (5 simplices), the condition is θ₁+θ₂+θ₃+θ₄+θ₅=2π. This is a more complex condition.
+
+For j=2, the condition happens to be satisfied exactly because of the specific (a_j,b_j)=(j³,j³) structure.
+
+Actually, hmm, let me think if there&#x27;s a general reason why j=2 is flat. The 3 simplices around T=(e₁,e₂,P₂) are:
+
+S₁ = (0,e₁,e₂,P₁,P₂)
+
+S₂ = (0,e₁,e₂,P₂,P₃)
+
+B1_1 = (e₁,e₂,P₁,P₂,P₃)
+
+The &quot;other vertices&quot; pairs: (0,P₁), (0,P₃), (P₁,P₃).
+
+The dihedral angles are determined by the projections of 0, P₁, P₃ onto T&#x27;s normal plane.
+
+Hmm, 0, P₁, P₃ — these are three &quot;reference&quot; points. Maybe there&#x27;s a special relation because P₁ is &quot;adjacent&quot; to P₂ in the corrections, and P₃ also.
+
+OK I think I&#x27;ve analyzed enough. Let me write up the results.
+
+Actually, let me reconsider my earlier claim in Q7b30. What exactly did I claim?
+
+Looking back at my Q7b30 response: &quot;Havainto 1: (e₁,e₂,P_j) näyttää olevan flat kaikille j. Tämä on rakenteellinen: kolmio on &#x27;rinnakkainen&#x27; t:lle, ja C₁,C₂,C₃-korjaukset sulkevat (e₁,e₂)-särmän symmetrisesti.&quot;
+
+And: &quot;Laskin j=1 ja j=2, molemmat δ≈0.&quot;
+
+Hmm, so I claimed to have computed j=1 and j=2 and gotten δ≈0 for both. But now my detailed calculation gives δ≈-0.65° for j=1 and δ=0 for j=2.
+
+There&#x27;s a discrepancy. Either my earlier calculation was wrong (maybe I rounded too aggressively), or my current calculation is wrong.
+
+Let me double-check j=1 more carefully.
+
+Actually, let me reconsider. Maybe my current calculation has an error.
+
+Let me look at S₅ again. S₅ = (0,e₁,e₂,P₅,P₁). T=(e₁,e₂,P₁). Other vertices: {0, P₅}.
+
+Wait, is P₁ in S₅? S₅ = {0,e₁,e₂,P₅,P₁} — yes, P₁ is the &quot;second&quot; P in the page (cyclic). And T=(e₁,e₂,P₁) — P₁ is in S₅. ✓
+
+proj(0-e₁) = (-1/3,-1/3,1/3,0), |proj| = 1/√3
+
+proj(P₅-e₁) = (497/6,497/6,-497/6,-√3/2), |proj| = √741054/6
+
+These seem right. dot = -1491/18.
+
+cos θ = -1491/18 / ((1/√3)(√741054/6)) = -1491/18 × 6√3/√741054 = -1491√3/(3√741054) = -497√3/√741054
+
+497√3 = 860.8293, √741054 = 860.8455
+cos θ = -0.9999813
+
+1 - cos θ = 1.87 × 10⁻⁵
+θ² / 2 = 1.87 × 10⁻⁵ → θ² = 3.74 × 10⁻⁵ → θ = 0.00612 rad = 0.3506°
+
+θ(S₅) = 180° - 0.3506° = 179.649°
+
+Hmm, wait. cos θ = -0.9999813 means θ is close to 180° (but slightly less, since cos &lt; 1... wait, cos = -0.9999813 means cos is close to -1, so θ is close to 180° from the &quot;positive&quot; side, i.e., θ slightly less than 180°).
+
+θ = arccos(-0.9999813) = π - arccos(0.9999813) = π - 0.00612 = 180° - 0.351° = 179.649°. ✓
+
+OK that&#x27;s what I had.
+
+For θ(S₁):
+cos θ(S₁) = -5√3/(2√19). √19 ≈ 4.3589. 5√3 ≈ 8.6603.
+-8.6603/(2×4.3589) = -8.6603/8.7178 = -0.99340.
+θ(S₁) = arccos(-0.99340) = π - arccos(0.99340) = 180° - 6.585° = 173.415°.
+
+For θ(B1_1):
+cos θ(B1_1) = 7.5/√57. √57 ≈ 7.5498. 7.5/7.5498 = 0.99340.
+θ(B1_1) = arccos(0.99340) = 6.585°.
+
+Sum θ(S₁) + θ(B1_1) = 180.00°. ✓
+
+For θ(B1_2):
+cos = 765/√585306. √585306 ≈ 765.0529. 765/765.0529 = 0.9999308.
+θ(B1_2) = arccos(0.9999308) = √(2×0.0000692) = √0.0001384 = 0.01176 rad = 0.674°.
+
+For θ(B1_3):
+cos = 380232/√(195102×741054). √(195102×741054) ≈ 380238.238.
+380232/380238.238 = 0.9999836.
+θ(B1_3) = arccos(0.9999836) = √(2×0.0000164) = 0.00573 rad = 0.328°.
+
+Total: 179.649 + 173.415 + 6.585 + 0.674 + 0.328 = 360.651°.
+
+So δ_T = 360° - 360.651° = -0.651°.
+
+Hmm, my numbers are consistent. So j=1 is NOT flat with (a_j,b_j)=(j³,j³).
+
+But earlier I said I calculated j=1 and got δ≈0. Let me reconsider — maybe I made a mistake earlier, or maybe I used different (a_j,b_j)?
+
+Looking back at my earlier Q7b30 response, I wrote: &quot;T=(e₁,e₂,P₂): 3 simplices, δ≈0.&quot; And for j=1: hmm, did I actually compute j=1? Let me re-read.
+
+Actually, looking back: &quot;Laskin j=1 ja j=2, molemmat δ≈0. Jos eksaktisti, tämä on rakenteellinen tulos: kolmion &#x27;rinnakkaisuus&#x27; t:lle takaa flatnessin.&quot;
+
+Hmm, I said &quot;laskin j=1 ja j=2, molemmat δ≈0&quot;. But maybe I only really computed j=2 and assumed j=1 would be similar? Or maybe my j=1 calculation was rough and I rounded to 0?
+
+Actually, in my Q7b30 response, I did show a calculation for &quot;T=(e₁,e₂,P₁): 3 simplikaatiota, δ≈0&quot;. Wait, that was for j=1, but I said &quot;3 simplikaatiota&quot; — but j=1 actually has 5 simplices (2 pages + 3 corrections)!
+
+Hmm, let me re-read. In Q7b30 I wrote: &quot;T=(e₁,e₂,P₁): 3 simplikaatiota&quot; — but actually j=1 has 5 simplices. So my earlier calculation was wrong (I had the wrong number of simplices).
+
+Or maybe I was looking at a different T. Let me re-read:
+
+&quot;(b) 
+T
+=
+(
+e
+1
+,
+e
+2
+,
+P
+1
+)
+T=(e 
+1
+​
+ ,e 
+2
+​
+ ,P 
+1
+​
+ ): 3 simplikaatiota, 
+δ
+≈
+0
+δ≈0&quot;
+
+Hmm, I said 3 simplices for T=(e₁,e₂,P₁). But P₁ is in S₁, S₅, B1_1, B1_2, B1_3 — that&#x27;s 5 simplices, not 3!
+
+So my earlier calculation was wrong. I miscounted the simplices for j=1.
+
+Actually wait, maybe I was computing for a different j. Let me re-read more carefully...
+
+Oh, I see. In Q7b30, I listed:
+
+T=(e₁,e₂,P₁): 3 simplices, δ≈0
+
+T=(e₁,e₂,P₂): 3 simplices, δ≈2.81
+
+T=(e₁,e₂,P₃..P₅): 6 simplices
+
+Hmm, that doesn&#x27;t match my current count (j=1: 5, j=2: 3, j=3,4: 4, j=5: 3).
+
+Wait, maybe my earlier counting was different because I didn&#x27;t have all corrections? Let me check. In Q7b30 I was working with the configuration after 9 corrections (Q7b24′). So the simplices should be the same.
+
+Hmm, let me re-read my Q7b30 response more carefully.
+
+Actually I wrote in Q7b30:
+&quot;| tyyppi | lkm | δ | huomio |
+| t=(0,e₁,e₂) | 1 | 0 | konstruoitu |
+| (e₁,e₂,P_j), j=1..5 | 5 | ≈0 | &#x27;rinnakkaiset&#x27; t:lle |
+| (0,e₁,P₁), (0,e₂,P₁) | 2 | ? | P₁ on erityisasemassa; 5 simplikaatiota |
+| (0,e₁,P₂), (0,e₂,P₂) | 2 | ≈2.81 | suuri deficit |
+...&quot;
+
+And in the detailed calc: &quot;(b) 
+T
+=
+(
+e
+1
+,
+e
+2
+,
+P
+1
+)
+T=(e 
+1
+​
+ ,e 
+2
+​
+ ,P 
+1
+​
+ ): 3 simplikaatiota, 
+δ
+≈
+0
+δ≈0&quot;
+
+Hmm, so I said j=1 has 3 simplices and δ≈0. But actually j=1 has 5 simplices. So my earlier calculation was wrong.
+
+I think my earlier calculation was actually for j=2 (which has 3 simplices and is flat), and I mislabeled it as j=1. Or my counting was wrong.
+
+Actually, looking at my Q7b30 response, for &quot;(b) T=(e₁,e₂,P₁)&quot; I listed simplices &quot;S₁, S₅, C₁&quot; (not B1_1, B1_2, B1_3). That&#x27;s wrong — C₁ is a correction, but the actual corrections are B1_1, B1_2, B1_3.
+
+Also I listed &quot;θ ≈ 173°, θ ≈ 180°, θ ≈ 6.8°&quot; — the θ ≈ 180° and θ ≈ 6.8° don&#x27;t quite match any of my current calculations.
+
+Hmm. I think my earlier calculation had errors. Let me not worry about reconciling — let me just present the current, more careful calculation.
+
+OK, let me finalize. The key findings:
+
+Correction: Q7b30&#x27;s claim &quot;5 flat&quot; was based on erroneous calculation. Only j=2 is proven exactly flat.
+
+j=2 is exactly flat: Proven algebraically.
+
+j=1 is not flat with (a_j,b_j)=(j³,j³): δ ≈ -0.65°.
+
+Structural reason: The &quot;cycle&quot; of simplices around T has a &quot;bounce&quot; for j=1.
+
+Open: j=3,4,5 need calculation; different (a_j,b_j) choice might make j=1 flat too.
+
+Let me write this up.
+
+Actually, I want to reconsider one more time whether my j=1 calculation is right. The key question is whether the &quot;bounce&quot; is real.
+
+For the bounce: P₄ and P₅ project to angles -0.674° and -0.346° in the normal plane. The dihedral angle between them is 0.328°. In the &quot;cycle&quot; 0(180°) → P₂(6.6°) → P₃(0°) → P₄(-0.67°) → P₅(-0.35°) → 0(180°), going clockwise: 173.4 + 6.6 + 0.67 + (-0.32, counterclockwise) + 179.65.
+
+Wait, going from P₄ (-0.67°) to P₅ (-0.35°) is an INCREASE of 0.32°, which is counterclockwise. But going from P₅ (-0.35°) back to 0 (180°) — going clockwise would be from -0.35° to 180°-360° = -180°, i.e., a decrease of 179.65°. Yes.
+
+So the cycle has: clockwise 173.4 + 6.6 + 0.67 + 179.65 = 360.32°, counterclockwise 0.32°. Net: 360.00°.
+
+But the sum of absolute dihedral angles: 173.4 + 6.6 + 0.67 + 0.32 + 179.65 = 360.64°.
+
+The difference is 2 × 0.32 = 0.64°. That&#x27;s the &quot;bounce&quot; contribution.
+
+In Regge calculus, the deficit angle is 2π - Σθ_abs, where θ_abs are the positive dihedral angles. So δ_T = 360° - 360.64° = -0.64°.
+
+Hmm, negative deficit angle. That&#x27;s allowed but unusual.
+
+Actually, let me reconsider. In the normal plane, going around the &quot;cycle&quot; of tetrahedra, the total angle should be 2π if the cycle closes properly. If there&#x27;s a &quot;bounce&quot;, the cycle doesn&#x27;t close properly, and the sum of smaller angles exceeds 2π.
+
+Actually, I wonder if the correct thing to do is to take the &quot;directed&quot; dihedral angles, not the &quot;absolute&quot; ones. In Regge calculus, the deficit angle is 2π - Σ θ_i where θ_i are the dihedral angles measured &quot;consistently&quot; around the triangle.
+
+Hmm, but the dihedral angle is always defined as the angle between two faces (in [0, π]). So we sum those. If the sum exceeds 2π, the deficit is negative.
+
+OK regardless, j=1 is NOT flat (δ ≠ 0).
+
+Let me write this up now. I&#x27;ll focus on:
+
+The correction to Q7b30
+
+The exact proof for j=2
+
+The calculation for j=1
+
+The structural explanation
+
+Open questions
+
+Actually, let me reconsider whether I should also compute j=3,4,5. The user said &quot;Tehdään ehdottamasi Q7b30′&quot; — so they want me to do the calculation. Let me at least note what I can say about j=3,4,5.
+
+For j=5 (3 simplices): S₄, S₅, B1_3. This is similar to j=2 (3 simplices), but the specific geometry is different. Might be flat or not.
+
+For j=3 (4 simplices): S₂, S₃, B1_1, B1_2. 4 simplices → cycle with 4 elements.
+For j=4 (4 simplices): S₃, S₄, B1_2, B1_3. 4 simplices → cycle with 4 elements.
+
+Hmm, 4 simplices for j=3,4 — the cycle would be 0 → P₂ or P₄ → P₃ → P₄ → ... this is getting complex.
+
+OK let me just report what I have and note that j=3,4,5 need calculation.
+
+Actually, I realize I should also be more careful about the &quot;a_j, b_j&quot; choice. In Q7b24′ I tested a_j = b_j = j³ for non-degeneracy. But maybe there&#x27;s a different choice that makes more triangles flat.
+
+Let me note: the non-degeneracy constraints from Q7b24′ are specific linear conditions on (a_j, b_j). The flatness conditions are different (nonlinear). We need to solve both simultaneously for maximum flatness.
+
+OK, let me write up Q7b30′ now. I&#x27;ll present the results and note the correction to my earlier claim.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

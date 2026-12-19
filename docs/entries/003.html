@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>003 — Kolmen hiukkasen muuttuvat etäisyydet ja suunnat</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="002.html">&larr; Edellinen</a> &middot; <a href="004.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">003</span> Kolmen hiukkasen muuttuvat etäisyydet ja suunnat <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Mutta kun kaikkien kolmen hiukkasen etäisyydet eivät pysy vakioina eivätkä liikkeensä suunnat suhteessa toisinsa osoita samoihin suuntiin samassa kulmassa.</p></div>
+<div class="content-card"><p>Juuri tuossa tilanteessa on tärkeää erottaa kaksi asiaa:</p>
+<ol>
+<li><strong>Kokoelman neliliikemäärän summa</strong> (P^\mu=\sum_i p_i^\mu), josta saadaan invariantti massa<br />
+[
+M_{\rm sys}^2c^4=E_{\rm tot}^2-|\mathbf p_{\rm tot}|^2c^2.
+]</li>
+<li><strong>Jäykkä kappale tai sidottu systeemi</strong>, jolla olisi vakioetäisyydet ja pysyvät suhteelliset suunnat.</li>
+</ol>
+<p>Etäisyyksien muuttuminen ja se, että kolme hiukkasta liikkuvat eri suuntiin eri kulmissa, <strong>eivät estä neliliikemäärän summaamista</strong>. Ne vain tarkoittavat, ettei kyse ole sidotusta, jäykästä kappaleesta. Kolmen massattoman hiukkasen tapauksessa</p>
+<p>[
+M_{\rm sys}^2c^4
+=\left(\sum_i E_i\right)^2
+-c^2\left|\sum_i E_i\,\hat{\mathbf n}_i\right|^2,
+]</p>
+<p>missä (\hat{\mathbf n}_i) on kunkin hiukkasen liikesuunta. Tämä on positiivinen, elleivät kaikki kolme liiku täsmälleen samaan suuntaan. Jos suunnat ovat erilaisia, summa on ajallinen eli systeemillä on invariantti massa. Se ei kuitenkaan tarkoita, että hiukkasilla olisi lepomassa tai että ne muodostaisivat pysyvän massahiukkasen.</p>
+<p>Jos hiukkaset ovat vapaita, niiden yksittäiset liikemäärät ovat vakioita, joten koko summa (P^\mu) on vakio, vaikka etäisyydet kasvavat. Invariantti massa on siis sama, vaikka geometria “leviää”. Se on kokoelman ominaisuus tietyllä aikaviipaleella tai asymptoottisessa tilassa, ei jäykän kappaleen massa.</p>
+<p>Mutta jos suunnat muuttuvat ajan myötä, syy on tärkeä:</p>
+<ul>
+<li><strong>Keskinäinen vuorovaikutus:</strong> hiukkaset vaihtavat liikemäärää. Silloin pelkkä hiukkasten summa ei ole säilyvä; mukana on vuorovaikuttava kenttä. Kokonaisneliliikemäärä säilyy, jos koko systeemi on eristetty.</li>
+<li><strong>Ulkoinen gravitaatio tai kaareva aika-avaruus:</strong> hiukkasten summa ei ole yleisesti säilyvä eikä “kolmen hiukkasen massa” ole yksikäsitteinen paikallinen suure. Yleisessä suhteellisuusteoriossa ei ole yleistä tapaa määritellä eristetyn äärellisen alueen kokonaisenergiaa; vain asymptoottisia suureita (ADM/Bondi) tai monimutkaisia kvasilokaaleja suureita on.</li>
+<li><strong>Kvanttimekaniikassa:</strong> jos tila on entangled tai aalto-paketti, yksittäisillä hiukkasilla ei välttämättä ole teräviä liikemääriä. Kokonaisneliliikemääräoperaattori (P^\mu=\sum_i p_i^\mu) on kuitenkin olemassa, ja sen spektri määrää systeemin invariantin massan. Etäisyydet eivät ole tässä fundamentaalisia; fotonille ei edes ole samanlaista terävää paikkaoperaattoria kuin massalliselle hiukkaselle.</li>
+</ul>
+<p>Eli: “etäisyydet eivät pysy vakioina eivätkä suunnat ole samat” ei kumoa invariantin massan käsitettä, mutta se tarkoittaa, ettei kyse ole yhdestä pysyvästä kappaleesta. Kolmen eri suuntiin liikkuvan massattoman hiukkasen kokoelmalla voi olla positiivinen invariantti massa, mutta se on kokoelman relativistinen ominaisuus, ei hiukkasten väliin syntynyt massa eikä itsestään syntyvä vetovoima. Jos haluat kuvata aidosti muuttuvaa, vuorovaikutuksessa olevaa kolmen hiukkasen systeemiä, tarvitset mukaan kentän tai taustan ja määriteltävä, mitä “systeemin massa” tarkoittaa: asymptoottinen kokonaisenergia, paikallinen kvasisuure vai koko kentän energia. Pelkkä etäisyyksien ja suuntien tarkastelu ei riitä uudeksi teoriaksi, mutta se on hyvä intuitio siitä, että massa on systeeminen ja relationaalinen suure.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (7.1 kt)</summary><div class="thinking-body">We need answer Finnish. Need parse user: &quot;But when all three particles&#x27; distances do not stay constant nor their directions of motion relative to each other point in same directions at same angle.&quot; They are challenging: system of three massless particles, distances and relative directions not constant, so can you sum? Need explain invariant mass still defined at each time/event? Need caution: total four-momentum conservation for free particles; if interactions? For three photons moving in different directions, total P^mu sum is well-defined if define common inertial frame and simultaneous? Four-momentum sum is frame-dependent but invariant mass of total system is Lorentz invariant; no need distances constant. However for spatially separated particles, total four-momentum is not a local observable in GR; in flat spacetime asymptotic total is fine. In curved spacetime total energy/momentum of finite region not generally well-defined; ADM/Bondi at infinity. If particles diverge, system invariant mass is still algebraic sum of their momenta in flat spacetime; but not bound. Relative distances changing means no rigid system; invariant mass is not &quot;mass of object&quot; but property of collection at a chosen cut. If three photons non-collinear, total P is timelike generally? Sum of null vectors can be timelike, null, or spacelike? Sum of future-directed null vectors is future-directed causal; timelike if not all collinear same direction; null if all parallel same direction. So M&gt;0 if not all same direction. Distances/directions relative change don&#x27;t matter. But if particles are emitted at different times/places, total four-momentum depends on which particles included; need define hypersurface or asymptotic states. In QFT, asymptotic Fock states; S-matrix. In curved spacetime no global P. Need mention angles not same: non-collinear makes total spatial momentum nonzero, but invariant mass formula uses sum vector. Example three photons with momenta magnitudes E_i directions n_i: P^0=ΣE/c, P=Σ E_i n_i/c; M^2=(ΣE)^2-|ΣE n|^2 /c^4. Always positive unless all n same. If directions vary, M changes? For isolated free photons, individual momenta constant, so total P constant, M constant. Distances increase but M constant. If interactions change momenta, total conserved if no external; M constant. If including only subset, changes when particles enter/leave.
+
+Need address &quot;relative directions don&#x27;t point same directions at same angle&quot; maybe they think sum of vectors invalid because changing geometry. Explain four-momentum addition is at same inertial frame and same time slice? For free particles, four-momentum is conserved per particle, so sum independent of time. For interacting, total conserved. In QFT, particles are asymptotic; no unique &quot;three particles at arbitrary times&quot; decomposition. In GR, if separated and curved, no global sum; only asymptotic ADM/Bondi, and quasilocal definitions complicated. Distances not constant = system not bound; invariant mass of collection is not object mass. Three non-collinear massless particles: total invariant mass positive; if all exactly same direction zero. If angles and energies fixed, M fixed. If distances change, no effect. If directions relative change due to gravity/interactions, individual momenta change, but total (including field) conserved; if ignore field, sum not conserved. Need answer Finnish, concise but detailed.
+
+Need mention &quot;kaikkien kolmen etäisyydet eivät pysy vakioina&quot; - in relativity simultaneity: &quot;all three distances at same time&quot; not invariant; for massless no rest frame. But can choose inertial frame and define at time t; total four-momentum sum not require simultaneous positions because momentum is property not position. For asymptotic particles, four-momenta well-defined. In curved spacetime, relative distances and directions are coordinate/observer dependent; no unique total mass for finite non-isolated system. Only if system isolated and considered asymptotically. If three photons are non-collinear and diverging, M_sys&gt;0 algebraically but not gravitating as point mass; far field multipole, no binding. The fact distances change means it&#x27;s not a stationary object; no &quot;system mass&quot; in Newtonian sense? But invariant mass of collection still defined in flat spacetime.
+
+Need answer maybe &quot;olet oikeassa että etäisyydet ja suunnat eivät ole vakioita; se ei kumoa summaa, mutta rajaa tulkintaa.&quot; Also &quot;jos hiukkaset ovat massattomia ja vuorovaikuttavat sähköheikosti? photons no self-interaction in QED at tree; in QED photon-photon scattering via virtual e; extremely weak. In QFT asymptotic photons.&quot; Need maybe not overdo.
+
+Need include equations and example. Maybe mention three non-collinear photons: if energies E and unit directions n_i,
+M^2 c^4 = (ΣE_i)^2 - c^2 |Σ E_i n_i|^2.
+This is &gt;0 unless all n_i identical. If directions vary with time? For free photons n_i constant; if gravitational lensing changes n_i, total P of photons alone not conserved because exchange with gravitational field; include field/background. In GR no local total; asymptotic if isolated.
+
+Need answer in Finnish. Desired oververbosity 5. Make structured. Need avoid saying &quot;kyllä uusia työkaluja&quot; too vague. Answer directly.
+
+Need mention &quot;samassa kulmassa&quot; maybe relative angles not constant; if system not rigid, invariant mass still doesn&#x27;t depend on angles? It depends on momenta angles. If angles change due to external forces, M of subset changes; but total including external agent conserved. If free, angles don&#x27;t change. If gravitationally lensed, external curvature.
+
+Need mention &quot;kolmen hiukkasen systeemi&quot; in QM: if entangled, no definite individual momenta; then total four-momentum operator P^μ = sum; invariant mass operator M^2 = P^μP_μ/c^4? For multi-particle Fock states, total P operator; mass spectrum Casimir. For photons, total P can be timelike. But if state is superposition of different momenta, M not sharp; distribution. Distances not constant corresponds to wave packet spreading; total P can still be sharp. Need mention quantum: total four-momentum operator is additive; invariant mass operator commutes with P? Actually P^2 is Casimir; for Fock subspace total. If entangled, individual momenta indefinite but total can be definite. Relative distances are not fundamental; position operators problematic for photons.
+
+Need answer: &quot;Etäisyyksien muuttuminen ei estä neliliikemäärän summaa, koska se on additiivinen operaattori/vektori, ei geometrinen jäykkä kappale. Mutta jos tarkastelet kolmea hiukkasta erillisinä ja niiden välillä on vuorovaikutus tai kaareva aika-avaruus, et voi yleisesti sanoa &#x27;kolmen hiukkasen massa&#x27; ilman rajapintaa; tarvitset asymptoottisen tilan tai koko kentän.&quot; Good.
+
+Need maybe answer &quot;suunnat suhteessa toisiinsa osoittavat eri suuntiin eri kulmissa&quot; = non-collinear. Sum of null vectors with different directions is timelike, so M&gt;0. This is exactly &quot;systeemi näyttää massalliselta kaukaa&quot; but no binding. If directions change with time due to mutual gravity? Photons&#x27; mutual gravity tiny; in principle total including gravitational field conserved. If only photons, no bound state known. Geon hypothetical.
+
+Need final in Finnish with sections. Ensure not too long.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

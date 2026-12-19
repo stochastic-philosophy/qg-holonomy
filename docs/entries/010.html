@@ -1,0 +1,1663 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>010 — Vaihtoehto 5: Kolmen kubitin holonomia-toymalli</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="009-tone-setting.html">&larr; Edellinen</a> &middot; <a href="011.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">010</span> Vaihtoehto 5: Kolmen kubitin holonomia-toymalli <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Hyvä. Pystytkö edistämään vaihtoehtoasi 5 siinä esiintyviin uusiin avoimiin kysymyksiin asti? Ei tarvitse rakaista siinä kaikkia kysymyksiä kerralla eli sitä voi tutkia vähän kerralla.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-konkreettinen-toy-malli-kolmen-kubitin-kolmio">1. Konkreettinen toy-malli: kolmen kubitin kolmio</a></li>
+<li><a href="#2-laskelma-holonomia-on-ei-triviaali">2. Laskelma: holonomia on ei-triviaali</a></li>
+<li><a href="#3-ensimmainen-avoin-kysymys-mika-on-etaisyys">3. Ensimmäinen avoin kysymys: mikä on "etäisyys"?</a></li>
+<li><a href="#4-toinen-avoin-kysymys-signatuuri">4. Toinen avoin kysymys: signatuuri</a></li>
+<li><a href="#5-kolmas-avoin-kysymys-constraint-formulaatio">5. Kolmas avoin kysymys: constraint-formulaatio</a></li>
+<li><a href="#6-neljas-avoin-kysymys-kytkennan-itsensimmukaisuus">6. Neljäs avoin kysymys: kytkennän itsensimmukaisuus</a></li>
+<li><a href="#7-viides-avoin-kysymys-yhteys-tunnettuihin-rakenteisiin">7. Viides avoin kysymys: yhteys tunnettuihin rakenteisiin</a></li>
+<li><a href="#8-mita-seuraavaksi">8. Mitä seuraavaksi</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Hyvä. Yritän nyt viedä vaihtoehtoa 5 (holonomia → kaarevuus) konkreettisesti eteenpäin niin, että siitä syntyy laskettava malli ja sen jälkeen uusia avoimia kysymyksiä. En yritä ratkaista kaikkea, vaan etenen yhden askeleen ja merkitsen, missä seuraava kerros alkaa.</p>
+<hr />
+<h2 id="1-konkreettinen-toy-malli-kolmen-kubitin-kolmio">1. Konkreettinen toy-malli: kolmen kubitin kolmio</h2>
+<p>Otetaan kolme kubittia A, B, C kolmion kärjissä. Jokaisella on sisäinen kellohamiltoni:</p>
+<p>[
+H_i = \frac{\omega_i}{2}\sigma_z^{(i)}.
+]</p>
+<p>Kytkennät särmillä olkoot Heisenberg-tyyppiä:</p>
+<p>[
+V_{ij} = J_{ij}\,\vec\sigma^{(i)}!\cdot!\vec\sigma^{(j)}.
+]</p>
+<p>Kokonaishamiltoni:</p>
+<p>[
+H = \sum_i H_i + \sum_{i&lt;j} V_{ij}.
+]</p>
+<p>"Rinnakkaiskuljetus" särmää (i\to j) pitkin määritellään evoluutiona parin hamiltonianilla:</p>
+<p>[
+U_{ij}(\tau) = e^{-i H_{ij}\tau},\qquad H_{ij} = H_i + H_j + V_{ij}.
+]</p>
+<p>Silmukan holonomia on</p>
+<p>[
+U_\triangle = U_{CA}(\tau)\,U_{BC}(\tau)\,U_{AB}(\tau).
+]</p>
+<h2 id="2-laskelma-holonomia-on-ei-triviaali">2. Laskelma: holonomia on ei-triviaali</h2>
+<p>Pienellä kytkennällä ja lyhyellä (\tau):lla:</p>
+<p>[
+U_\triangle
+= 1 + i\tau\sum V_{ij}
++ \frac{(i\tau)^2}{2}\bigl([V_{CA},V_{BC}]+[V_{CA},V_{AB}]+[V_{BC},V_{AB}]\bigr)+\dots
+]</p>
+<p>Kommutaattori on eksplisiittisesti</p>
+<p>[
+[V_{AB},V_{BC}]
+= J_{AB}J_{BC}\sum_{\alpha,\beta}\sigma_\alpha^{A}\sigma_\beta^{C}\,[\sigma_\alpha^{B},\sigma_\beta^{B}]
+= 2i J_{AB}J_{BC}\sum_{\alpha,\beta,\gamma}\varepsilon_{\alpha\beta\gamma}\,\sigma_\alpha^{A}\sigma_\gamma^{B}\sigma_\beta^{C}.
+]</p>
+<p>Tämä on nollasta poikkeava kolmen kubitin operaattori. <strong>Holonomia ei ole identiteetti, vaikka yksittäiset kytkennät olisivat kuinka heikkoja tahansa</strong> – tosin sen poikkeama identiteetistä skaalautuu kuten (J^2\tau^2). Ensimmäisen kertaluvun termi (\sum V_{ij}) puolestaan on koko kolmion "taustakenttä", ei paikallinen kaarevuus. Puhtaassa Regge-tyyppisessä kuvassa vaadittaisiin (\sum V_{ij} = 0) (tai sen vähentämistä), jotta jäljelle jäävä toisen kertaluvun termi olisi se "deficit angle".</p>
+<p>Tässä on jo ensimmäinen uusi havainto: <strong>holonomia sisältää kaksi eri asiaa – ensimmäisen kertaluvun taustan ja toisen kertaluvun kaarevuuden – eikä niiden erottaminen ole itsestään selvää.</strong> Regge-laskussa tämä ongelma on ratkaistu sillä, että tasainen tausta on kiinnitetty ja vain poikkeama siitä lasketaan. Kvanttimallissa "tausta" on operaattori, ja sen vähentäminen vaatii jonkin valinnan (esim. ground state tai tietty sektori).</p>
+<h2 id="3-ensimmainen-avoin-kysymys-mika-on-etaisyys">3. Ensimmäinen avoin kysymys: mikä on "etäisyys"?</h2>
+<p>Kaarevuus yksinään ei riitä metriikkaan. Tarvitaan myös pituudet. Regge-laskussa pituudet ovat särmien pituudet, ja kaarevuus on kärjissä. Kvanttimallissa ei ole valmista "särmän pituutta".</p>
+<p>Kandidaatteja etäisyysoperaattorille:</p>
+<ol>
+<li><strong>Korrelaatio:</strong> (d_{ij} \sim -\ln|\langle\vec\sigma^{(i)}!\cdot!\vec\sigma^{(j)}\rangle|) – korrelaatiopituus. Tunnettu käsite, mutta ei ilmeisesti metriikka.</li>
+<li><strong>Vaihe-ero:</strong> (d_{ij} \sim (1/\omega)(\sigma_z^{(i)} - \sigma_z^{(j)})) – kellojen lukemien ero. Klassinen raja antaa tämän, mutta operaattorina se ei ole positiivinen eikä selvästi pituus.</li>
+<li><strong>Kuljetusaika:</strong> kuinka kauan vaihesignaalin kulkemiseen (i\to j) kuluu. Tämä on kehäpäätelmä, koska kuljetus määriteltiin jo (U_{ij}):n kautta.</li>
+<li><strong>Constraint-pinnan etäisyys:</strong> jos (H|\Psi\rangle = 0), niin A:n ja B:n kellojen lukemat ovat constraintin kautta yhteydessä toisiinsa. "Etäisyys" voisi olla se, kuinka paljon B:n lukema poikkeaa siitä, mitä se olisi vapaassa tapauksessa.</li>
+</ol>
+<p>Mikään näistä ei ole itsestään selvästi oikea. <strong>Tämä on mielestäni mallin ensimmäinen aito avoin kysymys:</strong> etäisyysoperaattorin valinta ei seuraa holonomiasta eikä kellohypoteesista, ja eri valinnat johtavat eri geometrioihin.</p>
+<p>Tämä ei ole vain tekninen ongelma. Se kertoo, että pelkkä "vaiheiden holonomia" ei riitä – tarvitaan myös <strong>pituus</strong>, ja pituuden käsite on juuri se, mitä yritetään johtaa. Kehäisyys on kierrettävä jollakin tavalla.</p>
+<h2 id="4-toinen-avoin-kysymys-signatuuri">4. Toinen avoin kysymys: signatuuri</h2>
+<p>Kubittien Hilbertin avaruus on positiividefiniitti. Minkowskin metriikka on indefiniitti. Hermiittiselle (2\times 2)-matriisille</p>
+<p>[
+X = ct\,I + x\sigma_x + y\sigma_y + z\sigma_z
+]</p>
+<p>pätee (\det X = c^2t^2 - x^2 - y^2 - z^2), ja tiheysmatriisin positiivisuus (\det\rho \geq 0) vastaa Blochin pallon sisäosaa eli tulevaisuuteen suunnattua kausaalivektoria. Tämä on tarkka identiteetti.</p>
+<p>Mutta: <strong>miinusmerkki tulee (2\times 2)-determinantin kaavasta</strong> (\det(aI + b\cdot\sigma) = a^2 - |b|^2). Se on algebraa, ei fysiikkaa. Signatuurin fyysinen alkuperä on edelleen avoin.</p>
+<p>Mahdollisia lähteitä:</p>
+<ul>
+<li><strong>Tensoritulo:</strong> "identiteettiosa" (jälki) ja "jäljetön osa" (Pauli) käyttäytyvät eri tavoin. Jälki on klassinen todennäköisyys ja positiivinen; jäljetön osa on koherenssi ja determinantissa negatiivinen. Bures–Fubini–Studyn metriikka on positiividefiniitti, mutta sen "informaatiogeometrian" muunnos voisi tuottaa indefiniitin rakenteen.</li>
+<li><strong>Constraint (H=0):</strong> fysikaalinen aliavruus voi periä indefiniitin signatuurin vaikka koko Hilbertin avaruus on positiividefiniitti. Tätä pitäisi laskea.</li>
+<li><strong>SL(2,C):</strong> Lorentzin ryhmän kaksoispeite ja spinorirakenne (Penrosen reitti). Tämä antaa signatuurin, mutta olettaa jo Lorentzin ryhmän – ei johda sitä kubiteista.</li>
+</ul>
+<p>Kubitti–Minkowski-isomorfismi on siis vahva vihje mutta ei vielä johto. <strong>Signatuuriongelma on syvin ja vaikein näistä.</strong></p>
+<h2 id="5-kolmas-avoin-kysymys-constraint-formulaatio">5. Kolmas avoin kysymys: constraint-formulaatio</h2>
+<p>Edellä käytettiin ulkoista parametria (\tau). Gravitaatiossa aikaa ei ole ulkoisesti annettu; on constraint (H_{\rm total}=0). Kysymys: <strong>säilyykö holonomia, kun siirrytään constraint-formulaatioon?</strong></p>
+<p>Konkreettinen aloitus: valitaan (H = \frac{\omega}{2}(\sigma_z^A + \sigma_z^B + \sigma_z^C) + J\sum_{i&lt;j}\vec\sigma^{(i)}!\cdot!\vec\sigma^{(j)}) ja etsitään nollaeigenarvoja. Käyttämällä (\sum_{i&lt;j}\vec\sigma^{(i)}!\cdot!\vec\sigma^{(j)} = \frac12\bigl((\sum\vec\sigma^{(i)})^2 - 3\bigr)) saadaan kokonaisspinin (S=3/2) -sektorissa eigenarvo (6J) ja (S=1/2)-sektorissa (0). Nollaeigenarvoja löytyy diskreeteille suhteille (J/\omega \in {\pm 1/4, \pm 1/12}) – siis kytkennät kvantittuvat, kun vaaditaan (H|\Psi\rangle = 0) ilman ulkoista kelloa.</p>
+<p>Tämä on jo kiinnostava tulos: <strong>constraint-formulaatiossa kytkennän ja kellotaajuuden suhde on kvantittunut</strong>. Sitä pitäisi verrata siihen, mitä Page–Wootters-formalismissa tapahtuu, ja katsoa, säilyykö holonomia samana.</p>
+<h2 id="6-neljas-avoin-kysymys-kytkennan-itsensimmukaisuus">6. Neljäs avoin kysymys: kytkennän itsensimmukaisuus</h2>
+<p>Gravitaatiossa (J_{ij} \sim G m_i m_j / r_{ij}). Jos (m_i = \hbar\omega_i/c^2) ja (r_{ij}) johdetaan holonomiasta, saadaan itsensimmukaisuusehto: kytkennät määräävät geometrian, geometria määrää kytkennät. Planckin yksiköissä (J\tau \sim \omega^2), eli realistisilla taajuuksilla kytkentä on häviävän pieni ((\sim 10^{-86})). Tämä ei ole ongelma sinänsä – gravitaatio <em>on</em> heikko – mutta se tarkoittaa, ettei toy-mallin epätriviaali holonomia ole havaittavissa laboratoriossa. Se on pikemminkin konseptuaalinen malli.</p>
+<p>Itsensimmukaisuuden kysymys on kuitenkin aito: <strong>onko olemassa kiintopiste, jossa kytkennät ja holonomiasta johdettu geometria ovat keskenään sopusoinnussa?</strong> Tämä on laskettavissa oleva ongelma, vaikka se vaatii numeerista ratkaisua.</p>
+<h2 id="7-viides-avoin-kysymys-yhteys-tunnettuihin-rakenteisiin">7. Viides avoin kysymys: yhteys tunnettuihin rakenteisiin</h2>
+<p>Malli muistuttaa useita tunnettuja rakenteita, mutta ei selvästi vastaa mitään niistä:</p>
+<ul>
+<li><strong>LQG:n spin-verkot:</strong> särmillä on representaatiot, kärjissä intertwinerit, holonomia on Ashtekarin kytkennän holonomia. Meidän mallissamme särmillä on kytkennät (V_{ij}) eikä representaatiot, ja kärjissä on kubitit eikä intertwinerit. Vastaavuus ei ole ilmeinen.</li>
+<li><strong>Regge-lasku:</strong> kaarevuus on deficit angle kärjissä, toiminta (\sum \delta_v A_v). Meillä holonomia on unitaarinen operaattori, ei skalaarinen kulma. Deficit anglen poimiminen unitaarisesta holonomiasta vaatii valinnan (esim. (\mathrm{Tr}\,U) tai suurin eigenvaihe).</li>
+<li><strong>Kvanttivertailukehykset (QRF):</strong> kehysten välinen muunnos on unitaarinen, ja superpositiossa oleva kehys antaa superpositionssa olevan geometrian. Tämä on lähimpänä sitä, mitä Penrose ajaa takaa. Mutta QRF-kirjallisuudessa ei yleensä puhuta holonomiasta kaarevuuden lähteenä – se on meidän lisäyksemme.</li>
+</ul>
+<p><strong>Yhteys LQG:hen on erityisen kiinnostava:</strong> jos malli jollakin rajoituksella redusoituu spin-verkoksi, se antaisi kalibrointipisteen. Jos ei, pitää ymmärtää miksi.</p>
+<h2 id="8-mita-seuraavaksi">8. Mitä seuraavaksi</h2>
+<p>Ehdotan, että seuraava askel on <strong>kohdan 3 (etäisyysoperaattori) käsitteleminen konkreettisesti yhdessä kohdan 5 (constraint) kanssa.</strong> Siinä yhdistyvät mallin kaksi vaikeinta kohtaa, ja se on laskettavissa:</p>
+<ol>
+<li>Kirjoita constraint (H|\Psi\rangle = 0) kolmen kubitin mallissa.</li>
+<li>Ratkaise nollaeigenavaruus.</li>
+<li>Määrittele kandidaatti etäisyysoperaattoriksi (esim. korrelaatio tai vaihe-ero) ja laske se constraint-pinnalla.</li>
+<li>Laske holonomia samalla pinnalla.</li>
+<li>Katso, toteuttaako ((d_{ij}, U_\triangle)) jonkinlaisen Regge-tyyppisen relaation (esim. holonomia ≈ deficit angle, joka on verrannollinen pituuksiin).</li>
+</ol>
+<p>Jos tämä toimii jossakin rajoituksessa, meillä on toy-malli, jossa holonomia ja etäisyys ovat samasta rakenteesta. Jos ei, opimme, mitä etäisyyden käsitteeltä vaaditaan, jotta se olisi yhteensopiva holonomian kanssa – ja se on itsessään uusi avoin kysymys.</p>
+<p>Haluatko, että teen tuon laskun seuraavaksi, vai valitsetko jonkin toisen kohdan (esim. signatuurin tai LQG-yhteyden)?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (72.8 kt)</summary><div class="thinking-body">The user wants me to advance option 5 (holonomy → curvature) to the point where new open questions appear. Not solve everything at once, but explore it a bit at a time. Let me actually do the physics/math work here.
+
+Option 5: Holonomy as curvature from quantum phase compatibility.
+
+Let me set up a concrete discrete model and work through it:
+
+Setup: Nodes = quantum clocks. Edges = phase transfers. Holonomy around closed loops = effective curvature.
+
+The user&#x27;s original intuition was: if we have systems A, B, C acting as clocks, and we compare their phase differences Δφ_AB, Δφ_BC, Δφ_CA, then if it&#x27;s just scalar phase differences, sum = 0. But if transporting quantum state depends on path, we get geometric phase (holonomy).
+
+Let me actually build this up.
+
+Step 1: The basic mathematical object
+
+Start with a graph Γ = (V, E) where V is a set of quantum systems (nodes) and E are connections between them.
+
+Each node v has a Hilbert space H_v and a Hamiltonian H_v (internal clock).
+
+Between nodes, there&#x27;s a &quot;connection&quot; - a unitary U_{vw} that parallel-transports a state from v to w along edge (v,w).
+
+For a closed loop C = (v_1, v_2, ..., v_n, v_1), the holonomy is:
+H_C = U_{v_n v_1} U_{v_{n-1} v_n} ... U_{v_1 v_2}
+
+This is a unitary operator on H_{v_1}.
+
+Step 2: What &quot;phase&quot; means here
+
+The user said: &quot;Δφ_AB + Δφ_BC + Δφ_CA = 0 for scalar phases&quot;. But holonomy is a unitary, not a scalar. So the generalization is: if U_{vw} are just phase factors e^{iφ_vw}, then trivial. But general U_{vw} (non-abelian) gives non-trivial holonomy even without &quot;curvature&quot; in the scalar sense.
+
+Actually the user&#x27;s intuition: for scalars sum=0. For unitaries, the analogous statement is &quot;the product around a closed loop = 1 iff the connection is flat&quot;.
+
+Step 3: What would curvature be?
+
+Curvature on a face F with boundary loop ∂F is:
+F_{∂F} = H_{∂F} - 1 (deviation from identity)
+
+In the abelian case, this is a scalar &quot;field strength&quot;. In the non-abelian case, it&#x27;s an element of the group.
+
+Step 4: Connection to Regge calculus
+
+In Regge calculus, spacetime is triangulated, and curvature is concentrated on codimension-2 simplices (hinges). The deficit angle is the holonomy around a loop encircling the hinge.
+
+For a 2D triangulation (piecewise flat surface), each interior vertex has a deficit angle:
+δ_v = 2π - Σ_i α_i (sum of angles at the vertex)
+
+And the discrete Einstein-Hilbert action is:
+S = Σ_v δ_v A_v (times 1/8πG)
+
+So: holonomy (deficit angle) × area = action.
+
+Step 5: The quantum version
+
+Now replace classical clocks with quantum ones. Each node has an internal Hamiltonian. The &quot;phase&quot; is a quantum operator. The connection U_{vw} might be generated by some interaction.
+
+Key question: How does a quantum phase comparison become a holonomy?
+
+Actually, there&#x27;s a very natural construction:
+
+Consider a chain of quantum systems each with a clock Hamiltonian H_i. Between adjacent systems, suppose there&#x27;s a coupling V_{i,i+1} that transfers phase.
+
+The holonomy in this quantum setup could arise from:
+
+The commutator of couplings: if [V_{AB}, V_{BC}] ≠ 0, then the loop has non-trivial action.
+
+Non-commutativity of clock Hamiltonians at different nodes.
+
+Actually let me think more carefully. The user wants: phase differences → holonomy → curvature.
+
+A concrete construction attempt:
+
+Let each node have a 2-level system (qubit) with Hamiltonian H_i = ω_i σ_z^i / 2 (a clock running at frequency ω_i).
+
+The connection between nodes i and j: a unitary U_ij = exp(i α_ij σ_z^i σ_z^j) - some interaction.
+
+If all couplings are diagonal in σ_z basis, the holonomy is diagonal and abelian (scalar on each computational basis state). Not interesting.
+
+If couplings have off-diagonal terms (like σ_x^i σ_x^j), the holonomy becomes non-abelian.
+
+The most natural quantum clock construction:
+
+Actually, let me think about what makes holonomy non-trivial. In a lattice gauge theory, holonomy is non-trivial if the connection has curvature. For a state-dependent metric, we&#x27;d want the holonomy to depend on the state.
+
+Alternative: the &quot;parallel transport&quot; is defined by what preserves the quantum state. If we have a family of states |ψ(x)⟩ parameterized by &quot;position&quot; x, then parallel transport is Berry connection: A = i⟨ψ|∂_x ψ⟩.
+
+For a closed loop, Berry phase: γ = ∮ A·dx = ∫∫ F dx∧dy where F = ∂_x A_y - ∂_y A_x is the Berry curvature.
+
+Berry curvature is analogous to electromagnetic field strength. And in a gravitational analog, the Berry curvature (or non-abelian generalization) plays the role of Riemann curvature.
+
+Key observation: The Berry curvature is not &quot;caused by&quot; a metric; it&#x27;s determined by the structure of the Hilbert space (parametrized family of states). So if we want gravity to emerge, we need the &quot;position parameter&quot; itself to be quantum.
+
+Quantum reference frame version:
+
+In quantum reference frame (QRF) literature (Giacomini, Castro-Ruiz, Brukner 2019), the &quot;position&quot; is defined relative to a quantum system. When we change between two QRFs, a state transforms by a unitary that can have path-dependent phases (holonomy).
+
+The key insight from QRF: the &quot;gravitational field&quot; in a superposition of QRFs is a superposition of different geometries. This is exactly what Penrose&#x27;s E_G argument is about.
+
+Tying to option 5 concretely:
+
+Suppose we have N qubits each functioning as a clock. Qubit i has Hamiltonian H_i = ω_i σ_z^i (or similar).
+
+Between adjacent qubits, there&#x27;s a coupling. The natural coupling for &quot;clock comparison&quot; is:
+U_ij = exp(i g_ij H_i ⊗ H_j t) or similar.
+
+Actually a cleaner construction: consider &quot;swap&quot; operations. If qubit i is in state |0⟩ (clock reading &quot;0&quot;) and qubit j in state |1⟩ (reading &quot;1&quot;), and we have a swap operator S_ij, then after swapping, we&#x27;ve &quot;moved&quot; the clock state.
+
+Hmm, but swap is unitary and flat.
+
+Let me think differently. What about constraint formulation (Page-Wootters style)?
+
+Take N systems, with total constraint:
+C = H_A + H_B + H_C + V_AB + V_BC + V_CA = 0
+
+The relational dynamics gives entanglement between systems. If system A serves as a clock, then B and C evolve relative to A. But B and C might evolve differently depending on path through the constraint surface.
+
+Actually let me think of the user&#x27;s specific proposal more carefully:
+
+&quot;If we have a set of quantum systems A, B, C that could act as clocks, and we transport a quantum state from one to another, and the transport depends on the route, then closed loop → geometric phase.&quot;
+
+This is exactly Berry phase / Wilson loop / holonomy.
+
+Concrete toy model:
+
+Setup: 3 qubits arranged in a triangle. Each qubit has Hamiltonian:
+H_i = (ω/2) σ_z^i
+
+Coupling between adjacent qubits:
+V_ij = g σ_x^i σ_x^j (for non-abelian)
+
+Total Hamiltonian (or constraint):
+H = Σ H_i + Σ V_ij
+
+Time evolution: U(t) = exp(-iHt)
+
+If we &quot;parallel transport&quot; a state from qubit i to qubit j by some swap-like operation, then the holonomy around the triangle...
+
+Actually, the natural thing to look at is the commutator of transport operators. If U_AB and U_BC are local operations, then U_AB U_BC ≠ U_AC because of non-commutativity, and this is the &quot;curvature&quot;.
+
+More precisely: consider a local frame at each vertex (choice of basis). Moving between frames gives unitary transformations. The holonomy around the loop is U_CA U_BC U_AB. This is the analog of the Wilson loop.
+
+For a flat connection: U_CA U_BC U_AB = identity.
+For a curved connection: deviation from identity.
+
+Now the question: what physics forces curvature?
+
+In the quantum setting: the coupling terms V_ij might not commute with the clock Hamiltonians H_i. In fact, if [V_ij, H_i + H_j] ≠ 0, then time evolution &quot;drags&quot; the state across basis sets, producing holonomy.
+
+Quantitative step:
+
+Let&#x27;s compute for the simplest case: 3 qubits in a triangle, H_i = (ω/2)σ_z^i, V_ij = g(σ_x^i + σ_x^j) - this is diagonal in σ_x basis.
+
+Actually, if we measure in σ_z basis (which is the natural clock basis), the couplings are off-diagonal.
+
+Let me try a different approach that&#x27;s more tractable:
+
+Use phases directly (abelian case first):
+
+Each node has a phase φ_i. Between nodes, define a &quot;connection&quot; as phase difference: A_ij = φ_j - φ_i (drawn from the clock state).
+
+For a closed loop: A_ij + A_jk + A_ki = 0 identically. So abelian phase differences don&#x27;t give holonomy.
+
+The reason: phases are scalars, so the &quot;connection&quot; is trivially flat.
+
+To get non-trivial holonomy, need EITHER:
+(a) Non-abelian structure (matrix-valued connections), OR
+(b) Path-dependent transport (Berry phase, where the &quot;frame&quot; rotates during transport)
+
+For (a): if phase comparison involves operations that don&#x27;t commute, holonomy is non-trivial. E.g., if clock can be in superposition of phases and coupling is such that phase references get &quot;twisted&quot;.
+
+For (b): if we define &quot;parallel transport&quot; as maintaining the physical state relative to some local measurement, and the measurement basis changes along the path, we get Berry phase.
+
+The quantum advantage: in quantum systems, &quot;measuring phase&quot; is itself a quantum operation, so phase comparison is a quantum operation, and composition of quantum operations need not be commutative. This is the source of non-abelian holonomy.
+
+Step by step, let me build up:
+
+Let me define a concrete model:
+
+3 qubits, each with Hamiltonian H_i = Ω_i σ_z^i / 2.
+
+We define &quot;parallel transport&quot; from qubit i to qubit j as the unitary that:
+
+Maps |0⟩_i (clock 0) to |0⟩_j
+
+Maps |1⟩_i (clock 1) to e^{iθ_ij} |1⟩_j
+
+This is a diagonal unitary (abelian case). Holonomy around triangle = product of e^{iθ_ij} = e^{i(θ_AB + θ_BC + θ_CA)}. For flat connection, this = 1.
+
+To get curvature, need either θ_ij not summing to zero, OR off-diagonal elements.
+
+If we add off-diagonal couplings: parallel transport from i to j requires going through the interaction V_ij. The effective unitary is exp(i V_ij τ) for interaction time τ.
+
+Then holonomy around triangle = exp(i V_CA τ) exp(i V_BC τ) exp(i V_AB τ).
+
+For this to be non-trivial: [V_ij, V_jk] ≠ 0.
+
+The interaction-generated curvature:
+
+If V_ij = g(σ_x^i + σ_x^j) - no, that&#x27;s too simple.
+
+Let me try: V_ij = g σ_z^i ⊗ σ_z^j (Ising coupling). Then all V_ij commute, holonomy trivial.
+
+V_ij = g (σ_x^i ⊗ σ_x^j + σ_y^i ⊗ σ_y^j) - Heisenberg XX coupling.
+
+Now σ_x^i ⊗ σ_x^j and σ_x^j ⊗ σ_x^k commute (they share σ_x^j and σ_x is the same operator at different sites... wait no, [σ_x^j σ_x^j] = 0 trivially since they&#x27;re the same). Actually σ_x^i ⊗ σ_x^j and σ_x^j ⊗ σ_x^k share the middle factor. [A⊗B, B⊗C] = [A,1]⊗[B,B]⊗[1,C]... no, let me redo.
+
+V_AB = σ_x^A ⊗ σ_x^B
+V_BC = σ_x^B ⊗ σ_x^C
+
+These act on different pairs of qubits. V_AB acts on A,B; V_BC acts on B,C. They commute! Because they don&#x27;t overlap nontrivially - one acts on B with σ_x and the other acts on B with σ_x. So [V_AB, V_BC] = 0.
+
+Hmm. To get non-commutativity: V_AB = σ_x^A ⊗ σ_y^B, V_BC = σ_y^B ⊗ σ_x^C. Now they share B with different operators (σ_y for both though). Still commute.
+
+To not commute: at site B, need different operators. E.g., V_AB acts on B with σ_x, V_BC acts on B with σ_y. Then [V_AB, V_BC] ≠ 0.
+
+Or: use Heisenberg coupling V_ij = J(σ_x⊗σ_x + σ_y⊗σ_y + σ_z⊗σ_z). Then [V_AB, V_BC] involves [σ_α^B, σ_β^B] = 2iε_{αβγ}σ_γ^B.
+
+Let&#x27;s compute this. V_AB = J Σ_α σ_α^A σ_α^B, V_BC = J Σ_β σ_β^B σ_β^C.
+
+[V_AB, V_BC] = J^2 Σ_{α,β} σ_α^A ⊗ [σ_α^B, σ_β^B] ⊗ σ_β^C
+= J^2 Σ_{α,β} σ_α^A ⊗ 2i ε_{αβγ} σ_γ^B ⊗ σ_β^C
+
+This is non-zero. Good, so Heisenberg coupling gives non-trivial holonomy.
+
+Now, the &quot;curvature&quot; of this triangle is proportional to the commutator - this is a discrete analog of the field strength.
+
+But what&#x27;s the connection to metric?
+
+This is a &quot;gauge field&quot; curvature, not obviously a metric curvature. The difference:
+
+Gauge curvature: F_μν = ∂_μ A_ν - ∂_ν A_μ + [A_μ, A_ν]
+
+Riemann curvature: R^ρ_σμν involves second derivatives of metric and quadratic terms
+
+On a discrete lattice, there&#x27;s a well-known correspondence: spin networks (Regge-Ponzano). Each edge carries a representation, vertices are intertwiners, and the &quot;curvature&quot; is the deficit angle around loops.
+
+In spin networks: edges labeled by reps j, and the area operator is proportional to √j(j+1). The holonomy around loops gives the flux, and from fluxes one reconstructs the metric.
+
+So the concrete construction might be:
+
+Map the user&#x27;s &quot;quantum clocks at nodes&quot; to &quot;edges in a spin network&quot; and &quot;phase comparisons&quot; to &quot;intertwiners at vertices&quot;. Then:
+
+Quantum phase differences at loops → holonomy → curvature
+
+Clock frequency → energy → area (via LQG&#x27;s area spectrum)
+
+But this is a big leap. Let me think of something more tractable.
+
+Alternative concrete step: consider a &quot;quantum reference frame chain&quot;.
+
+In a chain of N qubits where adjacent qubits serve as reference frames for each other, the relative phases between them can be gauge-fixed. Non-abelian structure comes from the SU(2) symmetry of qubit basis.
+
+Actually wait. Let me re-read the user&#x27;s option 5 carefully:
+
+&quot;Jos meillä on joukko keskenään vuorovaikuttavia kvanttisysteemejä: A, B, C, D... Jokaisella on omat sisäiset energiatilansa ja mahdollisuus toimia kvanttikellona. Voimme vertailla niiden vaiheita keskenään. Δφ_AB, Δφ_BC, Δφ_CA. Jos kyseessä ovat pelkät samanaikaiset skalaaristen vaiheiden erot, niiden summa on identtisesti nolla. Mutta entä jos vertailuun liittyy kvanttitilan kuljettaminen systeemistä toiseen ja kuljetus riippuu reitistä? Silloin suljetun kierroksen jälkeen voi syntyä geometrinen vaihe.&quot;
+
+So the construction is:
+
+Nodes are quantum clocks
+
+Phase comparison = parallel transport of quantum state
+
+If transport is path-dependent → non-trivial holonomy → effective curvature
+
+Let me be very precise about &quot;parallel transport&quot; in the quantum case.
+
+In the classical Regge picture, &quot;parallel transport&quot; of a vector along an edge is just moving it without rotating (Levi-Civita). Around a loop, you get a rotation (holonomy), which is curvature.
+
+In the quantum case, what&#x27;s the analog? There&#x27;s no &quot;tangent vector&quot; to transport. But there is a quantum state. If we define &quot;parallel transport&quot; as &quot;maintaining the quantum state relative to a local frame&quot;, then the local frame has to be specified.
+
+The QRF approach: In quantum reference frame literature (Giacomini et al., 2019), a &quot;quantum reference frame&quot; is a quantum system used as a reference for position, phase, or some other observable. Changing between QRFs gives a unitary transformation. When the frame is in superposition, the transformation is a superposition of unitaries.
+
+Key question: Is there a natural notion of &quot;parallel transport&quot; in QRF formalism?
+
+Answer: yes. If we have a chain of QRFs, we can transform states from frame A to frame B via some unitary. Around a closed loop of QRFs, we get a holonomy. This holonomy depends on the quantum state of the QRFs (i.e., their &quot;gauge&quot; or &quot;clock reading&quot;).
+
+Toy model construction:
+
+Setup: N qubits. Each qubit is a QRF for the next, using σ_z basis (clock reading).
+
+Parallel transport from qubit i to i+1:
+
+This means &quot;describe the state of qubit i+1 relative to qubit i&#x27;s σ_z basis&quot;
+
+The unitary: U_{i,i+1} swaps qubits (so the new qubit i is the old i+1), or does a controlled operation
+
+Actually the simplest parallel transport: SWAP. But SWAP is not path-dependent unless...
+
+Hmm, let me try a different angle: use continuous variables or use different bases at different sites.
+
+The natural setup for non-trivial holonomy:
+
+Different nodes use different local bases. Node A uses σ_z basis, node B uses (σ_x + σ_z)/√2 basis, node C uses (σ_y + σ_z)/√2 basis, etc. Then moving between nodes requires basis change (a unitary), and around a closed loop, the total basis change might not be identity. This is the discrete analog of parallel transport in curved space.
+
+But wait: if we choose the bases freely, the holonomy is arbitrary. To get physics, we need the bases to be constrained.
+
+What constrains the basis? In gravity, the constraint is the metric. In quantum, the constraint is the Hamiltonian/interaction.
+
+So: the Hamiltonian at each node determines the natural basis. If the Hamiltonians have different structures at different nodes, the bases mismatch, and we get curvature.
+
+But different Hamiltonians at different nodes is just heterogeneity, not &quot;curvature.&quot; For curvature, we need the same physics at every node but path-dependent transport between them.
+
+The real question: What in quantum mechanics makes transport path-dependent?
+
+Possible answers:
+
+Non-commuting operations: parallel transport = unitary evolution generated by couplings. If couplings don&#x27;t commute, path matters. (Gauge theory analog)
+
+Berry phase: if &quot;transport&quot; = keeping state normalized and orthogonal to... something. (Geometric phase)
+
+Decoherence/entanglement: if intermediate nodes entangle with the transported state, transport is not unitary. (More like measurement)
+
+Case 1 is the cleanest.
+
+Formal statement:
+
+Let each node i have clock Hamiltonian H_i and coupling V_ij to node j.
+
+Parallel transport from i to j: U_ij = exp(i H_ij t) where H_ij = (H_i + H_j + V_ij)/2 (or some combination).
+
+Holonomy around loop: U_ki U_jk U_ij.
+
+If [V_ij, V_jk] ≠ 0, holonomy ≠ identity.
+
+The holonomy&#x27;s &quot;size&quot; (deviation from identity) is a measure of curvature.
+
+Now let&#x27;s compute for the 3-qubit Heisenberg triangle:
+
+H = Σ_i (ω/2) σ_z^i + J Σ_{i,j∈{AB,BC,CA}} (σ_x^i σ_x^j + σ_y^i σ_y^j + σ_z^i σ_z^j)
+
+The couplings V_ij = J(σ^i · σ^j) all commute with each other? No! [σ^A·σ^B, σ^B·σ^C] ≠ 0 because they share σ^B and different components don&#x27;t commute.
+
+Let&#x27;s compute: [σ_α^A σ_α^B, σ_β^B σ_β^C] = σ_α^A σ_β^C [σ_α^B, σ_β^B] = 2i ε_{αβγ} σ_α^A σ_γ^B σ_β^C
+
+Summed over α,β: J^2 Σ 2i ε_{αβγ} σ_α^A σ_γ^B σ_β^C
+
+This is a triple product operator. Non-zero, so holonomy is non-trivial.
+
+But what does this compute?
+
+For the triangle, the &quot;curvature&quot; would be:
+F_ABC = U_CA U_BC U_AB
+
+If U_ij = exp(i V_ij τ) for small τ:
+U_CA U_BC U_AB = exp(i(V_CA + V_BC + V_AB)τ + (iτ)^2/2 [V_CA, V_BC] + ...)
+= 1 + iτ(V_CA + V_BC + V_AB) + ...
+
+For curvature, we want the second order term (the commutator) to dominate. This is the discrete field strength.
+
+So: F - 1 ≈ (iτ)^2/2 [V_CA, V_BC] + ... when τ → 0.
+
+The &quot;area&quot; in this picture:
+
+In Regge calculus: deficit angle × area = action contribution. In the quantum case, &quot;area&quot; could be the number of edges/loops, or the Hilbert space dimension (which is 2^3 = 8 for 3 qubits).
+
+Actually, in loop quantum gravity, area is quantized in units of Planck area times √(j(j+1)). The quantum number j is the edge label. In our case, the &quot;edge label&quot; could be the coupling strength or the representation of SU(2) carried by the coupling.
+
+A concrete toy model with LQG-like interpretation:
+
+Set up 3 qubits. Define edge operators:
+
+Each edge (i,j) has an &quot;area operator&quot; Â_ij = some function of (σ^i · σ^j)
+
+Actually better: singlet/triplet decomposition of σ^i · σ^j. Eigenvalues of σ^i · σ^j are -3 (singlet, j=0) and +1 (triplet, j=1).
+
+For the triangle, the state must be in the singlet space (all couplings satisfy the closure condition), and the deficit angle is related to the total spin.
+
+This is quite formal. Let me stop and think about what&#x27;s tractable.
+
+Tractable next step (the &quot;ask&quot; from the user):
+
+Let me actually work out a small toy model, get some numbers, and see what emerges.
+
+Model: 3 qubits, Hamiltonian:
+H = ω(σ_z^A + σ_z^B + σ_z^C)/2 + J(σ^A·σ^B + σ^B·σ^C + σ^C·σ^A)
+
+Initial state: |0⟩_A |0⟩_B |0⟩_C (all clocks at &quot;0&quot;).
+
+Parallel transport: exp(-iH τ) evolution. After some time τ, measure &quot;holonomy&quot; as path-dependent.
+
+Actually wait. In this model, there&#x27;s no &quot;path&quot; - the Hamiltonian evolves all qubits simultaneously. For a path-dependent holonomy, we need sequential operations.
+
+Sequential version:
+
+Define &quot;transport A→B&quot; as: evolve with H_AB = ω(σ_z^A + σ_z^B)/2 + J σ^A·σ^B for time τ.
+Then &quot;transport B→C&quot; with H_BC for time τ.
+Then &quot;transport C→A&quot; with H_CA for time τ.
+
+Holonomy: U = U_CA U_BC U_AB
+
+Compute U|000⟩ and compare to |000⟩.
+
+Let me try to do this symbolically.
+
+H_AB = (ω/2)(σ_z^A + σ_z^B) + J σ^A·σ^B
+
+In the {|00⟩, |01⟩, |10⟩, |11⟩} basis of qubits AB:
+
+σ^A·σ^B = σ_z^A σ_z^B + σ_x^A σ_x^B + σ_y^A σ_y^B
+
+On |00⟩: σ_z σ_z = +1, σ_x σ_x + σ_y σ_y = 2(|11⟩⟨00| + |00⟩⟨11|)? Let me check.
+
+σ_x⊗σ_x + σ_y⊗σ_y = 2(|01⟩⟨10| + |10⟩⟨01|)? No.
+
+Actually: σ_x⊗σ_x |00⟩ = |11⟩, σ_y⊗σ_y |00⟩ = -|11⟩. So (σ_x⊗σ_x + σ_y⊗σ_y)|00⟩ = 0.
+
+So (σ^A·σ^B)|00⟩ = σ_z⊗σ_z|00⟩ = |00⟩ (eigenvalue +1).
+
+On |01⟩: σ_z⊗σ_z|01⟩ = -|01⟩. σ_x⊗σ_x|01⟩ = |10⟩. σ_y⊗σ_y|01⟩ = -|10⟩. Sum: |10⟩ - |10⟩ = 0. So σ^A·σ^B|01⟩ = -|01⟩.
+
+So σ^A·σ^B has eigenvalues +1 (triplet symmetric states |00⟩, |11⟩, |01⟩+|10⟩) and -3 (singlet |01⟩-|10⟩).
+
+Actually: eigenvalues of σ^A·σ^B are +1 (triplet, S=1) and -3 (singlet, S=0).
+
+Wait, but σ^A·σ^B = (1/2)((σ^A+σ^B)^2 - 3) = (1/2)(4S(S+1) - 3). For S=1: (1/2)(8-3)=5/2? That doesn&#x27;t match. Let me recompute.
+
+Actually σ^A·σ^B = 2S^2 - 3/2 where S = (σ^A + σ^B)/2. Eigenvalues of S^2 are S(S+1). For S=1: 2*1*2 - 3/2 = 4 - 1.5 = 2.5. Hmm still doesn&#x27;t match.
+
+Let me just directly compute σ_x⊗σ_x + σ_y⊗σ_y + σ_z⊗σ_z on |00⟩:
+
+σ_z⊗σ_z |00⟩ = |00⟩
+
+σ_x⊗σ_x |00⟩ = |11⟩
+
+σ_y⊗σ_y |00⟩ = (i|1⟩)(i|1⟩) = -|11⟩
+
+Sum: |00⟩ + |11⟩ - |11⟩ = |00⟩. So eigenvalue +1 on |00⟩. Good.
+
+On |11⟩: σ_z⊗σ_z|11⟩ = |11⟩, σ_x⊗σ_x|11⟩ = |00⟩, σ_y⊗σ_y|11⟩ = (-i|0⟩)(-i|0⟩) = -|00⟩. Sum: |11⟩ + |00⟩ - |00⟩ = |11⟩. Eigenvalue +1.
+
+On |01⟩: σ_z⊗σ_z|01⟩ = -|01⟩. σ_x⊗σ_x|01⟩ = |10⟩. σ_y⊗σ_y|01⟩ = (i|0⟩)(-i|1⟩)? Let me be careful. σ_y|0⟩ = i|1⟩, σ_y|1⟩ = -i|0⟩. So σ_y⊗σ_y|01⟩ = (i|1⟩)(-i|0⟩) = |10⟩. Sum: -|01⟩ + |10⟩ + |10⟩ = -|01⟩ + 2|10⟩. Hmm, so |01⟩ is not an eigenstate.
+
+Actually the eigenstates are: |01⟩±|10⟩. Let&#x27;s check:
+On |01⟩+|10⟩: σ_z⊗σ_z gives -|01⟩-|10⟩. σ_x⊗σ_x gives |10⟩+|01⟩. σ_y⊗σ_y gives |10⟩+|01⟩. Sum: -|01⟩-|10⟩ + 2|01⟩+2|10⟩ = |01⟩+|10⟩. Eigenvalue +1. Triplet.
+
+On |01⟩-|10⟩: σ_z⊗σ_z gives -|01⟩+|10⟩. σ_x⊗σ_x gives |10⟩-|01⟩. σ_y⊗σ_y gives |10⟩-|01⟩. Sum: -|01⟩+|10⟩+|10⟩-|01⟩+|10⟩-|01⟩ = -3|01⟩+3|10⟩ = -3(|01⟩-|10⟩). Eigenvalue -3. Singlet.
+
+Good, so eigenvalues are +1 (triplet) and -3 (singlet).
+
+Now H_AB = (ω/2)(σ_z^A + σ_z^B) + J σ^A·σ^B.
+
+On |00⟩: (ω/2)(1+1) + J = ω + J.
+On |11⟩: (ω/2)(-1-1) + J = -ω + J.
+On |01⟩: (ω/2)(1-1) + J = 0 + J... but |01⟩ isn&#x27;t an eigenstate of σ^A·σ^B. Let me use the eigenstates.
+
+|T⟩ = (|01⟩+|10⟩)/√2: energy = 0 + J (since σ_z eigenvalue on |01⟩ is 0 and same for |10⟩).
+
+Wait, σ_z^A + σ_z^B on |01⟩: 1 + (-1) = 0. On |10⟩: (-1)+1 = 0. So on any superposition, eigenvalue of σ_z^A + σ_z^B is 0.
+
+So |T⟩ has energy J (from σ^A·σ^B triplet = +1, times J).
+|S⟩ = (|01⟩-|10⟩)/√2 has energy -3J (singlet).
+
+So the energies are:
+|00⟩: ω + J
+|11⟩: -ω + J
+|T⟩: J
+|S⟩: -3J
+
+For the evolution U_AB(τ) = exp(-iH_AB τ):
+
+U_AB|00⟩ = e^{-i(ω+J)τ}|00⟩
+U_AB|11⟩ = e^{-i(-ω+J)τ}|11⟩ = e^{iωτ - iJτ}|11⟩
+U_AB|T⟩ = e^{-iJτ}|T⟩
+U_AB|S⟩ = e^{3iJτ}|S⟩
+
+Starting state |000⟩ = |00⟩_AB ⊗ |0⟩_C.
+
+After U_AB: e^{-i(ω+J)τ}|000⟩ (since |00⟩ stays |00⟩).
+
+After U_BC: |00⟩_BC on state |000⟩_ABC? Wait, |000⟩ means qubit B and C are both |0⟩, and qubit A is |0⟩. Applying H_BC to |00⟩_BC:
+
+H_BC|00⟩_BC = (ω+J)|00⟩_BC.
+
+So after U_BC, state becomes e^{-i(ω+J)τ} e^{-i(ω+J)τ}|000⟩ = e^{-2i(ω+J)τ}|000⟩.
+
+After U_CA: H_CA|00⟩_CA = (ω+J)|00⟩_CA. So total holonomy: e^{-3i(ω+J)τ}|000⟩.
+
+But wait, this is trivial - just a phase. Where&#x27;s the curvature?
+
+The issue: |000⟩ is a special state (all-up or all-down), and it&#x27;s an eigenstate of every pair Hamiltonian. So the &quot;holonomy&quot; is just a phase accumulation, not really a &quot;geometric&quot; effect.
+
+For non-trivial holonomy, need off-diagonal elements to matter. Try |001⟩ or |000⟩+... Actually, let me try initial state |001⟩ (A=0,B=0,C=1).
+
+After U_AB: |00⟩_AB is eigenstate of H_AB, so e^{-i(ω+J)τ}|001⟩.
+
+After U_BC: |01⟩_BC is not eigenstate of H_BC. Need to expand.
+
+|01⟩_BC = (|T⟩ + |S⟩)/√2 where T,S are singlet/triplet for BC pair.
+
+H_BC|T⟩ = J|T⟩, H_BC|S⟩ = -3J|S⟩.
+
+So U_BC|01⟩ = (e^{-iJτ}|T⟩ + e^{3iJτ}|S⟩)/√2
+= e^{-iJτ}(|T⟩ + e^{4iJτ}|S⟩)/√2
+= e^{-iJτ}/√2 [(|01⟩+|10⟩)/√2 + e^{4iJτ}(|01⟩-|10⟩)/√2]
+= e^{-iJτ}/2 [(1+e^{4iJτ})|01⟩ + (1-e^{4iJτ})|10⟩]
+
+Starting from |001⟩, after U_AB: e^{-i(ω+J)τ}|001⟩ (still all qubits in computational basis).
+
+After U_BC: e^{-i(ω+J)τ} · e^{-iJτ}/2 [(1+e^{4iJτ})|001⟩ + (1-e^{4iJτ})|010⟩]
+
+Wait, careful with qubit ordering. Let me redo. State |001⟩ = |A=0⟩|B=0⟩|C=1⟩.
+
+H_BC acts on B,C. State of BC = |01⟩.
+
+After U_BC, BC state becomes (1/2)[(1+e^{4iJτ})|01⟩ + (1-e^{4iJτ})|10⟩] times phase.
+
+So full state: e^{-i(ω+J)τ} · e^{-iJτ}/2 [(1+e^{4iJτ})|0⟩_A|01⟩_BC + (1-e^{4iJτ})|0⟩_A|10⟩_BC]
+= e^{-i(ω+2J)τ}/2 [(1+e^{4iJτ})|001⟩ + (1-e^{4iJτ})|010⟩]
+
+The ω phase from the A qubit (which was |0⟩) and the B qubit (|0⟩ in the |01⟩ branch, |1⟩ in the |10⟩ branch)...
+
+Hmm, actually I need to be more careful. The ω/2(σ_z^A + σ_z^B) part of H_BC acts on B and C, not A. So the A qubit is untouched by H_BC.
+
+Let me restart. H_BC = (ω/2)(σ_z^B + σ_z^C) + J σ^B·σ^C.
+
+On |01⟩_BC: σ_z^B + σ_z^C = 1 - 1 = 0. So the ω term vanishes.
+
+So H_BC|01⟩_BC = J σ^B·σ^C |01⟩_BC. From above, this is (in T/S basis) J/√2(|T⟩ - 3|S⟩).
+
+U_BC|01⟩ = e^{-iJτ}/√2(|T⟩ + e^{4iJτ}... hmm, let me redo.
+
+|01⟩ = (|T⟩ + |S⟩)/√2
+
+H_BC|T⟩ = J|T⟩, H_BC|S⟩ = -3J|S⟩
+
+U_BC = exp(-i H_BC τ)
+
+U_BC|01⟩ = (e^{-iJτ}|T⟩ + e^{3iJτ}|S⟩)/√2
+
+This is what I had. OK so:
+
+After U_AB on |001⟩: |001⟩ → e^{-i(ω+J)τ}|001⟩ (since BC|00⟩ is eigenstate of H_AB with energy ω+J... wait, H_AB acts on A,B. |00⟩_AB is eigenstate with energy ω+J.)
+
+After U_BC: |001⟩ → e^{-i(ω+J)τ} · (1/√2)(e^{-iJτ}|0⟩_A|T⟩_BC + e^{3iJτ}|0⟩_A|S⟩_BC)
+
+After U_CA: H_CA acts on C,A. The state has components with C=0 or C=1 (from |T⟩ and |S⟩).
+
+Hmm this is getting complicated. Let me just note the structure:
+
+The holonomy is non-trivial (has both diagonal and off-diagonal elements in the computational basis). This is the &quot;curvature.&quot;
+
+But what&#x27;s the metric?
+
+The connection to a metric is still loose. To go further, we&#x27;d need to:
+
+Define &quot;distances&quot; between nodes in terms of phase differences
+
+Show that these distances satisfy something like a metric structure
+
+Show that the holonomy produces curvature in that metric
+
+Show that the curvature satisfies (approximate) Einstein equations
+
+That&#x27;s a lot. Let me instead identify where the new open questions are:
+
+Open questions that emerge:
+
+Q1: What determines the &quot;coupling&quot; J between clocks? In a real gravitational system, this would be the gravitational interaction. Can it be derived from the clock frequencies?
+
+Q2: The holonomy is a unitary, not a scalar. How do we extract a &quot;deficit angle&quot; from it (like in Regge calculus)? In the Regge case, holonomy is in SO(3) or SO(2,1), and the deficit angle is a scalar (in 2+1D) or a rotation (in 3+1D).
+
+Q3: To reconstruct a metric, we need distances, not just holonomies. Where do distances come from? In LQG, distances come from fluxes (are operators), and areas from edge labels. In our model, &quot;distance&quot; between nodes could be related to phase difference... but phase has no natural length scale except the Compton wavelength.
+
+Q4: The model has a background time coordinate (τ for each U_ij). In a truly background-independent formulation, τ should be eliminated via a constraint.
+
+Q5: What&#x27;s the signature? The qubit Hilbert space has a positive-definite inner product. The &quot;metric&quot; built from holonomies would inherit this. But physical spacetime metric is Lorentzian. Where does the minus sign come from?
+
+Q6: Continuum limit. Three qubits form a triangle. To get a smooth manifold, need a triangulation and refinement. Does the continuum limit exist, and does it give Einstein gravity?
+
+These are genuine open questions. Let me try to address Q1 and Q2, since those are most tractable.
+
+Addressing Q1: What determines coupling J?
+
+In gravitational systems, coupling strength scales with G·m_i·m_j. For quantum clocks, m_i is related to the internal energy via E=mc². So J ~ G·(E_i/c²)·(E_j/c²) / r. This brings in the energy scale of each clock.
+
+For our model: if each clock has frequency ω, then energy E = ħω, mass m = ħω/c². Coupling J = G·(ħω/c²)²·(1/r). This is very small, as expected for gravity.
+
+But there&#x27;s a subtlety: in a background-independent formulation, &quot;r&quot; is itself derived from the holonomy. Circular. So we have a fixed-point condition: distances determine couplings, couplings determine holonomy, holonomy determines curvature, curvature determines geometry, geometry determines distances.
+
+This is the self-consistency condition. In the toy model, we&#x27;d solve for the fixed point. This is a concrete computable task.
+
+Addressing Q2: How to extract a deficit angle from the quantum holonomy?
+
+For the abelian case: U = e^{iφ}, φ = phase around loop. φ = (1/ħ)∮ A·dx. Deficit angle = -φ (with sign convention).
+
+For the non-abelian case: U is a matrix in SU(2) (or SO(3)). We can write U = exp(i θ n·σ). Then θ ∈ [0, 2π] is the &quot;angle&quot; of the holonomy, n is the axis.
+
+In 3D gravity, the deficit angle is precisely the magnitude θ. In 2+1D gravity, the holonomy is a rotation, and its angle is the deficit angle.
+
+So: for our 3-qubit triangle, holonomy U ∈ SU(8). Trace it and find eigenvalues; the deviation from unity is the curvature.
+
+But the eigenvalues of U are phases e^{iθ_a} for a=1,...,8. Which one is the &quot;deficit angle&quot;?
+
+The natural choice: the phase with the largest deviation from 0. Or the trace: Tr(U)/8 = average of e^{iθ_a}. For small curvature, this is close to 1.
+
+Actually, wait. The holonomy we computed was for a specific initial state. The full holonomy is a unitary operator on the 8-dimensional Hilbert space. It has 8 eigenvalues.
+
+If the &quot;connection&quot; is really a gauge field, holonomy = exp(i ∮ A dx) is a group element. For small loops, it&#x27;s 1 + i F · area.
+
+For our triangle: the &quot;area&quot; is the triangle area, and the &quot;field strength&quot; is [V_ij, V_jk]/area.
+
+So for small couplings and small triangle: Tr(U)/8 - 1 ∝ [V_ij, V_jk] (the commutator).
+
+The &quot;metric&quot; from holonomy:
+
+In Regge calculus, the metric is piecewise flat; the deficit angles determine the curvature, and matching the triangles around each hinge gives a global geometry.
+
+In the quantum case, the holonomy is a unitary (matrix), not a scalar. So we&#x27;d need to identify the &quot;metric&quot; as something living in the same space.
+
+One idea: the Hermitian part of the holonomy-related quantity (Berry connection) gives a &quot;metric&quot;. Actually the Berry connection A = i⟨ψ|∂ψ⟩ is Hermitian, and its curvature F = dA + A∧A has a Hermitian part and an anti-Hermitian part (related to the imaginary part of the quantum geometric tensor).
+
+Hmm, this is going deep. Let me instead present a concrete toy model with some computed results, then list open questions.
+
+Let me actually compute the holonomy numerically for the 3-qubit model.
+
+Take ω = 1, J = 0.1 (weak coupling), τ = 1 (unit time per transport).
+
+H_AB = (1/2)(σ_z^A + σ_z^B) + 0.1(σ^A·σ^B)
+
+Eigenvalues and eigenvectors in computational basis:
+|00⟩: energy = 1 + 0.1 = 1.1
+|11⟩: energy = -1 + 0.1 = -0.9
+|T⟩ = (|01⟩+|10⟩)/√2: energy = 0.1
+|S⟩ = (|01⟩-|10⟩)/√2: energy = -0.3
+
+So U_AB(τ=1) acts as:
+|00⟩ → e^{-1.1i}|00⟩
+|11⟩ → e^{0.9i}|11⟩
+|T⟩ → e^{-0.1i}|T⟩
+|S⟩ → e^{0.3i}|S⟩
+
+Express in |01⟩,|10⟩ basis:
+|T⟩ = (|01⟩+|10⟩)/√2, |S⟩ = (|01⟩-|10⟩)/√2
+U|01⟩ = (e^{-0.1i}|T⟩ + e^{0.3i}|S⟩)/√2
+= [e^{-0.1i}(|01⟩+|10⟩) + e^{0.3i}(|01⟩-|10⟩)]/2
+= [(e^{-0.1i}+e^{0.3i})/2]|01⟩ + [(e^{-0.1i}-e^{0.3i})/2]|10⟩
+
+Let me compute: e^{-0.1i} = cos(0.1) - i sin(0.1) ≈ 0.995 - 0.0998i
+e^{0.3i} = cos(0.3) + i sin(0.3) ≈ 0.9553 + 0.2955i
+
+(e^{-0.1i}+e^{0.3i})/2 ≈ (0.995+0.9553)/2 + i(-0.0998+0.2955)/2 = 0.9752 + 0.0978i
+(e^{-0.1i}-e^{0.3i})/2 ≈ (0.995-0.9553)/2 + i(-0.0998-0.2955)/2 = 0.0199 - 0.1977i
+
+So U|01⟩ ≈ (0.9752+0.0978i)|01⟩ + (0.0199-0.1977i)|10⟩
+
+Similarly for |10⟩:
+U|10⟩ = (e^{-0.1i}|T⟩ - e^{0.3i}|S⟩)/√2
+= [(e^{-0.1i}-e^{0.3i})/2]|01⟩ + [(e^{-0.1i}+e^{0.3i})/2]|10⟩
+≈ (0.0199-0.1977i)|01⟩ + (0.9752+0.0978i)|10⟩
+
+The diagonal part is roughly e^{-0.1i} (close to 1), and the off-diagonal part is roughly 0.2i (small but non-zero).
+
+The &quot;curvature&quot; (deviation from identity) is small, as expected for weak coupling.
+
+To make this a proper computation, I&#x27;d run the full 3-cycle numerically. But the structure is clear: the holonomy is non-trivial, with both diagonal and off-diagonal elements.
+
+Now for the open questions to identify:
+
+Let me list them clearly:
+
+Open question A: Coupling vs. Geometry (Self-consistency)
+
+In the model, J is a free parameter. In real gravity, J_ij depends on the distance r_ij and the masses m_i, m_j: J ~ G m_i m_j / r_ij. But r_ij should be derived from the holonomy. This creates a self-consistency condition.
+
+Question: Does the self-consistent solution exist? Does it match Einstein gravity?
+
+Open question B: Extracting the metric from holonomy
+
+The holonomy U is an operator on H^⊗n. How do we map it to a metric tensor? Options:
+
+Trace of U gives a scalar &quot;curvature&quot;
+
+Eigenvalues give &quot;holonomy angles&quot;
+
+Expectation value in some state gives the local curvature
+
+Which observable corresponds to the physical curvature of spacetime?
+
+Open question C: Signature
+
+The qubit Hilbert space is positive definite. But the spacetime metric is Lorentzian. Where does the minus sign come from?
+
+Possibilities:
+
+From the constraint (Hamiltonian constraint forces a minus sign structure)
+
+From the tensor product structure (entanglement gives effective indefinite signature)
+
+From the spinor structure (SL(2,C) double cover of Lorentz group)
+
+From the clock Hamiltonians (positive energy at some nodes, negative at others - not physical)
+
+Open question D: Background independence
+
+The model has U_ij = exp(-iH_ij τ) where τ is an external parameter. In gravity, time is gauge. So we&#x27;d need a constraint formulation: H_total = 0. Does the holonomy picture survive in the constraint formulation?
+
+Open question E: Continuum limit
+
+3 qubits is a triangle. Need N nodes with triangulation. Does the continuum limit give smooth geometry? Does it match Einstein-Hilbert action?
+
+Open question F: Relation to known results
+
+How does this relate to:
+
+Loop quantum gravity (spin networks)?
+
+Regge calculus?
+
+Causal dynamical triangulations?
+
+Quantum reference frame literature?
+
+Penrose&#x27;s E_G argument?
+
+Let me try to answer one question: how does this relate to LQG?
+
+In LQG, the fundamental variables are holonomies of the Ashtekar connection along edges, and fluxes (area operators) through surfaces. The holonomy around a loop gives the &quot;magnetic field&quot; (curvature) of the connection. The area is quantized.
+
+For our 3-qubit triangle: the holonomy around the triangle is analogous to the LQG holonomy. The &quot;area&quot; of the triangle is analogous to the LQG area. The deficit angle (from the holonomy) is analogous to the LQG curvature.
+
+But: in LQG, the connection is Ashtekar&#x27;s (self-dual SU(2)), not the Levi-Civita connection. The holonomy gives the Ashtekar curvature, which is related to Riemann curvature but not identical.
+
+So our model is closer to LQG than to classical GR. The &quot;metric&quot; in our model is derived from holonomies of a quantum connection, which could be Ashtekar&#x27;s.
+
+A key difference from LQG: In LQG, the Hilbert space is that of spin networks (not qubits), and the connection is fundamental (not derived from clock Hamiltonians). In our model, the connection is derived from the clock Hamiltonians and their couplings.
+
+So the question: is there a limit where our model reduces to LQG spin networks?
+
+Let me try a specific computation for open question A (self-consistency).
+
+Assume:
+
+Each node has clock frequency ω, energy E = ħω, mass m = E/c² = ħω/c²
+
+Coupling J_ij = G m_i m_j / r_ij = G (ħω/c²)² / r_ij
+
+Define r_ij from the &quot;phase distance&quot;: r_ij = c · Δτ_ij where Δτ_ij is the phase difference (a time interval).
+
+For the triangle to have non-trivial curvature, J_ij τ should be of order 1 (or at least non-negligible).
+
+Self-consistency: J_ij τ = G (ħω/c²)² / (c τ) · τ = G (ħω/c²)² / c
+
+Wait, if r = cτ, then J τ = G m² / (cτ) · τ = G m² / c = G ħ² ω² / (c² · c) = G ħ² ω² / c³
+
+So the &quot;coupling strength&quot; Jτ is independent of τ! That&#x27;s strange. It means changing the loop size doesn&#x27;t change the coupling strength. That can&#x27;t be right.
+
+Hmm, actually I made an error. In the interaction H = J σ·σ, the coefficient J has units of energy. If J = G m²/r, then J has units of energy (since G m²/r has units of energy). And H_ij τ has J τ in units of action, so Jτ/ħ is dimensionless.
+
+J τ / ħ = G m² τ / (r ħ) = G m² / (c ħ) = G ħ² ω² / (c³ ħ) = G ħ ω² / c³
+
+Using Planck units (ħ = c = G = 1): Jτ = ω². Dimensionless in Planck units.
+
+For a clock of frequency ω, the &quot;curvature&quot; Jτ = ω² (in Planck units). For ω ~ 1 Hz, ω ~ 10^{-43} in Planck units (since Planck frequency is ~10^43 Hz). So Jτ ~ 10^{-86}. Extremely tiny. As expected for gravity.
+
+The self-consistency condition: the &quot;radius&quot; r = cτ must be positive. So τ &gt; 0. Fine. But the curvature Jτ is tiny.
+
+The deeper problem: Gravity is weak because G is small. In any setup where the &quot;coupling&quot; is gravitational, the holonomy is extremely close to identity. So the &quot;curvature&quot; is tiny. To see non-trivial geometry, we&#x27;d need either:
+
+Many nodes (N large, so total curvature accumulates)
+
+Near-Planck-scale frequencies (not physical)
+
+Some amplification mechanism
+
+This is why quantum gravity is hard. In our toy model, the curvature is ~ ω² in Planck units, which is ~ 10^{-86} for realistic frequencies. Not observable.
+
+But this might be a feature, not a bug. In the early universe, or near singularities, or in thought experiments, the &quot;quantum gravity&quot; regime might be accessible. But for laboratory systems, quantum gravity is inaccessible.
+
+Now let me think about what&#x27;s actually new/open in this program:
+
+The program has the following novel (or at least unusual) features:
+
+Quantum clocks as fundamental, spacetime as derived
+
+Holonomy = curvature (Regge-like)
+
+No background time (constraint formulation)
+
+Signature from qubit structure
+
+These are individually known (Page-Wootters, Regge calculus, spin networks, qubit geometry), but their combination with Penrose&#x27;s E_G argument is somewhat novel.
+
+Specific new questions:
+
+Q1 (signature): Can we derive the Lorentzian signature from the internal structure of quantum systems? The trace of Hermitian matrices (signature (1,3)) comes from SL(2,C). But how does the quantum tensor product give this? Is there a &quot;quantum signature theorem&quot;?
+
+Q2 (relational metric): In quantum reference frames, &quot;distances&quot; are defined relationally. Is there a natural &quot;distance operator&quot; whose eigenstates give a metric?
+
+Q3 (constraint + holonomy): How does the holonomy behave under the Hamiltonian constraint? If H_total = 0, does the holonomy operator commute with the constraint?
+
+Q4 (self-consistency): Does the coupled system (clocks + gravity) have a consistent solution? Or does the &quot;weak coupling&quot; problem make the construction trivial?
+
+Q5 (Spin networks): Is there a limit where this reproduces LQG? If yes, what&#x27;s the relationship?
+
+Let me pick one to work on: Q3 (constraint + holonomy).
+
+Constrained system: H_total = H_A + H_B + H_C + V_AB + V_BC + V_CA = 0.
+
+In Page-Wootters formalism: the full state |Ψ⟩ satisfies H_total|Ψ⟩ = 0. We can use one system (say A) as a clock: define &quot;time&quot; as the phase of A&#x27;s state. The relational dynamics of B and C is given by conditioning on A&#x27;s state.
+
+Question: does the holonomy (of parallel transport around the triangle) survive in this constraint formulation?
+
+If H_total = 0, then evolution in &quot;A&#x27;s time&quot; is generated by H_B + H_C + V_AB + V_BC + V_CA. The holonomy would be defined as a path-ordered exponential along this &quot;A-time&quot; evolution.
+
+But wait: if H_total = 0, the system is frozen. The &quot;holonomy&quot; is a property of the frozen state, not of evolution. So we need a different notion.
+
+Alternative: use the constraint surface to define parallel transport. The &quot;parallel transport&quot; from A to B could be defined by the constraint equation: given A&#x27;s clock reading, what&#x27;s B&#x27;s clock reading?
+
+In the constraint surface, the relation between A and B is:
+H_A + H_B + H_C + V = 0
+
+For weak coupling V ~ 0: H_A + H_B + H_C = 0. This constrains the allowed states. For two free qubits A, B (with C=constant): H_A + H_B = 0 requires states with opposite eigenvalues.
+
+If H_A = (ω/2)σ_z^A and H_B = (ω/2)σ_z^B, then H_A + H_B = 0 requires (ω/2)(σ_z^A + σ_z^B) = 0, so σ_z^A = -σ_z^B. So |01⟩ and |10⟩ are allowed, but not |00⟩ or |11⟩.
+
+So in the constraint formulation, the states are entangled between A and B (in a specific way). The &quot;parallel transport&quot; from A to B is a map between their respective clock readings: σ_z^A = -σ_z^B.
+
+For the triangle with constraint H_total = 0: we get a specific subspace of H^⊗3. The holonomy around the triangle is a property of this subspace.
+
+This is interesting: the constraint gives entanglements that define the &quot;connection&quot;.
+
+Now with weak coupling V: the constraint is H_A + H_B + H_C + V = 0, and the allowed states are perturbed. The holonomy around the triangle depends on V.
+
+For weak V, the holonomy deviates from identity by an amount proportional to [V_ij, V_jk] (the commutator).
+
+The &quot;metric&quot; in the constraint formulation: if the constraint surface defines relations between clock readings, these relations can be interpreted as &quot;distance&quot; or &quot;geodesic&quot;. The holonomy around loops of such relations gives curvature.
+
+But: in the constraint formulation, there&#x27;s no &quot;evolution&quot; in the external time. The holonomy is a static property. So the relationship to dynamics is different.
+
+A way to see this: the constraint surface itself is the &quot;spacetime&quot;. Different points on the surface correspond to different relational configurations of the clocks. The holonomy around a loop in the surface gives curvature of the surface.
+
+This is more like Wheeler-DeWitt: the wavefunction is static, but the &quot;dynamics&quot; is encoded in correlations.
+
+Let me get concrete about what new questions emerge from this constraint formulation:
+
+New Q: In the constraint formulation, does the holonomy (the curvature of the constraint surface) satisfy an analog of Einstein&#x27;s equations? I.e., is there a variational principle on the constraint surface?
+
+New Q: The constraint surface has a natural &quot;metric&quot; induced from the Hilbert space inner product. Is this the physical metric?
+
+New Q: In the constraint formulation, &quot;clock time&quot; of different systems can be entangled. Does this entanglement give a gravitational effect (like gravitationally induced decoherence, or time dilation)?
+
+OK let me organize this into a response.
+
+Structure of response:
+
+Recap the setup (option 5, holonomy → curvature)
+
+Build the concrete toy model (3 qubits, triangle)
+
+Show the calculation (holonomy is non-trivial, size ~ commutator of couplings)
+
+Identify where the open questions are:
+a. What determines couplings? (self-consistency, weak coupling problem)
+b. How to extract metric from holonomy?
+c. Signature problem (positive-definite Hilbert vs Lorentzian spacetime)
+d. Constraint formulation vs external time
+e. Continuum limit
+f. Relation to LQG/Regge/spin networks
+
+Pick 1-2 questions to work on more, give partial progress
+
+State what&#x27;s next
+
+Let me think about the &quot;how to extract metric&quot; question more carefully, since it&#x27;s central.
+
+In Regge calculus, the metric is piecewise flat. Each simplex (triangle in 2D, tetrahedron in 3D) is flat. The metric on each simplex is determined by edge lengths. The curvature is at codimension-2 simplexes, determined by deficit angles. Edge lengths satisfy compatibility conditions.
+
+For the quantum version:
+
+Replace edge lengths with quantum operators (fluxes or similar)
+
+Replace deficit angles with quantum holonomies
+
+The &quot;metric&quot; is a quantum operator on the Hilbert space
+
+The natural &quot;metric operator&quot; for a chain of qubits:
+g_ij = (1/2)⟨σ^i·σ^j⟩ or similar correlation.
+
+Or: define distance operator d_ij = (1/ω) * (phase difference operator between i and j).
+
+For free qubits with H_i = (ω/2)σ_z^i, the &quot;phase&quot; of qubit i is related to σ_z^i. So &quot;phase difference&quot; between i and j is (ω/2)(σ_z^i - σ_z^j).
+
+The &quot;distance&quot; would be c times this phase difference, dimensionally.
+
+Then curvature from holonomy = [V_ij, V_jk] / (g_ij g_jk) or similar.
+
+Hmm this is getting speculative. Let me be more careful.
+
+The cleanest path:
+
+Step 1: Define the model precisely (3 qubits, Hamiltonian, constraint or evolution)
+Step 2: Compute the holonomy explicitly
+Step 3: Identify what &quot;metric&quot; means in this model
+Step 4: List open questions
+
+Let me do this carefully with actual computations where possible.
+
+Step 1: Model
+
+Nodes: A, B, C (qubits)
+Internal Hamiltonians: H_i = (ω_i/2) σ_z^i (clock with frequency ω_i)
+Edge couplings: V_ij = J_ij (σ_x^i σ_x^j + σ_y^i σ_y^j + σ_z^i σ_z^j) (Heisenberg exchange)
+
+Total constraint: H = H_A + H_B + H_C + V_AB + V_BC + V_CA = 0
+
+Or for a dynamical formulation: total Hamiltonian H, evolution by exp(-iHt).
+
+Step 2: Holonomy
+
+For the triangle, the holonomy is the path-ordered product:
+U_loop = T exp(i ∮ A) where A is the connection.
+
+In the discrete version:
+U_loop = U_CA U_BC U_AB where U_ij = exp(-i H_ij τ) for pair Hamiltonian H_ij.
+
+For the constraint formulation, the holonomy is different: it&#x27;s the curvature of the constraint surface.
+
+Step 3: Metric
+
+The &quot;metric&quot; in the constraint formulation is the induced geometry on the constraint surface.
+
+For simple constraint H_A + H_B = 0: the surface is |01⟩, |10⟩ (in computational basis). This is a 2-dimensional subspace (out of 4). The &quot;geometry&quot; is discrete.
+
+With couplings: the surface is deformed, but still finite-dimensional.
+
+What&#x27;s the &quot;curvature&quot; here?
+
+In the constraint surface, &quot;parallel transport&quot; from A to B is defined by the constraint equation. Given A&#x27;s reading, B&#x27;s reading is determined (up to V corrections).
+
+Going around the triangle: starting from A&#x27;s reading, go to B, then C, then back to A. Does the final reading of A match the initial?
+
+For free case (V=0): constraint gives σ_z^A + σ_z^B + σ_z^C = 0 (sum must equal zero). Only states with sum 0: |100⟩, |010⟩, |001⟩, |111⟩ (with appropriate signs). Hmm actually σ_z eigenvalues are ±1, so sum = 0 means one +1 and one -1 and one... no, three ±1&#x27;s can&#x27;t sum to 0. Sum is always odd (±1, ±3). So no zero-sum states!
+
+Wait: σ_z^A + σ_z^B + σ_z^C = 0 requires sum of three ±1&#x27;s = 0. Sum of three ±1&#x27;s is ±1 or ±3, never 0. So the constraint H = 0 has NO solutions if H = (ω/2)(σ_z^A + σ_z^B + σ_z^C) with ω &gt; 0.
+
+To have solutions: need a shift (cosmological constant-like term) or different structure (e.g., H_i = ω σ_z^i with different coefficients summing to zero).
+
+Or: H = ω(σ_z^A - σ_z^B) + ... which allows |01⟩, |10⟩, etc.
+
+For a triangle with H_total = ω(σ_z^A + σ_z^B + σ_z^C) (all same sign): no solutions with zero energy. Need to shift.
+
+Alternative: H_i = ω σ_z^i, H_total = H_A + H_B - H_C (different signs): then |001⟩ (A=0,B=0,C=1) has energy -ω + ... no.
+
+Let me use a simpler constraint: H = (ω/2)(σ_z^A + σ_z^B) + J σ^A·σ^B - (ω) · 1 (shift). Or something similar.
+
+Actually for toy models, the exact form doesn&#x27;t matter much. What matters is the structure.
+
+Let me try a different approach: use the constraint to define a &quot;clock comparison&quot; map.
+
+Define the constraint surface C = {|Ψ⟩ : H|Ψ⟩ = 0}. Dimension: 8 - rank(H) if H is full rank. Generic H (8×8) has rank 8, so constraint surface is 0-dimensional (only one state or none).
+
+For H to have solutions, need some degeneracy. E.g., if H has a zero eigenvalue.
+
+Take H = (ω/2)(σ_z^A + σ_z^B + σ_z^C) + J(σ^A·σ^B + σ^B·σ^C + σ^C·σ^A).
+
+Eigenvalues of σ_z^A + σ_z^B + σ_z^C: ±3, ±1.
+Eigenvalues of Σ σ^i·σ^j: need to compute.
+
+Σ_{i&lt;j} σ^i·σ^j = (1/2)((Σσ^i)² - Σ(σ^i)²) = (1/2)((Σσ^i)² - 3)
+
+Eigenvalues of Σσ^i for 3 qubits:
+
+All-up |000⟩: Σσ^i eigenvalue = 3σ_z... no, Σσ^i means σ_x^i + σ_y^i + σ_z^i for each i?
+
+Wait, σ^i·σ^j = σ_x^i σ_x^j + σ_y^i σ_y^j + σ_z^i σ_z^j. So Σ_{i&lt;j} σ^i·σ^j is the Casimir-like operator.
+
+Eigenvalues: for a state with total spin S and spin config, this involves the total angular momentum squared.
+
+For 3 qubits (spin-1/2 each), total spin can be S = 3/2 or S = 1/2 (three states with S=1/2 and one with S=3/2).
+
+Σ σ^i·σ^j = (1/2)((Σσ^i)² - 3) where Σσ^i = σ^A + σ^B + σ^C.
+
+(Σσ^i)² = Σ(σ^i)² + 2Σ_{i&lt;j} σ^i·σ^j = 3 + 2Σ_{i&lt;j} σ^i·σ^j
+
+So Σ_{i&lt;j} σ^i·σ^j = ((Σσ^i)² - 3)/2.
+
+Eigenvalues of (Σσ^i)²: S(S+1)*4 for total spin S (since σ = 2S_operator).
+Actually (σ^A + σ^B + σ^C)² = 4 S_total² where S_total = (σ^A+σ^B+σ^C)/2 is the total spin operator.
+
+S_total(S_total+1) for S=3/2: 15/4. Times 4: 15.
+S_total(S_total+1) for S=1/2: 3/4. Times 4: 3.
+
+So (Σσ^i)² has eigenvalues 15 (S=3/2, 4 states) and 3 (S=1/2, 4 states, two doublets).
+
+Σ_{i&lt;j} σ^i·σ^j = ((Σσ^i)² - 3)/2:
+
+S=3/2: (15-3)/2 = 6
+
+S=1/2: (3-3)/2 = 0
+
+So eigenvalues of Σ_{i&lt;j} σ^i·σ^j are 6 (S=3/2) and 0 (S=1/2).
+
+H = (ω/2)Σσ_z^i + J · (Σσ^i·σ^j):
+
+For S=3/2, Σσ_z^i has eigenvalue ±3 (|000⟩ or |111⟩ in computational basis... actually the S=3/2 states are |000⟩, |111⟩, and superpositions).
+
+Actually the S=3/2 states are |000⟩ and |111⟩ and... no, S=3/2 has 4 states: |↑↑↑⟩, |↑↑↓⟩_sym, |↑↓↓⟩_sym, |↓↓↓⟩. In computational basis: |000⟩, (|001⟩+|010⟩+|100⟩)/√3, (|011⟩+|101⟩+|110⟩)/√3, |111⟩.
+
+Σσ_z^i eigenvalues for these:
+|000⟩: 3
+(|001⟩+...)/√3: (1+1-1)/√3... each term is 1 or -1, sum = 1. So eigenvalue 1.
+(|011⟩+...)/√3: sum = -1. Eigenvalue -1.
+|111⟩: -3.
+
+S=1/2 states: 4 states with different σ_z sums. Two doublets: (|001⟩-|010⟩)/√2 type superpositions.
+
+For a state with S=1/2 and specific σ_z sum, we can compute.
+
+Anyway: H|S=3/2⟩: (ω/2)(±3 or ±1) + 6J
+H|S=1/2⟩: (ω/2)(σ_z sum) + 0·J
+
+For H|ψ⟩ = 0: need (ω/2)(σ_z sum) + 6J = 0 for S=3/2, or (ω/2)(σ_z sum) = 0 for S=1/2.
+
+S=1/2 with σ_z sum = ±1: H = ±ω/2. Not zero.
+S=3/2 with σ_z sum = ±1: H = ±ω/2 + 6J. Zero if J = ∓ω/12.
+S=3/2 with σ_z sum = ±3: H = ±3ω/2 + 6J. Zero if J = ∓ω/4.
+
+So there are solutions for specific values of J/ω. Good.
+
+This is a concrete calculation. The constraint surface has solutions at specific couplings.
+
+Now: what&#x27;s the &quot;holonomy&quot; in this constraint formulation?
+
+For states on the constraint surface (H|Ψ⟩ = 0), the clocks are frozen (no evolution). The &quot;holonomy&quot; is a property of the state, not of evolution.
+
+But we can define &quot;parallel transport&quot; between clocks as the map between their readings, conditioned on the state.
+
+For a state |Ψ⟩ satisfying H|Ψ⟩ = 0, and observable O_A (say σ_z^A), we can ask: what&#x27;s the conditional state of B given A&#x27;s reading?
+
+For weak couplings, the conditional state of B given A=0 (for example) might be a superposition, and the &quot;parallel transport&quot; from A to B involves this.
+
+The &quot;holonomy&quot; around the loop: start at A=0, transport to B (get B&#x27;s conditional state), transport to C (get C&#x27;s conditional state), transport back to A (do we recover A=0?).
+
+For a properly flat connection, yes. For curved, we get a deviation.
+
+Let me think about this more carefully.
+
+State on constraint surface: |Ψ⟩ with H|Ψ⟩ = 0.
+
+Define &quot;A-clock reading&quot; as the eigenvalue of σ_z^A (or a continuous clock variable).
+
+Conditional state of BC given A=0: |Ψ_{BC|A=0}⟩ ∝ ⟨0|_A |Ψ⟩.
+
+From this, &quot;transport&quot; to B: condition on B&#x27;s reading. Then &quot;transport&quot; to C.
+
+This is like a quantum Markov chain, but the constraint creates entanglement.
+
+For a flat connection: the conditional state of C given A=0 (via B) should be independent of the path.
+
+For a curved connection: it depends on the path.
+
+In the 3-qubit model, the &quot;curvature&quot; is the commutator [V_AB, V_BC], which measures the non-commutativity of the couplings.
+
+Let me just present this and the open questions.
+
+OK I think I have enough to write a substantive response. Let me structure it:
+
+Model setup - 3 qubits, Hamiltonian/constraint, couplings
+
+Key result - holonomy is non-trivial, size proportional to [V_AB, V_BC]
+
+The &quot;metric&quot; question - how to extract geometry from holonomy
+
+Signature question - where does the minus sign come from
+
+Self-consistency / weak coupling - J must be self-consistently determined
+
+Constraint formulation - H=0, clock comparison via entanglement
+
+List of new open questions
+
+Let me also address: what&#x27;s new here that isn&#x27;t in existing literature?
+
+Combination of QRF + holonomy + Regge is somewhat novel
+
+Specific &quot;quantum clock triangle&quot; model might be new
+
+The &quot;signature from qubit positivity&quot; is related to known work (Penrose, spinors) but the quantum-thermodynamic version is unusual
+
+Let me write this up. I&#x27;ll try to be concrete with numbers/calculations and explicit about what&#x27;s known vs. speculative.
+
+Actually, let me also think about whether there&#x27;s a clean way to compute the holonomy for the 3-qubit triangle and extract a number that could be compared to something.
+
+The commutator [V_AB, V_BC] for Heisenberg couplings:
+V_AB = J(σ_x^A σ_x^B + σ_y^A σ_y^B + σ_z^A σ_z^B)
+V_BC = J(σ_x^B σ_x^C + σ_y^B σ_y^C + σ_z^B σ_z^C)
+
+[V_AB, V_BC] = J² Σ_{α,β} σ_α^A σ_β^C [σ_α^B, σ_β^B] = J² Σ 2i ε_{αβγ} σ_α^A σ_γ^B σ_β^C
+
+This is non-zero. The &quot;field strength&quot; would be this commutator divided by the &quot;area&quot; (which is ~ J or ~ τ).
+
+For a loop of length L (3 edges here), the holonomy:
+U = exp(i V_CA τ) exp(i V_BC τ) exp(i V_AB τ) ≈ 1 + iτ(V_CA + V_BC + V_AB) + (iτ)²/2 ([V_CA, V_BC] + [V_CA, V_AB] + [V_BC, V_AB]) + ...
+
+The second-order term is the &quot;curvature&quot;:
+F ∝ [V_CA, V_BC] + [V_BC, V_AB] + [V_AB, V_CA]
+
+Wait, this is the sum of three commutators. For the triangle, each pair contributes.
+
+Hmm, actually for the triangle, the relevant &quot;field strength&quot; is the commutator of the two independent couplings. For a triangle (3 edges, 3 vertices), the independent &quot;loop&quot; involves all three edges.
+
+Actually, in gauge theory on a lattice, the &quot;plaquette&quot; is the smallest loop. For a triangular lattice, the smallest plaquette is a triangle. The field strength on the triangle is:
+F_triangle = U_CA U_BC U_AB - 1
+
+For small couplings: F ≈ iτ(V_CA + V_BC + V_AB) + (iτ)²/2 ([V_CA, V_BC] + [V_CA, V_AB] + [V_BC, V_AB]) + ...
+
+The first term is the &quot;sum of edges&quot; - if this is zero, the connection is flat in the abelian sense.
+
+For the Heisenberg model with equal couplings J and all edges: V_CA + V_BC + V_AB = J(σ^C·σ^A + σ^B·σ^C + σ^A·σ^B) = J Σ_{i&lt;j} σ^i·σ^j.
+
+From above, this has eigenvalues 6J (S=3/2) and 0 (S=1/2).
+
+So the first-order term is NOT zero in general. This means the connection is not flat even in the abelian sense.
+
+But that&#x27;s because the &quot;sum of edges&quot; is non-zero. In a proper gauge theory, the &quot;sum of edges&quot; would correspond to a background field.
+
+For the &quot;curvature&quot; to be isolated, we&#x27;d want V_CA + V_BC + V_AB = 0 (flat) and curvature from commutators.
+
+For our model, this isn&#x27;t the case. But we can always subtract a &quot;background&quot; to isolate the curvature.
+
+What would be a cleaner model? Use couplings that sum to zero on each triangle:
+V_AB = J, V_BC = J, V_CA = -2J (for example).
+
+Or use only off-diagonal couplings, or specific structures that give trivial sum.
+
+Actually, for the &quot;flat&quot; case: if V_AB = U_AB - 1 with U_AB being a &quot;pure gauge&quot; (i.e., V_AB = g_A^{-1} g_B - 1), then the sum around the triangle is zero (trivially).
+
+For &quot;curved&quot;: V_AB = g_A^{-1} g_B (1 + ε F) where F is the field strength.
+
+OK, this is enough analysis. Let me write the response.
+
+I&#x27;ll structure it as:
+
+Setting up the model
+3 qubits, H_i = (ω/2)σ_z^i, couplings V_ij = J σ^i·σ^j
+
+The holonomy calculation
+Non-trivial, size ~ J²τ² [commutator]
+
+What &quot;metric&quot; means
+The connection to metric is via: distance = phase difference, curvature = holonomy
+
+New open questions
+A. Self-consistency: what determines J?
+B. Signature: from qubit Hilbert space (positive definite) to Lorentzian spacetime?
+C. Constraint vs. evolution
+D. Continuum limit
+E. Relationship to LQG/spin networks
+
+Which to work on first
+Let me pick B (signature) as the most interesting for the user&#x27;s original thread (which was about Minkowski metric from qubits).
+
+Actually wait, the user&#x27;s option 5 is specifically about holonomy → curvature. Let me stay focused there but note adjacent questions.
+
+Let me also do a bit of the constraint-formulation calculation.
+
+Constraint: H = (ω/2)(σ_z^A + σ_z^B + σ_z^C) + J Σ_{i&lt;j} σ^i·σ^j
+
+Eigenvalues of H:
+
+S=3/2 states: (ω/2)(±3, ±1) + 6J
+
+|000⟩: 3ω/2 + 6J
+
+S=3/2, sum=1: ω/2 + 6J
+
+S=3/2, sum=-1: -ω/2 + 6J
+
+|111⟩: -3ω/2 + 6J
+
+S=1/2 states: (ω/2)(±1) + 0
+
+sum=1: ω/2
+
+sum=-1: -ω/2
+
+For constraint H|Ψ⟩ = 0:
+
+J = -ω/4 gives |000⟩ zero (S=3/2, sum=3)
+
+J = -ω/12 gives S=3/2, sum=1 zero
+
+J = ω/12 gives S=3/2, sum=-1 zero
+
+J = ω/4 gives |111⟩ zero
+
+S=1/2 states never zero (unless ω=0)
+
+So there are discrete solutions for J/ω. Not continuously many.
+
+This suggests: in the constraint formulation, the couplings are quantized. Interesting but probably too much to develop here.
+
+Actually, the constraint surface can include superpositions. If H has one zero eigenvalue, the constraint surface is 1-dimensional (a single state). If H has multiple zero eigenvalues, higher-dimensional.
+
+For generic J, H is non-degenerate, so at most one zero eigenvalue (if J is tuned). This is not a rich constraint surface.
+
+For a proper constraint formulation with a rich surface, need larger systems or different structures.
+
+Alternative: use the Page-Wootters constraint H_total = 0 where H_total includes an &quot;external&quot; clock that balances everything. Then the constraint surface has solutions for all J.
+
+E.g., H_total = H_clock + H_A + H_B + H_C + V_AB + V_BC + V_CA
+
+where H_clock is a &quot;reference clock&quot; that can take any energy. Then H_total = 0 is solvable for any J (by choosing clock energy appropriately).
+
+This is the standard Page-Wootters setup. The &quot;holonomy&quot; would then be a property of the relational dynamics between A, B, C given the clock.
+
+Hmm, OK. I think I have enough material. Let me write.
+
+Also, I should think about: does the &quot;holonomy = curvature&quot; mapping actually work? In gauge theory, holonomy around a loop = exp(i∫ F). For a small loop of area a, holonomy ≈ 1 + iFa.
+
+In our triangle, area is not well-defined (discrete). But if we assign a &quot;scale&quot; to each edge (say, the coupling strength J or the clock frequency ω), then &quot;area&quot; ~ J² or ω².
+
+Then F ~ [V, V]/(area) ~ J²/(J²) ~ 1? Or F ~ [V,V]/area ~ J²τ²/(something)?
+
+Hmm, dimensional analysis:
+
+V has units of energy
+
+[V,V] has units of energy²
+
+Area has units of length²
+
+F has units of energy²/length²
+
+In our case, &quot;length&quot; could be cτ (from the time parameter). So F ~ [V,V]/(cτ)².
+
+For small τ, F is large. For large τ, F is small. That&#x27;s weird - the &quot;curvature&quot; depends on the &quot;area&quot; of the loop.
+
+In standard gauge theory: F = ∂A - ∂A + [A,A] is a local quantity (independent of loop size). The holonomy is exp(iFa) for small loops. So F = (holonomy - 1)/(ia) for small loops.
+
+So: F ≈ (U_loop - 1)/(iτ² · c²) for our triangle, where τ²c² is the &quot;area&quot;.
+
+But U_loop - 1 ≈ iτ(sum V) + (iτ)²/2 [V,V] + ...
+So F ≈ (sum V)/(τc²) + (iτ/2)[V,V]/(τc²) = (sum V)/(τc²) + i[V,V]/(2c²)
+
+The first term diverges as τ → 0. That&#x27;s because &quot;sum V&quot; is not zero (the connection isn&#x27;t flat).
+
+For a flat connection (sum V = 0), F = i[V,V]/(2c²), which is independent of τ. Good.
+
+So the &quot;field strength&quot; comes from the commutator, and it&#x27;s independent of the loop size (as expected for a local quantity).
+
+For the Heisenberg model with sum V ≠ 0, we&#x27;d need to subtract the &quot;background&quot; to isolate the curvature.
+
+OK, enough. Let me write.
+
+Actually one more thought on the signature question: the user&#x27;s original intuition involved Minkowski metric and qubits. The Hermitian 2x2 matrix construction gives:
+det(X) = c²t² - x² - y² - z²
+where X = ct·I + xσ_x + yσ_y + zσ_z.
+
+The &quot;det&quot; comes from the 2x2 structure. For qubits, the density matrix ρ = (I + r·σ)/2 has det(ρ) = (1-r²)/4. Positive definiteness requires |r| ≤ 1.
+
+The connection: positive definite ρ ⟺ |r| ≤ 1 ⟺ timelike vector in Minkowski.
+
+So the &quot;signature&quot; comes from the difference between &quot;1&quot; (identity part, trace) and &quot;r&quot; (traceless part, Pauli).
+
+In quantum terms: the trace part (identity) is the &quot;classical&quot; part (total probability = 1), and the traceless part (Pauli) is the &quot;quantum&quot; part (polarization).
+
+The signature is: time-like = identity part (positive), space-like = traceless part (negative sign in det).
+
+Where does the minus sign come from in det? Because det(I + r·σ) = 1 - |r|² (since det(aI + b·σ) = a² - |b|²).
+
+So the minus sign is a property of the 2x2 matrix determinant formula. It&#x27;s algebraic, not physical.
+
+To get a physical metric with Lorentzian signature, we need to identify:
+
+time direction ↔ identity (trivial, commutes with everything)
+
+space directions ↔ Pauli matrices (traceless, non-commutative)
+
+The minus sign in det is because the Pauli matrices are traceless while the identity has trace 2.
+
+Is there a physical reason for this?
+
+In quantum mechanics: the identity part is the &quot;classical&quot; (probability) part, and the Pauli part is the &quot;quantum&quot; (coherence) part. The classical part has positive norm, the quantum part has negative norm (in the determinant sense).
+
+Physical interpretation: coherence (quantum) reduces distinguishability, which is a &quot;negative&quot; contribution to the information geometry. This is related to the Bures metric / Fubini-Study metric, which is positive definite but the &quot;distance&quot; between states involves a combination that could have negative signature in some sectors.
+
+I don&#x27;t have a clean physical derivation of the minus sign. This remains an open question (which is interesting).
+
+Alright, writing up now.
+
+Let me plan the response length: this should be a substantive &quot;here&#x27;s the work&quot; response. Maybe 800-1500 words, with some equations. Structured with clear headers.
+
+Let me draft:
+
+Lähtökohta
+Option 5 was: quantum clocks at nodes, holonomy around loops → curvature. Let me push this forward.
+
+Konkreettinen malli
+3 qubits (A, B, C), triangle.
+
+Internal Hamiltonians: H_i = (ω_i/2) σ_z^i (clock)
+
+Couplings: V_ij = J_ij σ^i·σ^j (Heisenberg)
+
+Total: H = Σ H_i + Σ V_ij
+
+Laskelma: holonomia
+[Compute the commutator, show holonomy is non-trivial, size ~ J²τ²]
+
+Mitä tästä seuraa?
+The holonomy is non-trivial. But three problems:
+
+&quot;Curvature&quot; is a unitary, not a scalar. Need to extract a deficit angle.
+
+Where&#x27;s the metric? Holonomy gives curvature, but to reconstruct geometry we need distances.
+
+Signature. Qubit Hilbert space is positive-definite. Spacetime metric is Lorentzian. Where does the minus sign come from?
+
+Avoimet kysymykset
+Now, the new open questions that emerge:
+
+K1: Kytkennän itsensimmukaisuus
+In gravity: J ~ G m_A m_B / r_AB. In the model: J is free parameter. What determines it?
+
+Self-consistency: r_AB derived from holonomy, which depends on J, which depends on r_AB...
+
+Fixed point equation. Does it have a solution? Is it stable?
+
+K2: Holonomiasta metriikkaan
+Holonomy U ∈ SU(2^n) gives &quot;curvature&quot; as a matrix. Metric is a tensor. How to map?
+
+Options:
+
+Trace of U: scalar curvature
+
+Eigenvalues: principal curvatures
+
+Berry connection: A = i⟨ψ|dψ⟩, curvature F = dA + A∧A, and its Hermitian part gives metric-like structure
+
+K3: Signatuuri
+The qubit structure gives det(ρ) = (1-r²)/4, positive definiteness. The Minkowski analog: det(X) = c²t² - r². The minus sign comes from 2x2 matrix determinant formula.
+
+Physical reason for minus sign? Open.
+
+Possible sources:
+
+Tensor product structure (entanglement): distinguishes &quot;classical&quot; (trace) from &quot;quantum&quot; (traceless) part
+
+Constraint structure: H=0 splits Hilbert space into physical subspace with effective indefinite signature
+
+Spinor structure: SL(2,C) double cover of Lorentz group (Penrose)
+
+K4: Constraint vs. evolution
+Model has external τ parameter. In gravity: no external time, constraint H_total = 0.
+
+Does holonomy survive in constraint formulation? Need to check.
+
+K5: Continuum limit
+3 qubits → triangle. N qubits → triangulation. Does the continuum limit give Einstein gravity?
+
+K6: Suhde tunnettuihin tuloksiin
+LQG: holonomy of Ashtekar connection, spin networks. How does our model map?
+
+Regge: deficit angles, piecewise flat. Our holonomy = deficit angle?
+
+QRF: quantum reference frames, change of frame. Does holonomy = transformation between QRFs?
+
+Mitä seuraavaksi?
+Pick K4 (constraint formulation) as the next step: it&#x27;s concrete and computationally accessible.
+
+Let me now write this out properly in Finnish, being concrete with the math and identifying genuinely new questions.
+
+Actually, let me reconsider the scope. The user said &quot;Ei tarvitse ratkaista siinä kaikkia kysymyksiä kerralla eli sitä voi tutkia vähän kerralla.&quot; So I should do one &quot;slice&quot; - advance one piece, show where new questions appear.
+
+I think the most natural slice is:
+
+Build the toy model carefully (3-qubit triangle)
+
+Compute the holonomy explicitly
+
+Identify the FIRST structural obstacle/question
+
+Work partially on that question
+
+Show what new questions appear at the next level
+
+The &quot;first&quot; obstacle is: what does the holonomy actually compute geometrically? To answer, we need to define &quot;distance&quot; between nodes, and compute curvature from holonomy.
+
+Let me work through that:
+
+Step 1: Define &quot;distance&quot; between qubit i and j.
+
+Natural candidate: the &quot;phase distance&quot; = (1/ω) × (phase difference of clock states). In the σ_z basis, the phase difference is related to energy difference, which is related to σ_z difference.
+
+Or: distance = c × (time for phase to propagate). This introduces c.
+
+Actually, for free qubits with H_i = (ω/2)σ_z^i, the &quot;clock reading&quot; is σ_z^i. Phase difference between i and j is ω(σ_z^i - σ_z^j)/2 × t (accumulated over time t).
+
+The &quot;distance&quot; could be c × Δt where Δt is the time for a phase signal to propagate from i to j.
+
+But this is circular - the propagation time is what we&#x27;re trying to derive.
+
+Alternative: define distance via correlation. ⟨σ^i · σ^j⟩ gives a &quot;correlation length&quot;. In the ground state of a gapped system, correlations decay exponentially, giving a natural &quot;length scale&quot;.
+
+Hmm this is also not obviously &quot;distance&quot;.
+
+OK let me just be honest: the &quot;distance from quantum clock&quot; is not well-defined yet. This is a key open question, and it&#x27;s the one to work on first.
+
+The immediate question: in the 3-qubit model, what observable corresponds to &quot;distance between A and B&quot;?
+
+Candidates:
+
+⟨σ^A · σ^B⟩ (correlation)
+
+-ln|⟨σ^A · σ^B⟩| (correlation length)
+
+Time for phase to propagate from A to B
+
+Number of interactions (steps) between A and B
+
+None of these is obviously &quot;distance&quot;. This is where new physics needs to be developed.
+
+The &quot;insight&quot; here: the user&#x27;s intuition was &quot;distance changes because spacetime stretches.&quot; In the quantum version, &quot;distance&quot; should be something like &quot;phase difference accumulated during transport&quot; or &quot;correlation between clocks.&quot;
+
+If distance = phase difference (per unit frequency), then:
+d_ij = (1/ω)(⟨σ_z^i⟩ - ⟨σ_z^j⟩)
+
+For the free case, σ_z^i is a good quantum number, so d_ij is a classical number. For the coupled case, σ_z^i fluctuates, so d_ij becomes an operator.
+
+The new open question is: what&#x27;s the right definition of &quot;distance&quot; in this framework?
+
+This is a genuinely open question. The QRF literature uses &quot;relative position&quot; but for discrete systems like qubits, this is not well-defined.
+
+Another direction: maybe distance should be defined via the constraint surface. In the constraint formulation, if H|Ψ⟩ = 0, then the &quot;distance&quot; between A and B is determined by the constraint equation relating their clock readings.
+
+For H_A + H_B = 0 (free case): σ_z^A + σ_z^B = 0, so σ_z^A = -σ_z^B. The &quot;distance&quot; is zero (they&#x27;re anti-correlated).
+
+For H_A + H_B + V_AB = 0 (coupled): the relation is perturbed. The &quot;distance&quot; is non-zero.
+
+The &quot;holonomy&quot; would be the deviation around a loop.
+
+OK, I think the key new questions to identify are:
+
+What is &quot;distance&quot; in the quantum clock framework? (not well-defined yet)
+
+How does holonomy depend on this definition of distance? (need to check consistency)
+
+Where does Lorentzian signature come from? (open)
+
+Does the constraint formulation change the picture? (need calculation)
+
+And the deeper ones:
+
+Self-consistency of couplings
+
+Continuum limit
+
+Relation to LQG
+
+Let me write the response now, with the concrete calculation and the identification of these questions.
+
+Final structure:
+
+Aloitan konkreettisesta mallista - 3 qubits, triangle, calculation
+
+Holonomia - explicit computation, non-trivial
+
+Ensimmäinen avoin kysymys: mikä on &quot;etäisyys&quot;? - discuss options
+
+Toinen avoin kysymys: signatuuri - from qubit to Minkowski
+
+Kolmas avoin kysymys: constraint-formulaatio
+
+Lista kaikista uusista avoimista kysymyksistä
+
+Ehdotus seuraavaksi askeleeksi
+
+Let me write it out.
+
+Actually, let me also think about whether there&#x27;s a &quot;clean&quot; way to see the constraint formulation&#x27;s holonomy.
+
+In the constraint formulation: H|Ψ⟩ = 0 where H = H_A + H_B + H_C + V.
+
+The constraint surface is the set of states satisfying this.
+
+&quot;Parallel transport&quot; from A to B: given A&#x27;s clock reading, what&#x27;s B&#x27;s clock reading? This is determined by the constraint.
+
+For the constraint to be solvable, we need H to have zero eigenvalues. As computed above, this requires specific couplings.
+
+For the case J = ω/12 (S=3/2, sum=1): the zero-energy state is (|001⟩+|010⟩+|100⟩)/√3 (symmetric).
+
+For this state: what are the marginal states of A, B, C? Each is ρ_i = Tr_{others}|Ψ⟩⟨Ψ|.
+
+ρ_A = (1/3)(|0⟩⟨0| + |0⟩⟨0| + |1⟩⟨1|) = (2/3)|0⟩⟨0| + (1/3)|1⟩⟨1|... wait let me recompute.
+
+State |Ψ⟩ = (|001⟩+|010⟩+|100⟩)/√3 (where order is ABC).
+
+Tr over B,C: ρ_A = (1/3)(⟨0|_B⟨0|_C (|001⟩+|010⟩+|100⟩) ... hmm let me be careful.
+
+|Ψ⟩ = (1/√3)(|0⟩_A|0⟩_B|1⟩_C + |0⟩_A|1⟩_B|0⟩_C + |1⟩_A|0⟩_B|0⟩_C)
+
+For A:
+
+|0⟩_A appears with (|01⟩+|10⟩)_BC/√3
+
+|1⟩_A appears with |00⟩_BC/√3
+
+So ρ_A = Tr_{BC}|Ψ⟩⟨Ψ| = (1/3)[|0⟩⟨0|_A⟨01|01⟩_BC + |0⟩⟨0|_A⟨01|10⟩_BC + |0⟩⟨0|_A⟨10|01⟩_BC + |0⟩⟨0|_A⟨10|10⟩_BC + ...]
+
+Actually: |Ψ⟩ = (1/√3)[|0⟩_A(|01⟩+|10⟩)_BC + |1⟩_A|00⟩_BC]
+
+ρ_A = (1/3)[|0⟩⟨0|_A(⟨01|01⟩+⟨10|10⟩+cross terms) + |1⟩⟨1|_A⟨00|00⟩ + cross terms between 0 and 1]
+
+⟨01|01⟩ = 1, ⟨10|10⟩ = 1, ⟨01|10⟩ = 0, ⟨10|01⟩ = 0.
+
+So ρ_A = (1/3)[2|0⟩⟨0| + |1⟩⟨1|] = (2/3)|0⟩⟨0| + (1/3)|1⟩⟨1|.
+
+So P(A=0) = 2/3, P(A=1) = 1/3.
+
+Similarly for B and C by symmetry.
+
+The conditional state: given A=0, the BC state is (|01⟩+|10⟩)/√2 (Bell state). Given A=1, BC state is |00⟩.
+
+Parallel transport A→B: given A=0, what&#x27;s B? The conditional state has B in (|0⟩+|1⟩)/√2 up to entanglement with C.
+
+The &quot;distance&quot; between A and B: in the conditional state, B is not definite. The &quot;distance&quot; might be the average phase difference or the correlation.
+
+The holonomy around the loop: given A=0, go to B (conditional state), then to C, then back to A. Do we recover A=0?
+
+For the Bell state (|01⟩+|10⟩)/√2 of BC given A=0: B is correlated with C. If B=0, C=1. If B=1, C=0. So conditioning on B determines C, and conditioning on C determines B.
+
+Around the loop: A=0 → (B,C entangled) → condition on B → determines C → condition on C → determines B → back to A.
+
+The &quot;holonomy&quot; is whether A=0 is recovered. Since the constraint gives |0⟩_A ↔ Bell_BC, going around the loop should recover A=0. So trivial holonomy for the free case.
+
+For the coupled case: the constraint surface is deformed, and holonomy is non-trivial.
+
+This is a concrete computation to do, but let me leave it as an open question for now.
+
+OK, writing up.
+
+Let me also add a note about: what does the user&#x27;s intuition about &quot;distance changing because spacetime stretches&quot; map to in this framework?
+
+In the framework: &quot;distance&quot; = some function of the correlation/entanglement between clocks. When couplings change, correlations change, and &quot;distance&quot; changes.
+
+This is actually a nice mapping: in the quantum framework, &quot;distance&quot; is encoded in correlations, not in a background geometry. This is similar to the &quot;quantum emergent geometry&quot; literature (Ryu-Takayanagi, entanglement entropy → geometry).
+
+Connection to Ryu-Takayanagi: in AdS/CFT, the entanglement entropy of a region gives the area of the corresponding minimal surface. In our model, the &quot;entanglement&quot; between clocks could give a &quot;distance&quot; or &quot;area&quot;. This is a known idea but in a different context.
+
+OK, let me write.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

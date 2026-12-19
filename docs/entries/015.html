@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>015 — Q4f: Holonomia kärkisilmukassa (tarkistus)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="014.html">&larr; Edellinen</a> &middot; <a href="016.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">015</span> Q4f: Holonomia kärkisilmukassa (tarkistus) <span class="badge">theory</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Yritetään ratkaista Q4f.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-parin-holonomia">1. Parin holonomia</a></li>
+<li><a href="#2-konkreettinen-piste-taupi2">2. Konkreettinen piste (\tau=\pi/2)</a></li>
+<li><a href="#3-projektio-constraint-pinnalle">3. Projektio constraint-pinnalle</a></li>
+<li><a href="#4-mita-tama-tarkoittaa-q4elle">4. Mitä tämä tarkoittaa Q4e:lle</a></li>
+<li><a href="#5-uusi-avoin-kysymys-q4f">5. Uusi avoin kysymys Q4f</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tein laskun: holonomia kärjen 1 ympäri disphenoiditilalle</p>
+<p>[
+|\psi\rangle=\frac12\bigl(|1\rangle+|2\rangle-|3\rangle-|4\rangle\bigr),
+]</p>
+<p>missä (|k\rangle) tarkoittaa yhtä alaspin-spiniä kärjessä (k). Kärjen 1 ympäri kiertävä silmukka on vastakkainen kolmio (234), joten laskin</p>
+<p>[
+U_{\rm loop}=U_{42}U_{34}U_{23},
+]</p>
+<p>järjestyksessä (23\to34\to42). Järjestys on tärkeä, koska (U_{ij}):t eivät kommutoi.</p>
+<hr />
+<h2 id="1-parin-holonomia">1. Parin holonomia</h2>
+<p>Asetan (\omega=1), (J=1/2). Parin Hamiltonin</p>
+<p>[
+H_{ij}=\frac12(\sigma_z^i+\sigma_z^j)+\frac12\,\vec\sigma^i!\cdot!\vec\sigma^j
+]</p>
+<p>eigenvaiheet ovat (3/2,1/2,-1/2,-3/2). Yhden alaspin-spinin kannassa pari ((i,j)) toimii seuraavasti:</p>
+<ul>
+<li>jos alaspin on parin ulkopuolella: vaihe (c=e^{-i3\tau/2}),</li>
+<li>parin triplet (m=0): vaihe (a=e^{-i\tau/2}),</li>
+<li>parin singletti: vaihe (b=e^{i3\tau/2}).</li>
+</ul>
+<p>Merkitsen</p>
+<p>[
+p=\frac{a+b}{2},\qquad q=\frac{a-b}{2}.
+]</p>
+<p>Silloin</p>
+<p>[
+U_{ij}=p\bigl(|i\rangle\langle i|+|j\rangle\langle j|\bigr)
++q\bigl(|i\rangle\langle j|+|j\rangle\langle i|\bigr)
++c!!\sum_{k\neq i,j}|k\rangle\langle k|.
+]</p>
+<hr />
+<h2 id="2-konkreettinen-piste-taupi2">2. Konkreettinen piste (\tau=\pi/2)</h2>
+<p>Tässä pisteessä</p>
+<p>[
+a=e^{-i\pi/4},\qquad b=e^{i3\pi/4}=-a,\qquad c=e^{-i3\pi/4}=a^3.
+]</p>
+<p>Siis (p=0) ja (q=a). Laskemalla kolmen parin tulo saadaan yhden alaspin-spinin kannassa</p>
+<p>[
+U_{\rm loop}e_1=c^3e_1=a^9e_1,
+]
+[
+U_{\rm loop}e_2=q^3e_2=a^3e_2,
+]
+[
+U_{\rm loop}e_3=q^2c\,e_4=a^5e_4,
+]
+[
+U_{\rm loop}e_4=c^2q\,e_3=a^7e_3.
+]</p>
+<p>Siis</p>
+<p>[
+U_{\rm loop}|\psi\rangle
+=\frac12\left(a^9|1\rangle+a^3|2\rangle-a^7|3\rangle-a^5|4\rangle\right).
+]</p>
+<p>Tämä ei ole enää constraint-avaruudessa (\sum_k a_k=0).</p>
+<hr />
+<h2 id="3-projektio-constraint-pinnalle">3. Projektio constraint-pinnalle</h2>
+<p>Projektori on</p>
+<p>[
+P v=v-\frac14\left(\sum_k v_k\right)\mathbf 1.
+]</p>
+<p>Sijoittamalla (a=e^{-i\pi/4}) saadaan</p>
+<p>[
+U_{\rm loop}|\psi\rangle
+=\frac{1}{2\sqrt2}\Bigl((1-i)|1\rangle+(-1-i)|2\rangle+(-1-i)|3\rangle+(1-i)|4\rangle\Bigr).
+]</p>
+<p>Kun tästä vähennetään keskiarvo, saadaan</p>
+<p>[
+\boxed{
+P\,U_{\rm loop}|\psi\rangle
+=\frac{1}{2\sqrt2}\bigl(|1\rangle-|2\rangle-|3\rangle+|4\rangle\bigr).
+}
+]</p>
+<p>Tämä on <strong>ei-triviaali constraint-tila</strong>, ei pelkkä vaihe kertaa (|\psi\rangle). Lisäksi normi pienenee: alkuperäinen normi on 1, projektion jälkeen normi on (1/\sqrt2). Osa tilasta on vuotanut constraint-avaruuden ulkopuolelle.</p>
+<hr />
+<h2 id="4-mita-tama-tarkoittaa-q4elle">4. Mitä tämä tarkoittaa Q4e:lle</h2>
+<ol>
+<li><strong>Holonomia kärjen ympäri ei ole skalaarinen vaihe.</strong> Se on operaattori, joka sekoittaa constraint-tilan toiseen tilaan.</li>
+<li><strong>Projisoitu holonomia ei ole unitaarinen</strong> constraint-pinnalla, koska (P U P) ei säilytä normia. Tämä on sama ongelma kuin aiemmin: rinnakkaiskuljetus ei säilytä fysikaalisia tiloja.</li>
+<li><strong>Ei suoraa vastaavuutta (\delta_i=\pi):hin.</strong> Regge-laskussa holonomia kärjen ympäri on faasi (e^{i\delta_i}). Tässä se on matriisi, joka vie disphenoidin toiseen constraint-tilaan. Skalaarisen kulman poimiminen vaatii lisävalinnan (esim. (\mathrm{Tr}) tai suurin eigenvaihe), eikä se ole yksikäsitteistä.</li>
+<li><strong>Tulos riippuu (\tau):sta ja silmukan järjestyksestä.</strong> Esimerkiksi (\tau=\pi):llä (a=b=-i), ja silloin (U_{\rm loop}) redusoituu globaaliksi faasiksi (-i) koko yhden alaspin-spinin avaruudessa. Se on triviaali raja.</li>
+</ol>
+<hr />
+<h2 id="5-uusi-avoin-kysymys-q4f">5. Uusi avoin kysymys Q4f</h2>
+<p>Nyt on laskettu yksi konkreettinen silmukka ja yksi (\tau). Seuraava luonteva askel on:</p>
+<p><strong>(Q4f) Onko olemassa (\tau):n tai tilan valinta, jossa (P U_{\rm loop}P) on aidosti unitaarinen constraint-pinnalla?</strong><br />
+Jos ei, projektio ei ole oikea tapa määritellä holonomiaa constrained-järjestelmässä. Silloin pitää käyttää jotain muuta rakennetta, esim.:</p>
+<ul>
+<li>fysikaalisten tilojen välistä sisätuloa, joka kompensoi vuodon,</li>
+<li>ryhmän keskiarvoistusta constraint-pinnalla,</li>
+<li>tai siirtyä suoraan operaattorien algebraan, jossa constraint toteutuu vain odotusarvoina.</li>
+</ul>
+<p>Tämä on seuraava konkreettinen kysymys, joka vie Q4:tä eteenpäin.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (20.4 kt)</summary><div class="thinking-body">We need answer in Finnish. Need compute holonomy around vertex for disphenoid state in 4 qubit tetrahedron model. Need be careful. Need derive. We have model H = ω/2 sum σz + J sum_{i&lt;j} σ·σ. Constraint at J=ω/2? For S=1,m=1 null state. Pair Hamiltonian H_ij = ω/2(σz^i+σz^j)+ J σ_i·σ_j. Need holonomy around vertex i? Vertex 1 surrounded by opposite face triangle 234? In tetrahedron, vertex 1 is not surrounded by loop 234? Actually in dual? Regge deficit at vertex 1 is around vertex 1, loop consists of faces meeting at 1; in tetrahedron, loop around vertex 1 crosses edges 12,13,14? Hmm for tetrahedron, a loop around a vertex can be triangle connecting midpoints of edges incident? But in graph, cycle 234 is opposite face, not around vertex 1. Need clarify. In discrete Regge, deficit at vertex is around vertex, requires loop encircling vertex, which in tetrahedron boundary is triangle 234 (opposite face) if you go around vertex on boundary? Let&#x27;s think: tetrahedron surface, vertex 1 has three edges 12,13,14. A small loop around vertex 1 crosses these three edges, not graph edges. The boundary of star of vertex 1 is triangle 234, which is opposite face. So holonomy around vertex 1 may be product along edges 23,34,42. Yes. So use U_23 U_34 U_42. Good.
+
+Need compute for state |ψ&gt; = 1/2(|1&gt;+|2&gt;-|3&gt;-|4&gt;) where |k&gt; = one down at k, others up? Earlier defined one down-spin state |k&gt;. Since S=1,m=1 means one down, three up. a=(1/2,1/2,-1/2,-1/2). Need holonomy around vertex 1 = product U_{23} U_{34} U_{42} (or order). But holonomy operator doesn&#x27;t preserve constraint subspace. Need project onto constraint subspace P (3D S=1,m=1). Compute P U_23 U_34 U_42 P acting on |ψ&gt;. Need see phase/rotation. We can compute matrix elements in basis |k&gt;, k=1..4 with sum a_k=0 constraint. Pair Hamiltonian H_ij acts on 4-qubit. But restricted? Need compute U_ij = exp(-i H_ij τ) with J=ω/2, set ω=1, J=1/2. Pair Hamiltonian on two qubits: H_ij = 1/2(σz^i+σz^j)+ (1/2) σ·σ. Eigenvalues? General formula with ω=1, J=1/2:
+Pair states: triplet m=±1: E = (ω/2)(±2)+J1 = ±1 + 1/2. For ++: E=3/2. --: E=-1+1/2=-1/2. Triplet m=0: E=0 +1/2=1/2. Singlet: E=0 + J(-3)= -3/2. Wait earlier for J=ω/2 I had E_t+ =3ω/2, E_t0=ω/2, E_t-=-ω/2, E_s=-3ω/2. Yes with ω=1: 3/2,1/2,-1/2,-3/2. Good.
+
+Need compute U_ij = exp(-i τ H_ij) on pair. We need product around loop acting on 4-qubit state, then project to S=1,m=1. Since H_ij commutes with total S_z? Pair H_ij includes σz^i+σz^j and σ·σ, commutes with total S_z of pair but not global? It commutes with S_z total because σ·σ conserves pair magnetization? σ·σ = σzσz + 2(σ+σ- + σ-σ+), yes conserves pair S_z. So U_ij conserves total number of down spins? Pair σ·σ can flip ↑↓↔↓↑, so conserves pair S_z sum; global S_z conserved. Starting one down (m=1) stays one down. Good. So subspace of one down is 4D. Constraint subspace is 3D sum a_k=0. U_ij preserves one-down subspace but not constraint sum-zero. Need compute 4x4 matrices U_ij on one-down basis |k&gt;. Then product for loop 23,34,42. Project P onto sum-zero. Need compute.
+
+Let&#x27;s set basis |1&gt;,|2&gt;,|3&gt;,|4&gt; one down at index k. Pair H_ij acts on two-qubit states. For a pair i,j, possible configurations in one-down global:
+
+If down at i or j: pair state |↓↑&gt; or |↑↓&gt;, which are triplet m=0 and singlet combinations. H_ij mixes them.
+
+If down at k not i,j: pair state |↑↑&gt;, no change (E=3/2).
+
+Thus U_ij on one-down basis: for basis |i&gt;, |j&gt; (down at i or j), it acts as 2x2 matrix in {|i&gt;,|j&gt;} with eigenstates triplet m=0 (|↑↓&gt;+|↓↑&gt;)/√2 and singlet (|↑↓&gt;-|↓↑&gt;)/√2. Need phase for triplet m=0 e^{-i τ/2}; singlet e^{+i 3τ/2} (since E_s=-3/2, exp(-i(-3/2)τ)=e^{i3τ/2}). For basis |k&gt; outside pair, phase e^{-i 3τ/2} (triplet ++ E=3/2). Wait if down not in pair, pair is ↑↑ m=+1 E=3/2, so phase e^{-i3τ/2}. Good.
+
+So define phases:
+a = e^{-i τ/2} for triplet m=0
+b = e^{+i 3τ/2} for singlet
+c = e^{-i 3τ/2} for ↑↑ (outside).
+
+Then on {|i&gt;,|j&gt;}, matrix in basis (|i&gt; = down at i = |↓↑&gt;? Need map. Let&#x27;s define |i&gt; means qubit i down, j up: |↓↑&gt;. |j&gt; means |↑↓&gt;. Triplet |t0&gt;=(|i&gt;+|j&gt;)/√2? |↓↑&gt; + |↑↓&gt; yes. Singlet |s&gt;=(|i&gt;-|j&gt;)/√2? Usually (|↑↓&gt;-|↓↑&gt;)/√2; sign. Need choose. Let |t0&gt;=(|i&gt;+|j&gt;)/√2, |s&gt;=(|i&gt;-|j&gt;)/√2. Then matrix:
+U_ij = a |t0&gt;&lt;t0| + b |s&gt;&lt;s| + c sum_{k≠i,j}|k&gt;&lt;k|.
+In {|i&gt;,|j&gt;}:
+|t&gt;&lt;t| = 1/2 [[1,1],[1,1]]
+|s&gt;&lt;s| = 1/2 [[1,-1],[-1,1]]
+So 2x2 = 1/2[[a+b, a-b],[a-b,a+b]]. Good.
+
+We need product U_23 U_34 U_42 around triangle 234, acting on one-down 4D, then project P: a=(1/2,1/2,-1/2,-1/2). But note loop around vertex 1 uses edges 23,34,42; all involve indices 2,3,4, not 1. However U_ij can move down among pair. Starting state has components at all. We can compute 4x4 product. Need choose order: holonomy around vertex 1 maybe U_{42} U_{34} U_{23}? Order affects due noncommute. Need compute one consistent; maybe product U_23 then U_34 then U_42: U_loop = U_{42} U_{34} U_{23} if acting right-to-left. Earlier I wrote U_23 U_34 U_42; ambiguous. We can compute matrix and perhaps also inverse order. Need present. We need compute P U_loop P |ψ&gt; and see. We can use symbolic phases. Need maybe choose τ arbitrary; maybe express in phases. Need compute.
+
+Let&#x27;s compute carefully. Set phases:
+a = exp(-i τ/2)
+b = exp(+i 3τ/2)
+c = exp(-i 3τ/2)
+Let p = (a+b)/2, q = (a-b)/2. Then for pair (i,j):
+U_ij = p (|i&gt;&lt;i|+|j&gt;&lt;j|) + q(|i&gt;&lt;j|+|j&gt;&lt;i|) + c ∑_{k≠i,j}|k&gt;&lt;k|.
+Wait diagonal in pair p, off q. Yes.
+
+We need product for triangle 234:
+Edges: U_23, U_34, U_42. Let&#x27;s choose U_loop = U_42 U_34 U_23 (apply 23 then 34 then 42). Need matrices on basis 1,2,3,4.
+
+Matrix U_23:
+
+pair 2,3: p on |2&gt;,|3|, q off 2-3.
+
+outside 1,4: c on |1&gt;,|4&gt;.
+So:
+U23:
+row/col 1: c
+2: p, q to3
+3: q, p
+4: c.
+
+U34:
+pair 3,4: p diag, q off; outside 1,2: c.
+U42 (pair 4,2): pair 4,2 p diag q off; outside 1,3: c.
+
+Compute product M = U42 U34 U23. We can compute entries.
+
+Let&#x27;s do step by step. Use vector basis. Compute U34 U23 first N. Need columns = images of basis.
+
+U23 images:
+e1 -&gt; c e1
+e2 -&gt; p e2 + q e3
+e3 -&gt; q e2 + p e3
+e4 -&gt; c e4.
+
+Apply U34:
+U34: e1-&gt;c e1; e2-&gt; c e2; e3-&gt; p e3 + q e4; e4-&gt; q e3 + p e4. (pair 3,4 p diag q off; outside 1,2 c)
+So N e1 = c*(c e1)= c^2 e1.
+N e2 = U34(p e2 + q e3)= p c e2 + q(p e3 + q e4)= p c e2 + p q e3 + q^2 e4.
+N e3 = U34(q e2 + p e3)= q c e2 + p(p e3 + q e4)= q c e2 + p^2 e3 + p q e4.
+N e4 = U34(c e4)= c(q e3 + p e4)= c q e3 + c p e4.
+
+Now apply U42: pair 4,2 p diag q off; outside 1,3 c.
+U42: e1-&gt;c e1; e3-&gt;c e3; e2-&gt; p e2 + q e4; e4-&gt; q e2 + p e4.
+
+M e1 = U42(c^2 e1)= c^3 e1.
+
+M e2 = U42(p c e2 + p q e3 + q^2 e4)
+= p c (p e2 + q e4) + p q (c e3) + q^2 (q e2 + p e4)
+Coefficients:
+e2: p^2 c + q^3
+e4: p c q + q^2 p = p q c + p q^2 = p q (c+q)
+e3: p q c.
+So M e2 = (p^2 c + q^3) e2 + p q c e3 + p q(c+q) e4. Wait q^2* p e4 = p q^2; p c*q e4 = p q c. yes.
+
+M e3 = U42(q c e2 + p^2 e3 + p q e4)
+= q c (p e2 + q e4) + p^2(c e3) + p q(q e2 + p e4)
+Coefficients:
+e2: q c p + p q^2 = p q(c+q)
+e3: p^2 c
+e4: q^2 c + p^2 q = q(q c + p^2)
+So M e3 = p q(c+q) e2 + p^2 c e3 + q(q c + p^2) e4.
+
+M e4 = U42(c q e3 + c p e4)
+= c q (c e3) + c p(q e2 + p e4)
+= c p q e2 + c^2 q e3 + c p^2 e4.
+So M e4 = c p q e2 + c^2 q e3 + c p^2 e4.
+
+Check columns. Matrix M rows e1..e4:
+row1: [c^3, 0,0,0]
+row2: [0, p^2 c + q^3, p q(c+q), c p q]
+row3: [0, p q c, p^2 c, c^2 q]
+row4: [0, p q(c+q), q(q c + p^2), c p^2]
+Need ensure column entries. Yes.
+
+We need act on |ψ&gt; with coefficients a_vec = (1/2,1/2,-1/2,-1/2). But note constraint sum zero. Need compute M ψ. Since e1 component decoupled with c^3. Mψ:
+component 1 = c^3 * (1/2) = c^3/2.
+
+Components 2-4: Need multiply submatrix by vector (1/2, -1/2, -1/2)? Wait vector components indices 2=+1/2, 3=-1/2, 4=-1/2. Yes.
+
+Let v2=1/2, v3=-1/2, v4=-1/2.
+
+Component 2 = (p^2 c + q^3)(1/2) + p q(c+q)(-1/2) + c p q*(-1/2)
+= 1/2 [ p^2 c + q^3 - p q(c+q) - c p q ].
+Simplify: -p q(c+q) - c p q = -p q(2c+q). So comp2 = 1/2[ p^2 c + q^3 - 2 p q c - p q^2].
+
+Component 3 = p q c(1/2) + p^2 c(-1/2) + c^2 q*(-1/2)
+= 1/2[ p q c - p^2 c - c^2 q].
+
+Component 4 = p q(c+q)(1/2) + q(qc+p^2)(-1/2) + c p^2*(-1/2)
+= 1/2[ p q(c+q) - q(qc+p^2) - c p^2]
+= 1/2[ p q c + p q^2 - q^2 c - q p^2 - c p^2]
+=1/2[ p q(c+q) - q^2 c - p^2(q+c)].
+
+Need project onto constraint P: sum components =0? P maps vector to its sum-zero part: P v = v - (1/4)(sum v) 1. Since constraint is orthogonal to all-ones? Basis |k&gt; with equal coefficients sum=0, yes projector onto sum-zero in 4D. But also S=1,m=1 subspace is exactly sum coefficients=0? Check dimension 3; yes. So P v = v - mean.
+
+We need compute sum S = comp1+comp2+comp3+comp4. Maybe simplify. Let&#x27;s compute with phases. Could use algebra. Need see P M ψ. Maybe it&#x27;s proportional to ψ? Need compute. Let&#x27;s compute sum.
+
+C1 = c^3/2.
+C2 = 1/2[ p^2 c + q^3 - 2 p q c - p q^2].
+C3 = 1/2[ p q c - p^2 c - c^2 q].
+C4 = 1/2[ p q c + p q^2 - q^2 c - q p^2 - c p^2].
+
+Sum*2 = c^3 + [p^2 c + q^3 -2pqc - p q^2] + [p q c - p^2 c - c^2 q] + [p q c + p q^2 - q^2 c - q p^2 - c p^2].
+Group:
+p^2 c - p^2 c cancel? C2 + C3 has p^2 c - p^2 c =0. Then C4 has -c p^2 and -q p^2. Wait C2 p^2 c, C3 -p^2 c cancel, C4 -c p^2 = -p^2 c, and - q p^2. So net -p^2 c - q p^2? Let&#x27;s regroup carefully.
+
+List terms:
+c^3
+
+p^2 c
+
+q^3
+-2 p q c
+
+p q^2
+
+p q c
+
+p^2 c
+
+c^2 q
+
+p q c
+
+p q^2
+
+q^2 c
+
+q p^2
+
+c p^2
+
+Combine p^2 c: +p^2 c - p^2 c - c p^2 = -p^2 c.
+q^3.
+p q c: -2 +1+1 =0.
+p q^2: -p q^2 + p q^2=0.
+-c^2 q - q^2 c = -c q(c+q).
+-q p^2.
+So 2S = c^3 + q^3 - p^2 c - q p^2 - c q(c+q)
+= c^3 + q^3 - p^2(c+q) - c q(c+q)
+= c^3 + q^3 - (c+q)(p^2 + c q).
+But p=(a+b)/2, q=(a-b)/2. Note p+q=a, p-q=b? Actually p+q=a, p-q=b. Also p^2 - q^2=ab. But p^2 + c q? Hmm.
+
+Maybe there is identity because a,b,c phases with relation? a=e^{-iτ/2}, b=e^{i3τ/2}=a? b = e^{i3τ/2}, c=e^{-i3τ/2}=1/b. Also a = e^{-iτ/2}. Relation b =? b = e^{i3τ/2} = (e^{-iτ/2})^{-3}? a^{-3}=e^{i3τ/2}=b. Yes b=a^{-3}. c=e^{-i3τ/2}=a^3. So b=a^{-3}, c=a^3. Also a b = e^{iτ}? Hmm.
+
+p=(a+b)/2=(a+a^{-3})/2. q=(a-b)/2=(a-a^{-3})/2.
+
+Could simplify S. But maybe not zero. Need P v. If S not zero, projection removes mean; result maybe not proportional to ψ. Need compute.
+
+Maybe we can compute numerically for a convenient τ, e.g., τ=π/2 or τ=π? But need show. Could choose τ such that phases simple. Need avoid degeneracies. Let&#x27;s pick τ=π/2? Then a=e^{-iπ/4}, b=e^{i3π/4}= -? e^{i3π/4}; c=e^{-i3π/4}. Not super simple. τ=π: a=e^{-iπ/2}=-i, b=e^{i3π/2}=-i? e^{i3π/2}=-i. c=e^{-i3π/2}=i. Then a=b=-i, so q=(a-b)/2=0, p=-i. That simplifies U_ij = p on pair diagonal, no mixing; c=i outside. Then holonomy? Let&#x27;s see q=0. Then M:
+e1 c^3 = i^3? c=i, c^3=-i.
+e2: p^2 c +0 = (-i)^2 * i = (-1)i=-i.
+e3: p^2 c = -i.
+e4: c p^2 = i(-1)=-i.
+So M = -i I? Check e1 c^3 = i^3 = -i. yes all -i. Thus M = -i identity on one-down subspace. Then projection gives -i ψ. Holonomy phase -i = e^{-iπ/2}. This is trivial global phase. Not good for nontrivial but shows at τ=π. Maybe because at τ=π pair singlet/triplet phases coincide? a=b=-i. So U_ij = -i identity on pair? Actually triplet m0 and singlet same phase, outside c=i different sign; wait pair p=-i, outside c=i, so not identity; but product around triangle gave -i identity on all one-down? Interesting due loop covers all? Let&#x27;s check M with q=0: matrix diag c^3 on e1, p^2 c on e2,e3,e4. p=-i, c=i: p^2 c=(-1)*i=-i; c^3=-i. yes global -i. Projection same. So τ=π gives trivial phase.
+
+Need general expression. Maybe P M ψ. Need see if equals λ ψ. Since ψ coefficients (1,1,-1,-1)/2. Need compare P v components. P v = v - (S/4)1. For it to be proportional to ψ, components 1 and2 should equal λ/2, components3,4 equal -λ/2. Thus v1 - S/4 = v2 - S/4 =&gt; v1=v2. and v3=v4; and v1+v2+v3+v4=S. Need compute differences. Let&#x27;s check if v1=v2 and v3=v4 generally. v1=c^3/2. v2=1/2[...]. Need see equality? v1=v2 iff c^3 = p^2 c + q^3 -2pqc - p q^2. Not obvious. Maybe due identities? Let&#x27;s test τ=π gives equal -i/2 yes. General maybe not.
+
+Let&#x27;s compute with algebra using a,b,c relation. Could derive differences. Use p=(a+b)/2, q=(a-b)/2, c=1/b? c=e^{-i3τ/2}; b=e^{i3τ/2}; yes bc=1. Also a=e^{-iτ/2}; b=a^{-3}; c=a^3. But b c=1.
+
+Let&#x27;s express p,q in terms of a,b. Need compute v1-v2 etc. Maybe use symbolic. Let&#x27;s do algebra manually.
+
+v1 = c^3/2.
+v2 = 1/2[ p^2 c + q^3 -2 p q c - p q^2].
+Compute D12 = 2(v1-v2)= c^3 - p^2 c - q^3 +2 p q c + p q^2.
+Use p,q. Could expand in a,b and c=1/b. Let&#x27;s do.
+
+p=(a+b)/2, q=(a-b)/2.
+
+Need terms:
+p^2 = (a^2+2ab+b^2)/4
+q^2=(a^2-2ab+b^2)/4
+q^3=(a^3 -3a^2b+3ab^2 - b^3)/8
+p q = (a^2 - b^2)/4.
+p q^2 = p q*q? Use p q = (a^2-b^2)/4; q=(a-b)/2 =&gt; p q^2 = (a^2-b^2)(a-b)/8 = (a-b)^2(a+b)/8? (a^2-b^2)=(a-b)(a+b), times (a-b)= (a-b)^2(a+b)/8.
+2 p q c = 2 * (a^2-b^2)/4 * c = (a^2-b^2)c/2.
+p^2 c = c (a^2+2ab+b^2)/4.
+c^3 = 1/b^3? c=1/b, c^3=1/b^3.
+
+This is messy. Maybe use relation b=a^{-3}, c=a^3. Could use exponents. Let z=a=e^{-iτ/2}. Then b=z^{-3}, c=z^3. p=(z+z^{-3})/2, q=(z-z^{-3})/2. Maybe factor. Not necessary.
+
+Maybe compute P v generally via matrix projection; maybe result is some combination. Need answer likely &quot;holonomy projected not proportional; gives rotation in constraint subspace&quot; and maybe compute eigenvalues? We can present formula. But need concrete enough.
+
+Could choose a specific τ and compute numeric. Need see nontrivial. Pick τ=π/3 maybe phases: a=e^{-iπ/6}, b=e^{iπ/2}=i, c=e^{-iπ/2}=-i. Some simple. Let&#x27;s compute numeric maybe. But maybe easier choose τ=2π/3? a=e^{-iπ/3}, b=e^{iπ}= -1, c=-1? Wait b=e^{i3τ/2}; τ=2π/3 =&gt; 3τ/2=π, b=-1, c=-1. a=e^{-iπ/3}=0.5 -0.866i. Then p=(a-1)/2, q=(a+1)/2. c=-1. Nice. Could compute. But need maybe not.
+
+Maybe we can derive general projected matrix and state. Need answer in Finnish, not too overlong. We can say computed. Need provide formulas and conclusion. Need be accurate.
+
+Let&#x27;s compute more systematically perhaps using symbolic with phases. Need maybe compute P U_loop P as 3x3 matrix in constraint basis. Could derive matrix entries using our M. But maybe enough to show action on ψ. Need compute P M ψ. Let&#x27;s compute v components and S, then P v. Need maybe compare to ψ. Could present formula. But we can simplify and maybe find whether P M ψ proportional for our disphenoid. Let&#x27;s test with a numeric τ to see. Choose τ=π/3 as above: a=e^{-iπ/6}=cos30 - i sin30 = √3/2 - i/2. b=i, c=-i. p=(a+b)/2 = (√3/2 + i/2? wait a + i = √3/2 + i(1 -? a imaginary -1/2 + i = √3/2 + i/2) /2 = √3/4 + i/4. q=(a-b)/2=(√3/2 - i/2 - i)/2=√3/4 - 3i/4. c=-i. This is messy.
+
+Maybe choose τ=π/2: a=e^{-iπ/4}=(1-i)/√2; b=e^{i3π/4}=(-1+i)/√2; c=e^{-i3π/4}=(-1-i)/√2. Notice b=-a? a=(1-i)/√2, b=(-1+i)/√2 = -a. Yes! Because e^{i3π/4} = - e^{-iπ/4}? e^{i3π/4} / e^{-iπ/4}=e^{iπ}=-1. So b=-a. Then p=(a+b)/2=0, q=(a-b)/2=a. c=e^{-i3π/4}. Nice. p=0 simplifies. Let&#x27;s use τ=π/2. Then p=0, q=a. c? a=e^{-iπ/4}; c=e^{-i3π/4}=? a^3=e^{-i3π/4}=c. Also q=a. Then matrices: U_ij has zero diag on pair, off q; outside c. Product formula with p=0:
+M columns:
+e1 c^3.
+e2: q^3 e2? Formula M e2: (0+ q^3)e2 +0 e3 +0 e4 = q^3 e2.
+e3: 0 e2 +0 e3 + q(q c +0) e4 = q^2 c e4.
+e4: 0 e2 + c^2 q e3 +0 e4 = c^2 q e3.
+Wait check M e3 = q(qc+p^2)e4 = q^2 c e4. M e4 = c^2 q e3. So M maps e3↔e4 with coefficients q^2 c and c^2 q. But q=a, c=a^3. q^2 c = a^2 a^3=a^5; c^2 q=a^6 a=a^7. Not same. Hmm. M e2=q^3=a^3=c? e1 c^3=a^9? Need compute. Then Mψ:
+v1=c^3/2.
+v2=q^3/2 = a^3/2 = c/2.
+v3 from e4 coefficient? M e4 has c^2 q e3, and ψ has -1/2 e4, so v3 = - (c^2 q)/2.
+v4 from e3 coefficient q^2 c, times -1/2 =&gt; - (q^2 c)/2.
+So v=(c^3, a^3, -c^2 q, -q^2 c)/2. With q=a,c=a^3:
+v=(a^9, a^3, -a^6a? c^2 q=a^6a=a^7, -a^7; -a^2a^3? q^2 c=a^2a^3=a^5) /2. So v=(a^9,a^3,-a^7,-a^5)/2.
+Project P: subtract mean S/4. Need see not proportional. Sum = (a^9+a^3-a^7-a^5)/2. Factor? a^3(1+a^6 - a^4 - a^2)? Maybe. Not zero likely. Need compare v1 vs v2: a^9 vs a^3. a^6=e^{-i3π/2}=i? a=e^{-iπ/4}, a^6=e^{-i3π/2}=i. Not equal. So not proportional. Good.
+
+But maybe τ=π/2 not generic but okay. Need maybe present this as example. But the answer should &quot;etäänn ehdotuksen mukaan&quot; = proceed with holonomy around vertex for disphenoid. Need compute and state result. We can present general matrix and then a concrete τ. Need not solve all. Need mention order. Need clarify loop around vertex 1 is triangle 234. Need compute projected holonomy; it doesn&#x27;t preserve constraint; projection yields nontrivial rotation. Need maybe calculate for τ=π/2. Need ensure signs/order.
+
+Let&#x27;s verify product order and loop. We used U_loop=U_42 U_34 U_23. If reverse, different. We can state valitsin järjestyksen 23→34→42. Need maybe compute inverse order? Not necessary but mention order matters and is open question. But maybe for holonomy around vertex, orientation matters. Need note.
+
+Need compute P v explicitly for τ=π/2 maybe. Let&#x27;s get numeric components maybe. a=e^{-iπ/4}=(1-i)/√2. Powers:
+a^2=e^{-iπ/2}=-i.
+a^3=e^{-i3π/4}=(-1-i)/√2.
+a^5=e^{-i5π/4}=(-1+i)/√2? e^{-i5π/4}=cos(-225)= -√2/2 + i√2/2 = (-1+i)/√2.
+a^7=e^{-i7π/4}=e^{iπ/4}=(1+i)/√2.
+a^9=e^{-i9π/4}=e^{-iπ/4}=a=(1-i)/√2.
+So v components:
+v1=a^9/2=a/2=(1-i)/(2√2).
+v2=a^3/2=(-1-i)/(2√2).
+v3=-a^7/2=-(1+i)/(2√2).
+v4=-a^5/2=-(-1+i)/(2√2)=(1-i)/(2√2). Wait -a^5 = -(-1+i)/√2 = (1-i)/√2. So v4=(1-i)/(2√2). Thus v1=v4=a/2, v2=(-1-i)/(2√2), v3=-(1+i)/(2√2). Note v3 =? -(1+i)=(-1-i) = same as v2 numerator? v2=(-1-i)/(2√2), v3=-(1+i)/(2√2)=(-1-i)/(2√2). So v2=v3! Nice. v=(A,B,B,A) with A=(1-i)/(2√2), B=(-1-i)/(2√2). Sum S=2A+2B =2(A+B). A+B = [(1-i)+(-1-i)]/(2√2)=(-2i)/(2√2)= -i/√2. So S= -2i/√2 = -i√2? Wait 2(A+B)=2*(-i/√2)= -i√2. But v components have denominator 2√2; let&#x27;s check A=(1-i)/(2√2), B=(-1-i)/(2√2). A+B=(-2i)/(2√2)= -i/√2. S=2A+2B= -2i/√2= -i√2. Yes.
+
+Mean S/4= -i√2/4 = -i/(2√2). Projected w=v - mean*1. Mean m=-i/(2√2). So w1=A - m = (1-i)/(2√2) - (-i/(2√2)) = (1-i+i)/(2√2)=1/(2√2). w2=B - m = (-1-i)/(2√2)+ i/(2√2)= -1/(2√2). w3 same B-m=-1/(2√2). w4=A-m=1/(2√2). So P v = (1,-1,-1,1)/(2√2). Interesting. This vector is (1,-1,-1,1) not ψ=(1,1,-1,-1). It is another constraint vector. Norm? Original ψ norm 1? coefficients ±1/2 norm 1. w norm squared =4*(1/(8))=1/2? Wait components 1/(2√2) squared=1/8, four =1/2. So projection reduced norm to 1/√2? Actually |w|=1/√2. Because projection of normalized state can shrink. Good. So holonomy projected maps disphenoid ψ to orthogonal constraint state (1,-1,-1,1)/2√2. That is nontrivial. Nice. Need present.
+
+Check if P U_loop P is not unitary due projection. It maps ψ to vector with norm 1/√2. This is due loss to non-constraint subspace. Need mention.
+
+Need maybe compute P M ψ = (1/(2√2))(1,-1,-1,1). In basis |k&gt;. This is not proportional to ψ. It has support with signs. It is another S=1,m=1 constraint state (sum 0). Good. This demonstrates holonomy around vertex not scalar phase and not preserving constraint.
+
+Need maybe compare to δ_i=π. The phase? The vector has real coefficients after projection at τ=π/2; maybe global phase gone? Original ψ real; result real. No simple e^{iδ}. Need note no scalar phase; no direct Regge relation.
+
+Need also compute if loop around vertex 1 maybe using 234; yes. For disphenoid ψ=(1,1,-1,-1)/2. We got nontrivial. Need include formulas for U_ij phases and matrix. Need maybe mention if τ=π gives trivial global -i; shows dependence on τ. Could mention as consistency check.
+
+Need answer in Finnish, concise but enough. Desired oververbosity 5. Structure:
+
+Askel: holonomia kärjen 1 ympäri = silmukka 234, valittu järjestys.
+
+Pair holonomy matrix.
+
+Product M general or for τ=π/2.
+
+Concrete τ=π/2 with a,b,c.
+
+Result P M ψ = ... not proportional, norm shrink.
+
+Conclusions/new open Qs: Q4e partially answered negative: projected holonomy not scalar; order/τ dependence; projection loss; Regge comparison requires scalarization and renormalization; next maybe compute commutator or choose different loop/order; check whether P U_loop P has eigenvalues etc.
+
+Need not overdo. But should include enough math. Need mention &quot;en ratkaissut kaikkia&quot;. Good.
+
+Need ensure notation not too dense. Use ω=1. The answer should be self-contained.
+
+Let&#x27;s craft final in Finnish. Need mention &quot;kärjen 1 ympäri&quot; loop 234. Use U_ij = exp(-iτ H_ij). Set J=ω/2, ω=1. Pair phases. Matrix U_ij in one-down basis. Then product. Then numeric.
+
+Need maybe state general product formula? Could skip full general matrix but include enough. Maybe include U_ij definition and result. Need maybe include M action for τ=π/2. Since desired 5, moderate. We can include the matrix M for p=0 case. Good.
+
+Let&#x27;s write final.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

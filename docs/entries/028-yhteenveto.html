@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>028-yhteenveto — Yhteenveto I (001–028)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="027.html">&larr; Edellinen</a> &middot; <a href="028.html">Seuraava &rarr;</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">028-yhteenveto</span> Yhteenveto I (001–028) <span class="badge">summary</span></h1>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Kirjoitaisitko yhteenvedon miten olemme lähestyneet kysymystä ja missä kohtaa ja miten ajattelemalla olemme onnistuneet löytämään edes jotain yleiseen tai ylipäätään suhteellisuusteoriaan liittyvää esittämissämme kysymyksissä?</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-lahtokohta">1. Lähtökohta</a></li>
+<li><a href="#2-menetelma">2. Menetelmä</a></li>
+<li><a href="#3-mallien-ketju">3. Mallien ketju</a></li>
+<li><a href="#4-yleiset-loydokset">4. Yleiset löydökset</a><ul>
+<li><a href="#a-massa-on-relationaalinen-ei-paikallinen">(a) Massa on relationaalinen, ei paikallinen</a></li>
+<li><a href="#b-dimensiohierarkia-eksaktius-vahenee-dimension-mukana">(b) Dimensiohierarkia: eksaktius vähenee dimension mukana</a></li>
+<li><a href="#c-unitaarisuus-ja-gamman-reaalisuus">(c) Unitaarisuus ja (\gamma):n reaalisuus</a></li>
+<li><a href="#d-lqg-analogia-vaatii-paikallisen-gauge-rakenteen">(d) LQG-analogia vaatii paikallisen gauge-rakenteen</a></li>
+<li><a href="#e-paikallinen-flatness-on-mahdollista-mutta-ei-automaattista-4dssa">(e) Paikallinen flatness on mahdollista mutta ei automaattista 4D:ssä</a></li>
+</ul>
+</li>
+<li><a href="#5-mita-suhteellisuusteoriaan-liittyvaa-loytyi">5. Mitä suhteellisuusteoriaan liittyvää löytyi</a></li>
+<li><a href="#6-mika-oli-oivallus-joka-vei-eteenpain">6. Mikä oli oivallus, joka vei eteenpäin</a></li>
+<li><a href="#7-missa-olemme-nyt">7. Missä olemme nyt</a></li>
+<li><a href="#8-yhteenveto-yhdella-lauseella">8. Yhteenveto yhdellä lauseella</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="yhteenveto-miten-lahestyimme-kysymysta-ja-mita-loysimme">Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme</h1>
+<h2 id="1-lahtokohta">1. Lähtökohta</h2>
+<p>Aloitit intuitiosta: <strong>kahdella vastakkaisiin suuntiin liikkuvalla massattomalla hiukkasella on systeemin massa, vaikka kumpikin on massaton.</strong> Tämä on täsmällisesti totta: invariantti massa</p>
+<p>[
+M_{\rm sys}^2c^4=\left(\sum_i E_i\right)^2-c^2\left|\sum_i \mathbf p_i\right|^2
+]</p>
+<p>on positiivinen vastakkaisille fotoneille ja nolla samansuuntaisille. Kysymys ei ollut massasta hiukkasten välissä vaan <strong>systeemin kollektiivisesta invariantista</strong>.</p>
+<p>Tästä siirryit Penrosen ajatukseen "gravitize quantum mechanics, not quantize gravity" ja liitteenä olleeseen keskusteluun, jossa Astra listasi kuusi tutkimussuuntaa. Valitsimme niistä <strong>kohdan 5: holonomia → kaarevuus</strong> — ajatuksen, että kvanttisysteemien välinen geometrinen vaihe (holonomia) voisi olla kaarevuuden lähde.</p>
+<h2 id="2-menetelma">2. Menetelmä</h2>
+<p>Emme yrittäneet ratkaista kvanttigravitaatiota. Rakensimme <strong>kasvavan ketjun toy-malleja</strong>, joissa jokainen askel korjasi edellisen puutteen ja paljasti uuden avoimen kysymyksen. Jokaisessa vaiheessa erotimme:</p>
+<ul>
+<li><strong>tunnetun fysiikan</strong> (mikä on standardia GR:ää, LQG:ta, Regge-laskua, spin foam -teoriaa),</li>
+<li><strong>tässä ketjussa lasketun</strong> (mitä olemme eksplisiittisesti johtaneet),</li>
+<li><strong>avoimen kysymyksen</strong> (mitä ei ole ratkaistu).</li>
+</ul>
+<p>Tämä oli tietoinen valinta: emme yrittäneet "löytää uutta fysiikkaa" vaan <strong>katsoa, kuinka pitkälle olemassa oleva rakenne kantaa, ja missä se katkeaa.</strong></p>
+<h2 id="3-mallien-ketju">3. Mallien ketju</h2>
+<table>
+<thead>
+<tr>
+<th>Vaihe</th>
+<th>Malli</th>
+<th>Mitä saatiin</th>
+<th>Mikä katkesi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>3 kubitin kolmio</td>
+<td>Holonomia ei-triviaali; (U_\triangle) sisältää 3-kubitti-operaattorin</td>
+<td>Holonomia ei säilytä constraint-pintaa</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4 kubitin tetraedri</td>
+<td>Kärkikohtainen (\delta_i=\pi) laskettavissa</td>
+<td>(\delta_i) ei erota eri geometrioita; korrelaatioetäisyys ei ole metriikka</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Holonomia kärjen ympäri</td>
+<td>(PU_{\rm loop}P) eksplisiittisesti laskettu</td>
+<td>Projektiu holonomia ei unitaarinen</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Q4f: onko (\tau):ta, jolla unitaarinen?</td>
+<td>Ei ole — ainoa ratkaisu (\tau=n\pi) on triviaali</td>
+<td>Projektiomenetelmä ei toimi</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Dressattu holonomia (polaarihajotelma)</td>
+<td>(V_W=\mathrm{polar}(A)) olemassa; (\arg\det V_W=\pi/2)</td>
+<td>Dressaus ei kanoninen — ei paikallista gauge-rakennetta</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Z_2-gauge-teoria tetraedrillä</td>
+<td>Paikallinen gauge-symmetria; (D_v=G_v=q_v); 8-ulotteinen fysikaalinen avaruus</td>
+<td>Ei metriikkaa, ei dynamiikkaa</td>
+</tr>
+<tr>
+<td>7</td>
+<td>ISO(2,1)-Chern–Simons</td>
+<td>(U_v=R(\delta_v)) eksaktisti; (S_{\rm CS}=\sum_v\delta_v A_v/(8\pi G)) = Regge-toiminto</td>
+<td>Vain 2+1D; ei paikallisia vapausasteita</td>
+</tr>
+<tr>
+<td>8</td>
+<td>3+1D: 4-simplikaatio</td>
+<td>(\delta_t=2\pi-\sum\theta); rakenne säilyy</td>
+<td>Holonomia (SU(2))-alkio, ei 1-parametrinen</td>
+</tr>
+<tr>
+<td>9</td>
+<td>EPRL-asymptotiikka</td>
+<td>(S=\gamma\sum_f j_f\delta_f); (\gamma=1) antaa Regge-toiminnon</td>
+<td>(\delta_t) vain semiclassical</td>
+</tr>
+<tr>
+<td>10</td>
+<td>(\gamma\to i)</td>
+<td>Amplitudi eksponentiaalinen; ei värähtelyä</td>
+<td>Ei eksaktia (\delta_t):tä; unitaarisuus vaatii reaalisen (\gamma):n</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Q7b10: onko (\delta_t) operaattori?</td>
+<td>Kyllä kinemaattisesti, ei fysikaalisesti (constrained, ei diff-invariantti)</td>
+<td>Sama kuin Weyl-karevuus tyhjiössä</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Relationaalinen (\delta_t)</td>
+<td>(S_{\rm Regge}) ja (\delta(k)) gauge-invariantteja; yksittäinen (\delta_t) ei</td>
+<td>Triangulaatioriippuvuus (P2) ei ratkea</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Kontinuontiraja</td>
+<td>Dihedral-kulma ei skaalaa koon mukana 4D:ssä</td>
+<td>(\delta) ei suppene nollaan säännöllisillä simplikaatioilla</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Epäsäännöllinen 4-simplikaatio</td>
+<td>Oikea 4-simplikaatio antaa (\theta=\pi/2); 4 kirjana (\delta_T=0) eksaktisti</td>
+<td>Vain yksi kolmio flat; muut eivät</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-yleiset-loydokset">4. Yleiset löydökset</h2>
+<h3 id="a-massa-on-relationaalinen-ei-paikallinen">(a) Massa on relationaalinen, ei paikallinen</h3>
+<p>Tämä oli lähtökohtasi, ja se osoittautui <strong>koko ketjun läpäiseväksi rakenteeksi</strong>. Sama liike toistui joka tasolla:</p>
+<ul>
+<li>hiukkasten massa → systeemin invariantti massa</li>
+<li>kärjen kaarevuus → koko konfiguraation toiminto</li>
+<li>(\delta_t) → (S_{\rm Regge}=\sum_t\delta_t A_t)</li>
+<li>paikallinen kenttä → asymptoottinen ADM/Bondi-massa</li>
+</ul>
+<p><strong>Kaarevuus kvanttigravitaatiossa on integroitu suure, ei paikallinen</strong> — täsmälleen kuten klassisessa GR:ssä, jossa (R_{\mu\nu}=0) tyhjiössä mutta (R_{\mu\nu\rho\sigma}\neq0) (Weyl).</p>
+<h3 id="b-dimensiohierarkia-eksaktius-vahenee-dimension-mukana">(b) Dimensiohierarkia: eksaktius vähenee dimension mukana</h3>
+<table>
+<thead>
+<tr>
+<th>Dimensio</th>
+<th>Ryhmä</th>
+<th>(\delta):n luonne</th>
+<th>Toiminto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2+1D</td>
+<td>ISO(2,1)</td>
+<td>eksakti holonomian kulma</td>
+<td>Chern–Simons = Regge eksaktisti</td>
+</tr>
+<tr>
+<td>3D</td>
+<td>SU(2)</td>
+<td>eksakti (Ponzano–Regge)</td>
+<td>PR-summa = Regge eksaktisti</td>
+</tr>
+<tr>
+<td>4D</td>
+<td>SL(2,C)/SU(2)</td>
+<td>vain semiclassical</td>
+<td>EPRL-vaihe = Regge vain (j\to\infty)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Syy löytyi:</strong> 2+1D:ssä ei ole Hamiltonin constraintia (topologinen teoria), joten (\delta_v) on vapaa operaattori. 3+1D:ssä Hamiltonin constraint (H|\Psi\rangle=0) sitoo (\delta_t):n muihin suureisiin, ja siksi (\delta_t) on vain constrained kinemaattinen suure, joka saa terävän arvon vain semiclassical-tiloissa.</p>
+<p><strong>Tämä on yksi konkreettisimmista tuloksista:</strong> eksaktius 2+1D:ssä ei johdu dimensiosta sinänsä vaan constraintin puutteesta.</p>
+<h3 id="c-unitaarisuus-ja-gamman-reaalisuus">(c) Unitaarisuus ja (\gamma):n reaalisuus</h3>
+<p>(\gamma\to i) -lasku osoitti, että Regge-vaiheen olemassaolo <strong>vaatii (\gamma):n reaalisuutta</strong>. Itse-duaali raja tuottaa eksponentiaalisen amplitudin, ei värähtelyä. Tämä sitoo (\delta_t):n semiclassical-luonteen unitaarisuuteen: (\delta_t) on vaihe, ei ominaisarvo, koska muuten unitaarisuus rikkoutuisi.</p>
+<h3 id="d-lqg-analogia-vaatii-paikallisen-gauge-rakenteen">(d) LQG-analogia vaatii paikallisen gauge-rakenteen</h3>
+<p>Kubittimalleissa (vaiheet 1–5) dressaus ei ollut kanoninen, koska ei ollut paikallista gauge-ryhmää. Vasta Z_2- ja ISO(2,1)-malleissa (vaiheet 6–7) saatiin aito paikallinen gauge-symmetria, ja silloin Wilson-silmukat olivat automaattisesti gauge-invariantteja. <strong>Tämä ei ole vain tekninen seikka:</strong> se kertoo, että "holonomia → kaarevuus" -ohjelma vaatii paikallisen gauge-rakenteen, jota pelkässä kubittien tensoritulossa ei ole.</p>
+<h3 id="e-paikallinen-flatness-on-mahdollista-mutta-ei-automaattista-4dssa">(e) Paikallinen flatness on mahdollista mutta ei automaattista 4D:ssä</h3>
+<p>Viimeinen konkreettinen tulos: <strong>4 oikeaa 4-simplikaatiota kirjana yhden kolmion ympäri antaa (\delta_T=0) eksaktisti.</strong> Tämä on ensimmäinen eksplisiittinen flat kolmio tässä ketjussa. Mutta:</p>
+<ul>
+<li>säännölliset 4-simplikaatiot eivät voi olla flateja ((2\pi/\arccos(1/4)\approx4.767) ei ole kokonaisluku),</li>
+<li>yksittäinen 4-simplikaatio ei voi olla flat ((\delta_t=2\pi-\theta&gt;\pi)),</li>
+<li>kirja 4:n ympärillä olevat muut kolmiot eivät ole flateja.</li>
+</ul>
+<p><strong>Paikallinen flatness vaatii kombinatorista suunnittelua</strong>, ja globaali flatness on avoin ongelma (Brewin–Gentle).</p>
+<h2 id="5-mita-suhteellisuusteoriaan-liittyvaa-loytyi">5. Mitä suhteellisuusteoriaan liittyvää löytyi</h2>
+<p><strong>Standardia GR:ää, joka toistui ja tarkentui:</strong></p>
+<ul>
+<li>Invariantti massa on systeemin kollektiivinen suure, ei hiukkasten summa.</li>
+<li>Kaarevuus on integroitu suure (toiminto), ei paikallinen.</li>
+<li>Tyhjiössä (R_{\mu\nu}=0) mutta (R_{\mu\nu\rho\sigma}\neq0); sama rakenne LQG:ssä: (H|\Psi\rangle=0) mutta (\delta_t\neq0).</li>
+<li>(\delta_t) on constraintin alainen, ei vapaa observaabeli.</li>
+<li>(S_{\rm Regge}\to S_{\rm EH}) kontinuontirajassa (tunnettu, mutta nyt eksplisiittisesti jäljitetty).</li>
+</ul>
+<p><strong>Tässä ketjussa eksplisiittisesti laskettua:</strong></p>
+<ul>
+<li>4 oikeaa 4-simplikaatiota kirjana → (\delta_T=0) eksaktisti (uusi konkreettinen esimerkki tässä ketjussa, vaikka Regge-laskussa tunnettu rakenne).</li>
+<li>(PU_{\rm loop}P):n normin pieneneminen kertoimella (1/\sqrt2) ((\tau=\pi/2)) — konkreettinen luku, joka osoittaa projektion epäunitäärisyyden.</li>
+<li>(\gamma\to i): (e^{\pm S_0}) eksponentiaalinen kasvu, (|A_v|\sim e^{36.47}) säännölliselle 4-simplikaatiolle.</li>
+<li>2+1D:n eksaktius vs. 3+1D:n semiclassical — syynä constraintin puute vs. olemassaolo.</li>
+</ul>
+<p><strong>Avoimeksi jäänyttä, mikä on aitoa tutkimuskysymystä:</strong></p>
+<ul>
+<li>Onko olemassa eksakti kvanttiversio (\delta_t):stä 4D:ssä? (Ei (\gamma\to i):n kautta; mahdollisesti muulla reitillä.)</li>
+<li>Onko globaali flatness mahdollinen 4D-triangulaatiossa? (Brewin–Gentle.)</li>
+<li>Miten (\delta_t) liittyy Hamiltonin constraintin spektriin?</li>
+<li>Miten "geometrioiden superpositio" (Penrose) eroaa LQG:n spin-verkko-superpositiosta?</li>
+</ul>
+<h2 id="6-mika-oli-oivallus-joka-vei-eteenpain">6. Mikä oli oivallus, joka vei eteenpäin</h2>
+<p>Kaksi askelta olivat ratkaisevia:</p>
+<p><strong>Ensimmäinen:</strong> Kun kubittimallin holonomia ei säilyttänyt constraint-pintaa, emme yrittäneet korjata sitä pakottamalla — vaan <strong>vaihdoimme mallia</strong> (Z_2-gauge-teoriaan), jossa oli paikallinen gauge-symmetria. Tämä oli oikea liike: ongelma ei ollut laskutekninen vaan rakenteellinen, ja sen korjaaminen vaati uuden rakenteen.</p>
+<p><strong>Toinen:</strong> Kun (\gamma\to i) ei antanut eksaktia (\delta_t):tä, emme yrittäneet muuttaa laskua — vaan <strong>tulkitsimme negatiivisen tuloksen uudelleen</strong>: (\delta_t):n semiclassical-luonne ei ole puute vaan seuraus unitaarisuudesta. Tämä johti Q7b10:een ja siihen, että (\delta_t) on operaattori mutta ei fysikaalinen observaabeli — sama rakenne kuin Weyl-karevuudella tyhjiössä.</p>
+<h2 id="7-missa-olemme-nyt">7. Missä olemme nyt</h2>
+<p>Olemme tilanteessa, jossa:</p>
+<ul>
+<li><strong>2+1D:ssä</strong> kaikki toimii eksaktisti: holonomia = (R(\delta)), toiminto = Regge eksaktisti, ei constraint-ongelmia. Tämä on täysin tunnettu tulos (Waelbroeck, 't Hooft, Matschull), mutta olemme johtaneet sen eksplisiittisesti tässä ketjussa.</li>
+<li><strong>3+1D:ssä</strong> rakenne säilyy mutta eksaktius katoaa: (\delta_t) on vaihe, ei ominaisarvo; (S=\gamma\sum j_f\delta_f) on semiclassical; (\delta_t) on constrained kinemaattinen suure.</li>
+<li><strong>Kontinuontiraja</strong> on avoin: (\delta) ei skaalaa 4D:ssä, ja globaali flatness vaatii kombinatorista suunnittelua.</li>
+</ul>
+<p>Seuraava konkreettinen askel (Q7b24 tai Q7b25) olisi yrittää löytää <strong>toinen flat kolmio</strong> samassa triangulaatiossa — joko sekatapauksen kirjalla ((k_A,k_B)=(2,3)) tai liittämällä kaksi kirjaa yhteen. Se kertoisi, kuinka pitkälle paikallinen flatness voidaan viedä ennen kuin globaalit rajoitteet tulevat vastaan. Tämä on suoraan yhteydessä Brewin–Gentlen avoimeen ongelmaan, joka on yksi 4D Regge-laskun keskeisistä ratkaisemattomista kysymyksistä.</p>
+<h2 id="8-yhteenveto-yhdella-lauseella">8. Yhteenveto yhdellä lauseella</h2>
+<p><strong>Aloitimme intuitiona siitä, että massattomien hiukkasten systeemillä on massa, ja päädyimme eksplisiittiseen laskuun, jossa neljä oikeaa 4-simplikaatiota kirjana tekee yhdestä kolmiosta flatin — ja matkalla löysimme, että kaarevuus kvanttigravitaatiossa on integroitu, constraintin alainen, relationalinen suure, joka on eksakti 2+1D:ssä mutta vain semiclassical 3+1D:ssä, ja että tämä ero johtuu Hamiltonin constraintin olemassaolosta, ei dimensiosta sinänsä.</strong></p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (4.2 kt)</summary><div class="thinking-body">The user asks for a summary of our approach and where we&#x27;ve succeeded in finding something general or relativity-related. Let me write a coherent summary in Finnish, covering the arc of our investigation.
+
+Let me trace the journey:
+
+Started with intuition about two massless particles moving in opposite directions having system mass
+
+Moved to Penrose&#x27;s &quot;gravitize quantum mechanics&quot;
+
+The attached conversation with Astra gave a research program with 6 points
+
+We chose option 5: holonomy → curvature
+
+Then the chain of steps:
+
+3-qubit triangle toy model (holonomy non-trivial, but doesn&#x27;t preserve constraint)
+
+Q4: vertex curvature - triangle can&#x27;t have it, need tetrahedron
+
+Tetrahedron: deficit angle π for all constraint states, correlation distance not a metric
+
+Holonomy around vertex: projected holonomy not unitary
+
+Q4f: no τ where PUP is unitary except trivial
+
+C: dressed holonomy - polar decomposition exists but not canonical, LQG analogy breaks (no local gauge)
+
+U(1)/Z_2 lattice gauge theory: local gauge symmetry restored, vertex &quot;curvature&quot; = charge, but no metric, no dynamics
+
+ISO(2,1) gauge theory: holonomy = R(δ), Chern-Simons reduces to Regge action
+
+Q7b: 3+1D chosen over 2+1D
+
+4-simplex Regge: deficit angle on triangles, holonomy not unique from SU(2)
+
+A: Ashtekar/spin foam: EPRL asymptotics S = γ Σ j δ
+
+B: γ→i: negative, no exact δ, unitarity requires real γ
+
+Q7b10: δ_t IS an operator kinematically but not a physical observable (constrained, not diff-invariant)
+
+A: relationaali δ - negative for single δ, positive for S_Regge and δ(k)
+
+A: kontinuontiraja - δ doesn&#x27;t scale in 4D, dihedral angle scale-invariant
+
+A: irregular 4-simplex - right-angled 4-simplex gives θ=π/2, 4 books give δ=0 exactly
+
+Last: book of 4 right 4-simplices gives one flat triangle, others not flat
+
+What were the actual &quot;successes&quot; or general findings?
+
+System mass is relational/collective - two opposite massless particles have positive invariant mass. This is standard but we clarified the conceptual structure.
+
+Mass is not localizable between particles - it&#x27;s the system&#x27;s invariant.
+
+Dimensional ladder discovered:
+
+2+1D: ISO(2,1) Chern-Simons → exact holonomy = R(δ), exact Regge reduction. First model with both kinematics and dynamics working together.
+
+3D: SU(2) Ponzano-Regge, exact
+
+4D: EPRL, only semiclassical δ
+
+The exactness decreases with dimension
+
+Structural findings:
+
+δ_t is kinematically an operator but not a physical observable (constrained, not diff-invariant)
+
+Curvature in QG is integrated, not local (like classical GR)
+
+&quot;Geometries superposed&quot; = superposition of δ configurations
+
+γ must be real for Regge phase (unitarity)
+
+LQG analogy breaks without local gauge symmetry
+
+Dressaus (dressing) requires local gauge structure
+
+Explicit constructions:
+
+4 right 4-simplices around a triangle give δ_T = 0 exactly (first explicit flat triangle in this thread)
+
+Two 4-simplices glued: k=2 gives δ=2π-2θ, k=3 gives δ=2π-3θ
+
+Regular 4-simplex: 2π/arccos(1/4) ≈ 4.767 not integer, so regular can&#x27;t be flat
+
+The general pattern:
+
+Gravity in QG is relational/integrated, not local
+
+The dimensional hierarchy: 2+1D exact, 3D exact (PR), 4D only semiclassical
+
+The reason: Hamiltonian constraint. 2+1D has no local degrees of freedom, no Hamiltonian constraint, so δ is free.
+
+This explains why &quot;gravitize QM&quot; (Penrose) is different in 2+1D vs 3+1D
+
+The conceptual arc:
+
+Started with &quot;mass of two massless particles&quot;
+
+Ended with &quot;curvature of a triangle in a 4-simplex book&quot;
+
+The bridge: invariant mass → system property → relational → holonomy → curvature → constrained observable
+
+All of this is the same conceptual move: physical quantities are relational/system-level, not local/individual
+
+Let me structure the summary:
+
+Starting point (intuition about mass)
+
+Methodological choice (option 5 from Astra&#x27;s list)
+
+The chain of models (with what each gave)
+
+What general findings emerged
+
+What was relativity-related
+
+What remains open
+
+I should be honest about what is standard physics vs. what we constructed. The constructions (right 4-simplex book) are new computations in this thread but standard Regge calculus.
+
+Let me write this in Finnish, well-structured, moderate length.</div></details></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

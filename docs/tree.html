@@ -21,119 +21,120 @@
    Koneluettava muoto: <a href="memory/DECISION_TREE.md"><code>DECISION_TREE.md</code></a> &middot;
    <a href="memory/decision_tree.json"><code>decision_tree.json</code></a></p>
 
+<div id="mermaid-error" style="color:#f87171;font-family:monospace;margin-bottom:0.75rem;"></div>
 <div class="content-card" style="overflow-x:auto;">
-  <div class="mermaid">
+  <pre class="mermaid tex2jax_ignore">
 flowchart TD
   classDef decision fill:#1b2234,stroke:#6ea8fe,stroke-width:2px,color:#e2e6f0;
   classDef chosen fill:#122b22,stroke:#34d399,stroke-width:2px,color:#d1fae5;
   classDef unexplored fill:#1c1f2b,stroke:#f59e0b,stroke-dasharray:5 5,color:#fde68a;
   classDef dead_end fill:#2d161b,stroke:#f87171,stroke-width:1.5px,color:#fecaca;
   classDef superseded fill:#2a1f16,stroke:#fb923c,stroke-dasharray:3 3,color:#fed7aa;
-  N_009["009: Tutkimusohjelma (6 suuntaa)"]:::decision
-  click N_009 "entries/009-tone-setting.html" "Avaa 009-tone-setting.md"
-  B_009_0["1: Relationaalinen metriikka ja geometrinen vaihe (QRF)"]:::unexplored
-  N_009 --> B_009_0
-  B_009_1["2: Epälineaarisuus relationaalisena koostumuksena"]:::unexplored
-  N_009 --> B_009_1
-  B_009_2["3: Kvanttikello metriikan lähteenä (Page–Wootters + Zych–B..."]:::unexplored
-  N_009 --> B_009_2
-  B_009_3["4: Constraint ja osasysteemien aika"]:::unexplored
-  N_009 --> B_009_3
-  B_009_4["5: Vaiheiden yhteensopivuus ja holonomia → kaarevuus → 010"]:::chosen
-  N_009 --> B_009_4
-  B_009_4 ==> N_016
-  click B_009_4 "entries/010.html" "Avaa 010"
-  B_009_5["6: Kubitti ja Minkowskin kartio → signatuuriongelma"]:::unexplored
-  N_009 --> B_009_5
-  N_016["016: Q4f: Projisoidun holonomian epäunitäärisyys"]:::decision
-  click N_016 "entries/016.html" "Avaa 016.md"
-  B_016_0["proj: Naivi projektio P U_loop P (ei ei-triviaalia τ:ta) → 016"]:::dead_end
-  N_016 --> B_016_0
-  click B_016_0 "entries/016.html" "Avaa 016"
-  B_016_1["C: Dressattu holonomia (polaarihajotelma) → LQG-analogia → 017"]:::chosen
-  N_016 --> B_016_1
-  B_016_1 ==> N_019
-  click B_016_1 "entries/017.html" "Avaa 017"
-  N_019["019: 2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio"]:::decision
-  click N_019 "entries/019.html" "Avaa 019.md"
-  B_019_0["Q7a: Miten δ_v kvantittuu 2+1D:ssä (Turaev–Viro / quantum gr..."]:::unexplored
-  N_019 --> B_019_0
-  B_019_1["Q7b: Siirtymä 3+1D:hen (4-simplikaatio, Ashtekar, EPRL) → 020"]:::chosen
-  N_019 --> B_019_1
-  B_019_1 ==> N_022
-  click B_019_1 "entries/020.html" "Avaa 020"
-  B_019_2["Q7c: Silta ISO(2,1)-holonomian ja kubittimallin korrelaatioe..."]:::unexplored
-  N_019 --> B_019_2
-  N_022["022: EPRL-amplitudin asymptotiikka (S = γ Σ j δ)"]:::decision
-  click N_022 "entries/022.html" "Avaa 022.md"
-  B_022_0["A (Q7b3′): Prefaktorin N_σ ja Hessian determinantin lasku säännöll..."]:::unexplored
-  N_022 --> B_022_0
-  B_022_1["B (Q7b4′/Q7b5′): Itse-duaali raja γ → i (tuleeko δ_t:stä eksakti?) → 023"]:::dead_end
-  N_022 --> B_022_1
-  click B_022_1 "entries/023.html" "Avaa 023"
-  B_022_2["Q7b10: Onko δ_t operaattori kinemaattisesti vs. fysikaalisesti? → 024"]:::chosen
-  N_022 --> B_022_2
-  B_022_2 ==> N_028
-  click B_022_2 "entries/024.html" "Avaa 024"
-  N_028["028: (4,0)-kirja: ensimmäinen eksakti 4D flat-kolmio"]:::decision
-  click N_028 "entries/028.html" "Avaa 028.md"
-  B_028_0["A (Q7b24): Sekatapauksen (2,3)-kirja (2 × π/2 + 3 × π/3 = 2π) → 029"]:::chosen
-  N_028 --> B_028_0
-  B_028_0 ==> N_030
-  click B_028_0 "entries/029.html" "Avaa 029"
-  B_028_1["B (Q7b25): Kaksi flat-kolmiota: kahden 4-simplikaation kirjan liim..."]:::unexplored
-  N_028 --> B_028_1
-  B_028_2["Q7b26: Täysin flat 4D-triangulaatio (Brewin–Gentle)"]:::unexplored
-  N_028 --> B_028_2
-  B_028_3["Q7b27: Flat EPRL -raja (kaikki δ_t = 0)"]:::unexplored
-  N_028 --> B_028_3
-  N_030["030: Q7b24: Naivi paikallinen korjaus degeneroituu 2-tasossa"]:::decision
-  click N_030 "entries/030.html" "Avaa 030.md"
-  B_030_0["A: P_j:t 3D:ssä: (a_j, b_j)-siirto purkaa degeneraation → ... → 031"]:::chosen
-  N_030 --> B_030_0
-  B_030_0 ==> N_032
-  click B_030_0 "entries/031.html" "Avaa 031"
-  B_030_1["B: Täysin eri konstruktio: rakenna suoraan 4-pallon monist..."]:::unexplored
-  N_030 --> B_030_1
-  B_030_2["C: Hyväksy pseudomonisto sellaisenaan"]:::unexplored
-  N_030 --> B_030_2
-  N_032["032: Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)"]:::decision
-  click N_032 "entries/032.html" "Avaa 032.md"
-  B_032_0["Q7b28: Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b..."]:::unexplored
-  N_032 --> B_032_0
-  B_032_1["Q7b29: Ovatko kaikkien 8 kärjen linkit aidosti S³?"]:::unexplored
-  N_032 --> B_032_1
-  B_032_2["Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 0... → 033"]:::chosen
-  N_032 --> B_032_2
-  B_032_2 ==> N_040
-  click B_032_2 "entries/033.html" "Avaa 033"
-  B_032_3["Q7b31: Onko pienempi suljettu konfiguraatio (< 14 simplikaatio..."]:::unexplored
-  N_032 --> B_032_3
-  N_040["040: Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83"]:::decision
-  click N_040 "entries/040-(039-konsolituloste_01-analyysi).html" "Avaa 040-(039-konsolituloste_01-analyysi).md"
-  B_040_0["Q7b30⁸″: Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaar..."]:::unexplored
-  N_040 --> B_040_0
-  B_040_1["Q7b30⁸‴: S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.opti..."]:::unexplored
-  N_040 --> B_040_1
-  B_040_2["Q7b30⁸⁗: (a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista ... → 041"]:::chosen
-  N_040 --> B_040_2
-  B_040_2 ==> N_042
-  click B_040_2 "entries/041-konsolituloste_01.html" "Avaa 041-konsolituloste_01"
-  B_040_3["Q7b30⁸⁵: Kontinuontirajan skaalaus ℓ_e → 0"]:::unexplored
-  N_040 --> B_040_3
-  N_042["042: Colab-ajo 2: (a_j, b_j)-invarianssi 88/88"]:::decision
-  click N_042 "entries/042-(041-konsolituloste_01-analyysi).html" "Avaa 042-(041-konsolituloste_01-analyysi).md"
-  B_042_0["φ-perturbaatiot: Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti) → 043"]:::chosen
-  N_042 --> B_042_0
-  B_042_0 ==> N_043
-  click B_042_0 "entries/043-(042-konsolituloste_01-analyysi).html" "Avaa 043-(042-konsolituloste_01-analyysi)"
-  N_043["043: Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota"]:::decision
-  click N_043 "entries/043-(042-konsolituloste_01-analyysi).html" "Avaa 043-(042-konsolituloste_01-analyysi).md"
-  B_043_0["A: Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ ..."]:::unexplored
-  N_043 --> B_043_0
-  B_043_1["B: Skannaa φ₁ ∈ (-1, +1) flatness-lokuksen rajan ja faasis..."]:::unexplored
-  N_043 --> B_043_1
-  </div>
+  N_009[&quot;009: Tutkimusohjelma (6 suuntaa)&quot;]:::decision
+  click N_009 &quot;entries/009-tone-setting.html&quot; &quot;Avaa 009-tone-setting.md&quot;
+  B_009_0[&quot;1: Relationaalinen metriikka ja geometrinen vaihe (QRF)&quot;]:::unexplored
+  N_009 --&gt; B_009_0
+  B_009_1[&quot;2: Epälineaarisuus relationaalisena koostumuksena&quot;]:::unexplored
+  N_009 --&gt; B_009_1
+  B_009_2[&quot;3: Kvanttikello metriikan lähteenä (Page–Wootters + Zych–B...&quot;]:::unexplored
+  N_009 --&gt; B_009_2
+  B_009_3[&quot;4: Constraint ja osasysteemien aika&quot;]:::unexplored
+  N_009 --&gt; B_009_3
+  B_009_4[&quot;5: Vaiheiden yhteensopivuus ja holonomia → kaarevuus → 010&quot;]:::chosen
+  N_009 --&gt; B_009_4
+  B_009_4 ==&gt; N_016
+  click B_009_4 &quot;entries/010.html&quot; &quot;Avaa 010&quot;
+  B_009_5[&quot;6: Kubitti ja Minkowskin kartio → signatuuriongelma&quot;]:::unexplored
+  N_009 --&gt; B_009_5
+  N_016[&quot;016: Q4f: Projisoidun holonomian epäunitäärisyys&quot;]:::decision
+  click N_016 &quot;entries/016.html&quot; &quot;Avaa 016.md&quot;
+  B_016_0[&quot;proj: Naivi projektio P U_loop P (ei ei-triviaalia τ:ta) → 016&quot;]:::dead_end
+  N_016 --&gt; B_016_0
+  click B_016_0 &quot;entries/016.html&quot; &quot;Avaa 016&quot;
+  B_016_1[&quot;C: Dressattu holonomia (polaarihajotelma) → LQG-analogia → 017&quot;]:::chosen
+  N_016 --&gt; B_016_1
+  B_016_1 ==&gt; N_019
+  click B_016_1 &quot;entries/017.html&quot; &quot;Avaa 017&quot;
+  N_019[&quot;019: 2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio&quot;]:::decision
+  click N_019 &quot;entries/019.html&quot; &quot;Avaa 019.md&quot;
+  B_019_0[&quot;Q7a: Miten δ_v kvantittuu 2+1D:ssä (Turaev–Viro / quantum gr...&quot;]:::unexplored
+  N_019 --&gt; B_019_0
+  B_019_1[&quot;Q7b: Siirtymä 3+1D:hen (4-simplikaatio, Ashtekar, EPRL) → 020&quot;]:::chosen
+  N_019 --&gt; B_019_1
+  B_019_1 ==&gt; N_022
+  click B_019_1 &quot;entries/020.html&quot; &quot;Avaa 020&quot;
+  B_019_2[&quot;Q7c: Silta ISO(2,1)-holonomian ja kubittimallin korrelaatioe...&quot;]:::unexplored
+  N_019 --&gt; B_019_2
+  N_022[&quot;022: EPRL-amplitudin asymptotiikka (S = γ Σ j δ)&quot;]:::decision
+  click N_022 &quot;entries/022.html&quot; &quot;Avaa 022.md&quot;
+  B_022_0[&quot;A (Q7b3′): Prefaktorin N_σ ja Hessian determinantin lasku säännöll...&quot;]:::unexplored
+  N_022 --&gt; B_022_0
+  B_022_1[&quot;B (Q7b4′/Q7b5′): Itse-duaali raja γ → i (tuleeko δ_t:stä eksakti?) → 023&quot;]:::dead_end
+  N_022 --&gt; B_022_1
+  click B_022_1 &quot;entries/023.html&quot; &quot;Avaa 023&quot;
+  B_022_2[&quot;Q7b10: Onko δ_t operaattori kinemaattisesti vs. fysikaalisesti? → 024&quot;]:::chosen
+  N_022 --&gt; B_022_2
+  B_022_2 ==&gt; N_028
+  click B_022_2 &quot;entries/024.html&quot; &quot;Avaa 024&quot;
+  N_028[&quot;028: (4,0)-kirja: ensimmäinen eksakti 4D flat-kolmio&quot;]:::decision
+  click N_028 &quot;entries/028.html&quot; &quot;Avaa 028.md&quot;
+  B_028_0[&quot;A (Q7b24): Sekatapauksen (2,3)-kirja (2 × π/2 + 3 × π/3 = 2π) → 029&quot;]:::chosen
+  N_028 --&gt; B_028_0
+  B_028_0 ==&gt; N_030
+  click B_028_0 &quot;entries/029.html&quot; &quot;Avaa 029&quot;
+  B_028_1[&quot;B (Q7b25): Kaksi flat-kolmiota: kahden 4-simplikaation kirjan liim...&quot;]:::unexplored
+  N_028 --&gt; B_028_1
+  B_028_2[&quot;Q7b26: Täysin flat 4D-triangulaatio (Brewin–Gentle)&quot;]:::unexplored
+  N_028 --&gt; B_028_2
+  B_028_3[&quot;Q7b27: Flat EPRL -raja (kaikki δ_t = 0)&quot;]:::unexplored
+  N_028 --&gt; B_028_3
+  N_030[&quot;030: Q7b24: Naivi paikallinen korjaus degeneroituu 2-tasossa&quot;]:::decision
+  click N_030 &quot;entries/030.html&quot; &quot;Avaa 030.md&quot;
+  B_030_0[&quot;A: P_j:t 3D:ssä: (a_j, b_j)-siirto purkaa degeneraation → ... → 031&quot;]:::chosen
+  N_030 --&gt; B_030_0
+  B_030_0 ==&gt; N_032
+  click B_030_0 &quot;entries/031.html&quot; &quot;Avaa 031&quot;
+  B_030_1[&quot;B: Täysin eri konstruktio: rakenna suoraan 4-pallon monist...&quot;]:::unexplored
+  N_030 --&gt; B_030_1
+  B_030_2[&quot;C: Hyväksy pseudomonisto sellaisenaan&quot;]:::unexplored
+  N_030 --&gt; B_030_2
+  N_032[&quot;032: Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)&quot;]:::decision
+  click N_032 &quot;entries/032.html&quot; &quot;Avaa 032.md&quot;
+  B_032_0[&quot;Q7b28: Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b...&quot;]:::unexplored
+  N_032 --&gt; B_032_0
+  B_032_1[&quot;Q7b29: Ovatko kaikkien 8 kärjen linkit aidosti S³?&quot;]:::unexplored
+  N_032 --&gt; B_032_1
+  B_032_2[&quot;Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 0... → 033&quot;]:::chosen
+  N_032 --&gt; B_032_2
+  B_032_2 ==&gt; N_040
+  click B_032_2 &quot;entries/033.html&quot; &quot;Avaa 033&quot;
+  B_032_3[&quot;Q7b31: Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatio...&quot;]:::unexplored
+  N_032 --&gt; B_032_3
+  N_040[&quot;040: Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83&quot;]:::decision
+  click N_040 &quot;entries/040-(039-konsolituloste_01-analyysi).html&quot; &quot;Avaa 040-(039-konsolituloste_01-analyysi).md&quot;
+  B_040_0[&quot;Q7b30⁸″: Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaar...&quot;]:::unexplored
+  N_040 --&gt; B_040_0
+  B_040_1[&quot;Q7b30⁸‴: S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.opti...&quot;]:::unexplored
+  N_040 --&gt; B_040_1
+  B_040_2[&quot;Q7b30⁸⁗: (a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista ... → 041&quot;]:::chosen
+  N_040 --&gt; B_040_2
+  B_040_2 ==&gt; N_042
+  click B_040_2 &quot;entries/041-konsolituloste_01.html&quot; &quot;Avaa 041-konsolituloste_01&quot;
+  B_040_3[&quot;Q7b30⁸⁵: Kontinuontirajan skaalaus ℓ_e → 0&quot;]:::unexplored
+  N_040 --&gt; B_040_3
+  N_042[&quot;042: Colab-ajo 2: (a_j, b_j)-invarianssi 88/88&quot;]:::decision
+  click N_042 &quot;entries/042-(041-konsolituloste_01-analyysi).html&quot; &quot;Avaa 042-(041-konsolituloste_01-analyysi).md&quot;
+  B_042_0[&quot;φ-perturbaatiot: Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti) → 043&quot;]:::chosen
+  N_042 --&gt; B_042_0
+  B_042_0 ==&gt; N_043
+  click B_042_0 &quot;entries/043-(042-konsolituloste_01-analyysi).html&quot; &quot;Avaa 043-(042-konsolituloste_01-analyysi)&quot;
+  N_043[&quot;043: Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota&quot;]:::decision
+  click N_043 &quot;entries/043-(042-konsolituloste_01-analyysi).html&quot; &quot;Avaa 043-(042-konsolituloste_01-analyysi).md&quot;
+  B_043_0[&quot;A: Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ ...&quot;]:::unexplored
+  N_043 --&gt; B_043_0
+  B_043_1[&quot;B: Skannaa φ₁ ∈ (-1, +1) flatness-lokuksen rajan ja faasis...&quot;]:::unexplored
+  N_043 --&gt; B_043_1
+  </pre>
 </div>
 
 <h2>Avoimet paluupisteet (21 tutkimatonta haaraa)</h2>
@@ -162,9 +163,15 @@ flowchart TD
 <tr><td><a href="entries/043-(042-konsolituloste_01-analyysi).html"><code>043</code></a></td><td><strong>B</strong></td><td>Skannaa φ₁ ∈ [-1, +1] flatness-lokuksen rajan ja faasisiirtymien löytämiseksi</td><td><a href="memory/clean/043-(042-konsolituloste_01-analyysi).md">raw .md</a></td></tr></tbody>
 </table>
 
-<script src="[https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js](https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js)"></script>
-<script>
-  mermaid.initialize({ startOnLoad: true, theme: 'dark', securityLevel: 'loose' });
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
+  try {
+    await mermaid.run({ querySelector: '.mermaid' });
+  } catch (err) {
+    document.getElementById('mermaid-error').textContent = 'Mermaid-virhe: ' + err.message;
+    console.error(err);
+  }
 </script>
 </main>
   <script>hljs.highlightAll();</script>

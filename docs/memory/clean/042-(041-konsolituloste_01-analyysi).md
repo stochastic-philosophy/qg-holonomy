@@ -1,7 +1,7 @@
 # 042-(041-konsolituloste_01-analyysi) — Analyysi 2: (a_j, b_j)-invarianssi 88/88 + φ-koodi
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_02_ab_coordinate_sensitivity.ipynb
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_03_phi_angle_perturbations.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_002_ab_coordinate_sensitivity.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb
 
 ## Content
 Lauri Arvilommi:

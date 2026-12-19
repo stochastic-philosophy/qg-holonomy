@@ -1,6 +1,6 @@
 # 041-konsolituloste_01 — Konsolituloste 2: (a_j, b_j)-herkkyystesti (88 ajoa)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_02_ab_coordinate_sensitivity.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_002_ab_coordinate_sensitivity.ipynb
 
 ## Content
 ================================================================================

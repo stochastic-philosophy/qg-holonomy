@@ -1,0 +1,279 @@
+{
+  "project": "qg-holonomy",
+  "range": "009-043",
+  "statuses": {
+    "chosen": "Valittu ja edistetty haara",
+    "unexplored": "Tutkimaton haara (avoin paluupiste)",
+    "dead_end": "Testattu haara, joka johti rakenteelliseen esteeseen",
+    "superseded": "Myöhemmän Colab-ajon kumoama tai korjaama haara"
+  },
+  "nodes": [
+    {
+      "id": "009",
+      "file": "009-tone-setting.md",
+      "title": "Tutkimusohjelma (6 suuntaa)",
+      "branches": [
+        {
+          "option": "1",
+          "label": "Relationaalinen metriikka ja geometrinen vaihe (QRF)",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "2",
+          "label": "Epälineaarisuus relationaalisena koostumuksena",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "3",
+          "label": "Kvanttikello metriikan lähteenä (Page–Wootters + Zych–Brukner)",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "4",
+          "label": "Constraint ja osasysteemien aika",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "5",
+          "label": "Vaiheiden yhteensopivuus ja holonomia → kaarevuus",
+          "status": "chosen",
+          "target": "010"
+        },
+        {
+          "option": "6",
+          "label": "Kubitti ja Minkowskin kartio → signatuuriongelma",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "016",
+      "file": "016.md",
+      "title": "Q4f: Projisoidun holonomian epäunitäärisyys",
+      "branches": [
+        {
+          "option": "proj",
+          "label": "Naivi projektio P U_loop P (ei ei-triviaalia τ:ta)",
+          "status": "dead_end",
+          "target": "016",
+          "note": "Ainoa unitaarinen ratkaisu τ = nπ on triviaali globaali faasi"
+        },
+        {
+          "option": "C",
+          "label": "Dressattu holonomia (polaarihajotelma) → LQG-analogia",
+          "status": "chosen",
+          "target": "017",
+          "note": "Paljasti paikallisen gauge-symmetrian tarpeen → Z₂ (018) → ISO(2,1) (019)"
+        }
+      ]
+    },
+    {
+      "id": "019",
+      "file": "019.md",
+      "title": "2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio",
+      "branches": [
+        {
+          "option": "Q7a",
+          "label": "Miten δ_v kvantittuu 2+1D:ssä (Turaev–Viro / quantum groups)?",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b",
+          "label": "Siirtymä 3+1D:hen (4-simplikaatio, Ashtekar, EPRL)",
+          "status": "chosen",
+          "target": "020"
+        },
+        {
+          "option": "Q7c",
+          "label": "Silta ISO(2,1)-holonomian ja kubittimallin korrelaatioetäisyyden välillä",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "022",
+      "file": "022.md",
+      "title": "EPRL-amplitudin asymptotiikka (S = γ Σ j δ)",
+      "branches": [
+        {
+          "option": "A (Q7b3′)",
+          "label": "Prefaktorin N_σ ja Hessian determinantin lasku säännölliselle 4-simplikaatiolle",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "B (Q7b4′/Q7b5′)",
+          "label": "Itse-duaali raja γ → i (tuleeko δ_t:stä eksakti?)",
+          "status": "dead_end",
+          "target": "023",
+          "note": "Rikkoo unitaarisuuden: eksponentiaalinen kasvu e^(±S_0), ei Regge-vaihetta"
+        },
+        {
+          "option": "Q7b10",
+          "label": "Onko δ_t operaattori kinemaattisesti vs. fysikaalisesti?",
+          "status": "chosen",
+          "target": "024"
+        }
+      ]
+    },
+    {
+      "id": "028",
+      "file": "028.md",
+      "title": "(4,0)-kirja: ensimmäinen eksakti 4D flat-kolmio",
+      "branches": [
+        {
+          "option": "A (Q7b24)",
+          "label": "Sekatapauksen (2,3)-kirja (2 × π/2 + 3 × π/3 = 2π)",
+          "status": "chosen",
+          "target": "029"
+        },
+        {
+          "option": "B (Q7b25)",
+          "label": "Kaksi flat-kolmiota: kahden 4-simplikaation kirjan liimaaminen yhteen",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b26",
+          "label": "Täysin flat 4D-triangulaatio (Brewin–Gentle)",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b27",
+          "label": "Flat EPRL -raja (kaikki δ_t = 0)",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "030",
+      "file": "030.md",
+      "title": "Q7b24: Naivi paikallinen korjaus degeneroituu 2-tasossa",
+      "branches": [
+        {
+          "option": "A",
+          "label": "P_j:t 3D:ssä: (a_j, b_j)-siirto purkaa degeneraation → 9 korjausta",
+          "status": "chosen",
+          "target": "031"
+        },
+        {
+          "option": "B",
+          "label": "Täysin eri konstruktio: rakenna suoraan 4-pallon monistotriangulaatio",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "C",
+          "label": "Hyväksy pseudomonisto sellaisenaan",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "032",
+      "file": "032.md",
+      "title": "Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)",
+      "branches": [
+        {
+          "option": "Q7b28",
+          "label": "Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b_2, b_3)?",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b29",
+          "label": "Ovatko kaikkien 8 kärjen linkit aidosti S³?",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b30",
+          "label": "Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038–040)",
+          "status": "chosen",
+          "target": "033",
+          "note": "Käsinlasku (033–036) kumottiin Colab-ajolla (039–040): 8/40 flat, ei 3/40"
+        },
+        {
+          "option": "Q7b31",
+          "label": "Onko pienempi suljettu konfiguraatio (< 14 simplikaatiota) mahdollinen?",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "040",
+      "file": "040-(039-konsolituloste_01-analyysi).md",
+      "title": "Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83",
+      "branches": [
+        {
+          "option": "Q7b30⁸″",
+          "label": "Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaarisuudelle",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b30⁸‴",
+          "label": "S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.optimize)",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "Q7b30⁸⁗",
+          "label": "(a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista vai sattumaa?",
+          "status": "chosen",
+          "target": "041",
+          "note": "88/88 ajoa (041–042): täydellinen (a_j, b_j)-invarianssi"
+        },
+        {
+          "option": "Q7b30⁸⁵",
+          "label": "Kontinuontirajan skaalaus ℓ_e → 0",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    },
+    {
+      "id": "042",
+      "file": "042-(041-konsolituloste_01-analyysi).md",
+      "title": "Colab-ajo 2: (a_j, b_j)-invarianssi 88/88",
+      "branches": [
+        {
+          "option": "φ-perturbaatiot",
+          "label": "Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti)",
+          "status": "chosen",
+          "target": "043"
+        }
+      ]
+    },
+    {
+      "id": "043",
+      "file": "043-(042-konsolituloste_01-analyysi).md",
+      "title": "Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota",
+      "branches": [
+        {
+          "option": "A",
+          "label": "Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ + 0.5",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "B",
+          "label": "Skannaa φ₁ ∈ [-1, +1] flatness-lokuksen rajan ja faasisiirtymien löytämiseksi",
+          "status": "unexplored",
+          "target": null
+        }
+      ]
+    }
+  ]
+}

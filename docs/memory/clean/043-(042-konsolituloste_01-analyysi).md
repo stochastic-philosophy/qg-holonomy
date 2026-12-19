@@ -1,6 +1,6 @@
 # 043-(042-konsolituloste_01-analyysi) — Analyysi 3: Topologinen flatness ja 2 uutta flat-kolmiota
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_03_phi_angle_perturbations.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb
 
 ## Content
 Lauri Arvilommi:

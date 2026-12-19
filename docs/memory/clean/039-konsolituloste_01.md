@@ -1,6 +1,6 @@
 # 039-konsolituloste_01 — Konsolituloste 1: 40 kolmion δ_T-spektri ja S_Regge
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_01_regge_action_full_spectrum.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_001_regge_action_full_spectrum.ipynb
 
 ## Content
 Distinct triangles: 40

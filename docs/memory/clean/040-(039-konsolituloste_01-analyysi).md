@@ -1,6 +1,6 @@
 # 040-(039-konsolituloste_01-analyysi) — Analyysi 1: 8/40 flat-kolmiota ja S_Regge = 3214.83
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_01_regge_action_full_spectrum.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_001_regge_action_full_spectrum.ipynb
 
 ## Content
 Lauri Arvilommi:

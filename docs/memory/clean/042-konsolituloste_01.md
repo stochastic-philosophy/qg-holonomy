@@ -1,6 +1,6 @@
 # 042-konsolituloste_01 — Konsolituloste 3: φ-perturbaatiotesti (72 ajoa)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_03_phi_angle_perturbations.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb
 
 ## Content
 BASE flats: 8

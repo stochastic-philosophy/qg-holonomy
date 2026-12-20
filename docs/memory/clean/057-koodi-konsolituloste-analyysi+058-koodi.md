@@ -5,7 +5,6 @@ Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/noteboo
 Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_016_(M)_21D_solution_characterization_+_broad_multi-start.ipynb
 
 ## Prompt
-Lauiri Arvilommi:
 [057-koodi-konsolituloste.md]
 Liitteennä konsolituloste.
 

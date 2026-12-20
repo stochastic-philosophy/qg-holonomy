@@ -276,7 +276,7 @@ print(&quot;=&quot; * 78)
 </ul>
 <p><strong>Erityinen kiinnostuksen kohde:</strong> jos jokin r-arvo antaa <strong>symmetrisen ei-degeneraatin</strong> 15D-minimin, se on vahva kandidaatti "diskreetiksi pyöreäksi S⁴:ksi" — ja voimme verifioida sen analyyttisesti (esim. onko dihedral-kulma θ = 2π/n jollekin kokonaisluvulle n, tai onko <code>2Λ V_4</code> tasan jokin kaunis murto-osa <code>S_Regge</code>:sta).</p>
 <p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. tarkempi Λ:n viritys kriittisen r:n ympärillä, tai symmetrisen pisteen analyyttinen karakterisointi).</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (30.5 kt)</summary><div class="thinking-body">The user wants a Lambda (cosmological constant) code. I need to compute 4-volumes of 4-simplices in 4D (5 vertices each, so 5x5 Gram matrix with one vertex as origin → 4x4 determinant).
+<details class="thinking"><summary>Deepseek-ajattelu (32.5 kt)</summary><div class="thinking-body">The user wants a Lambda (cosmological constant) code. I need to compute 4-volumes of 4-simplices in 4D (5 vertices each, so 5x5 Gram matrix with one vertex as origin → 4x4 determinant).
 
 Let me think about the geometry carefully:
 
@@ -449,75 +449,219 @@ Let me write clean code:
 python
 # =============================================================
 # (E) Lambda-Extended Regge action — Lambda * V_4 term
-# ============================================================= import numpy as np from itertools import combinations from scipy.optimize import minimize
+# =============================================================
+import numpy as np
+from itertools import combinations
+from scipy.optimize import minimize
 
-# ---------- setup ---------- a_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) b_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
+# ---------- setup ----------
+a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-def make_vertices(a, b, phi): V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-&#x27;B&#x27;: np.array([0.,1.,0.,0.])} for i in range(5):
-V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])]) return V
+def make_vertices(a, b, phi):
+    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+    return V
 
-def dihedral_angle(v0, v1, v2, u1, u2): e1 = v1 - v0; n1 = np.linalg.norm(e1) if n1 &lt; 1e-14: return None b1 = e1 / n1 e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1 n2 = np.linalg.norm(e2p) if n2 &lt; 1e-14: return None b2 = e2p / n2 def proj(v): w = v - v0 w -= np.dot(w, b1) * b1 w -= np.dot(w, b2) * b2 return w pu1, pu2 = proj(u1), proj(u2) n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2) if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
 
-def delta_for_triangle(V, tri): tri_set = set(tri); thetas = [] for sigma in simplices: if tri_set.issubset(set(sigma)): extras = [v for v in sigma if v not in tri_set] v0, v1, v2 = [V[v] for v in tri] u1, u2 = [V[v] for v in extras] th = dihedral_angle(v0, v1, v2, u1, u2) if th is not None: thetas.append(th) return None if not thetas else 2*np.pi - sum(thetas)
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
 
-def triangle_area(V, tri): p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]] v1 = p2 - p1; v2 = p3 - p1 G = np.array([[np.dot(v1,v1), np.dot(v1,v2)], [np.dot(v2,v1), np.dot(v2,v2)]]) return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
 
 def simplex_4volume(V, sigma):
-# V_4 = (1/24) * sqrt(det(G)) where G is 4x4 Gram from one vertex v0 = V[sigma[0]] edges = [V[v] - v0 for v in sigma[1:]] M = np.column_stack(edges) # 4x4 matrix det = np.linalg.det(M) return abs(det) / 24.0
+    # V_4 = (1/24) * sqrt(det(G)) where G is 4x4 Gram from one vertex
+    v0 = V[sigma[0]]
+    edges = [V[v] - v0 for v in sigma[1:]]
+    M = np.column_stack(edges)  # 4x4 matrix
+    det = np.linalg.det(M)
+    return abs(det) / 24.0
 
-def total_4volume(V): return sum(simplex_4volume(V, s) for s in simplices)
+def total_4volume(V):
+    return sum(simplex_4volume(V, s) for s in simplices)
 
-def S_regge_and_vol(a, b, phi, Lambda=0.0): V = make_vertices(a, b, phi)
-S_regge = 0.0 flat_count = 0 for tri in triangles: delta = delta_for_triangle(V, tri) if delta is None: continue area = triangle_area(V, tri)
-S_regge += delta * area if abs(delta) &lt; 1e-6: flat_count += 1
-V4_total = total_4volume(V)
-S_total = S_regge - 2 * Lambda * V4_total return S_regge, S_total, V4_total, flat_count
+def S_regge_and_vol(a, b, phi, Lambda=0.0):
+    V = make_vertices(a, b, phi)
+    S_regge = 0.0
+    flat_count = 0
+    for tri in triangles:
+        delta = delta_for_triangle(V, tri)
+        if delta is None: continue
+        area = triangle_area(V, tri)
+        S_regge += delta * area
+        if abs(delta) &lt; 1e-6: flat_count += 1
+    V4_total = total_4volume(V)
+    S_total = S_regge - 2 * Lambda * V4_total
+    return S_regge, S_total, V4_total, flat_count
 
-def S_Lambda(params, Lambda): phi = params[:5]; a = params[5:10]; b = params[10:15] try: _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda) if np.isnan(S) or np.isinf(S): return 1e10 return S except: return 1e10
+def S_Lambda(params, Lambda):
+    phi = params[:5]; a = params[5:10]; b = params[10:15]
+    try:
+        _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda)
+        if np.isnan(S) or np.isinf(S): return 1e10
+        return S
+    except:
+        return 1e10
 
-def S_Lambda_phi(phi, Lambda, a, b): try: _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda) if np.isnan(S) or np.isinf(S): return 1e10 return S except: return 1e10
+def S_Lambda_phi(phi, Lambda, a, b):
+    try:
+        _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda)
+        if np.isnan(S) or np.isinf(S): return 1e10
+        return S
+    except:
+        return 1e10
 
 def degeneracy_check(a, b, phi):
-&quot;&quot;&quot;Return dict with degeneracy diagnostics&quot;&quot;&quot; V = make_vertices(a, b, phi) vols = np.array([simplex_4volume(V, s) for s in simplices])
-# min pairwise vertex distance vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]] min_dist = np.inf for i in range(len(vlist)): for j in range(i+1, len(vlist)): d = np.linalg.norm(vlist[i] - vlist[j]) if d &lt; min_dist: min_dist = d return {
-&#x27;min_4vol&#x27;: float(vols.min()),
-&#x27;max_4vol&#x27;: float(vols.max()),
-&#x27;n_zero_4vol&#x27;: int(np.sum(vols &lt; 1e-6)),
-&#x27;min_vertex_dist&#x27;: float(min_dist), }
+    &quot;&quot;&quot;Return dict with degeneracy diagnostics&quot;&quot;&quot;
+    V = make_vertices(a, b, phi)
+    vols = np.array([simplex_4volume(V, s) for s in simplices])
+    # min pairwise vertex distance
+    vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]]
+    min_dist = np.inf
+    for i in range(len(vlist)):
+        for j in range(i+1, len(vlist)):
+            d = np.linalg.norm(vlist[i] - vlist[j])
+            if d &lt; min_dist: min_dist = d
+    return {
+        &#x27;min_4vol&#x27;: float(vols.min()),
+        &#x27;max_4vol&#x27;: float(vols.max()),
+        &#x27;n_zero_4vol&#x27;: int(np.sum(vols &lt; 1e-6)),
+        &#x27;min_vertex_dist&#x27;: float(min_dist),
+    }
 Now the main part:
 
-python print(&quot;=&quot; * 78) print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;) print(&quot;=&quot; * 78)
+python
+print(&quot;=&quot; * 78)
+print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;)
+print(&quot;=&quot; * 78)
 
 # ---------- baseline ----------
-Sr0, S0, V40, fc0 = S_regge_and_vol(a_base, b_base, phi_base, Lambda=0.0) print(f&quot;\n[1] Baseline:&quot;) print(f&quot; S_Regge (Lambda=0) = {Sr0:.6f}&quot;) print(f&quot; V_4_total = {V40:.6e}&quot;) print(f&quot; flat triangles = {fc0}/40&quot;) print(f&quot; natural Lambda_scale = S_Regge / (2 V_4) = {Sr0/(2*V40):.6e}&quot;)
+Sr0, S0, V40, fc0 = S_regge_and_vol(a_base, b_base, phi_base, Lambda=0.0)
+print(f&quot;\n[1] Baseline:&quot;)
+print(f&quot;    S_Regge (Lambda=0) = {Sr0:.6f}&quot;)
+print(f&quot;    V_4_total          = {V40:.6e}&quot;)
+print(f&quot;    flat triangles     = {fc0}/40&quot;)
+print(f&quot;    natural Lambda_scale = S_Regge / (2 V_4) = {Sr0/(2*V40):.6e}&quot;)
 Then try Lambda values:
 
 python
-# Choose Lambda values to span S_Lambda term from 10% to 10x of S_Regge lam_scale = Sr0 / (2 * V40)
-Lambda_values = [ 0.0, lam_scale * 0.01, lam_scale * 0.1, lam_scale * 0.3, lam_scale * 1.0, lam_scale * 3.0, lam_scale * 10.0, lam_scale * 30.0, -lam_scale * 0.1, -lam_scale * 1.0, ]
+# Choose Lambda values to span S_Lambda term from 10% to 10x of S_Regge
+lam_scale = Sr0 / (2 * V40)
+Lambda_values = [
+    0.0,
+    lam_scale * 0.01,
+    lam_scale * 0.1,
+    lam_scale * 0.3,
+    lam_scale * 1.0,
+    lam_scale * 3.0,
+    lam_scale * 10.0,
+    lam_scale * 30.0,
+    -lam_scale * 0.1,
+    -lam_scale * 1.0,
+]
 For each, do 5D φ optimization with a, b fixed:
 
-python print(&quot;\n[2] 5D phi-optimization for various Lambda (a, b fixed)&quot;) print(f&quot;\n{&#x27;Lambda&#x27;:&gt;14s} {&#x27;2Lam*V4/Sr&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;flat&#x27;:&gt;6s} {&#x27;min4V&#x27;:&gt;12s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
+python
+print(&quot;\n[2] 5D phi-optimization for various Lambda (a, b fixed)&quot;)
+print(f&quot;\n{&#x27;Lambda&#x27;:&gt;14s} {&#x27;2Lam*V4/Sr&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;flat&#x27;:&gt;6s} {&#x27;min4V&#x27;:&gt;12s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 
-results_5d = [] for Lam in Lambda_values: res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base), method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000}) phi_opt = res.x
-Sr, St, V4t, fc = S_regge_and_vol(a_base, b_base, phi_opt, Lam) deg = degeneracy_check(a_base, b_base, phi_opt) ratio = 2 * Lam * V4t / Sr if Sr != 0 else 0 print(f&quot;{Lam:14.4e} {ratio:12.4f} {Sr:12.4f} {St:12.4f} {fc:6d} {deg[&#x27;min_4vol&#x27;]:12.3e} {deg[&#x27;min_vertex_dist&#x27;]:10.3e}&quot;) results_5d.append({&#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt, &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc, **deg})
+results_5d = []
+for Lam in Lambda_values:
+    res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base),
+                   method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000})
+    phi_opt = res.x
+    Sr, St, V4t, fc = S_regge_and_vol(a_base, b_base, phi_opt, Lam)
+    deg = degeneracy_check(a_base, b_base, phi_opt)
+    ratio = 2 * Lam * V4t / Sr if Sr != 0 else 0
+    print(f&quot;{Lam:14.4e} {ratio:12.4f} {Sr:12.4f} {St:12.4f} {fc:6d} {deg[&#x27;min_4vol&#x27;]:12.3e} {deg[&#x27;min_vertex_dist&#x27;]:10.3e}&quot;)
+    results_5d.append({&#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt, &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc, **deg})
 Hmm, the ratio column might be confusing. Let me simplify.
 
 Then pick the best Lambda (non-degenerate) and do 15D optimization:
 
-python print(&quot;\n[3] 15D full optimization for Lambda values that gave non-degenerate 5D minima&quot;)
-# Non-degenerate: min_4vol &gt; 1e-3 * baseline min_4vol _, _, _, _ = S_regge_and_vol(a_base, b_base, phi_base, 0.0)
-V_baseline = make_vertices(a_base, b_base, phi_base) base_min_4v = min(simplex_4volume(V_baseline, s) for s in simplices) print(f&quot; baseline min 4-volume = {base_min_4v:.6e}&quot;)
+python
+print(&quot;\n[3] 15D full optimization for Lambda values that gave non-degenerate 5D minima&quot;)
+# Non-degenerate: min_4vol &gt; 1e-3 * baseline min_4vol
+_, _, _, _ = S_regge_and_vol(a_base, b_base, phi_base, 0.0)
+V_baseline = make_vertices(a_base, b_base, phi_base) base_min_4v = min(simplex_4volume(V_baseline, s) for s in simplices)
+print(f&quot;    baseline min 4-volume = {base_min_4v:.6e}&quot;)
 
-# Pick Lambda that gives best (lowest S) non-degenerate 5D min good = [r for r in results_5d if r[&#x27;min_4vol&#x27;] &gt; 0.1 * base_min_4v and r[&#x27;Lambda&#x27;] &gt; 0] if good: good_sorted = sorted(good, key=lambda r: r[&#x27;S_total&#x27;]) best_5d = good_sorted[0] best_Lam = best_5d[&#x27;Lambda&#x27;] print(f&quot;\n best non-degenerate Lambda: {best_Lam:.6e}&quot;) print(f&quot; 5D S_Lambda min: {best_5d[&#x27;S_total&#x27;]:.4f}, flat={best_5d[&#x27;flat&#x27;]}&quot;)
+# Pick Lambda that gives best (lowest S) non-degenerate 5D min
+good = [r for r in results_5d if r[&#x27;min_4vol&#x27;] &gt; 0.1 * base_min_4v and r[&#x27;Lambda&#x27;] &gt; 0]
+if good:
+    good_sorted = sorted(good, key=lambda r: r[&#x27;S_total&#x27;])
+    best_5d = good_sorted[0]
+    best_Lam = best_5d[&#x27;Lambda&#x27;]
+    print(f&quot;\n    best non-degenerate Lambda: {best_Lam:.6e}&quot;)
+    print(f&quot;    5D S_Lambda min: {best_5d[&#x27;S_total&#x27;]:.4f}, flat={best_5d[&#x27;flat&#x27;]}&quot;)
 
-p0 = np.concatenate([phi_base, a_base, b_base]) res_15 = minimize(S_Lambda, p0, args=(best_Lam,), method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000}) phi_opt = res_15.x[:5]; a_opt = res_15.x[5:10]; b_opt = res_15.x[10:15]
-Sr, St, V4t, fc = S_regge_and_vol(a_opt, b_opt, phi_opt, best_Lam) deg = degeneracy_check(a_opt, b_opt, phi_opt) print(f&quot;\n 15D S_Lambda min: {St:.4f}&quot;) print(f&quot; S_regge = {Sr:.4f}, V_4 = {V4t:.4e}&quot;) print(f&quot; flat = {fc}/40&quot;) print(f&quot; phi_opt = {np.array2string(phi_opt, precision=4)}&quot;) print(f&quot; a_opt = {np.array2string(a_opt, precision=4)}&quot;) print(f&quot; b_opt = {np.array2string(b_opt, precision=4)}&quot;) print(f&quot; min 4-vol = {deg[&#x27;min_4vol&#x27;]:.4e}&quot;) print(f&quot; min vertex dist = {deg[&#x27;min_vertex_dist&#x27;]:.4e}&quot;)
-# Check for equal phi values if np.std(phi_opt) &lt; 0.01: print(f&quot; phi_opt all equal: mean = {np.mean(phi_opt):.4f}&quot;)
-# compare with special angles mean_phi = np.mean(phi_opt) for name, val in [(&#x27;pi+arccos(1/4)&#x27;, np.pi + np.arccos(0.25)), (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi), (&#x27;3pi/2&#x27;, 1.5*np.pi)]: if abs(mean_phi - val) &lt; 0.1: print(f&quot; -&gt; close to {name} = {val:.4f}&quot;) else: print(&quot;\n No non-degenerate Lambda found in 5D scan&quot;)
+    p0 = np.concatenate([phi_base, a_base, b_base])
+    res_15 = minimize(S_Lambda, p0, args=(best_Lam,), method=&#x27;Powell&#x27;,
+                       options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000})
+    phi_opt = res_15.x[:5]; a_opt = res_15.x[5:10]; b_opt = res_15.x[10:15]
+    Sr, St, V4t, fc = S_regge_and_vol(a_opt, b_opt, phi_opt, best_Lam)
+    deg = degeneracy_check(a_opt, b_opt, phi_opt)
+    print(f&quot;\n    15D S_Lambda min: {St:.4f}&quot;)
+    print(f&quot;      S_regge = {Sr:.4f}, V_4 = {V4t:.4e}&quot;)
+    print(f&quot;      flat = {fc}/40&quot;)
+    print(f&quot;      phi_opt = {np.array2string(phi_opt, precision=4)}&quot;)
+    print(f&quot;      a_opt   = {np.array2string(a_opt, precision=4)}&quot;)
+    print(f&quot;      b_opt   = {np.array2string(b_opt, precision=4)}&quot;)
+    print(f&quot;      min 4-vol = {deg[&#x27;min_4vol&#x27;]:.4e}&quot;)
+    print(f&quot;      min vertex dist = {deg[&#x27;min_vertex_dist&#x27;]:.4e}&quot;)
+    # Check for equal phi values
+    if np.std(phi_opt) &lt; 0.01:
+        print(f&quot;      phi_opt all equal: mean = {np.mean(phi_opt):.4f}&quot;)
+        # compare with special angles
+        mean_phi = np.mean(phi_opt)
+        for name, val in [(&#x27;pi+arccos(1/4)&#x27;, np.pi + np.arccos(0.25)),
+                          (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi), (&#x27;3pi/2&#x27;, 1.5*np.pi)]:
+            if abs(mean_phi - val) &lt; 0.1:
+                print(f&quot;        -&gt; close to {name} = {val:.4f}&quot;)
+else:
+    print(&quot;\n    No non-degenerate Lambda found in 5D scan&quot;)
 Hmm, one issue. The S_Lambda function is not directly compatible with scipy.optimize.minimize when we pass args. Let me fix:
 
 Actually, minimize(S_Lambda, p0, args=(best_Lam,), ...) should work since minimize passes *args to the function. Let me confirm... yes, args parameter unpacks to the function.
@@ -646,73 +790,207 @@ python
 # =============================================================
 # (E) LAMBDA-EXTENDED REGGE ACTION
 # Adding cosmological constant: S_Lambda = S_Regge - 2 Lambda * V_4
-# ============================================================= import numpy as np from itertools import combinations from scipy.optimize import minimize
+# =============================================================
+import numpy as np
+from itertools import combinations
+from scipy.optimize import minimize
 
-# ---------- setup ---------- a_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) b_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
+# ---------- setup ----------
+a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-def make_vertices(a, b, phi): V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-&#x27;B&#x27;: np.array([0.,1.,0.,0.])} for i in range(5):
-V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])]) return V
+def make_vertices(a, b, phi):
+    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+    return V
 
-def dihedral_angle(v0, v1, v2, u1, u2): e1 = v1 - v0; n1 = np.linalg.norm(e1) if n1 &lt; 1e-14: return None b1 = e1 / n1 e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1 n2 = np.linalg.norm(e2p) if n2 &lt; 1e-14: return None b2 = e2p / n2 def proj(v): w = v - v0 w -= np.dot(w, b1) * b1 w -= np.dot(w, b2) * b2 return w pu1, pu2 = proj(u1), proj(u2) n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2) if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
 
-def delta_for_triangle(V, tri): tri_set = set(tri); thetas = [] for sigma in simplices: if tri_set.issubset(set(sigma)): extras = [v for v in sigma if v not in tri_set] v0, v1, v2 = [V[v] for v in tri] u1, u2 = [V[v] for v in extras] th = dihedral_angle(v0, v1, v2, u1, u2) if th is not None: thetas.append(th) return None if not thetas else 2*np.pi - sum(thetas)
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
 
-def triangle_area(V, tri): p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]] v1 = p2 - p1; v2 = p3 - p1 G = np.array([[np.dot(v1,v1), np.dot(v1,v2)], [np.dot(v2,v1), np.dot(v2,v2)]]) return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
 
-def simplex_4volume(V, sigma): v0 = V[sigma[0]] edges = np.column_stack([V[v] - v0 for v in sigma[1:]]) return abs(np.linalg.det(edges)) / 24.0
+def simplex_4volume(V, sigma):
+    v0 = V[sigma[0]]
+    edges = np.column_stack([V[v] - v0 for v in sigma[1:]])
+    return abs(np.linalg.det(edges)) / 24.0
 
-def simplex_4volumes(V): return np.array([simplex_4volume(V, s) for s in simplices])
+def simplex_4volumes(V):
+    return np.array([simplex_4volume(V, s) for s in simplices])
 
-def S_regge_vol_flat(a, b, phi): V = make_vertices(a, b, phi)
-S_regge = 0.0; flat_count = 0 for tri in triangles: delta = delta_for_triangle(V, tri) if delta is None: continue area = triangle_area(V, tri)
-S_regge += delta * area if abs(delta) &lt; 1e-6: flat_count += 1
-V4s = simplex_4volumes(V) return S_regge, V4s, flat_count
+def S_regge_vol_flat(a, b, phi):
+    V = make_vertices(a, b, phi)
+    S_regge = 0.0; flat_count = 0
+    for tri in triangles:
+        delta = delta_for_triangle(V, tri)
+        if delta is None: continue
+        area = triangle_area(V, tri)
+        S_regge += delta * area
+        if abs(delta) &lt; 1e-6: flat_count += 1
+    V4s = simplex_4volumes(V)
+    return S_regge, V4s, flat_count
 
-def S_Lambda_total(params, Lambda): phi = params[:5]; a = params[5:10]; b = params[10:15] try:
-Sr, V4s, _ = S_regge_vol_flat(a, b, phi) S = Sr - 2 * Lambda * V4s.sum() return S if np.isfinite(S) else 1e10 except: return 1e10
+def S_Lambda_total(params, Lambda):
+    phi = params[:5]; a = params[5:10]; b = params[10:15]
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2 * Lambda * V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
 
-def S_Lambda_phi(phi, Lambda, a, b): try:
-Sr, V4s, _ = S_regge_vol_flat(a, b, phi) S = Sr - 2 * Lambda * V4s.sum() return S if np.isfinite(S) else 1e10 except: return 1e10
+def S_Lambda_phi(phi, Lambda, a, b):
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2 * Lambda * V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
 
-def diagnostics(a, b, phi): V = make_vertices(a, b, phi)
-V4s = simplex_4volumes(V) vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]] md = min(np.linalg.norm(vlist[i]-vlist[j]) for i in range(8) for j in range(i+1,8)) return V4s, md
+def diagnostics(a, b, phi):
+    V = make_vertices(a, b, phi)
+    V4s = simplex_4volumes(V)
+    vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]]
+    md = min(np.linalg.norm(vlist[i]-vlist[j]) for i in range(8) for j in range(i+1,8))
+    return V4s, md
 
-# ============================================================= print(&quot;=&quot; * 78) print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;) print(&quot;=&quot; * 78)
+# =============================================================
+print(&quot;=&quot; * 78)
+print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;)
+print(&quot;=&quot; * 78)
 
 Sr0, V4s0, fc0 = S_regge_vol_flat(a_base, b_base, phi_base)
-V4tot0 = V4s0.sum() print(f&quot;\n[1] Baseline:&quot;) print(f&quot; S_Regge = {Sr0:.6f}&quot;) print(f&quot; V_4_total = {V4tot0:.6e}&quot;) print(f&quot; min/max V_4 per simplex = {V4s0.min():.3e} / {V4s0.max():.3e}&quot;) print(f&quot; flat triangles = {fc0}/40&quot;) lam_scale = Sr0 / (2 * V4tot0) print(f&quot; Lambda_scale = S_Regge / (2 V_4) = {lam_scale:.6e}&quot;)
+V4tot0 = V4s0.sum()
+print(f&quot;\n[1] Baseline:&quot;)
+print(f&quot;    S_Regge           = {Sr0:.6f}&quot;)
+print(f&quot;    V_4_total         = {V4tot0:.6e}&quot;)
+print(f&quot;    min/max V_4 per simplex = {V4s0.min():.3e} / {V4s0.max():.3e}&quot;)
+print(f&quot;    flat triangles    = {fc0}/40&quot;)
+lam_scale = Sr0 / (2 * V4tot0)
+print(f&quot;    Lambda_scale      = S_Regge / (2 V_4) = {lam_scale:.6e}&quot;)
 
-# ---------- 5D phi-scan for Lambda values ---------- print(f&quot;\n[2] 5D phi-optimization (a, b fixed)&quot;) print(f&quot; Lambda = r * Lambda_scale, r = relative strength&quot;) print(f&quot;\n{&#x27;r&#x27;:&gt;8s} {&#x27;Lambda&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;2LV4/Sr&#x27;:&gt;9s} {&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
+# ---------- 5D phi-scan for Lambda values ----------
+print(f&quot;\n[2] 5D phi-optimization (a, b fixed)&quot;)
+print(f&quot;    Lambda = r * Lambda_scale, r = relative strength&quot;)
+print(f&quot;\n{&#x27;r&#x27;:&gt;8s} {&#x27;Lambda&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;2LV4/Sr&#x27;:&gt;9s} {&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 
-r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0] results_5d = [] for r in r_values:
-Lam = r * lam_scale res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base), method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000}) phi_opt = res.x
-Sr, V4s, fc = S_regge_vol_flat(a_base, b_base, phi_opt)
-V4t = V4s.sum()
-St = Sr - 2*Lam*V4t
-V4s_d, md = diagnostics(a_base, b_base, phi_opt) ratio = 2*Lam*V4t/Sr if Sr != 0 else 0 print(f&quot;{r:8.3f} {Lam:12.4e} {Sr:12.4f} {St:12.4f} {ratio:9.4f} {fc:5d} {V4s_d.min():11.3e} {md:10.3e}&quot;) results_5d.append({&#x27;r&#x27;: r, &#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt.copy(),
-&#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc,
-&#x27;min_4vol&#x27;: float(V4s_d.min()), &#x27;min_dist&#x27;: md})
+r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0] results_5d = []
+for r in r_values:
+    Lam = r * lam_scale
+    res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base),
+                   method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000})
+    phi_opt = res.x
+    Sr, V4s, fc = S_regge_vol_flat(a_base, b_base, phi_opt)
+    V4t = V4s.sum()
+    St = Sr - 2*Lam*V4t
+    V4s_d, md = diagnostics(a_base, b_base, phi_opt)
+    ratio = 2*Lam*V4t/Sr if Sr != 0 else 0
+    print(f&quot;{r:8.3f} {Lam:12.4e} {Sr:12.4f} {St:12.4f} {ratio:9.4f} {fc:5d} {V4s_d.min():11.3e} {md:10.3e}&quot;)
+    results_5d.append({&#x27;r&#x27;: r, &#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt.copy(),
+                       &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc,
+                       &#x27;min_4vol&#x27;: float(V4s_d.min()), &#x27;min_dist&#x27;: md})
 
 # baseline for comparison
-V4s_base, md_base = diagnostics(a_base, b_base, phi_base) print(f&quot;\n baseline min 4-vol = {V4s_base.min():.3e}, min vertex dist = {md_base:.3e}&quot;)
+V4s_base, md_base = diagnostics(a_base, b_base, phi_base)
+print(f&quot;\n    baseline min 4-vol = {V4s_base.min():.3e}, min vertex dist = {md_base:.3e}&quot;)
 
-# ---------- 15D full optimization for selected r values ---------- print(f&quot;\n[3] 15D full optimization for promising Lambda values&quot;)
-# Pick r values that give non-degenerate 5D minima (min_4vol &gt; 0.01 * baseline min_4vol) candidates = [rr for rr in results_5d if rr[&#x27;min_4vol&#x27;] &gt; 0.01 * V4s_base.min() and rr[&#x27;Lambda&#x27;] &gt; 0] if not candidates: print(&quot; No non-degenerate candidate found; skipping 15D&quot;) else:
-# Sort by lowest S_total candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;S_total&#x27;])
-# Run 15D for the top 3 distinct r tested = [] for rr in candidates_sorted: if len(tested) &gt;= 3: break if any(abs(rr[&#x27;r&#x27;] - t) &lt; 1e-6 for t in tested): continue tested.append(rr[&#x27;r&#x27;])
+# ---------- 15D full optimization for selected r values ----------
+print(f&quot;\n[3] 15D full optimization for promising Lambda values&quot;)
+# Pick r values that give non-degenerate 5D minima (min_4vol &gt; 0.01 * baseline min_4vol)
+candidates = [rr for rr in results_5d if rr[&#x27;min_4vol&#x27;] &gt; 0.01 * V4s_base.min() and rr[&#x27;Lambda&#x27;] &gt; 0]
+if not candidates:
+    print(&quot;    No non-degenerate candidate found; skipping 15D&quot;)
+else:
+    # Sort by lowest S_total
+    candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;S_total&#x27;])
+    # Run 15D for the top 3 distinct r
+    tested = []
+    for rr in candidates_sorted:
+        if len(tested) &gt;= 3: break
+        if any(abs(rr[&#x27;r&#x27;] - t) &lt; 1e-6 for t in tested): continue
+        tested.append(rr[&#x27;r&#x27;])
 
-Lam = rr[&#x27;Lambda&#x27;] print(f&quot;\n --- r = {rr[&#x27;r&#x27;]:.3f}, Lambda = {Lam:.4e} ---&quot;) p0 = np.concatenate([phi_base, a_base, b_base]) res = minimize(S_Lambda_total, p0, args=(Lam,), method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000}) phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
-Sr, V4s, fc = S_regge_vol_flat(a_opt, b_opt, phi_opt)
-V4t = V4s.sum()
-St = Sr - 2*Lam*V4t _, md = diagnostics(a_opt, b_opt, phi_opt) print(f&quot; S_total = {St:.4f}&quot;) print(f&quot; S_regge = {Sr:.4f}&quot;) print(f&quot; V_4_tot = {V4t:.4e}&quot;) print(f&quot; 2*Lam*V4 = {2*Lam*V4t:.4f}&quot;) print(f&quot; flat = {fc}/40&quot;) print(f&quot; min 4vol = {V4s.min():.3e} (baseline {V4s_base.min():.3e})&quot;) print(f&quot; min vdist= {md:.3e}&quot;) print(f&quot; phi_opt = {np.array2string(phi_opt, precision=4)}&quot;) print(f&quot; a_opt = {np.array2string(a_opt, precision=4)}&quot;) print(f&quot; b_opt = {np.array2string(b_opt, precision=4)}&quot;)
+        Lam = rr[&#x27;Lambda&#x27;]
+        print(f&quot;\n    --- r = {rr[&#x27;r&#x27;]:.3f}, Lambda = {Lam:.4e} ---&quot;)
+        p0 = np.concatenate([phi_base, a_base, b_base])
+        res = minimize(S_Lambda_total, p0, args=(Lam,),
+                       method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000})
+        phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
+        Sr, V4s, fc = S_regge_vol_flat(a_opt, b_opt, phi_opt)
+        V4t = V4s.sum()
+        St = Sr - 2*Lam*V4t
+        _, md = diagnostics(a_opt, b_opt, phi_opt)
+        print(f&quot;      S_total  = {St:.4f}&quot;)
+        print(f&quot;      S_regge  = {Sr:.4f}&quot;)
+        print(f&quot;      V_4_tot  = {V4t:.4e}&quot;)
+        print(f&quot;      2*Lam*V4 = {2*Lam*V4t:.4f}&quot;)
+        print(f&quot;      flat     = {fc}/40&quot;)
+        print(f&quot;      min 4vol = {V4s.min():.3e} (baseline {V4s_base.min():.3e})&quot;)
+        print(f&quot;      min vdist= {md:.3e}&quot;)
+        print(f&quot;      phi_opt  = {np.array2string(phi_opt, precision=4)}&quot;)
+        print(f&quot;      a_opt    = {np.array2string(a_opt, precision=4)}&quot;)
+        print(f&quot;      b_opt    = {np.array2string(b_opt, precision=4)}&quot;)
 
-# Check equalities / degeneracies if np.std(phi_opt) &lt; 0.01: mp = float(np.mean(phi_opt)) print(f&quot; phi all equal = {mp:.4f}&quot;) for nm, vl in [(&#x27;pi+arccos(1/4)&#x27;, np.pi+np.arccos(0.25)), (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi)]: if abs(mp - vl) &lt; 0.05: print(f&quot; -&gt; close to {nm} = {vl:.4f}&quot;)
-# Check vertex coincidences for i in range(5): for j in range(i+1, 5): d_ab = np.hypot(a_opt[i]-a_opt[j], b_opt[i]-b_opt[j]) if d_ab &lt; 1.0: print(f&quot; WARNING: P{i+1}, P{j+1} a,b close: dist={d_ab:.4f}&quot;)
+        # Check equalities / degeneracies
+        if np.std(phi_opt) &lt; 0.01:
+            mp = float(np.mean(phi_opt))
+            print(f&quot;      phi all equal = {mp:.4f}&quot;)
+            for nm, vl in [(&#x27;pi+arccos(1/4)&#x27;, np.pi+np.arccos(0.25)),
+                           (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi)]:
+                if abs(mp - vl) &lt; 0.05:
+                    print(f&quot;        -&gt; close to {nm} = {vl:.4f}&quot;)
+        # Check vertex coincidences
+        for i in range(5):
+            for j in range(i+1, 5):
+                d_ab = np.hypot(a_opt[i]-a_opt[j], b_opt[i]-b_opt[j])
+                if d_ab &lt; 1.0:
+                    print(f&quot;      WARNING: P{i+1}, P{j+1} a,b close: dist={d_ab:.4f}&quot;)
 
-print(&quot;\n&quot; + &quot;=&quot; * 78) print(&quot;DONE&quot;) print(&quot;=&quot; * 78)
+print(&quot;\n&quot; + &quot;=&quot; * 78)
+print(&quot;DONE&quot;)
+print(&quot;=&quot; * 78)
 Hmm, I should double check the 5D scan. The Powell optimization might be slow for 12 values. Let me estimate: ~2000-5000 evals per λ × 12 = 24000-60000 evals total. Each eval computes 40 triangles × dihedral angles, maybe 0.1-0.5ms. So ~10-30 seconds. OK, fine.
 
 But then 15D optimization is 20000 evals × 3 = 60000 evals, each maybe 0.3ms → 18 seconds. Fine.
@@ -759,7 +1037,8 @@ I already have r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.
 
 Let me finalize. Also, the negative Λ values might cause V_4 to try to grow, pushing vertices apart. Let me add some bounds to the optimization or a warning if the optimization goes very far.
 
-Actually let me just add bounds for the 5D scan on phi (which must stay in a reasonable range): bounds_phi = [(-2np.pi, 4np.pi)]*5 # allow phi1 to range widely
+Actually let me just add bounds for the 5D scan on phi (which must stay in a reasonable range):
+bounds_phi = [(-2np.pi, 4np.pi)]*5 # allow phi1 to range widely
 
 Hmm but phi_base has values up to 5π/3 ≈ 5.24, and pi+arccos(1/4) ≈ 4.46. Let me be permissive:
 

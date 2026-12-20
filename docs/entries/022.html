@@ -152,7 +152,7 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on ei-geomet
 <p><strong>(B) \(\gamma\to i\) -raja.</strong> Tutki, mitä tapahtuu, kun \(\gamma\to i\). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j), ja saattaa olla, että \(\delta_t\):stä tulee eksakti — tai että Regge-rakenne katoaa. Tämä vastaisi suoraan Q7b5′:een (yhteys 2+1D:hen).</p>
 <p>Suosittelen <strong>(B)</strong>:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa selittää, miksi \(\delta_t\) on 3+1D:ssä vain semiclassical-käsite: ehkä eksakti raja on olemassa mutta vaatii \(\gamma\to i\):n. (A) on teknisempi eikä tuota uutta käsitteellistä sisältöä.</p>
 <p>Kumpi — (A) prefaktori vai (B) \(\gamma\to i\)?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (46.4 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
+<details class="thinking"><summary>Deepseek-ajattelu (46.5 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
 
 EPRL (Engle-Pereira-Rovelli-Livine) vertex amplitude. The key results:
 
@@ -497,7 +497,9 @@ A_v ~ sum_{σ_±} N exp(±i S_Regge)
 
 with:
 
-S_Regge = sum_f γ_f j_f δ_f = the deficit angle of the 4-simplex
+S_Regge = sum_f γ_f j_f δ_f
+
+δ_f = the deficit angle of the 4-simplex
 
 For a 4-simplex that&#x27;s part of a triangulation, δ_f = 2π - sum of dihedral angles around face f
 
@@ -974,14 +976,16 @@ Here&#x27;s my draft:
 
 1. EPRL-amplitudi nelisimplikaatiolle 4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Kullakin on spin j f j f
 
-ja koherentti tila ∣ j f, n f ⟩ ∣j f
+  ja koherentti tila
+∣ j f, n f ⟩ ∣j f
 
 ,n f
 
 ⟩, missä n f
 ∈ S 2 n f
 
-∈S 2 on kolmion normaali.
+∈S 2
+  on kolmion normaali.
 
 EPRL-amplitudi on summa viidestä kärkien intertwineristä:
 
@@ -1016,7 +1020,8 @@ EPRL
 ), missä A v E P R L A v
 EPRL
 
-on EPRL-vertex ja { 15 j } {15j} on 15j-symboli.
+  on EPRL-vertex ja
+{ 15 j } {15j} on 15j-symboli.
 
 Käytännöllisempi muoto (Barrett et al 2009): kirjoitetaan amplitudi koherenttitilojen avulla ja käytetään stationaarivaiheapproksimaatiota.
 
@@ -1040,7 +1045,8 @@ exp(iS σ
 
 σ käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: σ + σ +
 
-ja σ − σ −
+  ja
+σ − σ −
 
 , jotka liittyvät pariteetilla)
 
@@ -1062,11 +1068,12 @@ j f
 
 γ f γ f
 
-on EPRL-parametri (spacelike-tahoille γ, timelike-tahoille − 1 / γ −1/γ tai vastaava)
+  on EPRL-parametri (spacelike-tahoille
+γ, timelike-tahoille − 1 / γ −1/γ tai vastaava)
 
 N σ N σ
 
-on Hessian-determinantista tuleva prefaktori
+  on Hessian-determinantista tuleva prefaktori
 
 Tämä on keskeinen tulos: kvanttiamplitudin vaihe on Regge-toiminto.
 
@@ -1135,7 +1142,7 @@ S∼O(j).
 
 4. Mitä δ f δ f
 
-on ja mitä se ei ole
+  on ja mitä se ei ole
 On:
 
 geometrinen suure, joka määritellään ratkaisun σ kautta
@@ -1152,7 +1159,7 @@ suoraan mitattavissa oleva suure kvanttiteoriassa
 
 sama asia kuin 2+1D:n δ v δ v
 
-(siellä se oli eksakti holonomian kulma)
+  (siellä se oli eksakti holonomian kulma)
 
 Vertailu:
 
@@ -1187,9 +1194,11 @@ N σ
 
 missä H σ H σ
 
-on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle H σ H σ
+  on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle
+H σ H σ
 
-on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu j − k j −k:na jollakin k k:lla.
+  on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu
+j − k j −k:na jollakin k k:lla.
 
 Amplitudin muoto:
 
@@ -1203,9 +1212,10 @@ Regge
 
 +ϕ) koska σ + σ +
 
-ja σ − σ −
+  ja
+σ − σ −
 
-antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
+  antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
 
 6. Mitä tämä antoi
 Ratkaisi:
@@ -1213,13 +1223,13 @@ Ratkaisi:
 ✓
 ✓ δ t δ t
 
-esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
+  esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
 
 ✓
 ✓ Säännölliselle 4-simplikaatiolle S R e g g e S
 Regge
 
-on laskettu
+  on laskettu
 
 ✓
 ✓ γ-riippuvuus on selvä: S
@@ -1236,13 +1246,14 @@ Ei ratkaissut:
 
 × × δ t δ t
 
-ei ole operaattori, jolla olisi ominaisarvot
+  ei ole operaattori, jolla olisi ominaisarvot
 
 × × Asymptotiikka toimii vain &quot;geometriselle&quot; reunadatalle (closure-ehdot toteutuvat)
 
 × × Prefaktori N σ N σ
 
-ja sen j j-skaalaus vaativat erillisen laskun
+  ja sen
+j j-skaalaus vaativat erillisen laskun
 
 × × γ:n fyysinen arvo on avoin
 
@@ -1257,16 +1268,16 @@ Spin-verkon operaattori: yritä rakentaa operaattori, jonka ominaisarvot olisiva
 
 . Ongelma: δ t δ t
 
-ei ole paikallinen, ja se riippuu koko triangulaatiosta.
+  ei ole paikallinen, ja se riippuu koko triangulaatiosta.
 
 EPRL:n laajennus: on ehdotettu malleja, joissa δ t δ t
 
-on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
+  on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
 
 (Q7b3&#x27;) Prefaktorin eksplisiittinen lasku.
 N σ N σ
 
-ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
+  ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
 
 (Q7b4&#x27;) γ:n fyysinen merkitys.
 Miksi γ skaalautuu vaiheessa? Onko γ todella Immirzi-parametri vai jotain muuta? Tämä on LQG:n avoin ongelma.
@@ -1274,9 +1285,10 @@ Miksi γ skaalautuu vaiheessa? Onko γ todella Immirzi-parametri vai jotain muut
 (Q7b5&#x27;) Yhteys 2+1D:hen.
 2+1D:ssä δ v δ v
 
-oli eksakti holonomian kulma; 3+1D:ssä δ t δ t
+  oli eksakti holonomian kulma; 3+1D:ssä
+δ t δ t
 
-on vain vaihe. Onko olemassa rajalla (esim.
+  on vain vaihe. Onko olemassa rajalla (esim.
 γ → i γ→i), jossa δ t δ t
 
 :stä tulee eksakti?
@@ -1289,7 +1301,8 @@ Kaksi luontevaa jatkoa:
 
 (A) Prefaktorin lasku. Laske N σ N σ
 
-ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu j j:n funktiona.
+  ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu
+j j:n funktiona.
 
 (B) γ → i γ→i -raja. Tutki, mitä tapahtuu, kun γ → i γ→i (self-dual). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti, ja on mahdollista, että δ t δ t
 

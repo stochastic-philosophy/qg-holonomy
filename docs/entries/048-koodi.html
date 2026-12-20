@@ -339,7 +339,7 @@ print(&quot;=&quot; * 78)
 <h2 id="huomio-rajoituksista">Huomio rajoituksista</h2>
 <p>Nämä tarkistukset varmistavat, että kompleksi on <strong>homologia-S⁴</strong> ja <strong>lokaalisti 4-monisto</strong>. Tämä on käytännössä riittävä ehto sille, että kyseessä on "S⁴:n triangulaatio" — mutta teknisesti Freedmanin lause (topologinen) ja PL-kategorian erot ovat hienovaraisia. Käytännössä pienellä 14-simplikaation kompleksilla ei ole muita vaihtoehtoja: jos homologia on S⁴:n ja lokaali rakenne on S³-linkki, kompleksi on S⁴.</p>
 <p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tuloksen ja kerron, voidaanko siirtyä (D):hen vai tarvitaanko ensin korjauksia kompleksiin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (65.0 kt)</summary><div class="thinking-body">The user wants a topology verification code for the 4-complex. Let me think about what needs to be computed:
+<details class="thinking"><summary>Deepseek-ajattelu (69.0 kt)</summary><div class="thinking-body">The user wants a topology verification code for the 4-complex. Let me think about what needs to be computed:
 
 Vertex links — for each of the 8 vertices, the link should be a 3-sphere (S³). The link of a vertex v is the set of simplices σ such that σ ∪ {v} is a simplex in the complex. For a 4-dimensional pseudomanifold, the link of a vertex should be a 3-manifold, and if the complex is S⁴, the link should be S³.
 
@@ -398,34 +398,76 @@ This is a 3-dimensional simplicial complex. For S⁴ triangulations, Lk(v) ≅ S
 
 Let me write the code:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
-# Setup simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
+# Setup
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+]
 
 vertices = sorted(set(v for s in simplices for v in s))
 
-# Build all faces of all dimensions def face_complex(simplices, dim): faces = set() for s in simplices: if len(s) &gt;= dim + 1: for f in combinations(s, dim + 1): faces.add(tuple(sorted(f))) return faces
+# Build all faces of all dimensions
+def face_complex(simplices, dim):
+    faces = set()
+    for s in simplices:
+        if len(s) &gt;= dim + 1:
+            for f in combinations(s, dim + 1):
+                faces.add(tuple(sorted(f)))
+    return faces
 
 # 4-simplices (dim 4), triangles (dim 2), edges (dim 1), vertices (dim 0)
 # We need f-vectors for each dimension
 
 def betti_numbers(max_dim, faces_by_dim):
-&quot;&quot;&quot; faces_by_dim: dict {dim: set of sorted tuples}
-Returns list of Betti numbers b_0, ..., b_max_dim
-&quot;&quot;&quot;
-# Build boundary matrices
-# For each dim k, ∂_k: C_k -&gt; C_{k-1}
-# We use integer SNF-like rank computation via rational (float) or exact (sympy)
+    &quot;&quot;&quot;
+    faces_by_dim: dict {dim: set of sorted tuples}
+    Returns list of Betti numbers b_0, ..., b_max_dim
+    &quot;&quot;&quot;
+    # Build boundary matrices
+    # For each dim k, ∂_k: C_k -&gt; C_{k-1}
+    # We use integer SNF-like rank computation via rational (float) or exact (sympy)
 
-# Actually, for this size, we can compute rank over Q (or Z/p) easily
+    # Actually, for this size, we can compute rank over Q (or Z/p) easily
 
-def boundary_matrix(k):
-&quot;&quot;&quot;Row = (k-1)-simplices, Col = k-simplices&quot;&quot;&quot; lower = sorted(faces_by_dim.get(k-1, set())) upper = sorted(faces_by_dim.get(k, set())) idx_l = {f: i for i, f in enumerate(lower)} idx_u = {f: j for j, f in enumerate(upper)} M = np.zeros((len(lower), len(upper)), dtype=float) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:] sign = (-1)**i
-M[idx_l[face], j] = sign return M
+    def boundary_matrix(k):
+        &quot;&quot;&quot;Row = (k-1)-simplices, Col = k-simplices&quot;&quot;&quot;
+        lower = sorted(faces_by_dim.get(k-1, set()))
+        upper = sorted(faces_by_dim.get(k, set()))
+        idx_l = {f: i for i, f in enumerate(lower)}
+        idx_u = {f: j for j, f in enumerate(upper)}
+        M = np.zeros((len(lower), len(upper)), dtype=float)
+        for j, simplex in enumerate(upper):
+            for i in range(len(simplex)):
+                face = simplex[:i] + simplex[i+1:]
+                sign = (-1)**i
+                M[idx_l[face], j] = sign
+        return M
 
-ranks = {} for k in range(1, max_dim + 1): M = boundary_matrix(k) if M.size &gt; 0: ranks[k] = np.linalg.matrix_rank(M) else: ranks[k] = 0
+    ranks = {}
+    for k in range(1, max_dim + 1):
+        M = boundary_matrix(k)
+        if M.size &gt; 0:
+            ranks[k] = np.linalg.matrix_rank(M)
+        else:
+            ranks[k] = 0
 
-betti = [] for k in range(0, max_dim + 1): n_k = len(faces_by_dim.get(k, set())) rk = ranks.get(k, 0) rk1 = ranks.get(k+1, 0) b_k = (n_k - rk) - rk1 betti.append(b_k) return betti
+    betti = []
+    for k in range(0, max_dim + 1):
+        n_k = len(faces_by_dim.get(k, set()))
+        rk = ranks.get(k, 0)
+        rk1 = ranks.get(k+1, 0)
+        b_k = (n_k - rk) - rk1
+        betti.append(b_k)
+    return betti
 Hmm, but there&#x27;s a subtlety: for the exact topology we should compute rank over Q (which np.linalg.matrix_rank does with tolerance, but for exact 0/±1 entries this should be fine).
 
 Actually, using sympy or exact arithmetic is safer. Let me use rank over rational via a simple Gaussian elimination or sympy.
@@ -438,17 +480,46 @@ Also, importantly: for the chain complex to be valid, ∂k ∘ ∂{k+1} = 0. Thi
 
 Now for the vertex link computation:
 
-python def vertex_link(vertex, simplices):
-&quot;&quot;&quot;Link of vertex: {σ : σ ⊔ {vertex} ∈ simplices}&quot;&quot;&quot; link = set() for s in simplices: s_set = set(s) if vertex in s_set: face = tuple(sorted(s_set - {vertex})) if len(face) &gt; 0: link.add(face)
-# Now close under taking faces (for a valid 3-complex) all_faces = set() for f in link: for d in range(len(f) + 1): for sub in combinations(f, d): if len(sub) &gt; 0: all_faces.add(tuple(sorted(sub))) return all_faces
+python
+def vertex_link(vertex, simplices):
+    &quot;&quot;&quot;Link of vertex: {σ : σ ⊔ {vertex} ∈ simplices}&quot;&quot;&quot;
+    link = set()
+    for s in simplices:
+        s_set = set(s)
+        if vertex in s_set:
+            face = tuple(sorted(s_set - {vertex}))
+            if len(face) &gt; 0:
+                link.add(face)
+    # Now close under taking faces (for a valid 3-complex)
+    all_faces = set()
+    for f in link:
+        for d in range(len(f) + 1):
+            for sub in combinations(f, d):
+                if len(sub) &gt; 0:
+                    all_faces.add(tuple(sorted(sub)))
+    return all_faces
 Wait, for the link, I need to take all faces of all simplices containing v, then remove v, then take the resulting set. Then close under faces for the simplicial complex structure.
 
 Actually the link of v is a simplicial complex. Its maximal faces are the &quot;facets&quot; of the link. Let me structure this:
 
-python def vertex_link_complex(vertex, simplices):
-&quot;&quot;&quot;Return the link of vertex as a dict {dim: set of dim-simplices}&quot;&quot;&quot;
-# Facets: for each simplex σ containing v, σ\{v} is a facet of the link facets = set() for s in simplices: if vertex in s: face = tuple(sorted(set(s) - {vertex})) if len(face) &gt; 0: facets.add(face)
-# Close under faces faces_by_dim = defaultdict(set) for f in facets: for d in range(len(f) + 1): if d &gt; 0: # exclude empty face for sub in combinations(f, d): faces_by_dim[d-1].add(tuple(sorted(sub))) return dict(faces_by_dim), facets
+python
+def vertex_link_complex(vertex, simplices):
+    &quot;&quot;&quot;Return the link of vertex as a dict {dim: set of dim-simplices}&quot;&quot;&quot;
+    # Facets: for each simplex σ containing v, σ\{v} is a facet of the link
+    facets = set()
+    for s in simplices:
+        if vertex in s:
+            face = tuple(sorted(set(s) - {vertex}))
+            if len(face) &gt; 0:
+                facets.add(face)
+    # Close under faces
+    faces_by_dim = defaultdict(set)
+    for f in facets:
+        for d in range(len(f) + 1):
+            if d &gt; 0:  # exclude empty face
+                for sub in combinations(f, d):
+                    faces_by_dim[d-1].add(tuple(sorted(sub)))
+    return dict(faces_by_dim), facets
 Hmm, let me think again. If σ is a 4-simplex containing v, then σ{v} is a 3-simplex (tetrahedron). So the link of v is a 3-dimensional complex whose maximal simplices are tetrahedra (when v is interior) or triangles (when v is on the boundary).
 
 Wait, since our complex is closed, every vertex should be interior, so the link should be a closed 3-manifold.
@@ -515,29 +586,96 @@ Actually, let me also verify that this is a valid simplicial complex — that if
 
 Let me write the complete code:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+]
 
-def build_faces(simplices, max_dim=4): faces = {d: set() for d in range(max_dim + 1)} for s in simplices: for d in range(1, len(s) + 1): for sub in combinations(s, d): faces[d-1].add(tuple(sorted(sub))) return faces
+def build_faces(simplices, max_dim=4):
+    faces = {d: set() for d in range(max_dim + 1)}
+    for s in simplices:
+        for d in range(1, len(s) + 1):
+            for sub in combinations(s, d):
+                faces[d-1].add(tuple(sorted(sub)))
+    return faces
 
 def boundary_rank(faces, dim):
-&quot;&quot;&quot;Rank of ∂_dim: C_dim → C_{dim-1}, over Q&quot;&quot;&quot; if dim == 0: return 0 upper = sorted(faces.get(dim, set())) lower = sorted(faces.get(dim-1, set())) if not upper or not lower: return 0 idx_u = {f: i for i, f in enumerate(upper)} idx_l = {f: i for i, f in enumerate(lower)} M = np.zeros((len(lower), len(upper))) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-M[idx_l[face], j] = (-1)**i if M.size == 0: return 0 return int(np.linalg.matrix_rank(M, tol=1e-9))
+    &quot;&quot;&quot;Rank of ∂_dim: C_dim → C_{dim-1}, over Q&quot;&quot;&quot;
+    if dim == 0:
+        return 0
+    upper = sorted(faces.get(dim, set()))
+    lower = sorted(faces.get(dim-1, set()))
+    if not upper or not lower:
+        return 0
+    idx_u = {f: i for i, f in enumerate(upper)}
+    idx_l = {f: i for i, f in enumerate(lower)}
+    M = np.zeros((len(lower), len(upper)))
+    for j, simplex in enumerate(upper):
+        for i in range(len(simplex)):
+            face = simplex[:i] + simplex[i+1:]
+            M[idx_l[face], j] = (-1)**i
+    if M.size == 0:
+        return 0
+    return int(np.linalg.matrix_rank(M, tol=1e-9))
 
-def betti_numbers(faces, max_dim): ranks = {} for d in range(1, max_dim + 1): ranks[d] = boundary_rank(faces, d) b = [] for d in range(max_dim + 1): n_d = len(faces.get(d, set())) r_d = ranks.get(d, 0) r_d1 = ranks.get(d+1, 0) b.append(n_d - r_d - r_d1) return b
+def betti_numbers(faces, max_dim):
+    ranks = {}
+    for d in range(1, max_dim + 1):
+        ranks[d] = boundary_rank(faces, d)
+    b = []
+    for d in range(max_dim + 1):
+        n_d = len(faces.get(d, set()))
+        r_d = ranks.get(d, 0)
+        r_d1 = ranks.get(d+1, 0)
+        b.append(n_d - r_d - r_d1)
+    return b
 
-def euler_characteristic(faces): chi = 0 for d, f in faces.items(): chi += ((-1)**d) * len(f) return chi
+def euler_characteristic(faces):
+    chi = 0
+    for d, f in faces.items():
+        chi += ((-1)**d) * len(f)
+    return chi
 
 # ============================================================
 # Check 1: Euler characteristic
-# ============================================================ faces = build_faces(simplices, max_dim=4) print(&quot;=&quot;*72) print(&quot;CHECK 1: f-vector and Euler characteristic&quot;) print(&quot;=&quot;*72) for d in range(5): print(f&quot; f_{d} = {len(faces.get(d, set()))}&quot;) chi = euler_characteristic(faces) print(f&quot; χ = {chi} (S^4 expected: 2)&quot;) print(f&quot; → {&#x27;OK&#x27; if chi == 2 else &#x27;MISMATCH&#x27;}&quot;)
+# ============================================================
+faces = build_faces(simplices, max_dim=4)
+print(&quot;=&quot;*72)
+print(&quot;CHECK 1: f-vector and Euler characteristic&quot;)
+print(&quot;=&quot;*72)
+for d in range(5):
+    print(f&quot;  f_{d} = {len(faces.get(d, set()))}&quot;)
+chi = euler_characteristic(faces)
+print(f&quot;  χ = {chi}   (S^4 expected: 2)&quot;)
+print(f&quot;  → {&#x27;OK&#x27; if chi == 2 else &#x27;MISMATCH&#x27;}&quot;)
 
 # ============================================================
 # Check 2: pseudomanifold — every tetrahedron in exactly 2 4-simplices
-# ============================================================ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;CHECK 2: pseudomanifold condition&quot;) print(&quot;=&quot;*72) tetra_count = defaultdict(int) for s in simplices: for tet in combinations(s, 4): tetra_count[tuple(sorted(tet))] += 1
+# ============================================================
+print(&quot;\n&quot; + &quot;=&quot;*72)
+print(&quot;CHECK 2: pseudomanifold condition&quot;)
+print(&quot;=&quot;*72)
+tetra_count = defaultdict(int)
+for s in simplices:
+    for tet in combinations(s, 4):
+        tetra_count[tuple(sorted(tet))] += 1
 
-bad = {t: c for t, c in tetra_count.items() if c != 2} print(f&quot; Total tetrahedra: {len(tetra_count)}&quot;) print(f&quot; Tetrahedra not in exactly 2 simplices: {len(bad)}&quot;) if bad: for t, c in list(bad.items())[:10]: print(f&quot; {t}: {c} simplices&quot;) print(f&quot; → {&#x27;OK (closed pseudomanifold)&#x27; if not bad else &#x27;NOT a closed pseudomanifold&#x27;}&quot;)
+bad = {t: c for t, c in tetra_count.items() if c != 2}
+print(f&quot;  Total tetrahedra: {len(tetra_count)}&quot;)
+print(f&quot;  Tetrahedra not in exactly 2 simplices: {len(bad)}&quot;)
+if bad:
+    for t, c in list(bad.items())[:10]:
+        print(f&quot;    {t}: {c} simplices&quot;)
+print(f&quot;  → {&#x27;OK (closed pseudomanifold)&#x27; if not bad else &#x27;NOT a closed pseudomanifold&#x27;}&quot;)
 
 # Also check triangle links are circles: for each triangle, count 4-simplices containing it
 # and check the link of the triangle is a circle (which for pseudomanifold is automatic if
@@ -546,7 +684,10 @@ bad = {t: c for t, c in tetra_count.items() if c != 2} print(f&quot; Total tetra
 # Let me check that the link of every triangle in the complex is a circle
 
 def triangle_link_count(tri):
-&quot;&quot;&quot;Count simplices containing triangle, which gives # of triangles in link&quot;&quot;&quot; tri_set = set(tri) containing = [s for s in simplices if tri_set.issubset(set(s))] return len(containing)
+    &quot;&quot;&quot;Count simplices containing triangle, which gives # of triangles in link&quot;&quot;&quot;
+    tri_set = set(tri)
+    containing = [s for s in simplices if tri_set.issubset(set(s))]
+    return len(containing)
 
 # For a triangle in a 4-manifold, its link should be S^1, so exactly 2 &quot;opposite&quot;
 # 2-faces (triangles) in the link... hmm, actually this is getting complex
@@ -554,39 +695,101 @@ def triangle_link_count(tri):
 
 # ============================================================
 # Check 3: Homology (Betti numbers)
-# ============================================================ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;CHECK 3: Homology of the 4-complex (Betti numbers)&quot;) print(&quot;=&quot;*72) betti = betti_numbers(faces, 4) print(f&quot; b_0 = {betti[0]}&quot;) print(f&quot; b_1 = {betti[1]}&quot;) print(f&quot; b_2 = {betti[2]}&quot;) print(f&quot; b_3 = {betti[3]}&quot;) print(f&quot; b_4 = {betti[4]}&quot;) print(f&quot; S^4 expected: b_0=1, b_1=0, b_2=0, b_3=0, b_4=1&quot;) match = (betti == [1, 0, 0, 0, 1]) print(f&quot; → {&#x27;OK — matches S^4&#x27; if match else &#x27;MISMATCH&#x27;}&quot;) print(f&quot; Poincaré duality check: b_0=b_4? {betti[0]==betti[4]}, b_1=b_3? {betti[1]==betti[3]}&quot;)
+# ============================================================
+print(&quot;\n&quot; + &quot;=&quot;*72)
+print(&quot;CHECK 3: Homology of the 4-complex (Betti numbers)&quot;)
+print(&quot;=&quot;*72)
+betti = betti_numbers(faces, 4)
+print(f&quot;  b_0 = {betti[0]}&quot;)
+print(f&quot;  b_1 = {betti[1]}&quot;)
+print(f&quot;  b_2 = {betti[2]}&quot;)
+print(f&quot;  b_3 = {betti[3]}&quot;)
+print(f&quot;  b_4 = {betti[4]}&quot;)
+print(f&quot;  S^4 expected:  b_0=1, b_1=0, b_2=0, b_3=0, b_4=1&quot;)
+match = (betti == [1, 0, 0, 0, 1])
+print(f&quot;  → {&#x27;OK — matches S^4&#x27; if match else &#x27;MISMATCH&#x27;}&quot;)
+print(f&quot;  Poincaré duality check: b_0=b_4? {betti[0]==betti[4]}, b_1=b_3? {betti[1]==betti[3]}&quot;)
 
 # ============================================================
 # Check 4: Vertex links (should all be S^3)
-# ============================================================ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;CHECK 4: Vertex links — should all be S^3&quot;) print(&quot;=&quot;*72) vertices = sorted(set(v for s in simplices for v in s)) print(f&quot; {len(vertices)} vertices: {vertices}&quot;)
+# ============================================================
+print(&quot;\n&quot; + &quot;=&quot;*72)
+print(&quot;CHECK 4: Vertex links — should all be S^3&quot;)
+print(&quot;=&quot;*72)
+vertices = sorted(set(v for s in simplices for v in s))
+print(f&quot;  {len(vertices)} vertices: {vertices}&quot;)
 
 for v in vertices:
-# Build link of v facets = set() for s in simplices: if v in s: face = tuple(sorted(set(s) - {v})) if len(face) &gt; 0: facets.add(face)
+    # Build link of v
+    facets = set()
+    for s in simplices:
+        if v in s:
+            face = tuple(sorted(set(s) - {v}))
+            if len(face) &gt; 0:
+                facets.add(face)
 
-# Close under faces link_faces = {d: set() for d in range(4)} # link is 3D for f in facets: for d in range(1, len(f) + 1): for sub in combinations(f, d): link_faces[d-1].add(tuple(sorted(sub)))
+    # Close under faces
+    link_faces = {d: set() for d in range(4)}  # link is 3D
+    for f in facets:
+        for d in range(1, len(f) + 1):
+            for sub in combinations(f, d):
+                link_faces[d-1].add(tuple(sorted(sub)))
 
-# Compute Betti link_betti = betti_numbers(link_faces, 3) link_chi = euler_characteristic(link_faces)
+    # Compute Betti
+    link_betti = betti_numbers(link_faces, 3)
+    link_chi = euler_characteristic(link_faces)
 
-# S^3: b_0=1, b_1=0, b_2=0, b_3=1, chi=0 is_S3 = (link_betti == [1, 0, 0, 1])
+    # S^3: b_0=1, b_1=0, b_2=0, b_3=1, chi=0
+    is_S3 = (link_betti == [1, 0, 0, 1])
 
-print(f&quot;\n Vertex {v}:&quot;) print(f&quot; f-vector: {[len(link_faces.get(d,set())) for d in range(4)]}&quot;) print(f&quot; Betti: b_0={link_betti[0]}, b_1={link_betti[1]}, &quot; f&quot;b_2={link_betti[2]}, b_3={link_betti[3]}&quot;) print(f&quot; χ = {link_chi}&quot;) print(f&quot; → {&#x27;S^3 ✓&#x27; if is_S3 else &#x27;NOT S^3 ✗&#x27;}&quot;)
+    print(f&quot;\n  Vertex {v}:&quot;)
+    print(f&quot;    f-vector: {[len(link_faces.get(d,set())) for d in range(4)]}&quot;)
+    print(f&quot;    Betti: b_0={link_betti[0]}, b_1={link_betti[1]}, &quot;
+          f&quot;b_2={link_betti[2]}, b_3={link_betti[3]}&quot;)
+    print(f&quot;    χ = {link_chi}&quot;)
+    print(f&quot;    → {&#x27;S^3 ✓&#x27; if is_S3 else &#x27;NOT S^3 ✗&#x27;}&quot;)
 
 # ============================================================
 # Check 5: Connectedness
-# ============================================================ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;CHECK 5: Connectedness (via 1-skeleton)&quot;) print(&quot;=&quot;*72) edges = faces[1] adj = defaultdict(set) for e in edges: u, v = e adj[u].add(v) adj[v].add(u)
+# ============================================================
+print(&quot;\n&quot; + &quot;=&quot;*72)
+print(&quot;CHECK 5: Connectedness (via 1-skeleton)&quot;)
+print(&quot;=&quot;*72)
+edges = faces[1] adj = defaultdict(set)
+for e in edges:
+    u, v = e
+    adj[u].add(v)
+    adj[v].add(u)
 
-# BFS visited = set() queue = [vertices[0]] visited.add(vertices[0]) while queue: u = queue.pop() for v in adj[u]: if v not in visited: visited.add(v) queue.append(v)
+# BFS
+visited = set() queue = [vertices[0]]
+visited.add(vertices[0])
+while queue:
+    u = queue.pop()
+    for v in adj[u]:
+        if v not in visited:
+            visited.add(v)
+            queue.append(v)
 
-print(f&quot; Reachable from {vertices[0]}: {len(visited)}/{len(vertices)}&quot;) print(f&quot; → {&#x27;CONNECTED&#x27; if len(visited)==len(vertices) else &#x27;DISCONNECTED&#x27;}&quot;)
+print(f&quot;  Reachable from {vertices[0]}: {len(visited)}/{len(vertices)}&quot;)
+print(f&quot;  → {&#x27;CONNECTED&#x27; if len(visited)==len(vertices) else &#x27;DISCONNECTED&#x27;}&quot;)
 
 # ============================================================
 # Summary
-# ============================================================ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;SUMMARY&quot;) print(&quot;=&quot;*72) checks = {
-&#x27;χ = 2&#x27;: chi == 2,
-&#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
-&#x27;homology matches S^4&#x27;: match,
-&#x27;Poincaré duality&#x27;: betti[0]==betti[4] and betti[1]==betti[3],
-&#x27;connected&#x27;: len(visited)==len(vertices), } all_ok = all(checks.values()) for name, ok in checks.items(): print(f&quot; [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;) print(f&quot;\n Complex is {&#x27;S^4 ✓&#x27; if all_ok else &#x27;NOT a manifold S^4 ✗&#x27;}&quot;)
+# ============================================================
+print(&quot;\n&quot; + &quot;=&quot;*72)
+print(&quot;SUMMARY&quot;)
+print(&quot;=&quot;*72)
+checks = {
+    &#x27;χ = 2&#x27;: chi == 2,
+    &#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
+    &#x27;homology matches S^4&#x27;: match,
+    &#x27;Poincaré duality&#x27;: betti[0]==betti[4] and betti[1]==betti[3],
+    &#x27;connected&#x27;: len(visited)==len(vertices),
+} all_ok = all(checks.values())
+for name, ok in checks.items():
+    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
+print(f&quot;\n  Complex is {&#x27;S^4 ✓&#x27; if all_ok else &#x27;NOT a manifold S^4 ✗&#x27;}&quot;)
 Wait, I need to think about whether the pseudomanifold condition (every tetrahedron in exactly 2 4-simplices) is enough for the complex to be a manifold. Actually no — we need every vertex link to be S³ (or at least a manifold) for it to be a 4-manifold. The pseudomanifold condition only ensures the &quot;local structure is balanced&quot; in a weaker sense.
 
 Also, I should be more careful: the &quot;link of v is S³&quot; check uses the homology of the link, which checks topological S³. But actually being S³ requires more than homology matching — but for our purposes, if b_0=1, b_1=b_2=0, b_3=1 and χ=0, plus the link is a closed orientable 3-manifold, that&#x27;s often enough in practice. But technically a homology 3-sphere could be a Poincaré sphere. Let me not worry about that level of subtlety.
@@ -691,9 +894,19 @@ Verify ∂ₖ ∘ ∂ₖ₊₁ = 0 (chain complex condition) — this is automat
 
 Let me finalize:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+]
 Let me write it out cleanly. I&#x27;ll also include the triangle-link check for completeness.
 
 Actually, I realize I should also verify the orientability. For a 4-manifold, orientability means we can consistently orient all 4-simplices so that adjacent ones give opposite orientations on their shared tetrahedron. This is a Z₂ (or ℤ) cohomology condition: H⁴(K; ℤ) ≅ ℤ means orientable. For our closed pseudomanifold, if b_4 = 1 (and it&#x27;s connected), then it&#x27;s orientable.
@@ -816,83 +1029,259 @@ Actually let me just let the code compute.
 
 Alright, let me finalize the code:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+]
 
-def build_faces(simplices, max_dim=4): faces = {d: set() for d in range(max_dim + 1)} for s in simplices: for d in range(1, len(s) + 1): for sub in combinations(s, d): faces[d-1].add(tuple(sorted(sub))) return faces
+def build_faces(simplices, max_dim=4):
+    faces = {d: set() for d in range(max_dim + 1)}
+    for s in simplices:
+        for d in range(1, len(s) + 1):
+            for sub in combinations(s, d):
+                faces[d-1].add(tuple(sorted(sub)))
+    return faces
 
-def boundary_rank(faces, dim, tol=1e-9): if dim == 0: return 0 upper = sorted(faces.get(dim, set())) lower = sorted(faces.get(dim-1, set())) if not upper or not lower: return 0 idx_l = {f: i for i, f in enumerate(lower)} M = np.zeros((len(lower), len(upper))) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-M[idx_l[face], j] = (-1)**i return int(np.linalg.matrix_rank(M, tol=tol))
+def boundary_rank(faces, dim, tol=1e-9):
+    if dim == 0:
+        return 0
+    upper = sorted(faces.get(dim, set()))
+    lower = sorted(faces.get(dim-1, set()))
+    if not upper or not lower:
+        return 0
+    idx_l = {f: i for i, f in enumerate(lower)}
+    M = np.zeros((len(lower), len(upper)))
+    for j, simplex in enumerate(upper):
+        for i in range(len(simplex)):
+            face = simplex[:i] + simplex[i+1:]
+            M[idx_l[face], j] = (-1)**i
+    return int(np.linalg.matrix_rank(M, tol=tol))
 
-def betti_numbers(faces, max_dim, tol=1e-9): ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)} betti = [] for d in range(max_dim + 1): n_d = len(faces.get(d, set())) b_d = n_d - ranks.get(d, 0) - ranks.get(d+1, 0) betti.append(b_d) return betti, ranks
+def betti_numbers(faces, max_dim, tol=1e-9):
+    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
+    betti = []
+    for d in range(max_dim + 1):
+        n_d = len(faces.get(d, set()))
+        b_d = n_d - ranks.get(d, 0) - ranks.get(d+1, 0)
+        betti.append(b_d)
+    return betti, ranks
 
-def euler_characteristic(faces): return sum(((-1)**d) * len(f) for d, f in faces.items())
+def euler_characteristic(faces):
+    return sum(((-1)**d) * len(f) for d, f in faces.items())
 
 def vertex_link(v, simplices):
-&quot;&quot;&quot;Build the link of vertex v as a dict {dim: set of faces}&quot;&quot;&quot; facets = set() for s in simplices: if v in s: face = tuple(sorted(set(s) - {v})) if len(face) &gt; 0: facets.add(face)
-# Close under faces link_faces = defaultdict(set) for f in facets: for d in range(1, len(f) + 1): for sub in combinations(f, d): link_faces[d-1].add(tuple(sorted(sub))) return dict(link_faces), facets
+    &quot;&quot;&quot;Build the link of vertex v as a dict {dim: set of faces}&quot;&quot;&quot;
+    facets = set()
+    for s in simplices:
+        if v in s:
+            face = tuple(sorted(set(s) - {v}))
+            if len(face) &gt; 0:
+                facets.add(face)
+    # Close under faces
+    link_faces = defaultdict(set)
+    for f in facets:
+        for d in range(1, len(f) + 1):
+            for sub in combinations(f, d):
+                link_faces[d-1].add(tuple(sorted(sub)))
+    return dict(link_faces), facets
 
 # ============================================================
 # Main analysis
 # ============================================================
 
-faces = build_faces(simplices, 4) print(&quot;=&quot;*76) print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;) print(&quot;=&quot;*76)
+faces = build_faces(simplices, 4)
+print(&quot;=&quot;*76)
+print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;)
+print(&quot;=&quot;*76)
 
-# --- f-vector --- print(&quot;\n[1] f-vector&quot;) for d in range(5): print(f&quot; f_{d} = {len(faces.get(d, set()))}&quot;) chi = euler_characteristic(faces) print(f&quot;\n χ = {chi} (expected S^4: 2) → {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
+# --- f-vector ---
+print(&quot;\n[1] f-vector&quot;)
+for d in range(5):
+    print(f&quot;    f_{d} = {len(faces.get(d, set()))}&quot;)
+chi = euler_characteristic(faces)
+print(f&quot;\n    χ = {chi}   (expected S^4: 2)   → {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
 
-# --- pseudomanifold --- print(&quot;\n[2] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;) tetra_count = defaultdict(int) for s in simplices: for tet in combinations(s, 4): tetra_count[tuple(sorted(tet))] += 1 bad = {t: c for t, c in tetra_count.items() if c != 2} print(f&quot; Tetrahedra: {len(tetra_count)}&quot;) print(f&quot; Not in exactly 2: {len(bad)}&quot;) if bad: for t, c in list(bad.items())[:5]: print(f&quot; {t}: count={c}&quot;) print(f&quot; → {&#x27;✓ closed pseudomanifold&#x27; if not bad else &#x27;✗ NOT pseudomanifold&#x27;}&quot;)
+# --- pseudomanifold ---
+print(&quot;\n[2] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;)
+tetra_count = defaultdict(int)
+for s in simplices:
+    for tet in combinations(s, 4):
+        tetra_count[tuple(sorted(tet))] += 1
+bad = {t: c for t, c in tetra_count.items() if c != 2}
+print(f&quot;    Tetrahedra: {len(tetra_count)}&quot;)
+print(f&quot;    Not in exactly 2: {len(bad)}&quot;)
+if bad:
+    for t, c in list(bad.items())[:5]:
+        print(f&quot;      {t}: count={c}&quot;)
+print(f&quot;    → {&#x27;✓ closed pseudomanifold&#x27; if not bad else &#x27;✗ NOT pseudomanifold&#x27;}&quot;)
 
-# --- homology --- print(&quot;\n[3] Homology of full 4-complex&quot;) betti, ranks = betti_numbers(faces, 4) for d in range(1, 5): print(f&quot; rank(∂_{d}) = {ranks[d]}&quot;) print(f&quot; b_0 = {betti[0]}&quot;) print(f&quot; b_1 = {betti[1]}&quot;) print(f&quot; b_2 = {betti[2]}&quot;) print(f&quot; b_3 = {betti[3]}&quot;) print(f&quot; b_4 = {betti[4]}&quot;) match_S4 = (betti == [1, 0, 0, 0, 1]) print(f&quot;\n S^4 expected: [1, 0, 0, 0, 1]&quot;) print(f&quot; → {&#x27;✓ MATCHES S^4&#x27; if match_S4 else &#x27;✗ MISMATCH&#x27;}&quot;) print(f&quot; Poincaré duality: b_0=b_4? {betti[0]==betti[4]} b_1=b_3? {betti[1]==betti[3]}&quot;)
+# --- homology ---
+print(&quot;\n[3] Homology of full 4-complex&quot;)
+betti, ranks = betti_numbers(faces, 4)
+for d in range(1, 5):
+    print(f&quot;    rank(∂_{d}) = {ranks[d]}&quot;)
+print(f&quot;    b_0 = {betti[0]}&quot;)
+print(f&quot;    b_1 = {betti[1]}&quot;)
+print(f&quot;    b_2 = {betti[2]}&quot;)
+print(f&quot;    b_3 = {betti[3]}&quot;)
+print(f&quot;    b_4 = {betti[4]}&quot;)
+match_S4 = (betti == [1, 0, 0, 0, 1])
+print(f&quot;\n    S^4 expected: [1, 0, 0, 0, 1]&quot;)
+print(f&quot;    → {&#x27;✓ MATCHES S^4&#x27; if match_S4 else &#x27;✗ MISMATCH&#x27;}&quot;)
+print(f&quot;    Poincaré duality: b_0=b_4? {betti[0]==betti[4]}  b_1=b_3? {betti[1]==betti[3]}&quot;)
 
-# --- vertex links --- print(&quot;\n[4] Vertex links — each should be S^3 (b_0=1, b_1=0, b_2=0, b_3=1, χ=0)&quot;) vertices = sorted(set(v for s in simplices for v in s)) all_links_S3 = True for v in vertices: link_faces, facets = vertex_link(v, simplices) if not link_faces: print(f&quot; {v}: EMPTY link&quot;) all_links_S3 = False continue max_d = max(link_faces.keys()) link_betti, link_ranks = betti_numbers(link_faces, max_d) link_chi = euler_characteristic(link_faces) fv = [len(link_faces.get(d, set())) for d in range(max_d + 1)]
+# --- vertex links ---
+print(&quot;\n[4] Vertex links — each should be S^3 (b_0=1, b_1=0, b_2=0, b_3=1, χ=0)&quot;)
+vertices = sorted(set(v for s in simplices for v in s)) all_links_S3 = True
+for v in vertices:
+    link_faces, facets = vertex_link(v, simplices)
+    if not link_faces:
+        print(f&quot;    {v}: EMPTY link&quot;)
+        all_links_S3 = False
+        continue
+    max_d = max(link_faces.keys())
+    link_betti, link_ranks = betti_numbers(link_faces, max_d)
+    link_chi = euler_characteristic(link_faces)
+    fv = [len(link_faces.get(d, set())) for d in range(max_d + 1)]
 
-# For S^3: [1, 0, 0, 1] if len(link_betti) &gt;= 4: is_S3 = (link_betti[:4] == [1, 0, 0, 1]) and link_chi == 0 else: is_S3 = False
+    # For S^3: [1, 0, 0, 1]
+    if len(link_betti) &gt;= 4:
+        is_S3 = (link_betti[:4] == [1, 0, 0, 1]) and link_chi == 0
+    else:
+        is_S3 = False
 
-if not is_S3: all_links_S3 = False
+    if not is_S3:
+        all_links_S3 = False
 
-print(f&quot;\n Vertex {v}:&quot;) print(f&quot; facets: {len(facets)}&quot;) print(f&quot; f-vector: {fv}&quot;) print(f&quot; rank(∂_1..)={[link_ranks.get(d,0) for d in range(1, max_d+1)]}&quot;) print(f&quot; Betti: {link_betti}&quot;) print(f&quot; χ = {link_chi}&quot;) print(f&quot; → {&#x27;✓ S^3&#x27; if is_S3 else &#x27;✗ NOT S^3&#x27;}&quot;)
+    print(f&quot;\n    Vertex {v}:&quot;)
+    print(f&quot;      facets: {len(facets)}&quot;)
+    print(f&quot;      f-vector: {fv}&quot;)
+    print(f&quot;      rank(∂_1..)={[link_ranks.get(d,0) for d in range(1, max_d+1)]}&quot;)
+    print(f&quot;      Betti: {link_betti}&quot;)
+    print(f&quot;      χ = {link_chi}&quot;)
+    print(f&quot;      → {&#x27;✓ S^3&#x27; if is_S3 else &#x27;✗ NOT S^3&#x27;}&quot;)
 
-# Check if link is closed: every 2-simplex in exactly 2 3-simplices if max_d &gt;= 3: tri_in_link = defaultdict(int) for s3 in link_faces.get(3, set()): for tri in combinations(s3, 3): tri_in_link[tuple(sorted(tri))] += 1 not_closed = {t: c for t, c in tri_in_link.items() if c != 2} if not_closed: print(f&quot; ⚠ link not closed: {len(not_closed)} triangles not in exactly 2 tets&quot;)
+    # Check if link is closed: every 2-simplex in exactly 2 3-simplices
+    if max_d &gt;= 3:
+        tri_in_link = defaultdict(int)
+        for s3 in link_faces.get(3, set()):
+            for tri in combinations(s3, 3):
+                tri_in_link[tuple(sorted(tri))] += 1
+        not_closed = {t: c for t, c in tri_in_link.items() if c != 2}
+        if not_closed:
+            print(f&quot;      ⚠ link not closed: {len(not_closed)} triangles not in exactly 2 tets&quot;)
 
-print(f&quot;\n → {&#x27;✓ ALL LINKS ARE S^3&#x27; if all_links_S3 else &#x27;✗ some links are NOT S^3&#x27;}&quot;)
+print(f&quot;\n    → {&#x27;✓ ALL LINKS ARE S^3&#x27; if all_links_S3 else &#x27;✗ some links are NOT S^3&#x27;}&quot;)
 
-# --- connectedness --- print(&quot;\n[5] Connectedness&quot;) edges = faces[1] adj = defaultdict(set) for e in edges: u, v = e adj[u].add(v) adj[v].add(u) visited = {vertices[0]} queue = [vertices[0]] while queue: u = queue.pop() for v in adj[u]: if v not in visited: visited.add(v) queue.append(v) connected = (len(visited) == len(vertices)) print(f&quot; Reachable: {len(visited)}/{len(vertices)} → {&#x27;✓ connected&#x27; if connected else &#x27;✗ disconnected&#x27;}&quot;)
+# --- connectedness ---
+print(&quot;\n[5] Connectedness&quot;)
+edges = faces[1] adj = defaultdict(set)
+for e in edges:
+    u, v = e
+    adj[u].add(v)
+    adj[v].add(u)
+visited = {vertices[0]} queue = [vertices[0]]
+while queue:
+    u = queue.pop()
+    for v in adj[u]:
+        if v not in visited:
+            visited.add(v)
+            queue.append(v)
+connected = (len(visited) == len(vertices))
+print(f&quot;    Reachable: {len(visited)}/{len(vertices)}  → {&#x27;✓ connected&#x27; if connected else &#x27;✗ disconnected&#x27;}&quot;)
 
-# --- triangle links (circle check for local flatness) --- print(&quot;\n[6] Triangle links — each should be a circle (S^1)&quot;) all_circles = True for tri in sorted(faces[2]): tri_set = set(tri) containing_4 = [s for s in simplices if tri_set.issubset(set(s))] n4 = len(containing_4)
-# For a triangle in a 4-manifold: the link is S^1 which typically has
-# at least 1 vertex and 1 edge. But the minimal S^1 is a loop.
-# Actually in a simplicial complex, the link is a 1-complex.
-# Its vertices = 3-simplices (tetrahedra) containing triangle
-# Its edges = 4-simplices containing triangle
-# For S^1 (circle): we need #vertices = #edges (cycle) containing_3 = set() for s in simplices: if tri_set.issubset(set(s)) and len(s) == 4: containing_3.add(tuple(sorted(set(s) - tri_set))) n3 = len(containing_3)
-# For S^1: n3 == n4 (Euler characteristic 0 for circle)
-# Actually a circle in simplicial form: n vertices, n edges, alternating if n3 == n4 and n3 &gt;= 3: pass elif n3 == n4 and n3 == 1:
-# single vertex, single loop edge - degenerate pass elif n3 == n4 and n3 == 2: pass else:
-# Might still be a circle if the vertices form a cycle pass
+# --- triangle links (circle check for local flatness) ---
+print(&quot;\n[6] Triangle links — each should be a circle (S^1)&quot;)
+all_circles = True
+for tri in sorted(faces[2]):
+    tri_set = set(tri)
+    containing_4 = [s for s in simplices if tri_set.issubset(set(s))]
+    n4 = len(containing_4)
+    # For a triangle in a 4-manifold: the link is S^1 which typically has
+    # at least 1 vertex and 1 edge. But the minimal S^1 is a loop.
+    # Actually in a simplicial complex, the link is a 1-complex.
+    # Its vertices = 3-simplices (tetrahedra) containing triangle
+    # Its edges = 4-simplices containing triangle
+    # For S^1 (circle): we need #vertices = #edges (cycle)
+    containing_3 = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)) and len(s) == 4:
+            containing_3.add(tuple(sorted(set(s) - tri_set)))
+    n3 = len(containing_3)
+    # For S^1: n3 == n4 (Euler characteristic 0 for circle)
+    # Actually a circle in simplicial form: n vertices, n edges, alternating
+    if n3 == n4 and n3 &gt;= 3:
+        pass
+    elif n3 == n4 and n3 == 1:
+        # single vertex, single loop edge - degenerate
+        pass
+    elif n3 == n4 and n3 == 2:
+        pass
+    else:
+        # Might still be a circle if the vertices form a cycle
+        pass
 
-# Better check: build the 1-complex link explicitly
-# 0-simplices: tetrahedra containing tri (represented by the &quot;extra&quot; vertex)
-# 1-simplices: 4-simplices containing tri (represented by pair of extras) extra_v_from_3 = set() for s in simplices: if tri_set.issubset(set(s)) and len(s) == 4: extra_v_from_3.add(tuple(sorted(set(s) - tri_set)))
+    # Better check: build the 1-complex link explicitly
+    # 0-simplices: tetrahedra containing tri (represented by the &quot;extra&quot; vertex)
+    # 1-simplices: 4-simplices containing tri (represented by pair of extras)
+    extra_v_from_3 = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)) and len(s) == 4:
+            extra_v_from_3.add(tuple(sorted(set(s) - tri_set)))
 
-edges_in_link = set() for s in simplices: if tri_set.issubset(set(s)) and len(s) == 5: extra = tuple(sorted(set(s) - tri_set)) edges_in_link.add(extra)
+    edges_in_link = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)) and len(s) == 5:
+            extra = tuple(sorted(set(s) - tri_set))
+            edges_in_link.add(extra)
 
-# A circle&#x27;s 1-complex has all vertices degree 2 degree = defaultdict(int) for e in edges_in_link: u, v = e degree[u] += 1 degree[v] += 1
+    # A circle&#x27;s 1-complex has all vertices degree 2
+    degree = defaultdict(int)
+    for e in edges_in_link:
+        u, v = e
+        degree[u] += 1
+        degree[v] += 1
 
-# If all degrees are 2 and connected → circle if degree and all(d == 2 for d in degree.values()): pass # OK, likely circle else:
-# Not a circle - could be pathological all_circles = False print(f&quot; ⚠ {tri}: degrees={dict(degree)}, #tets={n3}, #4-simplices={n4}&quot;)
+    # If all degrees are 2 and connected → circle
+    if degree and all(d == 2 for d in degree.values()):
+        pass  # OK, likely circle
+    else:
+        # Not a circle - could be pathological
+        all_circles = False
+        print(f&quot;    ⚠ {tri}: degrees={dict(degree)}, #tets={n3}, #4-simplices={n4}&quot;)
 
-if all_circles: print(f&quot; All {len(faces[2])} triangle links have degree-2 vertices → likely circles ✓&quot;) else: print(f&quot; → ✗ some triangle links are NOT circles&quot;)
+if all_circles:
+    print(f&quot;    All {len(faces[2])} triangle links have degree-2 vertices → likely circles ✓&quot;)
+else:
+    print(f&quot;    → ✗ some triangle links are NOT circles&quot;)
 
-# --- summary --- print(&quot;\n&quot; + &quot;=&quot;*76) print(&quot;FINAL VERDICT&quot;) print(&quot;=&quot;*76) checks = {
-&#x27;χ = 2&#x27;: chi == 2,
-&#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
-&#x27;homology matches S^4&#x27;: match_S4,
-&#x27;all vertex links are S^3&#x27;: all_links_S3,
-&#x27;connected&#x27;: connected,
-&#x27;triangle links are circles&#x27;: all_circles, } for name, ok in checks.items(): print(f&quot; [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
+# --- summary ---
+print(&quot;\n&quot; + &quot;=&quot;*76)
+print(&quot;FINAL VERDICT&quot;)
+print(&quot;=&quot;*76)
+checks = {
+    &#x27;χ = 2&#x27;: chi == 2,
+    &#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
+    &#x27;homology matches S^4&#x27;: match_S4,
+    &#x27;all vertex links are S^3&#x27;: all_links_S3,
+    &#x27;connected&#x27;: connected,
+    &#x27;triangle links are circles&#x27;: all_circles,
+}
+for name, ok in checks.items():
+    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
 
-all_ok = all(checks.values()) print(f&quot;\n Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;) print(&quot;=&quot;*76)
+all_ok = all(checks.values())
+print(f&quot;\n  Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;)
+print(&quot;=&quot;*76)
 Wait, I have a potential bug in the triangle link degree check. Let me think again.
 
 For a triangle τ in a 4-manifold, the link Lk(τ) should be a circle.
@@ -937,7 +1326,11 @@ My code above: &quot;containing_3&quot; collects set(s) - tri_set for 4-simplice
 
 Actually wait, containing_3 = set() and then iterating over simplices where len(s) == 4 (tetrahedra)... hmm let me re-read.
 
-python containing_3 = set() for s in simplices: if tri_set.issubset(set(s)) and len(s) == 4: containing_3.add(tuple(sorted(set(s) - tri_set)))
+python
+containing_3 = set()
+for s in simplices:
+    if tri_set.issubset(set(s)) and len(s) == 4:
+        containing_3.add(tuple(sorted(set(s) - tri_set)))
 So this iterates over 4-simplices? No, len(s) == 4 means 4 vertices = 3-simplex = tetrahedron. But our simplices list contains only 4-simplices (5 vertices each). So len(s) == 4 is never true for our simplices list!
 
 Wait, actually, simplices is the list of 4-simplices only. Let me check: yes, each element has 5 vertices. So len(s) == 4 in that loop is always False.
@@ -945,14 +1338,25 @@ Wait, actually, simplices is the list of 4-simplices only. Let me check: yes, ea
 That&#x27;s a bug. Let me fix it. But I need to construct the tetrahedra containing τ myself from the 4-simplices:
 
 python
-# Find tetrahedra (3-simplices) containing τ tetra_containing = set() for s in simplices: if tri_set.issubset(set(s)):
-# Each 4-simplex containing τ has 2 &quot;extra&quot; vertices extras = list(set(s) - tri_set)
-# τ + one extra = tetrahedron for e in extras: tetra_containing.add(tuple(sorted(tri_set | {e})))
+# Find tetrahedra (3-simplices) containing τ
+tetra_containing = set()
+for s in simplices:
+    if tri_set.issubset(set(s)):
+        # Each 4-simplex containing τ has 2 &quot;extra&quot; vertices
+        extras = list(set(s) - tri_set)
+        # τ + one extra = tetrahedron
+        for e in extras:
+            tetra_containing.add(tuple(sorted(tri_set | {e})))
 Or simpler:
 
 python
 # For each 4-simplex containing τ, extract its 4 vertices&#x27; subsets of size 4
-# that contain τ for s in simplices: if tri_set.issubset(set(s)): for tet in combinations(s, 4): if tri_set.issubset(set(tet)): tetra_containing.add(tuple(sorted(tet)))
+# that contain τ
+for s in simplices:
+    if tri_set.issubset(set(s)):
+        for tet in combinations(s, 4):
+            if tri_set.issubset(set(tet)):
+                tetra_containing.add(tuple(sorted(tet)))
 Then the link vertices correspond to tetrahedra containing τ (each tetrahedron has one &quot;extra&quot; vertex relative to τ).
 And link edges correspond to 4-simplices containing τ (each has 2 extra vertices).
 
@@ -975,36 +1379,71 @@ Edges: for each 4-simplex containing τ, its 2 &quot;extra&quot; vertices (form 
 
 Then check if the graph (vertices, edges) forms a single cycle.
 
-python def check_triangle_link(tri, simplices): tri_set = set(tri)
+python
+def check_triangle_link(tri, simplices):
+    tri_set = set(tri)
 
-# Vertices of link = tetrahedra containing tri, &quot;extra&quot; vertex link_vertices = set() for s in simplices: if tri_set.issubset(set(s)): extras = set(s) - tri_set for e in extras:
-# Each extra vertex gives a tetrahedron τ ∪ {e} link_vertices.add(e)
+    # Vertices of link = tetrahedra containing tri, &quot;extra&quot; vertex
+    link_vertices = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)):
+            extras = set(s) - tri_set
+            for e in extras:
+                # Each extra vertex gives a tetrahedron τ ∪ {e}
+                link_vertices.add(e)
 
-# Actually we should count each tetrahedron containing τ, not each extra
-# Hmm, since a 4-simplex has 2 extras, both extras give tetrahedra containing τ
-# So link_vertices = set of all vertices u with τ ∪ {u} ∈ K (i.e., τ ∪ {u} is a tetrahedron in K)
-# Since our K is determined by 4-simplices, τ ∪ {u} is a tetrahedron in K iff
-# there&#x27;s a 4-simplex containing τ ∪ {u}
+    # Actually we should count each tetrahedron containing τ, not each extra
+    # Hmm, since a 4-simplex has 2 extras, both extras give tetrahedra containing τ
+    # So link_vertices = set of all vertices u with τ ∪ {u} ∈ K (i.e., τ ∪ {u} is a tetrahedron in K)
+    # Since our K is determined by 4-simplices, τ ∪ {u} is a tetrahedron in K iff
+    # there&#x27;s a 4-simplex containing τ ∪ {u}
 
-# Correct: link_vertices = {u : ∃ 4-simplex s with τ ∪ {u} ⊆ s}
+    # Correct: link_vertices = {u : ∃ 4-simplex s with τ ∪ {u} ⊆ s}
 
-# Edges of link = {u,v} where τ ∪ {u,v} is a 4-simplex in K link_edges = set() for s in simplices: if tri_set.issubset(set(s)): extras = tuple(sorted(set(s) - tri_set)) if len(extras) == 2: link_edges.add(extras)
+    # Edges of link = {u,v} where τ ∪ {u,v} is a 4-simplex in K
+    link_edges = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)):
+            extras = tuple(sorted(set(s) - tri_set))
+            if len(extras) == 2:
+                link_edges.add(extras)
 
-# Build graph degree = defaultdict(int) for e in link_edges: degree[e[0]] += 1 degree[e[1]] += 1
+    # Build graph
+    degree = defaultdict(int)
+    for e in link_edges:
+        degree[e[0]] += 1
+        degree[e[1]] += 1
 
-# For S^1: every vertex in link_vertices has degree 2, edges form single cycle
+    # For S^1: every vertex in link_vertices has degree 2, edges form single cycle
 
-# Check degree 2 if not all(degree.get(v, 0) == 2 for v in link_vertices): return False, f&quot;degree != 2: {dict(degree)}&quot;
+    # Check degree 2
+    if not all(degree.get(v, 0) == 2 for v in link_vertices):
+        return False, f&quot;degree != 2: {dict(degree)}&quot;
 
-# Check edges form single connected component (BFS) if not link_edges: return False, &quot;no edges&quot;
+    # Check edges form single connected component (BFS)
+    if not link_edges:
+        return False, &quot;no edges&quot;
 
-# BFS adj = defaultdict(set) for e in link_edges: adj[e[0]].add(e[1]) adj[e[1]].add(e[0])
+    # BFS
+    adj = defaultdict(set)
+    for e in link_edges:
+        adj[e[0]].add(e[1])
+        adj[e[1]].add(e[0])
 
-start = next(iter(link_vertices)) visited = {start} queue = [start] while queue: u = queue.pop() for v in adj[u]: if v not in visited: visited.add(v) queue.append(v)
+    start = next(iter(link_vertices))
+    visited = {start}
+    queue = [start]
+    while queue:
+        u = queue.pop()
+        for v in adj[u]:
+            if v not in visited:
+                visited.add(v)
+                queue.append(v)
 
-if visited != link_vertices: return False, &quot;disconnected&quot;
+    if visited != link_vertices:
+        return False, &quot;disconnected&quot;
 
-return True, &quot;circle&quot;
+    return True, &quot;circle&quot;
 OK let me just write the full code cleanly now. I&#x27;ll include all these checks.
 
 Actually, thinking more carefully: I realize the pseudomanifold condition + homology matching + connectedness + vertex links being S³ is probably sufficient. The triangle link check might be overkill, but it&#x27;s a good sanity check for local flatness.
@@ -1088,18 +1527,36 @@ Well, the code will tell us. Let me just run it.
 
 Actually let me also add a check for the total complex to make sure the boundary operator satisfies ∂ ∘ ∂ = 0.
 
-python def check_dd_zero(faces, max_dim):
-&quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0 for each k&quot;&quot;&quot; for k in range(1, max_dim): upper = sorted(faces.get(k+1, set())) mid = sorted(faces.get(k, set())) lower = sorted(faces.get(k-1, set())) if not upper or not mid or not lower: continue idx_m = {f: i for i, f in enumerate(mid)} idx_l = {f: i for i, f in enumerate(lower)}
+python
+def check_dd_zero(faces, max_dim):
+    &quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0 for each k&quot;&quot;&quot;
+    for k in range(1, max_dim):
+        upper = sorted(faces.get(k+1, set()))
+        mid = sorted(faces.get(k, set()))
+        lower = sorted(faces.get(k-1, set()))
+        if not upper or not mid or not lower:
+            continue
+        idx_m = {f: i for i, f in enumerate(mid)}
+        idx_l = {f: i for i, f in enumerate(lower)}
 
-# ∂_k : C_k → C_{k-1}
-D_k = np.zeros((len(lower), len(mid))) for j, simplex in enumerate(mid): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-D_k[idx_l[face], j] = (-1)**i
+        # ∂_k : C_k → C_{k-1}
+        D_k = np.zeros((len(lower), len(mid)))
+        for j, simplex in enumerate(mid):
+            for i in range(len(simplex)):
+                face = simplex[:i] + simplex[i+1:]
+                D_k[idx_l[face], j] = (-1)**i
 
-# ∂_{k+1} : C_{k+1} → C_k
-D_k1 = np.zeros((len(mid), len(upper))) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-D_k1[idx_m[face], j] = (-1)**i
+        # ∂_{k+1} : C_{k+1} → C_k
+        D_k1 = np.zeros((len(mid), len(upper)))
+        for j, simplex in enumerate(upper):
+            for i in range(len(simplex)):
+                face = simplex[:i] + simplex[i+1:]
+                D_k1[idx_m[face], j] = (-1)**i
 
-product = D_k @ D_k1 max_abs = np.max(np.abs(product)) ok = max_abs &lt; 1e-9 print(f&quot; ∂_{k}∘∂_{k+1} = 0? max|entry| = {max_abs:.2e} {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
+        product = D_k @ D_k1
+        max_abs = np.max(np.abs(product))
+        ok = max_abs &lt; 1e-9
+        print(f&quot;    ∂_{k}∘∂_{k+1} = 0? max|entry| = {max_abs:.2e}  {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
 OK let me include this too.
 
 One more thing: I want to display the results compactly. Let me structure the output.
@@ -1148,103 +1605,318 @@ OK, final code below. Let me also test my understanding of the simplices list �
 
 Alright:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
 # ============================================================
 # SETUP
-# ============================================================ simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ] vertices = sorted(set(v for s in simplices for v in s))
+# ============================================================
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+] vertices = sorted(set(v for s in simplices for v in s))
 
-def build_faces(simplices, max_dim=4): faces = {d: set() for d in range(max_dim + 1)} for s in simplices: for d in range(1, len(s) + 1): for sub in combinations(s, d): faces[d-1].add(tuple(sorted(sub))) return faces
+def build_faces(simplices, max_dim=4):
+    faces = {d: set() for d in range(max_dim + 1)}
+    for s in simplices:
+        for d in range(1, len(s) + 1):
+            for sub in combinations(s, d):
+                faces[d-1].add(tuple(sorted(sub)))
+    return faces
 
-def boundary_matrix(faces, dim): upper = sorted(faces.get(dim, set())) lower = sorted(faces.get(dim-1, set())) if not upper or not lower: return None, [], [] idx_l = {f: i for i, f in enumerate(lower)} M = np.zeros((len(lower), len(upper))) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-M[idx_l[face], j] = (-1)**i return M, upper, lower
+def boundary_matrix(faces, dim):
+    upper = sorted(faces.get(dim, set()))
+    lower = sorted(faces.get(dim-1, set()))
+    if not upper or not lower:
+        return None, [], []
+    idx_l = {f: i for i, f in enumerate(lower)}
+    M = np.zeros((len(lower), len(upper)))
+    for j, simplex in enumerate(upper):
+        for i in range(len(simplex)):
+            face = simplex[:i] + simplex[i+1:]
+            M[idx_l[face], j] = (-1)**i
+    return M, upper, lower
 
-def boundary_rank(faces, dim, tol=1e-9): if dim == 0: return 0
-M, _, _ = boundary_matrix(faces, dim) if M is None or M.size == 0: return 0 return int(np.linalg.matrix_rank(M, tol=tol))
+def boundary_rank(faces, dim, tol=1e-9):
+    if dim == 0:
+        return 0
+    M, _, _ = boundary_matrix(faces, dim)
+    if M is None or M.size == 0:
+        return 0
+    return int(np.linalg.matrix_rank(M, tol=tol))
 
-def betti(faces, max_dim, tol=1e-9): ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)} b = [] for d in range(max_dim + 1): n_d = len(faces.get(d, set())) b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0)) return b, ranks
+def betti(faces, max_dim, tol=1e-9):
+    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
+    b = []
+    for d in range(max_dim + 1):
+        n_d = len(faces.get(d, set()))
+        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
+    return b, ranks
 
-def euler(faces): return sum(((-1)**d) * len(f) for d, f in faces.items())
+def euler(faces):
+    return sum(((-1)**d) * len(f) for d, f in faces.items())
 
 def check_dd(faces, max_dim):
-&quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0&quot;&quot;&quot; results = [] for k in range(1, max_dim):
-Mk, _, _ = boundary_matrix(faces, k)
-Mk1, _, _ = boundary_matrix(faces, k+1) if Mk is None or Mk1 is None: continue if Mk.shape[1] != Mk1.shape[0]: results.append((k, None)) continue prod = Mk @ Mk1 results.append((k, float(np.max(np.abs(prod))) if prod.size else 0.0)) return results
+    &quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0&quot;&quot;&quot;
+    results = []
+    for k in range(1, max_dim):
+        Mk, _, _ = boundary_matrix(faces, k)
+        Mk1, _, _ = boundary_matrix(faces, k+1)
+        if Mk is None or Mk1 is None:
+            continue
+        if Mk.shape[1] != Mk1.shape[0]:
+            results.append((k, None))
+            continue
+        prod = Mk @ Mk1
+        results.append((k, float(np.max(np.abs(prod))) if prod.size else 0.0))
+    return results
 Hmm, this is getting long. Let me just write the full code in one go, keeping it clean.
 
 Actually, one important note: the boundary_matrix function indexes idx_l[face] which will fail if face is not in lower. But since lower is faces[dim-1] and every face of a dim-simplex is in faces[dim-1] (by our construction), this should work.
 
 Let me finalize:
 
-python import numpy as np from itertools import combinations from collections import defaultdict
+python
+import numpy as np
+from itertools import combinations
+from collections import defaultdict
 
-simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
+simplices = [
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
+    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+]
 
-def build_faces(simplices, max_dim=4): faces = {d: set() for d in range(max_dim + 1)} for s in simplices: for d in range(1, len(s) + 1): for sub in combinations(s, d): faces[d-1].add(tuple(sorted(sub))) return faces
+def build_faces(simplices, max_dim=4):
+    faces = {d: set() for d in range(max_dim + 1)}
+    for s in simplices:
+        for d in range(1, len(s) + 1):
+            for sub in combinations(s, d):
+                faces[d-1].add(tuple(sorted(sub)))
+    return faces
 
-def boundary_matrix(faces, dim): upper = sorted(faces.get(dim, set())) lower = sorted(faces.get(dim-1, set())) if not upper or not lower: return None, [], [] idx_l = {f: i for i, f in enumerate(lower)} M = np.zeros((len(lower), len(upper))) for j, simplex in enumerate(upper): for i in range(len(simplex)): face = simplex[:i] + simplex[i+1:]
-M[idx_l[face], j] = (-1)**i return M, upper, lower
+def boundary_matrix(faces, dim):
+    upper = sorted(faces.get(dim, set()))
+    lower = sorted(faces.get(dim-1, set()))
+    if not upper or not lower: return None, [], []
+    idx_l = {f: i for i, f in enumerate(lower)}
+    M = np.zeros((len(lower), len(upper)))
+    for j, simplex in enumerate(upper):
+        for i in range(len(simplex)):
+            face = simplex[:i] + simplex[i+1:]
+            M[idx_l[face], j] = (-1)**i
+    return M, upper, lower
 
-def boundary_rank(faces, dim, tol=1e-9): if dim == 0: return 0
-M, _, _ = boundary_matrix(faces, dim) if M is None or M.size == 0: return 0 return int(np.linalg.matrix_rank(M, tol=tol))
+def boundary_rank(faces, dim, tol=1e-9):
+    if dim == 0: return 0
+    M, _, _ = boundary_matrix(faces, dim)
+    if M is None or M.size == 0: return 0
+    return int(np.linalg.matrix_rank(M, tol=tol))
 
-def betti(faces, max_dim, tol=1e-9): ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)} b = [] for d in range(max_dim + 1): n_d = len(faces.get(d, set())) b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0)) return b, ranks
+def betti(faces, max_dim, tol=1e-9):
+    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
+    b = []
+    for d in range(max_dim + 1):
+        n_d = len(faces.get(d, set()))
+        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
+    return b, ranks
 
-def euler(faces): return sum(((-1)**d) * len(f) for d, f in faces.items())
+def euler(faces):
+    return sum(((-1)**d) * len(f) for d, f in faces.items())
 
 # ============================================================
 # Main
-# ============================================================ faces = build_faces(simplices, 4) print(&quot;=&quot;*78) print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;) print(&quot;=&quot;*78)
+# ============================================================
+faces = build_faces(simplices, 4)
+print(&quot;=&quot;*78)
+print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;)
+print(&quot;=&quot;*78)
 
-# [1] f-vector and Euler print(&quot;\n[1] f-vector and Euler characteristic&quot;) for d in range(5): print(f&quot; f_{d} = {len(faces.get(d, set()))}&quot;) chi = euler(faces) print(f&quot; χ = {chi} (S^4: 2) {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
+# [1] f-vector and Euler
+print(&quot;\n[1] f-vector and Euler characteristic&quot;)
+for d in range(5):
+    print(f&quot;    f_{d} = {len(faces.get(d, set()))}&quot;)
+chi = euler(faces)
+print(f&quot;    χ = {chi}   (S^4: 2)  {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
 
-# [2] Chain complex condition print(&quot;\n[2] Chain complex condition (∂_k ∘ ∂_{k+1} = 0)&quot;) dd_ok = True for k in range(1, 4):
-Mk, _, _ = boundary_matrix(faces, k)
-Mk1, _, _ = boundary_matrix(faces, k+1) if Mk is None or Mk1 is None: continue prod = Mk @ Mk1 mx = float(np.max(np.abs(prod))) if prod.size else 0.0 ok = mx &lt; 1e-9 dd_ok &amp;= ok print(f&quot; ∂_{k}∘∂_{k+1}: max|entry| = {mx:.2e} {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
+# [2] Chain complex condition
+print(&quot;\n[2] Chain complex condition  (∂_k ∘ ∂_{k+1} = 0)&quot;)
+dd_ok = True
+for k in range(1, 4):
+    Mk, _, _ = boundary_matrix(faces, k)
+    Mk1, _, _ = boundary_matrix(faces, k+1)
+    if Mk is None or Mk1 is None: continue
+    prod = Mk @ Mk1
+    mx = float(np.max(np.abs(prod))) if prod.size else 0.0
+    ok = mx &lt; 1e-9
+    dd_ok &amp;= ok
+    print(f&quot;    ∂_{k}∘∂_{k+1}: max|entry| = {mx:.2e}  {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
 
-# [3] Pseudomanifold print(&quot;\n[3] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;) tetra_count = defaultdict(int) for s in simplices: for tet in combinations(s, 4): tetra_count[tuple(sorted(tet))] += 1 bad = {t: c for t, c in tetra_count.items() if c != 2} print(f&quot; Total tetrahedra: {len(tetra_count)}&quot;) print(f&quot; Not in exactly 2: {len(bad)}&quot;) for t, c in list(bad.items())[:5]: print(f&quot; {t}: {c}&quot;) pseudo_ok = (len(bad) == 0) print(f&quot; → {&#x27;✓&#x27; if pseudo_ok else &#x27;✗&#x27;}&quot;)
+# [3] Pseudomanifold
+print(&quot;\n[3] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;)
+tetra_count = defaultdict(int)
+for s in simplices:
+    for tet in combinations(s, 4):
+        tetra_count[tuple(sorted(tet))] += 1
+bad = {t: c for t, c in tetra_count.items() if c != 2}
+print(f&quot;    Total tetrahedra: {len(tetra_count)}&quot;)
+print(f&quot;    Not in exactly 2: {len(bad)}&quot;)
+for t, c in list(bad.items())[:5]:
+    print(f&quot;      {t}: {c}&quot;)
+pseudo_ok = (len(bad) == 0)
+print(f&quot;    → {&#x27;✓&#x27; if pseudo_ok else &#x27;✗&#x27;}&quot;)
 
-# [4] Homology of 4-complex print(&quot;\n[4] Homology of the 4-complex&quot;) betti_full, ranks_full = betti(faces, 4) for d in range(1, 5): print(f&quot; rank(∂_{d}) = {ranks_full[d]}&quot;) print(f&quot; Betti: b_0={betti_full[0]}, b_1={betti_full[1]}, &quot; f&quot;b_2={betti_full[2]}, b_3={betti_full[3]}, b_4={betti_full[4]}&quot;) print(f&quot; S^4 expects: [1, 0, 0, 0, 1]&quot;) hom_ok = (betti_full == [1, 0, 0, 0, 1]) print(f&quot; → {&#x27;✓ MATCHES S^4&#x27; if hom_ok else &#x27;✗ MISMATCH&#x27;}&quot;) pd_ok = (betti_full[0] == betti_full[4]) and (betti_full[1] == betti_full[3]) print(f&quot; Poincaré duality: b_0=b_4? {betti_full[0]==betti_full[4]}, &quot; f&quot;b_1=b_3? {betti_full[1]==betti_full[3]} → {&#x27;✓&#x27; if pd_ok else &#x27;✗&#x27;}&quot;)
+# [4] Homology of 4-complex
+print(&quot;\n[4] Homology of the 4-complex&quot;)
+betti_full, ranks_full = betti(faces, 4)
+for d in range(1, 5):
+    print(f&quot;    rank(∂_{d}) = {ranks_full[d]}&quot;)
+print(f&quot;    Betti: b_0={betti_full[0]}, b_1={betti_full[1]}, &quot;
+      f&quot;b_2={betti_full[2]}, b_3={betti_full[3]}, b_4={betti_full[4]}&quot;)
+print(f&quot;    S^4 expects: [1, 0, 0, 0, 1]&quot;)
+hom_ok = (betti_full == [1, 0, 0, 0, 1])
+print(f&quot;    → {&#x27;✓ MATCHES S^4&#x27; if hom_ok else &#x27;✗ MISMATCH&#x27;}&quot;)
+pd_ok = (betti_full[0] == betti_full[4]) and (betti_full[1] == betti_full[3])
+print(f&quot;    Poincaré duality: b_0=b_4? {betti_full[0]==betti_full[4]}, &quot;
+      f&quot;b_1=b_3? {betti_full[1]==betti_full[3]}  → {&#x27;✓&#x27; if pd_ok else &#x27;✗&#x27;}&quot;)
 
-# [5] Connectedness print(&quot;\n[5] Connectedness&quot;) adj = defaultdict(set) for e in faces[1]: u, v = e adj[u].add(v); adj[v].add(u) visited = {vertices[0]} queue = [vertices[0]] while queue: u = queue.pop() for v in adj[u]: if v not in visited: visited.add(v); queue.append(v) conn_ok = (len(visited) == len(vertices)) print(f&quot; Reachable: {len(visited)}/{len(vertices)} → {&#x27;✓&#x27; if conn_ok else &#x27;✗&#x27;}&quot;)
+# [5] Connectedness
+print(&quot;\n[5] Connectedness&quot;)
+adj = defaultdict(set)
+for e in faces[1]:
+    u, v = e
+    adj[u].add(v); adj[v].add(u)
+visited = {vertices[0]} queue = [vertices[0]]
+while queue:
+    u = queue.pop()
+    for v in adj[u]:
+        if v not in visited:
+            visited.add(v); queue.append(v)
+conn_ok = (len(visited) == len(vertices))
+print(f&quot;    Reachable: {len(visited)}/{len(vertices)}  → {&#x27;✓&#x27; if conn_ok else &#x27;✗&#x27;}&quot;)
 
-# [6] Vertex links print(&quot;\n[6] Vertex links — each should be S^3 (b=[1,0,0,1], χ=0)&quot;) all_links_S3 = True for v in vertices:
-# Build link facets = set() for s in simplices: if v in s: f = tuple(sorted(set(s) - {v})) if f: facets.add(f) link_faces = defaultdict(set) for f in facets: for d in range(1, len(f) + 1): for sub in combinations(f, d): link_faces[d-1].add(tuple(sorted(sub))) link_faces = dict(link_faces)
+# [6] Vertex links
+print(&quot;\n[6] Vertex links — each should be S^3 (b=[1,0,0,1], χ=0)&quot;)
+all_links_S3 = True
+for v in vertices:
+    # Build link
+    facets = set()
+    for s in simplices:
+        if v in s:
+            f = tuple(sorted(set(s) - {v}))
+            if f: facets.add(f)
+    link_faces = defaultdict(set)
+    for f in facets:
+        for d in range(1, len(f) + 1):
+            for sub in combinations(f, d):
+                link_faces[d-1].add(tuple(sorted(sub)))
+    link_faces = dict(link_faces)
 
-if not link_faces: print(f&quot; {v}: EMPTY&quot;) all_links_S3 = False continue
+    if not link_faces:
+        print(f&quot;    {v}: EMPTY&quot;)
+        all_links_S3 = False
+        continue
 
-max_d = max(link_faces.keys()) link_betti, link_ranks = betti(link_faces, max_d) link_chi = euler(link_faces) fv = [len(link_faces.get(d, set())) for d in range(max_d+1)]
+    max_d = max(link_faces.keys())
+    link_betti, link_ranks = betti(link_faces, max_d)
+    link_chi = euler(link_faces)
+    fv = [len(link_faces.get(d, set())) for d in range(max_d+1)]
 
-# Normalize betti to length 4 (pad with 0) b4 = link_betti + [0]*(4 - len(link_betti)) is_S3 = (b4[:4] == [1, 0, 0, 1]) and (link_chi == 0) if not is_S3: all_links_S3 = False
+    # Normalize betti to length 4 (pad with 0)
+    b4 = link_betti + [0]*(4 - len(link_betti))
+    is_S3 = (b4[:4] == [1, 0, 0, 1]) and (link_chi == 0)
+    if not is_S3:
+        all_links_S3 = False
 
-print(f&quot; {v}: facets={len(facets):2d}, f-vec={fv}, &quot; f&quot;Betti={b4[:4]}, χ={link_chi} {&#x27;✓&#x27; if is_S3 else &#x27;✗&#x27;}&quot;)
+    print(f&quot;    {v}: facets={len(facets):2d}, f-vec={fv}, &quot;
+          f&quot;Betti={b4[:4]}, χ={link_chi}  {&#x27;✓&#x27; if is_S3 else &#x27;✗&#x27;}&quot;)
 
-print(f&quot;\n → {&#x27;✓ ALL vertex links are S^3&#x27; if all_links_S3 else &#x27;✗ some links NOT S^3&#x27;}&quot;)
+print(f&quot;\n    → {&#x27;✓ ALL vertex links are S^3&#x27; if all_links_S3 else &#x27;✗ some links NOT S^3&#x27;}&quot;)
 
-# [7] Triangle links (circle check for local flatness) print(&quot;\n[7] Triangle links — each should be a circle (S^1)&quot;) all_circles = True worst = [] for tri in sorted(faces[2]): tri_set = set(tri)
-# Vertices of link = &quot;extra&quot; vertices u with τ∪{u} a tetrahedron in K
-# Since K is generated by 4-simplices, τ∪{u} is a face iff there&#x27;s a 4-simplex containing τ∪{u} link_vertices = set() link_edges = set() for s in simplices: if tri_set.issubset(set(s)): extras = list(set(s) - tri_set) for e in extras: link_vertices.add(e) if len(extras) == 2: link_edges.add(tuple(sorted(extras)))
+# [7] Triangle links (circle check for local flatness)
+print(&quot;\n[7] Triangle links — each should be a circle (S^1)&quot;)
+all_circles = True worst = []
+for tri in sorted(faces[2]):
+    tri_set = set(tri)
+    # Vertices of link = &quot;extra&quot; vertices u with τ∪{u} a tetrahedron in K
+    # Since K is generated by 4-simplices, τ∪{u} is a face iff there&#x27;s a 4-simplex containing τ∪{u}
+    link_vertices = set()
+    link_edges = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)):
+            extras = list(set(s) - tri_set)
+            for e in extras:
+                link_vertices.add(e)
+            if len(extras) == 2:
+                link_edges.add(tuple(sorted(extras)))
 
-# Build graph and check degree 2 degree = defaultdict(int) for e in link_edges: degree[e[0]] += 1 degree[e[1]] += 1
+    # Build graph and check degree 2
+    degree = defaultdict(int)
+    for e in link_edges:
+        degree[e[0]] += 1
+        degree[e[1]] += 1
 
-if not link_vertices: continue
+    if not link_vertices:
+        continue
 
-degrees_ok = all(degree.get(v, 0) == 2 for v in link_vertices)
-# Connectedness adj = defaultdict(set) for e in link_edges: adj[e[0]].add(e[1]); adj[e[1]].add(e[0]) if link_edges: start = next(iter(link_vertices)) vis = {start}; q = [start] while q: u = q.pop() for w in adj[u]: if w not in vis: vis.add(w); q.append(w) connected = (vis == link_vertices) else: connected = False
+    degrees_ok = all(degree.get(v, 0) == 2 for v in link_vertices)
+    # Connectedness
+    adj = defaultdict(set)
+    for e in link_edges:
+        adj[e[0]].add(e[1]); adj[e[1]].add(e[0])
+    if link_edges:
+        start = next(iter(link_vertices))
+        vis = {start}; q = [start]
+        while q:
+            u = q.pop()
+            for w in adj[u]:
+                if w not in vis:
+                    vis.add(w); q.append(w)
+        connected = (vis == link_vertices)
+    else:
+        connected = False
 
-is_circle = degrees_ok and connected if not is_circle: all_circles = False worst.append((tri, dict(degree), connected))
+    is_circle = degrees_ok and connected
+    if not is_circle:
+        all_circles = False
+        worst.append((tri, dict(degree), connected))
 
-if all_circles: print(f&quot; All {len(faces[2])} triangle links: degree-2 &amp; connected → circles ✓&quot;) else: print(f&quot; ⚠ {len(worst)}/{len(faces[2])} triangle links NOT circles:&quot;) for tri, deg, conn in worst[:10]: print(f&quot; {tri}: degrees={deg}, connected={conn}&quot;)
+if all_circles:
+    print(f&quot;    All {len(faces[2])} triangle links: degree-2 &amp; connected → circles ✓&quot;)
+else:
+    print(f&quot;    ⚠ {len(worst)}/{len(faces[2])} triangle links NOT circles:&quot;)
+    for tri, deg, conn in worst[:10]:
+        print(f&quot;      {tri}: degrees={deg}, connected={conn}&quot;)
 
-# [8] FINAL VERDICT print(&quot;\n&quot; + &quot;=&quot;*78) print(&quot;FINAL VERDICT&quot;) print(&quot;=&quot;*78) checks = {
-&#x27;χ = 2 (Euler characteristic)&#x27;: chi == 2,
-&#x27;∂∘∂ = 0 (chain complex)&#x27;: dd_ok,
-&#x27;pseudomanifold (tet in 2 simplices)&#x27;: pseudo_ok,
-&#x27;homology = S^4 (b=[1,0,0,0,1])&#x27;: hom_ok,
-&#x27;Poincaré duality&#x27;: pd_ok,
-&#x27;connected&#x27;: conn_ok,
-&#x27;all vertex links are S^3&#x27;: all_links_S3,
-&#x27;all triangle links are circles&#x27;: all_circles, } for name, ok in checks.items(): print(f&quot; [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;) all_ok = all(checks.values()) print(f&quot;\n → Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;) print(&quot;=&quot;*78) I think this is good. Let me double check the triangle link check once more.
+# [8] FINAL VERDICT
+print(&quot;\n&quot; + &quot;=&quot;*78)
+print(&quot;FINAL VERDICT&quot;)
+print(&quot;=&quot;*78)
+checks = {
+    &#x27;χ = 2 (Euler characteristic)&#x27;: chi == 2,
+    &#x27;∂∘∂ = 0 (chain complex)&#x27;: dd_ok,
+    &#x27;pseudomanifold (tet in 2 simplices)&#x27;: pseudo_ok,
+    &#x27;homology = S^4 (b=[1,0,0,0,1])&#x27;: hom_ok,
+    &#x27;Poincaré duality&#x27;: pd_ok,
+    &#x27;connected&#x27;: conn_ok,
+    &#x27;all vertex links are S^3&#x27;: all_links_S3,
+    &#x27;all triangle links are circles&#x27;: all_circles,
+}
+for name, ok in checks.items():
+    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
+all_ok = all(checks.values())
+print(f&quot;\n  → Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;)
+print(&quot;=&quot;*78)
+I think this is good. Let me double check the triangle link check once more.
 
 For triangle τ, in the link (which is 1-dimensional for a triangle in a 4-manifold):
 

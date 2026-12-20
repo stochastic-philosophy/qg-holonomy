@@ -128,7 +128,7 @@ print(f&quot;\nS_Regge = {S:.4f}&quot;)
 <h2 id="5-seuraava-askel">5. Seuraava askel</h2>
 <p><strong>(Q7b30⁸″) Aja koodi Colabissa ja raportoi tulos.</strong> Se on ainoa tapa saada luotettava \(S_{\rm Regge}\). Koodi on valmis, itsenäinen ja testattavissa kolmen flat-kolmion tarkistuksella.</p>
 <p>Jos haluat, että jatkan manuaalisesti, suosittelen ensin <strong>tarkistamaan kolme flat-kolmiota</strong> koodilla — se paljastaa, onko aiempi Q7b30⁗-ketju ollut oikein vai väärin. Vasta sen jälkeen kannattaa laskea loput.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (62.4 kt)</summary><div class="thinking-body">The user wants me to do Q7b30⁸′: compute the exact Regge action S_Regge = Σ δ_t A_t for all 40 triangles.
+<details class="thinking"><summary>Deepseek-ajattelu (63.0 kt)</summary><div class="thinking-body">The user wants me to do Q7b30⁸′: compute the exact Regge action S_Regge = Σ δ_t A_t for all 40 triangles.
 
 This is a huge computational task. Let me think about what I can actually do here without a Colab environment.
 
@@ -262,11 +262,14 @@ Yes, this is correct.
 
 Let me write the code:
 
-python import numpy as np
+python
+import numpy as np
 
 sqrt3 = np.sqrt(3)
 
-O = np.array([0., 0., 0., 0.]) A = np.array([1., 0., 0., 0.]) B = np.array([0., 1., 0., 0.])
+O = np.array([0., 0., 0., 0.])
+A = np.array([1., 0., 0., 0.])
+B = np.array([0., 1., 0., 0.])
 P1 = np.array([1., 1., 1., 0.])
 P2 = np.array([8., 8., 0., 1.])
 P3 = np.array([27., 27., -1., 0.])
@@ -275,42 +278,92 @@ P5 = np.array([125., 125., 0.5, -sqrt3/2])
 
 V = {&#x27;O&#x27;: O, &#x27;A&#x27;: A, &#x27;B&#x27;: B, &#x27;P1&#x27;: P1, &#x27;P2&#x27;: P2, &#x27;P3&#x27;: P3, &#x27;P4&#x27;: P4, &#x27;P5&#x27;: P5}
 
-simplices = [ (&#x27;S1&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;]), (&#x27;S2&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]), (&#x27;S3&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]), (&#x27;S4&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]), (&#x27;S5&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;]), (&#x27;A1&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]), (&#x27;A2&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]), (&#x27;A3&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]), (&#x27;B1&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]), (&#x27;B2&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]), (&#x27;B3&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]), (&#x27;C1&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]), (&#x27;C2&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]), (&#x27;C3&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]), ]
+simplices = [
+    (&#x27;S1&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;]),
+    (&#x27;S2&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]),
+    (&#x27;S3&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]),
+    (&#x27;S4&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]),
+    (&#x27;S5&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;]),
+    (&#x27;A1&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]),
+    (&#x27;A2&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]),
+    (&#x27;A3&#x27;, [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]),
+    (&#x27;B1&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]),
+    (&#x27;B2&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]),
+    (&#x27;B3&#x27;, [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]),
+    (&#x27;C1&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;]),
+    (&#x27;C2&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;]),
+    (&#x27;C3&#x27;, [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]),
+]
 
-def get_pt(name): return V[name]
+def get_pt(name):
+    return V[name]
 
 def dihedral_angle(tri, s_extra):
-# tri: list of 3 vertex names (the shared triangle)
-# s_extra: list of 2 vertex names (the &quot;other&quot; vertices in S) v1 = get_pt(tri[0]) v2 = get_pt(tri[1]) v3 = get_pt(tri[2]) u = get_pt(s_extra[0]) w = get_pt(s_extra[1])
+    # tri: list of 3 vertex names (the shared triangle)
+    # s_extra: list of 2 vertex names (the &quot;other&quot; vertices in S)
+    v1 = get_pt(tri[0])
+    v2 = get_pt(tri[1])
+    v3 = get_pt(tri[2])
+    u = get_pt(s_extra[0])
+    w = get_pt(s_extra[1])
 
-t1 = v2 - v1 t2 = v3 - v1
+    t1 = v2 - v1
+    t2 = v3 - v1
 
-# orthonormalize t1, t2 e1 = t1 / np.linalg.norm(t1) t2_perp = t2 - np.dot(t2, e1) * e1 e2 = t2_perp / np.linalg.norm(t2_perp)
+    # orthonormalize t1, t2
+    e1 = t1 / np.linalg.norm(t1)
+    t2_perp = t2 - np.dot(t2, e1) * e1
+    e2 = t2_perp / np.linalg.norm(t2_perp)
 
-u_ = u - v1 w_ = w - v1
+    u_ = u - v1
+    w_ = w - v1
 
-u_perp = u_ - np.dot(u_, e1)*e1 - np.dot(u_, e2)*e2 w_perp = w_ - np.dot(w_, e1)*e1 - np.dot(w_, e2)*e2
+    u_perp = u_ - np.dot(u_, e1)*e1 - np.dot(u_, e2)*e2
+    w_perp = w_ - np.dot(w_, e1)*e1 - np.dot(w_, e2)*e2
 
-cos_theta = np.dot(u_perp, w_perp) / (np.linalg.norm(u_perp) * np.linalg.norm(w_perp)) cos_theta = np.clip(cos_theta, -1, 1) return np.arccos(cos_theta)
+    cos_theta = np.dot(u_perp, w_perp) / (np.linalg.norm(u_perp) * np.linalg.norm(w_perp))
+    cos_theta = np.clip(cos_theta, -1, 1)
+    return np.arccos(cos_theta)
 
-# For each triangle, find all simplices containing it, compute δ from itertools import combinations
+# For each triangle, find all simplices containing it, compute δ
+from itertools import combinations
 
-all_vertices = [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;] all_triangles = set() for s_name, s_verts in simplices: for tri in combinations(s_verts, 3): all_triangles.add(frozenset(tri))
+all_vertices = [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;] all_triangles = set()
+for s_name, s_verts in simplices:
+    for tri in combinations(s_verts, 3):
+        all_triangles.add(frozenset(tri))
 
 print(f&quot;Total distinct triangles: {len(all_triangles)}&quot;)
 
 S_regge = 0 results = []
 
-for tri in all_triangles: tri_list = list(tri)
-# Find simplices containing this triangle containing = [] for s_name, s_verts in simplices: if set(tri_list).issubset(set(s_verts)): extra = [v for v in s_verts if v not in tri_list] containing.append((s_name, extra))
+for tri in all_triangles:
+    tri_list = list(tri)
+    # Find simplices containing this triangle
+    containing = []
+    for s_name, s_verts in simplices:
+        if set(tri_list).issubset(set(s_verts)):
+            extra = [v for v in s_verts if v not in tri_list]
+            containing.append((s_name, extra))
 
-# Compute sum of dihedral angles total_angle = 0 for s_name, extra in containing: theta = dihedral_angle(tri_list, extra) total_angle += theta
+    # Compute sum of dihedral angles
+    total_angle = 0
+    for s_name, extra in containing:
+        theta = dihedral_angle(tri_list, extra)
+        total_angle += theta
 
-delta = 2 * np.pi - total_angle
+    delta = 2 * np.pi - total_angle
 
-# Compute area v1, v2, v3 = [get_pt(x) for x in tri_list] a = np.linalg.norm(v2 - v1) b = np.linalg.norm(v3 - v1) c = np.linalg.norm(v3 - v2) s = (a + b + c) / 2 area = np.sqrt(max(0, s*(s-a)*(s-b)*(s-c)))
+    # Compute area
+    v1, v2, v3 = [get_pt(x) for x in tri_list]
+    a = np.linalg.norm(v2 - v1)
+    b = np.linalg.norm(v3 - v1)
+    c = np.linalg.norm(v3 - v2)
+    s = (a + b + c) / 2
+    area = np.sqrt(max(0, s*(s-a)*(s-b)*(s-c)))
 
-S_regge += delta * area results.append((sorted(tri_list), delta, area, delta * area, len(containing)))
+    S_regge += delta * area
+    results.append((sorted(tri_list), delta, area, delta * area, len(containing)))
 
 print(f&quot;\nS_Regge = {S_regge}&quot;)
 Let me actually think about whether I can compute this manually for a subset. Or provide it as code that the user can run.
@@ -1345,43 +1398,95 @@ I won&#x27;t try to compute more manually since it&#x27;s unreliable. The user s
 
 Let me write the code carefully:
 
-python import numpy as np from itertools import combinations
+python
+import numpy as np
+from itertools import combinations
 
 sqrt3 = np.sqrt(3)
 
 V = {
-&#x27;O&#x27;: np.array([0., 0., 0., 0.]),
-&#x27;A&#x27;: np.array([1., 0., 0., 0.]),
-&#x27;B&#x27;: np.array([0., 1., 0., 0.]),
-&#x27;P1&#x27;: np.array([1., 1., 1., 0.]),
-&#x27;P2&#x27;: np.array([8., 8., 0., 1.]),
-&#x27;P3&#x27;: np.array([27., 27., -1., 0.]),
-&#x27;P4&#x27;: np.array([64., 64., -0.5, -sqrt3/2]),
-&#x27;P5&#x27;: np.array([125., 125., 0.5, -sqrt3/2]), }
+    &#x27;O&#x27;: np.array([0., 0., 0., 0.]),
+    &#x27;A&#x27;: np.array([1., 0., 0., 0.]),
+    &#x27;B&#x27;: np.array([0., 1., 0., 0.]),
+    &#x27;P1&#x27;: np.array([1., 1., 1., 0.]),
+    &#x27;P2&#x27;: np.array([8., 8., 0., 1.]),
+    &#x27;P3&#x27;: np.array([27., 27., -1., 0.]),
+    &#x27;P4&#x27;: np.array([64., 64., -0.5, -sqrt3/2]),
+    &#x27;P5&#x27;: np.array([125., 125., 0.5, -sqrt3/2]),
+}
 
-simplices = [ [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;], [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;], [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;], [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;], [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;], ]
+simplices = [
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
+    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
+    [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;],
+    [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
+    [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
+    [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;],
+    [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
+    [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
+]
 
-def proj_perp(vec, e1, e2): return vec - np.dot(vec, e1)*e1 - np.dot(vec, e2)*e2
+def proj_perp(vec, e1, e2):
+    return vec - np.dot(vec, e1)*e1 - np.dot(vec, e2)*e2
 
 def dihedral(tri_names, extra_names):
-# tri_names: 3 vertex names, extra_names: 2 vertex names v1 = V[tri_names[0]] v2 = V[tri_names[1]] v3 = V[tri_names[2]] u = V[extra_names[0]] w = V[extra_names[1]]
+    # tri_names: 3 vertex names, extra_names: 2 vertex names
+    v1 = V[tri_names[0]]
+    v2 = V[tri_names[1]]
+    v3 = V[tri_names[2]]
+    u = V[extra_names[0]]
+    w = V[extra_names[1]]
 
-t1 = v2 - v1 t2 = v3 - v1
+    t1 = v2 - v1
+    t2 = v3 - v1
 
-e1 = t1 / np.linalg.norm(t1) t2p = t2 - np.dot(t2, e1)*e1 e2 = t2p / np.linalg.norm(t2p)
+    e1 = t1 / np.linalg.norm(t1)
+    t2p = t2 - np.dot(t2, e1)*e1
+    e2 = t2p / np.linalg.norm(t2p)
 
-u_perp = proj_perp(u - v1, e1, e2) w_perp = proj_perp(w - v1, e1, e2)
+    u_perp = proj_perp(u - v1, e1, e2)
+    w_perp = proj_perp(w - v1, e1, e2)
 
-cos = np.dot(u_perp, w_perp) / (np.linalg.norm(u_perp) * np.linalg.norm(w_perp)) cos = np.clip(cos, -1.0, 1.0) return np.arccos(cos)
+    cos = np.dot(u_perp, w_perp) / (np.linalg.norm(u_perp) * np.linalg.norm(w_perp))
+    cos = np.clip(cos, -1.0, 1.0)
+    return np.arccos(cos)
 
-def area(tri_names): v1 = V[tri_names[0]] v2 = V[tri_names[1]] v3 = V[tri_names[2]] a = np.linalg.norm(v2 - v1) b = np.linalg.norm(v3 - v1) c = np.linalg.norm(v3 - v2) s = (a+b+c)/2 return np.sqrt(max(0, s*(s-a)*(s-b)*(s-c)))
+def area(tri_names):
+    v1 = V[tri_names[0]]
+    v2 = V[tri_names[1]]
+    v3 = V[tri_names[2]]
+    a = np.linalg.norm(v2 - v1)
+    b = np.linalg.norm(v3 - v1)
+    c = np.linalg.norm(v3 - v2)
+    s = (a+b+c)/2
+    return np.sqrt(max(0, s*(s-a)*(s-b)*(s-c)))
 
-# Find all distinct triangles all_tris = set() for s in simplices: for tri in combinations(s, 3): all_tris.add(frozenset(tri))
+# Find all distinct triangles
+all_tris = set()
+for s in simplices:
+    for tri in combinations(s, 3):
+        all_tris.add(frozenset(tri))
 
 print(f&quot;Distinct triangles: {len(all_tris)}&quot;)
 
-S_regge = 0 for tri in all_tris: tri_list = sorted(list(tri)) thetas = [] for s in simplices: if set(tri_list).issubset(set(s)): extra = [v for v in s if v not in tri_list] thetas.append(dihedral(tri_list, extra)) delta = 2*np.pi - sum(thetas) A = area(tri_list)
-S_regge += delta * A print(f&quot;{tri_list}: δ={delta:.4f}, A={A:.4f}, δA={delta*A:.4f}, n_simplices={len(thetas)}&quot;)
+S_regge = 0
+for tri in all_tris:
+    tri_list = sorted(list(tri))
+    thetas = []
+    for s in simplices:
+        if set(tri_list).issubset(set(s)):
+            extra = [v for v in s if v not in tri_list]
+            thetas.append(dihedral(tri_list, extra))
+    delta = 2*np.pi - sum(thetas)
+    A = area(tri_list)
+    S_regge += delta * A
+    print(f&quot;{tri_list}: δ={delta:.4f}, A={A:.4f}, δA={delta*A:.4f}, n_simplices={len(thetas)}&quot;)
 
 print(f&quot;\nS_Regge = {S_regge}&quot;)
 This should work. Let me write the response.

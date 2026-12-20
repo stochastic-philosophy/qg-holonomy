@@ -616,7 +616,9 @@ Määritellään Newtonin gravitaatiopotentiaalin operaattori muodollisesti mass
 
 Ja gravitaatiokenttä:
 
+\[
 \hat{\mathbf g}=-\nabla\hat\Phi
+\]
 
 Tämä ei vielä tarkoita, että olisimme kvantittaneet gravitaation itsenäisenä dynaamisena kenttänä. Olemme ainoastaan määritelleet aineen operaattorista johdetun suureen Newtonin rajalla.
 
@@ -852,11 +854,15 @@ Yhdistämällä nämä saadaan
 
 eli
 
+\[
 \boxed{\nu=\frac{mc^2}{h}}
+\]
 
 Tai kulmataajuutena:
 
+\[
 \boxed{\omega=\frac{mc^2}{\hbar}}
+\]
 
 Tämä on hiukkasen Comptonin taajuus tai jälkimmäisessä tapauksessa Comptonin kulmataajuus.
 
@@ -864,7 +870,9 @@ Kun käytetään luonnollisia yksiköitä, joissa
 
 saadaan hämmästyttävän yksinkertainen yhteys:
 
+\[
 \boxed{m=\omega}
+\]
 
 Massa ja kulmataajuus ovat tällöin numeerisesti sama suure lepokehyksessä.
 
@@ -1082,7 +1090,9 @@ Ratkaistaan gravitaatiopotentiaali:
 
 Gravitaatiokiihtyvyys on
 
+\[
 \mathbf g=-\nabla\Phi
+\]
 
 Joten
 
@@ -1434,7 +1444,9 @@ Otetaan fotonin neliliikemäärää vastaava matriisi:
 
 Sen determinantti on
 
+\[
 \det P=\frac{E^2}{c^2}-|\mathbf p|^2
+\]
 
 Massattomalle fotonille:
 
@@ -1656,19 +1668,27 @@ Lähdetään jälleen Penrosen käyttämistä yhtälöistä:
 
 Tästä saamme Comptonin taajuuden:
 
+\[
 \boxed{\nu_C=\frac{mc^2}{h}}
+\]
 
 Comptonin aallonpituus puolestaan on
 
+\[
 \boxed{\lambda_C=\frac{h}{mc}}
+\]
 
 Ja näitä vastaava aikajakso, jota kutsutaan Comptonin ajaksi tai Comptonin jaksoksi, on
 
+\[
 \boxed{T_C=\frac{h}{mc^2}}
+\]
 
 Näiden välillä on siis täsmällinen yhteys:
 
+\[
 \boxed{\lambda_C=cT_C}
+\]
 
 Toisin sanoen Comptonin aallonpituus on matka, jonka valo kulkee yhden Comptonin jakson aikana.
 
@@ -2060,7 +2080,9 @@ Tämä on erityisen tärkeää meidän tutkimusongelmallemme.
 
 Tavallinen kolmen hiukkasen aaltofunktio kirjoitetaan:
 
+\[
 \Psi(\mathbf x_1,\mathbf x_2,\mathbf x_3,t)
+\]
 
 Huomaa jotakin olennaista:
 
@@ -2210,7 +2232,9 @@ Molemmissa tapauksissa kokonaisenergia on
 
 Kokonaisliikemäärä on
 
+\[
 \mathbf p_{\mathrm{tot}}=0
+\]
 
 Ja invariantti massa on
 
@@ -2550,17 +2574,25 @@ Jokaisella on kaksi mahdollista perustilaa:
 
 Niiden Hilbertin avaruudet ovat
 
+\[
 \mathcal H_A=\mathbb C^2
+\]
 
+\[
 \mathcal H_B=\mathbb C^2
+\]
 
+\[
 \mathcal H_C=\mathbb C^2
+\]
 
 Koko systeemin Hilbertin avaruus on
 
 Sen dimensio on
 
+\[
 \dim\mathcal H=2^3=8
+\]
 
 Mahdolliset kantatilat ovat
 
@@ -2992,13 +3024,17 @@ Sen voidaan ajatella mittaavan sitä, palautuuko vaihe alkuperäiseksi, kun sit�
 
 Jos
 
+\[
 \Phi=0\pmod{2\pi}
+\]
 
 vuorovaikutusvaiheet voidaan tässä kolmiossa poistaa paikallisilla vaihevalinnoilla.
 
 Jos
 
+\[
 \Phi\neq0\pmod{2\pi}
+\]
 
 niitä ei voida kaikkia poistaa.
 
@@ -3294,7 +3330,9 @@ Huomaa jo tässä ensimmäinen kiinnostava asia.
 
 Kollektiivinen liiketila vaikuttaa sisäiseen dynamiikkaan tekijän
 
+\[
 \cos\frac K2
+\]
 
 kautta.
 

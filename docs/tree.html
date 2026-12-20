@@ -16,7 +16,7 @@
     <div><a href="./index.html">Etusivu</a> &middot; <a href="./tree.html">Päätöspuu</a> &middot; <a href="./llms.txt">llms.txt</a></div>
   </nav>
   <main>
-<h1>Tutkimuksen päätöspuu (009-043)</h1>
+<h1>Tutkimuksen päätöspuu (009-058)</h1>
 <p>Klikkaa mitä tahansa solmua avataksesi kyseisen vaiheen kontekstin.
    Koneluettava muoto: <a href="memory/DECISION_TREE.md"><code>DECISION_TREE.md</code></a> &middot;
    <a href="memory/decision_tree.json"><code>decision_tree.json</code></a></p>
@@ -98,46 +98,74 @@ flowchart TD
   N_030 --&gt; B_030_1
   B_030_2[&quot;C: Hyväksy pseudomonisto sellaisenaan&quot;]:::unexplored
   N_030 --&gt; B_030_2
-  N_032[&quot;032: Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)&quot;]:::decision
+  N_032[&quot;032: Suljettu 14 simplikaation 4-kompleksi (χ = 2)&quot;]:::decision
   click N_032 &quot;entries/032.html&quot; &quot;Avaa 032.md&quot;
-  B_032_0[&quot;Q7b28: Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b...&quot;]:::unexplored
+  B_032_0[&quot;Q7b28/29: Topologiaverifiointi: Betti (1,0,0,0,1) ja kaikki 8 kär... → 048&quot;]:::chosen
   N_032 --&gt; B_032_0
-  B_032_1[&quot;Q7b29: Ovatko kaikkien 8 kärjen linkit aidosti S³?&quot;]:::unexplored
+  B_032_0 ==&gt; N_040
+  click B_032_0 &quot;entries/048-koodi-konsolituloste-analyysi+049-koodi.html&quot; &quot;Avaa 048-koodi-konsolituloste-analyysi+049-koodi&quot;
+  B_032_1[&quot;Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 0... → 038&quot;]:::chosen
   N_032 --&gt; B_032_1
-  B_032_2[&quot;Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 0... → 033&quot;]:::chosen
+  B_032_1 ==&gt; N_040
+  click B_032_1 &quot;entries/038.html&quot; &quot;Avaa 038&quot;
+  B_032_2[&quot;Q7b31: Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatio...&quot;]:::unexplored
   N_032 --&gt; B_032_2
-  B_032_2 ==&gt; N_040
-  click B_032_2 &quot;entries/033.html&quot; &quot;Avaa 033&quot;
-  B_032_3[&quot;Q7b31: Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatio...&quot;]:::unexplored
-  N_032 --&gt; B_032_3
   N_040[&quot;040: Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83&quot;]:::decision
   click N_040 &quot;entries/040-(039-konsolituloste_01-analyysi).html&quot; &quot;Avaa 040-(039-konsolituloste_01-analyysi).md&quot;
-  B_040_0[&quot;Q7b30⁸″: Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaar...&quot;]:::unexplored
+  B_040_0[&quot;Q7b30⁸⁗: (a_j, b_j)-herkkyystesti 88/88 → φ-perturbaatiot 72 ajo... → 041&quot;]:::chosen
   N_040 --&gt; B_040_0
-  B_040_1[&quot;Q7b30⁸‴: S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.opti...&quot;]:::unexplored
+  B_040_0 ==&gt; N_043
+  click B_040_0 &quot;entries/041-konsolituloste_01.html&quot; &quot;Avaa 041-konsolituloste_01&quot;
+  B_040_1[&quot;Q7b30⁸⁵: Kontinuontirajan skaalaus ℓ_e → 0&quot;]:::unexplored
   N_040 --&gt; B_040_1
-  B_040_2[&quot;Q7b30⁸⁗: (a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista ... → 041&quot;]:::chosen
-  N_040 --&gt; B_040_2
-  B_040_2 ==&gt; N_042
-  click B_040_2 &quot;entries/041-konsolituloste_01.html&quot; &quot;Avaa 041-konsolituloste_01&quot;
-  B_040_3[&quot;Q7b30⁸⁵: Kontinuontirajan skaalaus ℓ_e → 0&quot;]:::unexplored
-  N_040 --&gt; B_040_3
-  N_042[&quot;042: Colab-ajo 2: (a_j, b_j)-invarianssi 88/88&quot;]:::decision
-  click N_042 &quot;entries/042-(041-konsolituloste_01-analyysi).html&quot; &quot;Avaa 042-(041-konsolituloste_01-analyysi).md&quot;
-  B_042_0[&quot;φ-perturbaatiot: Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti) → 043&quot;]:::chosen
-  N_042 --&gt; B_042_0
-  B_042_0 ==&gt; N_043
-  click B_042_0 &quot;entries/043-(042-konsolituloste_01-analyysi).html&quot; &quot;Avaa 043-(042-konsolituloste_01-analyysi)&quot;
   N_043[&quot;043: Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota&quot;]:::decision
   click N_043 &quot;entries/043-(042-konsolituloste_01-analyysi).html&quot; &quot;Avaa 043-(042-konsolituloste_01-analyysi).md&quot;
-  B_043_0[&quot;A: Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ ...&quot;]:::unexplored
+  B_043_0[&quot;A+B: Tunnista uudet flatit + 1D/2D-skannaus (046–047) → 3 hi... → 046&quot;]:::chosen
   N_043 --&gt; B_043_0
-  B_043_1[&quot;B: Skannaa φ₁ ∈ (-1, +1) flatness-lokuksen rajan ja faasis...&quot;]:::unexplored
-  N_043 --&gt; B_043_1
+  B_043_0 ==&gt; N_048
+  click B_043_0 &quot;entries/046-koodi-konsolituloste-analyysi.html&quot; &quot;Avaa 046-koodi-konsolituloste-analyysi&quot;
+  N_048[&quot;048: Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴&quot;]:::decision
+  click N_048 &quot;entries/048-koodi-konsolituloste-analyysi+049-koodi.html&quot; &quot;Avaa 048-koodi-konsolituloste-analyysi+049-koodi.md&quot;
+  B_048_0[&quot;D (Λ=0): Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-pris... → 049&quot;]:::dead_end
+  N_048 --&gt; B_048_0
+  click B_048_0 &quot;entries/049-koodi-konsolituloste-analyysi.html&quot; &quot;Avaa 049-koodi-konsolituloste-analyysi&quot;
+  B_048_1[&quot;E (S_Λ): Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta →... → 050&quot;]:::dead_end
+  N_048 --&gt; B_048_1
+  click B_048_1 &quot;entries/050-koodi-virhekonsolituloste-analyysi+050-koodi_v2.html&quot; &quot;Avaa 050-koodi-virhekonsolituloste-analyysi+050-koodi_v2&quot;
+  B_048_2[&quot;F (V₄ vakio): Kanoninen kiinteän 4-tilavuuden minimointi (15D) → 051&quot;]:::chosen
+  N_048 --&gt; B_048_2
+  B_048_2 ==&gt; N_053
+  click B_048_2 &quot;entries/051-koodi-konsolituloste-analyysi+052-koodi.html&quot; &quot;Avaa 051-koodi-konsolituloste-analyysi+052-koodi&quot;
+  N_053[&quot;053: 15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)&quot;]:::decision
+  click N_053 &quot;entries/053-koodi-konsolituloste-analyysi+054-koodi.html&quot; &quot;Avaa 053-koodi-konsolituloste-analyysi+054-koodi.md&quot;
+  B_053_0[&quot;15D naive: Projisoitu Hessian ilman −λH_V-termiä (virheellinen sat... → 053&quot;]:::superseded
+  N_053 --&gt; B_053_0
+  click B_053_0 &quot;entries/053-koodi-konsolituloste-analyysi+054-koodi.html&quot; &quot;Avaa 053-koodi-konsolituloste-analyysi+054-koodi&quot;
+  B_053_1[&quot;I–J (20D): Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), ... → 054&quot;]:::chosen
+  N_053 --&gt; B_053_1
+  B_053_1 ==&gt; N_056
+  click B_053_1 &quot;entries/054-koodi-konsolituloste-analyysi+055-koodi.html&quot; &quot;Avaa 054-koodi-konsolituloste-analyysi+055-koodi&quot;
+  N_056[&quot;056: 20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi&quot;]:::decision
+  click N_056 &quot;entries/056-koodi-konsolituloste-analyysi+057-koodi.html&quot; &quot;Avaa 056-koodi-konsolituloste-analyysi+057-koodi.md&quot;
+  B_056_0[&quot;20D (ℓ=1): Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin → 056&quot;]:::superseded
+  N_056 --&gt; B_056_0
+  click B_056_0 &quot;entries/056-koodi-konsolituloste-analyysi+057-koodi.html&quot; &quot;Avaa 056-koodi-konsolituloste-analyysi+057-koodi&quot;
+  B_056_1[&quot;L–M (21D): Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.5... → 057&quot;]:::chosen
+  N_056 --&gt; B_056_1
+  B_056_1 ==&gt; N_058
+  click B_056_1 &quot;entries/057-koodi-konsolituloste-analyysi+058-koodi.html&quot; &quot;Avaa 057-koodi-konsolituloste-analyysi+058-koodi&quot;
+  N_058[&quot;058: 21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)&quot;]:::decision
+  click N_058 &quot;entries/058-koodi-konsolituloste.html&quot; &quot;Avaa 058-koodi-konsolituloste.md&quot;
+  B_058_0[&quot;N1: Analysoi 058-tuloste loppuun (muut lokaalit minimit ja ...&quot;]:::unexplored
+  N_058 --&gt; B_058_0
+  B_058_1[&quot;N2: Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusfo...&quot;]:::unexplored
+  N_058 --&gt; B_058_1
+  B_058_2[&quot;N3: Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Reg...&quot;]:::unexplored
+  N_058 --&gt; B_058_2
   </pre>
 </div>
 
-<h2>Avoimet paluupisteet (21 tutkimatonta haaraa)</h2>
+<h2>Avoimet paluupisteet (18 tutkimatonta haaraa)</h2>
 <table>
   <thead><tr><th>Lähtökohta</th><th>Haara</th><th>Kuvaus</th><th>Konteksti</th></tr></thead>
   <tbody><tr><td><a href="entries/009-tone-setting.html"><code>009</code></a></td><td><strong>1</strong></td><td>Relationaalinen metriikka ja geometrinen vaihe (QRF)</td><td><a href="memory/clean/009-tone-setting.md">raw .md</a></td></tr>
@@ -153,14 +181,11 @@ flowchart TD
 <tr><td><a href="entries/028.html"><code>028</code></a></td><td><strong>Q7b27</strong></td><td>Flat EPRL -raja (kaikki δ_t = 0)</td><td><a href="memory/clean/028.md">raw .md</a></td></tr>
 <tr><td><a href="entries/030.html"><code>030</code></a></td><td><strong>B</strong></td><td>Täysin eri konstruktio: rakenna suoraan 4-pallon monistotriangulaatio</td><td><a href="memory/clean/030.md">raw .md</a></td></tr>
 <tr><td><a href="entries/030.html"><code>030</code></a></td><td><strong>C</strong></td><td>Hyväksy pseudomonisto sellaisenaan</td><td><a href="memory/clean/030.md">raw .md</a></td></tr>
-<tr><td><a href="entries/032.html"><code>032</code></a></td><td><strong>Q7b28</strong></td><td>Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b_2, b_3)?</td><td><a href="memory/clean/032.md">raw .md</a></td></tr>
-<tr><td><a href="entries/032.html"><code>032</code></a></td><td><strong>Q7b29</strong></td><td>Ovatko kaikkien 8 kärjen linkit aidosti S³?</td><td><a href="memory/clean/032.md">raw .md</a></td></tr>
 <tr><td><a href="entries/032.html"><code>032</code></a></td><td><strong>Q7b31</strong></td><td>Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatiota) mahdollinen?</td><td><a href="memory/clean/032.md">raw .md</a></td></tr>
-<tr><td><a href="entries/040-(039-konsolituloste_01-analyysi).html"><code>040</code></a></td><td><strong>Q7b30⁸″</strong></td><td>Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaarisuudelle</td><td><a href="memory/clean/040-(039-konsolituloste_01-analyysi).md">raw .md</a></td></tr>
-<tr><td><a href="entries/040-(039-konsolituloste_01-analyysi).html"><code>040</code></a></td><td><strong>Q7b30⁸‴</strong></td><td>S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.optimize)</td><td><a href="memory/clean/040-(039-konsolituloste_01-analyysi).md">raw .md</a></td></tr>
 <tr><td><a href="entries/040-(039-konsolituloste_01-analyysi).html"><code>040</code></a></td><td><strong>Q7b30⁸⁵</strong></td><td>Kontinuontirajan skaalaus ℓ_e → 0</td><td><a href="memory/clean/040-(039-konsolituloste_01-analyysi).md">raw .md</a></td></tr>
-<tr><td><a href="entries/043-(042-konsolituloste_01-analyysi).html"><code>043</code></a></td><td><strong>A</strong></td><td>Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ + 0.5</td><td><a href="memory/clean/043-(042-konsolituloste_01-analyysi).md">raw .md</a></td></tr>
-<tr><td><a href="entries/043-(042-konsolituloste_01-analyysi).html"><code>043</code></a></td><td><strong>B</strong></td><td>Skannaa φ₁ ∈ [-1, +1] flatness-lokuksen rajan ja faasisiirtymien löytämiseksi</td><td><a href="memory/clean/043-(042-konsolituloste_01-analyysi).md">raw .md</a></td></tr></tbody>
+<tr><td><a href="entries/058-koodi-konsolituloste.html"><code>058</code></a></td><td><strong>N1</strong></td><td>Analysoi 058-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)</td><td><a href="memory/clean/058-koodi-konsolituloste.md">raw .md</a></td></tr>
+<tr><td><a href="entries/058-koodi-konsolituloste.html"><code>058</code></a></td><td><strong>N2</strong></td><td>Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin</td><td><a href="memory/clean/058-koodi-konsolituloste.md">raw .md</a></td></tr>
+<tr><td><a href="entries/058-koodi-konsolituloste.html"><code>058</code></a></td><td><strong>N3</strong></td><td>Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))</td><td><a href="memory/clean/058-koodi-konsolituloste.md">raw .md</a></td></tr></tbody>
 </table>
 
 <script type="module">

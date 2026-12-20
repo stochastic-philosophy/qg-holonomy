@@ -1,6 +1,6 @@
 {
   "project": "qg-holonomy",
-  "range": "009-043",
+  "range": "009-058",
   "statuses": {
     "chosen": "Valittu ja edistetty haara",
     "unexplored": "Tutkimaton haara (avoin paluupiste)",
@@ -182,25 +182,19 @@
     {
       "id": "032",
       "file": "032.md",
-      "title": "Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)",
+      "title": "Suljettu 14 simplikaation 4-kompleksi (χ = 2)",
       "branches": [
         {
-          "option": "Q7b28",
-          "label": "Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b_2, b_3)?",
-          "status": "unexplored",
-          "target": null
-        },
-        {
-          "option": "Q7b29",
-          "label": "Ovatko kaikkien 8 kärjen linkit aidosti S³?",
-          "status": "unexplored",
-          "target": null
+          "option": "Q7b28/29",
+          "label": "Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 048)",
+          "status": "chosen",
+          "target": "048"
         },
         {
           "option": "Q7b30",
           "label": "Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038–040)",
           "status": "chosen",
-          "target": "033",
+          "target": "038",
           "note": "Käsinlasku (033–036) kumottiin Colab-ajolla (039–040): 8/40 flat, ei 3/40"
         },
         {
@@ -217,23 +211,10 @@
       "title": "Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83",
       "branches": [
         {
-          "option": "Q7b30⁸″",
-          "label": "Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaarisuudelle",
-          "status": "unexplored",
-          "target": null
-        },
-        {
-          "option": "Q7b30⁸‴",
-          "label": "S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.optimize)",
-          "status": "unexplored",
-          "target": null
-        },
-        {
           "option": "Q7b30⁸⁗",
-          "label": "(a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista vai sattumaa?",
+          "label": "(a_j, b_j)-herkkyystesti 88/88 → φ-perturbaatiot 72 ajoa (041–043)",
           "status": "chosen",
-          "target": "041",
-          "note": "88/88 ajoa (041–042): täydellinen (a_j, b_j)-invarianssi"
+          "target": "041"
         },
         {
           "option": "Q7b30⁸⁵",
@@ -244,32 +225,105 @@
       ]
     },
     {
-      "id": "042",
-      "file": "042-(041-konsolituloste_01-analyysi).md",
-      "title": "Colab-ajo 2: (a_j, b_j)-invarianssi 88/88",
-      "branches": [
-        {
-          "option": "φ-perturbaatiot",
-          "label": "Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti)",
-          "status": "chosen",
-          "target": "043"
-        }
-      ]
-    },
-    {
       "id": "043",
       "file": "043-(042-konsolituloste_01-analyysi).md",
       "title": "Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota",
       "branches": [
         {
-          "option": "A",
-          "label": "Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ + 0.5",
+          "option": "A+B",
+          "label": "Tunnista uudet flatit + 1D/2D-skannaus (046–047) → 3 hierarkiatasoa",
+          "status": "chosen",
+          "target": "046"
+        }
+      ]
+    },
+    {
+      "id": "048",
+      "file": "048-koodi-konsolituloste-analyysi+049-koodi.md",
+      "title": "Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴",
+      "branches": [
+        {
+          "option": "D (Λ=0)",
+          "label": "Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-prisma, P₄=P₅)",
+          "status": "dead_end",
+          "target": "049",
+          "note": "S⁴:llä ei ole Ricci-flat-metriikkaa"
+        },
+        {
+          "option": "E (S_Λ)",
+          "label": "Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta → karkaa / satula",
+          "status": "dead_end",
+          "target": "050",
+          "note": "Pyöreä S⁴ on S_Λ:n satula konformimoodin takia"
+        },
+        {
+          "option": "F (V₄ vakio)",
+          "label": "Kanoninen kiinteän 4-tilavuuden minimointi (15D)",
+          "status": "chosen",
+          "target": "051"
+        }
+      ]
+    },
+    {
+      "id": "053",
+      "file": "053-koodi-konsolituloste-analyysi+054-koodi.md",
+      "title": "15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)",
+      "branches": [
+        {
+          "option": "15D naive",
+          "label": "Projisoitu Hessian ilman −λH_V-termiä (virheellinen satuladiagnoosi)",
+          "status": "superseded",
+          "target": "053",
+          "note": "Korjattu Lagrangen Hessianilla kohdassa 054"
+        },
+        {
+          "option": "I–J (20D)",
+          "label": "Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), Z₂ × Z₂, flat = 8",
+          "status": "chosen",
+          "target": "054"
+        }
+      ]
+    },
+    {
+      "id": "056",
+      "file": "056-koodi-konsolituloste-analyysi+057-koodi.md",
+      "title": "20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi",
+      "branches": [
+        {
+          "option": "20D (ℓ=1)",
+          "label": "Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin",
+          "status": "superseded",
+          "target": "056",
+          "note": "Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 057"
+        },
+        {
+          "option": "L–M (21D)",
+          "label": "Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.59, index 0 minimi",
+          "status": "chosen",
+          "target": "057"
+        }
+      ]
+    },
+    {
+      "id": "058",
+      "file": "058-koodi-konsolituloste.md",
+      "title": "21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)",
+      "branches": [
+        {
+          "option": "N1",
+          "label": "Analysoi 058-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)",
           "status": "unexplored",
           "target": null
         },
         {
-          "option": "B",
-          "label": "Skannaa φ₁ ∈ [-1, +1] flatness-lokuksen rajan ja faasisiirtymien löytämiseksi",
+          "option": "N2",
+          "label": "Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin",
+          "status": "unexplored",
+          "target": null
+        },
+        {
+          "option": "N3",
+          "label": "Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))",
           "status": "unexplored",
           "target": null
         }

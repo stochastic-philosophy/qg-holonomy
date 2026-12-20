@@ -1,38 +1,32 @@
-# CURRENT_STATE — Kvanttigravitaatiotutkimus (001–043)
+# CURRENT_STATE — Kvanttigravitaatiotutkimus (001–058)
 
-**Tarkoitus:** Tämä tiedosto on uuden keskustelun käynnistysmuisti. Se sisältää verifioidun tilannekuvan, aktiivisen 4D-geometrian tarkan määritelmän, kumotut väitteet sekä välittömät seuraavat askeleet.  
-**Päivitetty:** Vaiheen `043` jälkeen  
-**Koko arkiston hakemisto:** `[https://stochastic-philosophy.github.io/kvanttigravitaatio/llms.txt](https://stochastic-philosophy.github.io/kvanttigravitaatio/llms.txt)`
+**Tarkoitus:** Tämä tiedosto on uuden keskustelun käynnistysmuisti. Se sisältää verifioidun tilannekuvan, aktiivisen 4D-kompleksin tarkan määritelmän, kumotut väitteet sekä välittömät seuraavat askeleet.  
+**Päivitetty:** Vaiheen `058` jälkeen  
+**Koko arkiston hakemisto:** `https://stochastic-philosophy.github.io/qg-holonomy/llms.txt`  
+**Päätöspuu:** `https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md`
 
 ---
 
 ## 1. Työskentelyperiaatteet (jatka samalla linjalla)
 
 1. **Erota aina kolme tasoa:** (i) standardi tunnettu fysiikka (GR, LQG, Regge, spin foam), (ii) tässä ketjussa eksplisiittisesti laskettu/verifioitu tulos, (iii) avoin kysymys.
-2. **Ei käsinlaskua 40 kolmiolle:** Kaikki koko kompleksin kattavat $\delta_T$-, $S_{\rm Regge}$- ja topologiatarkistukset tehdään itsenäisellä Python-koodilla Google Colabissa.
-3. **Säilytä falsifioiva ote:** Negatiiviset tulokset ovat arvokkaita rakennetuloksia, eivät virheitä joita pitäisi peitellä.
+2. **Kaikki 40 kolmion laskut ja optimoinnit Colabissa:** Ei käsinlaskua koko kompleksille; koodi → konsolituloste → analyysi.
+3. **Säilytä falsifioiva ote:** Paljasta ja pura parametrisointiartefaktit systemaattisesti; negatiiviset tulokset ovat arvokkaita rakennetuloksia.
 
 ---
 
-## 2. Teoreettinen kaari lyhyesti (001–028)
+## 2. Teoreettinen kaari lyhyesti (001–043)
 
-* **Lähtökohta (`001–009`):** Kahden vastakkaisiin suuntiin liikkuvan massattoman hiukkasen invariantti massa $M_{\rm sys} > 0$ on systeemin kollektiivinen, relationaalinen ominaisuus. Valittiin tutkimuslinjaksi **holonomia → kaarevuus** (Penrosen *"gravitize quantum mechanics"* -hengessä).
-* **Kubittimalleista gauge-teorioihin (`010–019`):** 3–4 kubitin toy-malleissa projisoitu holonomia $P U_{\rm loop} P$ ei ollut unitaarinen eikä dressaus kanoninen ilman paikallista gauge-symmetriaa. Siirtymä $\mathbb{Z}_2$-hilagauge-teoriaan ja **2+1D $ISO(2,1)$-Chern–Simons-teoriaan** antoi eksaktin tuloksen: $U_v = R(\delta_v)$ ja $S_{\rm CS} = S_{\rm Regge}$.
-* **Dimensiohierarkia (`020–025`):** 3+1D:ssä (EPRL spin foam) $\delta_t$ on kinemaattinen operaattori mutta ei fysikaalinen observaabeli (Hamiltonin constraint $H\vert{}\Psi\rangle=0$, ei diff-invariantti). EPRL-asymptotiikassa $S = \gamma \sum_f j_f \delta_f$ on vain semiclassical; raja $\gamma \to i$ rikkoo unitaarisuuden ($e^{\pm S_0}$). Ero 2+1D:n ja 3+1D:n välillä johtuu Hamiltonin constraintin olemassaolosta.
-* **4D Regge -jatkuvuusraja ja ensimmäinen flat-kolmio (`026–028`):** Säännöllisillä 4-simplikaatioilla $\theta = \arccos(1/4)$ ei anna tasaista avaruutta ($2\pi/\theta \approx 4.767$). Ensimmäinen eksakti flat-kolmio saatiin 4 suorakulmaisella 4-simplikaatiolla $(4,0)$-kirjana kolmion $t$ ympäri ($\delta_t = 0$), mutta kaikki muut 24 kolmiota jäivät ei-flateiksi.
+* **Lähtökohta ja gauge-siirtymä (`001–019`):** Massattomien hiukkasten invariantista massasta ja kubittien holonomia-toymalleista siirryttiin paikalliseen gauge-rakenteeseen ($\mathbb{Z}_2$ → 2+1D $ISO(2,1)$-Chern–Simons), jossa $U_v = R(\delta_v)$ ja $S_{\rm CS} = S_{\rm Regge}$ eksaktisti.
+* **3+1D ja EPRL (`020–028`):** 3+1D:ssä $\delta_t$ on kinemaattinen operaattori mutta ei fysikaalinen observaabeli (Hamiltonin constraint). EPRL-asymptotiikassa $S = \gamma\sum_f j_f\delta_f$ on semiclassical; $\gamma \to i$ rikkoo unitaarisuuden. Ensimmäinen eksakti 4D flat-kolmio saatiin $(4,0)$-kirjalla (`028`).
+* **Suljettu 14 simplikaation 4-kompleksi (`029–043`):** $(2,3)$-sekakirja + 3D-siirto $(a_j, b_j)$ + 9 korjaussimplikaatiota. Colab-verifiointi (`039–043`) osoitti peruskonfiguraatiolla $S_{\rm Regge} = 3214.83$ ja **8/40 flat-kolmiota**, joiden flatness on täysin riippumaton $(a_j, b_j)$-koordinaateista (88/88) ja pääosin topologisesti suojattu $\varphi$-perturbaatioilta (72 ajoa).
 
 ---
 
-## 3. Aktiivinen 4D-kompleksi (029–043)
+## 3. Aktiivinen 4D-kompleksi — Eksaktisti verifioitu $S^4$ (`048`)
 
-Rakennettiin $(2,3)$-sekakirja kolmion $t=(O,A,B)$ ympärille (`029`), siirrettiin $P_j$-kärjet pois normaalitasosta $(a_j, b_j)$-koordinaateilla degeneraation purkamiseksi (`030–031`) ja lisättiin 9 korjaussimplikaatiota (`032`).
-
-### Kombinatoriikka
-* **Luvut:** $V = 8$, $E = 25$, $F = 40$, $T = 35$, $S = 14 \implies \chi = 2$ ($S^4$-yhteensopiva).
-* **Reuna:** Ei reunatetraedreja (suljettu 4-pseudomonisto; tarkistetut särmälinkit $S^2$, kärjen $O$ linkki $\chi=0$).
-* **Kärjet (8 kpl):** `O=(0,0,0,0)`, `A=(1,0,0,0)`, `B=(0,1,0,0)` sekä $j=1\dots 5$:
-  $$P_j = (a_j,\ b_j,\ \cos\varphi_j,\ \sin\varphi_j)$$
-* **Perusparametrit:** $a_j = b_j = j^3 = (1, 8, 27, 64, 125)$ ja $\varphi = (0,\ \pi/2,\ \pi,\ 4\pi/3,\ 5\pi/3)$.
+* **f-vektori ja topologia (`048`, notebook `006`):** $V=8, E=25, F=40, T=35, S=14 \implies \chi = 2$.
+* **Eksaktit todistukset:** $\partial_k \circ \partial_{k+1} = 0$, jokainen 35 tetraedrista tasan 2 simplikaatiossa, Betti-luvut **$[1, 0, 0, 0, 1]$**, Poincarén duaalisuus, yhtenäinen, **kaikki 8 kärkilinkkiä $S^3$** ja **kaikki 40 kolmiolinkkiä $S^1$** $\implies$ **kompleksi on eksaktisti $S^4$**.
 
 ### 14 kpl 4-simplikaatioita (eksakti lista koodia varten)
 ```python
@@ -48,42 +42,45 @@ simplices = [
 ]
 ```
 
+### Skaalainvariantti 21D-parametrisaatio (`057–058`)
+* `O = (0, 0, 0, 0)`, `A = (ell, 0, 0, 0)`, `B = (0, ell, 0, 0)` (vapaa skaalaparametri $\ell > 0$).
+* `P1..P5` vapaat 4D-koordinaatit ($5 \times 4 = 20$ vapausastetta) $\implies$ yhteensä **21 vapausastetta** (joista 1 on $SO(2)$-kiertogauge $(x_3, x_4)$-tasossa).
+
 ---
 
-## 4. Colab-verifioidut tulokset (039–043)
+## 4. Colab-verifioidut tulokset (`046–058`)
 
-1. **Täysi 40 kolmion spektri (`039–040`, notebook `01`):**
-   * $S_{\rm Regge} = \sum_T \delta_T A_T = 3214.8268$ ($\approx 229.6$ per simplikaatio).
-   * **Eksaktisti flateja kolmioita ($\delta_T = 0$) on 8/40 (20 %):**
-     * $AB$-perhe: `(A,B,O)=t`, `(A,B,P2)`, `(A,B,P3)`
-     * $P_5/P_1$-perhe: `(A,O,P5)`, `(B,O,P5)`, `(O,P1,P3)`, `(O,P1,P5)`, `(O,P4,P5)`
-   * **Lähes-flateja ($0 < |\delta_T| < 0.1$):** `(A,B,P1)` ($-0.0115$), `(O,P1,P4)` ($+0.0380$), `(O,P3,P4)` ($+0.0440$), `(O,P2,P3)` ($+0.1004$).
-   * **Suurimmat kontribuutiot:** `(A,P1,P5)` ja `(B,P1,P5)` ($\delta \approx +5.22$, $\delta A \approx +561.6$ kumpikin).
-
-2. **$(a_j, b_j)$-koordinaatti-invarianssi (`041–042`, notebook `02`):**
-   * **88/88 ajoa (100 %):** Kaikki 8 flat-kolmiota säilyivät jokaisessa yhden koordinaatin perturbaatiossa ($\pm 1\%, \pm 5\%, \pm 10\%$), potenssilaeissa $j^{1.5}\dots j^5$ ja satunnaismuutoksissa. Uusia flatteja ei syntynyt.
-   * **Johtopäätös:** Flatness on täysin riippumaton $(a_j, b_j)$-koordinaateista; se riippuu vain kombinatoriikasta ja kulmista $\varphi_j$.
-
-3. **$\varphi_j$-perturbaatiotesti (`042–043`, notebook `03`):**
-   * **72 ajoa** (yksittäiset $\varphi$-muutokset $\pm 0.001 \dots \pm 0.5$, gap-uudelleenjaot, 10 satunnaista $\varphi$-jonoa):
-   * **Identtisesti flat (72/72):** `(A,B,O)` (koska $\sum \Delta\varphi_i = 2\pi$).
-   * **Topologisesti suojatut (72/72):** `(A,B,P2)`, `(A,O,P5)`, `(B,O,P5)`, `(O,P1,P5)`, `(O,P4,P5)` — kolme normaali-2-tasoon projisoitua vektoria ympäröi origon, joten kulmamuutokset kumoavat toisensa.
-   * **Numeerisesti/geometrisesti sidotut (70/72 = 97.2 %):** `(A,B,P3)` ja `(O,P1,P3)` — pettävät suurissa perturbaatioissa `phi1 - 0.5` ja `phi3 + 0.5`, koska vain yksi kolmesta kulmasta muuttuu.
-   * **Uusi löydös:** Samoissa kohdissa (`phi1 - 0.5` ja `phi3 + 0.5`) ilmestyy **2 uutta flat-kolmiota** (kokonaismäärä nousee 8 → 10), mikä viittaa siihen, että flatness-lokus $\varphi$-avaruudessa on monisto eikä eristetty piste.
+1. **Flatness-maisema $(\varphi_1, \varphi_3)$-avaruudessa (`046–047`, notebooks `004–005`):**
+   * `phi1 - 0.5` ja `phi3 + 0.5` aktivoivat täsmälleen samat 4 uutta flatia (`(A,O,P4)`, `(B,O,P4)`, `(O,P1,P4)`, `(O,P3,P4)`).
+   * Kaksi universaalia 1D-rajaa (`-0.44919` ja `+0.50174`) ja 2D-flatnessin 3 hierarkiatasoa: 2 aina flat, 15 2D-aluetta/puolitasoa, 1D-viiva `(P1,P3,P4)` ja 3 tangenssipistettä.
+2. **Regge-stationaarisuus ja kanoninen volyymirajoite (`049–054`, notebooks `007–012`):**
+   * $\Lambda = 0$ pakenee degeneraatteihin ($S^4$:llä ei ole Ricci-flat-metriikkaa).
+   * Rajaamaton $S_\Lambda = S_{\rm Regge} - 2\Lambda V_4$ pakenee äärettömyyteen (pyöreä $S^4$ on $S_\Lambda$:n satula).
+   * Kiinteän 4-tilavuuden formulaatiossa ($\min S_{\rm Regge}$ ehdolla $\sum V_4 = V_{\rm target}$) 15D-yksikköympyrärajoite ($x_3^2+x_4^2=1$) oli artefakti; vapauttaminen **20D:hen** pudotti $S$:n $-51\%$ ($676.78 \to 332.86$) ja paljasti emergentti $Z_2 \times Z_2$-symmetrian.
+3. **LÄPIMURTO — 21D skaalainvariantti globaali minimi (`057–058`, notebooks `015–016`):**
+   * Vapauttamalla OAB-kolmion ankkurointi ($\ell$ vapaaksi) saavutettiin **täydellinen 4D-itsesimilaarisuus** viiden numeron tarkkuudella:
+     * $S_{\rm Regge} \propto V_4^{\alpha}$, **$\alpha = 0.5000$** ($S/\sqrt{V_4} = 52.821652$)
+     * $\ell \propto V_4^{\beta}$, **$\beta = 0.2500$** ($\ell/V_4^{1/4} = 1.356874$)
+     * **$\Lambda_{\rm eff}\sqrt{V_4} = 13.205413$** (vakio kaikilla $V_4$:llä, $\text{std/mean} = 0.0000$; noin $1.98\times$ sileän $S^4$:n $3\pi/\sqrt{2} \approx 6.664$)
+   * **30× multi-start ja Lagrangen Hessian (`058`):** 15/30 starttia konvergoi globaaliin minimiin ($V_4 = 17.440436$):
+     * **$S_{\rm Regge} = 220.592452$**, **$\ell = 2.772865$**, $\Lambda_{\rm eff} = 3.162083$
+     * **KKT-residuaali:** $\|\nabla S - \lambda\nabla V\| = 3.8555 \times 10^{-6}$
+     * **Tangentti-Hessian:** **20 pos / 0 neg** (+ 1 $SO(2)$-nollamoodi $-4.84 \times 10^{-15}$) $\implies$ **AITO LOKAALIMINIMI (index 0)**.
+     * **Geometria:** 12 uniikkia särmäpituutta (`min = 2.2950`, `max = 3.9214`, `max/min = 1.7087`), emergentti **$Z_2 \times Z_2$**-symmetria ($P_2 \leftrightarrow P_5$, $P_3 \leftrightarrow P_4$ sekä $x_1 = x_2 \Rightarrow A \leftrightarrow B$).
+     * **Pysyvä `flat = 8` -rakenne:** kaikki 6/6 $AB$-särmän kolmiota `(A,B,O), (A,B,P1..P5)` + `(O,P1,P3), (O,P1,P4)`.
 
 ---
 
 ## 5. Kumotut ja korjatut väitteet (ÄLÄ palaa näihin)
 
-* **KUMOTTU (`034–036`):** Käsinlasku väitti flat-kolmioita olevan vain 3/40. **Oikea arvo on 8/40** (`040`, Colab-verifioitu).
-* **KORJATTU (`022` → `027`):** 4D Regge -laskussa kukin kolmion sisältävä 4-simplikaatio antaa **yhden** dihedral-kulman $\theta$ (ei kahta): $\delta_t = 2\pi - \sum_{\sigma^4 \supset t} \theta(\sigma^4, t)$.
-* **KORJATTU (`022` → `024`):** $\delta_t$ **on** operaattori kinemaattisella tasolla (intertwiner-funktio), mutta ei fysikaalinen observaabeli (ei kanoninen, ei kommutoi Hamiltonin constraintin kanssa, ei diff-invariantti).
+* **KUMOTTU (`034–036` → `040`):** Käsinlasku väitti flat-kolmioita olevan 3/40. Oikea arvo peruskonfiguraatiolla on **8/40**.
+* **KORJATTU (`053` → `054`):** 15D-Hessianin satuladiagnoosi johtui puuttuvasta $-\lambda H_V$-termistä; oikea Lagrangen Hessian on $H_L = H_S - \lambda H_V$.
+* **KORJATTU (`054–056` → `057`):** 20D-skaalauspoikkeama ($\alpha = 0.6471$) ja korkeampi toiminto ($S = 332.86$) olivat kiinteän $|OA|=|OB|=1$-ankkuroinnin artefakteja. 21D antaa $\alpha = 0.5000$ ja $S = 220.5925$.
 
 ---
 
 ## 6. Välittömät seuraavat askeleet (jatka tästä)
 
-* **(A) Tunnista 2 uutta flat-kolmiota** kohdissa `phi1 - 0.5` ja `phi3 + 0.5` vertaamalla `flats.keys()`-joukkoa `ORIG_FLATS`-listaan.
-* **(B) Skannaa $\varphi_1 \in [-1, +1]$** tiheällä hilalla: missä täsmällisessä pisteessä `(A,B,P3)` ja `(O,P1,P3)` pettävät ja uudet flatit syntyvät (onko flatness-lokus jatkuva käyrä/monisto)?
-* **(C) Verifioi kompleksin topologia koodilla:** Laske kaikkien 8 kärjen linkit ($S^3$?) ja kompleksin homologia / Betti-luvut ($b_1, b_2, b_3$), jotta varmistuu, onko 14 simplikaation kompleksi aidosti $S^4$.
-* **(D) Regge-yhtälöt / stationaarisuus:** Laske numeerinen gradientti $\partial S_{\rm Regge}/\partial \ell_e$ ja tutki, onko $S_{\rm Regge}$:lla minimiä tai stationaarista pistettä parametriavaruudessa.
+* **(N1) Analysoi `058`-konsolituloste:** Käy läpi 30× multi-startin muut lokaalit minimit ($S = 220.65 \dots 231.84$), 12 särmäpituuden geometria sekä 4-polytooppivertailu.
+* **(N2) Vapauta loput upotusrajoitteet (22D / täysi 25D särmäpituusformalismi):** Testaa, pysyykö 21D-globaaliminimi ($S/\sqrt{V_4} = 52.8217$, `flat = 8`) minimina myös silloin, kun $A$:n ja $B$:n välinen kulma ($\angle AOB = 90^\circ$) vapautetaan tai siirrytään suoraan 25 särmäpituuteen (ilman $\mathbb{R}^4$-upotusrajoitetta).
+* **(N3) Yhteys kvanttiamplitudiin (EPRL):** Arvioi, mitä 21D-minimin $S_{\rm Regge}$- ja `flat = 8` -rakenne merkitsee EPRL-amplitudin vaiheen ($e^{i\gamma S_{\rm Regge}}$) ja semiclassical-dominanssin kannalta.

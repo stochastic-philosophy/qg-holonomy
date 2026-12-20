@@ -35,21 +35,32 @@ Lähde: `decision_tree.json`. Tila: `[VALITTU]`, `[TUTKIMATTA]`, `[UMPIKUJA]`, `
   ├── [TUTKIMATTA] B: Täysin eri konstruktio: rakenna suoraan 4-pallon monistotriangulaatio
   └── [TUTKIMATTA] C: Hyväksy pseudomonisto sellaisenaan
 
-## 032 (032.md) — Suljettu 14 simplikaation 4-pseudomonisto (χ = 2)
-  ├── [TUTKIMATTA] Q7b28: Onko kompleksi S⁴ (ketjukompleksi ja Betti-luvut b_1, b_2, b_3)?
-  ├── [TUTKIMATTA] Q7b29: Ovatko kaikkien 8 kärjen linkit aidosti S³?
-  ├── [VALITTU → 033] Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038–040) (Käsinlasku (033–036) kumottiin Colab-ajolla (039–040): 8/40 flat, ei 3/40)
+## 032 (032.md) — Suljettu 14 simplikaation 4-kompleksi (χ = 2)
+  ├── [VALITTU → 048] Q7b28/29: Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 048)
+  ├── [VALITTU → 038] Q7b30: Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038–040) (Käsinlasku (033–036) kumottiin Colab-ajolla (039–040): 8/40 flat, ei 3/40)
   └── [TUTKIMATTA] Q7b31: Onko pienempi suljettu konfiguraatio (< 14 simplikaatiota) mahdollinen?
 
 ## 040 (040-(039-konsolituloste_01-analyysi).md) — Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83
-  ├── [TUTKIMATTA] Q7b30⁸″: Regge-yhtälöt: numeerinen gradientti ∂S/∂ℓ_e stationaarisuudelle
-  ├── [TUTKIMATTA] Q7b30⁸‴: S_Regge:n minimointi (a_j, b_j)-avaruudessa (scipy.optimize)
-  ├── [VALITTU → 041] Q7b30⁸⁗: (a_j, b_j)-herkkyystesti: onko 8 flatia rakenteellista vai sattumaa? (88/88 ajoa (041–042): täydellinen (a_j, b_j)-invarianssi)
+  ├── [VALITTU → 041] Q7b30⁸⁗: (a_j, b_j)-herkkyystesti 88/88 → φ-perturbaatiot 72 ajoa (041–043)
   └── [TUTKIMATTA] Q7b30⁸⁵: Kontinuontirajan skaalaus ℓ_e → 0
 
-## 042 (042-(041-konsolituloste_01-analyysi).md) — Colab-ajo 2: (a_j, b_j)-invarianssi 88/88
-  └── [VALITTU → 043] φ-perturbaatiot: Ovatko φ_j-kulmat erityisiä? (72 ajon perturbaatiotesti)
-
 ## 043 (043-(042-konsolituloste_01-analyysi).md) — Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota
-  ├── [TUTKIMATTA] A: Tunnista 2 uutta flat-kolmiota kohdissa φ₁ − 0.5 ja φ₃ + 0.5
-  └── [TUTKIMATTA] B: Skannaa φ₁ ∈ [-1, +1] flatness-lokuksen rajan ja faasisiirtymien löytämiseksi
+  └── [VALITTU → 046] A+B: Tunnista uudet flatit + 1D/2D-skannaus (046–047) → 3 hierarkiatasoa
+
+## 048 (048-koodi-konsolituloste-analyysi+049-koodi.md) — Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴
+  ├── [UMPIKUJA → 049] D (Λ=0): Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-prisma, P₄=P₅) (S⁴:llä ei ole Ricci-flat-metriikkaa)
+  ├── [UMPIKUJA → 050] E (S_Λ): Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta → karkaa / satula (Pyöreä S⁴ on S_Λ:n satula konformimoodin takia)
+  └── [VALITTU → 051] F (V₄ vakio): Kanoninen kiinteän 4-tilavuuden minimointi (15D)
+
+## 053 (053-koodi-konsolituloste-analyysi+054-koodi.md) — 15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)
+  ├── [KUMOTTU → 053] 15D naive: Projisoitu Hessian ilman −λH_V-termiä (virheellinen satuladiagnoosi) (Korjattu Lagrangen Hessianilla kohdassa 054)
+  └── [VALITTU → 054] I–J (20D): Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), Z₂ × Z₂, flat = 8
+
+## 056 (056-koodi-konsolituloste-analyysi+057-koodi.md) — 20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi
+  ├── [KUMOTTU → 056] 20D (ℓ=1): Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin (Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 057)
+  └── [VALITTU → 057] L–M (21D): Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.59, index 0 minimi
+
+## 058 (058-koodi-konsolituloste.md) — 21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)
+  ├── [TUTKIMATTA] N1: Analysoi 058-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)
+  ├── [TUTKIMATTA] N2: Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin
+  └── [TUTKIMATTA] N3: Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))

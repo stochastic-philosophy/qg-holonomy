@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>050-koodi_v2-konsolituloste — Konsolituloste (E-fix): Rajattu 5D- ja 15D Λ-skannaus (4 validia tulosta)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="050-koodi_v2-konsolituloste-analyysi+051-koodi.html">&larr; Edellinen</a> &middot; <a href="051-koodi-konsolituloste-analyysi+052-koodi.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">050-koodi_v2-konsolituloste</span> Konsolituloste (E-fix): Rajattu 5D- ja 15D Λ-skannaus (4 validia tulosta) <span class="badge">console</span></h1>
+<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb" target="_blank">GitHub</a></span></div>
+<div class="terminal">==============================================================================
+(E-fix) Λ-EXTENDED REGGE ACTION — bounded version
+==============================================================================
+
+[1] Baseline
+    S_Regge             = 3214.826798
+    V_4_total           = 1.744054e+01
+    min/max simplex V_4 = 3.608e-02 / 4.366e+00
+    flat                = 8/40
+    Λ_scale = S/(2V_4)  = 9.216534e+01
+    Λ_round             = 3.685323e+00
+    bounds: φ∈[-2π,4π], a,b∈[0.1,500]
+
+[2] 5D φ-scan  (a, b fixed, φ bounded)
+       r            Λ      S_regge          S_Λ    2ΛV/Sr  flat       min4V    minDist
+-----------------------------------------------------------------------------------------------
+  -0.100  -9.2165e+00    2143.7670    2143.7752   -0.0000    12   7.297e-08  1.000e+00
+  -0.010  -9.2165e-01    2143.7637    2143.7639   -0.0000    13   1.946e-06  1.000e+00
+   0.000   0.0000e+00    2143.7635    2143.7635    0.0000    13   1.054e-06  1.000e+00
+   0.010   9.2165e-01    2143.7636    2143.7634    0.0000     5   1.529e-07  1.000e+00
+   0.030   2.7650e+00    2143.7641    2143.7629    0.0000     4   1.336e-06  1.000e+00
+   0.100   9.2165e+00    2330.9998    2126.1092    0.0879     8   9.097e-05  1.000e+00
+   0.300   2.7650e+01    4031.9634    1173.5927    0.7089     3   3.395e-03  1.000e+00
+   1.000   9.2165e+01    4076.2300   -5568.0863    2.3660     3   6.815e-04  1.000e+00
+   3.000   2.7650e+02    4081.9940  -24863.3063    7.0910     2   1.238e-03  1.000e+00
+  10.000   9.2165e+02    4083.1569  -92403.7144   23.6305     2   1.276e-03  1.000e+00
+  30.000   2.7650e+03    4083.4734 -285377.7745   70.8860     2   1.225e-03  1.000e+00
+ 100.000   9.2165e+03    4083.5827 -960787.4805  236.2805     2   1.208e-03  1.000e+00
+
+[3] 15D candidates: 6
+    threshold: min_4vol &gt; 3.608e-04, min_dist &gt; 0.1
+    candidate r-values: [0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+
+[4] 15D full optimization  (bounded)
+
+    --- r = 100.000, Λ = 9.2165e+03 ---
+      S_Λ      = -4978784.7641
+      S_Regge  = 446222.2244
+      V_4_tot  = 2.9431e+02
+      2ΛV_4    = 5425006.9885
+      flat     = 2/40
+      min 4vol = 5.520e-03  (baseline 3.608e-02)
+      min vdist= 1.000e+00
+      ||a||/||a_base|| = 6.0504
+      ||b||/||b_base|| = 4.6571
+      a_opt/a_base = [ 2.953 62.5    1.159  7.812  4.   ]
+      b_opt/b_base = [ 5.294 62.5    0.977  5.775  1.92 ]
+      phi_opt      = [8.2068 2.0582 0.3297 3.6112 0.3367]
+      ⚠ at bounds: a2=500.0, b2=500.0, a4=500.0, a5=500.0
+      ✓ VALID non-degenerate 15D result
+
+    --- r = 30.000, Λ = 2.7650e+03 ---
+      S_Λ      = -795031.3589
+      S_Regge  = 54374.8381
+      V_4_tot  = 1.5360e+02
+      2ΛV_4    = 849406.1970
+      flat     = 3/40
+      min 4vol = 3.723e-03  (baseline 3.608e-02)
+      min vdist= 1.000e+00
+      ||a||/||a_base|| = 4.9501
+      ||b||/||b_base|| = 3.6120
+      a_opt/a_base = [ 1.68  62.5    1.038  0.682  4.   ]
+      b_opt/b_base = [ 2.777 62.5    1.034  0.365  1.022]
+      phi_opt      = [ 8.1799 -1.7982  0.3048  3.3569  6.7027]
+      ⚠ at bounds: a2=500.0, b2=500.0, a5=500.0
+      ✓ VALID non-degenerate 15D result
+
+    --- r = 10.000, Λ = 9.2165e+02 ---
+      S_Λ      = -113336.1393
+      S_Regge  = 6652.1189
+      V_4_tot  = 6.5094e+01
+      2ΛV_4    = 119988.2582
+      flat     = 6/40
+      min 4vol = 1.270e-02  (baseline 3.608e-02)
+      min vdist= 1.000e+00
+      ||a||/||a_base|| = 1.6395
+      ||b||/||b_base|| = 1.6127
+      a_opt/a_base = [5.563 0.029 3.659 1.155 1.598]
+      b_opt/b_base = [5.59  0.038 3.601 1.131 1.572]
+      phi_opt      = [10.6124  0.878  -1.0512 -2.9179 -0.2601]
+      ✓ VALID non-degenerate 15D result
+
+    --- r = 3.000, Λ = 2.7650e+02 ---
+      S_Λ      = -183021.5740
+      S_Regge  = 26951.5735
+      V_4_tot  = 3.7970e+02
+      2ΛV_4    = 209973.1475
+      flat     = 2/40
+      min 4vol = 1.956e-02  (baseline 3.608e-02)
+      min vdist= 1.000e+00
+      ||a||/||a_base|| = 6.1577
+      ||b||/||b_base|| = 4.9185
+      a_opt/a_base = [106.971  56.427  18.519   3.911   4.   ]
+      b_opt/b_base = [85.394 45.166 14.827  3.113  3.185]
+      phi_opt      = [ 5.3921  3.6212  0.9792 -2.651   1.0681]
+      ⚠ at bounds: a3=500.0, a5=500.0
+      ✓ VALID non-degenerate 15D result
+
+==============================================================================
+DONE — 4 valid 15D results
+==============================================================================
+</div></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

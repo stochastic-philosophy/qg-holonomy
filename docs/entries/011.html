@@ -32,172 +32,172 @@
 <div class="content-card"><p>Hyvä. Teen laskun niin pitkälle kuin se tässä mallissa on mielekästä, ja merkitsen jokaisen kohdan, jossa tulee vastaan uusi avoin kysymys.</p>
 <hr />
 <h2 id="0-malli-ja-merkinnat">0. Malli ja merkinnät</h2>
-<p>Kolme kubittia (A,B,C). Hamiltonin:</p>
-<p>[
-H=\frac{\omega}{2}\left(\sigma_z^A+\sigma_z^B+\sigma_z^C\right)+J\sum_{i&lt;j}\vec\sigma^{(i)}!\cdot!\vec\sigma^{(j)}.
-]</p>
-<p>Käytän spin-1/2-operaattoreita (s_i=\sigma_i/2), jolloin
-(\vec\sigma^i!\cdot!\vec\sigma^j=4\,s_i!\cdot!s_j).</p>
-<p>Tärkeä identiteetti, joka minulla meni aiemmin pieleen: <strong>(\vec\sigma^i!\cdot!\vec\sigma^j):n ominaisarvot ovat (+1) (tripletti) ja (-3) (singletti)</strong>, ei (+1) ja (-1). (Koska (\vec\sigma\cdot\vec\sigma=2P-1) ja (P|s\rangle=-|s\rangle).)</p>
+<p>Kolme kubittia \(A,B,C\). Hamiltonin:</p>
+<p>\[
+H=\frac{\omega}{2}\left(\sigma_z^A+\sigma_z^B+\sigma_z^C\right)+J\sum_{i&lt;j}\vec\sigma^{(i)}\!\cdot\!\vec\sigma^{(j)}.
+\]</p>
+<p>Käytän spin-1/2-operaattoreita \(s_i=\sigma_i/2\), jolloin
+\(\vec\sigma^i\!\cdot\!\vec\sigma^j=4\,s_i\!\cdot\!s_j\).</p>
+<p>Tärkeä identiteetti, joka minulla meni aiemmin pieleen: <strong>\(\vec\sigma^i\!\cdot\!\vec\sigma^j\):n ominaisarvot ovat \(+1\) (tripletti) ja \(-3\) (singletti)</strong>, ei \(+1\) ja \(-1\). (Koska \(\vec\sigma\cdot\vec\sigma=2P-1\) ja \(P|s\rangle=-|s\rangle\).)</p>
 <p>Kokonaisspinille:</p>
-<p>[
-S^2=\frac{9}{4}+\frac{1}{2}\sum_{i&lt;j}\vec\sigma^i!\cdot!\vec\sigma^j,
+<p>\[
+S^2=\frac{9}{4}+\frac{1}{2}\sum_{i&lt;j}\vec\sigma^i\!\cdot\!\vec\sigma^j,
 \qquad
-\sum_{i&lt;j}\vec\sigma^i!\cdot!\vec\sigma^j=
-\begin{cases}3,&amp;S=3/2\-3,&amp;S=1/2.\end{cases}
-]</p>
-<p>Lisäksi (\tfrac{\omega}{2}\sum\sigma_z^i=\omega S_z). Siis:</p>
-<p>[
+\sum_{i&lt;j}\vec\sigma^i\!\cdot\!\vec\sigma^j=
+\begin{cases}3,&amp;S=3/2\\-3,&amp;S=1/2.\end{cases}
+\]</p>
+<p>Lisäksi \(\tfrac{\omega}{2}\sum\sigma_z^i=\omega S_z\). Siis:</p>
+<p>\[
 H=\omega m+3J\ (S=3/2),\qquad H=\omega m-3J\ (S=1/2).
-]</p>
+\]</p>
 <hr />
 <h2 id="1-constraintin-nollaeigenavaruus">1. Constraintin nollaeigenavaruus</h2>
-<p>Ehto (H|\Psi\rangle=0) antaa erityiset kytkennät:</p>
-<p>[
-J/\omega\in{\pm\tfrac12,\ \pm\tfrac16}.
-]</p>
+<p>Ehto \(H|\Psi\rangle=0\) antaa erityiset kytkennät:</p>
+<p>\[
+J/\omega\in\{\pm\tfrac12,\ \pm\tfrac16\}.
+\]</p>
 <p>Kaksi kiinnostavaa tapausta:</p>
-<p><strong>(a) (J=\omega/2).</strong> Vain (|S=3/2,m=-3/2\rangle=|\downarrow\downarrow\downarrow\rangle) toteuttaa ehdon. <strong>1-ulotteinen</strong> constraint-avaruus. Tämä on yksinkertaisin tapaus.</p>
-<p><strong>(b) (J=\omega/6).</strong> Nollaeigenavaruus on <strong>3-ulotteinen</strong>, ja se hajoaa (S_z):n mukaan:</p>
+<p><strong>(a) \(J=\omega/2\).</strong> Vain \(|S=3/2,m=-3/2\rangle=|\downarrow\downarrow\downarrow\rangle\) toteuttaa ehdon. <strong>1-ulotteinen</strong> constraint-avaruus. Tämä on yksinkertaisin tapaus.</p>
+<p><strong>(b) \(J=\omega/6\).</strong> Nollaeigenavaruus on <strong>3-ulotteinen</strong>, ja se hajoaa \(S_z\):n mukaan:</p>
 <ul>
-<li>(S=3/2,\ m=-1/2) (1 kpl), kutsutaan (|a\rangle)</li>
-<li>(S=1/2,\ m=+1/2) (2 kpl), kutsutaan (|b\rangle,|c\rangle)</li>
+<li>\(S=3/2,\ m=-1/2\) (1 kpl), kutsutaan \(|a\rangle\)</li>
+<li>\(S=1/2,\ m=+1/2\) (2 kpl), kutsutaan \(|b\rangle,|c\rangle\)</li>
 </ul>
-<p>Eksplisiittisesti laskennallisessa kannassa ((|\uparrow\uparrow\downarrow\rangle,|\uparrow\downarrow\uparrow\rangle,|\downarrow\uparrow\uparrow\rangle)):</p>
-<p>[
+<p>Eksplisiittisesti laskennallisessa kannassa \((|\uparrow\uparrow\downarrow\rangle,|\uparrow\downarrow\uparrow\rangle,|\downarrow\uparrow\uparrow\rangle)\):</p>
+<p>\[
 |a\rangle=\tfrac{1}{\sqrt3}(|\uparrow\downarrow\downarrow\rangle+|\downarrow\uparrow\downarrow\rangle+|\downarrow\downarrow\uparrow\rangle),
-]
-[
+\]
+\[
 |b\rangle=\tfrac{1}{\sqrt2}(|\uparrow\downarrow\uparrow\rangle-|\downarrow\uparrow\uparrow\rangle),
 \qquad
 |c\rangle=\tfrac{1}{\sqrt6}(2|\uparrow\uparrow\downarrow\rangle-|\uparrow\downarrow\uparrow\rangle-|\downarrow\uparrow\uparrow\rangle).
-]</p>
+\]</p>
 <p><strong>Ensimmäinen uusi havainto:</strong> constraint-avaruus on 3-ulotteinen mutta <strong>ei</strong> yhden kytkennän tuottama yksi tila. Fysikaalinen tila on jokin superposition näistä. <strong>Mikä valitsee superpositionsuhteet?</strong> Tähän ei mallissa ole mekanismia – se on ensimmäinen aito avoin kysymys (vastaisi QG:ssä "alkuehtoa" tai "klassista rajaa").</p>
 <hr />
 <h2 id="2-kandidaatti-etaisyysoperaattoriksi">2. Kandidaatti etäisyysoperaattoriksi</h2>
-<p>Korrelaatio (C_{ij}=\langle\vec\sigma^i!\cdot!\vec\sigma^j\rangle) saa arvoja joukosta ({-3,-2,0,1,3}). Luonnollinen yritys:</p>
-<p>[
+<p>Korrelaatio \(C_{ij}=\langle\vec\sigma^i\!\cdot\!\vec\sigma^j\rangle\) saa arvoja joukosta \(\{-3,-2,0,1,3\}\). Luonnollinen yritys:</p>
+<p>\[
 d_{ij}=-\frac{1}{\kappa}\ln\left|\frac{C_{ij}+3}{6}\right|,
-]</p>
-<p>jolloin (C=3\Rightarrow d=0) (täysin linjassa = sama piste) ja (C=-3\Rightarrow d=\infty) (singletti = ääretön etäisyys). (\kappa) on skaala.</p>
-<p>Lasketaan (C_{ij}) kolmelle constraint-tilalle.</p>
-<p><strong>Tila (|a\rangle)</strong> (symmetrinen, (S=3/2)): kaikki parit tripletissä,
-[
+\]</p>
+<p>jolloin \(C=3\Rightarrow d=0\) (täysin linjassa = sama piste) ja \(C=-3\Rightarrow d=\infty\) (singletti = ääretön etäisyys). \(\kappa\) on skaala.</p>
+<p>Lasketaan \(C_{ij}\) kolmelle constraint-tilalle.</p>
+<p><strong>Tila \(|a\rangle\)</strong> (symmetrinen, \(S=3/2\)): kaikki parit tripletissä,
+\[
 C_{ij}=+1\quad\forall i,j.
-]
-Sama kuin aiempi virheellinen arvoni – paitsi että nyt (\vec\sigma\cdot\vec\sigma):n triplettiarvo on (+1), ei joku muu. Siis
-[
+\]
+Sama kuin aiempi virheellinen arvoni – paitsi että nyt \(\vec\sigma\cdot\vec\sigma\):n triplettiarvo on \(+1\), ei joku muu. Siis
+\[
 d_{ij}=-\frac{1}{\kappa}\ln\tfrac{4}{6}=\frac{\ln(3/2)}{\kappa}\quad\forall i,j.
-]
+\]
 <strong>Tasasivuinen kolmio.</strong> Tämä on jo geometria!</p>
-<p><strong>Tila (|b\rangle=|s\rangle_{AB}|\uparrow\rangle_C)</strong> (singletti AB:llä):
-- (AB): singletti, (C_{AB}=-3), (d_{AB}=\infty)
-- (AC): lasketaan suoraan, saadaan (C_{AC}=0)
-- (BC): samoin (C_{BC}=0)</p>
-<p><strong>Tila (|c\rangle)</strong>: lasketaan (P_{AB}), (P_{AC}) matriiseina kannassa ((|\uparrow\uparrow\downarrow\rangle,|\uparrow\downarrow\uparrow\rangle,|\downarrow\uparrow\uparrow\rangle)):</p>
-<p>[
-P_{AB}=\begin{pmatrix}1&amp;0&amp;0\0&amp;0&amp;1\0&amp;1&amp;0\end{pmatrix},\qquad
-P_{AC}=\begin{pmatrix}0&amp;0&amp;1\0&amp;1&amp;0\1&amp;0&amp;0\end{pmatrix}.
-]</p>
-<p>Nopea lasku antaa (P_{AB}|c\rangle=|c\rangle), joten (\vec\sigma^A!\cdot!\vec\sigma^B=+1); ja (\langle P_{AC}\rangle=-1/2), joten (C_{AC}=C_{BC}=-2). Tarkistus: (1-2-2=-3), sopii (S=1/2):een. ✓</p>
-<p>Siis (|c\rangle): ((C_{AB},C_{AC},C_{BC})=(1,-2,-2)).</p>
+<p><strong>Tila \(|b\rangle=|s\rangle_{AB}|\uparrow\rangle_C\)</strong> (singletti AB:llä):
+- \(AB\): singletti, \(C_{AB}=-3\), \(d_{AB}=\infty\)
+- \(AC\): lasketaan suoraan, saadaan \(C_{AC}=0\)
+- \(BC\): samoin \(C_{BC}=0\)</p>
+<p><strong>Tila \(|c\rangle\)</strong>: lasketaan \(P_{AB}\), \(P_{AC}\) matriiseina kannassa \((|\uparrow\uparrow\downarrow\rangle,|\uparrow\downarrow\uparrow\rangle,|\downarrow\uparrow\uparrow\rangle)\):</p>
+<p>\[
+P_{AB}=\begin{pmatrix}1&amp;0&amp;0\\0&amp;0&amp;1\\0&amp;1&amp;0\end{pmatrix},\qquad
+P_{AC}=\begin{pmatrix}0&amp;0&amp;1\\0&amp;1&amp;0\\1&amp;0&amp;0\end{pmatrix}.
+\]</p>
+<p>Nopea lasku antaa \(P_{AB}|c\rangle=|c\rangle\), joten \(\vec\sigma^A\!\cdot\!\vec\sigma^B=+1\); ja \(\langle P_{AC}\rangle=-1/2\), joten \(C_{AC}=C_{BC}=-2\). Tarkistus: \(1-2-2=-3\), sopii \(S=1/2\):een. ✓</p>
+<p>Siis \(|c\rangle\): \((C_{AB},C_{AC},C_{BC})=(1,-2,-2)\).</p>
 <p><strong>Kolme eri tilaa → kolme eri geometriaa:</strong></p>
 <table>
 <thead>
 <tr>
 <th>tila</th>
-<th>(C_{AB},C_{AC},C_{BC})</th>
-<th>(d_{AB},d_{AC},d_{BC})</th>
+<th>\(C_{AB},C_{AC},C_{BC}\)</th>
+<th>\(d_{AB},d_{AC},d_{BC}\)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>(</td>
-<td>a\rangle)</td>
-<td>((1,1,1))</td>
+<td>\(|a\rangle\)</td>
+<td>\((1,1,1)\)</td>
+<td>tasasivuinen</td>
 </tr>
 <tr>
-<td>(</td>
-<td>b\rangle)</td>
-<td>((-3,0,0))</td>
+<td>\(|b\rangle\)</td>
+<td>\((-3,0,0)\)</td>
+<td>\(AB\) ääretön</td>
 </tr>
 <tr>
-<td>(</td>
-<td>c\rangle)</td>
-<td>((1,-2,-2))</td>
+<td>\(|c\rangle\)</td>
+<td>\((1,-2,-2)\)</td>
+<td>epätasasivuinen</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Toinen uusi havainto:</strong> constraint-avaruuden eri tilat antavat eri "geometrioita". Tämä on joko hyvä asia (superpositio = geometrioiden superpositio, Penrosen henki) tai ongelma (mikään ei valitse tilaa). Joka tapauksessa: <strong>etäisyysfunktion valinta on mielivaltainen</strong> – olisin voinut valita (d=-\frac{1}{\kappa}\ln|C/3|) tai jotain muuta, ja tulokset muuttuisivat. Tämä on toinen aito avoin kysymys.</p>
+<p><strong>Toinen uusi havainto:</strong> constraint-avaruuden eri tilat antavat eri "geometrioita". Tämä on joko hyvä asia (superpositio = geometrioiden superpositio, Penrosen henki) tai ongelma (mikään ei valitse tilaa). Joka tapauksessa: <strong>etäisyysfunktion valinta on mielivaltainen</strong> – olisin voinut valita \(d=-\frac{1}{\kappa}\ln|C/3|\) tai jotain muuta, ja tulokset muuttuisivat. Tämä on toinen aito avoin kysymys.</p>
 <hr />
 <h2 id="3-holonomia-constraint-pinnalla">3. Holonomia constraint-pinnalla</h2>
-<p>Parin Hamiltonin (H_{ij}=\frac{\omega}{2}(\sigma_z^i+\sigma_z^j)+J\vec\sigma^i!\cdot!\vec\sigma^j) ominaisarvot kohdassa (J=\omega/6):</p>
-<p>[
+<p>Parin Hamiltonin \(H_{ij}=\frac{\omega}{2}(\sigma_z^i+\sigma_z^j)+J\vec\sigma^i\!\cdot\!\vec\sigma^j\) ominaisarvot kohdassa \(J=\omega/6\):</p>
+<p>\[
 E_{t_+}=\tfrac{7\omega}{6},\quad
 E_{t_0}=\tfrac{\omega}{6},\quad
 E_{t_-}=-\tfrac{5\omega}{6},\quad
 E_s=-\tfrac{\omega}{2}.
-]</p>
-<p>(Yleistapauksessa (J=\omega/2): (E_{t_+}=3\omega/2), (E_{t_0}=\omega/2), (E_{t_-}=-\omega/2), (E_s=-3\omega/2).)</p>
-<p><strong>Yksinkertaisin tapaus (J=\omega/2):</strong> constraint-tila on (|\downarrow\downarrow\downarrow\rangle). Koska (|t_-\rangle=|\downarrow\downarrow\rangle) ja (E_{t_-}=-\omega/2), saadaan</p>
-<p>[
+\]</p>
+<p>(Yleistapauksessa \(J=\omega/2\): \(E_{t_+}=3\omega/2\), \(E_{t_0}=\omega/2\), \(E_{t_-}=-\omega/2\), \(E_s=-3\omega/2\).)</p>
+<p><strong>Yksinkertaisin tapaus \(J=\omega/2\):</strong> constraint-tila on \(|\downarrow\downarrow\downarrow\rangle\). Koska \(|t_-\rangle=|\downarrow\downarrow\rangle\) ja \(E_{t_-}=-\omega/2\), saadaan</p>
+<p>\[
 U_{AB}|\downarrow\downarrow\downarrow\rangle=e^{i\omega\tau/2}|\downarrow\downarrow\downarrow\rangle,
-]</p>
+\]</p>
 <p>ja samoin muille pareille. Siis</p>
-<p>[
+<p>\[
 U_\triangle|\downarrow\downarrow\downarrow\rangle=e^{3i\omega\tau/2}|\downarrow\downarrow\downarrow\rangle.
-]</p>
-<p><strong>Holonomia on pelkkä vaihe.</strong> Tämä on triviaali (pure gauge) tulos: se ei ole kaarevuutta vaan yksi globaali faasi. Huomionarvoista: <strong>tämä on täsmälleen sama rakenne kuin jos kolmio olisi tasainen ja holonomia olisi (\exp(i\sum\delta_v)) jollain kokonaiskurvatuurilla.</strong> Mutta tämä on vain yksi luku, ei kolmea erillistä deficit anglea.</p>
-<p><strong>Tapaus (J=\omega/6):</strong> nyt (U_{AB}) <strong>ei säilytä constraint-avaruutta</strong>. Esimerkiksi hajottamalla</p>
-<p>[
+\]</p>
+<p><strong>Holonomia on pelkkä vaihe.</strong> Tämä on triviaali (pure gauge) tulos: se ei ole kaarevuutta vaan yksi globaali faasi. Huomionarvoista: <strong>tämä on täsmälleen sama rakenne kuin jos kolmio olisi tasainen ja holonomia olisi \(\exp(i\sum\delta_v)\) jollain kokonaiskurvatuurilla.</strong> Mutta tämä on vain yksi luku, ei kolmea erillistä deficit anglea.</p>
+<p><strong>Tapaus \(J=\omega/6\):</strong> nyt \(U_{AB}\) <strong>ei säilytä constraint-avaruutta</strong>. Esimerkiksi hajottamalla</p>
+<p>\[
 |a\rangle=\sqrt{\tfrac23}\,|t_0\rangle_{AB}|\downarrow\rangle_C+\tfrac{1}{\sqrt3}\,|t_-\rangle_{AB}|\uparrow\rangle_C
-]</p>
-<p>näemme, että (U_{AB}|a\rangle) sisältää eri vaiheet (e^{-i\omega\tau/6}) ja (e^{i5\omega\tau/6}). Tulos ei ole enää constraint-avaruudessa. Fysikaalinen tulkinta: <strong>rinnakkaiskuljetus ei säilytä fysikaalisia tiloja</strong>.</p>
-<p>Korjausyritys: projisoidaan (U_{ij}\to PU_{ij}P), missä (P) on projektori constraint-avaruuteen. Tämä on standardi temppu constrained-järjestelmissä (vrt. LQG:n "quantum holonomy"). Mutta silloin "holonomia" on (3\times3)-matriisi, ei yksikköfaasi, eikä sillä ole ilmeistä tulkintaa kalibrokentän holonomiana.</p>
+\]</p>
+<p>näemme, että \(U_{AB}|a\rangle\) sisältää eri vaiheet \(e^{-i\omega\tau/6}\) ja \(e^{i5\omega\tau/6}\). Tulos ei ole enää constraint-avaruudessa. Fysikaalinen tulkinta: <strong>rinnakkaiskuljetus ei säilytä fysikaalisia tiloja</strong>.</p>
+<p>Korjausyritys: projisoidaan \(U_{ij}\to PU_{ij}P\), missä \(P\) on projektori constraint-avaruuteen. Tämä on standardi temppu constrained-järjestelmissä (vrt. LQG:n "quantum holonomy"). Mutta silloin "holonomia" on \(3\times3\)-matriisi, ei yksikköfaasi, eikä sillä ole ilmeistä tulkintaa kalibrokentän holonomiana.</p>
 <p><strong>Kolmas uusi havainto:</strong> holonomia ei ole suoraan vertailukelpoinen Regge-laskun kanssa, koska (i) se ei säilytä constraint-pintaa, (ii) se on operaattori eikä skalaarinen kulma, (iii) se kiertää koko kolmion, ei kärkeä.</p>
 <hr />
 <h2 id="4-regge-vertailu-mita-siita-jaa-jaljelle">4. Regge-vertailu – mitä siitä jää jäljelle</h2>
 <p>Regge-laskussa kolmiolla on:
-- särmäpituudet (l_{ij})
-- kärkien deficit anglet (\delta_i)
-- toiminta (S=\sum_i\delta_i A_i)
-- holonomia kärjen ympäri (=\exp(i\delta_i))</p>
+- särmäpituudet \(l_{ij}\)
+- kärkien deficit anglet \(\delta_i\)
+- toiminta \(S=\sum_i\delta_i A_i\)
+- holonomia kärjen ympäri \(=\exp(i\delta_i)\)</p>
 <p>Meidän mallissamme on:
-- "särmäpituudet" (d_{ij}) (kandidaatti, epäselvä)
-- "holonomia" (U_\triangle) (operaattori, ei skalaari, ei säilytä constraint-pintaa)
-- <strong>ei mitään kärkikohtaista suuretta</strong>, joka vastaisi (\delta_i):tä</p>
-<p>Yksinkertaisimmassa tapauksessa (J=\omega/2) saamme yhden faasin (e^{3i\omega\tau/2}) koko kolmiolle. Kolmiossa, jonka kulmat ovat (\alpha_1,\alpha_2,\alpha_3), kokonaiskurvatuuri on (\sum\delta_i=2\pi-\sum\alpha_i=\pi) (tasaiselle kolmiolle). Jos asetamme (\omega\tau/2=\pi/3), saisimme (e^{i\pi}=-1), mikä vastaisi "tasaista kolmiota". Mutta tämä on <strong>pakotettu sovitus</strong>, ei johdos: (\tau):lla ei ole geometrista tulkintaa, ja kerroin 3 tulee kolmen särmän lukumäärästä, ei kulmista.</p>
-<p><strong>Neljäs uusi havainto:</strong> Regge-vastaavuus ei ole suora. Tarvittaisiin kärkikohtainen suure (joka lasketaan qubitin (i) paikallisesta datasta), ja holonomian hajottaminen kärkikohtaisiin osiin. Kumpaakaan ei ole.</p>
+- "särmäpituudet" \(d_{ij}\) (kandidaatti, epäselvä)
+- "holonomia" \(U_\triangle\) (operaattori, ei skalaari, ei säilytä constraint-pintaa)
+- <strong>ei mitään kärkikohtaista suuretta</strong>, joka vastaisi \(\delta_i\):tä</p>
+<p>Yksinkertaisimmassa tapauksessa \(J=\omega/2\) saamme yhden faasin \(e^{3i\omega\tau/2}\) koko kolmiolle. Kolmiossa, jonka kulmat ovat \(\alpha_1,\alpha_2,\alpha_3\), kokonaiskurvatuuri on \(\sum\delta_i=2\pi-\sum\alpha_i=\pi\) (tasaiselle kolmiolle). Jos asetamme \(\omega\tau/2=\pi/3\), saisimme \(e^{i\pi}=-1\), mikä vastaisi "tasaista kolmiota". Mutta tämä on <strong>pakotettu sovitus</strong>, ei johdos: \(\tau\):lla ei ole geometrista tulkintaa, ja kerroin 3 tulee kolmen särmän lukumäärästä, ei kulmista.</p>
+<p><strong>Neljäs uusi havainto:</strong> Regge-vastaavuus ei ole suora. Tarvittaisiin kärkikohtainen suure (joka lasketaan qubitin \(i\) paikallisesta datasta), ja holonomian hajottaminen kärkikohtaisiin osiin. Kumpaakaan ei ole.</p>
 <hr />
 <h2 id="5-mihin-tama-jatti-meidat">5. Mihin tämä jätti meidät</h2>
 <p><strong>Laskettu:</strong></p>
 <ol>
-<li>Constraintin spektri: nollakytkennät (J/\omega\in{\pm\tfrac12,\pm\tfrac16}).</li>
-<li>1-ulotteinen constraint-tila (J=\omega/2):lla, 3-ulotteinen (J=\omega/6):lla.</li>
+<li>Constraintin spektri: nollakytkennät \(J/\omega\in\{\pm\tfrac12,\pm\tfrac16\}\).</li>
+<li>1-ulotteinen constraint-tila \(J=\omega/2\):lla, 3-ulotteinen \(J=\omega/6\):lla.</li>
 <li>Kolme eri korrelaatiokuviota 3-ulotteisessa avaruudessa → kolme eri "geometriaa" kandidaattietäisyydellä.</li>
-<li>Holonomia (J=\omega/2):lla on pelkkä vaihe (triviaali); (J=\omega/6):lla se ei säilytä constraint-pintaa.</li>
+<li>Holonomia \(J=\omega/2\):lla on pelkkä vaihe (triviaali); \(J=\omega/6\):lla se ei säilytä constraint-pintaa.</li>
 <li>Regge-vastaavuus ei ole suora: kärkikohtainen suure puuttuu.</li>
 </ol>
 <p><strong>Uudet avoimet kysymykset, järjestyksessä:</strong></p>
 <p><strong>(Q1) Mikä valitsee tilan constraint-avaruudesta?</strong><br />
-3-ulotteisessa tapauksessa ei ole mekanismia, joka valitsisi (|a\rangle), (|b\rangle), (|c\rangle) tai niiden superposition. Tämä on sama ongelma kuin "problem of time" ja "initial conditions" QG:ssä. Mahdollisia vastauksia: (i) vaaditaan jokin symmetria (esim. permutaatiosymmetria valitsee (|a\rangle)), (ii) klassinen raja määrää tilan, (iii) kaikki superpositiot ovat fysikaalisia ja geometria on superpositiossa (Penrosen henki).</p>
+3-ulotteisessa tapauksessa ei ole mekanismia, joka valitsisi \(|a\rangle\), \(|b\rangle\), \(|c\rangle\) tai niiden superposition. Tämä on sama ongelma kuin "problem of time" ja "initial conditions" QG:ssä. Mahdollisia vastauksia: (i) vaaditaan jokin symmetria (esim. permutaatiosymmetria valitsee \(|a\rangle\)), (ii) klassinen raja määrää tilan, (iii) kaikki superpositiot ovat fysikaalisia ja geometria on superpositiossa (Penrosen henki).</p>
 <p><strong>(Q2) Mikä on oikea etäisyysoperaattori?</strong><br />
-Valitsin korrelaatiopohjaisen (d_{ij}). Muita kandidaatteja: (i) kellojen lukemien ero (\langle\sigma_z^i-\sigma_z^j\rangle), (ii) kuljetusaika, (iii) constraint-pinnan etäisyys Page–Wootters-mielessä. <strong>Nämä antavat eri geometrioita.</strong> Tarvitaan periaate, joka valitsee.</p>
+Valitsin korrelaatiopohjaisen \(d_{ij}\). Muita kandidaatteja: (i) kellojen lukemien ero \(\langle\sigma_z^i-\sigma_z^j\rangle\), (ii) kuljetusaika, (iii) constraint-pinnan etäisyys Page–Wootters-mielessä. <strong>Nämä antavat eri geometrioita.</strong> Tarvitaan periaate, joka valitsee.</p>
 <p><strong>(Q3) Miten holonomia saadaan säilyttämään constraint-pinta?</strong><br />
-Projisoitu holonomia (PU_{ij}P) on matriisi, ei faasi. Pitäisi ymmärtää, mikä on sen "kalibrokenttätulkinta" ja miten se redusoituu Regge-holonomiaksi.</p>
+Projisoitu holonomia \(PU_{ij}P\) on matriisi, ei faasi. Pitäisi ymmärtää, mikä on sen "kalibrokenttätulkinta" ja miten se redusoituu Regge-holonomiaksi.</p>
 <p><strong>(Q4) Mikä on kärkikohtainen kaarevuus?</strong><br />
-Reggessä (\delta_i) on kärjessä. Meillä ei ole mitään qubitin (i) paikallista suuretta, joka vastaisi tätä. Kandidaatteja: (i) (\langle\sigma_z^i\rangle):n poikkeama symmetrisestä arvosta, (ii) paikallinen energiatiheys (\langle H_i\rangle), (iii) holonomian hajotelma kärkiin (ei tunnettu).</p>
+Reggessä \(\delta_i\) on kärjessä. Meillä ei ole mitään qubitin \(i\) paikallista suuretta, joka vastaisi tätä. Kandidaatteja: (i) \(\langle\sigma_z^i\rangle\):n poikkeama symmetrisestä arvosta, (ii) paikallinen energiatiheys \(\langle H_i\rangle\), (iii) holonomian hajotelma kärkiin (ei tunnettu).</p>
 <p><strong>(Q5) Miten malli redusoituu spin-verkoksi tai Regge-laskuksi?</strong><br />
 Malli muistuttaa rakenteeltaan LQG:n spin-verkkoja (särmillä kytkennät, kärjissä kubitit) mutta ei ole selvästi mikään tunnettu rakenne. Jos löytyisi rajoitus, jossa se redusoituu johonkin tunnettuun, saisimme kalibrointipisteen.</p>
 <p><strong>(Q6) Onko holonomia triviaali aina kun constraint-tila on yksikäsitteinen?</strong><br />
-(J=\omega/2):lla holonomia oli pelkkä faasi. Onko tämä yleinen ilmiö (yksikäsitteinen constraint-tila → triviaali holonomia), vai sattumaa? Jos yleinen, se olisi syvällinen rajoite: ei-triviaali kaarevuus vaatii degeneroituneen constraint-avaruuden.</p>
+\(J=\omega/2\):lla holonomia oli pelkkä faasi. Onko tämä yleinen ilmiö (yksikäsitteinen constraint-tila → triviaali holonomia), vai sattumaa? Jos yleinen, se olisi syvällinen rajoite: ei-triviaali kaarevuus vaatii degeneroituneen constraint-avaruuden.</p>
 <hr />
 <h2 id="6-seuraava-askel">6. Seuraava askel</h2>
 <p>Ehdotan, että seuraavaksi tartutaan <strong>kysymykseen Q4</strong> (kärkikohtainen kaarevuus), koska:</p>
 <ul>
-<li>Se on konkreettisesti laskettavissa: kokeile kandidaatteja (\langle\sigma_z^i\rangle), (\langle H_i\rangle), ja katso, onko niillä Regge-tyyppinen suhde (d_{ij}):hin.</li>
+<li>Se on konkreettisesti laskettavissa: kokeile kandidaatteja \(\langle\sigma_z^i\rangle\), \(\langle H_i\rangle\), ja katso, onko niillä Regge-tyyppinen suhde \(d_{ij}\):hin.</li>
 <li>Se pakottaa miettimään, mitä "kärki" ja "särmä" oikeastaan ovat tässä mallissa – ja se on koko geometrian ymmärtämisen ydin.</li>
-<li>Se on riippumaton Q1:stä (tilan valinnasta): voit tehdä laskun mille tahansa (|a\rangle,|b\rangle,|c\rangle):lle ja katsoa, onko suhde sama kaikille.</li>
+<li>Se on riippumaton Q1:stä (tilan valinnasta): voit tehdä laskun mille tahansa \(|a\rangle,|b\rangle,|c\rangle\):lle ja katsoa, onko suhde sama kaikille.</li>
 </ul>
 <p>Vaihtoehtoisesti Q6 on kiinnostava teoreettinen kysymys, mutta vaatii yleisemmän analyysin kuin yhden kolmen kubitin mallin.</p>
 <p>Kumpi seuraavaksi – Q4 vai Q6?</p></div>

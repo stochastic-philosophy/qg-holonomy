@@ -33,54 +33,54 @@
 <hr />
 <h2 id="1-naivi-paikallinen-korjaus-3-simplikaatiota">1. Naivi paikallinen korjaus: 3 simplikaatiota</h2>
 <p>Aiemmin laskimme, että särmän (0, e1) linkki on diskki: 6 kärkeä (e2, P1..P5), 10 särmää, 5 kolmiota, χ=1. Yritin korjata sen lisäämällä 3 4-simplikaatiota:</p>
-<p>[
+<p>\[
 (0,e1,P_1,P_2,P_3),\quad (0,e1,P_1,P_3,P_4),\quad (0,e1,P_1,P_4,P_5).
-]</p>
-<p>Näiden pitäisi lisätä linkkiin kolmiot ((P_1,P_2,P_3)), ((P_1,P_3,P_4)), ((P_1,P_4,P_5)) ja kaksi uutta särmää ((P_1,P_3)), ((P_1,P_4)) (koska (P_1,P_5) ja (P_4,P_5) ovat jo linkin särmiä). Silloin</p>
-<p>[
+\]</p>
+<p>Näiden pitäisi lisätä linkkiin kolmiot \((P_1,P_2,P_3)\), \((P_1,P_3,P_4)\), \((P_1,P_4,P_5)\) ja kaksi uutta särmää \((P_1,P_3)\), \((P_1,P_4)\) (koska \(P_1,P_5\) ja \(P_4,P_5\) ovat jo linkin särmiä). Silloin</p>
+<p>\[
 \chi_{\rm uusi}=6-12+8=2.
-]</p>
+\]</p>
 <p>Näyttää siis toimivan. Mutta:</p>
 <h2 id="2-kaikki-lisattavat-4-simplikaatiot-ovat-degeneroituneita">2. Kaikki lisättävät 4-simplikaatiot ovat degeneroituneita</h2>
-<p>Tarkistetaan ensimmäinen: ((0,e1,P_1,P_2,P_3)). Koordinaatit:</p>
-<p>[
+<p>Tarkistetaan ensimmäinen: \((0,e1,P_1,P_2,P_3)\). Koordinaatit:</p>
+<p>\[
 0=(0,0,0,0),\quad e1=(1,0,0,0),\quad P_1=(0,0,1,0),\quad P_2=(0,0,0,1),\quad P_3=(0,0,-1,0).
-]</p>
-<p>Erotusvektorit 0:sta: (e1=(1,0,0,0)), (P_1=(0,0,1,0)), (P_2=(0,0,0,1)), (P_3=(0,0,-1,0)). Mutta (P_3=-P_1), joten näiden neljän vektorin virittämä avaruus on 3-ulotteinen. <strong>5 pistettä eivät viritä (\mathbb R^4):ää</strong> — 4-simplikaatio on degeneroitunut.</p>
-<p>Sama pätee kaikkiin muihin: kaikki (P_j) ovat ((u,w))-tasossa (2D). Yhdessä (e1):n kanssa mikä tahansa joukko ({e1,P_a,P_b,P_c}) virittää enintään 3D:n. <strong>Jokainen muotoa ((0,e1,P_a,P_b,P_c)) oleva 4-simplikaatio on degeneroitunut.</strong></p>
+\]</p>
+<p>Erotusvektorit 0:sta: \(e1=(1,0,0,0)\), \(P_1=(0,0,1,0)\), \(P_2=(0,0,0,1)\), \(P_3=(0,0,-1,0)\). Mutta \(P_3=-P_1\), joten näiden neljän vektorin virittämä avaruus on 3-ulotteinen. <strong>5 pistettä eivät viritä \(\mathbb R^4\):ää</strong> — 4-simplikaatio on degeneroitunut.</p>
+<p>Sama pätee kaikkiin muihin: kaikki \(P_j\) ovat \((u,w)\)-tasossa (2D). Yhdessä \(e1\):n kanssa mikä tahansa joukko \(\{e1,P_a,P_b,P_c\}\) virittää enintään 3D:n. <strong>Jokainen muotoa \((0,e1,P_a,P_b,P_c)\) oleva 4-simplikaatio on degeneroitunut.</strong></p>
 <p>Tämä ei ole valintakysymys: se on rakenteellinen ominaisuus, joka seuraa siitä, että book:n sivujen kärjet on pakotettu t:n normaaliin 2-tasoon.</p>
 <h2 id="3-miksi-tama-on-ongelma">3. Miksi tämä on ongelma</h2>
 <p>Jotta särmän (0,e1) linkki saataisiin S²:ksi, tarvitaan lisäsimp likaatioita, jotka sisältävät särmän (0,e1). Vaihtoehdot:</p>
 <ul>
 <li><strong>3 P-kärkeä:</strong> degeneroitunut (yllä).</li>
-<li><strong>2 P-kärkeä + 1 uusi Q:</strong> (\Delta v=1), (\Delta\text{edges}=2), (\Delta\text{triangles}=1) → (\Delta\chi=0). Ei auta.</li>
-<li><strong>1 P + 2 uusia:</strong> (\Delta\chi=0).</li>
-<li><strong>3 uusia:</strong> (\Delta v=3), (\Delta\text{edges}=3), (\Delta\text{triangles}=1) → (\Delta\chi=1). Toimisi, mutta simplikaatio liimautuisi book:iin vain särmän (0,e1) kautta — ei monistoliimaus.</li>
-<li><strong>Sisältää e2:n:</strong> ((0,e1,e2,\ldots)) sisältää t:n → (\delta_t) muuttuu.</li>
+<li><strong>2 P-kärkeä + 1 uusi Q:</strong> \(\Delta v=1\), \(\Delta\text{edges}=2\), \(\Delta\text{triangles}=1\) → \(\Delta\chi=0\). Ei auta.</li>
+<li><strong>1 P + 2 uusia:</strong> \(\Delta\chi=0\).</li>
+<li><strong>3 uusia:</strong> \(\Delta v=3\), \(\Delta\text{edges}=3\), \(\Delta\text{triangles}=1\) → \(\Delta\chi=1\). Toimisi, mutta simplikaatio liimautuisi book:iin vain särmän (0,e1) kautta — ei monistoliimaus.</li>
+<li><strong>Sisältää e2:n:</strong> \((0,e1,e2,\ldots)\) sisältää t:n → \(\delta_t\) muuttuu.</li>
 </ul>
 <p><strong>Yksikään vaihtoehto ei toimi.</strong> Paikallinen korjaus on estetty.</p>
 <h2 id="4-jannite-book-vs-monisto">4. Jännite: book vs. monisto</h2>
 <p>Tässä on fundamentalinen jännite:</p>
 <ul>
-<li><strong>Book-rakenne vaatii, että (P_j):t ovat t:n normaali 2-tasossa.</strong> Siksi dihedral-kulmat ovat pelkkiä kulmaeroja (\varphi_{j+1}-\varphi_j), ja (\delta_t=0) on laskettavissa puhtaasti kulmista.</li>
-<li><strong>Monistokorjaus vaatii, että (P_j):t eivät ole yhdessä 2-tasossa</strong> (jotta lisäsimp likaatiot eivät ole degeneroituneita).</li>
+<li><strong>Book-rakenne vaatii, että \(P_j\):t ovat t:n normaali 2-tasossa.</strong> Siksi dihedral-kulmat ovat pelkkiä kulmaeroja \(\varphi_{j+1}-\varphi_j\), ja \(\delta_t=0\) on laskettavissa puhtaasti kulmista.</li>
+<li><strong>Monistokorjaus vaatii, että \(P_j\):t eivät ole yhdessä 2-tasossa</strong> (jotta lisäsimp likaatiot eivät ole degeneroituneita).</li>
 </ul>
-<p>Nämä kaksi ehtoa ovat ristiriidassa. Book-rakenne on <strong>sisäisesti pseudomonisto</strong>, eikä sitä voi korjata muuttamatta geometriaa (jolloin (\delta_t=0) ei enää seuraa pelkistä kulmista).</p>
+<p>Nämä kaksi ehtoa ovat ristiriidassa. Book-rakenne on <strong>sisäisesti pseudomonisto</strong>, eikä sitä voi korjata muuttamatta geometriaa (jolloin \(\delta_t=0\) ei enää seuraa pelkistä kulmista).</p>
 <h2 id="5-mita-tama-tarkoittaa">5. Mitä tämä tarkoittaa</h2>
-<p><strong>Book-konstruktio tuottaa aina pseudomoniston, jonka singulariteetti on t:n särmillä, eikä sitä voi korjata paikallisesti.</strong> Tämä koskee sekä (4,0)-kirjaa että (2,3)-kirjaa — molemmissa (P_j):t ovat samassa 2-tasossa.</p>
+<p><strong>Book-konstruktio tuottaa aina pseudomoniston, jonka singulariteetti on t:n särmillä, eikä sitä voi korjata paikallisesti.</strong> Tämä koskee sekä (4,0)-kirjaa että (2,3)-kirjaa — molemmissa \(P_j\):t ovat samassa 2-tasossa.</p>
 <p>Tämä on <strong>tunnettu ongelma 4D Regge-laskussa</strong>: Brewin–Gentle (2001) osoittivat, että 4D Regge-pseudomonistoilla on kaarevuussingulariteetteja, joita ei aina voi poistaa, ja että "kirja"-tyyppiset konfiguraatiot ovat juuri tällaisia.</p>
 <h2 id="6-mita-voisi-toimia">6. Mitä voisi toimia</h2>
-<p><strong>(A) (P_j):t 3D:ssä.</strong> Valitse (P_j) niin, että ne eivät ole samassa 2-tasossa. Silloin lisäsimp likaatiot ((0,e1,P_a,P_b,P_c)) voivat olla epädegeneroituneita. Mutta silloin dihedral-kulmat (\theta_i) eivät ole pelkkiä kulmaeroja, ja (\delta_t=0) vaatii uuden laskun: (\sum_i\theta_i(P_1,\ldots,P_5)=2\pi) on epälineaarinen ehto (P_j):ille.</p>
-<p><strong>(B) Täysin eri konstruktio.</strong> Sen sijaan, että rakennettaisiin book t:n ympäri, rakennetaan suoraan monisto, jossa t on sisäkolmio ja jonka geometria toteuttaa (\delta_t=0). Esim. 4-pallon triangulaatio, jossa on yksi kolmio, jonka ympärillä on 5 tetraedria ja jonka dihedral-kulmat summautuvat (2\pi):hen.</p>
-<p><strong>(C) Hyväksy pseudomonisto.</strong> Regge-toiminto on mielekäs myös pseudomonistoille (Brewin–Gentle). (\delta_t=0) on aito paikallinen flatness -ominaisuus, vaikka globaali rakenne on singulaarinen.</p>
+<p><strong>(A) \(P_j\):t 3D:ssä.</strong> Valitse \(P_j\) niin, että ne eivät ole samassa 2-tasossa. Silloin lisäsimp likaatiot \((0,e1,P_a,P_b,P_c)\) voivat olla epädegeneroituneita. Mutta silloin dihedral-kulmat \(\theta_i\) eivät ole pelkkiä kulmaeroja, ja \(\delta_t=0\) vaatii uuden laskun: \(\sum_i\theta_i(P_1,\ldots,P_5)=2\pi\) on epälineaarinen ehto \(P_j\):ille.</p>
+<p><strong>(B) Täysin eri konstruktio.</strong> Sen sijaan, että rakennettaisiin book t:n ympäri, rakennetaan suoraan monisto, jossa t on sisäkolmio ja jonka geometria toteuttaa \(\delta_t=0\). Esim. 4-pallon triangulaatio, jossa on yksi kolmio, jonka ympärillä on 5 tetraedria ja jonka dihedral-kulmat summautuvat \(2\pi\):hen.</p>
+<p><strong>(C) Hyväksy pseudomonisto.</strong> Regge-toiminto on mielekäs myös pseudomonistoille (Brewin–Gentle). \(\delta_t=0\) on aito paikallinen flatness -ominaisuus, vaikka globaali rakenne on singulaarinen.</p>
 <h2 id="7-yhteenveto">7. Yhteenveto</h2>
 <ul>
 <li><strong>Naivi paikallinen korjaus:</strong> 3 simplikaatiota, χ: 1→2. Näyttää toimivan.</li>
-<li><strong>Mutta:</strong> kaikki lisäsimp likaatiot ovat degeneroituneita, koska (P_j):t ovat t:n normaali 2-tasossa.</li>
+<li><strong>Mutta:</strong> kaikki lisäsimp likaatiot ovat degeneroituneita, koska \(P_j\):t ovat t:n normaali 2-tasossa.</li>
 <li><strong>Jännite:</strong> book-rakenne (δ_t=0 laskettavissa) vs. monistokorjaus (vaatii P_j:t 3D:ssä).</li>
 <li><strong>Johtopäätös:</strong> book-konstruktio on sisäisesti pseudomonisto, eikä sitä voi korjata paikallisesti. Tämä on tunnettu 4D Regge-laskun ongelma.</li>
 </ul>
-<p>Seuraava luonteva askel olisi <strong>(A)</strong>: yrittää löytää (P_j):t 3D:ssä, joilla sekä (\delta_t=0) että lisäsimp likaatiot ovat epädegeneroituneita. Tämä vaatii dihedral-kulmien uudelleenlaskun yleisessä 3D-konfiguraatiossa — konkreettinen mutta teknisesti raskaampi lasku.</p></div>
+<p>Seuraava luonteva askel olisi <strong>(A)</strong>: yrittää löytää \(P_j\):t 3D:ssä, joilla sekä \(\delta_t=0\) että lisäsimp likaatiot ovat epädegeneroituneita. Tämä vaatii dihedral-kulmien uudelleenlaskun yleisessä 3D-konfiguraatiossa — konkreettinen mutta teknisesti raskaampi lasku.</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (73.7 kt)</summary><div class="thinking-body">The user wants me to continue with Q7b24&#x27; - trying to fix the singularity by adding simplices that fill the neighborhood of t&#x27;s edges. Let me think about this carefully.
 
 We have t = (0, e1, e2), which is a triangle. It has 3 edges: (0,e1), (0,e2), (e1,e2). Each of these edges has a link that&#x27;s a disk (χ=1) instead of a 2-sphere (χ=2). This is because the &quot;book&quot; structure wraps around t, but the edges of t are on the &quot;spine&quot; of the book.

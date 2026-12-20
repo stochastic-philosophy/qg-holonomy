@@ -20,7 +20,7 @@
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
 <li><a href="#1-kaksi-eri-ongelmaa-jotka-on-erotettava">1. Kaksi eri ongelmaa, jotka on erotettava</a></li>
-<li><a href="#2-mika-ei-toimi-yksittainen-delta_t">2. Mikä ei toimi: yksittäinen (\delta_t)</a></li>
+<li><a href="#2-mika-ei-toimi-yksittainen-xmathblock4x">2. Mikä ei toimi: yksittäinen \(\delta_t\)</a></li>
 <li><a href="#3-mika-toimii-kaksi-gauge-invarianttia-konstruktiota">3. Mikä toimii: kaksi gauge-invarianttia konstruktiota</a></li>
 <li><a href="#4-konkreettinen-lasku-kaksi-4-simplikaatiota-liimattuna-tetraedrin-yli">4. Konkreettinen lasku: kaksi 4-simplikaatiota liimattuna tetraedrin yli</a></li>
 <li><a href="#5-miksi-p2-ei-ratkea-pelkalla-relationaalisuudella">5. Miksi P2 ei ratkea pelkällä relationaalisuudella</a></li>
@@ -30,99 +30,99 @@
 </ul>
 </div>
 </nav>
-<div class="content-card"><p>Tein Q7b11-laskun. Se pakotti ensin erottamaan kaksi eri ongelmaa, jotka aiemmin menivät sekaisin, ja johti selvään negatiiviseen tulokseen: <strong>yksittäisestä (\delta_t):stä ei saa puhtaasti relationaalista observaabelia pelkässä spin foam -rakenteessa.</strong> Sen sijaan integroitu toiminto ja eräät kombinatoris-geometriset suureet ovat gauge-invariantteja. Tämä on Q7b11:n vastaus.</p>
+<div class="content-card"><p>Tein Q7b11-laskun. Se pakotti ensin erottamaan kaksi eri ongelmaa, jotka aiemmin menivät sekaisin, ja johti selvään negatiiviseen tulokseen: <strong>yksittäisestä \(\delta_t\):stä ei saa puhtaasti relationaalista observaabelia pelkässä spin foam -rakenteessa.</strong> Sen sijaan integroitu toiminto ja eräät kombinatoris-geometriset suureet ovat gauge-invariantteja. Tämä on Q7b11:n vastaus.</p>
 <hr />
 <h2 id="1-kaksi-eri-ongelmaa-jotka-on-erotettava">1. Kaksi eri ongelmaa, jotka on erotettava</h2>
 <p><strong>(P1) Diff-invarianssi (kontinuum).</strong><br />
-LQG:ssä fysikaalisten observaabelien on oltava invariantteja spatiaalisten diffemorfismien ja Hamiltonin constraintin suhteen. (\delta_t) on paikallinen (yhden kolmion) suure, joten se ei ole diff-invariantti.</p>
+LQG:ssä fysikaalisten observaabelien on oltava invariantteja spatiaalisten diffemorfismien ja Hamiltonin constraintin suhteen. \(\delta_t\) on paikallinen (yhden kolmion) suure, joten se ei ole diff-invariantti.</p>
 <p><strong>(P2) Triangulaatioriippuvuus (diskreetti).</strong><br />
-(\delta_t) on määritelty tietylle triangulaatiolle. Sama fysikaalinen geometria voidaan trianguloida äärettömän monella tavalla, ja eri triangulaatiot antavat eri (\delta_t)-arvot.</p>
+\(\delta_t\) on määritelty tietylle triangulaatiolle. Sama fysikaalinen geometria voidaan trianguloida äärettömän monella tavalla, ja eri triangulaatiot antavat eri \(\delta_t\)-arvot.</p>
 <p><strong>Nämä ovat eri ongelmia:</strong> P1 koskee jatkumoa, P2 koskee diskreettiä approksimaatiota. Kumpaakaan ei ratkaista pelkällä "relational"-nimityksellä.</p>
-<h2 id="2-mika-ei-toimi-yksittainen-delta_t">2. Mikä ei toimi: yksittäinen (\delta_t)</h2>
+<h2 id="2-mika-ei-toimi-yksittainen-xmathblock4x">2. Mikä ei toimi: yksittäinen \(\delta_t\)</h2>
 <p>Yritin kolmea konstruktiota:</p>
-<p><strong>(a) (\delta_{t_1}-\delta_{t_2}) (parittainen ero).</strong><br />
-Gauge-invariantti kiinteällä triangulaatiolla (ei riipu kärkien nimistä eikä SU(2)-gauge-muunnoksista), mutta <strong>triangulaatioriippuvainen</strong> (P2 ratkaisematta). Lisäksi jos (t_1, t_2) ovat symmetrisiä (esim. säännöllinen 4-simplikaatio), ero on triviaalisti nolla.</p>
-<p><strong>(b) (\delta_t) suhteessa keskiarvoon (\bar\delta=(1/N)\sum_t\delta_t).</strong><br />
-Sama ongelma: gauge-invariantti mutta triangulaatioriippuvainen. Säännölliselle 4-simplikaatiolle (\delta_t-\bar\delta=0) triviaalisti.</p>
-<p><strong>(c) (\delta_t) suhteessa asymptoottiseen rajaan.</strong><br />
-Toimii vain jos systeemillä on asymptoottinen raja (esim. (\Lambda\neq0) tai äärellinen alue, jolla on reunaehto). Ei toimi suljetulle 4-pallolle tai 4-pallonpinnalle.</p>
-<p><strong>Yhteinen ongelma:</strong> kaikki kolme ovat määriteltävissä vain kiinteällä triangulaatiolla. Yksikään ei ole aidosti diff-invariantti, koska (\delta_t) on paikallinen suure eikä sitä voi "siirtää" jatkumossa.</p>
+<p><strong>(a) \(\delta_{t_1}-\delta_{t_2}\) (parittainen ero).</strong><br />
+Gauge-invariantti kiinteällä triangulaatiolla (ei riipu kärkien nimistä eikä SU(2)-gauge-muunnoksista), mutta <strong>triangulaatioriippuvainen</strong> (P2 ratkaisematta). Lisäksi jos \(t_1, t_2\) ovat symmetrisiä (esim. säännöllinen 4-simplikaatio), ero on triviaalisti nolla.</p>
+<p><strong>(b) \(\delta_t\) suhteessa keskiarvoon \(\bar\delta=(1/N)\sum_t\delta_t\).</strong><br />
+Sama ongelma: gauge-invariantti mutta triangulaatioriippuvainen. Säännölliselle 4-simplikaatiolle \(\delta_t-\bar\delta=0\) triviaalisti.</p>
+<p><strong>(c) \(\delta_t\) suhteessa asymptoottiseen rajaan.</strong><br />
+Toimii vain jos systeemillä on asymptoottinen raja (esim. \(\Lambda\neq0\) tai äärellinen alue, jolla on reunaehto). Ei toimi suljetulle 4-pallolle tai 4-pallonpinnalle.</p>
+<p><strong>Yhteinen ongelma:</strong> kaikki kolme ovat määriteltävissä vain kiinteällä triangulaatiolla. Yksikään ei ole aidosti diff-invariantti, koska \(\delta_t\) on paikallinen suure eikä sitä voi "siirtää" jatkumossa.</p>
 <h2 id="3-mika-toimii-kaksi-gauge-invarianttia-konstruktiota">3. Mikä toimii: kaksi gauge-invarianttia konstruktiota</h2>
 <p><strong>(A) Integroitu Regge-toiminto</strong></p>
-<p>[
+<p>\[
 S_{\rm Regge}=\sum_t\delta_t A_t.
-]</p>
-<p>Tämä on summa kaikista kolmioista, joten se ei riipu yksittäisen kolmion valinnasta. Se on <strong>ainoa puhtaasti spin foam -rakenteessa oleva gauge-invariantti kaarevuussuure.</strong> Kontinuontirajassa (S_{\rm Regge}\to S_{\rm EH}), joka on diff-invariantti.</p>
-<p>Mutta: (S_{\rm Regge}) on <strong>skalaari</strong>, ei operaattori. Se on toiminto, ei observaabeli yhdessä tilassa.</p>
-<p><strong>(B) Relationaalinen (\delta(k)): kaarevuus koordinaatioluvun funktiona</strong></p>
+\]</p>
+<p>Tämä on summa kaikista kolmioista, joten se ei riipu yksittäisen kolmion valinnasta. Se on <strong>ainoa puhtaasti spin foam -rakenteessa oleva gauge-invariantti kaarevuussuure.</strong> Kontinuontirajassa \(S_{\rm Regge}\to S_{\rm EH}\), joka on diff-invariantti.</p>
+<p>Mutta: \(S_{\rm Regge}\) on <strong>skalaari</strong>, ei operaattori. Se on toiminto, ei observaabeli yhdessä tilassa.</p>
+<p><strong>(B) Relationaalinen \(\delta(k)\): kaarevuus koordinaatioluvun funktiona</strong></p>
 <p>Määritellään</p>
-<p>[
+<p>\[
 \delta(k)=\text{keskimääräinen }\delta_t\text{ kolmioille, joiden ympärillä on }k\text{ tetraedria.}
-]</p>
+\]</p>
 <p>Tämä on:
-- <strong>Gauge-invariantti</strong> ((k) on kombinatorinen, (\delta_t) geometrinen)
-- <strong>Triangulaatiosta riippumaton vain rajoitetusti</strong> (eri triangulaatiot antavat eri (k)-jakauman)
+- <strong>Gauge-invariantti</strong> (\(k\) on kombinatorinen, \(\delta_t\) geometrinen)
+- <strong>Triangulaatiosta riippumaton vain rajoitetusti</strong> (eri triangulaatiot antavat eri \(k\)-jakauman)
 - <strong>Määriteltävissä ilman ulkoista kelloa</strong> (koordinaatioluku on sisäinen rakenne)</p>
 <p>Tämä on puhtain "relationaalinen" konstruktio, joka on tässä mallissa mahdollinen.</p>
 <h2 id="4-konkreettinen-lasku-kaksi-4-simplikaatiota-liimattuna-tetraedrin-yli">4. Konkreettinen lasku: kaksi 4-simplikaatiota liimattuna tetraedrin yli</h2>
-<p>Kaksi säännöllistä 4-simplikaatiota (\sigma_1={a,b,c,d,e}) ja (\sigma_2={a,b,c,d,f}), jaettu tetraedri (T=(abcd)), särmän pituus (\ell).</p>
-<p>Dihedral-kulma (\theta=\arccos(1/4)\approx1.3181) rad kaikille tetraedreille.</p>
+<p>Kaksi säännöllistä 4-simplikaatiota \(\sigma_1=\{a,b,c,d,e\}\) ja \(\sigma_2=\{a,b,c,d,f\}\), jaettu tetraedri \(T=(abcd)\), särmän pituus \(\ell\).</p>
+<p>Dihedral-kulma \(\theta=\arccos(1/4)\approx1.3181\) rad kaikille tetraedreille.</p>
 <p><strong>Kolmioiden laskenta:</strong></p>
 <ul>
-<li><strong>4 sisäistä kolmiota</strong> (jokainen (T):n kolmio): ympärillä on (T) (jaettu), yksi tetraedri (\sigma_1):stä, yksi (\sigma_2):sta → (k=3)</li>
-<li><strong>12 reunakolmiota</strong> (6 kummastakin simplikaatiosta): ympärillä 2 tetraedria samasta simplikaatiosta → (k=2)</li>
+<li><strong>4 sisäistä kolmiota</strong> (jokainen \(T\):n kolmio): ympärillä on \(T\) (jaettu), yksi tetraedri \(\sigma_1\):stä, yksi \(\sigma_2\):sta → \(k=3\)</li>
+<li><strong>12 reunakolmiota</strong> (6 kummastakin simplikaatiosta): ympärillä 2 tetraedria samasta simplikaatiosta → \(k=2\)</li>
 </ul>
 <p><strong>Deficit-anglet:</strong></p>
-<p>[
+<p>\[
 \delta_{\rm int}=2\pi-3\theta\approx2.329\ \text{rad},\qquad
 \delta_{\rm bdy}=2\pi-2\theta\approx3.647\ \text{rad}.
-]</p>
-<p><strong>Relationalinen (\delta(k)):</strong></p>
-<p>[
+\]</p>
+<p><strong>Relationalinen \(\delta(k)\):</strong></p>
+<p>\[
 \boxed{\;\delta(k=3)\approx2.329,\qquad\delta(k=2)\approx3.647\;}
-]</p>
-<p>Nämä ovat hyvin määriteltyjä ja gauge-invariantteja. <strong>Mutta</strong> ne ovat triangulaatiosidonnaisia: eri triangulaatio (esim. kolme 4-simplikaatiota saman tetraedrin ympäri) antaisi eri (k)-jakauman ja eri (\delta(k)).</p>
-<p><strong>Yhteenveto:</strong> (\delta(k)) on paras mahdollinen relationaalinen (\delta)-konstruktio, mutta se ei ratkaise P2:ta (triangulaatioriippuvuus).</p>
+\]</p>
+<p>Nämä ovat hyvin määriteltyjä ja gauge-invariantteja. <strong>Mutta</strong> ne ovat triangulaatiosidonnaisia: eri triangulaatio (esim. kolme 4-simplikaatiota saman tetraedrin ympäri) antaisi eri \(k\)-jakauman ja eri \(\delta(k)\).</p>
+<p><strong>Yhteenveto:</strong> \(\delta(k)\) on paras mahdollinen relationaalinen \(\delta\)-konstruktio, mutta se ei ratkaise P2:ta (triangulaatioriippuvuus).</p>
 <h2 id="5-miksi-p2-ei-ratkea-pelkalla-relationaalisuudella">5. Miksi P2 ei ratkea pelkällä relationaalisuudella</h2>
 <p>Relationaalinen konstruktio ratkaisee P1:n kaltaisia ongelmia (paikallisuus, kehyksen valinta), mutta <strong>ei P2:ta</strong>. P2 on eri ongelma: se koskee diskreetin approksimaation valintaa, ei kehyksen valintaa.</p>
 <p>Ratkaisuja P2:lle on kolme:</p>
 <ol>
-<li><strong>Kontinuontiraja:</strong> (S_{\rm Regge}\to S_{\rm EH}) ja (\delta(k))-jakauma → jatkuva (\delta(x))-funktio. Tämä on ainoa tunnettu tapa.</li>
-<li><strong>Triangulaatioinvariantti suure:</strong> vain integroidut suureet (kuten (S_{\rm Regge})) ovat aidosti triangulaatioinvariantteja. (\delta_t) ei ole.</li>
-<li><strong>Materia kellona:</strong> lisätään skalaarikenttä (\phi), joka määrittää "missä" (\delta) mitataan: (\delta(\phi=\phi_0)). Tämä ratkaisee P1:n ja P2:n, mutta vaatii uuden kentän, joka ei ole pelkässä spin foam -mallissa.</li>
+<li><strong>Kontinuontiraja:</strong> \(S_{\rm Regge}\to S_{\rm EH}\) ja \(\delta(k)\)-jakauma → jatkuva \(\delta(x)\)-funktio. Tämä on ainoa tunnettu tapa.</li>
+<li><strong>Triangulaatioinvariantti suure:</strong> vain integroidut suureet (kuten \(S_{\rm Regge}\)) ovat aidosti triangulaatioinvariantteja. \(\delta_t\) ei ole.</li>
+<li><strong>Materia kellona:</strong> lisätään skalaarikenttä \(\phi\), joka määrittää "missä" \(\delta\) mitataan: \(\delta(\phi=\phi_0)\). Tämä ratkaisee P1:n ja P2:n, mutta vaatii uuden kentän, joka ei ole pelkässä spin foam -mallissa.</li>
 </ol>
-<p><strong>Johtopäätös:</strong> yksittäisestä (\delta_t):stä ei saa aidosti gauge-invarianttia observaabelia pelkässä spin foam -rakenteessa. Vain integroidut suureet (tai materiaa vaativat konstruktiot) ovat mahdollisia.</p>
+<p><strong>Johtopäätös:</strong> yksittäisestä \(\delta_t\):stä ei saa aidosti gauge-invarianttia observaabelia pelkässä spin foam -rakenteessa. Vain integroidut suureet (tai materiaa vaativat konstruktiot) ovat mahdollisia.</p>
 <h2 id="6-vastaus-q7b11een">6. Vastaus Q7b11:een</h2>
-<p><strong>Kysymys:</strong> "Onko olemassa gauge-invariantti versio (\delta_t):stä?"</p>
+<p><strong>Kysymys:</strong> "Onko olemassa gauge-invariantti versio \(\delta_t\):stä?"</p>
 <p><strong>Vastaus:</strong></p>
 <ol>
-<li><strong>Ei yksittäiselle (\delta_t):lle.</strong> Se on paikallinen ja triangulaatiosidonnainen. Kumpikaan ei poistu relationaalisella uudelleenmuotoilulla.</li>
-<li><strong>Kyllä integroidulle (S_{\rm Regge}):lle.</strong> Se on summa kaikista kolmioista, ja kontinuontirajassa se on diff-invariantti.</li>
-<li><strong>Kyllä (\delta(k)):lle.</strong> Se on kombinatoris-geometrinen suure, joka ei riipu kehyksestä eikä kärkien nimistä.</li>
-<li><strong>Kyllä (\delta(\phi=\phi_0)):lle,</strong> jos lisätään materia kelloksi — mutta tämä on eri malli.</li>
+<li><strong>Ei yksittäiselle \(\delta_t\):lle.</strong> Se on paikallinen ja triangulaatiosidonnainen. Kumpikaan ei poistu relationaalisella uudelleenmuotoilulla.</li>
+<li><strong>Kyllä integroidulle \(S_{\rm Regge}\):lle.</strong> Se on summa kaikista kolmioista, ja kontinuontirajassa se on diff-invariantti.</li>
+<li><strong>Kyllä \(\delta(k)\):lle.</strong> Se on kombinatoris-geometrinen suure, joka ei riipu kehyksestä eikä kärkien nimistä.</li>
+<li><strong>Kyllä \(\delta(\phi=\phi_0)\):lle,</strong> jos lisätään materia kelloksi — mutta tämä on eri malli.</li>
 </ol>
-<p><strong>Tärkein johtopäätös:</strong> "kaarevuus" kvanttigravitaatiossa on <strong>integroitu suure</strong>, ei paikallinen. Tämä ei ole vain LQG:n ominaisuus vaan sama pätee klassiseen GR:ään: (R_{\mu\nu}) on paikallinen, mutta fysikaalisesti mitattavat suureet ovat integraaleja (toiminto, ADM-massa, gravitaatioaaltojen amplitudi kaukana).</p>
+<p><strong>Tärkein johtopäätös:</strong> "kaarevuus" kvanttigravitaatiossa on <strong>integroitu suure</strong>, ei paikallinen. Tämä ei ole vain LQG:n ominaisuus vaan sama pätee klassiseen GR:ään: \(R_{\mu\nu}\) on paikallinen, mutta fysikaalisesti mitattavat suureet ovat integraaleja (toiminto, ADM-massa, gravitaatioaaltojen amplitudi kaukana).</p>
 <h2 id="7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b16) Miten (\delta(k))-jakauma käyttäytyy kontinuontirajassa?</strong><br />
-Kun triangulaatiota tarkennetaan, (k\to\infty) (enemmän tetraedreja kolmion ympärille), mutta (\theta=\arccos(1/4)) pysyy vakiona säännöllisille 4-simplikaatioille. Tämä tarkoittaa, että (\delta(k)) ei suppene nollaan — se pysyy (\sim2\pi-k\theta). Miten tämä on yhteensopiva sen kanssa, että kontinuumissa (\delta\to0) pisteittäin? Vastaus: 4D:ssä "pisteittäinen kaarevuus" ei ole sama asia kuin 2D:ssä — 4-simplikaatioiden dihedral-kulma ei skaalaa koon mukana. Tämä on avoin ongelma 4D Regge-laskussa (Brewin, Gentle).</p>
-<p><strong>(Q7b17) Onko (\delta(\phi=\phi_0)) konstruoitavissa eksplisiittisesti?</strong><br />
-Vaatii skalaarikentän lisäämisen. Konkreettinen: (S=\int\sqrt{-g}[R/(16\pi G)-(\partial\phi)^2/2]), ja (\delta(\phi=\phi_0)) on (\delta_t) siltä kolmiolta, jolla (\phi)-arvo on lähimpänä (\phi_0):a. Tämä on määriteltävissä mutta vaatii uuden kentän ja sen kytkennän spin foam -malliin.</p>
-<p><strong>(Q7b18) Miten (S_{\rm Regge}) käyttäytyy kvanttitasolla?</strong><br />
-(S_{\rm Regge}) on klassinen toiminto. Kvanttitasolla se on operaattori (\hat{S}=\sum_t\hat\delta_t\hat A_t) (järjestysongelma!). Onko (\hat{S}) hyvin määritelty? Onko sillä ominaismittoja? Tämä on LQG:n "Hamiltonin constraintin kvantittaminen" -ongelma uudessa muodossa.</p>
-<p><strong>(Q7b19) Onko olemassa "relational observable" (\delta_t), joka käyttää vain spin-verkkoa (ei materiaa)?</strong><br />
+<p><strong>(Q7b16) Miten \(\delta(k)\)-jakauma käyttäytyy kontinuontirajassa?</strong><br />
+Kun triangulaatiota tarkennetaan, \(k\to\infty\) (enemmän tetraedreja kolmion ympärille), mutta \(\theta=\arccos(1/4)\) pysyy vakiona säännöllisille 4-simplikaatioille. Tämä tarkoittaa, että \(\delta(k)\) ei suppene nollaan — se pysyy \(\sim2\pi-k\theta\). Miten tämä on yhteensopiva sen kanssa, että kontinuumissa \(\delta\to0\) pisteittäin? Vastaus: 4D:ssä "pisteittäinen kaarevuus" ei ole sama asia kuin 2D:ssä — 4-simplikaatioiden dihedral-kulma ei skaalaa koon mukana. Tämä on avoin ongelma 4D Regge-laskussa (Brewin, Gentle).</p>
+<p><strong>(Q7b17) Onko \(\delta(\phi=\phi_0)\) konstruoitavissa eksplisiittisesti?</strong><br />
+Vaatii skalaarikentän lisäämisen. Konkreettinen: \(S=\int\sqrt{-g}[R/(16\pi G)-(\partial\phi)^2/2]\), ja \(\delta(\phi=\phi_0)\) on \(\delta_t\) siltä kolmiolta, jolla \(\phi\)-arvo on lähimpänä \(\phi_0\):a. Tämä on määriteltävissä mutta vaatii uuden kentän ja sen kytkennän spin foam -malliin.</p>
+<p><strong>(Q7b18) Miten \(S_{\rm Regge}\) käyttäytyy kvanttitasolla?</strong><br />
+\(S_{\rm Regge}\) on klassinen toiminto. Kvanttitasolla se on operaattori \(\hat{S}=\sum_t\hat\delta_t\hat A_t\) (järjestysongelma!). Onko \(\hat{S}\) hyvin määritelty? Onko sillä ominaismittoja? Tämä on LQG:n "Hamiltonin constraintin kvantittaminen" -ongelma uudessa muodossa.</p>
+<p><strong>(Q7b19) Onko olemassa "relational observable" \(\delta_t\), joka käyttää vain spin-verkkoa (ei materiaa)?</strong><br />
 Kandidaatteja:
-- (\delta_t) määriteltynä suhteessa suurimpaan/m pienimpään pinta-alaan ("kaarevuus suurimmalla kolmiolla")
-- (\delta_t) määriteltynä suhteessa kärkien lukumäärään ("keskimääräinen kaarevuus kärkeä kohden")
-- (\delta_t) määriteltynä suhteessa topologiaan (esim. (\delta) pallon pinnalla vs. toruksella)</p>
+- \(\delta_t\) määriteltynä suhteessa suurimpaan/m pienimpään pinta-alaan ("kaarevuus suurimmalla kolmiolla")
+- \(\delta_t\) määriteltynä suhteessa kärkien lukumäärään ("keskimääräinen kaarevuus kärkeä kohden")
+- \(\delta_t\) määriteltynä suhteessa topologiaan (esim. \(\delta\) pallon pinnalla vs. toruksella)</p>
 <p>Nämä ovat kombinatorisia konstruktioita, jotka eivät vaadi materiaa mutta eivät myöskään ole täysin diff-invariantteja.</p>
 <h2 id="8-seuraava-askel">8. Seuraava askel</h2>
 <p>Kaksi luontevaa jatkoa:</p>
-<p><strong>(A) Q7b16: kontinuontiraja (\delta(k)):lle.</strong><br />
-Laske miten (\delta(k))-jakauma käyttäytyy, kun triangulaatiota tarkennetaan (esim. 4D Regge-laskun tunnettu tulos: dihedral-kulma ei skaalaa). Tämä on konkreettinen ja se antaa vastauksen siihen, onko (\delta(k)):lla kontinuumirajaa.</p>
-<p><strong>(B) Q7b18: (\hat{S}) operaattorina.</strong><br />
-Yritä määritellä (S_{\rm Regge}) operaattorina spin-verkossa. Tämä vaatii (\hat\delta_t):n ja (\hat A_t):n järjestyksen ja mahdollisesti uuden rakenteen (esim. area-operaattorin ja kulmaoperaattorin yhteisominaistilat). Tämä on syvempi mutta vaikeampi.</p>
-<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa suoraan vastauksen siihen, onko (\delta(k)):lla fysikaalista sisältöä kontinuumissa. (B) on kiinnostavampi käsitteellisesti mutta vaatii enemmän teknistä työtä.</p>
-<p>Kumpi — (A) kontinuontiraja vai (B) (\hat S) operaattorina?</p></div>
+<p><strong>(A) Q7b16: kontinuontiraja \(\delta(k)\):lle.</strong><br />
+Laske miten \(\delta(k)\)-jakauma käyttäytyy, kun triangulaatiota tarkennetaan (esim. 4D Regge-laskun tunnettu tulos: dihedral-kulma ei skaalaa). Tämä on konkreettinen ja se antaa vastauksen siihen, onko \(\delta(k)\):lla kontinuumirajaa.</p>
+<p><strong>(B) Q7b18: \(\hat{S}\) operaattorina.</strong><br />
+Yritä määritellä \(S_{\rm Regge}\) operaattorina spin-verkossa. Tämä vaatii \(\hat\delta_t\):n ja \(\hat A_t\):n järjestyksen ja mahdollisesti uuden rakenteen (esim. area-operaattorin ja kulmaoperaattorin yhteisominaistilat). Tämä on syvempi mutta vaikeampi.</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa suoraan vastauksen siihen, onko \(\delta(k)\):lla fysikaalista sisältöä kontinuumissa. (B) on kiinnostavampi käsitteellisesti mutta vaatii enemmän teknistä työtä.</p>
+<p>Kumpi — (A) kontinuontiraja vai (B) \(\hat S\) operaattorina?</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (30.2 kt)</summary><div class="thinking-body">The user wants me to continue with option A: relational/gauge-invariant δ_t. Let me think carefully about this.
 
 The task: try to build a gauge-invariant (or relational) version of δ_t in LQG spin foam / canonical framework.

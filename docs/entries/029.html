@@ -31,137 +31,137 @@
 </ul>
 </div>
 </nav>
-<div class="content-card"><p>Tein laskun. Tulos: <strong>(2,3)-sekakirja ON olemassa, mutta vaatii ei-suorakulmaisia 4-simplikaatioita.</strong> Löysin eksplisiittisen konstruktion, jossa 5 sivua sulkeutuu t:n ympäri ja (\delta_t=0). Samalla paljastui rakenteellinen seikka: kirja on "Regge-pseudomonisto", ei tiukka simplikaalimonisto — sama pätee myös aiempaan (4,0)-kirjaan.</p>
+<div class="content-card"><p>Tein laskun. Tulos: <strong>(2,3)-sekakirja ON olemassa, mutta vaatii ei-suorakulmaisia 4-simplikaatioita.</strong> Löysin eksplisiittisen konstruktion, jossa 5 sivua sulkeutuu t:n ympäri ja \(\delta_t=0\). Samalla paljastui rakenteellinen seikka: kirja on "Regge-pseudomonisto", ei tiukka simplikaalimonisto — sama pätee myös aiempaan (4,0)-kirjaan.</p>
 <hr />
 <h2 id="1-miksi-suorakulmaiset-4-simplikaatiot-eivat-riita">1. Miksi suorakulmaiset 4-simplikaatiot eivät riitä</h2>
-<p>Aiemmin totesimme: t = (0, e1, e2) on suorakulmainen tasakylkinen kolmio (sivut 1, 1, √2). Suorakulmaisen 4-simplikaation Type B -kolmiot ovat muotoa ((v_1, v_2, v_3)) missä (v_i = a_i e_i) ovat kohtisuoria. Tällaisen kolmion sivut ovat (\sqrt{a_1^2+a_2^2}, \sqrt{a_1^2+a_3^2}, \sqrt{a_2^2+a_3^2}) — aina <strong>teräväkulmainen</strong> (suurin kulma &lt; 90°).</p>
+<p>Aiemmin totesimme: t = (0, e1, e2) on suorakulmainen tasakylkinen kolmio (sivut 1, 1, √2). Suorakulmaisen 4-simplikaation Type B -kolmiot ovat muotoa \((v_1, v_2, v_3)\) missä \(v_i = a_i e_i\) ovat kohtisuoria. Tällaisen kolmion sivut ovat \(\sqrt{a_1^2+a_2^2}, \sqrt{a_1^2+a_3^2}, \sqrt{a_2^2+a_3^2}\) — aina <strong>teräväkulmainen</strong> (suurin kulma &lt; 90°).</p>
 <p>Mutta t on <strong>suorakulmainen</strong> (kulma 90° vastapäätä √2-sivua). Siksi t ei voi olla Type B missään ei-degeneroituneessa suorakulmaisessa 4-simplikaatiossa. (2,3)-kirja ei siis onnistu suorakulmaisilla simplikaatioilla.</p>
 <h2 id="2-eksplisiittinen-konstruktio-5-kantta-tn-ympari">2. Eksplisiittinen konstruktio: 5 kantta t:n ympäri</h2>
-<p>Otetaan t = {(0,0,0,0), (1,0,0,0), (0,1,0,0)} ja upotetaan se (\mathbb R^4):ään koordinaateilla ((t_1, t_2, u, w)). Määritellään 5 kantta</p>
-<p>[
-C_j = t \cup {P_j}, \qquad P_j = (0, 0, \cos\varphi_j, \sin\varphi_j),
-]</p>
+<p>Otetaan t = {(0,0,0,0), (1,0,0,0), (0,1,0,0)} ja upotetaan se \(\mathbb R^4\):ään koordinaateilla \((t_1, t_2, u, w)\). Määritellään 5 kantta</p>
+<p>\[
+C_j = t \cup \{P_j\}, \qquad P_j = (0, 0, \cos\varphi_j, \sin\varphi_j),
+\]</p>
 <p>ja 5 sivua (4-simplikaatiota)</p>
-<p>[
-\text{Sivu } i = C_i \cup C_{i+1} = t \cup {P_i, P_{i+1}}.
-]</p>
+<p>\[
+\text{Sivu } i = C_i \cup C_{i+1} = t \cup \{P_i, P_{i+1}\}.
+\]</p>
 <p>Valitaan kulmat:</p>
-<p>[
+<p>\[
 \varphi_1 = 0,\quad
 \varphi_2 = \frac{\pi}{2},\quad
 \varphi_3 = \pi,\quad
 \varphi_4 = \frac{4\pi}{3},\quad
 \varphi_5 = \frac{5\pi}{3}.
-]</p>
+\]</p>
 <p>Eksplisiittisesti:</p>
 <table>
 <thead>
 <tr>
-<th>(j)</th>
-<th>(P_j) (u,w-tasossa)</th>
+<th>\(j\)</th>
+<th>\(P_j\) (u,w-tasossa)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>((1, 0))</td>
+<td>\((1, 0)\)</td>
 </tr>
 <tr>
 <td>2</td>
-<td>((0, 1))</td>
+<td>\((0, 1)\)</td>
 </tr>
 <tr>
 <td>3</td>
-<td>((-1, 0))</td>
+<td>\((-1, 0)\)</td>
 </tr>
 <tr>
 <td>4</td>
-<td>((-1/2, -\sqrt3/2))</td>
+<td>\((-1/2, -\sqrt3/2)\)</td>
 </tr>
 <tr>
 <td>5</td>
-<td>((1/2, -\sqrt3/2))</td>
+<td>\((1/2, -\sqrt3/2)\)</td>
 </tr>
 </tbody>
 </table>
 <h2 id="3-sivujen-dihedral-kulmat">3. Sivujen dihedral-kulmat</h2>
-<p>Kullekin sivulle (i) dihedral-kulma t:n ympäri on (\Delta\varphi_i = \varphi_{i+1} - \varphi_i) (kulma (P_i):n ja (P_{i+1}):n välillä (u,w)-tasossa):</p>
+<p>Kullekin sivulle \(i\) dihedral-kulma t:n ympäri on \(\Delta\varphi_i = \varphi_{i+1} - \varphi_i\) (kulma \(P_i\):n ja \(P_{i+1}\):n välillä (u,w)-tasossa):</p>
 <table>
 <thead>
 <tr>
 <th>Sivu</th>
-<th>(\Delta\varphi_i)</th>
+<th>\(\Delta\varphi_i\)</th>
 <th>Dihedral-kulma</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1</td>
-<td>(\pi/2)</td>
-<td>(\pi/2)</td>
+<td>\(\pi/2\)</td>
+<td>\(\pi/2\)</td>
 </tr>
 <tr>
 <td>2</td>
-<td>(\pi/2)</td>
-<td>(\pi/2)</td>
+<td>\(\pi/2\)</td>
+<td>\(\pi/2\)</td>
 </tr>
 <tr>
 <td>3</td>
-<td>(\pi/3)</td>
-<td>(\pi/3)</td>
+<td>\(\pi/3\)</td>
+<td>\(\pi/3\)</td>
 </tr>
 <tr>
 <td>4</td>
-<td>(\pi/3)</td>
-<td>(\pi/3)</td>
+<td>\(\pi/3\)</td>
+<td>\(\pi/3\)</td>
 </tr>
 <tr>
 <td>5</td>
-<td>(\pi/3) (kiertäen)</td>
-<td>(\pi/3)</td>
+<td>\(\pi/3\) (kiertäen)</td>
+<td>\(\pi/3\)</td>
 </tr>
 </tbody>
 </table>
 <p>Summa:</p>
-<p>[
+<p>\[
 \frac{\pi}{2}+\frac{\pi}{2}+\frac{\pi}{3}+\frac{\pi}{3}+\frac{\pi}{3} = 2\pi.
-]</p>
+\]</p>
 <p>Siis</p>
-<p>[
+<p>\[
 \boxed{\;\delta_t = 2\pi - 2\pi = 0\;}
-]</p>
+\]</p>
 <p><strong>eksaktisti.</strong> Tämä on (2,3)-sekakirja.</p>
 <h2 id="4-sivujen-rakenne-2-suorakulmaista-3-yleista">4. Sivujen rakenne: 2 suorakulmaista + 3 yleistä</h2>
-<p><strong>Sivu 1</strong> = {0, e1, e2, e3, e4}: kaikki 4 kärjestä 0 lähtevää särmää kohtisuoria → <strong>suorakulmainen 4-simplikaatio</strong>, t = Type A, dihedral (\pi/2). ✓</p>
-<p><strong>Sivu 2</strong> = {0, e1, e2, e4, −e3}: samoin kohtisuorat särmät → <strong>suorakulmainen</strong>, t = Type A, dihedral (\pi/2). ✓</p>
-<p><strong>Sivu 3</strong> = {0, e1, e2, −e3, (\tfrac12(-e_3-\sqrt3 e_4))}: kaksi 0:sta lähtevää särmää eivät ole kohtisuoria → <strong>yleinen</strong> 4-simplikaatio, dihedral (\pi/3).</p>
-<p><strong>Sivu 4</strong> = {0, e1, e2, ((-1/2,-\sqrt3/2)), ((1/2,-\sqrt3/2))}: yleinen, dihedral (\pi/3).</p>
-<p><strong>Sivu 5</strong> = {0, e1, e2, ((1/2,-\sqrt3/2)), e3}: yleinen, dihedral (\pi/3).</p>
-<p>Kaikki 5 sivua ovat <strong>ei-degeneroituneita</strong>, koska jokaisella (|\Delta\varphi_i| \in {\pi/2, \pi/3}) eikä (0) tai (\pi).</p>
+<p><strong>Sivu 1</strong> = {0, e1, e2, e3, e4}: kaikki 4 kärjestä 0 lähtevää särmää kohtisuoria → <strong>suorakulmainen 4-simplikaatio</strong>, t = Type A, dihedral \(\pi/2\). ✓</p>
+<p><strong>Sivu 2</strong> = {0, e1, e2, e4, −e3}: samoin kohtisuorat särmät → <strong>suorakulmainen</strong>, t = Type A, dihedral \(\pi/2\). ✓</p>
+<p><strong>Sivu 3</strong> = {0, e1, e2, −e3, \(\tfrac12(-e_3-\sqrt3 e_4)\)}: kaksi 0:sta lähtevää särmää eivät ole kohtisuoria → <strong>yleinen</strong> 4-simplikaatio, dihedral \(\pi/3\).</p>
+<p><strong>Sivu 4</strong> = {0, e1, e2, \((-1/2,-\sqrt3/2)\), \((1/2,-\sqrt3/2)\)}: yleinen, dihedral \(\pi/3\).</p>
+<p><strong>Sivu 5</strong> = {0, e1, e2, \((1/2,-\sqrt3/2)\), e3}: yleinen, dihedral \(\pi/3\).</p>
+<p>Kaikki 5 sivua ovat <strong>ei-degeneroituneita</strong>, koska jokaisella \(|\Delta\varphi_i| \in \{\pi/2, \pi/3\}\) eikä \(0\) tai \(\pi\).</p>
 <h2 id="5-tarkea-havainto-type-b-ei-ole-suorakulmaisuutta">5. Tärkeä havainto: "Type B" ei ole suorakulmaisuutta</h2>
-<p>Aiempi analyysi sanoi, että t ei voi olla Type B suorakulmaisessa 4-simplikaatiossa. Se on edelleen totta. Mutta <strong>t voi olla (\pi/3)-kulmainen kolmio yleisessä (ei-suorakulmaisessa) 4-simplikaatiossa</strong>. Sivuilla 3–5 dihedral-kulma on (\pi/3) ilman, että kyse on suorakulmaisen simplikaation Type B:stä.</p>
-<p>Tämä tarkoittaa: (2,3)-kirjan (\pi/3)-sivut eivät ole "Type B suorakulmaisia" vaan <strong>yleisiä 4-simplikaatioita, joiden dihedral-kulma sattuu olemaan (\pi/3)</strong>. Ero on olennainen — aiempi este koski nimenomaan suorakulmaisia simplikaatioita, ei yleisiä.</p>
+<p>Aiempi analyysi sanoi, että t ei voi olla Type B suorakulmaisessa 4-simplikaatiossa. Se on edelleen totta. Mutta <strong>t voi olla \(\pi/3\)-kulmainen kolmio yleisessä (ei-suorakulmaisessa) 4-simplikaatiossa</strong>. Sivuilla 3–5 dihedral-kulma on \(\pi/3\) ilman, että kyse on suorakulmaisen simplikaation Type B:stä.</p>
+<p>Tämä tarkoittaa: (2,3)-kirjan \(\pi/3\)-sivut eivät ole "Type B suorakulmaisia" vaan <strong>yleisiä 4-simplikaatioita, joiden dihedral-kulma sattuu olemaan \(\pi/3\)</strong>. Ero on olennainen — aiempi este koski nimenomaan suorakulmaisia simplikaatioita, ei yleisiä.</p>
 <h2 id="6-monistostatus-kirja-on-pseudomonisto-ei-monisto">6. Monistostatus: kirja on pseudomonisto, ei monisto</h2>
 <p>Tarkistin linkit. Kävi ilmi, että <strong>kirja ei ole tiukka simplikaalimonisto</strong> — sama pätee myös aiempaan (4,0)-kirjaan.</p>
 <p><strong>Todistus:</strong> Tarkastellaan särmää (0, e1) ⊂ t.</p>
 <p>Linkin virittävät kolmiot, jotka sisältävät särmän (0, e1): t = (0,e1,e2) ja 5 kolmiota (0,e1,P_j). Siis 6 kärkeä. Linkin särmät: 5 kpl (t, P_j) ja 5 kpl (P_j, P_{j+1}) = 10 särmää. Linkin kolmiot: 5 kpl (e2, P_j, P_{j+1}) sivuista. Siis</p>
-<p>[
+<p>\[
 \chi(\text{link}(0,e1)) = 6 - 10 + 5 = 1.
-]</p>
-<p>(\chi = 1) tarkoittaa kiekkoa, ei (S^2):ta (joka olisi (\chi=2) sisäsärmälle) eikä oikeaa reunasärmää (jolla olisi myös (\chi=1), mutta silloin t:n pitäisi leikata reunaa).</p>
-<p><strong>Ristiriita:</strong> t:n linkki on ympyrä ((S^1), (\chi=0)), joten t näyttää sisäkolmiolta. Mutta t:n särmällä (0,e1) on kiekkomaiset linkit, jotka näyttävät reunasärmältä. Nämä eivät ole yhteensopivia tiukan moniston kanssa.</p>
-<p><strong>Johtopäätös:</strong> kirja on <strong>simplikaalikompleksi, jolla on singulariteetti t:n särmillä</strong>. Sama pätee (4,0)-kirjaan: laskin aiemmin (\chi(\text{link}(0,e1))=1) myös (4,0):lle.</p>
+\]</p>
+<p>\(\chi = 1\) tarkoittaa kiekkoa, ei \(S^2\):ta (joka olisi \(\chi=2\) sisäsärmälle) eikä oikeaa reunasärmää (jolla olisi myös \(\chi=1\), mutta silloin t:n pitäisi leikata reunaa).</p>
+<p><strong>Ristiriita:</strong> t:n linkki on ympyrä (\(S^1\), \(\chi=0\)), joten t näyttää sisäkolmiolta. Mutta t:n särmällä (0,e1) on kiekkomaiset linkit, jotka näyttävät reunasärmältä. Nämä eivät ole yhteensopivia tiukan moniston kanssa.</p>
+<p><strong>Johtopäätös:</strong> kirja on <strong>simplikaalikompleksi, jolla on singulariteetti t:n särmillä</strong>. Sama pätee (4,0)-kirjaan: laskin aiemmin \(\chi(\text{link}(0,e1))=1\) myös (4,0):lle.</p>
 <p>Tämä on <strong>yleinen "book"-konstruktion ominaisuus 4D:ssä</strong>: kolmion ympäri kirjaaminen antaa aina singulariteetin kolmion särmille, koska reunimmaiset sivut eivät sulkeudu särmien ympäri.</p>
 <h2 id="7-mita-tama-tarkoittaa">7. Mitä tämä tarkoittaa</h2>
 <p><strong>(2,3)-sekakirja ON olemassa</strong> seuraavassa mielessä:</p>
 <ul>
 <li>✓ 5 ei-degeneroitunutta 4-simplikaatiota</li>
-<li>✓ dihedral-kulmat (\pi/2, \pi/2, \pi/3, \pi/3, \pi/3)</li>
-<li>✓ summa (2\pi) → (\delta_t = 0) eksaktisti</li>
+<li>✓ dihedral-kulmat \(\pi/2, \pi/2, \pi/3, \pi/3, \pi/3\)</li>
+<li>✓ summa \(2\pi\) → \(\delta_t = 0\) eksaktisti</li>
 <li>✓ 2 sivua ovat suorakulmaisia, 3 yleisiä</li>
 <li>✗ <strong>ei tiukka simplikaalimonisto</strong> — singulariteetti t:n särmillä</li>
 </ul>
-<p>Se on siis <strong>Regge-pseudomonisto</strong>: validi konfiguraatio Regge-laskulle (jossa (\delta_t=0) on mielekäs), mutta ei-topologisesti monisto.</p>
+<p>Se on siis <strong>Regge-pseudomonisto</strong>: validi konfiguraatio Regge-laskulle (jossa \(\delta_t=0\) on mielekäs), mutta ei-topologisesti monisto.</p>
 <p>Sama pätee aiempaan (4,0)-kirjaan — emme tulleet ajatelleeksi tarkistaa tätä aiemmin. <strong>Kirjagrammat t:n ympäri 4D:ssä tuottavat aina pseudomonistoja, eivät monistoja.</strong></p>
 <h2 id="8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</h2>
 <p><strong>(Q7b24′) Onko olemassa kirja, joka on tiukka monisto?</strong><br />
@@ -170,14 +170,14 @@ Tarvitaan joko:
 - tai lisäsivuja, jotka "täyttävät" t:n särmien ympäristön.</p>
 <p>Konkreettinen: yritä lisätä sivuja, jotka sisältävät t:n särmiä mutta eivät koko t:tä. Tämä muuttaisi linkkien rakennetta.</p>
 <p><strong>(Q7b24″) Onko (4,0)-kirjan singulariteetti sama kuin (2,3)-kirjan?</strong><br />
-Kyllä, molemmissa (\chi(\text{link}(0,e1))=1). Mutta onko singulariteetin "tyyppi" sama? Voidaanko se korjata samalla lisäyksellä?</p>
-<p><strong>(Q7b24‴) Mitä Regge-lasku sanoo pseudomoniston (\delta_t=0):sta?</strong><br />
-Regge-toiminto on (\sum_t\delta_t A_t). Jos (\delta_t=0) yhdelle kolmiolle mutta kirja on pseudomonisto, onko toiminto mielekäs? Brewin–Gentle ovat tutkineet tätä: pseudomonistoilla on "singulariteetteja", jotka voivat vaikuttaa toiminnon tulkintaan.</p>
+Kyllä, molemmissa \(\chi(\text{link}(0,e1))=1\). Mutta onko singulariteetin "tyyppi" sama? Voidaanko se korjata samalla lisäyksellä?</p>
+<p><strong>(Q7b24‴) Mitä Regge-lasku sanoo pseudomoniston \(\delta_t=0\):sta?</strong><br />
+Regge-toiminto on \(\sum_t\delta_t A_t\). Jos \(\delta_t=0\) yhdelle kolmiolle mutta kirja on pseudomonisto, onko toiminto mielekäs? Brewin–Gentle ovat tutkineet tätä: pseudomonistoilla on "singulariteetteja", jotka voivat vaikuttaa toiminnon tulkintaan.</p>
 <p><strong>(Q7b24⁗) Voidaanko (2,3)-kirja upottaa suurempaan monistoon?</strong><br />
-Yritä liimata (2,3)-kirja osaksi suurempaa triangulaatiota, jossa t:n särmät saavat "täytettä" muista simplikaatioista. Tämä olisi ensimmäinen askel kohti monistoa, jossa (\delta_t=0) on aito paikallinen flatness.</p>
+Yritä liimata (2,3)-kirja osaksi suurempaa triangulaatiota, jossa t:n särmät saavat "täytettä" muista simplikaatioista. Tämä olisi ensimmäinen askel kohti monistoa, jossa \(\delta_t=0\) on aito paikallinen flatness.</p>
 <h2 id="9-yhteenveto">9. Yhteenveto</h2>
-<p><strong>(2,3)-sekakirja on olemassa eksplisiittisesti:</strong> 5 sivua, dihedral-kulmat (\pi/2, \pi/2, \pi/3, \pi/3, \pi/3), summa (2\pi), (\delta_t=0). 2 sivua suorakulmaisia, 3 yleisiä. Mutta kirja on <strong>pseudomonisto</strong>, ei monisto — singulariteetti t:n särmillä. Tämä on yleinen "book"-konstruktion piirre 4D:ssä, ja se koskee myös aiempaa (4,0)-kirjaa.</p>
-<p>Seuraava luonteva askel olisi <strong>Q7b24′</strong>: yrittää korjata singulariteetti lisäämällä sivuja, jotka täyttävät t:n särmien ympäristön, ja katsoa syntyykö aito monisto, jossa (\delta_t=0). Tämä on suoraan yhteydessä Brewin–Gentlen avoimeen ongelmaan 4D Regge-laskun pseudomonistoista.</p></div>
+<p><strong>(2,3)-sekakirja on olemassa eksplisiittisesti:</strong> 5 sivua, dihedral-kulmat \(\pi/2, \pi/2, \pi/3, \pi/3, \pi/3\), summa \(2\pi\), \(\delta_t=0\). 2 sivua suorakulmaisia, 3 yleisiä. Mutta kirja on <strong>pseudomonisto</strong>, ei monisto — singulariteetti t:n särmillä. Tämä on yleinen "book"-konstruktion piirre 4D:ssä, ja se koskee myös aiempaa (4,0)-kirjaa.</p>
+<p>Seuraava luonteva askel olisi <strong>Q7b24′</strong>: yrittää korjata singulariteetti lisäämällä sivuja, jotka täyttävät t:n särmien ympäristön, ja katsoa syntyykö aito monisto, jossa \(\delta_t=0\). Tämä on suoraan yhteydessä Brewin–Gentlen avoimeen ongelmaan 4D Regge-laskun pseudomonistoista.</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (109.7 kt)</summary><div class="thinking-body">The user wants me to continue with Q7b24: the mixed-case book (2,3) — 5 right 4-simplices where triangle t is Type A in 2 and Type B in 3, and they close up as a manifold.
 
 Let me think carefully about this.

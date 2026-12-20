@@ -22,7 +22,7 @@
 <li><a href="#1-ashtekar-muuttujat-lyhyesti">1. Ashtekar-muuttujat lyhyesti</a></li>
 <li><a href="#2-4-simplikaatio-spin-verkkona">2. 4-simplikaatio spin-verkkona</a></li>
 <li><a href="#3-holonomia-kolmion-ympari-duaalinen-silmukka">3. Holonomia kolmion ympäri: duaalinen silmukka</a></li>
-<li><a href="#4-semiclassical-rajassa-delta_t-trace-kaavasta">4. Semiclassical-rajassa: (\delta_t) trace-kaavasta</a></li>
+<li><a href="#4-semiclassical-rajassa-xmathblock20x-trace-kaavasta">4. Semiclassical-rajassa: \(\delta_t\) trace-kaavasta</a></li>
 <li><a href="#5-keskeinen-ongelma-3-parametria-vs-1-parametri">5. Keskeinen ongelma: 3 parametria vs. 1 parametri</a></li>
 <li><a href="#6-vertailu-21d-vs-3d-vs-4d">6. Vertailu: 2+1D vs. 3D vs. 4D</a></li>
 <li><a href="#7-mita-tama-antoi-ja-mita-ei">7. Mitä tämä antoi ja mitä ei</a></li>
@@ -31,69 +31,69 @@
 </ul>
 </div>
 </nav>
-<div class="content-card"><p>Tein Ashtekar-reitin laskun. Tulos on osittain positiivinen: <strong>spin-verkko antaa 3+1D:ssä holonomian kolmion ympäri, ja semiclassical-rajassa siitä saadaan (\delta_t) trace-kaavan kautta.</strong> Mutta paljastuu kaksi uutta rakenteellista ongelmaa, joita 2+1D:ssä ei ollut: (i) holonomia on 3-parametrinen SU(2)-alkio, ei 1-parametrinen kulma, ja (ii) yksittäinen 4-simplikaatio ei riitä — tarvitaan triangulaatio, jossa kolmion ympäri kiertävä duaalisilmukka sulkeutuu.</p>
+<div class="content-card"><p>Tein Ashtekar-reitin laskun. Tulos on osittain positiivinen: <strong>spin-verkko antaa 3+1D:ssä holonomian kolmion ympäri, ja semiclassical-rajassa siitä saadaan \(\delta_t\) trace-kaavan kautta.</strong> Mutta paljastuu kaksi uutta rakenteellista ongelmaa, joita 2+1D:ssä ei ollut: (i) holonomia on 3-parametrinen SU(2)-alkio, ei 1-parametrinen kulma, ja (ii) yksittäinen 4-simplikaatio ei riitä — tarvitaan triangulaatio, jossa kolmion ympäri kiertävä duaalisilmukka sulkeutuu.</p>
 <hr />
 <h2 id="1-ashtekar-muuttujat-lyhyesti">1. Ashtekar-muuttujat lyhyesti</h2>
 <p>Kanoniaaliset muuttujat:</p>
-<p>[
-{A_a^i(x), E^b_j(y)}=8\pi G\gamma\,\delta_a^b\delta^i_j\delta(x-y),
-]</p>
-<p>missä (A_a^i) on SU(2)-yhteys, (E^a_i) on densitoitu triadi, (\gamma) on Barbero–Immirzi-parametri. Gauss-laki (D_aE^a_i=0). Kinemaattinen Hilbertin avaruus on spin-verkkojen virittämä:</p>
+<p>\[
+\{A_a^i(x), E^b_j(y)\}=8\pi G\gamma\,\delta_a^b\delta^i_j\delta(x-y),
+\]</p>
+<p>missä \(A_a^i\) on SU(2)-yhteys, \(E^a_i\) on densitoitu triadi, \(\gamma\) on Barbero–Immirzi-parametri. Gauss-laki \(D_aE^a_i=0\). Kinemaattinen Hilbertin avaruus on spin-verkkojen virittämä:</p>
 <ul>
-<li>graafi (\Gamma) (tässä: triangulaation 1-skeleton)</li>
-<li>kullakin särmällä (e) spin (j_e\in{0,\tfrac12,1,\dots})</li>
-<li>kussakin kärjessä (v) intertwineri (i_v\in\mathrm{Inv}(\bigotimes_{e\ni v}V_{j_e}))</li>
+<li>graafi \(\Gamma\) (tässä: triangulaation 1-skeleton)</li>
+<li>kullakin särmällä \(e\) spin \(j_e\in\{0,\tfrac12,1,\dots\}\)</li>
+<li>kussakin kärjessä \(v\) intertwineri \(i_v\in\mathrm{Inv}(\bigotimes_{e\ni v}V_{j_e})\)</li>
 </ul>
 <p>Pinta-ala-operaattori:</p>
-<p>[
+<p>\[
 A(S)=8\pi\gamma\ell_P^2\sqrt{j(j+1)}.
-]</p>
+\]</p>
 <h2 id="2-4-simplikaatio-spin-verkkona">2. 4-simplikaatio spin-verkkona</h2>
 <p>4-simplikaatiolla on 5 kärkeä, 10 särmää, 10 kolmiota, 5 tetraedria. Spin-verkko:</p>
 <ul>
-<li>10 särmää, kullakin spin (j_e)</li>
+<li>10 särmää, kullakin spin \(j_e\)</li>
 <li>5 kärkeä, kullakin <strong>4-valentti</strong> intertwineri (koska kustakin kärjestä lähtee 4 särmää)</li>
 </ul>
-<p>4-valentti SU(2)-intertwineri on summa kahdesta 3-valentista kytkennästä. Intertwineri-avaruuden dimensio on (\min(j_1,j_2,j_3,j_4)+1) luokkaa.</p>
+<p>4-valentti SU(2)-intertwineri on summa kahdesta 3-valentista kytkennästä. Intertwineri-avaruuden dimensio on \(\min(j_1,j_2,j_3,j_4)+1\) luokkaa.</p>
 <h2 id="3-holonomia-kolmion-ympari-duaalinen-silmukka">3. Holonomia kolmion ympäri: duaalinen silmukka</h2>
-<p>Primal-kolmio (t) on duaalinen duaalisärmälle (e^<em>). Holonomia (h_t) on duaalisilmukan ympäri, joka kiertää (e^</em>):n. <strong>Kriittinen rakennepiirre:</strong></p>
+<p>Primal-kolmio \(t\) on duaalinen duaalisärmälle \(e^*\). Holonomia \(h_t\) on duaalisilmukan ympäri, joka kiertää \(e^*\):n. <strong>Kriittinen rakennepiirre:</strong></p>
 <ul>
-<li>4-simplikaatiossa kukin kolmio on <strong>vain kahden</strong> tetraedrin yhteinen ((5\times4/10=2)).</li>
+<li>4-simplikaatiossa kukin kolmio on <strong>vain kahden</strong> tetraedrin yhteinen (\(5\times4/10=2\)).</li>
 <li>Duaalisilmukka kiertää näiden kahden tetraedrin kautta — se on 2-askelinen silmukka, joka ei ole aidosti suljettu 4-simplikaation sisällä.</li>
 <li>4D:ssä kolmion normaalikimppu on 2-ulotteinen, joten kolmion ympärillä olevat tetraedrit muodostavat <strong>ympyrän</strong>. Yksittäisessä 4-simplikaatiossa "ympyrässä" on vain 2 "sivua" — se ei sulkeudu.</li>
 </ul>
-<p><strong>Seuraus:</strong> holonomia (h_t) ei ole määriteltävissä yksittäiselle 4-simplikaatiolle. Tarvitaan triangulaatio, jossa kukin kolmio on vähintään 3 tetraedrin yhteinen (kirja, jossa on ≥3 sivua). Tämä on uusi rakenteellinen ero 2+1D:hen: 2+1D:ssä kärjen ympärillä oleva silmukka on aina olemassa (kärki on 0-simplikaatio, jonka linkki on 1-ympyrä, ja sen ympärillä on aina ≥3 kolmiota).</p>
-<h2 id="4-semiclassical-rajassa-delta_t-trace-kaavasta">4. Semiclassical-rajassa: (\delta_t) trace-kaavasta</h2>
-<p>Oletetaan, että (h_t\in SU(2)) on (semiclassical-rajassa) rotaatio kulman (\delta_t) verran jonkin akselin (\hat n_t) ympäri:</p>
-<p>[
-h_t = \exp!\left(\frac{i\delta_t}{2}\hat n_t\cdot\vec\sigma\right).
-]</p>
-<p>Representaatiossa (j_t) (kolmion oma spin):</p>
-<p>[
+<p><strong>Seuraus:</strong> holonomia \(h_t\) ei ole määriteltävissä yksittäiselle 4-simplikaatiolle. Tarvitaan triangulaatio, jossa kukin kolmio on vähintään 3 tetraedrin yhteinen (kirja, jossa on ≥3 sivua). Tämä on uusi rakenteellinen ero 2+1D:hen: 2+1D:ssä kärjen ympärillä oleva silmukka on aina olemassa (kärki on 0-simplikaatio, jonka linkki on 1-ympyrä, ja sen ympärillä on aina ≥3 kolmiota).</p>
+<h2 id="4-semiclassical-rajassa-xmathblock20x-trace-kaavasta">4. Semiclassical-rajassa: \(\delta_t\) trace-kaavasta</h2>
+<p>Oletetaan, että \(h_t\in SU(2)\) on (semiclassical-rajassa) rotaatio kulman \(\delta_t\) verran jonkin akselin \(\hat n_t\) ympäri:</p>
+<p>\[
+h_t = \exp\!\left(\frac{i\delta_t}{2}\hat n_t\cdot\vec\sigma\right).
+\]</p>
+<p>Representaatiossa \(j_t\) (kolmion oma spin):</p>
+<p>\[
 \mathrm{Tr}_{j_t}(h_t)
-= \frac{\sin!\bigl((2j_t+1)\delta_t/2\bigr)}{\sin(\delta_t/2)}.
-]</p>
-<p>Pienellä (\delta_t):llä:</p>
-<p>[
+= \frac{\sin\!\bigl((2j_t+1)\delta_t/2\bigr)}{\sin(\delta_t/2)}.
+\]</p>
+<p>Pienellä \(\delta_t\):llä:</p>
+<p>\[
 \mathrm{Tr}_{j_t}(h_t)
 = (2j_t+1)\left[1-\frac{j_t(j_t+1)}{6}\delta_t^2+O(\delta_t^4)\right].
-]</p>
+\]</p>
 <p>Kääntäen:</p>
-<p>[
+<p>\[
 \boxed{\;
 \delta_t^2\;\approx\;
 \frac{6}{j_t(j_t+1)}
 \left(1-\frac{\mathrm{Tr}_{j_t}(h_t)}{2j_t+1}\right)
 \;}
-]</p>
-<p>Tämä on <strong>konkreettinen kaava</strong>: kolmion spin (j_t) ja holonomian jälki antavat (\delta_t):n.</p>
+\]</p>
+<p>Tämä on <strong>konkreettinen kaava</strong>: kolmion spin \(j_t\) ja holonomian jälki antavat \(\delta_t\):n.</p>
 <h2 id="5-keskeinen-ongelma-3-parametria-vs-1-parametri">5. Keskeinen ongelma: 3 parametria vs. 1 parametri</h2>
-<p>(h_t\in SU(2)) on 3-parametrinen (kulma + akseli). (\delta_t) on 1-parametrinen. Trace-kaava poimii <strong>kokonaiskulman</strong> (\theta_t) konjugaatioluokasta, ei (\delta_t):tä suoraan. Yleisesti (\theta_t\ne\delta_t):</p>
+<p>\(h_t\in SU(2)\) on 3-parametrinen (kulma + akseli). \(\delta_t\) on 1-parametrinen. Trace-kaava poimii <strong>kokonaiskulman</strong> \(\theta_t\) konjugaatioluokasta, ei \(\delta_t\):tä suoraan. Yleisesti \(\theta_t\ne\delta_t\):</p>
 <ul>
-<li>(\theta_t) sisältää "kvanttifluktuaatioita" akselin suunnassa ja magnitudissa.</li>
-<li>Semiclassical-rajassa (suuret spinit (j_t\to\infty), koherentit tilat) (h_t) keskittyy tiettyyn SU(2)-alkioon, jonka akseli on kolmion normaali (\hat n_t) ja kulma on (\delta_t).</li>
+<li>\(\theta_t\) sisältää "kvanttifluktuaatioita" akselin suunnassa ja magnitudissa.</li>
+<li>Semiclassical-rajassa (suuret spinit \(j_t\to\infty\), koherentit tilat) \(h_t\) keskittyy tiettyyn SU(2)-alkioon, jonka akseli on kolmion normaali \(\hat n_t\) ja kulma on \(\delta_t\).</li>
 </ul>
-<p><strong>Tämä on uusi avoin kysymys, jota 2+1D:ssä ei ollut.</strong> 2+1D:ssä (ISO(2,1))-holonomia oli torsion-free-ehdolla aina muotoa (R(\delta_v)\ltimes 0) — 1 parametri, eksakti. 3+1D:ssä holonomia on aidosti 3-parametrinen, ja (\delta_t) on vain semiclassical-approksimaatio.</p>
+<p><strong>Tämä on uusi avoin kysymys, jota 2+1D:ssä ei ollut.</strong> 2+1D:ssä \(ISO(2,1)\)-holonomia oli torsion-free-ehdolla aina muotoa \(R(\delta_v)\ltimes 0\) — 1 parametri, eksakti. 3+1D:ssä holonomia on aidosti 3-parametrinen, ja \(\delta_t\) on vain semiclassical-approksimaatio.</p>
 <h2 id="6-vertailu-21d-vs-3d-vs-4d">6. Vertailu: 2+1D vs. 3D vs. 4D</h2>
 <table>
 <thead>
@@ -107,21 +107,21 @@ h_t = \exp!\left(\frac{i\delta_t}{2}\hat n_t\cdot\vec\sigma\right).
 <tbody>
 <tr>
 <td>Holonomia</td>
-<td>(R(\delta_v)) eksakti</td>
-<td>(R(\delta_e)) eksakti (3D:ssäkin 1 param)</td>
+<td>\(R(\delta_v)\) eksakti</td>
+<td>\(R(\delta_e)\) eksakti (3D:ssäkin 1 param)</td>
 <td>SU(2)-alkio, 3 param</td>
 </tr>
 <tr>
 <td>Deficit angle</td>
-<td>(\delta_v) suoraan</td>
-<td>(\delta_e) suoraan</td>
-<td>(\delta_t) vain semiclassical</td>
+<td>\(\delta_v\) suoraan</td>
+<td>\(\delta_e\) suoraan</td>
+<td>\(\delta_t\) vain semiclassical</td>
 </tr>
 <tr>
 <td>Toiminto</td>
-<td>(\sum_v\delta_v A_v) (CS)</td>
-<td>(\sum_e\delta_e L_e) (PR)</td>
-<td>(\sum_t\delta_t A_t) (Regge)</td>
+<td>\(\sum_v\delta_v A_v\) (CS)</td>
+<td>\(\sum_e\delta_e L_e\) (PR)</td>
+<td>\(\sum_t\delta_t A_t\) (Regge)</td>
 </tr>
 <tr>
 <td>Kvantittuminen</td>
@@ -137,41 +137,41 @@ h_t = \exp!\left(\frac{i\delta_t}{2}\hat n_t\cdot\vec\sigma\right).
 </tr>
 </tbody>
 </table>
-<p><strong>3D on erikoistapaus, jossa kaikki toimii eksaktisti:</strong> SU(2)-holonomia on aina rotaatio yhdessä tasossa (koska 3D:ssä on vain yksi "kiertymätaso" kullekin särmälle), ja Ponzano–Regge-6j-symbolin asymptotiikka antaa (\delta_e):n eksaktisti. 4D:ssä tämä eksaktius katoaa.</p>
+<p><strong>3D on erikoistapaus, jossa kaikki toimii eksaktisti:</strong> SU(2)-holonomia on aina rotaatio yhdessä tasossa (koska 3D:ssä on vain yksi "kiertymätaso" kullekin särmälle), ja Ponzano–Regge-6j-symbolin asymptotiikka antaa \(\delta_e\):n eksaktisti. 4D:ssä tämä eksaktius katoaa.</p>
 <h2 id="7-mita-tama-antoi-ja-mita-ei">7. Mitä tämä antoi ja mitä ei</h2>
 <p><strong>Ratkaisi (osittain):</strong></p>
 <ul>
-<li>(\checkmark) Holonomia kolmion ympäri on määriteltävissä, kun triangulaatio on riittävän rikas (≥3 tetraedria per kolmio).</li>
-<li>(\checkmark) (\delta_t) saadaan trace-kaavasta semiclassical-rajassa.</li>
-<li>(\checkmark) EPRL/BC-15j-symbolin asymptotiikka antaa Regge-toiminnon (\sum_t j_t\delta_t) (tunnettu tulos, Barrett ym. 2009).</li>
-<li>(\checkmark) Area-operaattori kvantittuu: (A_t=8\pi\gamma\ell_P^2\sqrt{j_t(j_t+1)}).</li>
+<li>\(\checkmark\) Holonomia kolmion ympäri on määriteltävissä, kun triangulaatio on riittävän rikas (≥3 tetraedria per kolmio).</li>
+<li>\(\checkmark\) \(\delta_t\) saadaan trace-kaavasta semiclassical-rajassa.</li>
+<li>\(\checkmark\) EPRL/BC-15j-symbolin asymptotiikka antaa Regge-toiminnon \(\sum_t j_t\delta_t\) (tunnettu tulos, Barrett ym. 2009).</li>
+<li>\(\checkmark\) Area-operaattori kvantittuu: \(A_t=8\pi\gamma\ell_P^2\sqrt{j_t(j_t+1)}\).</li>
 </ul>
 <p><strong>Ei ratkaissut:</strong></p>
 <ul>
-<li>(\times) <strong>Eksakti (\delta_t) kvanttiteoriassa.</strong> Holonomia on 3-parametrinen; (\delta_t) on vain semiclassical-poiminta. Ei ole selvää, onko olemassa operaattoria, jonka ominaisarvot olisivat eksaktisti (\delta_t):tä.</li>
-<li>(\times) <strong>Akselin valinta.</strong> Semiclassical-rajassa akseli on kolmion normaali, mutta kvanttiteoriassa ei ole kanonista tapaa valita akselia holonomiasta.</li>
-<li>(\times) <strong>Yksittäinen 4-simplikaatio ei riitä.</strong> Tarvitaan triangulaatio, jossa duaalisilmukka sulkeutuu. Tämä on uusi rakenteellinen vaatimus.</li>
-<li>(\times) <strong>Yhteys aiempaan ISO(2,1)-malliin.</strong> 2+1D:n eksakti (R(\delta_v)) ja 3+1D:n semiclassical (\delta_t) eivät ole samassa suhteessa — 3+1D:ssä eksaktius katoaa.</li>
+<li>\(\times\) <strong>Eksakti \(\delta_t\) kvanttiteoriassa.</strong> Holonomia on 3-parametrinen; \(\delta_t\) on vain semiclassical-poiminta. Ei ole selvää, onko olemassa operaattoria, jonka ominaisarvot olisivat eksaktisti \(\delta_t\):tä.</li>
+<li>\(\times\) <strong>Akselin valinta.</strong> Semiclassical-rajassa akseli on kolmion normaali, mutta kvanttiteoriassa ei ole kanonista tapaa valita akselia holonomiasta.</li>
+<li>\(\times\) <strong>Yksittäinen 4-simplikaatio ei riitä.</strong> Tarvitaan triangulaatio, jossa duaalisilmukka sulkeutuu. Tämä on uusi rakenteellinen vaatimus.</li>
+<li>\(\times\) <strong>Yhteys aiempaan ISO(2,1)-malliin.</strong> 2+1D:n eksakti \(R(\delta_v)\) ja 3+1D:n semiclassical \(\delta_t\) eivät ole samassa suhteessa — 3+1D:ssä eksaktius katoaa.</li>
 </ul>
 <h2 id="8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b2) Onko olemassa eksakti kvanttiversio (\delta_t):stä?</strong><br />
+<p><strong>(Q7b2) Onko olemassa eksakti kvanttiversio \(\delta_t\):stä?</strong><br />
 Kandidaatteja:
-1. <strong>Holonomian kulma konjugaatioluokasta:</strong> (\theta_t=\arccos(\mathrm{Tr}(h_t)/2)) fundamentalissa. Tämä on eksakti, mutta ei yleisesti (\delta_t).
-2. <strong>Area-operaattorin ja holonomian yhteisoperaattori:</strong> jos (\delta_t) ja (A_t) eivät kommutoi, ei ole yhteistä ominaistilaa.
-3. <strong>EPRL-vertex-amplitudin vaihe:</strong> amplitudin asymptotiikka antaa (\delta_t):n vaiheena, mutta amplitudi on summa monista konfiguraatioista — ei yksittäinen operaattori.</p>
-<p><strong>(Q7b3) Mikä on akselin (\hat n_t) kvanttivastine?</strong><br />
-Semiclassical-rajassa akseli on kolmion normaali, joka määräytyy kolmion geometriasta (kolmen särmän pituudet). Kvanttiteoriassa kolmion "normaali" ei ole operaattori — kolmion geometria on koodattu kolmen särmän spineihin (j_e). Voidaanko (\hat n_t) rakentaa näistä? Tämä on lähellä EPRL:n "coherent state" -konstruktiota.</p>
-<p><strong>(Q7b4) Miten (\delta_t) liittyy aiempaan korrelaatioetäisyyteen ja ISO(2,1)-malliin?</strong><br />
-Kubittimallissa (\delta_v=\pi) tuli geometriasta; ISO(2,1)-mallissa (\delta_v) tuli eksaktisti holonomiasta; 3+1D:ssä (\delta_t) tulee semiclassical-holonomiasta. Nämä kolme ovat eri rakenteita. Onko olemassa rajalla, jossa ne yhtyvät? Esimerkiksi: 4-simplikaation spin-verkko, jossa kaikki spinit (j\to0) (pienet pinta-alat), redusoituuko se johonkin aiemmista malleista?</p>
-<p><strong>(Q7b5) Mikä on (\gamma):n (Barbero–Immirzi) rooli?</strong><br />
-(\delta_t) trace-kaavassa ei näy (\gamma):aa eksplisiittisesti, mutta area-operaattori ja EPRL-amplitudi riippuvat (\gamma):sta. Onko (\delta_t):n kvantittuminen (\gamma)-riippuvaista? Tämä on tunnettu ongelma LQG:ssa (Immirzi-parametrin fyysinen merkitys).</p>
+1. <strong>Holonomian kulma konjugaatioluokasta:</strong> \(\theta_t=\arccos(\mathrm{Tr}(h_t)/2)\) fundamentalissa. Tämä on eksakti, mutta ei yleisesti \(\delta_t\).
+2. <strong>Area-operaattorin ja holonomian yhteisoperaattori:</strong> jos \(\delta_t\) ja \(A_t\) eivät kommutoi, ei ole yhteistä ominaistilaa.
+3. <strong>EPRL-vertex-amplitudin vaihe:</strong> amplitudin asymptotiikka antaa \(\delta_t\):n vaiheena, mutta amplitudi on summa monista konfiguraatioista — ei yksittäinen operaattori.</p>
+<p><strong>(Q7b3) Mikä on akselin \(\hat n_t\) kvanttivastine?</strong><br />
+Semiclassical-rajassa akseli on kolmion normaali, joka määräytyy kolmion geometriasta (kolmen särmän pituudet). Kvanttiteoriassa kolmion "normaali" ei ole operaattori — kolmion geometria on koodattu kolmen särmän spineihin \(j_e\). Voidaanko \(\hat n_t\) rakentaa näistä? Tämä on lähellä EPRL:n "coherent state" -konstruktiota.</p>
+<p><strong>(Q7b4) Miten \(\delta_t\) liittyy aiempaan korrelaatioetäisyyteen ja ISO(2,1)-malliin?</strong><br />
+Kubittimallissa \(\delta_v=\pi\) tuli geometriasta; ISO(2,1)-mallissa \(\delta_v\) tuli eksaktisti holonomiasta; 3+1D:ssä \(\delta_t\) tulee semiclassical-holonomiasta. Nämä kolme ovat eri rakenteita. Onko olemassa rajalla, jossa ne yhtyvät? Esimerkiksi: 4-simplikaation spin-verkko, jossa kaikki spinit \(j\to0\) (pienet pinta-alat), redusoituuko se johonkin aiemmista malleista?</p>
+<p><strong>(Q7b5) Mikä on \(\gamma\):n (Barbero–Immirzi) rooli?</strong><br />
+\(\delta_t\) trace-kaavassa ei näy \(\gamma\):aa eksplisiittisesti, mutta area-operaattori ja EPRL-amplitudi riippuvat \(\gamma\):sta. Onko \(\delta_t\):n kvantittuminen \(\gamma\)-riippuvaista? Tämä on tunnettu ongelma LQG:ssa (Immirzi-parametrin fyysinen merkitys).</p>
 <h2 id="9-seuraava-askel">9. Seuraava askel</h2>
 <p>Kaksi luontevaa jatkoa:</p>
 <p><strong>(A) EPRL-vertex-amplitudin asymptotiikka eksplisiittisesti.</strong><br />
-Kirjoita 15j-symboli, ota (j\to\infty)-raja ja näytä, että vaihe on (\sum_t j_t\delta_t) (Regge-toiminto). Tämä on tunnettu tulos mutta konkreettinen lasku, joka vie Q7b2:ta eteenpäin: se osoittaa, että (\delta_t) todella esiintyy kvanttiamplitudin vaiheena, ei vain trace-kaavassa.</p>
+Kirjoita 15j-symboli, ota \(j\to\infty\)-raja ja näytä, että vaihe on \(\sum_t j_t\delta_t\) (Regge-toiminto). Tämä on tunnettu tulos mutta konkreettinen lasku, joka vie Q7b2:ta eteenpäin: se osoittaa, että \(\delta_t\) todella esiintyy kvanttiamplitudin vaiheena, ei vain trace-kaavassa.</p>
 <p><strong>(B) Q7b2 käsitteellinen analyysi.</strong><br />
-Yritä ymmärtää, onko (\delta_t):llä eksakti kvanttivastine vai onko se välttämättä semiclassical-käsite. Tämä on syvempi mutta ei välttämättä laskettavissa oleva kysymys — se koskee LQG:n tulkintaa.</p>
-<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettinen ja se antaa ensimmäisen eksplisiittisen yhteyden (\delta_t):n ja kvanttiamplitudin välillä. Se myös paljastaa, mitkä (\gamma)-riippuvuudet ja normalisaatiot tulevat mukaan.</p>
+Yritä ymmärtää, onko \(\delta_t\):llä eksakti kvanttivastine vai onko se välttämättä semiclassical-käsite. Tämä on syvempi mutta ei välttämättä laskettavissa oleva kysymys — se koskee LQG:n tulkintaa.</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettinen ja se antaa ensimmäisen eksplisiittisen yhteyden \(\delta_t\):n ja kvanttiamplitudin välillä. Se myös paljastaa, mitkä \(\gamma\)-riippuvuudet ja normalisaatiot tulevat mukaan.</p>
 <p>Kumpi — (A) EPRL-asymptotiikka vai (B) käsitteellinen analyysi?</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (24.1 kt)</summary><div class="thinking-body">The user wants me to do the Ashtekar route: SU(2) Ashtekar variables, spin networks, holonomy around a triangle in 4-simplex, and check whether the holonomy angle gives δ_t in some limit.
 

@@ -37,98 +37,98 @@
 - 6 primal edgeä ↔ 6 dual-edgeä
 - 4 primal facea (kolmiota) ↔ 4 dual-vertexiä</p>
 <p>ISO(2,1)-yhteys on määritelty primal-edgeillä. Kirjoitan sen muodossa</p>
-<p>[
+<p>\[
 A_e = e_e^a P_a + \omega_e J, \qquad a=1,2,
-]</p>
-<p>missä (e_e^a = \ell_e\,n_e^a) on frame field (särmän pituus × suunta) ja (\omega_e) on spin connection. Generaattorit toteuttavat</p>
-<p>[
+\]</p>
+<p>missä \(e_e^a = \ell_e\,n_e^a\) on frame field (särmän pituus × suunta) ja \(\omega_e\) on spin connection. Generaattorit toteuttavat</p>
+<p>\[
 [J,P_a]=\varepsilon_{ab}P^b, \qquad [P_a,P_b]=0,
-]</p>
-<p>ja ryhmä on (ISO(2,1)=SO(2,1)\ltimes\mathbb R^{2,1}).</p>
+\]</p>
+<p>ja ryhmä on \(ISO(2,1)=SO(2,1)\ltimes\mathbb R^{2,1}\).</p>
 <h2 id="2-holonomia-yhden-dualifaceen-ympari">2. Holonomia yhden dualifaceen ympäri</h2>
-<p>Olkoon (v) primal-vertex, jossa kolme kolmiota kohtaavat kulmilla (\alpha_1,\alpha_2,\alpha_3). Deficit angle on</p>
-<p>[
+<p>Olkoon \(v\) primal-vertex, jossa kolme kolmiota kohtaavat kulmilla \(\alpha_1,\alpha_2,\alpha_3\). Deficit angle on</p>
+<p>\[
 \delta_v=2\pi-(\alpha_1+\alpha_2+\alpha_3).
-]</p>
-<p>Duaali face (f_v^<em>) on kolmio, jonka kolme särmää (e_1^</em>,e_2^<em>,e_3^</em>) ylittävät (v):stä lähtevät primal-särmät. Holonomia on</p>
-<p>[
-U_v = U_{e_3^<em>}U_{e_2^</em>}U_{e_1^*}.
-]</p>
-<p><strong>Keskeinen havainto:</strong> jokaisen dual-särmän pituus on kulma (\alpha_i) (sopivassa normalisoinnissa), ja kuljetus dual-särmää pitkin on pelkkä rotaatio siinä tasossa, jonka primal-särmä ja sen normaali virittävät. Summa suljetun kierroksen ympäri antaa</p>
-<p>[
+\]</p>
+<p>Duaali face \(f_v^*\) on kolmio, jonka kolme särmää \(e_1^*,e_2^*,e_3^*\) ylittävät \(v\):stä lähtevät primal-särmät. Holonomia on</p>
+<p>\[
+U_v = U_{e_3^*}U_{e_2^*}U_{e_1^*}.
+\]</p>
+<p><strong>Keskeinen havainto:</strong> jokaisen dual-särmän pituus on kulma \(\alpha_i\) (sopivassa normalisoinnissa), ja kuljetus dual-särmää pitkin on pelkkä rotaatio siinä tasossa, jonka primal-särmä ja sen normaali virittävät. Summa suljetun kierroksen ympäri antaa</p>
+<p>\[
 U_v = \bigl(R(\delta_v),\,0\bigr) \in SO(2,1)\ltimes\mathbb R^{2,1},
-]</p>
-<p>missä (R(\delta_v)) on rotaatio spatiaalisessa 2-tasossa ja translaatio-osa on nolla (torsion-free-ehto: dual-kolmio sulkeutuu tasossa, kun primal-konfiguraatio on Regge-tyyppinen).</p>
+\]</p>
+<p>missä \(R(\delta_v)\) on rotaatio spatiaalisessa 2-tasossa ja translaatio-osa on nolla (torsion-free-ehto: dual-kolmio sulkeutuu tasossa, kun primal-konfiguraatio on Regge-tyyppinen).</p>
 <h2 id="3-eksplisiittinen-so21-matriisi">3. Eksplisiittinen SO(2,1)-matriisi</h2>
-<p>Kannassa ((t,x,y)) rotaatio spatiaalisessa ((x,y))-tasossa on</p>
-<p>[
+<p>Kannassa \((t,x,y)\) rotaatio spatiaalisessa \((x,y)\)-tasossa on</p>
+<p>\[
 R(\delta)=\begin{pmatrix}
-1&amp;0&amp;0\
-0&amp;\cos\delta&amp;-\sin\delta\
+1&amp;0&amp;0\\
+0&amp;\cos\delta&amp;-\sin\delta\\
 0&amp;\sin\delta&amp;\cos\delta
 \end{pmatrix}.
-]</p>
+\]</p>
 <p>Siis</p>
-<p>[
+<p>\[
 \boxed{\,U_v=\begin{pmatrix}
-1&amp;0&amp;0\
-0&amp;\cos\delta_v&amp;-\sin\delta_v\
+1&amp;0&amp;0\\
+0&amp;\cos\delta_v&amp;-\sin\delta_v\\
 0&amp;\sin\delta_v&amp;\cos\delta_v
 \end{pmatrix}\oplus 0_{\text{translation}}\,}
-]</p>
-<p><strong>Säännölliselle tetraedrille</strong> (\alpha_i=\pi/3), joten</p>
-<p>[
+\]</p>
+<p><strong>Säännölliselle tetraedrille</strong> \(\alpha_i=\pi/3\), joten</p>
+<p>\[
 \delta_v=\pi \quad\Rightarrow\quad R(\pi)=\mathrm{diag}(1,-1,-1).
-]</p>
-<p>Tämä on SO(2,1):n alkio: (\det R(\pi)=1) ja (R^T\eta R=\eta), missä (\eta=\mathrm{diag}(1,-1,-1)). Tarkistus: (R(\pi)) on rotaatio (\pi) spatiaalisessa tasossa, ja se on oma käänteisalkionsa.</p>
+\]</p>
+<p>Tämä on SO(2,1):n alkio: \(\det R(\pi)=1\) ja \(R^T\eta R=\eta\), missä \(\eta=\mathrm{diag}(1,-1,-1)\). Tarkistus: \(R(\pi)\) on rotaatio \(\pi\) spatiaalisessa tasossa, ja se on oma käänteisalkionsa.</p>
 <h2 id="4-translaatio-osa-on-nolla-miksi">4. Translaatio-osa on nolla — miksi</h2>
-<p>Dual-kolmio (f_v^*) on suljettu kierros, jonka kolme särmää muodostavat kolmion dual-avaruudessa. Translaatio-osan antaa</p>
-<p>[
+<p>Dual-kolmio \(f_v^*\) on suljettu kierros, jonka kolme särmää muodostavat kolmion dual-avaruudessa. Translaatio-osan antaa</p>
+<p>\[
 t_v = \sum_{i=1}^3 R(\alpha_1+\cdots+\alpha_{i-1})\,x_i,
-]</p>
-<p>missä (x_i) on i:nnen dual-särmän "vektori" (pituus (\alpha_i), suunta dual-tasossa). Koska primal-konfiguraatio on torsion-free, dual-kolmio sulkeutuu: (\sum_i (\text{suunnattu pituus})_i=0) ja rotaatiot kompensoivat toisensa. Siksi (t_v=0).</p>
-<p>Tämä on <strong>tärkeä ero aiempaan Z_2-malliin:</strong> Z_2:ssa ei ollut translaatiota lainkaan (vain (\pm1)), ISO(2,1):ssä translaatio on olemassa mutta pakotettu nollaan torsion-free-ehdolla. Torsion olisi translaatio-osan poikkeama nollasta — ja se puolestaan vastaisi ei-flat-konfiguraatiota, jossa primal-särmät eivät sulkeudu.</p>
+\]</p>
+<p>missä \(x_i\) on i:nnen dual-särmän "vektori" (pituus \(\alpha_i\), suunta dual-tasossa). Koska primal-konfiguraatio on torsion-free, dual-kolmio sulkeutuu: \(\sum_i (\text{suunnattu pituus})_i=0\) ja rotaatiot kompensoivat toisensa. Siksi \(t_v=0\).</p>
+<p>Tämä on <strong>tärkeä ero aiempaan Z_2-malliin:</strong> Z_2:ssa ei ollut translaatiota lainkaan (vain \(\pm1\)), ISO(2,1):ssä translaatio on olemassa mutta pakotettu nollaan torsion-free-ehdolla. Torsion olisi translaatio-osan poikkeama nollasta — ja se puolestaan vastaisi ei-flat-konfiguraatiota, jossa primal-särmät eivät sulkeudu.</p>
 <h2 id="5-chernsimons-toiminta-redusoituu-regge-toimintoon">5. Chern–Simons-toiminta redusoituu Regge-toimintoon</h2>
 <p>2+1D-gravitaation toiminta on</p>
-<p>[
-S_{\rm CS}=\frac{1}{8\pi G}\int_M \mathrm{Tr}!\left(A\wedge dA+\tfrac23 A\wedge A\wedge A\right).
-]</p>
+<p>\[
+S_{\rm CS}=\frac{1}{8\pi G}\int_M \mathrm{Tr}\!\left(A\wedge dA+\tfrac23 A\wedge A\wedge A\right).
+\]</p>
 <p>Kun yhteys on paloittain tasainen (kaarevuus keskittynyt vertexeihin), toiminta redusoituu</p>
-<p>[
+<p>\[
 S_{\rm CS}=\frac{1}{8\pi G}\sum_v \mathrm{Tr}\bigl(\delta_v J \cdot A_v^{\rm dual}\bigr),
-]</p>
-<p>missä (A_v^{\rm dual}) on dual-faceen "pinta-ala" (2-muoto, joka pariutuu kaarevuuden kanssa). Koska (\mathrm{Tr}(J\cdot J)) on vakio ja (A_v^{\rm dual}) skaalautuu primal-geometriasta, saadaan</p>
-<p>[
+\]</p>
+<p>missä \(A_v^{\rm dual}\) on dual-faceen "pinta-ala" (2-muoto, joka pariutuu kaarevuuden kanssa). Koska \(\mathrm{Tr}(J\cdot J)\) on vakio ja \(A_v^{\rm dual}\) skaalautuu primal-geometriasta, saadaan</p>
+<p>\[
 \boxed{\,S_{\rm CS}=\frac{1}{8\pi G}\sum_v \delta_v\,A_v^{\rm dual}\,}
-]</p>
+\]</p>
 <p>joka on <strong>täsmälleen Regge-toiminto</strong> (2+1D:ssä, ilman kosmologista vakiota). Tämä on tunnettu tulos (Waelbroeck, 't Hooft, Matschull), mutta nyt se on johdettu tässä ketjussa ensimmäistä kertaa eksplisiittisesti.</p>
-<p><strong>Tarkistus Gauss–Bonnet'lla:</strong> säännölliselle tetraedrille (\sum_v\delta_v=4\pi=2\pi\chi(S^2)), ✓.</p>
+<p><strong>Tarkistus Gauss–Bonnet'lla:</strong> säännölliselle tetraedrille \(\sum_v\delta_v=4\pi=2\pi\chi(S^2)\), ✓.</p>
 <h2 id="6-mita-tama-ratkaisi-ja-mita-ei">6. Mitä tämä ratkaisi ja mitä ei</h2>
 <p><strong>Ratkaisi:</strong></p>
 <ul>
-<li><strong>Holonomia = rotaatio deficit anglen verran.</strong> (U_v=R(\delta_v)) on eksakti, ei likiarvo.</li>
+<li><strong>Holonomia = rotaatio deficit anglen verran.</strong> \(U_v=R(\delta_v)\) on eksakti, ei likiarvo.</li>
 <li><strong>Dynamiikka:</strong> Chern–Simons-toiminta redusoituu Regge-toimintoon. Tämä on ensimmäinen malli, jossa on <em>sekä</em> kinematiikka (holonomia) <em>että</em> dynamiikka (toiminto) ja ne sopivat yhteen.</li>
-<li><strong>Kärkikohtainen kaarevuus:</strong> (\delta_v) on suoraan holonomian rotaatiokulma. Aiempi Q4 (kärkikaarevuus) on nyt ratkaistu tässä mallissa.</li>
+<li><strong>Kärkikohtainen kaarevuus:</strong> \(\delta_v\) on suoraan holonomian rotaatiokulma. Aiempi Q4 (kärkikaarevuus) on nyt ratkaistu tässä mallissa.</li>
 <li><strong>Dressausongelma (Q4f) katoaa:</strong> yhteys on gauge-kovariantti, holonomia on gauge-invariantti, projektiota ei tarvita.</li>
 </ul>
 <p><strong>Ei ratkaissut:</strong></p>
 <ul>
 <li><strong>3+1D:</strong> ISO(2,1) on 2+1D:n gauge-ryhmä. 3+1D:ssä ryhmä on ISO(3,1) tai SO(4,1), ja toiminta on Palatini–Einstein–Hilbert, ei Chern–Simons. Reduktio Regge-toimintoon on paljon vaikeampi eikä ole eksakti samalla tavalla.</li>
-<li><strong>Kvantittaminen:</strong> klassisella tasolla (\delta_v) on jatkuva. Kvanttiteoriassa (Turaev–Viro, quantum groups) (\delta_v) kvantittuu (SO(2,1)):n representaatioiden mukaan. Tämä on tunnettua mutta vaatii uuden kerroksen.</li>
-<li><strong>Materia ja kosmologinen vakio:</strong> (\Lambda\neq0) muuttaa ryhmän SO(3,1):ksi tai SO(2,2):ksi ja toiminta saa lisätermin.</li>
+<li><strong>Kvantittaminen:</strong> klassisella tasolla \(\delta_v\) on jatkuva. Kvanttiteoriassa (Turaev–Viro, quantum groups) \(\delta_v\) kvantittuu \(SO(2,1)\):n representaatioiden mukaan. Tämä on tunnettua mutta vaatii uuden kerroksen.</li>
+<li><strong>Materia ja kosmologinen vakio:</strong> \(\Lambda\neq0\) muuttaa ryhmän SO(3,1):ksi tai SO(2,2):ksi ja toiminta saa lisätermin.</li>
 <li><strong>Yhteys aiempaan kubittimalliin:</strong> ISO(2,1)-malli on eri rakenne kuin kubittispin-malli. Niiden välinen suhde (jos sellaista on) on avoin.</li>
 </ul>
 <h2 id="7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7a) Miten (\delta_v) kvantittuu?</strong><br />
-Klassisesti (\delta_v\in[0,2\pi)). Kvanttiteoriassa holonomian (R(\delta_v)) on kuuluttava gauge-ryhmän unitaaristen representaatioiden joukkoon. (SO(2,1)):n unitaariset representaatiot ovat jatkuvia (pääsarja) tai diskreettejä (diskreetti sarja). Kumpi valitaan, ja miten se liittyy Regge-toiminnon diskreetteihin kulmiin? Tämä on Turaev–Viro-konstruktion ydin.</p>
+<p><strong>(Q7a) Miten \(\delta_v\) kvantittuu?</strong><br />
+Klassisesti \(\delta_v\in[0,2\pi)\). Kvanttiteoriassa holonomian \(R(\delta_v)\) on kuuluttava gauge-ryhmän unitaaristen representaatioiden joukkoon. \(SO(2,1)\):n unitaariset representaatiot ovat jatkuvia (pääsarja) tai diskreettejä (diskreetti sarja). Kumpi valitaan, ja miten se liittyy Regge-toiminnon diskreetteihin kulmiin? Tämä on Turaev–Viro-konstruktion ydin.</p>
 <p><strong>(Q7b) Miten siirrytään 3+1D:hen?</strong><br />
 2+1D:ssä gravitaatio on topologinen (ei paikallisia vapausasteita). 3+1D:ssä on gravitaatioaaltoja, ja toiminta on eri muotoa. Regge-reduktio on edelleen mahdollinen (Regge 1961), mutta Chern–Simons-rakenne katoaa. Kysymys: mikä on 3+1D:n analogi "holonomia → deficit angle" -rakenteelle? Vastaus on kirjallisuudessa osittain: spin-verkot (Ashtekar, Rovelli–Smolin) ja niiden Regge-raja (Ponzano–Regge, Barrett–Crane).</p>
-<p><strong>(Q7c) Miten (\delta_v) liittyy aiempaan korrelaatioetäisyyteen?</strong><br />
-Kubittimallissa laskimme (d_{ij}) korrelaatioista ja (\delta_v=\pi) geometriasta. ISO(2,1)-mallissa (\delta_v) tulee suoraan holonomiasta. Ovatko nämä kaksi rakennetta yhteensopivia jossakin rajoituksessa? Tämä olisi silta kahden lähestymistavan välillä.</p>
+<p><strong>(Q7c) Miten \(\delta_v\) liittyy aiempaan korrelaatioetäisyyteen?</strong><br />
+Kubittimallissa laskimme \(d_{ij}\) korrelaatioista ja \(\delta_v=\pi\) geometriasta. ISO(2,1)-mallissa \(\delta_v\) tulee suoraan holonomiasta. Ovatko nämä kaksi rakennetta yhteensopivia jossakin rajoituksessa? Tämä olisi silta kahden lähestymistavan välillä.</p>
 <p><strong>(Q7d) Mikä on "etäisyys" ISO(2,1)-mallissa?</strong><br />
-Frame field (e^a) antaa pituudet suoraan: (\ell_e^2=\eta_{ab}e_e^a e_e^b). Tämä on <strong>paljon selkeämpi</strong> kuin kubittimallin korrelaatioetäisyys, joka ei ollut metriikka kaikille tiloille. ISO(2,1)-mallissa pituudet ovat sisäänrakennettuja. Q2 (etäisyysoperaattorin valinta) on siis ratkaistu tässä mallissa.</p>
+Frame field \(e^a\) antaa pituudet suoraan: \(\ell_e^2=\eta_{ab}e_e^a e_e^b\). Tämä on <strong>paljon selkeämpi</strong> kuin kubittimallin korrelaatioetäisyys, joka ei ollut metriikka kaikille tiloille. ISO(2,1)-mallissa pituudet ovat sisäänrakennettuja. Q2 (etäisyysoperaattorin valinta) on siis ratkaistu tässä mallissa.</p>
 <hr />
-<p><strong>Yhteenveto:</strong> ISO(2,1)-holonomia yhden dualifaceen ympäri on (R(\delta_v)), rotaatio deficit anglen verran, translaatio nolla. Chern–Simons-toiminta redusoituu Regge-toimintoon (\sum_v\delta_v A_v/(8\pi G)). Tämä on ensimmäinen malli tässä ketjussa, jossa kaikki aiemmat avoimet kohdat (Q2 etäisyys, Q4 kärkikaarevuus, Q4f dressaus) ovat ratkenneet — mutta vain 2+1D:ssä. Seuraava iso askel on 3+1D, ja se on aidosti avoin.</p>
+<p><strong>Yhteenveto:</strong> ISO(2,1)-holonomia yhden dualifaceen ympäri on \(R(\delta_v)\), rotaatio deficit anglen verran, translaatio nolla. Chern–Simons-toiminta redusoituu Regge-toimintoon \(\sum_v\delta_v A_v/(8\pi G)\). Tämä on ensimmäinen malli tässä ketjussa, jossa kaikki aiemmat avoimet kohdat (Q2 etäisyys, Q4 kärkikaarevuus, Q4f dressaus) ovat ratkenneet — mutta vain 2+1D:ssä. Seuraava iso askel on 3+1D, ja se on aidosti avoin.</p>
 <p>Haluatko, että seuraavaksi katsotaan Q7a (kvantittuminen) vai Q7b (3+1D)?</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (35.3 kt)</summary><div class="thinking-body">The user wants me to compute the ISO(2,1) holonomy for one face of the tetrahedron and show that its rotation part gives the deficit angle δ_v, and that the Chern-Simons action reduces to Regge action.
 

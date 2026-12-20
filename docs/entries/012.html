@@ -28,126 +28,126 @@
 </div>
 </nav>
 <div class="content-card"><p>Tein Q4:stä konkreettisen yrityksen. Tulos on osittain negatiivinen mutta hyödyllinen:</p>
-<p><strong>Kolmen kubitin kolmiossa ei ole paikallista kärkikaarevuutta. Se on rakenteellinen ongelma, ei laskuvirhe.</strong> Regge-laskussa deficit angle (\delta_i) vaatii kärjen ympärille useamman kolmion muodostaman suljetun pinnan. Yksi kolmio on pelkkä reuna, ei suljettu pinta. Siksi Q4 ei ole ratkaistavissa nykyisessä 3-kubitin mallissa, mutta voimme selvittää, miksi ja mitä tarvitaan.</p>
+<p><strong>Kolmen kubitin kolmiossa ei ole paikallista kärkikaarevuutta. Se on rakenteellinen ongelma, ei laskuvirhe.</strong> Regge-laskussa deficit angle \(\delta_i\) vaatii kärjen ympärille useamman kolmion muodostaman suljetun pinnan. Yksi kolmio on pelkkä reuna, ei suljettu pinta. Siksi Q4 ei ole ratkaistavissa nykyisessä 3-kubitin mallissa, mutta voimme selvittää, miksi ja mitä tarvitaan.</p>
 <hr />
 <h2 id="1-paikalliset-kandidaatit-kolmen-kubitin-mallissa">1. Paikalliset kandidaatit kolmen kubitin mallissa</h2>
-<p>Käytän (\omega=1), (J=1/6), constraint (H|\Psi\rangle=0). Null-avaruus on 3-ulotteinen: (|a\rangle,|b\rangle,|c\rangle).</p>
+<p>Käytän \(\omega=1\), \(J=1/6\), constraint \(H|\Psi\rangle=0\). Null-avaruus on 3-ulotteinen: \(|a\rangle,|b\rangle,|c\rangle\).</p>
 <p>Määrittelin aiemmin korrelaatioetäisyyden</p>
-<p>[
+<p>\[
 d_{ij}=-\frac{1}{\kappa}\ln\frac{C_{ij}+3}{6},
 \qquad
-C_{ij}=\langle \vec\sigma^i!\cdot!\vec\sigma^j\rangle.
-]</p>
+C_{ij}=\langle \vec\sigma^i\!\cdot\!\vec\sigma^j\rangle.
+\]</p>
 <p>Kandidaatit kärkikohtaisiksi suureiksi:</p>
 <ul>
-<li>(q_i=\langle \sigma_z^i\rangle) (paikallinen spin)</li>
-<li>(H_i=\frac12\sigma_z^i) (paikallinen kellon energia)</li>
-<li>(E_i=H_i+\frac12\sum_{j\neq i}J\,C_{ij}) (puolet kytkentäenergiasta kullekin kärjelle)</li>
+<li>\(q_i=\langle \sigma_z^i\rangle\) (paikallinen spin)</li>
+<li>\(H_i=\frac12\sigma_z^i\) (paikallinen kellon energia)</li>
+<li>\(E_i=H_i+\frac12\sum_{j\neq i}J\,C_{ij}\) (puolet kytkentäenergiasta kullekin kärjelle)</li>
 </ul>
 <p>Taulukko:</p>
 <table>
 <thead>
 <tr>
 <th>tila</th>
-<th>(q_A,q_B,q_C)</th>
-<th>(H_A,H_B,H_C)</th>
-<th>(E_A,E_B,E_C)</th>
-<th>(C_{AB},C_{AC},C_{BC})</th>
+<th>\(q_A,q_B,q_C\)</th>
+<th>\(H_A,H_B,H_C\)</th>
+<th>\(E_A,E_B,E_C\)</th>
+<th>\(C_{AB},C_{AC},C_{BC}\)</th>
 <th>etäisyydet</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>(</td>
-<td>a\rangle)</td>
-<td>((-1/3,-1/3,-1/3))</td>
-<td>((-1/6,-1/6,-1/6))</td>
-<td>((0,0,0))</td>
-<td>((1,1,1))</td>
+<td>\(|a\rangle\)</td>
+<td>\((-1/3,-1/3,-1/3)\)</td>
+<td>\((-1/6,-1/6,-1/6)\)</td>
+<td>\((0,0,0)\)</td>
+<td>\((1,1,1)\)</td>
+<td>\(L,L,L\)</td>
 </tr>
 <tr>
-<td>(</td>
-<td>b\rangle)</td>
-<td>((0,0,1))</td>
-<td>((0,0,1/2))</td>
-<td>((-1/4,-1/4,1/2))</td>
-<td>((-3,0,0))</td>
+<td>\(|b\rangle\)</td>
+<td>\((0,0,1)\)</td>
+<td>\((0,0,1/2)\)</td>
+<td>\((-1/4,-1/4,1/2)\)</td>
+<td>\((-3,0,0)\)</td>
+<td>\(\infty,\ln2/\kappa,\ln2/\kappa\)</td>
 </tr>
 <tr>
-<td>(</td>
-<td>c\rangle)</td>
-<td>((2/3,2/3,-1/3))</td>
-<td>((1/3,1/3,-1/6))</td>
-<td>((1/4,1/4,-1/2))</td>
-<td>((1,-2,-2))</td>
+<td>\(|c\rangle\)</td>
+<td>\((2/3,2/3,-1/3)\)</td>
+<td>\((1/3,1/3,-1/6)\)</td>
+<td>\((1/4,1/4,-1/2)\)</td>
+<td>\((1,-2,-2)\)</td>
+<td>\(\ln(3/2)/\kappa,\ln6/\kappa,\ln6/\kappa\)</td>
 </tr>
 </tbody>
 </table>
-<p>missä (L=\ln(3/2)/\kappa).</p>
+<p>missä \(L=\ln(3/2)/\kappa\).</p>
 <hr />
 <h2 id="2-mita-geometria-sanoo">2. Mitä geometria sanoo</h2>
 <p>Korrelaatioetäisyyksistä voidaan laskea kolmion kulmat kosinilauseella:</p>
-<p>[
+<p>\[
 \cos\theta_i=
 \frac{d_{ij}^2+d_{ik}^2-d_{jk}^2}{2d_{ij}d_{ik}}.
-]</p>
+\]</p>
 <ul>
-<li>(|a\rangle): tasasivuinen kolmio, (\theta_i=\pi/3) kaikille.</li>
-<li>(|c\rangle): tasakylkinen kolmio, sivu (AB=\ln(3/2)/\kappa), (AC=BC=\ln6/\kappa). Saadaan
-  [
+<li>\(|a\rangle\): tasasivuinen kolmio, \(\theta_i=\pi/3\) kaikille.</li>
+<li>\(|c\rangle\): tasakylkinen kolmio, sivu \(AB=\ln(3/2)/\kappa\), \(AC=BC=\ln6/\kappa\). Saadaan
+  \[
   \theta_C\approx 0.226\ \text{rad}\approx 13.0^\circ,
   \qquad
   \theta_A=\theta_B\approx 1.458\ \text{rad}\approx 83.5^\circ.
-  ]</li>
-<li>(|b\rangle): (d_{AB}=\infty), (d_{AC}=d_{BC}=\ln2/\kappa). <strong>Kolmioepäyhtälö ei toteudu:</strong> (\infty &gt; \ln2+\ln2). Kandidaattietäisyys ei ole metriikka tässä tilassa.</li>
+  \]</li>
+<li>\(|b\rangle\): \(d_{AB}=\infty\), \(d_{AC}=d_{BC}=\ln2/\kappa\). <strong>Kolmioepäyhtälö ei toteudu:</strong> \(\infty &gt; \ln2+\ln2\). Kandidaattietäisyys ei ole metriikka tässä tilassa.</li>
 </ul>
-<p>Tämä on jo tärkeä havainto: <strong>Q2 (etäisyysoperaattorin valinta) on vakavampi ongelma kuin aluksi näytti.</strong> Valittu (d_{ij}) ei ole edes metriikka kaikissa constraint-tiloissa.</p>
+<p>Tämä on jo tärkeä havainto: <strong>Q2 (etäisyysoperaattorin valinta) on vakavampi ongelma kuin aluksi näytti.</strong> Valittu \(d_{ij}\) ei ole edes metriikka kaikissa constraint-tiloissa.</p>
 <hr />
 <h2 id="3-miksi-paikallinen-karkikaarevuus-ei-synny">3. Miksi paikallinen kärkikaarevuus ei synny</h2>
-<p>Yritin verrata (q_i):tä ja (E_i):tä kulmiin. Ei löydy yksikäsitteistä suhdetta:</p>
+<p>Yritin verrata \(q_i\):tä ja \(E_i\):tä kulmiin. Ei löydy yksikäsitteistä suhdetta:</p>
 <ul>
-<li>(|a\rangle): (q_i=-1/3) kaikille, kulmat (60^\circ).</li>
-<li>(|c\rangle): (q_C=-1/3), mutta kulma (C\approx 13^\circ); (q_A=q_B=2/3), kulmat (\approx83.5^\circ).</li>
-<li>(|b\rangle): geometria degeneroituu.</li>
+<li>\(|a\rangle\): \(q_i=-1/3\) kaikille, kulmat \(60^\circ\).</li>
+<li>\(|c\rangle\): \(q_C=-1/3\), mutta kulma \(C\approx 13^\circ\); \(q_A=q_B=2/3\), kulmat \(\approx83.5^\circ\).</li>
+<li>\(|b\rangle\): geometria degeneroituu.</li>
 </ul>
-<p>Sama (q_i=-1/3) antaa siis eri kulman eri tilassa. (E_i):llä on sama ongelma: (|a\rangle):ssa (E_i=0) kaikille, (|c\rangle):ssa (A,B) positiivisia ja (C) negatiivinen, (|b\rangle):ssa taas eri kuvio. Yksikään yksittäisen kubitin odotusarvo ei ole relationaalinen suure, joka määräisi kärjen ympärillä olevan kulmadefektin.</p>
-<p>Lisäksi: <strong>yhdessä kolmiossa kulmien summa on aina (\pi)</strong>, koska kolmio on määritelty euklidiseksi etäisyyksistä. Siksi (\delta_i=2\pi-\sum\theta) ei ole mielekäs: tarvitaan vähintään kolme kolmiota kärjen ympärillä, jotta voidaan puhua suljetun pinnan kulmadefektistä. Kolmen kubitin kolmiossa on vain yksi silmukka, ja sen holonomia on globaali, ei kärkikohtainen.</p>
+<p>Sama \(q_i=-1/3\) antaa siis eri kulman eri tilassa. \(E_i\):llä on sama ongelma: \(|a\rangle\):ssa \(E_i=0\) kaikille, \(|c\rangle\):ssa \(A,B\) positiivisia ja \(C\) negatiivinen, \(|b\rangle\):ssa taas eri kuvio. Yksikään yksittäisen kubitin odotusarvo ei ole relationaalinen suure, joka määräisi kärjen ympärillä olevan kulmadefektin.</p>
+<p>Lisäksi: <strong>yhdessä kolmiossa kulmien summa on aina \(\pi\)</strong>, koska kolmio on määritelty euklidiseksi etäisyyksistä. Siksi \(\delta_i=2\pi-\sum\theta\) ei ole mielekäs: tarvitaan vähintään kolme kolmiota kärjen ympärillä, jotta voidaan puhua suljetun pinnan kulmadefektistä. Kolmen kubitin kolmiossa on vain yksi silmukka, ja sen holonomia on globaali, ei kärkikohtainen.</p>
 <hr />
 <h2 id="4-uusi-avoin-kysymys-q4b">4. Uusi avoin kysymys Q4b</h2>
 <p>Paikallinen kaarevuus tarvitsee kärjen ympärille silmukan, joka koostuu useasta särmästä. Luonnollinen kvanttikandidaatti on <strong>kärjen ympäri kulkevien holonomioiden kommutaattori</strong>:</p>
-<p>[
+<p>\[
 \delta_i \quad\leftrightarrow\quad
 \mathrm{Tr}\bigl(U_{ij}U_{jk}U_{ki}\bigr)
 \quad\text{tai}\quad
 [U_{ij},U_{ik}].
-]</p>
-<p>Reggessä (\delta_i) on skalaarinen kulma; kvanttimallissa holonomia on unitaarinen operaattori. Siksi tarvitaan jokin kuvaus unitaarisesta holonomiasta skalaariseksi kärkisuureeksi. Tämä on Q4b: <strong>mikä on se kuvaus, ja säilyykö se constraint-pinnalla?</strong></p>
+\]</p>
+<p>Reggessä \(\delta_i\) on skalaarinen kulma; kvanttimallissa holonomia on unitaarinen operaattori. Siksi tarvitaan jokin kuvaus unitaarisesta holonomiasta skalaariseksi kärkisuureeksi. Tämä on Q4b: <strong>mikä on se kuvaus, ja säilyykö se constraint-pinnalla?</strong></p>
 <hr />
 <h2 id="5-seuraava-konkreettinen-askel-neljan-kubitin-tetraedri">5. Seuraava konkreettinen askel: neljän kubitin tetraedri</h2>
 <p>Q4:n edistämiseksi tarvitaan vähintään neljä kubittia, jotta saadaan tetraedri: 4 kärkeä, 6 särmää, 4 kolmiota. Jokaisen kärjen ympärillä on kolme kolmiota, joten kulmadefekti on mielekäs.</p>
 <p>Malli:</p>
-<p>[
+<p>\[
 H=\frac{\omega}{2}\sum_{i=1}^4\sigma_z^i
-+J\sum_{1\le i&lt;j\le4}\vec\sigma^i!\cdot!\vec\sigma^j.
-]</p>
-<p>Kokonaisspinille (S):</p>
-<p>[
-\sum_{i&lt;j}\vec\sigma^i!\cdot!\vec\sigma^j
++J\sum_{1\le i&lt;j\le4}\vec\sigma^i\!\cdot\!\vec\sigma^j.
+\]</p>
+<p>Kokonaisspinille \(S\):</p>
+<p>\[
+\sum_{i&lt;j}\vec\sigma^i\!\cdot\!\vec\sigma^j
 =2\bigl(S(S+1)-3\bigr),
-]</p>
-<p>koska (N=4). Mahdollisia (S):n arvoja ovat (2,1,0), ja vastaavat summat ovat (6,-2,-6). Constraint (H=0) antaa siis ehdokkaat:</p>
+\]</p>
+<p>koska \(N=4\). Mahdollisia \(S\):n arvoja ovat \(2,1,0\), ja vastaavat summat ovat \(6,-2,-6\). Constraint \(H=0\) antaa siis ehdokkaat:</p>
 <ul>
-<li>(S=2): (m=-6J/\omega), joten (J/\omega=1/6) antaa (m=-1), ja (J/\omega=1/3) antaa (m=-2).</li>
-<li>(S=1): (m=2J/\omega), joten (J/\omega=1/2) antaa (m=1).</li>
-<li>(S=0): (m=6J/\omega), mutta (m=0), joten vain (J=0).</li>
+<li>\(S=2\): \(m=-6J/\omega\), joten \(J/\omega=1/6\) antaa \(m=-1\), ja \(J/\omega=1/3\) antaa \(m=-2\).</li>
+<li>\(S=1\): \(m=2J/\omega\), joten \(J/\omega=1/2\) antaa \(m=1\).</li>
+<li>\(S=0\): \(m=6J/\omega\), mutta \(m=0\), joten vain \(J=0\).</li>
 </ul>
-<p>Kiinnostavin tapaus on (J/\omega=1/2): silloin (S=1,m=1) -sektori on null-avaruus, ja se on moniulotteinen (useita (S=1)-multipleetteja). Siinä on jo degeneraatiota, jota voidaan verrata kolmen kubitin (|a\rangle,|b\rangle,|c\rangle)-tilanteeseen.</p>
+<p>Kiinnostavin tapaus on \(J/\omega=1/2\): silloin \(S=1,m=1\) -sektori on null-avaruus, ja se on moniulotteinen (useita \(S=1\)-multipleetteja). Siinä on jo degeneraatiota, jota voidaan verrata kolmen kubitin \(|a\rangle,|b\rangle,|c\rangle\)-tilanteeseen.</p>
 <p>Tetraedrissä voidaan sitten:</p>
 <ol>
-<li>Laskea kuusi korrelaatioetäisyyttä (d_{ij}) kullekin null-tilalle.</li>
+<li>Laskea kuusi korrelaatioetäisyyttä \(d_{ij}\) kullekin null-tilalle.</li>
 <li>Laskea neljä kolmiota ja niiden kulmat.</li>
-<li>Määritellä kärkikohtainen kulmadefekti (\delta_i=2\pi-\sum_{\text{kolmiot }i}\theta).</li>
-<li>Verrata (\delta_i):tä kandidaatteihin (q_i), (E_i) ja kärjen ympäri kulkevaan holonomiaan.</li>
+<li>Määritellä kärkikohtainen kulmadefekti \(\delta_i=2\pi-\sum_{\text{kolmiot }i}\theta\).</li>
+<li>Verrata \(\delta_i\):tä kandidaatteihin \(q_i\), \(E_i\) ja kärjen ympäri kulkevaan holonomiaan.</li>
 </ol>
 <p>Tämä on seuraava lasku, joka vie Q4:tä eteenpäin. Se on myös ensimmäinen malli, jossa paikallinen kaarevuus on ylipäätään määriteltävissä.</p>
 <p>Haluatko, että teen tetraedrilaskun seuraavaksi?</p></div>

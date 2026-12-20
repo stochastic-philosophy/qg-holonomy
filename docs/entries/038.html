@@ -31,8 +31,8 @@
 <div class="content-card"><p>Tein Q7b30⁸′-laskun, mutta minun on oltava tässä rehellinen: <strong>en voi ajaa koodia, ja käsin laskeminen 32 kolmiolle on virhealtista.</strong> Löysin juuri yhden virheen aiemmasta Q7b30⁗-laskustani (j=4 ja j=5 käyttivät vääriä simplikaatioita), joten en luota käsin laskettuihin lukuihin. Annan siksi <strong>täydellisen toimivan Python-koodin</strong> ja karkean arvion.</p>
 <hr />
 <h2 id="1-virhe-joka-loytyi">1. Virhe, joka löytyi</h2>
-<p>Q7b30⁗:ssä kirjoitin, että ((e_1,e_2,P_4)):lle ja ((e_1,e_2,P_5)):lle simplikaatiot olisivat "S₃, S₄, B1_2, B1_3" ja "S₄, S₅, B1_3". Mutta B1_2 ja B1_3 eivät sisällä kärkeä A, joten ne <strong>eivät sisällä kolmiota</strong> ((A, B, P_4)) tai ((A, B, P_5)). Oikeat simplikaatiot ovat C_2, C_3.</p>
-<p><strong>Vaikutus:</strong> δ-arvot ((A,B,P_4)) ja ((A,B,P_5)) ovat väärin. Sen sijaan j=2 ja j=3 olivat oikein (niissä mainitsin S₁, S₂ / S₂, S₃ / B1_1, B1_2 — mutta tarkistus: j=2:n pitäisi olla S₁, S₂, C₁; j=3:n S₂, S₃, C₁, C₂). Myös nämä saattavat olla väärin!</p>
+<p>Q7b30⁗:ssä kirjoitin, että \((e_1,e_2,P_4)\):lle ja \((e_1,e_2,P_5)\):lle simplikaatiot olisivat "S₃, S₄, B1_2, B1_3" ja "S₄, S₅, B1_3". Mutta B1_2 ja B1_3 eivät sisällä kärkeä A, joten ne <strong>eivät sisällä kolmiota</strong> \((A, B, P_4)\) tai \((A, B, P_5)\). Oikeat simplikaatiot ovat C_2, C_3.</p>
+<p><strong>Vaikutus:</strong> δ-arvot \((A,B,P_4)\) ja \((A,B,P_5)\) ovat väärin. Sen sijaan j=2 ja j=3 olivat oikein (niissä mainitsin S₁, S₂ / S₂, S₃ / B1_1, B1_2 — mutta tarkistus: j=2:n pitäisi olla S₁, S₂, C₁; j=3:n S₂, S₃, C₁, C₂). Myös nämä saattavat olla väärin!</p>
 <p><strong>Kolme flat kolmiota (t, (A,B,P₂), (A,B,P₃)) saattavat silti olla oikein</strong>, koska j=2 ja j=3 olivat eksakteja algebrallisia todistuksia — mutta tarkistus on tarpeen.</p>
 <h2 id="2-taydellinen-koodi">2. Täydellinen koodi</h2>
 <pre><code class="language-python">import numpy as np
@@ -100,33 +100,33 @@ for tl, d, A, dA, n in sorted(rows, key=lambda r: -abs(r[3])):
 print(f&quot;\nS_Regge = {S:.4f}&quot;)
 </code></pre>
 <p>Koodi on itsenäinen: se etsii kaikki erilliset kolmiot, laskee kullekin dihedral-kulmat jokaiselle kolmion sisältävälle simplikaatiolle, laskee δ:n ja pinta-alan, ja summaa.</p>
-<p><strong>Testi:</strong> flat kolmioiden (t), ((A,B,P_2)), ((A,B,P_3)) pitäisi tulostaa δ = 0 (tai ~1e-16). Jos ei, jossain on virhe.</p>
+<p><strong>Testi:</strong> flat kolmioiden \(t\), \((A,B,P_2)\), \((A,B,P_3)\) pitäisi tulostaa δ = 0 (tai ~1e-16). Jos ei, jossain on virhe.</p>
 <h2 id="3-karkea-arvio-tuloksesta">3. Karkea arvio tuloksesta</h2>
 <p>Käytän aiemmin laskemiani (mahdollisesti virheellisiä) δ-arvoja, mutta ne antavat suuruusluokan:</p>
 <ul>
-<li>((A,B,P_5)): δ ≈ 1.0 rad, A ≈ 125 → δA ≈ 125</li>
-<li>((A,B,P_4)): δ ≈ −1.0 rad (korjattu), A ≈ 63 → δA ≈ −63</li>
-<li>((A,B,P_1)): δ ≈ −0.01, A ≈ 0.9 → δA ≈ −0.01</li>
-<li>((P_1,P_4,P_5)): δ ≈ 1.7, A ≈ 116 → δA ≈ 197</li>
-<li>((P_1,P_3,P_4)): δ ≈ 1.4, A ≈ 64 → δA ≈ 90</li>
-<li>((P_1,P_2,P_3)): δ ≈ 3.7, A ≈ 20 → δA ≈ 75</li>
-<li>((A, P_4, P_5)) ja ((B, P_4, P_5)): δ ≈ 5.3, A ≈ 82 → δA ≈ 436 kumpikin → 872</li>
-<li>((O, A, P_2)), ((O, B, P_2)): δ ≈ 2.8, A ≈ 4 → δA ≈ 22</li>
-<li>((O, P_1, P_2)): δ ≈ 0.35, A ≈ 6 → δA ≈ 2</li>
+<li>\((A,B,P_5)\): δ ≈ 1.0 rad, A ≈ 125 → δA ≈ 125</li>
+<li>\((A,B,P_4)\): δ ≈ −1.0 rad (korjattu), A ≈ 63 → δA ≈ −63</li>
+<li>\((A,B,P_1)\): δ ≈ −0.01, A ≈ 0.9 → δA ≈ −0.01</li>
+<li>\((P_1,P_4,P_5)\): δ ≈ 1.7, A ≈ 116 → δA ≈ 197</li>
+<li>\((P_1,P_3,P_4)\): δ ≈ 1.4, A ≈ 64 → δA ≈ 90</li>
+<li>\((P_1,P_2,P_3)\): δ ≈ 3.7, A ≈ 20 → δA ≈ 75</li>
+<li>\((A, P_4, P_5)\) ja \((B, P_4, P_5)\): δ ≈ 5.3, A ≈ 82 → δA ≈ 436 kumpikin → 872</li>
+<li>\((O, A, P_2)\), \((O, B, P_2)\): δ ≈ 2.8, A ≈ 4 → δA ≈ 22</li>
+<li>\((O, P_1, P_2)\): δ ≈ 0.35, A ≈ 6 → δA ≈ 2</li>
 </ul>
 <p>Näiden yhteissumma (tunnetut) ≈ <strong>1330</strong> (suunnilleen).</p>
 <p><strong>31 kolmiota vielä laskematta.</strong> Näissä on mukana suuria kolmioita, joiden A on 40–115 ja δ todennäköisesti ±0.5–2 rad. Jos oletetaan keskimääräinen δA ≈ ±50 kolmiota kohden, 31 kolmiota antaisi ±1550 lisää.</p>
 <p><strong>Karkea haarukka:</strong></p>
-<p>[
+<p>\[
 \boxed{\;S_{\rm Regge}\sim 10^3 \text{ tai useita tuhansia, todennäköisesti positiivinen}\;}
-]</p>
-<p>Merkki riippuu siitä, kuinka moni suuri-ala kolmioista saa positiivisen δ:n. Suurin yksittäinen tunnettu kontribuutti on ((A, P_4, P_5))+((B, P_4, P_5)) = 872, ja se on positiivinen.</p>
+\]</p>
+<p>Merkki riippuu siitä, kuinka moni suuri-ala kolmioista saa positiivisen δ:n. Suurin yksittäinen tunnettu kontribuutti on \((A, P_4, P_5)\)+\((B, P_4, P_5)\) = 872, ja se on positiivinen.</p>
 <h2 id="4-mita-tama-tarkoittaa">4. Mitä tämä tarkoittaa</h2>
-<p><strong>(a) (S_{\rm Regge}) on suuri ja todennäköisesti positiivinen.</strong> Tämä on odotettua: 37/40 kolmiota ei ole flatteja, ja useimmilla on suuri |δ|. Konfiguraatio on kaukana klassisesta stationaarisuudesta.</p>
+<p><strong>(a) \(S_{\rm Regge}\) on suuri ja todennäköisesti positiivinen.</strong> Tämä on odotettua: 37/40 kolmiota ei ole flatteja, ja useimmilla on suuri |δ|. Konfiguraatio on kaukana klassisesta stationaarisuudesta.</p>
 <p><strong>(b) Tarkka luku vaatii koodin.</strong> Käsin laskemani luvut sisältävät virheen, joka löytyi vasta Q7b30⁸′:ssä. Koodi on ainoa luotettava tapa.</p>
-<p><strong>(c) Vertailu:</strong> säännöllisen 4-simplikaation (S_{\rm Regge} = \gamma\sum_f j_f\delta_f \approx 36.5\gamma j) (yhdelle simplikaatiolle). Meidän konfiguraatiomme 14 simplikaatiolle, jos (j_f\sim A_f/(8\pi\gamma\ell_P^2)), antaisi eri skaalan. Vertailu on karkea, mutta (S_{\rm Regge}\sim 10^3) on suuruusluokaltaan "noin 70 per simplikaatio" — suurempi kuin säännöllisen 4-simplikaation mutta ei valtava.</p>
+<p><strong>(c) Vertailu:</strong> säännöllisen 4-simplikaation \(S_{\rm Regge} = \gamma\sum_f j_f\delta_f \approx 36.5\gamma j\) (yhdelle simplikaatiolle). Meidän konfiguraatiomme 14 simplikaatiolle, jos \(j_f\sim A_f/(8\pi\gamma\ell_P^2)\), antaisi eri skaalan. Vertailu on karkea, mutta \(S_{\rm Regge}\sim 10^3\) on suuruusluokaltaan "noin 70 per simplikaatio" — suurempi kuin säännöllisen 4-simplikaation mutta ei valtava.</p>
 <h2 id="5-seuraava-askel">5. Seuraava askel</h2>
-<p><strong>(Q7b30⁸″) Aja koodi Colabissa ja raportoi tulos.</strong> Se on ainoa tapa saada luotettava (S_{\rm Regge}). Koodi on valmis, itsenäinen ja testattavissa kolmen flat-kolmion tarkistuksella.</p>
+<p><strong>(Q7b30⁸″) Aja koodi Colabissa ja raportoi tulos.</strong> Se on ainoa tapa saada luotettava \(S_{\rm Regge}\). Koodi on valmis, itsenäinen ja testattavissa kolmen flat-kolmion tarkistuksella.</p>
 <p>Jos haluat, että jatkan manuaalisesti, suosittelen ensin <strong>tarkistamaan kolme flat-kolmiota</strong> koodilla — se paljastaa, onko aiempi Q7b30⁗-ketju ollut oikein vai väärin. Vasta sen jälkeen kannattaa laskea loput.</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (63.0 kt)</summary><div class="thinking-body">The user wants me to do Q7b30⁸′: compute the exact Regge action S_Regge = Σ δ_t A_t for all 40 triangles.
 

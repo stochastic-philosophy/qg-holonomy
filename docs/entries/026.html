@@ -20,89 +20,89 @@
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
 <li><a href="#1-keskeinen-lasku-dihedral-kulma-ei-skaalaa">1. Keskeinen lasku: dihedral-kulma ei skaalaa</a></li>
-<li><a href="#2-mita-tama-tarkoittaa-deltaklle">2. Mitä tämä tarkoittaa (\delta(k)):lle</a></li>
+<li><a href="#2-mita-tama-tarkoittaa-xmathblock9xlle">2. Mitä tämä tarkoittaa \(\delta(k)\):lle</a></li>
 <li><a href="#3-vertailu-2dhen-ja-3dhen">3. Vertailu 2D:hen ja 3D:hen</a></li>
 <li><a href="#4-miksi-4d-eroaa-2dsta-ja-3dsta">4. Miksi 4D eroaa 2D:stä ja 3D:stä</a></li>
-<li><a href="#5-mita-tama-tarkoittaa-s_rm-reggelle">5. Mitä tämä tarkoittaa (S_{\rm Regge}):lle</a></li>
+<li><a href="#5-mita-tama-tarkoittaa-xmathblock38xlle">5. Mitä tämä tarkoittaa \(S_{\rm Regge}\):lle</a></li>
 <li><a href="#6-vastaus-q7b16een">6. Vastaus Q7b16:een</a></li>
 <li><a href="#7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</a></li>
 <li><a href="#8-seuraava-askel">8. Seuraava askel</a></li>
 </ul>
 </div>
 </nav>
-<div class="content-card"><p>Tein Q7b16-laskun. Tulos on <strong>osittain negatiivinen ja paljastaa 4D Regge-laskun tunnetun ongelman</strong>: (\delta(k)) ei suppene nollaan, kun triangulaatiota tarkennetaan säännöllisillä 4-simplikaatioilla. Se johtuu siitä, että 4D:ssä dihedral-kulma ei skaalaa koon mukana — toisin kuin 2D:ssä. Tämä on aito rakenteellinen ero, ei laskuvirhe.</p>
+<div class="content-card"><p>Tein Q7b16-laskun. Tulos on <strong>osittain negatiivinen ja paljastaa 4D Regge-laskun tunnetun ongelman</strong>: \(\delta(k)\) ei suppene nollaan, kun triangulaatiota tarkennetaan säännöllisillä 4-simplikaatioilla. Se johtuu siitä, että 4D:ssä dihedral-kulma ei skaalaa koon mukana — toisin kuin 2D:ssä. Tämä on aito rakenteellinen ero, ei laskuvirhe.</p>
 <hr />
 <h2 id="1-keskeinen-lasku-dihedral-kulma-ei-skaalaa">1. Keskeinen lasku: dihedral-kulma ei skaalaa</h2>
-<p>Säännölliselle (n)-simplexille dihedral-kulma on (\arccos(1/n)), <strong>riippumaton särmän pituudesta (\ell)</strong>. Siis:</p>
+<p>Säännölliselle \(n\)-simplexille dihedral-kulma on \(\arccos(1/n)\), <strong>riippumaton särmän pituudesta \(\ell\)</strong>. Siis:</p>
 <ul>
-<li>2D: (\theta=\arccos(1/2)=\pi/3=60^\circ)</li>
-<li>3D: (\theta=\arccos(1/3)\approx70.53^\circ)</li>
-<li>4D: (\theta=\arccos(1/4)\approx75.52^\circ)</li>
+<li>2D: \(\theta=\arccos(1/2)=\pi/3=60^\circ\)</li>
+<li>3D: \(\theta=\arccos(1/3)\approx70.53^\circ\)</li>
+<li>4D: \(\theta=\arccos(1/4)\approx75.52^\circ\)</li>
 </ul>
-<p><strong>Tämä on ratkaisevaa.</strong> Kun triangulaatiota tarkennetaan (särmän pituus (\ell\to0)), dihedral-kulma pysyy samana. Siksi myöskään (\delta=2\pi-\sum\theta) ei skaalaa koon mukana.</p>
-<h2 id="2-mita-tama-tarkoittaa-deltaklle">2. Mitä tämä tarkoittaa (\delta(k)):lle</h2>
+<p><strong>Tämä on ratkaisevaa.</strong> Kun triangulaatiota tarkennetaan (särmän pituus \(\ell\to0\)), dihedral-kulma pysyy samana. Siksi myöskään \(\delta=2\pi-\sum\theta\) ei skaalaa koon mukana.</p>
+<h2 id="2-mita-tama-tarkoittaa-xmathblock9xlle">2. Mitä tämä tarkoittaa \(\delta(k)\):lle</h2>
 <p>Aiemmin laskimme:</p>
-<p>[
+<p>\[
 \delta(k=2)\approx3.647\ \text{rad},\qquad
 \delta(k=3)\approx2.329\ \text{rad}.
-]</p>
-<p>Nämä ovat <strong>kiinteitä lukuja</strong>, eivät skaalaa (\ell):n mukana. Kun triangulaatiota tarkennetaan, kullekin kolmiolle tulee enemmän ympäröiviä tetraedreja (kasvava (k)), mutta dihedral-kulma pysyy (\arccos(1/4)):ssä. Siis (\delta(k)\to 2\pi-k\cdot\arccos(1/4)), joka <strong>pienenee vain jos (k) kasvaa</strong> — ja (k):n kasvu on hidasta ja kombinatorisesti rajoitettua.</p>
-<p><strong>Johtopäätös:</strong> (\delta(k)):lla ei ole jatkuvaa rajaa, jossa (\delta\to0) pisteittäin. Se on aito ongelma 4D Regge-laskussa.</p>
+\]</p>
+<p>Nämä ovat <strong>kiinteitä lukuja</strong>, eivät skaalaa \(\ell\):n mukana. Kun triangulaatiota tarkennetaan, kullekin kolmiolle tulee enemmän ympäröiviä tetraedreja (kasvava \(k\)), mutta dihedral-kulma pysyy \(\arccos(1/4)\):ssä. Siis \(\delta(k)\to 2\pi-k\cdot\arccos(1/4)\), joka <strong>pienenee vain jos \(k\) kasvaa</strong> — ja \(k\):n kasvu on hidasta ja kombinatorisesti rajoitettua.</p>
+<p><strong>Johtopäätös:</strong> \(\delta(k)\):lla ei ole jatkuvaa rajaa, jossa \(\delta\to0\) pisteittäin. Se on aito ongelma 4D Regge-laskussa.</p>
 <h2 id="3-vertailu-2dhen-ja-3dhen">3. Vertailu 2D:hen ja 3D:hen</h2>
-<p><strong>(a) 2D:</strong> Säännöllinen kolmio, (\theta=\pi/3). Kuusi kolmiota kärjen ympäri antaa (\delta=2\pi-6(\pi/3)=0). <strong>Tasainen kolmioverkko on mahdollinen.</strong> Tarkennus ei muuta tätä — (\delta=0) pysyy nollana.</p>
-<p><strong>(b) 3D:</strong> Säännöllinen tetraedri, (\theta=\arccos(1/3)\approx70.53^\circ). Kärjen ympäri tarvitaan (2\pi/\theta\approx5.105) tetraedria — <strong>ei kokonaisluku.</strong> Tasainen tetraedri <strong>ei</strong> voi muodostaa tasaista 3D-avaruutta. Regge-laskussa tämä on tunnettu: säännöllinen tetraedri ei ole "flat", ja tasainen 3D-avaruus vaatii epäsäännöllisiä tetraedreja. Mutta 3D:ssä on olemassa epäsäännöllisiä tetraedreja, jotka antavat (\delta=0), ja Ponzano–Regge-raja toimii.</p>
-<p><strong>(c) 4D:</strong> Säännöllinen 4-simplikaatio, (\theta=\arccos(1/4)\approx75.52^\circ). Kärjen ympäri tarvitaan (2\pi/\theta\approx4.767) 4-simplikaatiota — ei kokonaisluku. <strong>Tasainen 4D-avaruus ei voi muodostua säännöllisistä 4-simplikaatioista.</strong> Sama ongelma kuin 3D:ssä, mutta pahempi:</p>
+<p><strong>(a) 2D:</strong> Säännöllinen kolmio, \(\theta=\pi/3\). Kuusi kolmiota kärjen ympäri antaa \(\delta=2\pi-6(\pi/3)=0\). <strong>Tasainen kolmioverkko on mahdollinen.</strong> Tarkennus ei muuta tätä — \(\delta=0\) pysyy nollana.</p>
+<p><strong>(b) 3D:</strong> Säännöllinen tetraedri, \(\theta=\arccos(1/3)\approx70.53^\circ\). Kärjen ympäri tarvitaan \(2\pi/\theta\approx5.105\) tetraedria — <strong>ei kokonaisluku.</strong> Tasainen tetraedri <strong>ei</strong> voi muodostaa tasaista 3D-avaruutta. Regge-laskussa tämä on tunnettu: säännöllinen tetraedri ei ole "flat", ja tasainen 3D-avaruus vaatii epäsäännöllisiä tetraedreja. Mutta 3D:ssä on olemassa epäsäännöllisiä tetraedreja, jotka antavat \(\delta=0\), ja Ponzano–Regge-raja toimii.</p>
+<p><strong>(c) 4D:</strong> Säännöllinen 4-simplikaatio, \(\theta=\arccos(1/4)\approx75.52^\circ\). Kärjen ympäri tarvitaan \(2\pi/\theta\approx4.767\) 4-simplikaatiota — ei kokonaisluku. <strong>Tasainen 4D-avaruus ei voi muodostua säännöllisistä 4-simplikaatioista.</strong> Sama ongelma kuin 3D:ssä, mutta pahempi:</p>
 <ul>
-<li>3D:ssä on tunnettu Ponzano–Regge-raja, jossa epäsäännölliset tetraedrit antavat (\delta\to0).</li>
-<li>4D:ssä vastaavaa rajaa <strong>ei ole todistettu</strong>. Brewin–Gentle (2001) ja Barrett–Williams osoittivat, että 4D Regge-laskun jatkuvuusraja on avoin ongelma: (\delta):n skaalautuminen on ongelmallista.</li>
+<li>3D:ssä on tunnettu Ponzano–Regge-raja, jossa epäsäännölliset tetraedrit antavat \(\delta\to0\).</li>
+<li>4D:ssä vastaavaa rajaa <strong>ei ole todistettu</strong>. Brewin–Gentle (2001) ja Barrett–Williams osoittivat, että 4D Regge-laskun jatkuvuusraja on avoin ongelma: \(\delta\):n skaalautuminen on ongelmallista.</li>
 </ul>
 <h2 id="4-miksi-4d-eroaa-2dsta-ja-3dsta">4. Miksi 4D eroaa 2D:stä ja 3D:stä</h2>
-<p><strong>2D:ssä</strong> dihedral-kulma on (\pi/3), ja (2\pi/(\pi/3)=6) on kokonaisluku. Tasainen kolmioverkko on mahdollinen.</p>
-<p><strong>3D:ssä</strong> (\theta=\arccos(1/3)), ja (2\pi/\theta\approx5.105) ei ole kokonaisluku. Mutta 3D:ssä voidaan käyttää epäsäännöllisiä tetraedreja, joiden dihedral-kulmat summautuvat (2\pi):hen. Esim. tetraedri, jonka yksi dihedral-kulma on (\pi/2) ja muut (\pi/4), antaa (2\cdot(\pi/2)+4\cdot(\pi/4)=2\pi). Tällaisia on olemassa.</p>
-<p><strong>4D:ssä</strong> tilanne on monimutkaisempi: 4-simplikaation dihedral-kulmien on toteutettava <strong>useita yhtäaikaisia ehtoja</strong> (yksi kullekin kolmiolle, ja kolmioita on 10 per 4-simplikaatio). Epäsäännöllisten 4-simplikaatioiden avaruus on paljon rajoitetumpi, ja "flat"-konfiguraation olemassaolo on avoin kysymys. Brewin ja Gentle osoittivat, että 4D Regge-laskussa (\delta) ei skaalaa koon mukana edes epäsäännöllisille simplikaatioille — toisin kuin 3D:ssä.</p>
-<h2 id="5-mita-tama-tarkoittaa-s_rm-reggelle">5. Mitä tämä tarkoittaa (S_{\rm Regge}):lle</h2>
+<p><strong>2D:ssä</strong> dihedral-kulma on \(\pi/3\), ja \(2\pi/(\pi/3)=6\) on kokonaisluku. Tasainen kolmioverkko on mahdollinen.</p>
+<p><strong>3D:ssä</strong> \(\theta=\arccos(1/3)\), ja \(2\pi/\theta\approx5.105\) ei ole kokonaisluku. Mutta 3D:ssä voidaan käyttää epäsäännöllisiä tetraedreja, joiden dihedral-kulmat summautuvat \(2\pi\):hen. Esim. tetraedri, jonka yksi dihedral-kulma on \(\pi/2\) ja muut \(\pi/4\), antaa \(2\cdot(\pi/2)+4\cdot(\pi/4)=2\pi\). Tällaisia on olemassa.</p>
+<p><strong>4D:ssä</strong> tilanne on monimutkaisempi: 4-simplikaation dihedral-kulmien on toteutettava <strong>useita yhtäaikaisia ehtoja</strong> (yksi kullekin kolmiolle, ja kolmioita on 10 per 4-simplikaatio). Epäsäännöllisten 4-simplikaatioiden avaruus on paljon rajoitetumpi, ja "flat"-konfiguraation olemassaolo on avoin kysymys. Brewin ja Gentle osoittivat, että 4D Regge-laskussa \(\delta\) ei skaalaa koon mukana edes epäsäännöllisille simplikaatioille — toisin kuin 3D:ssä.</p>
+<h2 id="5-mita-tama-tarkoittaa-xmathblock38xlle">5. Mitä tämä tarkoittaa \(S_{\rm Regge}\):lle</h2>
 <p>Regge-toiminto on</p>
-<p>[
+<p>\[
 S_{\rm Regge}=\sum_t\delta_t A_t.
-]</p>
-<p>Jos (\delta_t) ei skaalaa (\ell):n mukana ja (A_t\sim\ell^2), niin (S_{\rm Regge}) skaalautuu kuten (\ell^2), ei (\ell^4) (kuten 4D-tilavuus). Tämä on ongelma: 4D:ssä toiminnon pitäisi skaalautua tilavuuden mukana, ja (S_{\rm EH}\sim\int R\sqrt{-g}\,d^4x\sim\ell^4) jos (R) on kiinteä.</p>
-<p><strong>Ratkaisu:</strong> 4D Regge-laskussa käytetään <strong>skaalattua</strong> toimintoa (S\sim\sum\delta_t A_t/\ell^2) tai vastaavaa, jotta jatkuvuusraja toimii. Tämä on tunnettu "Regge-laskun skaalausongelma". Se ei ole fysikaalinen ongelma vaan diskreetioiden valinta.</p>
+\]</p>
+<p>Jos \(\delta_t\) ei skaalaa \(\ell\):n mukana ja \(A_t\sim\ell^2\), niin \(S_{\rm Regge}\) skaalautuu kuten \(\ell^2\), ei \(\ell^4\) (kuten 4D-tilavuus). Tämä on ongelma: 4D:ssä toiminnon pitäisi skaalautua tilavuuden mukana, ja \(S_{\rm EH}\sim\int R\sqrt{-g}\,d^4x\sim\ell^4\) jos \(R\) on kiinteä.</p>
+<p><strong>Ratkaisu:</strong> 4D Regge-laskussa käytetään <strong>skaalattua</strong> toimintoa \(S\sim\sum\delta_t A_t/\ell^2\) tai vastaavaa, jotta jatkuvuusraja toimii. Tämä on tunnettu "Regge-laskun skaalausongelma". Se ei ole fysikaalinen ongelma vaan diskreetioiden valinta.</p>
 <h2 id="6-vastaus-q7b16een">6. Vastaus Q7b16:een</h2>
-<p><strong>Kysymys:</strong> "Miten (\delta(k))-jakauma käyttäytyy kontinuontirajassa?"</p>
+<p><strong>Kysymys:</strong> "Miten \(\delta(k)\)-jakauma käyttäytyy kontinuontirajassa?"</p>
 <p><strong>Vastaus:</strong></p>
 <ol>
 <li>
-<p><strong>Säännöllisille 4-simplikaatioille (\delta(k)) ei suppene nollaan.</strong> Dihedral-kulma (\arccos(1/4)) on skaalariippumaton, ja (\delta=2\pi-k\theta) on kiinteä luku kullekin (k):lle. Ei ole rajaa, jossa (\delta\to0).</p>
+<p><strong>Säännöllisille 4-simplikaatioille \(\delta(k)\) ei suppene nollaan.</strong> Dihedral-kulma \(\arccos(1/4)\) on skaalariippumaton, ja \(\delta=2\pi-k\theta\) on kiinteä luku kullekin \(k\):lle. Ei ole rajaa, jossa \(\delta\to0\).</p>
 </li>
 <li>
-<p><strong>Epäsäännölliset 4-simplikaatiot voivat periaatteessa antaa (\delta\to0)</strong> (jos niiden dihedral-kulmat summautuvat (2\pi):hen), mutta 4D:ssä tällaisten konfiguraatioiden olemassaolo ja tiheys on <strong>avoin ongelma</strong> (Brewin–Gentle 2001).</p>
+<p><strong>Epäsäännölliset 4-simplikaatiot voivat periaatteessa antaa \(\delta\to0\)</strong> (jos niiden dihedral-kulmat summautuvat \(2\pi\):hen), mutta 4D:ssä tällaisten konfiguraatioiden olemassaolo ja tiheys on <strong>avoin ongelma</strong> (Brewin–Gentle 2001).</p>
 </li>
 <li>
-<p><strong>(S_{\rm Regge}) ei skaalaa oikein</strong> ilman erityistä skaalausta: (\delta) skaalariippumaton ja (A\sim\ell^2) antavat (S\sim\ell^2), ei (\ell^4). Tämä on 4D Regge-laskun skaalausongelma.</p>
+<p><strong>\(S_{\rm Regge}\) ei skaalaa oikein</strong> ilman erityistä skaalausta: \(\delta\) skaalariippumaton ja \(A\sim\ell^2\) antavat \(S\sim\ell^2\), ei \(\ell^4\). Tämä on 4D Regge-laskun skaalausongelma.</p>
 </li>
 <li>
-<p><strong>Vertailu:</strong> 2D:ssä (\delta=0) tasaiselle verkolle; 3D:ssä (\delta\to0) epäsäännöllisille tetraedreille (Ponzano–Regge); 4D:ssä (\delta\to0):n olemassaolo on avoin.</p>
+<p><strong>Vertailu:</strong> 2D:ssä \(\delta=0\) tasaiselle verkolle; 3D:ssä \(\delta\to0\) epäsäännöllisille tetraedreille (Ponzano–Regge); 4D:ssä \(\delta\to0\):n olemassaolo on avoin.</p>
 </li>
 </ol>
-<p><strong>Johtopäätös:</strong> (\delta(k)):lla <strong>ei ole todistettua kontinuontirajaa 4D:ssä.</strong> Se on aito avoin ongelma, ei vain LQG:n vaan koko 4D Regge-laskun ongelma. Tämä koskee myös EPRL-mallia, koska EPRL:n semiclassical-rajassa (\delta_t) tulee Regge-geometriasta.</p>
+<p><strong>Johtopäätös:</strong> \(\delta(k)\):lla <strong>ei ole todistettua kontinuontirajaa 4D:ssä.</strong> Se on aito avoin ongelma, ei vain LQG:n vaan koko 4D Regge-laskun ongelma. Tämä koskee myös EPRL-mallia, koska EPRL:n semiclassical-rajassa \(\delta_t\) tulee Regge-geometriasta.</p>
 <h2 id="7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b20) Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden (\delta_t\to0)?</strong><br />
-Konkreettinen lasku: etsi 4-simplikaatio, jonka dihedral-kulmat summautuvat (2\pi):hen kaikilla 10 kolmiolla. Brewin–Gentle osoittivat, että tämä on vaikeaa — mutta onko olemassa rajoitettu perhe? Jos on, (\delta\to0) on mahdollinen.</p>
+<p><strong>(Q7b20) Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden \(\delta_t\to0\)?</strong><br />
+Konkreettinen lasku: etsi 4-simplikaatio, jonka dihedral-kulmat summautuvat \(2\pi\):hen kaikilla 10 kolmiolla. Brewin–Gentle osoittivat, että tämä on vaikeaa — mutta onko olemassa rajoitettu perhe? Jos on, \(\delta\to0\) on mahdollinen.</p>
 <p><strong>(Q7b21) Miten EPRL:n asymptotiikka käsittelee tämän?</strong><br />
-EPRL:n asymptotiikka antaa (S=\gamma\sum j_f\delta_f). Jos (\delta_f) ei skaalaa, niin (S) skaalautuu kuten (j_f), ei (j_f^2) (kuten pinta-ala). Onko EPRL:ssä olemassa skaalaus, joka korjaa tämän? Kirjallisuudessa tämä on "EPRL scaling problem".</p>
-<p><strong>(Q7b22) Onko 4D:ssä olemassa erityinen raja, jossa (\delta\to0)?</strong><br />
+EPRL:n asymptotiikka antaa \(S=\gamma\sum j_f\delta_f\). Jos \(\delta_f\) ei skaalaa, niin \(S\) skaalautuu kuten \(j_f\), ei \(j_f^2\) (kuten pinta-ala). Onko EPRL:ssä olemassa skaalaus, joka korjaa tämän? Kirjallisuudessa tämä on "EPRL scaling problem".</p>
+<p><strong>(Q7b22) Onko 4D:ssä olemassa erityinen raja, jossa \(\delta\to0\)?</strong><br />
 Kandidaatteja:
-- (\gamma\to0) (Immirzi-parametri): EPRL:n asymptotiikka muuttuu, mutta (\delta_t) on geometrinen eikä riipu (\gamma):sta.
-- Suuri (j) ja samanaikaisesti pieni (\delta): (\delta\sim1/j) — onko tämä mahdollista?
-- Tietty triangulaatio (esim. hypersimplex): onko olemassa erityinen 4D-triangulaatio, jossa (\delta\to0)?</p>
+- \(\gamma\to0\) (Immirzi-parametri): EPRL:n asymptotiikka muuttuu, mutta \(\delta_t\) on geometrinen eikä riipu \(\gamma\):sta.
+- Suuri \(j\) ja samanaikaisesti pieni \(\delta\): \(\delta\sim1/j\) — onko tämä mahdollista?
+- Tietty triangulaatio (esim. hypersimplex): onko olemassa erityinen 4D-triangulaatio, jossa \(\delta\to0\)?</p>
 <p><strong>(Q7b23) Miten tämä liittyy Penrosen ohjelmaan?</strong><br />
-Jos (\delta_t) ei skaalaa 4D:ssä, miten "geometria syntyy holonomiasta" voidaan ymmärtää? Onko (\delta_t) välttämättä skaalariippumaton, vai onko olemassa eri raja, jossa se skaalautuu?</p>
+Jos \(\delta_t\) ei skaalaa 4D:ssä, miten "geometria syntyy holonomiasta" voidaan ymmärtää? Onko \(\delta_t\) välttämättä skaalariippumaton, vai onko olemassa eri raja, jossa se skaalautuu?</p>
 <h2 id="8-seuraava-askel">8. Seuraava askel</h2>
 <p>Kaksi luontevaa jatkoa:</p>
-<p><strong>(A) Q7b20: etsi epäsäännöllinen 4-simplikaatio, jolla (\delta_t=0).</strong><br />
-Konkreettinen lasku: parametrisoi 4-simplikaatio särmäpituuksilla (10 kpl), laske dihedral-kulmat, ja etsi ratkaisu (\sum\theta=2\pi) kaikille 10 kolmiolle. Tämä on numeerisesti ratkaistavissa (Colabissa) ja antaisi vastauksen siihen, onko (\delta\to0) mahdollinen.</p>
+<p><strong>(A) Q7b20: etsi epäsäännöllinen 4-simplikaatio, jolla \(\delta_t=0\).</strong><br />
+Konkreettinen lasku: parametrisoi 4-simplikaatio särmäpituuksilla (10 kpl), laske dihedral-kulmat, ja etsi ratkaisu \(\sum\theta=2\pi\) kaikille 10 kolmiolle. Tämä on numeerisesti ratkaistavissa (Colabissa) ja antaisi vastauksen siihen, onko \(\delta\to0\) mahdollinen.</p>
 <p><strong>(B) Q7b21: EPRL:n skaalausongelma.</strong><br />
-Kirjallisuudessa tämä on tunnettu; voisimme katsoa, miten EPRL:n asymptotiikka käsittelee (\delta):n skaalausta ja onko olemassa korjaus (esim. (j)-riippuva prefaktori).</p>
+Kirjallisuudessa tämä on tunnettu; voisimme katsoa, miten EPRL:n asymptotiikka käsittelee \(\delta\):n skaalausta ja onko olemassa korjaus (esim. \(j\)-riippuva prefaktori).</p>
 <p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisesti laskettavissa ja se antaa suoran vastauksen Q7b20:een. Se on myös ensimmäinen kerta tässä ketjussa, kun voisimme käyttää numeerista ratkaisua — ja se sopisi hyvin siihen, mitä alussa sanoit Colab-simulaatioista.</p>
 <p>Kumpi — (A) epäsäännöllinen 4-simplikaatio vai (B) EPRL:n skaalausongelma?</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (10.8 kt)</summary><div class="thinking-body">用户希望我继续讨论 Q7b16——δ(k) 分布的连续极限。让我仔细想想这个问题。

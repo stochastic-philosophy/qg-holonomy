@@ -226,21 +226,21 @@ else:
     print(&quot;  (none)&quot;)
 </code></pre>
 <h2 id="mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</h2>
-<p><strong>1. Säilyykö (t=(A,B,O)) aina?</strong><br />
-Sen dihedral-kulmat riippuvat vain (\varphi_j):stä (normaalin 2-tason kulmista), ei lainkaan ((a_j,b_j)):stä. Jos (t) katoaa jossain trialissa, koodissa on bugi. Jos se säilyy kaikissa, se on <strong>rakenteellinen</strong>.</p>
+<p><strong>1. Säilyykö \(t=(A,B,O)\) aina?</strong><br />
+Sen dihedral-kulmat riippuvat vain \(\varphi_j\):stä (normaalin 2-tason kulmista), ei lainkaan \((a_j,b_j)\):stä. Jos \(t\) katoaa jossain trialissa, koodissa on bugi. Jos se säilyy kaikissa, se on <strong>rakenteellinen</strong>.</p>
 <p><strong>2. Muut 7 flat-kolmiota:</strong>
-- Jos (\delta) pysyy (&lt;10^{-6}):ssa kaikissa perturbaatioissa → <strong>rakenteellinen/symmetrinen</strong> (esim. johtuu (A\leftrightarrow B) -symmetriasta)
-- Jos (\delta) kasvaa heti ensimmäisestä perturbaatiosta → <strong>sattumanvarainen</strong> (oli flat vain valinnalla (j^3))
-- Jos (\delta) pysyy (&lt;10^{-3}):ssa mutta kasvaa lineaarisesti perturbaation mukana → <strong>flat monistolla</strong> (1-ulotteinen ratkaisuperhe)</p>
-<p><strong>3. Potenssilakien (j^p) vertailu:</strong>
-- Jos flat-kolmiot säilyvät usealla (p):llä → riippumattomia (j^3)-valinnasta
-- Jos vain (p=3):lla → valinta (j^3) on erityinen</p>
+- Jos \(\delta\) pysyy \(&lt;10^{-6}\):ssa kaikissa perturbaatioissa → <strong>rakenteellinen/symmetrinen</strong> (esim. johtuu \(A\leftrightarrow B\) -symmetriasta)
+- Jos \(\delta\) kasvaa heti ensimmäisestä perturbaatiosta → <strong>sattumanvarainen</strong> (oli flat vain valinnalla \(j^3\))
+- Jos \(\delta\) pysyy \(&lt;10^{-3}\):ssa mutta kasvaa lineaarisesti perturbaation mukana → <strong>flat monistolla</strong> (1-ulotteinen ratkaisuperhe)</p>
+<p><strong>3. Potenssilakien \(j^p\) vertailu:</strong>
+- Jos flat-kolmiot säilyvät usealla \(p\):llä → riippumattomia \(j^3\)-valinnasta
+- Jos vain \(p=3\):lla → valinta \(j^3\) on erityinen</p>
 <p><strong>4. Uudet flat-kolmiot:</strong>
 - Jos niitä ilmestyy → flat-konfiguraatiot ovat tiheässä
 - Jos ei → flat-konfiguraatiot ovat eristettyjä pisteitä</p>
-<p><strong>5. Huomaa erityisesti (P_1) ja (P_5):</strong><br />
-Ne olivat epäsymmetrisiä jo base-ajossa. Jos niiden perturbaatiot tuhoavat eniten flat-kolmiota, se vahvistaa että (P_1)/(P_5):n erityisasema on geometrinen eikä kombinatorinen.</p>
-<p>Aja koodi ja palaa tulosten kanssa — sitten voidaan lukea, mitkä 8 flat-kolmiosta ovat aidosti rakenteellisia ja mitkä (j^3)-valinnan sattumaa.</p></div>
+<p><strong>5. Huomaa erityisesti \(P_1\) ja \(P_5\):</strong><br />
+Ne olivat epäsymmetrisiä jo base-ajossa. Jos niiden perturbaatiot tuhoavat eniten flat-kolmiota, se vahvistaa että \(P_1\)/\(P_5\):n erityisasema on geometrinen eikä kombinatorinen.</p>
+<p>Aja koodi ja palaa tulosten kanssa — sitten voidaan lukea, mitkä 8 flat-kolmiosta ovat aidosti rakenteellisia ja mitkä \(j^3\)-valinnan sattumaa.</p></div>
 <details class="thinking"><summary>Deepseek-ajattelu (46.9 kt)</summary><div class="thinking-body">The user wants me to write a code that tests different (a_j, b_j) choices to see if the 8 flat triangles persist. This is a sensitivity test.
 
 Let me think about this. The current choice is a_j = b_j = j³. We want to perturb one at a time and see what happens to the flat triangles.

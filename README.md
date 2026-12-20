@@ -6,34 +6,40 @@ Tämä repositorio kokoaa yhteen iteratiivisen, tekoälyavusteisen (DeepSeek + G
 
 ## Pikalinkit (GitHub Pages)
 
-* **Tutkimusarkisto (ihmiselle):** [https://stochastic-philosophy.github.io/qg-holonomy/](https://stochastic-philosophy.github.io/qg-holonomy/)
-* **Tilannekuva uudelle AI-keskustelulle:** [`CURRENT_STATE.md`](https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md)
-* **Koneluettava hakemisto (LLM):** [`llms.txt`](https://stochastic-philosophy.github.io/qg-holonomy/llms.txt) | [`index.json`](https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json)
+- **Tutkimusarkisto (ihmiselle):** [https://stochastic-philosophy.github.io/qg-holonomy/](https://stochastic-philosophy.github.io/qg-holonomy/)
+- **Päätöspuu ja avoimet paluupisteet:** [`tree.html`](https://stochastic-philosophy.github.io/qg-holonomy/tree.html) | [`DECISION_TREE.md`](https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md)
+- **Tilannekuva uudelle AI-keskustelulle:** [`CURRENT_STATE.md`](https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md)
+- **Koneluettava hakemisto (LLM):** [`llms.txt`](https://stochastic-philosophy.github.io/qg-holonomy/llms.txt) | [`index.json`](https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json)
 
-## Tutkimuksen kaari ja verifioidut löydökset (001–043)
+## Tutkimuksen kaari ja verifioidut löydökset (001–058)
 
 1. **Osa I–II (`001–019`) — Kubiteista gauge-teorioihin:** Massattomien hiukkasten invariantista massasta ja 3–4 kubitin holonomia-toymalleista siirryttiin paikalliseen gauge-rakenteeseen ($\mathbb{Z}_2$ → 2+1D $ISO(2,1)$-Chern–Simons), jossa holonomia $U_v = R(\delta_v)$ ja $S_{\rm CS} = S_{\rm Regge}$ toimivat eksaktisti.
 2. **Osa III (`020–028`) — Dimensiohierarkia ja 3+1D:** EPRL-asymptotiikassa ja 4D Regge -laskussa $\delta_t$ on kinemaattinen operaattori mutta ei fysikaalinen observaabeli (Hamiltonin constraint). Rakennettiin ensimmäinen eksakti 4D flat-kolmio $(4,0)$-kirjalla.
 3. **Osa IV–V (`029–043`) — Suljettu 14 simplikaation kompleksi ja Colab-verifiointi:**
-   * Suljettu 4-kompleksi ($V=8, E=25, F=40, T=35, S=14, \chi=2$) $(2,3)$-sekakirjan ja 9 korjaussimplikaation avulla.
-   * **Colab-ajo 1:** $S_{\rm Regge} = 3214.83$ ja **8/40 eksaktisti flat-kolmiota** (kumosi aiemman käsinlaskun 3/40).
-   * **Colab-ajo 2:** Kaikki 8 flat-kolmiota säilyivät **88/88** ajossa $(a_j, b_j)$-koordinaattimuutoksissa → flatness on täysin riippumaton $(a_j, b_j)$:stä.
-   * **Colab-ajo 3:** $\varphi$-perturbaatioissa (72 ajoa) 6/8 flat-kolmiota säilyi **100 %** (topologinen suojaus) ja 2/8 säilyi **97.2 %**; suurissa muutoksissa ($\varphi_1 - 0.5$, $\varphi_3 + 0.5$) syntyi **2 uutta flat-kolmiota** (kokonaismäärä 8 → 10).
+   - Suljettu 4-kompleksi ($V=8, E=25, F=40, T=35, S=14, \chi=2$) $(2,3)$-sekakirjan ja 9 korjaussimplikaation avulla.
+   - **Colab-ajot 1–3:** Peruskonfiguraatiolla $S_{\rm Regge} = 3214.83$ ja **8/40 eksaktisti flat-kolmiota** (kumosi aiemman käsinlaskun 3/40). Flatness osoittautui täysin riippumattomaksi $(a_j, b_j)$-koordinaateista (88/88 ajoa) ja pääosin topologisesti suojatuksi $\varphi$-perturbaatioissa (72 ajoa).
+4. **Osa VI (`044–058`) — $S^4$-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuus:**
+   - **2D-flatness-maisema (`046–047`):** Löydettiin kaksi universaalia 1D-rajaa ($-0.44919$, $+0.50174$) ja kolme flatnessin hierarkiatasoa $(\varphi_1, \varphi_3)$-avaruudessa.
+   - **Eksakti $S^4$-topologiaverifiointi (`048`):** Betti-luvut $[1,0,0,0,1]$, $\partial\circ\partial=0$, kaikki 8 kärkilinkkiä $S^3$ ja 40 kolmiolinkkiä $S^1$ $\implies$ **kompleksi on eksaktisti $S^4$**.
+   - **Kanoninen kiinteän $V_4$:n optimointi (`049–056`):** $\Lambda=0$ ja rajoittamaton $S_\Lambda$ johtivat degeneraatioihin; kiinteän 4-tilavuuden formulaatiossa 15D-yksikköympyrärajoitteen ($x_3^2+x_4^2=1$) purku 20D:hen pudotti $S$:n $-51\%$ ($676.78 \to 332.86$) ja paljasti emergentti $Z_2 \times Z_2$-symmetrian.
+   - **21D-läpimurto (`057–058`):** OAB-ankkuroinnin ($\ell=1$) vapauttaminen palautti **täydellisen 4D-itsesimilaarisuuden** viiden numeron tarkkuudella ($\alpha = 0.5000$, $\beta = 0.2500$, $\Lambda_{\rm eff}\sqrt{V_4} = 13.2054$). 30× multi-start ja 21D Lagrangen Hessian (20 pos / 0 neg, index 0) vahvistivat ainutlaatuisen globaalin minimin ($S = 220.5925$, $\ell = 2.7729$, `max/min`-särmäsuhde $1.71$, pysyvä `flat = 8` eli kaikki 6/6 AB-kolmiota).
 
 ## Repositorion rakenne
 
 ```text
 ├── docs/                  # GitHub Pages -julkaisu (generoituu automaattisesti Colabista)
-│   ├── index.html         # Etusivu ja viisiosainen sisällysluettelo
+│   ├── index.html         # Etusivu ja kuusiosainen sisällysluettelo
+│   ├── tree.html          # Klikattava Mermaid-päätöspuu ja avoimet paluupisteet
 │   ├── llms.txt           # Tekoälyn sisääntuloportti
 │   ├── entries/           # Staattiset HTML-sivut (MathJax + highlight.js)
-│   └── memory/            # CURRENT_STATE.md, index.json ja siivotut clean/*.md -tiedostot
-└── notebooks/             # Google Colab -työkirjat (.ipynb) numeerisiin verifiointeihin
+│   └── memory/            # CURRENT_STATE.md, DECISION_TREE.md, index.json ja clean/*.md
+└── notebooks/             # Google Colab -työkirjat (ds_qg_001 – ds_qg_016)
 ```
 
 ## Menetelmä
 
-Jokaisessa vaiheessa erotetaan eksplisiittisesti (1) standardi tunnettu fysiikka, (2) tässä ketjussa johdettu tai numeerisesti verifioitu tulos sekä (3) avoimet kysymykset. Virheelliset käsinlaskut säilytetään arkistossa läpinäkyvyyden vuoksi ja merkitään kumotuiksi myöhempien Colab-ajojen perusteella.
+Jokaisessa vaiheessa erotetaan eksplisiittisesti (1) standardi tunnettu fysiikka, (2) tässä ketjussa johdettu tai numeerisesti verifioitu tulos sekä (3) avoimet kysymykset. Virheelliset käsinlaskut ja parametrisointiartefaktit säilytetään arkistossa läpinäkyvyyden vuoksi ja merkitään kumotuiksi tai korjatuiksi myöhempien Colab-ajojen perusteella.
 
 ## Lisenssi
+
 Koodi ja Colab-työkirjat on lisensoitu MIT-lisenssillä; tutkimusmuistiinpanot ja tekstit on lisensoitu CC BY 4.0 -lisenssillä.

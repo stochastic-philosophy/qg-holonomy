@@ -1,39 +1,24 @@
-# 046-koodi — Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1]
+# 046-koodi — Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_004_(A)_two_perturbations_+_(B)_phi_1-scan.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_046_s4_topology_verification.ipynb
 
 ## Prompt
-Edetään A ja B avulla. Kirjoitatko Colab koodin, joka ajaa joko A tai B tai sekä A ja B ja jonka tulosteen konsoilissa voin sitten näyttää sinulle analyysiäsi varten?
+Kirjoita (C) topologiaverifiointi -koodi.
 
 ## Content
-# Colab-koodi: (A) kaksi perturbaatiota + (B) φ₁-skannaus
+# Colab-koodi: (C) topologiaverifiointi
 
-Alla oleva koodi on tarkoitettu **yhdeksi solusta** Colabissa. Se:
-
-1. Rekonstruoi 14-simplikaation 4-kompleksin ja 40 kolmiota `CURRENT_STATE.md`:n mukaan
-2. Verifioi, että baseline-tilassa löytyy täsmälleen **8 flat-kolmiota** (sama lista kuin `CURRENT_STATE`:ssa)
-3. **(A)** Ajaa perturbaatiot `φ₁ − 0.5` ja `φ₃ + 0.5`, tulostaa **uudet ja kadonneet** flat-kolmiot sekä δ-arvot epäilyttäville kolmioille
-4. **(B)** Skannaa `φ₁ ∈ [−1, +1]` 401 pisteellä, luokittelee jokaisen kolmion (aina flat / flat intervalleilla / koskettaa flatnessia / ei koskaan) ja **tarkentaa kriittiset pisteet** `scipy.optimize.minimize_scalar`:lla
-
-Voit kopioida konsolitulosteen sellaisenaan takaisin — analysoin sen.
+Alla oleva koodi on **yksi solu**. Se suorittaa kahdeksan itsenäistä tarkistusta ja tulostaa lopuksi yhteenvedon. Kaikki laskenta on eksaktia (ei numeerisia approksimaatioita homologiassa — matriisit ovat pieniä ja kokonaislukukertoimisia).
 
 ```python
 # =============================================================
-# (A) Two targeted perturbations + (B) phi_1 scan  [-1, +1]
-# 14-simplex 4-complex from CURRENT_STATE.md (001-043)
+# (C) TOPOLOGY VERIFICATION — 14-simplex 4-complex
 # =============================================================
 import numpy as np
 from itertools import combinations
-from scipy.optimize import minimize_scalar
+from collections import defaultdict
 
-RUN_A = True
-RUN_B = True
-
-# ---------- geometry / combinatorics ----------
-a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])         # j^3
-b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])         # j^3
-phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
-
+# ---------- combinatorics ----------
 simplices = [
     ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
     ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
@@ -42,212 +27,262 @@ simplices = [
     ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
     ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
+vertices = sorted(set(v for s in simplices for v in s))
 
-triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
-print(f"Triangles reconstructed: {len(triangles)} (expected 40)")
+# ---------- helpers ----------
+def build_faces(simplices, max_dim=4):
+    faces = {d: set() for d in range(max_dim + 1)}
+    for s in simplices:
+        for d in range(1, len(s) + 1):
+            for sub in combinations(s, d):
+                faces[d-1].add(tuple(sorted(sub)))
+    return faces
 
-KNOWN_FLATS = sorted([tuple(sorted(t)) for t in [
-    ('A','B','O'), ('A','B','P2'), ('A','B','P3'),
-    ('A','O','P5'), ('B','O','P5'), ('O','P1','P3'), ('O','P1','P5'), ('O','P4','P5'),
-]])
-SUSPICIOUS = [tuple(sorted(x)) for x in [('A','B','P3'), ('O','P1','P3')]]
+def boundary_matrix(faces, dim):
+    """Return (M, upper, lower): M[i,j] = coefficient of lower_i in ∂(upper_j)"""
+    upper = sorted(faces.get(dim, set()))
+    lower = sorted(faces.get(dim-1, set()))
+    if not upper or not lower: return None, [], []
+    idx_l = {f: i for i, f in enumerate(lower)}
+    M = np.zeros((len(lower), len(upper)))
+    for j, simplex in enumerate(upper):
+        for i in range(len(simplex)):
+            face = simplex[:i] + simplex[i+1:]
+            M[idx_l[face], j] = (-1)**i
+    return M, upper, lower
 
-def make_vertices(a, b, phi):
-    V = {'O': np.array([0.,0.,0.,0.]),
-         'A': np.array([1.,0.,0.,0.]),
-         'B': np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
+def boundary_rank(faces, dim, tol=1e-9):
+    if dim == 0: return 0
+    M, _, _ = boundary_matrix(faces, dim)
+    if M is None or M.size == 0: return 0
+    return int(np.linalg.matrix_rank(M, tol=tol))
 
-def dihedral_angle(v0, v1, v2, u1, u2):
-    e1 = v1 - v0
-    n1 = np.linalg.norm(e1)
-    if n1 < 1e-14: return None
-    b1 = e1 / n1
-    e2 = v2 - v0
-    e2p = e2 - np.dot(e2, b1) * b1
-    n2 = np.linalg.norm(e2p)
-    if n2 < 1e-14: return None
-    b2 = e2p / n2
-    def proj_orth(v):
-        w = v - v0
-        w -= np.dot(w, b1) * b1
-        w -= np.dot(w, b2) * b2
-        return w
-    pu1, pu2 = proj_orth(u1), proj_orth(u2)
-    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
-    if n1p < 1e-14 or n2p < 1e-14: return None
-    c = np.clip(np.dot(pu1, pu2) / (n1p * n2p), -1.0, 1.0)
-    return np.arccos(c)
+def betti(faces, max_dim, tol=1e-9):
+    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
+    b = []
+    for d in range(max_dim + 1):
+        n_d = len(faces.get(d, set()))
+        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
+    return b, ranks
 
-def delta_for_triangle(V, tri):
+def euler(faces):
+    return sum(((-1)**d) * len(f) for d, f in faces.items())
+
+# =============================================================
+# MAIN
+# =============================================================
+faces = build_faces(simplices, 4)
+print("=" * 78)
+print("(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex")
+print("=" * 78)
+
+# [1] f-vector & Euler
+print("\n[1] f-vector and Euler characteristic")
+for d in range(5):
+    print(f"    f_{d} = {len(faces.get(d, set()))}")
+chi = euler(faces)
+print(f"    χ = {chi}   (S^4: 2)   {'✓' if chi == 2 else '✗'}")
+
+# [2] Chain complex condition ∂∘∂ = 0
+print("\n[2] Chain complex condition  (∂_k ∘ ∂_{k+1} = 0)")
+dd_ok = True
+for k in range(1, 4):
+    Mk, _, _ = boundary_matrix(faces, k)
+    Mk1, _, _ = boundary_matrix(faces, k+1)
+    if Mk is None or Mk1 is None: continue
+    prod = Mk @ Mk1
+    mx = float(np.max(np.abs(prod))) if prod.size else 0.0
+    ok = mx < 1e-9
+    dd_ok &= ok
+    print(f"    ∂_{k}∘∂_{k+1}: max|entry| = {mx:.2e}   {'✓' if ok else '✗'}")
+
+# [3] Pseudomanifold condition
+print("\n[3] Pseudomanifold condition (every tetrahedron in exactly 2 simplices)")
+tetra_count = defaultdict(int)
+for s in simplices:
+    for tet in combinations(s, 4):
+        tetra_count[tuple(sorted(tet))] += 1
+bad = {t: c for t, c in tetra_count.items() if c != 2}
+print(f"    Total tetrahedra: {len(tetra_count)}")
+print(f"    Not in exactly 2: {len(bad)}")
+for t, c in list(bad.items())[:5]:
+    print(f"      {t}: {c}")
+pseudo_ok = (len(bad) == 0)
+print(f"    → {'✓ closed pseudomanifold' if pseudo_ok else '✗ NOT closed'}")
+
+# [4] Homology of the 4-complex
+print("\n[4] Homology of the 4-complex")
+betti_full, ranks_full = betti(faces, 4)
+for d in range(1, 5):
+    print(f"    rank(∂_{d}) = {ranks_full[d]}")
+print(f"    Betti: b_0={betti_full[0]}, b_1={betti_full[1]}, "
+      f"b_2={betti_full[2]}, b_3={betti_full[3]}, b_4={betti_full[4]}")
+print(f"    S^4 expects: [1, 0, 0, 0, 1]")
+hom_ok = (betti_full == [1, 0, 0, 0, 1])
+print(f"    → {'✓ MATCHES S^4' if hom_ok else '✗ MISMATCH'}")
+pd_ok = (betti_full[0] == betti_full[4]) and (betti_full[1] == betti_full[3])
+print(f"    Poincaré duality: b_0=b_4? {betti_full[0]==betti_full[4]}, "
+      f"b_1=b_3? {betti_full[1]==betti_full[3]}   {'✓' if pd_ok else '✗'}")
+
+# [5] Connectedness
+print("\n[5] Connectedness")
+adj = defaultdict(set)
+for e in faces[1]:
+    u, v = e
+    adj[u].add(v); adj[v].add(u)
+visited = {vertices[0]}
+queue = [vertices[0]]
+while queue:
+    u = queue.pop()
+    for v in adj[u]:
+        if v not in visited:
+            visited.add(v); queue.append(v)
+conn_ok = (len(visited) == len(vertices))
+print(f"    Reachable: {len(visited)}/{len(vertices)}   "
+      f"→ {'✓ connected' if conn_ok else '✗ disconnected'}")
+
+# [6] Vertex links — should all be S^3
+print("\n[6] Vertex links — each should be S^3  (b=[1,0,0,1], χ=0)")
+all_links_S3 = True
+for v in vertices:
+    facets = set()
+    for s in simplices:
+        if v in s:
+            f = tuple(sorted(set(s) - {v}))
+            if f: facets.add(f)
+    link_faces = defaultdict(set)
+    for f in facets:
+        for d in range(1, len(f) + 1):
+            for sub in combinations(f, d):
+                link_faces[d-1].add(tuple(sorted(sub)))
+    link_faces = dict(link_faces)
+
+    if not link_faces:
+        print(f"    {v}: EMPTY link")
+        all_links_S3 = False
+        continue
+
+    max_d = max(link_faces.keys())
+    link_betti, link_ranks = betti(link_faces, max_d)
+    link_chi = euler(link_faces)
+    fv = [len(link_faces.get(d, set())) for d in range(max_d+1)]
+
+    b4 = list(link_betti) + [0] * max(0, 4 - len(link_betti))
+    is_S3 = (b4[:4] == [1, 0, 0, 1]) and (link_chi == 0)
+    if not is_S3:
+        all_links_S3 = False
+
+    print(f"    {v}: facets={len(facets):2d}, f-vec={fv}, "
+          f"Betti={b4[:4]}, χ={link_chi}   {'✓' if is_S3 else '✗'}")
+    # closed 3-manifold check: every triangle of link in exactly 2 link-tets
+    if max_d >= 3:
+        tri_cnt = defaultdict(int)
+        for s3 in link_faces.get(3, set()):
+            for tri in combinations(s3, 3):
+                tri_cnt[tuple(sorted(tri))] += 1
+        nc = [t for t, c in tri_cnt.items() if c != 2]
+        if nc:
+            print(f"        ⚠ link not closed: {len(nc)} triangles not in 2 tets")
+
+print(f"\n    → {'✓ ALL vertex links are S^3' if all_links_S3 else '✗ some links NOT S^3'}")
+
+# [7] Triangle links — should all be circles (S^1) for local flatness
+print("\n[7] Triangle links — each should be a circle (S^1)")
+all_circles = True
+worst = []
+for tri in sorted(faces[2]):
     tri_set = set(tri)
-    thetas = []
-    for sigma in simplices:
-        if tri_set.issubset(set(sigma)):
-            extras = [v for v in sigma if v not in tri_set]
-            v0, v1, v2 = [V[v] for v in tri]
-            u1, u2 = [V[v] for v in extras]
-            th = dihedral_angle(v0, v1, v2, u1, u2)
-            if th is not None: thetas.append(th)
-    return None if not thetas else 2*np.pi - sum(thetas)
+    link_vertices = set()
+    link_edges = set()
+    for s in simplices:
+        if tri_set.issubset(set(s)):
+            extras = sorted(set(s) - tri_set)
+            for e in extras:
+                link_vertices.add(e)
+            if len(extras) == 2:
+                link_edges.add(tuple(sorted(extras)))
 
-def all_deltas(a, b, phi):
-    V = make_vertices(a, b, phi)
-    return {tri: delta_for_triangle(V, tri) for tri in triangles}
+    if not link_vertices:
+        continue
 
-FLAT_THR = 1e-6
+    degree = defaultdict(int)
+    for e in link_edges:
+        degree[e[0]] += 1
+        degree[e[1]] += 1
 
-# =============================================================
-# BASELINE
-# =============================================================
-print("\n" + "="*72)
-print("BASELINE  (default parameters)")
-print("="*72)
-d0 = all_deltas(a_base, b_base, phi_base)
-flats0 = sorted([t for t, v in d0.items() if v is not None and abs(v) < FLAT_THR])
-print(f"Flat triangles found: {len(flats0)} (expected 8)")
-for t in flats0: print(f"  {t}  δ = {d0[t]:.3e}")
-print(f"Match CURRENT_STATE 8-list: {set(flats0) == set(KNOWN_FLATS)}")
-if set(flats0) != set(KNOWN_FLATS):
-    print("  extra :", set(flats0) - set(KNOWN_FLATS))
-    print("  missing:", set(KNOWN_FLATS) - set(flats0))
+    degrees_ok = all(degree.get(v, 0) == 2 for v in link_vertices)
 
-# =============================================================
-# (A)  PERTURBATIONS  phi1 - 0.5   and   phi3 + 0.5
-# =============================================================
-if RUN_A:
-    print("\n" + "="*72)
-    print("(A)  PERTURBATIONS")
-    print("="*72)
-    cases = [("phi1 - 0.5", phi_base.copy(), 0, -0.5),
-             ("phi3 + 0.5", phi_base.copy(), 2, +0.5)]
-    for name, phi, idx, delta_val in cases:
-        phi[idx] += delta_val
-        d = all_deltas(a_base, b_base, phi)
-        flats = sorted([t for t, v in d.items() if v is not None and abs(v) < FLAT_THR])
-        new   = set(flats) - set(flats0)
-        lost  = set(flats0) - set(flats)
-        print(f"\n--- {name} ---")
-        print(f"  total flats: {len(flats)}   new: {len(new)}   lost: {len(lost)}")
-        print("  NEW flats:")
-        for t in sorted(new): print(f"    + {t}   δ = {d[t]:.6e}")
-        print("  LOST flats:")
-        for t in sorted(lost): print(f"    - {t}   δ = {d[t]:.6e}")
-        print("  suspicious triangles:")
-        for t in SUSPICIOUS:
-            print(f"    {t}   δ = {d[t]:.6e}   flat? {abs(d[t])<FLAT_THR}")
+    # connectedness of the link graph
+    adj = defaultdict(set)
+    for e in link_edges:
+        adj[e[0]].add(e[1]); adj[e[1]].add(e[0])
+    if link_edges:
+        start = next(iter(link_vertices))
+        vis = {start}; q = [start]
+        while q:
+            u = q.pop()
+            for w in adj[u]:
+                if w not in vis:
+                    vis.add(w); q.append(w)
+        connected = (vis == link_vertices)
+    else:
+        connected = False
 
-# =============================================================
-# (B)  SCAN  phi_1 in [-1, +1]
-# =============================================================
-if RUN_B:
-    print("\n" + "="*72)
-    print("(B)  SCAN phi_1 in [-1, +1]   (N=401)")
-    print("="*72)
-    N = 401
-    phi1_grid = np.linspace(-1.0, 1.0, N)
-    delta_tbl = np.full((len(triangles), N), np.nan)
-    for k, p1 in enumerate(phi1_grid):
-        phi = phi_base.copy(); phi[0] = p1
-        V = make_vertices(a_base, b_base, phi)
-        for i, tri in enumerate(triangles):
-            dd = delta_for_triangle(V, tri)
-            if dd is not None: delta_tbl[i, k] = dd
-    print(f"NaNs (degenerate configs): {np.isnan(delta_tbl).sum()}")
+    is_circle = degrees_ok and connected
+    if not is_circle:
+        all_circles = False
+        worst.append((tri, dict(degree), connected))
 
-    print("\n--- per-triangle classification ---")
-    print(f"{'triangle':28s} {'min|δ|':>10s} {'@phi1*':>9s} {'flat_pts':>9s}  status")
-    print("-"*95)
-    for i, tri in enumerate(triangles):
-        vals = delta_tbl[i]; av = np.abs(vals)
-        if np.all(np.isnan(vals)): continue
-        j = int(np.nanargmin(av)); m = av[j]; pj = phi1_grid[j]
-        nf = int(np.sum(av < FLAT_THR))
-        if nf == N:                    status = "ALWAYS_FLAT"
-        elif nf == 0 and m < 1e-3:     status = f"TOUCHES_FLAT_AT_{pj:+.4f}"
-        elif nf == 0:                  continue
-        else:
-            mask = (av < FLAT_THR).astype(int)
-            dint = np.diff(mask)
-            starts = list(phi1_grid[:-1][dint == 1])
-            ends   = list(phi1_grid[:-1][dint == -1])
-            if mask[0] == 1: starts.insert(0, -1.0)
-            if mask[-1] == 1: ends.append(1.0)
-            status = "INTERVALS: " + ", ".join(f"[{a:+.4f},{b:+.4f}]" for a,b in zip(starts,ends))
-        print(f"{str(tri):28s} {m:10.3e} {pj:+9.4f} {nf:9d}  {status}")
+if all_circles:
+    print(f"    All {len(faces[2])} triangle links are circles ✓")
+else:
+    print(f"    ⚠ {len(worst)}/{len(faces[2])} triangle links NOT circles:")
+    for tri, deg, conn in worst[:10]:
+        print(f"      {tri}: degrees={deg}, connected={conn}")
 
-    # ---- refined minima for "touch" cases ----
-    print("\n--- refined local minima (|δ|_grid < 1e-2) ---")
-    print(f"{'triangle':28s} {'phi1*':>10s} {'|δ(phi1*)|':>12s}")
-    print("-"*55)
-    def abs_delta(p1, tri):
-        phi = phi_base.copy(); phi[0] = p1
-        V = make_vertices(a_base, b_base, phi)
-        dd = delta_for_triangle(V, tri)
-        return 1e10 if dd is None else abs(dd)
-    for i, tri in enumerate(triangles):
-        av = np.abs(delta_tbl[i])
-        if np.all(np.isnan(av)): continue
-        j = int(np.nanargmin(av))
-        if av[j] >= 1e-2: continue
-        lo = max(-1.0, phi1_grid[max(0, j-2)])
-        hi = min( 1.0, phi1_grid[min(N-1, j+2)])
-        res = minimize_scalar(lambda x: abs_delta(x, tri), bounds=(lo,hi),
-                              method='bounded', options={'xatol':1e-9})
-        print(f"{str(tri):28s} {res.x:+10.6f} {res.fun:12.4e}")
-
-    # ---- track the two suspicious triangles explicitly ----
-    print("\n--- explicit tracking of (A,B,P3) and (O,P1,P3) ---")
-    for tri in SUSPICIOUS:
-        i = triangles.index(tri)
-        av = np.abs(delta_tbl[i])
-        mask = (av < FLAT_THR).astype(int)
-        dint = np.diff(mask)
-        starts = list(phi1_grid[:-1][dint == 1])
-        ends   = list(phi1_grid[:-1][dint == -1])
-        if mask[0] == 1: starts.insert(0, -1.0)
-        if mask[-1] == 1: ends.append(1.0)
-        print(f"  {tri}: flat intervals = "
-              + (", ".join(f"[{a:+.4f},{b:+.4f}]" for a,b in zip(starts,ends))
-                 if starts else "NONE"))
-        # boundary deltas on either side of each transition
-        for a, b in zip(starts, ends):
-            print(f"    around {a:+.4f}: δ = {delta_tbl[i, max(0,np.searchsorted(phi1_grid,a)-1)]:+.3e} → "
-                  f"{delta_tbl[i, min(N-1,np.searchsorted(phi1_grid,a)+1)]:+.3e}")
-            print(f"    around {b:+.4f}: δ = {delta_tbl[i, max(0,np.searchsorted(phi1_grid,b)-1)]:+.3e} → "
-                  f"{delta_tbl[i, min(N-1,np.searchsorted(phi1_grid,b)+1)]:+.3e}")
-
-    # ---- collect *new* flat triangles that appear anywhere in the scan ----
-    print("\n--- triangles that become flat somewhere in [-1,+1] but are NOT in baseline 8 ---")
-    for i, tri in enumerate(triangles):
-        if tri in set(KNOWN_FLATS): continue
-        av = np.abs(delta_tbl[i])
-        nf = int(np.sum(av < FLAT_THR))
-        if nf > 0:
-            j = int(np.nanargmin(av))
-            print(f"  {tri}   flat_pts={nf}/{N}   min|δ|={av[j]:.3e} @ phi1={phi1_grid[j]:+.4f}")
-
-print("\n[DONE] copy the console output into the chat for analysis.")
+# [8] FINAL VERDICT
+print("\n" + "=" * 78)
+print("FINAL VERDICT")
+print("=" * 78)
+checks = {
+    'χ = 2 (Euler characteristic)': chi == 2,
+    '∂∘∂ = 0 (chain complex)': dd_ok,
+    'pseudomanifold (tet in 2 simplices)': pseudo_ok,
+    'homology = S^4  (b=[1,0,0,0,1])': hom_ok,
+    'Poincaré duality': pd_ok,
+    'connected': conn_ok,
+    'all vertex links are S^3': all_links_S3,
+    'all triangle links are circles': all_circles,
+}
+for name, ok in checks.items():
+    print(f"  [{'✓' if ok else '✗'}] {name}")
+all_ok = all(checks.values())
+print(f"\n  → Complex is {'S^4 ✓✓✓' if all_ok else 'NOT verified as S^4'}")
+print("=" * 78)
 ```
 
-## Mitä koodi tuottaa ja miksi se on olennainen
+## Mitä tarkistukset tekevät ja miksi
 
-**Osio A** vastaa suoraan `CURRENT_STATE`:n tehtävää (A): *"Tunnista 2 uutta flat-kolmiota kohdissa `phi1 - 0.5` ja `phi3 + 0.5`"*. Tulosteen `NEW flats` -lista kertoo täsmälleen, mitkä kaksi kolmiota aktivoituvat, ja `LOST flats` vahvistaa, että `(A,B,P3)` ja `(O,P1,P3)` todella pettävät.
+| # | Tarkistus | Merkitys |
+|---|---|---|
+| [1] | f-vector + χ | Perusrakenne: pitäisi palauttaa 8, 25, 40, 35, 14 ja χ=2 |
+| [2] | ∂∘∂ = 0 | Ketjukompleksin ehto — välttämätön, että homologia on määritelty (pitäisi olla automaattinen, mutta hyvä sanity check) |
+| [3] | Pseudomanifold | Jokainen tetraedri täsmälleen 2 simplikaatiossa → kompleksi on "suljettu" |
+| [4] | **Betti-luvut** | **Ratkaiseva testi**: S⁴:lle b₀=1, b₁=b₂=b₃=0, b₄=1 |
+| [5] | Yhtenäisyys | 1-skeleton yhtenäinen (seuraa b₀=1:stä, mutta eksplisiittinen tarkistus) |
+| [6] | **Kärkien linkit** | Jokaisen 8 kärjen linkki on S³ → kompleksi on lokaalisti 4-monisto |
+| [7] | Kolmioiden linkit | Jokaisen kolmion linkki on ympyrä → lokaali tasaisuus reunojen yli |
+| [8] | Yhteenveto | Kaikki ✓ → kompleksi on aidosti S⁴ (homologia + lokaali rakenne) |
 
-**Osio B** vastaa tehtävää (B): *"Skannaa φ₁ ∈ [−1, +1] tiheällä hilalla: missä täsmällisessä pisteessä `(A,B,P3)` ja `(O,P1,P3)` pettävät ja uudet flatit syntyvät"*. Kolme keskeistä tulostetta:
+## Mitä tulosten perusteella päätellään
 
-- `per-triangle classification` — jokaisen kolmion tila koko skannauksen yli (aina flat / tietyillä intervalleilla / koskettaa flatnessia yhdessä pisteessä / ei koskaan)
-- `refined local minima` — `scipy.optimize.minimize_scalar` löytää tarkat pisteet, joissa |δ| saavuttaa miniminsä (paljastaa, onko kyseessä eristetty piste vai käyrän päätepiste)
-- `explicit tracking` — `(A,B,P3)` ja `(O,P1,P3)` intervaltien rajat ja δ-arvot rajojen molemmin puolin
+- Jos **kaikki [1]–[7] menevät läpi** → kompleksi on triangulaatio S⁴:stä (homologia + lokaali S³-linkki + pseudomanifold). Tämä on metodologinen vihreä valo siirtyä (D):hen eli Regge-toiminnon stationaarisuuteen.
+- Jos **[4] antaa jotain muuta kuin [1,0,0,0,1]** → kompleksi on jokin muu 4-monisto (esim. CP² tai S²×S², joilla on eri Betti-luvut). Tämä olisi tärkeä negatiivinen tulos — se kertoisi, että 14-simplikaation kompleksi ei ole S⁴, ja Regge-analyysi pitäisi tehdä eri kontekstissa.
+- Jos **[6] antaa jonkin linkin, joka ei ole S³** → kompleksi ei ole 4-monisto lainkaan (vaan pseudomanifold, jolla on singulariteetteja). Tämä olisi vakava ongelma.
+- Jos **[7] antaa kolmiolinkin, joka ei ole ympyrä** → lokaali rakenne on rikki jossakin kolmiossa (edge-degeneraatio).
 
-**Viimeinen lohko** (`triangles that become flat somewhere but are NOT in baseline`) on suoraan se, mitä tarvitaan hypoteesin *"flatness-lokus on monisto"* testaamiseen: jos uusia flat-kolmioita ilmestyy tietyillä φ₁-arvoilla, ne ovat ehdokkaita moniston pisteeksi tai käyräksi.
+## Huomio rajoituksista
 
-## Kun olet ajanut
+Nämä tarkistukset varmistavat, että kompleksi on **homologia-S⁴** ja **lokaalisti 4-monisto**. Tämä on käytännössä riittävä ehto sille, että kyseessä on "S⁴:n triangulaatio" — mutta teknisesti Freedmanin lause (topologinen) ja PL-kategorian erot ovat hienovaraisia. Käytännössä pienellä 14-simplikaation kompleksilla ei ole muita vaihtoehtoja: jos homologia on S⁴:n ja lokaali rakenne on S³-linkki, kompleksi on S⁴.
 
-Kopioi koko konsolituloste takaisin. Analysoin sen perusteella:
-
-1. Vahvistuvatko kaksi uutta flat-kolmiota ja mitkä ne ovat
-2. Onko `(A,B,P3)`/`(O,P1,P3)` pettäminen **piste** vai **intervallin raja** (tämä ratkaisee, onko flatness-lokus 0-ulotteinen piste vai positiivisulotteinen monisto)
-3. Seuraava askel: joko **(C)** topologiaverifiointi (Betti-luvut, kärkien linkit) tai **(B')** φ₃-skannaus, jos (B) paljastaa että φ₃ on symmetrinen tapaus
+Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tuloksen ja kerron, voidaanko siirtyä (D):hen vai tarvitaanko ensin korjauksia kompleksiin.

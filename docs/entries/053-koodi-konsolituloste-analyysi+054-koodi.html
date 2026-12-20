@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>053-koodi-konsolituloste-analyysi+054-koodi — Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D</title>
+  <title>053-koodi-konsolituloste-analyysi+054-koodi — Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="shortcut icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/style.css">
@@ -17,110 +17,151 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="052-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="053-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">053-koodi-konsolituloste-analyysi+054-koodi</span> Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D <span class="badge">theory,code</span></h1>
-<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">GitHub</a></span></div>
+  <main><h1><span class="entry-id">053-koodi-konsolituloste-analyysi+054-koodi</span> Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti <span class="badge">theory,code</span></h1>
+<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>qg_053_20d_minimum_verification.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_053_20d_minimum_verification.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_053_20d_minimum_verification.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>qg_054_v4_scaling_test.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_054_v4_scaling_test.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_054_v4_scaling_test.ipynb" target="_blank">GitHub</a></span></div>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="053-koodi-konsolituloste.html">📎 053-koodi-konsolituloste.md</a>
 Liitteenä konsolituloste.</p></div>
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
-<li><a href="#1-paaloydos-kumpikaan-piste-ei-ole-aito-minimi">1. Päälöydös: kumpikaan piste ei ole aito minimi</a></li>
-<li><a href="#2-mahdollinen-tekninen-selitys-h_v-puuttuu">2. Mahdollinen tekninen selitys: λH_V puuttuu</a></li>
-<li><a href="#3-z2-symmetria-vahvistettu-ja-se-on-ainoa">3. Z₂-symmetria vahvistettu — ja se on ainoa</a></li>
-<li><a href="#4-kriittinen-havainto-15d-parametrisaatio-on-rajoittunut">4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut</a></li>
-<li><a href="#5-mita-seuraavaksi">5. Mitä seuraavaksi</a></li>
-<li><a href="#mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</a></li>
-<li><a href="#mita-tama-tarkoittaa-tutkimusohjelmalle">Mitä tämä tarkoittaa tutkimusohjelmalle</a></li>
+<li><a href="#1-20d-minimi-on-aito-kriittinen-piste">1. 20D-minimi on aito kriittinen piste</a></li>
+<li><a href="#2-piilotettu-symmetria-z2-z2">2. Piilotettu symmetria: Z₂ × Z₂</a></li>
+<li><a href="#3-flat-rakenne-on-pysyva-ja-rakenteellinen">3. Flat-rakenne on pysyvä ja rakenteellinen</a></li>
+<li><a href="#4-_eff-vs-_round">4. Λ_eff vs. Λ_round</a></li>
+<li><a href="#5-mita-tama-tarkoittaa-tutkimusohjelmalle">5. Mitä tämä tarkoittaa tutkimusohjelmalle</a></li>
+<li><a href="#seuraava-askel-k-v4-skaalaustesti">Seuraava askel: (K) V₄-skaalaustesti</a></li>
+<li><a href="#mita-tuloksista-katsoa">Mitä tuloksista katsoa</a></li>
 </ul>
 </div>
 </nav>
-<div class="content-card"><h1 id="konsolitulosteen-analyysi-molemmat-minimit-ovat-satuloita">Konsolitulosteen analyysi — molemmat "minimit" ovat satuloita</h1>
-<p>Tämä on käännekohta. Käyn läpi löydökset ja kerron, mitä ne tarkoittavat ja mitä seuraavaksi pitää tehdä.</p>
-<h2 id="1-paaloydos-kumpikaan-piste-ei-ole-aito-minimi">1. Päälöydös: kumpikaan piste ei ole aito minimi</h2>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-20d-minimi-on-aito-symmetria-paljastui-taydelliseksi">Konsolitulosteen analyysi — 20D-minimi on aito, symmetria paljastui täydelliseksi</h1>
+<p>Tämä on tutkimusohjelman kannalta ratkaiseva tulos. Käyn läpi löydökset ja ehdotan seuraavaa askelta.</p>
+<h2 id="1-20d-minimi-on-aito-kriittinen-piste">1. 20D-minimi on aito kriittinen piste</h2>
 <table>
 <thead>
 <tr>
-<th>Konfiguraatio</th>
-<th>S</th>
-<th><strong>Index</strong></th>
-<th>Negatiivisia eigenarvoja</th>
+<th>Mittari</th>
+<th>Arvo</th>
+<th>Tulkinta</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GLOBAL_MIN</td>
-<td>676.78</td>
-<td><strong>4</strong></td>
-<td>4 (mm. −94, −51, −49, −1.66)</td>
+<td>KKT <code>‖∇S − λ∇V‖</code></td>
+<td><strong>9.5e-6</strong></td>
+<td>Erittäin pieni → aito kriittinen piste</td>
 </tr>
 <tr>
-<td>FLAT_RICH</td>
-<td>761.12</td>
-<td><strong>6</strong></td>
-<td>6 (mm. −95.8, −30.4, −3.3)</td>
+<td>Tangentti-Hessian</td>
+<td>19 pos / 0 neg</td>
+<td>Positiivisesti definiitti</td>
+</tr>
+<tr>
+<td>Pienin eigenarvo</td>
+<td><strong>5.34e-15</strong></td>
+<td>Numeerisesti nolla = SO(2)-gauge-moodi</td>
+</tr>
+<tr>
+<td><code>λ = 2Λ_eff</code></td>
+<td>12.3748</td>
+<td>→ <strong>Λ_eff = 6.19</strong></td>
 </tr>
 </tbody>
 </table>
-<p>Molemmat ovat <strong>korkeamman kertaluvun satuloita</strong> rajoitetussa ongelmassa. Tämä tarkoittaa:</p>
-<ul>
-<li><strong>SLSQP löysi KKT-pisteitä, ei minimejä</strong> — optimointi pysähtyi pisteeseen, joka on vakaa "joissakin suunnissa" mutta epävakaa useissa</li>
-<li><strong>Kumpikaan ei ole paikallinen minimi</strong> edes 14D tangenttiavaruudessa</li>
-<li><strong>Multi-startin "dominoiva allas" (8/15) ei ole allas</strong> vaan satulan vetovoima-alue, johon SLSQP konvergoi</li>
-</ul>
-<p>Tämä ei ole bugi — se on tunnettu piirre SLSQP:ssa: se ratkaisee KKT-ehdot eikä takaa, että tulos on minimi.</p>
-<h2 id="2-mahdollinen-tekninen-selitys-h_v-puuttuu">2. Mahdollinen tekninen selitys: λH_V puuttuu</h2>
-<p>Käytin projisoitua Hessiania <code>P H_S P</code>, mutta <strong>oikea Lagrangen Hessian</strong> on</p>
-<p>$$H_L = H_S - \lambda H_V, \quad \lambda = \frac{\nabla S \cdot \nabla V}{\|\nabla V\|^2}$$</p>
-<p>λH_V-termi voi muuttaa eigenarvojen etumerkkejä. Jos λ on positiivinen ja H_V:llä on negatiivisia eigenarvoja, <code>−λH_V</code> lisää positiivisia. Jos taas H_V on positiivisesti definiitti ja λ &gt; 0, se tekee Hessianista entistä negatiivisemman.</p>
-<p><strong>Tämä on tarkistettava ennen kuin satuladiagnoosi on lopullinen.</strong> On mahdollista, että oikea H_L antaa positiivisia eigenarvoja ja pisteet ovatkin minimejä.</p>
-<h2 id="3-z2-symmetria-vahvistettu-ja-se-on-ainoa">3. Z₂-symmetria vahvistettu — ja se on ainoa</h2>
-<p>Kombinatorinen automaattiryhmä on <strong>täsmälleen Z₂</strong>:</p>
-<ul>
-<li>Triviaali: (1,2,3,4,5)</li>
-<li>Ei-triviaali: <strong>(2 5)(3 4)</strong> — eli P₁ kiinnitetty, P₂↔P₅, P₃↔P₄</li>
-</ul>
-<p>Molemmat löydetyt pisteet kunnioittavat tätä symmetriaa geometrisesti:</p>
+<p>Viimeinen eigenarvo on SO(2)-gauge (kierto (x₃,x₄)-tasossa, joka kiinnittää O, A, B:n), joten 18 fyysistä suuntaa ovat kaikki positiivisia. <strong>20D-minimi on todellinen lokaaliminimi rajoitetussa ongelmassa.</strong></p>
+<h2 id="2-piilotettu-symmetria-z2-z2">2. Piilotettu symmetria: Z₂ × Z₂</h2>
+<p>Kombinatorinen automaattiryhmä on Z₂ (P₂↔P₅, P₃↔P₄), mutta 20D-minimi realisoi <strong>suuremman ryhmän</strong> geometrisesti:</p>
+<p><strong>Havainto 1:</strong> Jokaisella P_j:llä on <code>x₁ = x₂</code> tarkalleen:</p>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>max edge diff</th>
-<th>rel. diff</th>
+<th>x₁</th>
+<th>x₂</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>GLOBAL_MIN</td>
-<td>4.23e-5</td>
-<td>3.5e-6</td>
+<td>P₁</td>
+<td>3.4512</td>
+<td>3.4512</td>
 </tr>
 <tr>
-<td>FLAT_RICH</td>
-<td>2.48e-6</td>
-<td>1.9e-7</td>
+<td>P₂</td>
+<td>1.6331</td>
+<td>1.6331</td>
+</tr>
+<tr>
+<td>P₃</td>
+<td>2.7158</td>
+<td>2.7158</td>
+</tr>
+<tr>
+<td>P₄</td>
+<td>2.7158</td>
+<td>2.7158</td>
+</tr>
+<tr>
+<td>P₅</td>
+<td>1.6331</td>
+<td>1.6331</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Symmetria on emergentti</strong> — se ei ole lähtökonfiguraatiossa (a = j³), mutta optimoija löysi sen.</p>
-<h2 id="4-kriittinen-havainto-15d-parametrisaatio-on-rajoittunut">4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut</h2>
-<p>Tämä on tärkein tekninen havainto: nykyinen parametrisaatio</p>
-<p>$$P_j = (a_j, b_j, \cos\varphi_j, \sin\varphi_j)$$</p>
-<p><strong>pakottaa</strong> jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: <code>x₃² + x₄² = 1</code>. Tämä ei ole fysikaalinen rajoite — se on parametrisaation artefakti.</p>
-<p>Yleisessä 4D-konfiguraatiossa (O, A, B kiinnitettyinä) on <strong>20 vapausastetta</strong> (5 P_j × 4 koordinaattia), ei 15. Nykyinen 15D-avaruus on <strong>20D:n osajoukko</strong>.</p>
-<p><strong>Seuraus:</strong> on täysin mahdollista, että aidot minimit ovat 20D-avaruudessa mutta 15D-osajoukon ulkopuolella. Satulat, jotka löysimme, saattavat olla 15D:n "leikkauspisteitä" 20D:n satuloiden tai minien kanssa.</p>
-<h2 id="5-mita-seuraavaksi">5. Mitä seuraavaksi</h2>
-<p>Kaksi askelta, tässä järjestyksessä:</p>
-<p><strong>(I-a) Oikea Lagrangen Hessian</strong> — lisää λH_V-termi ja tarkista, muuttuuko satuladiagnoosi. Nopea tarkistus.</p>
-<p><strong>(I-b) 20D-yleistys</strong> — vapauta (x₃,x₄)-rajoite, aja multi-start trust-constr -menetelmällä, etsi aidot minimit.</p>
-<p>Kirjoitan koodin, joka tekee molemmat.</p>
-<h1 id="colab-koodi-i-oikea-lagrangen-hessian-20d-yleistys">Colab-koodi: (I) Oikea Lagrangen Hessian + 20D-yleistys</h1>
+<p>Tämä tarkoittaa, että <strong>kaikki viisi P_j:tä ovat diagonaalitasolla x₁ = x₂</strong>. Tämä taso on invariantti isometrian <code>x₁↔x₂</code> alla, joka puolestaan vaihtaa A↔B (A=(1,0,0,0) → (0,1,0,0)=B). Ja (A↔B) <strong>on</strong> kompleksin kombinatorinen automaatti (tarkistin: jokainen (O,A,P,...) -simplex vastaa (O,B,P,...) -simplexia).</p>
+<p><strong>Seuraus:</strong> 20D-minimi realisoi <strong>koko kombinatorisen automaattiryhmän Z₂ × Z₂</strong> (P₂↔P₅, P₃↔P₄ JA A↔B). Tämä on "maksimaalisesti symmetrinen" konfiguraatio tälle kompleksille.</p>
+<p>Huomaa ero 15D:hen: 15D-parametrisaatiossa <code>P_j = (a_j, b_j, cos φ_j, sin φ_j)</code> oli a_j ≈ b_j mutta ei tarkalleen (ero ~1e-4). 20D:ssä rajoite poistui, ja <code>a_j = b_j</code> tarkentui ~1e-6:een. <strong>A↔B-symmetria on emergentti 20D:ssä.</strong></p>
+<h2 id="3-flat-rakenne-on-pysyva-ja-rakenteellinen">3. Flat-rakenne on pysyvä ja rakenteellinen</h2>
+<p>20D-minimin flat-kolmiot:</p>
+<pre><code>(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)   ← kaikki 6 AB-kolmiota!
+(O,P1,P3), (O,P1,P4)                                         ← 2 lisää
+</code></pre>
+<p><strong>Sama 8:n joukko kuin 15D flat-rich -ratkaisussa (052/053).</strong> Tämä on vahva todiste siitä, että flatness on geometrinen rakenne eikä sattuma — se säilyi 51 %:n pudotuksessa S:ssä ja parametrisaation vaihdoksessa.</p>
+<p>Erityisen kiinnostavaa: <strong>kaikki kuusi AB-särmän kolmiota ovat flat.</strong> Tämä tarkoittaa, että AB-särmän "kupu" on paikallisesti tasainen — jokaisessa (A,B,P_j)-kolmiossa dihedral-kulmien summa on täsmälleen 2π.</p>
+<h2 id="4-_eff-vs-_round">4. Λ_eff vs. Λ_round</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20D-minimi</td>
+<td><strong>6.19</strong></td>
+</tr>
+<tr>
+<td>Pyöreä S⁴ samalla V₄:llä</td>
+<td><strong>3.69</strong></td>
+</tr>
+<tr>
+<td>Suhde</td>
+<td><strong>1.68×</strong></td>
+</tr>
+</tbody>
+</table>
+<p>14-simplikaation kompleksi on <strong>olennaisesti "piikikkäämpi"</strong> kuin pyöreä S⁴ — sen efektiivinen kosmologinen vakio on 68 % korkeampi. Tämä on linjassa sen kanssa, että flat-rakenteen "kupolit" keräävät kaarevuutta reunoille.</p>
+<h2 id="5-mita-tama-tarkoittaa-tutkimusohjelmalle">5. Mitä tämä tarkoittaa tutkimusohjelmalle</h2>
+<p>Olemme nyt vahvistaneet, että:</p>
+<ol>
+<li><strong>14-simplikaation kompleksilla on aito 20D-lokaaliminimi</strong> S⁴-topologialla, kiinteällä V₄:llä, Lagrangen kertoimella Λ_eff = 6.19</li>
+<li><strong>Ratkaisu kunnioittaa koko Z₂ × Z₂-symmetriaryhmää</strong> — se on symmetrisin mahdollinen konfiguraatio</li>
+<li><strong>Flat=8 on rakenteellinen ominaisuus</strong>, ei artefakti</li>
+<li><strong>Ratkaisu ei ole lähellä pyöreää S⁴:tä</strong> — Λ_eff/Λ_round = 1.68</li>
+</ol>
+<h2 id="seuraava-askel-k-v4-skaalaustesti">Seuraava askel: (K) V₄-skaalaustesti</h2>
+<p>Ennen kuin siirrymme eteenpäin (esim. Regge-yhtälöt suoraan tai 25D formalismi), tarvitsemme vastauksen yhteen kysymykseen: <strong>onko flat=8-minimi universaali rakenne, joka skaalautuu V₄:n mukana, vai faasi, joka valitaan tietyllä V₄:llä?</strong></p>
+<p>Testi: optimoi uudelleen V₄ = {0.25, 0.5, 1, 2, 4} × V_base ja tarkista:
+- Säilyykö flat=8-rakenne?
+- Skaalautuuko S ∝ V₄^α? Dimensionaalisesti odotetaan α = 1/2
+- Onko Λ_eff × √V₄ vakio (kuten teoriassa pitäisi)?</p>
 <pre><code class="language-python"># =============================================================
-# (I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION
+# (K) V_4 SCALING TEST
 # =============================================================
 import numpy as np
 from itertools import combinations
 from scipy.optimize import minimize
 
-# ---------- setup ----------
 a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
@@ -179,16 +220,6 @@ def simplex_4volume(V, sigma):
 def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
-# ---------- 15D (original) parameterization ----------
-def vertices_15d(p):
-    phi = p[:5]; a = p[5:10]; b = p[10:15]
-    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
-         'B': np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
-
-# ---------- 20D (generalized) parameterization ----------
 def vertices_20d(p):
     V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
          'B': np.array([0.,1.,0.,0.])}
@@ -196,28 +227,13 @@ def vertices_20d(p):
         V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
     return V
 
-def S_regge_V(V):
-    S = 0.0; fc = 0
-    for tri in triangles:
-        d = delta_for_triangle(V, tri)
-        if d is None: continue
-        S += d * triangle_area(V, tri)
-        if abs(d) &lt; 1e-6: fc += 1
-    return S, fc
-
-def S_15d(p):
-    try:
-        S, _ = S_regge_V(vertices_15d(p))
-        return S if np.isfinite(S) else 1e10
-    except: return 1e10
-
-def V_15d(p):
-    try: return simplex_4volumes(vertices_15d(p)).sum()
-    except: return 0.0
-
 def S_20d(p):
     try:
-        S, _ = S_regge_V(vertices_20d(p))
+        V = vertices_20d(p); S = 0.0
+        for tri in triangles:
+            d = delta_for_triangle(V, tri)
+            if d is None: continue
+            S += d * triangle_area(V, tri)
         return S if np.isfinite(S) else 1e10
     except: return 1e10
 
@@ -225,861 +241,2328 @@ def V_20d(p):
     try: return simplex_4volumes(vertices_20d(p)).sum()
     except: return 0.0
 
-def convert_15d_to_20d(p15):
-    phi = p15[:5]; a = p15[5:10]; b = p15[10:15]
-    out = np.zeros(20)
-    for i in range(5):
-        out[4*i]   = a[i]
-        out[4*i+1] = b[i]
-        out[4*i+2] = np.cos(phi[i])
-        out[4*i+3] = np.sin(phi[i])
-    return out
+def S_and_flat_20d(p):
+    V = vertices_20d(p); S = 0.0; fc = 0; flats = []
+    for tri in triangles:
+        d = delta_for_triangle(V, tri)
+        if d is None: continue
+        S += d * triangle_area(V, tri)
+        if abs(d) &lt; 1e-6: fc += 1; flats.append(tri)
+    return S, fc, flats
 
-def numerical_grad(f, p, eps=1e-5):
+def num_grad(f, p, eps=1e-5):
     g = np.zeros(len(p))
     for i in range(len(p)):
-        pp = p.copy(); pp[i] += eps
-        pm = p.copy(); pm[i] -= eps
+        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
         g[i] = (f(pp) - f(pm)) / (2*eps)
     return g
 
-def numerical_hess(f, p, eps=1e-5):
-    n = len(p); H = np.zeros((n, n))
-    f0 = f(p)
-    for i in range(n):
-        pp = p.copy(); pp[i] += eps
-        pm = p.copy(); pm[i] -= eps
-        H[i, i] = (f(pp) - 2*f0 + f(pm)) / eps**2
-    for i in range(n):
-        for j in range(i+1, n):
-            ppp = p.copy(); ppp[i]+=eps; ppp[j]+=eps
-            ppm = p.copy(); ppm[i]+=eps; ppm[j]-=eps
-            pmp = p.copy(); pmp[i]-=eps; pmp[j]+=eps
-            pmm = p.copy(); pmm[i]-=eps; pmm[j]-=eps
-            H[i,j] = (f(ppp) - f(ppm) - f(pmp) + f(pmm)) / (4*eps**2)
-            H[j,i] = H[i,j]
-    return H
-
-# Reference configuration (from 053)
-p15_global = np.concatenate([
-    [1.36726, 9.64412, 5.33222, 3.68549, 5.65677],
-    [14.30600, 12.78668, 13.98102, 13.98103, 12.78678],
-    [14.30602, 12.78670, 13.98105, 13.98105, 12.78681],
+# Best 20D flat=8 minimum from 055
+x_flat8 = np.array([
+    3.4512, 3.4512, 1.3533, 2.5103,
+    1.6331, 1.6331, -1.4651, 1.5058,
+    2.7158, 2.7158, -2.5321, -1.1050,
+    2.7158, 2.7158, 0.4685, -2.7227,
+    1.6331, 1.6331, 2.0632, -0.3963,
 ])
-p15_flat = np.concatenate([
-    [7.36020, 2.24386, 3.41151, 11.30888, 6.19334],
-    [17.98184, 2.28006, 17.32602, 17.32602, 2.28007],
-    [17.98180, 2.28005, 17.32598, 17.32598, 2.28006],
-])
+V_base = V_20d(x_flat8)
 
-print(&quot;=&quot;*78)
-print(&quot;(I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION&quot;)
-print(&quot;=&quot;*78)
-
-# =============================================================
-# [1] Proper Lagrangian Hessian: H_L = H_S - λ H_V
-# =============================================================
-print(&quot;\n[1] Proper Lagrangian Hessian (including λ H_V term)&quot;)
-print(&quot;    λ = (∇S · ∇V) / ||∇V||²&quot;)
-print(&quot;    H_L = H_S - λ H_V&quot;)
-print(&quot;    Project H_L onto tangent of {V = V_0}&quot;)
-
-def analyze_lagrangian_hessian(name, p, V_of_p, S_of_p, dim):
-    gS = numerical_grad(S_of_p, p)
-    gV = numerical_grad(V_of_p, p)
-    nV = np.linalg.norm(gV)
-    lam = np.dot(gS, gV) / (nV**2) if nV &gt; 0 else 0.0
-
-    print(f&quot;\n  --- {name} ---&quot;)
-    print(f&quot;  ||∇S|| = {np.linalg.norm(gS):.4e}&quot;)
-    print(f&quot;  ||∇V|| = {nV:.4e}&quot;)
-    print(f&quot;  λ      = {lam:+.4e}&quot;)
-
-    # KKT residual: ∇S - λ∇V
-    kkt_res = np.linalg.norm(gS - lam * gV)
-    print(f&quot;  ||∇S - λ∇V|| = {kkt_res:.4e}   (should be small if at critical point)&quot;)
-
-    H_S = numerical_hess(S_of_p, p)
-    H_V = numerical_hess(V_of_p, p)
-    H_L = H_S - lam * H_V
-
-    # Project onto tangent of V=V0
-    gV_hat = gV / nV
-    P = np.eye(dim) - np.outer(gV_hat, gV_hat)
-    H_proj = P @ H_L @ P
-
-    eigs = np.sort(np.linalg.eigvalsh(H_proj))
-    # drop trivial (constraint) mode
-    nz = eigs[np.abs(eigs) &gt; 1e-4]
-    npos = sum(1 for e in nz if e &gt; 0)
-    nneg = sum(1 for e in nz if e &lt; 0)
-
-    print(f&quot;  Tangent eigs ({len(nz)}):  pos={npos}, neg={nneg}, index={nneg}&quot;)
-    print(f&quot;  Smallest 5 eigs: {[f'{e:+.2e}' for e in nz[:5]]}&quot;)
-    print(f&quot;  Largest 3 eigs:  {[f'{e:+.2e}' for e in nz[-3:]]}&quot;)
-
-    if nneg == 0:
-        print(f&quot;  → TRUE LOCAL MINIMUM (constrained)&quot;)
-    elif nneg &lt;= 2:
-        print(f&quot;  → SADDLE (index {nneg})&quot;)
-    else:
-        print(f&quot;  → HIGH-ORDER SADDLE (index {nneg})&quot;)
-
-    return {'lam': lam, 'kkt': kkt_res, 'index': nneg, 'eigs': nz}
-
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    analyze_lagrangian_hessian(name, p15, V_15d, S_15d, 15)
-
-# =============================================================
-# [2] 20D generalization: does it change the conclusion?
-# =============================================================
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;[2] 20D GENERALIZATION  (P_j = (x1,x2,x3,x4), NO unit circle constraint)&quot;)
-print(&quot;=&quot;*78)
-
-# Verify the 15D minima are also 20D critical points?
-print(&quot;\n[2a] Check: is 15D critical point also 20D critical?&quot;)
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    p20 = convert_15d_to_20d(p15)
-    gS20 = numerical_grad(S_20d, p20)
-    gV20 = numerical_grad(V_20d, p20)
-    nV = np.linalg.norm(gV20)
-    lam = np.dot(gS20, gV20) / (nV**2) if nV &gt; 0 else 0.0
-    kkt = np.linalg.norm(gS20 - lam*gV20)
-    print(f&quot;  {name}: ||∇S_20D - λ∇V_20D|| = {kkt:.4e}   &quot;
-          f&quot;(gradient norm in 15D subspace: {np.linalg.norm(numerical_grad(S_15d, p15)):.4e})&quot;)
-
-# [2b] 20D Hessian at these points
-print(&quot;\n[2b] 20D Lagrangian Hessian at 15D-converted points&quot;)
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    p20 = convert_15d_to_20d(p15)
-    analyze_lagrangian_hessian(name + '_20D', p20, V_20d, S_20d, 20)
-
-# =============================================================
-# [3] 20D multi-start trust-constr
-# =============================================================
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;[3] 20D MULTI-START with trust-constr&quot;)
-print(&quot;=&quot;*78)
-
-V4_base = V_15d(np.concatenate([phi_base, a_base, b_base]))
-print(f&quot;  V_target = {V4_base:.6f}&quot;)
-
-def V_constraint_20d(V_target):
-    def f(x):
-        try: return V_20d(x) - V_target
-        except: return 1e5
-    return f
-
-# Bounds in 20D
 bounds_20d = []
 for i in range(5):
     bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
 
-rng = np.random.default_rng(777)
-n_starts = 10
-results_20d = []
+print(&quot;=&quot;*78)
+print(&quot;(K) V_4 SCALING TEST&quot;)
+print(&quot;=&quot;*78)
+print(f&quot;\nV_base = {V_base:.6f}&quot;)
+Sr_check, fc_check, _ = S_and_flat_20d(x_flat8)
+print(f&quot;Start: S={Sr_check:.4f}, flat={fc_check}&quot;)
 
-for k in range(n_starts):
-    if k == 0:
-        x0 = convert_15d_to_20d(p15_global)
-    elif k == 1:
-        x0 = convert_15d_to_20d(p15_flat)
-    else:
-        # Random perturbation of baseline
-        x0 = convert_15d_to_20d(np.concatenate([phi_base, a_base, b_base]))
-        x0 += rng.uniform(-2, 2, 20) * np.array([30, 30, 0.5, 0.5]*5)
-        try:
-            V_check = V_20d(x0)
-            if V_check &gt; 0:
-                scale = (V4_base / V_check)**0.25
-                x0 *= scale
-        except: pass
+factors = [0.25, 0.5, 1.0, 2.0, 4.0]
+results = []
 
-    cons = {'type': 'eq', 'fun': V_constraint_20d(V4_base)}
+print(f&quot;\n{'factor':&gt;8s} {'V_4':&gt;12s} {'S_min':&gt;12s} {'flat':&gt;5s} &quot;
+      f&quot;{'min4V':&gt;11s} {'Λ_eff':&gt;10s} {'Z2 rel':&gt;10s} {'S/V^0.5':&gt;10s}&quot;)
+print(&quot;-&quot;*90)
+
+for factor in factors:
+    V_target = factor * V_base
+    # Scale start to preserve shape
+    x0 = x_flat8 * (factor ** 0.25)
+    cons = {'type': 'eq', 'fun': lambda x, Vt=V_target: V_20d(x) - Vt}
     try:
         res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
                        constraints=cons,
-                       options={'maxiter': 300, 'gtol': 1e-8, 'xtol': 1e-8,
-                                'verbose': 0})
-        S_val = res.fun
-        V_val = V_20d(res.x)
+                       options={'maxiter': 3000, 'gtol': 1e-10, 'xtol': 1e-10})
+        Sr, fc, flats = S_and_flat_20d(res.x)
         V4s = simplex_4volumes(vertices_20d(res.x))
-        fc = S_regge_V(vertices_20d(res.x))[1]
-        results_20d.append({
-            'start': k, 'S': S_val, 'V': V_val, 'flat': fc,
-            'min4V': V4s.min(), 'x': res.x.copy(),
-            'success': res.success
+        V_ach = V4s.sum()
+
+        # Λ_eff from KKT
+        gS = num_grad(S_20d, res.x); gV = num_grad(V_20d, res.x)
+        nV2 = np.dot(gV, gV)
+        lam = np.dot(gS, gV) / nV2 if nV2 &gt; 0 else np.nan
+        Lam_eff = lam / 2 if np.isfinite(lam) else np.nan
+
+        # Z2 symmetry
+        V = vertices_20d(res.x)
+        edge_set = set()
+        for s in simplices:
+            for e in combinations(s, 2):
+                edge_set.add(tuple(sorted(e)))
+        perm = {1:1, 2:5, 3:4, 4:3, 5:2}
+        def remap(v):
+            if v in ['O','A','B']: return v
+            return f'P{perm[int(v[1:])]}'
+        max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
+                           np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
+                       for e in edge_set)
+        mean_len = np.mean([np.linalg.norm(V[e[0]]-V[e[1]]) for e in edge_set])
+        z2_rel = max_diff / mean_len
+
+        ratio = Sr / np.sqrt(V_ach) if V_ach &gt; 0 else np.nan
+
+        print(f&quot;{factor:8.2f} {V_ach:12.4f} {Sr:12.4f} {fc:5d} &quot;
+              f&quot;{V4s.min():11.3e} {Lam_eff:10.4f} {z2_rel:10.3e} {ratio:10.4f}&quot;)
+
+        results.append({
+            'factor': factor, 'V_4': V_ach, 'S': Sr, 'flat': fc,
+            'min4V': V4s.min(), 'Lam_eff': Lam_eff, 'z2_rel': z2_rel,
+            'flats': set(flats), 'success': res.success
         })
-        print(f&quot;  start {k:2d}: S={S_val:10.4f}, flat={fc:2d}, &quot;
-              f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
     except Exception as e:
-        print(f&quot;  start {k:2d}: FAILED ({type(e).__name__}: {str(e)[:60]})&quot;)
+        print(f&quot;{factor:8.2f}  FAILED: {type(e).__name__}: {str(e)[:50]}&quot;)
 
-if results_20d:
-    best = min(results_20d, key=lambda r: r['S'])
-    print(f&quot;\n  Best 20D: S={best['S']:.4f}, flat={best['flat']}&quot;)
+# ---------- Analysis ----------
+print(&quot;\n&quot; + &quot;=&quot;*78)
+print(&quot;SCALING ANALYSIS&quot;)
+print(&quot;=&quot;*78)
 
-    # Analyze the best
-    print(f&quot;\n  [3b] Lagrangian Hessian at best 20D result&quot;)
-    analyze_lagrangian_hessian('BEST_20D', best['x'], V_20d, S_20d, 20)
+if len(results) &gt;= 3:
+    V_arr = np.array([r['V_4'] for r in results])
+    S_arr = np.array([r['S'] for r in results])
+    Lam_arr = np.array([r['Lam_eff'] for r in results])
 
-    # Check if it's still symmetric under Z2
-    V = vertices_20d(best['x'])
+    # Log-log fit S ~ V^α
+    log_V = np.log(V_arr)
+    log_S = np.log(S_arr)
+    alpha, log_c = np.polyfit(log_V, log_S, 1)
+    print(f&quot;\n  Power law fit:  S ~ c × V_4^α&quot;)
+    print(f&quot;    α = {alpha:.4f}   (expect 0.5 for scale-invariance)&quot;)
+    print(f&quot;    c = {np.exp(log_c):.4f}&quot;)
+
+    if abs(alpha - 0.5) &lt; 0.05:
+        print(f&quot;    → CONSISTENT with scale-invariance (α ≈ 0.5)&quot;)
+    else:
+        print(f&quot;    → DEVIATION: α = {alpha:.4f}, not 0.5&quot;)
+
+    # Λ_eff × √V_4 should be constant for scale-invariant
+    product = Lam_arr * np.sqrt(V_arr)
+    print(f&quot;\n  Λ_eff × √V_4:&quot;)
+    for r, p in zip(results, product):
+        print(f&quot;    factor={r['factor']:.2f}: Λ_eff×√V = {p:.4f}&quot;)
+    if np.std(product) / np.mean(product) &lt; 0.05:
+        print(f&quot;    → CONSTANT (std/mean = {np.std(product)/np.mean(product):.3f})&quot;)
+        print(f&quot;    → Consistent with scale-invariant solution&quot;)
+    else:
+        print(f&quot;    → VARIES (std/mean = {np.std(product)/np.mean(product):.3f})&quot;)
+        print(f&quot;    → Shape changes with V_4 (not self-similar)&quot;)
+
+# ---------- Flat structure comparison ----------
+print(&quot;\n  Flat structure across V_4:&quot;)
+ref_flats = None
+for r in results:
+    if r['factor'] == 1.0:
+        ref_flats = r['flats']; break
+
+if ref_flats is not None:
+    for r in results:
+        if r['flats'] == ref_flats:
+            print(f&quot;    factor={r['factor']:.2f}: SAME 8 flats ✓&quot;)
+        else:
+            added = r['flats'] - ref_flats
+            removed = ref_flats - r['flats']
+            print(f&quot;    factor={r['factor']:.2f}: DIFFERENT &quot;
+                  f&quot;(+{len(added)} / -{len(removed)})&quot;)
+            for f in sorted(added)[:3]:
+                print(f&quot;      + {f}&quot;)
+            for f in sorted(removed)[:3]:
+                print(f&quot;      - {f}&quot;)
+else:
+    print(&quot;    (no factor=1.0 reference found)&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot;*78)
+print(&quot;DONE -- copy the console output for analysis&quot;)
+print(&quot;=&quot;*78)
+</code></pre>
+<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
+<p><strong>Taulukon <code>S/V^0.5</code>-sarake</strong>: jos pysyy vakiona (~79.7 kaikilla V₄-arvoilla), se on vahva todiste <strong>itsesimilaarista</strong> ratkaisusta (S⁴:n skaalainvarianssi 4D:ssä).</p>
+<p><strong><code>Λ_eff</code>-sarake</strong>: jos <code>Λ_eff × √V₄</code> on vakio, ratkaisu on aidosti itsesimilaari. Jos se vaihtelee, geometria muuttuu V₄:n mukana.</p>
+<p><strong><code>flat</code>-sarake</strong>: jos pysyy 8:ssa kaikilla V₄-arvoilla, flat=8-rakenne on universaali. Jos jokin V₄ antaa eri määrän, löysimme <strong>vaihesiirtymän</strong>.</p>
+<p><strong><code>Z2 rel</code>-sarake</strong>: jos pysyy ~1e-7, symmetria on eksakti kaikilla V₄-arvoilla. Jos kasvaa, symmetria rikkoutuu jossakin pisteessä.</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalismi tai vertailu tunnettuihin S⁴-triangulaatioihin).</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (92.6 kt)</summary><div class="thinking-body">The user wants me to analyze the console output from 055 and continue the research program. Let me look carefully at what&#x27;s happening.
+
+Key findings from 055:
+
+The best 20D minimum is S=332.86, flat=8, min4V=0.226
+
+Z2 symmetry is EXACTLY preserved (2.6e-6, rel 7.2e-7)
+
+KKT residual is tiny (9.5e-6) - genuine critical point
+
+Tangent Hessian: 19 positive, 0 negative - BUT smallest eigenvalue is 5.34e-15 (numerically zero!)
+
+c_j varies per vertex: [2.85, 2.10, 2.76, 2.76, 2.10] - genuinely 4D-irregular
+
+Flat triangles: 6 AB-based + (O,P1,P3), (O,P1,P4)
+
+Coordinate structure: P1, P2, P3, P4, P5 have x1=x2 for each! So P_j = (a_j, a_j, x3_j, x4_j)
+
+P2 and P5 have identical x3,x4 magnitudes (2.1009), P3 and P4 have identical magnitudes (2.7627)
+
+Wait, let me look at the vertex coordinates more carefully:
+
+P1 = (3.4512, 3.4512, 1.3533, 2.5103), |(x3,x4)| = 2.8519
+
+P2 = (1.6331, 1.6331, -1.4651, 1.5058), |(x3,x4)| = 2.1009
+
+P3 = (2.7158, 2.7158, -2.5321, -1.1050), |(x3,x4)| = 2.7627
+
+P4 = (2.7158, 2.7158, 0.4685, -2.7227), |(x3,x4)| = 2.7627
+
+P5 = (1.6331, 1.6331, 2.0632, -0.3963), |(x3,x4)| = 2.1009
+
+Interesting! Notice:
+
+x1 = x2 for each vertex (P1: 3.4512=3.4512, etc.) - this is a diagonal pattern
+
+P2 and P5 have same x1 (1.6331) - Z2 symmetric pair
+
+P3 and P4 have same x1 (2.7158) - Z2 symmetric pair
+
+P2 and P5 have same |(x3,x4)| (2.1009)
+
+P3 and P4 have same |(x3,x4)| (2.7627)
+
+So the 20D minimum has structure:
+
+P_j = (a_j, a_j, x3_j, x4_j) where x1=x2 (so effectively 15D but with free (x3,x4) scaling!)
+
+Wait no, each P_j has its own x1=x2 constraint, but x3,x4 are free and don&#x27;t satisfy x3²+x4²=1
+
+Actually let me think. The 15D parametrization was P_j = (a_j, b_j, cos φ_j, sin φ_j). So x1=a_j, x2=b_j, and (x3,x4) is on unit circle.
+
+The 20D result has x1=x2 for each vertex. That&#x27;s a constraint that emerged naturally! So the 20D optimum lives in a 15D subspace where:
+
+x1 = x2 (5 constraints → 15D)
+
+x3, x4 free (no unit circle constraint)
+
+So effectively 15D but DIFFERENT from the original 15D parametrization
+
+Wait, but that&#x27;s still 3 DOF per vertex (x1=x2 shared value, x3, x4) × 5 = 15D. And we know from 15D that we got S=676. But here we have S=332!
+
+The difference: original 15D had (x3,x4) on unit circle. New 15D-like subspace has x1=x2 constraint, (x3,x4) free. These are DIFFERENT 15D subspaces of 20D!
+
+Original 15D: {x3²+x4²=1} for each j (5 constraints) → 15D
+Emergent 15D: {x1=x2} for each j (5 constraints) → 15D
+
+These are different! So the 20D optimization naturally found a minimum in a different 15D subspace.
+
+Interesting. This is a nice structural observation.
+
+Now the near-zero eigenvalue: 5.34e-15. This is numerically zero. So there&#x27;s a &quot;soft mode&quot; - a direction where S doesn&#x27;t change to numerical precision. This could be:
+
+A genuine continuous symmetry (but we checked Z2 combinatorial, and Z2 is discrete)
+
+An accidental flat direction (perhaps a coordinate redundancy)
+
+A scale redundancy? But we fixed V_4 = V_target
+
+Wait, V_4 is fixed. So scaling is not a freedom. What could be the flat direction?
+
+Let me think... If the &quot;emergent 15D subspace&quot; x1=x2 is a genuine constraint, then moving off it might have a direction. But the eigenvalue being 5e-15 (essentially zero) suggests it&#x27;s not a physical direction but a numerical artifact or a genuine symmetry direction.
+
+Hmm, wait. Let me look again. The tangent Hessian is on 19D tangent space (constraint removes 1 from 20). So 19 eigenvalues. 19 positive + 0 negative = 19 total. And smallest is 5e-15. So it&#x27;s technically positive but numerically zero.
+
+The 5e-15 mode could be:
+
+A direction where S is invariant to precision (like a continuous symmetry)
+
+Numerically it&#x27;s below trust-constr&#x27;s tolerance, so the optimizer stopped
+
+Let me think about what symmetry could give a flat direction in the tangent space. The constraint is V_4 = const. What transformations preserve V_4 AND S?
+
+One candidate: if there&#x27;s a &quot;diagonal scaling&quot; symmetry where you can move P_j in a way that preserves both V_4 and S_Regge.
+
+Another candidate: since x1=x2 for all P_j, there&#x27;s a 1D direction where you can vary x1-x2 continuously without changing S? But that would be at the point where ∂S/∂(x1-x2) = 0, which is a critical point, not a flat direction.
+
+Actually, looking at this more carefully - the &quot;emergent&quot; structure x1=x2 might indicate that this is a &quot;diagonal&quot; plane. The Hessian is 5e-15 in the smallest eigenvalue, which is really the numerical zero.
+
+Wait, I need to think about this differently. There may be a REDUNDANCY in the parametrization. Recall:
+P_j = (a_j, a_j, x3_j, x4_j)
+
+If we define a &quot;combined&quot; parameter... hmm.
+
+Actually, one possibility is that the constraint V_4 = V_target removes one direction, but there might be another hidden redundancy. But 19 positive + 0 negative = 19, and 5e-15 is essentially zero numerically. So the direction IS technically a flat direction (or nearly so).
+
+Let me look at the eigenvalue spectrum:
+
+5.34e-15 (near zero)
+
+9.34e-4 (small)
+
+2.59e-1
+
+3.33e-1
+
+2.37
+
+So actually 9.34e-4 is also quite small. This suggests we might be near a boundary or an inflection.
+
+Hmm, this could be because trust-constr converged but not all the way, leaving us near a critical point with small eigenvalues.
+
+Or it could be a genuine physical feature.
+
+Let me think about what to do next.
+
+The user asked: what next?
+
+Options:
+
+Investigate the 5e-15 soft mode - is it a continuous symmetry?
+
+Regge equations - direct computation of ∂S/∂ℓ_e = 0 for all 25 edges
+
+Verify 20D result with Regge equations
+
+Characterize the flat=8 structure more deeply
+
+Test if the &quot;emergent&quot; 15D subspace {x1=x2} is meaningful
+
+25D edge-length formalism
+
+Let me look at the flat=8 structure. The flat triangles are:
+
+(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5) - ALL 6 AB-based triangles!
+
+(O,P1,P3), (O,P1,P4)
+
+So this is very similar to the &quot;flat-rich&quot; 15D result which had the same structure. All AB-based triangles + 2 OP1P-related.
+
+Actually comparing to 052 FLAT_RICH (15D), the flat set was: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
+
+Same 8 flats! So the 20D optimization preserved the SAME flat triangle structure as the 15D flat-rich solution, but with much lower S (332 vs 761). Interesting!
+
+So the flatness pattern is a persistent feature.
+
+Now let me also note: S=332 with flat=8 vs S=334 with flat=2. So the flat=8 config is slightly LOWER in S than the flat=2 config at the 20D level. That&#x27;s a reversal from 15D, where GLOBAL_MIN (flat=2, S=677) was lower than FLAT_RICH (flat=8, S=761).
+
+So in 20D:
+
+flat=8 has S=332.86 (lowest)
+
+flat=2 has S=334.28 (slightly higher)
+
+This is a small difference (0.4%), so they might be closely related. Or maybe both are near the same &quot;valley&quot;.
+
+Also: the flat=2 config in 20D was reached from 15D_global start. Let me check if it also has x1=x2 symmetry.
+
+Actually, looking at 054 vs 055: in 054, start 0 gave S=334.28 (from 15D global), start 1 gave S=332.86 (from 15D flat_rich). Both converged with success=True in 055.
+
+So we have two close minima:
+
+20D GLOBAL_MIN: S=332.86, flat=8, min4V=0.226
+
+20D &quot;second&quot;: S=334.28, flat=2, min4V=0.094
+
+Now, the multi-start from random 20D initializations gave various results:
+
+336.53, flat=10
+
+333.27, flat=4 (multiple)
+
+333.25, flat=2
+
+333.26, flat=4
+
+338.47, flat=10
+
+333.82, flat=8
+
+All converge to around 332-338, in the range of the flat=8 minimum. So the flat=8 minimum is a robust attractor.
+
+But some results are flat=4, 10, 2 - so there are multiple nearby minima. The most common is &quot;flat=4, S~333.26&quot;.
+
+Hmm, wait. Let me look more carefully. Starts 3, 5, 8 gave:
+
+333.27 (start 3)
+
+333.26 (start 5)
+
+333.26 (start 8)
+
+All three are S=333.26, flat=4. That&#x27;s basically the same minimum.
+
+And starts 3, 5, 8 had success=False, so they might not be fully converged.
+
+Start 2 gave 336.53, flat=10, success=False
+Start 7 gave 338.47, flat=10, success=False
+
+Start 9 gave 333.82, flat=8, success=False
+
+Hmm, so the &quot;flat=8, S=332.86&quot; minimum found via 15D_flatrich start is the lowest.
+
+What to do next? Let me think about what&#x27;s physically interesting.
+
+The 20D minimum with S=332.86:
+
+Z2 symmetry preserved exactly (2.6e-6)
+
+x1=x2 emerged for all vertices (diagonal structure)
+
+All 6 AB-based triangles flat
+
+Only 2 additional flats
+
+The &quot;diagonal&quot; structure x1=x2 for all vertices is very striking. Let me think about what this means geometrically.
+
+Actually, the vertices are: O = (0,0,0,0) A = (1,0,0,0) B = (0,1,0,0)
+P_j = (a_j, a_j, x3_j, x4_j)
+
+So all P_j lie in the plane x1 = x2. That&#x27;s a 3D hyperplane in 4D. This plane contains O and the midpoint of AB.
+
+This suggests the 4-simplex complex has a &quot;diagonal symmetry&quot; in (x1,x2). Actually A=(1,0,0,0) and B=(0,1,0,0) are symmetric under x1↔x2, and P_j are fixed under x1↔x2 (since x1=x2). So there&#x27;s an x1↔x2 swap symmetry of the whole configuration!
+
+Wait, but that&#x27;s not a combinatorial automorphism - it&#x27;s a GEOMETRIC symmetry of the vertices. Let me check: under x1↔x2, O→O, A↔B, P_j→P_j (since x1=x2 for P_j). So this swaps A and B and fixes P_j.
+
+But A and B are NOT interchangeable combinatorially! (Look at the simplex list - A and B appear in different places in some simplices... actually let me check.
+
+Simplex list:
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) - both A,B
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - both
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - both
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - both
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - both
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - only A
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - only A
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - only A
+
+(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - only B
+
+(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - only B
+
+(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - only B
+
+(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - both
+
+(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - both
+
+(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - both
+
+So the simplex list is symmetric under A↔B! The combinatorial structure has A↔B swap as an automorphism too (in addition to Z2 on P_j).
+
+Wait, but A and B are FIXED in the parametrization - I&#x27;ve been fixing A=(1,0,0,0), B=(0,1,0,0). So x1↔x2 swap of A,B would give B↔A, meaning B=(1,0,0,0), A=(0,1,0,0). This is just relabeling - the geometric point is the same, but A and B have swapped roles.
+
+Actually, since the simplex list is symmetric under A↔B, and the geometric configuration has x1↔x2 swap sending A↔B and P_j→P_j, the swap (A,B) IS a symmetry of the configuration.
+
+Hmm, but we fix A and B. So this is a symmetry of the &quot;geometric object&quot; but we express it by swapping labels A and B.
+
+Wait, but actually, if I just look at the geometric configuration, under x1↔x2:
+
+O→O
+
+A=(1,0,0,0) → (0,1,0,0) = B
+
+B=(0,1,0,0) → (1,0,0,0) = A
+
+P_j=(a_j,a_j,x3_j,x4_j) → (a_j,a_j,x3_j,x4_j) = P_j
+
+So the configuration is invariant under x1↔x2 combined with A↔B swap.
+
+But we&#x27;re not permuting labels - we&#x27;re transforming the 4D geometry. The &quot;swap A and B&quot; as a geometric transformation moves point A to position B and vice versa. That&#x27;s not a symmetry of the labeled configuration - it&#x27;s a symmetry of the unlabeled point set.
+
+If we want to be formal: the labeled configuration is a map from {O,A,B,P1..P5} to R⁴. A symmetry is a permutation π of labels such that the point set (with relabeled positions) is congruent (via rigid motion or similar) to the original. So we need to check if there&#x27;s an isometry of R⁴ mapping the point set to itself with a nontrivial permutation.
+
+The map x1↔x2 is an isometry of R⁴ (reflection across the diagonal plane). Applied to the point set:
+
+O→O
+
+A→B
+
+B→A
+
+P_j→P_j
+
+So this IS a symmetry. It induces the permutation (A B) of the labels.
+
+But wait, does the simplex list preserve this? Under (A B) swap, the simplex (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) becomes (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), which IS in the list. So yes, combinatorial symmetry!
+
+Hmm, but we haven&#x27;t tested (A B) as a combinatorial automorphism earlier! Let me check my previous analysis. In 053:
+
+Trivial: (1,2,3,4,5) for P
+
+Non-trivial: (2 5)(3 4) for P
+
+We only considered permutations of P_j. We didn&#x27;t consider A↔B swap.
+
+Let me check if (A B) preserves the complex. In the code, &quot;remap&quot; only handled P_j. The full automorphism group (including A↔B) would need to also consider this.
+
+So the actual combinatorial automorphism group might be larger: Z2 × Z2 (generated by (A B) and (2 5)(3 4)), of order 4.
+
+And geometrically, in the 20D minimum, x1↔x2 implements the (A B) symmetry!
+
+This is important! So there&#x27;s an ADDITIONAL emergent symmetry in 20D that wasn&#x27;t there in 15D (or was less evident).
+
+Actually wait, in 15D, are A↔B swaps geometric symmetries? Let me check. The 15D parametrization:
+P_j = (a_j, b_j, cos φ_j, sin φ_j)
+
+The x1↔x2 map takes P_j → (b_j, a_j, cos φ_j, sin φ_j). This would be a symmetry only if a_j = b_j for all j!
+
+In 15D GLOBAL_MIN (052): a_1=14.306, b_1=14.30602 - nearly equal!
+And similarly for all: a_j ≈ b_j (differences ~1e-4)
+
+So the 15D minima ALSO had x1≈x2 for all P_j, up to 1e-4!
+
+Interesting. So the &quot;diagonal structure&quot; x1=x2 was ALREADY present in 15D, just not emphasized.
+
+Wait, but this is significant - the 15D result had a_j ≈ b_j for all j. Let me look again at 052:
+
+GLOBAL_MIN:
+P1: φ=+1.36726 a=14.30600 b=14.30602 (|a-b|=0.00002)
+P2: φ=+9.64412 a=12.78668 b=12.78670 (|a-b|=0.00002)
+P3: φ=+5.33222 a=13.98102 b=13.98105 (|a-b|=0.00003)
+P4: φ=+3.68549 a=13.98103 b=13.98105 (|a-b|=0.00002)
+P5: φ=+5.65677 a=12.78678 b=12.78681 (|a-b|=0.00003)
+
+So yes, a_j = b_j up to 1e-4 in 15D! This is a residual of x1↔x2 diagonal.
+
+So the 20D result shows a_j = b_j EXACTLY (well, up to numerical precision).
+
+And in the 20D result:
+P1: x1=x2=3.4512
+P2: x1=x2=1.6331
+P3: x1=x2=2.7158
+P4: x1=x2=2.7158
+P5: x1=x2=1.6331
+
+So exact x1=x2 for each. And Z2 pairs: P2≡P5, P3≡P4 (in x1 too).
+
+So the emergent diagonal structure is:
+
+x1 = x2 for each P_j (A↔B swap symmetry)
+
+Z2 pairs: P2↔P5, P3↔P4 (in all coordinates)
+
+The 20D minimum has the FULL automorphism group Z2 × Z2 (order 4) realized geometrically!
+
+That&#x27;s beautiful. So the 20D minimum is the &quot;most symmetric&quot; configuration.
+
+But wait, the tangent Hessian has a near-zero eigenvalue (5e-15). This could be the direction that BREAKS the x1↔x2 symmetry (i.e., the difference x1-x2 has a very soft quadratic form, but the linear term is zero because of symmetry).
+
+Actually no, x1-x2 difference is zero at the minimum. If you perturb it, you move off the symmetric locus. The energy increase should be quadratic in the perturbation. The eigenvalue 5e-15 is the curvature in that direction. But it&#x27;s numerically zero.
+
+Hmm, but if the curvature is truly zero, then there&#x27;s a flat direction. That would be odd. If the curvature is just very small (below numerical precision), it&#x27;s more like a &quot;slightly stiff&quot; direction.
+
+Actually, one possibility: the optimizer converged to a point where the curvature in the &quot;diagonal breaking&quot; direction is genuinely very small. This could be because:
+
+S doesn&#x27;t change much for small symmetry-breaking perturbations
+
+This is a soft mode
+
+Or, the 5e-15 could just be numerical noise and trust-constr didn&#x27;t fully converge in that direction.
+
+Let me look at start 3, 5, 8 in the multi-start:
+S=333.27, flat=4 (start 3)
+S=333.26, flat=4 (start 5)
+S=333.26, flat=4 (start 8)
+
+These are close to but NOT the same as flat=8 (S=332.86). So there might be a nearby minimum at S=333.26 with flat=4. This is probably related to symmetry breaking - flat=4 minimum might break x1↔x2.
+
+Actually, wait. Let me look at the S values:
+
+332.86, flat=8 (best, from 15D_flatrich start)
+
+334.28, flat=2 (from 15D_global start)
+
+333.27, flat=4 (various starts)
+
+333.26, flat=4 (various starts)
+
+333.25, flat=2 (start 6)
+
+So 333.26 is a common attractor, different from 332.86 (by ~0.4%).
+
+OK so there are multiple nearby minima. The differences are small.
+
+What should the next step be?
+
+Options:
+
+Direct Regge equations: ∂S/∂ℓ_e = 0 for all 25 edges. This is the &quot;true&quot; stationary condition and would verify the 20D result. This is important.
+
+Investigate the near-zero eigenvalue - is it a genuine flat direction (physical symmetry) or numerical?
+
+Characterize the flat=4 and flat=10 configs.
+
+25D edge-length formalism.
+
+I think the most important next step is (1) - direct Regge equations. This is the canonical formulation. If the 20D result is a genuine stationary point of S_Regge under the 25 edge length variations, that&#x27;s the strongest verification.
+
+But actually, we need to be careful. The 20D result was obtained by minimizing S subject to V_4 = const. The Regge equations for S_Regge alone (∂S/∂ℓ_e = 0) don&#x27;t include the volume constraint. So we need to either:
+
+Minimize S_Regge without constraint → check if we get the flat/Einstein solutions
+
+Minimize S_Λ (which includes Λ) → this is the physical thing
+
+Wait, but from the earlier analysis (050), we found that S_Regge without Λ is unbounded below. So direct ∂S/∂ℓ_e = 0 gives degeneracies.
+
+The constraint V_4 = const effectively introduces Λ through Lagrange multiplier. The KKT condition ||∇S - λ∇V|| = 9.5e-6 means that at this point, ∇S = λ∇V, where λ = 12.3748.
+
+So this IS a solution to ∂S/∂p = λ ∂V/∂p for all parameters p. This is the constrained critical point condition. It corresponds to Regge equations with Λ = λ/2 (since S_Λ = S - 2ΛV).
+
+So at this point, Λ_eff = 12.3748/2 = 6.1874.
+
+Interesting. Compare with:
+
+Λ_round = 3.685 (for a round S⁴)
+
+Λ_scale = 92.17 (from baseline)
+
+So Λ_eff = 6.19 is between them.
+
+Now, this IS a genuine solution to the Regge equations with Λ = 6.19 (effective). The question is whether the solution is physically meaningful.
+
+But wait, we&#x27;re working in 20D parametrization, not the 25D edge-length formalism. The 20D has 20 parameters (5 vertices × 4 coordinates). The 25D edge-length formalism has 25 edges (25 parameters).
+
+At a critical point, ∇S = λ∇V in either parametrization. But the critical point itself might differ due to parametrization constraints.
+
+Actually, since we have 8 vertices (O, A, B, P1..P5), fixing O, A, B at (0,0,0,0), (1,0,0,0), (0,1,0,0) is a gauge choice (4D + position + orientation + scale). The remaining freedom is 5 × 4 = 20 parameters, which matches 20D.
+
+But actually, we&#x27;re constraining scale through V_4 = V_target. So we&#x27;re fixing gauge (position, orientation, scale). Then we have 20 - 1 = 19 degrees of freedom, minus rotations (6) = 13 or so.
+
+Hmm, actually the full gauge group is:
+
+Translation: 4D
+
+Rotation: 6D (SO(4))
+
+Scale: 1D
+
+That&#x27;s 11 gauge parameters. So of the 20 vertex coordinates, we have 20 - 11 = 9 physical DOF for the shape.
+
+But wait, 4 vertices in 4D: 4×4 = 16 parameters. Minus gauge = 16 - 11 = 5. That&#x27;s not right either.
+
+Actually, with 5 P_j vertices in 4D (after fixing O, A, B), we have 20 parameters. The rotation SO(4) doesn&#x27;t fully act because O, A, B are fixed - fixing them removes most of SO(4) but maybe not all. Let me think...
+
+O=(0,0,0,0), A=(1,0,0,0), B=(0,1,0,0). The stabilizer of these three points in the group of isometries of R⁴:
+
+Translation fixing O: identity
+
+Rotation fixing O, A, B: the rotation must fix the plane span(A,B) = {(x,y,0,0)}. So the rotation acts on the orthogonal 2D subspace {(0,0,z,w)}. This is SO(2), which is 1D.
+
+So the gauge group remaining after fixing O, A, B is SO(2) (rotations in (x3,x4) plane). That&#x27;s 1 gauge parameter.
+
+So the physical DOF is 20 - 1 = 19. That matches the tangent Hessian being 19-dimensional!
+
+Great. So the 20D is: 20 coordinates for P_j, minus 1 SO(2) gauge = 19 physical DOF.
+
+Wait, but we also have the V_4 constraint. So it&#x27;s 19 - 1 = 18 physical DOF at fixed V_4?
+
+Hmm, let me recompute. The tangent Hessian was on 20D with 1 constraint (V_4 = V_target). So 20 - 1 = 19 eigenvalues. Of these, one should be the SO(2) gauge mode (zero eigenvalue). But we got 19 positive eigenvalues with one being ~0 (5e-15). So the 5e-15 is likely the SO(2) gauge mode!
+
+So the tangent Hessian at the 20D minimum is: 18 physical modes (all positive) + 1 gauge mode (zero). Great, consistent.
+
+Actually wait, but if the SO(2) gauge is a true gauge symmetry, then ∂S/∂(gauge) = 0 identically. So it should be exactly zero, not 5e-15. Well, 5e-15 IS essentially zero (numerical precision).
+
+OK so the picture is clear:
+
+20D parameter space: 20 coords for P_j
+
+Constraints: V_4 = V_target (1 constraint), SO(2) gauge (1 constraint)
+
+Physical: 18 DOF
+
+At 20D minimum: 18 positive eigenvalues (true minimum), 1 gauge mode
+
+So the 20D minimum IS a genuine minimum in the full physical space (at fixed V_4).
+
+Now, what does this mean for the research program?
+
+The 20D minimum (S=332.86, flat=8, Λ_eff=6.19) is a genuine stationary point of S_Λ at fixed V_4. It has:
+
+Z2 symmetry on P_j
+
+(A B) symmetry via x1↔x2
+
+All AB-based triangles flat (6 out of 6)
+
+2 additional flat triangles
+
+Compare to what we&#x27;d expect for a round S⁴:
+
+Round S⁴ has no flat triangles (all dihedral angles are non-trivial)
+
+Round S⁴ has Λ = √24 π / √V_4
+
+So our 20D minimum is VERY DIFFERENT from round S⁴.
+
+What could this configuration be? Ideas:
+
+A &quot;spike&quot; configuration - one or more vertices far from the others, with the rest clustered
+
+A &quot;simplex-like&quot; configuration - but this seems unlikely given the flat structure
+
+A &quot;complex with a singularity&quot; - one vertex collapsed to another
+
+Looking at the coordinates:
+
+P1: |(x1,x2)| = 4.88, |(x3,x4)| = 2.85
+
+P2: |(x1,x2)| = 2.31, |(x3,x4)| = 2.10
+
+P3: |(x1,x2)| = 3.84, |(x3,x4)| = 2.76
+
+P4: |(x1,x2)| = 3.84, |(x3,x4)| = 2.76
+
+P5: |(x1,x2)| = 2.31, |(x3,x4)| = 2.10
+
+So P1 is furthest, P2=P5 are closest to OAB plane. All P_j have |(x3,x4)| in range 2.1-2.85, quite similar.
+
+This doesn&#x27;t look like a spike - more like a &quot;ball&quot; configuration.
+
+The flat triangle structure tells us more:
+
+All 6 AB-based triangles are flat
+
+(O,P1,P3), (O,P1,P4) are flat
+
+Hmm. All AB edges share a common &quot;height&quot; structure. Actually let me think about the geometry.
+
+Triangles (A,B,P_j) are flat means the dihedral angle sum around the triangle is 2π. Each triangle (A,B,P_j) is shared by two 4-simplices.
+
+Let me trace which simplices contain (A,B,P_j):
+
+(A,B,P1): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → 2 simplices ✓
+
+(A,B,P2): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → 2
+
+(A,B,P3): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → 2
+
+(A,B,P4): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) → 2
+
+(A,B,P5): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → 2
+
+So each AB-based triangle is in 2 simplices. The dihedral angle sum: δ = 2π - θ₁ - θ₂ = 0 means θ₁ + θ₂ = 2π.
+
+For flat, the sum of the two dihedral angles from the two simplices must equal 2π. This is a strong constraint.
+
+The fact that ALL 6 AB-based triangles are flat means the &quot;cap&quot; over the AB edge is perfectly flat. This is a very specific geometric structure.
+
+OK let me think about what to propose next.
+
+The user has been following a systematic research program. They&#x27;ve been exploring:
+
+15D → 20D generalization
+
+Multiple minima
+
+Symmetries
+
+Topology
+
+Regge action
+
+At this point, we have a solid 20D minimum that&#x27;s a genuine critical point of S_Λ at fixed V_4. The natural next steps are:
+
+Direct Regge equations verification: compute ∂S/∂ℓ_e = 0 for all 25 edges at the 20D minimum. This should be satisfied (by KKT), but explicit verification is good.
+
+25D edge-length formalism: Parametrize by 25 edge lengths, find stationary points. This is more general than 20D and might reveal additional structure.
+
+Compare with known 4D simplicial geometries: e.g., the 600-cell, boundary of a 5-simplex, etc.
+
+Test if the flat=8 minimum is stable under different V_4 targets: does the same structure appear at V_4 = V_base/4 or V_base×4?
+
+Physically interpret the flat triangles: what does it mean for the AB &quot;cap&quot; to be flat?
+
+Investigate the additional &quot;flat=4&quot; minima: they might be different phases.
+
+I think the most productive next step is (1) + (4): verify Regge equations at the 20D minimum, and check if the flat=8 structure scales.
+
+Actually, let me also consider: since we found the &quot;flat=8&quot; 20D minimum has Λ_eff = 6.19, and it&#x27;s a genuine critical point of S_Λ, the question is: is there an Einstein metric on S⁴ with Λ = 6.19 and our specific triangulation?
+
+Actually, S⁴ with round metric has Λ_round = √(24)/R². For the standard round S⁴ with radius R, Λ = √24/R². Hmm.
+
+Actually, for the round S⁴ with volume V_4, the &quot;cosmological constant&quot; in Regge would be related to V_4 and the scale. Λ_round = √24 π / √V_4 (from earlier).
+
+Our V_4 = 17.44 (from baseline) or similar. Λ_round = √24 π / √17.44 ≈ 15.39/4.18 ≈ 3.685.
+
+Our Λ_eff = 6.19. So Λ_eff/Λ_round ≈ 1.68.
+
+So the 20D minimum is NOT close to round S⁴, but is in the same ballpark (within factor 2).
+
+Hmm. Let me think about a possible interpretation.
+
+Actually, there&#x27;s a known issue: the Regge calculus on a fixed triangulation cannot represent the round S⁴ exactly - there&#x27;s a discretization error. The &quot;best&quot; Regge S⁴ triangulation is one that minimizes discretization error.
+
+For 14 4-simplices on S⁴ topology, we might have found the &quot;best&quot; approximation. The comparison with Λ_round is like comparing a discretization to the continuum limit.
+
+But the flat=8 structure is strange. Round S⁴ should have no flat triangles (except by accident). Flat triangles mean δ = 0, which is a &quot;curvature singularity&quot; - something&#x27;s wrong.
+
+Wait, let me reconsider. δ is the &quot;deficit angle&quot; - curvature concentrated at the triangle. δ = 0 means locally flat at that triangle. For round S⁴, all triangles should have δ &lt; 0 (positive curvature). Actually let me check - in GR, positive curvature means deficit angle &gt; 0, so δ &gt; 0.
+
+Hmm, but our flat triangles have δ = 0. So they&#x27;re &quot;locally flat&quot;. That&#x27;s not &quot;round S⁴&quot; behavior.
+
+Unless... the flat triangles are an artifact of the triangulation. In a discrete triangulation, some triangles might have δ=0 accidentally.
+
+Actually no. If δ = 0 identically at a triangle, that means the (A, B, P_j) tetrahedron-plus-vertex configuration is locally flat. This is a strong condition.
+
+Let me think again. What are the 4-simplices containing (A,B,P_j)?
+
+For (A,B,P1): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;). So two simplices.
+
+The dihedral angle around (A,B,P1) is measured at the edge OP1 (or rather, the two faces sharing (A,B,P1) are (A,B,P1,opposite1) and (A,B,P1,opposite2)):
+
+From (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;): the &quot;opposite&quot; is O and P5, so dihedral angle is measured at the segment P5-O? No wait...
+
+Actually, δ for a triangle T = 2π - Σ_σ θ(σ, T). Each σ containing T contributes one dihedral angle θ(σ, T), which is the angle between the two &quot;faces&quot; (3-simplices) of σ that meet at T.
+
+For σ = (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) and T = (A,B,P1): the two 3-simplices of σ that contain T are (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;O&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;). Wait, no, faces of σ are 4-simplices minus one vertex. So 4 faces:
+
+(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - contains T=(A,B,P1) and P5
+
+(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - does not contain A
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - does not contain B
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;) - does not contain P1
+
+Hmm wait, all 5 faces of σ = (O,A,B,P5,P1):
+
+(A,B,P5,P1) - contains T
+
+(O,B,P5,P1) - does not contain A, doesn&#x27;t contain T
+
+(O,A,P5,P1) - does not contain B
+
+(O,A,B,P5) - does not contain P1
+
+(O,A,B,P1) - contains T
+
+So 2 faces contain T: (A,B,P5,P1) and (O,A,B,P1). The dihedral angle θ(σ, T) is the angle between these two 3-simplices along T.
+
+For σ = (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) and T = (A,B,P1): 5 faces:
+
+(B,P1,P2,P3) - contains T? No (no A)
+
+(A,P1,P2,P3) - no B
+
+(A,B,P2,P3) - no P1
+
+(A,B,P1,P3) - contains T ✓
+
+(A,B,P1,P2) - contains T ✓
+
+So 2 faces contain T: (A,B,P1,P3) and (A,B,P1,P2). Dihedral angle θ(σ, T) between these.
+
+Total δ for (A,B,P1) = 2π - θ₁ - θ₂ where θ₁ comes from first simplex, θ₂ from second.
+
+For δ = 0: θ₁ + θ₂ = 2π. Since dihedral angles are in [0, π], this means θ₁ = θ₂ = π! So the two simplices are &quot;flat&quot; in some sense - the dihedral angle is π, meaning the two 3-faces (A,B,P5,P1) and (O,A,B,P1) [or (A,B,P1,P3) and (A,B,P1,P2)] are &quot;coplanar&quot; in 4D.
+
+A dihedral angle of π in 4D means the two 3-simplices are coplanar (in the same 3D hyperplane in 4D). Hmm, that&#x27;s a degeneracy!
+
+Wait, actually for two 3-simplices sharing a 2-simplex, dihedral angle π in 4D means they&#x27;re in the same 3D hyperplane. That&#x27;s a degenerate configuration - the 4-simplex σ has zero 4-volume!
+
+But we said min4V = 0.226, which is not zero. So the simplices aren&#x27;t degenerate.
+
+Let me think again. Dihedral angle in 4D between two 3D faces (3-simplices) sharing a 2D face (triangle). If the two 3-faces are in the same 3D hyperplane, they&#x27;re &quot;flat&quot; and the dihedral angle is π.
+
+In a 4-simplex, the two 3-faces adjacent to a triangle are in the 3D hyperplane of the 4-simplex (since both faces are in the 4-simplex, they span a 3D subspace... wait no, a 4-simplex is 4D, its faces are 3D).
+
+Hmm, actually both 3-faces of a 4-simplex are in the 4-simplex (obviously). But they&#x27;re each 3D subspaces in the 4D space of the 4-simplex. The 4-simplex itself spans 4D (if non-degenerate).
+
+The two 3-faces share a 2D face (triangle). In 4D, two 3D subspaces sharing a 2D subspace can have any angle from 0 to π. The dihedral angle is defined as the angle between their normals (in the 2D orthogonal complement of the shared triangle within the 4-simplex&#x27;s ambient space).
+
+For a REGULAR 4-simplex, the dihedral angle is arccos(1/4) ≈ 75.5° (or 104.5° depending on convention). For our flat condition θ₁ + θ₂ = 2π, we need θ₁ = θ₂ = π (if they&#x27;re equal) or various combinations that sum to 2π.
+
+If θ₁ = π, the two 3-faces from the first simplex are coplanar in 4D. That means the 4-simplex σ₁ = (O,A,B,P5,P1) has the 3-faces (A,B,P5,P1) and (O,A,B,P1) coplanar - but they share more than the triangle (A,B,P1). They share (A,B,P1) as we said. So this means σ₁ is &quot;flat&quot; in the sense that the 4-simplex is degenerate? No, actually the 4-simplex can be non-degenerate with these two faces coplanar because they share a 2D face, not a 3D face.
+
+Wait, they share (A,B,P1) as a 2D triangle. Two 3D faces sharing a 2D face can be in the same 3D hyperplane (angle π) without the 4-simplex being degenerate - the 4-simplex has 5 vertices O, A, B, P1, P5 which span 4D if not coplanar. So the 4-simplex has non-zero 4-volume.
+
+OK so θ₁ = π is fine, the 4-simplex is not degenerate.
+
+Wait, let me think again. If the two 3-faces (A,B,P5,P1) and (O,A,B,P1) are in the SAME 3D hyperplane, then A, B, P1, P5, O are all in that hyperplane (5 points in 3D space). This means they&#x27;re linearly dependent in the 3D sense. In 4D, 5 points in a 3D hyperplane span only 3D, so 4-simplex volume = 0!
+
+Hmm, so θ₁ = π does imply degeneracy of σ₁.
+
+But we have min4V = 0.226 &gt; 0. So the simplices are NOT degenerate.
+
+Let me re-examine. Maybe dihedral angle isn&#x27;t π.
+
+Wait, dihedral angle in 4D between two 3D faces... Actually let me think about this more carefully.
+
+In 3D, two 2D faces (triangles) of a tetrahedron share an edge. Dihedral angle is between the two 2D planes. In a regular tetrahedron, dihedral angle is arccos(1/3) ≈ 70.5°.
+
+In 4D, two 3D faces (tetrahedra) of a 4-simplex share a triangle. Dihedral angle is between the two 3D hyperplanes. In a regular 4-simplex, dihedral angle is arccos(1/4) ≈ 75.5°.
+
+So dihedral angle in 4D is between 0 and π (0 = degenerate, π = &quot;inverted&quot;). For regular 4-simplex, θ ≈ 75.5°.
+
+If θ₁ + θ₂ = 2π, then average is π, meaning the two simplices are &quot;anti-aligned&quot; - their 3-faces are &quot;flat&quot; in the sense that the dihedral angles are π each.
+
+Hmm, but π as dihedral angle in 4D means the two 3D hyperplanes are &quot;opposite&quot; - i.e., the 4-simplex has the two 3-faces on &quot;opposite sides&quot; of the shared triangle, and the &quot;angle between them&quot; is π.
+
+Actually in my code, dihedral_angle computes arccos of dot product of projected vectors. The maximum is π (opposite) or 0 (same). So θ can be π.
+
+If θ₁ = θ₂ = π, then δ = 2π - π - π = 0. So the triangle is &quot;flat&quot; in the sense of zero deficit angle.
+
+But what does θ = π mean geometrically? The two 3D hyperplanes (from a single 4-simplex) are &quot;opposite&quot; - i.e., the projection of one normal onto the other gives -1 (anti-parallel).
+
+For a 4-simplex, this can happen if the 4-simplex is &quot;flat&quot; in some sense - one vertex is &quot;on the other side&quot; of the opposite face, with the &quot;height&quot; being such that the dihedral angle is π.
+
+Hmm, actually I realize θ = π for the two 3-faces of a single 4-simplex might imply the 4-simplex has zero 4-volume (degenerate).
+
+Let me think: consider 4-simplex with vertices v₀, v₁, v₂, v₃, v₄. Two 3-faces sharing triangle (v₀, v₁, v₂): face F₁ = (v₀, v₁, v₂, v₃) and face F₂ = (v₀, v₁, v₂, v₄). The 4-simplex has volume ∝ |det[v₁-v₀, v₂-v₀, v₃-v₀, v₄-v₀]|. This is zero iff v₀,v₁,v₂,v₃,v₄ are linearly dependent, i.e., in some 3D hyperplane.
+
+If F₁ and F₂ are coplanar (dihedral angle π or 0), then all 5 vertices are in the same 3D hyperplane (since F₁ gives 4 points in a 3D hyperplane, F₂ gives 3 of those plus v₄, and if v₄ is in the same hyperplane, then all 5 in same hyperplane). So det = 0, 4-volume = 0.
+
+So θ = π implies 4-simplex degeneracy.
+
+But min4V = 0.226 &gt; 0. Contradiction!
+
+Let me check my code again. The dihedral_angle function:
+
+python
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    ...
+    b1 = e1 / n1  # unit vector along e1 (edge v0-v1)
+    e2 = v2 - v0  # vector from v0 to v2
+    e2p = e2 - np.dot(e2, b1) * b1  # component orthogonal to b1
+    ...
+    b2 = e2p / n2  # unit vector along projection of v0-v2 orthogonal to b1
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w  # projection onto complement of span(b1, b2) = orthogonal to triangle
+    pu1, pu2 = proj(u1), proj(u2)
+    ...
+    return np.arccos(np.clip(np.dot(pu1, pu2)/(n1p*n2p), -1.0, 1.0))
+So the dihedral angle is computed in the 2D space orthogonal to the triangle (A,B,P1). The triangle spans a 2D space (b1, b2 are its basis vectors). The orthogonal complement in 4D is 2D. We project u1 and u2 (the two &quot;extra&quot; vertices) onto this 2D complement and compute the angle.
+
+u1 and u2 are the two extra vertices not in the triangle. For example, for σ₁ = (O,A,B,P5,P1), T = (A,B,P1), extras = O and P5.
+
+So proj(O) is the projection of O onto the 2D space orthogonal to triangle (A,B,P1). Similarly proj(P5).
+
+The dihedral angle is the angle between these two projected vectors in the 2D orthogonal complement.
+
+If θ = π, then proj(O) and proj(P5) are anti-parallel. So the &quot;heights&quot; of O and P5 above the triangle (A,B,P1) are in opposite directions.
+
+If θ = 0, they&#x27;re parallel (same side).
+
+For δ(A,B,P1) = 2π - θ₁ - θ₂ to be zero with θ₁, θ₂ ≤ π, we need θ₁ = θ₂ = π (both π). But θ = π means proj(O) and proj(P5) are anti-parallel (opposite sides of triangle), which is normal! It just means O and P5 are on opposite sides.
+
+Wait, that&#x27;s not degenerate. For a 4-simplex with 5 vertices, if you project 2 &quot;extra&quot; vertices onto the complement of the triangle, they can be parallel or anti-parallel. Both are fine, no degeneracy.
+
+Hmm OK so θ = π is not degenerate. Let me redo my earlier reasoning.
+
+If O and P5 are on opposite sides of triangle (A,B,P1) — meaning O and P5 are in opposite directions from the triangle in the 4D space — then θ = π. Fine.
+
+If O and P5 are on the same side, θ = 0. Also fine (but then it&#x27;s a &quot;signed&quot; issue).
+
+For the two simplices σ₁ = (O,A,B,P5,P1) and σ₂ = (A,B,P1,P2,P3), the two dihedral angles around triangle T=(A,B,P1) are:
+
+θ₁ = angle between proj(O) and proj(P5) — in the complement of triangle
+
+θ₂ = angle between proj(P2) and proj(P3)
+
+For δ = 0: θ₁ + θ₂ = 2π. So θ₁ = θ₂ = π (if both ≤ π). So in σ₁, O and P5 are on opposite sides of the triangle; in σ₂, P2 and P3 are on opposite sides.
+
+That means O and P5 are in opposite directions (in 4D, from the triangle), and P2 and P3 are also opposite.
+
+Hmm, that&#x27;s an interesting geometry. It&#x27;s not degenerate; it&#x27;s actually a very specific alignment.
+
+But wait, is this configuration stable? If you perturb, does δ remain zero?
+
+Not necessarily. The condition δ = 0 is a codimension-1 constraint in the space of 20 coordinates. So it&#x27;s a hypersurface.
+
+But we have 6 flat triangles. So 6 hypersurfaces intersecting. That&#x27;s codimension 6 in 20D → 14D intersection.
+
+Actually wait, but we found the 20D minimum with 6 flat triangles. So the minimum lies on this 14D intersection. And it&#x27;s a genuine minimum of S along the 19D tangent. So the 14D intersection contains a minimum of S.
+
+Hmm, interesting.
+
+OK, I&#x27;ve spent enough time thinking about this. Let me just present what the next steps should be.
+
+Next steps:
+
+Direct Regge equations: verify ∂S/∂ℓ_e = 0 or ∂S/∂p = λ∂V/∂p at 20D minimum
+
+Test scaling: does the same structure scale as V_4^{1/4}? Or does V_4 change the shape?
+
+Test different parametrizations: 25D edge-length formalism
+
+Characterize the flat=4 and flat=10 minima
+
+Physically interpret the flat=8 structure
+
+I think the most important next step is (1) + (2): verify Regge equations and test scaling.
+
+Actually, let me think about the bigger picture. The user has spent a lot of effort. Let me make a suggestion about the research direction.
+
+We&#x27;ve found:
+
+20D minimum with S=332.86, flat=8, Z2 × Z2 symmetry
+
+The KKT is satisfied (9.5e-6)
+
+The Hessian is positive definite (with one gauge mode)
+
+The Λ_eff = 6.19 (compare round S⁴ Λ_round = 3.69)
+
+What&#x27;s the physical significance?
+
+Options:
+
+The flat=8 configuration is a genuine stable solution of S_Λ Regge equations on S⁴ topology with 14 simplices
+
+It&#x27;s not close to round S⁴, but it&#x27;s a stationary point
+
+Could be a &quot;quantum&quot; solution (discretization artifacts)
+
+Or maybe more interesting:
+
+Since 14 simplices is very few, maybe this is a &quot;quantum foam&quot; configuration
+
+Or maybe it&#x27;s not S⁴ but a different topology after all... no, we verified S⁴ in 048
+
+Hmm. Let me think about what the research question actually is.
+
+Looking at the original context (009-tone-setting), the research program is:
+
+Holonomy → curvature (Penrose &quot;gravitize QM&quot;)
+
+From quantum information (holonomy) to Regge calculus
+
+The goal is to understand the &quot;quantum of geometry&quot;
+
+The current stage is verifying Regge calculus on a small 4-complex as a &quot;toy model&quot; for discrete quantum gravity.
+
+At this point, the 20D result is a &quot;genuine solution&quot; but there&#x27;s no clear physical interpretation yet.
+
+Let me think about what would advance the research most. I think:
+
+Verify Regge equations (∂S/∂ℓ_e = 0 or with Λ) - straightforward, closes the loop
+
+Compare with expected S⁴ discretization - does this look like a &quot;bad&quot; approximation to S⁴, or something else?
+
+Look at the flat triangles more carefully - is the 6-AB-flat structure &quot;protected&quot; by some mechanism?
+
+Also: since we have TWO close minima (332.86 flat=8 and 334.28 flat=2), maybe they&#x27;re related to different &quot;phases&quot; or different approximations to S⁴.
+
+Also, comparing:
+
+15D flat=8 was S=761 (a saddle)
+
+20D flat=8 is S=333 (a minimum)
+
+So by going to 20D, the &quot;flat=8&quot; configuration became a minimum (the 15D saddle went to a 20D minimum by breaking the circle constraint).
+
+Similarly:
+
+15D flat=2 was S=677 (a minimum)
+
+20D flat=2 is S=334 (a minimum)
+
+So both flat=2 and flat=8 configurations are minima in 20D, with flat=8 slightly lower (332.86 vs 334.28).
+
+Hmm. So 20D gave two minima that are close in S.
+
+What if we go to 25D edge-length formalism? Maybe a lower S.
+
+Or what if we vary V_4? Maybe the &quot;best&quot; minimum changes.
+
+Or what if we test the Regge equations directly?
+
+Let me just propose next steps. I think:
+
+Direct Regge equations (25 ∂S/∂ℓ_e = 0) - this is the canonical formulation
+
+Test at different V_4 targets - is the flat=8 structure robust?
+
+Verify Regge equations at flat=8 minimum
+
+Let me focus on writing the code for (1): Regge equations.
+
+For Regge equations, we compute S_regge as a function of edge lengths ℓ_e (25 of them). The Regge equations are ∂S/∂ℓ_e = 0 for all 25 edges. But without Λ, this gives degenerate solutions. With Λ, we have ∂S_Λ/∂ℓ_e = 0.
+
+Alternatively, we can compute ∂S/∂p_e = 0 in the 20D parametrization.
+
+Hmm, actually the standard Regge approach is:
+
+Parametrize vertices by edge lengths (25 edges, 5 vertices × 5 edges... no wait, 25 edges in 5 vertices after fixing O, A, B, minus 3 free edges = 22... hmm)
+
+Let me count. 8 vertices, 25 edges. To fix gauge (position, orientation, scale):
+
+Fix O at (0,0,0,0): removes 4 translations
+
+Fix A at (1,0,0,0): removes 4 more (3 rotations + 1 scale, plus position of A)
+
+Fix B at (0,1,0,0): removes 3 more (2 rotations + position)
+
+Wait, this is getting complicated. Let me count differently.
+
+Edge lengths in 4D: 25 edges (from our complex). These determine the geometry up to isometries.
+
+Isometries in 4D: 4 translations + 6 rotations + 1 scale = 11 (but scale is physical since edge lengths scale)
+
+Actually, for edge lengths as parameters, gauge is 4 translations + 6 rotations = 10 (scale is physical).
+
+So 25 edge lengths, 10 gauge, 15 physical. Wait, that&#x27;s not right.
+
+Actually, edge lengths DO determine the geometry up to isometry, so 25 edge lengths = 25 parameters with no gauge redundancy (edge lengths are gauge-invariant).
+
+Hmm, but for a complex embedded in R⁴, the edge lengths satisfy constraints (like triangle inequalities and more complicated 4-simplex volume constraints). So the 25 edge lengths are NOT all free.
+
+For 8 vertices in R⁴: 8×4 = 32 vertex coords. Minus 11 gauge = 21 DOF. But we fix O, A, B, so it&#x27;s 5 vertices × 4 = 20 free coords. Minus SO(2) = 19. Wait, SO(2) is gauge fixing B, so 20D minus nothing... hmm.
+
+Actually, let me think about it differently. The 20D parametrization is 20 free vertex coords. The constraint V_4 = V_target removes 1 DOF. So 19 physical DOF at fixed V_4.
+
+In 25D edge-length parametrization: 25 edges. Gauge (translations, rotations, scale) removes... well, edge lengths are gauge-invariant by definition. So 25 edges = 25 &quot;parameters&quot; but they might not be independent (constraints from 4-simplex volumes).
+
+Actually, for the &quot;canonical Regge&quot; approach, you treat the 25 edge lengths as independent variables, with the constraints from triangle inequalities and 4-simplex volumes enforced (or not, depending on how you define S).
+
+Hmm, actually in standard Regge, you treat edge lengths as free variables and minimize S. The 4-simplex volume is computed as a function of its 10 edge lengths (5 vertices choose 2 = 10 edges per 4-simplex). The total S is sum over 4-simplices.
+
+So there&#x27;s no separate constraint - the edge lengths ARE the parameters. The 4-simplex volume and dihedral angles are computed from edge lengths via standard formulas.
+
+For 14 4-simplices, each has 10 edges, but edges are shared. Total: 25 edges. So 25 parameters.
+
+The gauge: edge lengths don&#x27;t have gauge. So 25 physical DOF.
+
+Hmm, but that conflicts with 19 physical DOF in 20D. Why?
+
+Oh I see - the 20D parametrization has vertices fixed at O, A, B. The edges connecting to O, A, B are:
+
+3 edges: OA, OB, AB (fixed at 1, 1, √2)
+
+Edges from O to P_j: OP1..OP5 (5 edges, depend on P_j)
+
+Edges from A to P_j: AP1..AP5 (5 edges)
+
+Edges from B to P_j: BP1..BP5 (5 edges)
+
+Edges between P_j: P_j P_k (10 edges, but not all in the complex)
+
+Total: 3 + 5 + 5 + 5 + 10 = 28? But complex has 25 edges.
+
+Let me recount. From 048: f_1 = 25 edges. So total edges in complex = 25.
+
+But edges from vertex pairs among 8 vertices: C(8,2) = 28. So 3 pairs are NOT edges (i.e., not in any simplex pair).
+
+Which 3 pairs? Well, AB is in many simplices (yes edge). OA and OB? O is in every simplex. Actually O, A, B are pairwise edges (check the simplex list - all contain (O,A,B)? No, the simplices are (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;...&#x27;) for the first 5 and then (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) etc. - these don&#x27;t contain B. But (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) contains AB).
+
+Let me check if OA, OB, AB are edges. Any pair (u,v) is an edge if there&#x27;s a simplex containing both. Simplices contain (O,A,B) - so OA, OB, AB are all edges. Good.
+
+Which 3 pairs are NOT edges? 28 - 25 = 3 non-edges. Which are they?
+
+Let me think - P4 and P5 appear together in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;). So P4-P5 is an edge.
+
+P1 and P5: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;). So P1-P5 is an edge.
+
+P2 and P4: search simplices... (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) no P4. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) no P2. (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) no P2. Hmm, P2 and P4 - do they appear together?
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - no P2. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - no P4.
+Let me search... in (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - no P4. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - no P4.
+Any simplex with both P2 and P4? Doesn&#x27;t seem so.
+
+Similarly P2-P5: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - no P2. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - no P2. Hmm.
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) - no P5. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - no P5.
+Any? None found.
+
+P3-P5: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - no P5. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - no P5. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - no P3. (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - no P3.
+Any? No.
+
+Hmm, three non-edges might be: (P2,P4), (P2,P5), (P3,P5)? Or (P2,P4), (P3,P5), (P3,P1)? Let me check P1-P2, P1-P3, P1-P4, P1-P5:
+
+P1-P2: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), yes
+
+P1-P3: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), yes
+
+P1-P4: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), yes
+
+P1-P5: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), yes
+
+P2-P3: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), yes
+P2-P4: search... not found? Let me check more carefully.
+P2-P5: not found earlier
+P3-P4: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), yes
+P3-P5: not found
+P4-P5: in (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), yes
+
+So 3 non-edges: (P2,P4), (P2,P5), (P3,P5)?
+
+Wait, P2-P5 not found. P2-P4 not found. P3-P5 not found. That&#x27;s 3 non-edges. Total 28 - 3 = 25 edges. ✓
+
+So the 25 edges have some structure. In 20D parametrization, the 20 vertex coords determine the 25 edge lengths (with constraints - 25 edges vs 20 coords means 5 relations between edge lengths).
+
+Ah, so the edge lengths are NOT free - they satisfy constraints from the vertex positions.
+
+In canonical Regge formulation, if you take 25 edge lengths as free, you&#x27;re over-parametrizing (many edge length configurations don&#x27;t correspond to valid vertex positions in R⁴). But standard Regge handles this by using the formula for S as a function of edge lengths - it works even without the vertex embedding, because you can compute dihedral angles and volumes from edge lengths alone.
+
+However, our complex has 25 edges but for 4-simplices we need 10 edges per simplex. Let me check: 14 simplices × 10 edges / edges_per_simplex... hmm, but edges are shared.
+
+OK this is getting complicated. The point is: standard Regge treats edge lengths as parameters. Our 20D treats vertex coords as parameters. These are different parametrizations but should give equivalent results at stationary points (if the geometry is realizable).
+
+For the next step, I think we should:
+
+Verify Regge equations at the 20D minimum: compute ∂S/∂ℓ_e for all 25 edges (using edge length parametrization via vertex coordinates). Since ∂S/∂p = λ∂V/∂p at our minimum, and ℓ_e is a function of p, we have ∂S/∂ℓ_e × ∂ℓ_e/∂p = λ × ∂V/∂ℓ_e × ∂ℓ_e/∂p. Not straightforward because ℓ_e and p have different dimensions.
+
+Actually, we can verify: at the 20D minimum p, we have ∇_p S(p) = λ ∇_p V(p*). This is 20 equations, 19 independent (constraint). So it&#x27;s satisfied.
+
+But ℓ_e is a function of p. If we vary p, we vary ℓ_e. At the minimum, ∂S/∂ℓ_e × (∂ℓ_e/∂p) = λ ∂V/∂ℓ_e × (∂ℓ_e/∂p), where the (∂ℓ_e/∂p) is a 25×20 matrix (25 edges, 20 params).
+
+This would need rank(∂ℓ_e/∂p) = 20 (full rank) to conclude ∂S/∂ℓ_e = λ ∂V/∂ℓ_e.
+
+Alternatively, we can directly compute the Regge action with edge-length parametrization and check ∂S_Λ/∂ℓ_e = 0.
+
+Hmm, this is getting complex. Let me think about what&#x27;s the most valuable next step.
+
+Actually, I think the most valuable next step is:
+
+Verification: Direct computation of ∂S_Λ/∂ℓ_e for 25 edges at the 20D minimum. If all are zero, we have a genuine Einstein-Regge solution.
+
+Test the flat=8 minimum&#x27;s stability: Small perturbations of V_4 (e.g., V_4 × 0.9, V_4 × 1.1) and check if flat=8 structure persists.
+
+Compare with expected sphere: The complex has 14 simplices forming S⁴. What&#x27;s the &quot;expected&quot; S_Regge for a 14-simplex triangulation of round S⁴? Maybe there&#x27;s a known formula.
+
+Look at the 5 vertices more carefully: the coordinates show P_j = (a_j, a_j, x3_j, x4_j). What&#x27;s the distribution of |(x3,x4)| vs |(x1,x2)|?
+
+Actually, wait. Let me look at the coordinate values more carefully:
+
+P1: x1=x2=3.4512, x3=1.3533, x4=2.5103, |(x3,x4)|=2.85, |(x1,x2)|=4.88
+P2: x1=x2=1.6331, x3=-1.4651, x4=1.5058, |(x3,x4)|=2.10, |(x1,x2)|=2.31
+P3: x1=x2=2.7158, x3=-2.5321, x4=-1.1050, |(x3,x4)|=2.76, |(x1,x2)|=3.84
+P4: x1=x2=2.7158, x3=0.4685, x4=-2.7227, |(x3,x4)|=2.76, |(x1,x2)|=3.84
+P5: x1=x2=1.6331, x3=2.0632, x4=-0.3963, |(x3,x4)|=2.10, |(x1,x2)|=2.31
+
+So |(x1,x2)| ranges from 2.31 (P2,P5) to 4.88 (P1). And |(x3,x4)| ranges from 2.10 (P2,P5) to 2.85 (P1).
+
+Interesting: for P2,P5, |x1|=|x2|=1.63 and |(x3,x4)|=2.10. For P1, |x1|=|x2|=3.45 and |(x3,x4)|=2.85.
+
+So both x1≈x2 and |(x3,x4)| are correlated with the P_j index. P1 is furthest from OAB plane (both in x1,x2 and x3,x4), P2/P5 are closest.
+
+Also, P3 and P4 have identical x1=x2 and |(x3,x4)| (Z2 symmetry).
+
+The |(x3,x4)| values are: 2.85 (P1), 2.10 (P2), 2.76 (P3), 2.76 (P4), 2.10 (P5).
+The |(x1,x2)| values are: 4.88 (P1), 2.31 (P2), 3.84 (P3), 3.84 (P4), 2.31 (P5).
+
+So there&#x27;s a clear pattern:
+
+P1: highest in both
+
+P3, P4: middle
+
+P2, P5: lowest
+
+This is consistent with the Z2 structure: Z2 pairs (P2,P5) and (P3,P4).
+
+OK, I think I have enough for a productive response. Let me plan the code for verification.
+
+For verification of Regge equations:
+
+Define edges explicitly from the complex (25 edges).
+
+Compute edge lengths as functions of vertex positions.
+
+Compute ∂S/∂ℓ_e for each edge via numerical differentiation.
+
+Compute ∂V_4/∂ℓ_e for each edge.
+
+Check ∂S/∂ℓ_e = λ ∂V_4/∂ℓ_e (with the same λ = 12.3748).
+
+Alternatively, since the 20D parametrization is full, we can just verify ∂S/∂p = λ∂V/∂p (which we already did in 055 via KKT = 9.5e-6).
+
+Hmm, so the Regge equations are already verified via the 20D gradient check.
+
+What&#x27;s the additional value of the edge-length-based verification? It would give the explicit Λ_e for each edge, showing the distribution.
+
+Let me think about what else might be valuable.
+
+Alternative direction: Instead of verifying what we have, let&#x27;s check if there are BETTER minima with different topologies or different flat structures.
+
+Another alternative: Test the sensitivity of flat=8 minimum to V_4 target. If the structure is robust, it&#x27;s a genuine phase.
+
+Yet another: Since the research program started from &quot;holonomy → curvature&quot;, maybe we should verify that the Regge solution corresponds to a holonomy configuration. That&#x27;s the fundamental motivation.
+
+Hmm. Let me think about what the user might be interested in.
+
+Given the context (CURRENT_STATE.md, index.json showing the research program), the user is interested in:
+
+Building an understanding of discrete quantum gravity
+
+Verifying that the framework is consistent
+
+Making progress toward &quot;quantum of geometry&quot;
+
+At this stage, I think the most valuable next step is:
+
+Test the robustness of the flat=8 minimum:
+
+Vary V_4 from V_base/10 to V_base × 10
+
+Check if flat=8 persists and Λ_eff scales as expected
+
+If it does, we have a genuine &quot;solution family&quot;
+
+Verify Regge equations explicitly via edge lengths (as a sanity check)
+
+Investigate the flat=4 minima (S=333.26, second most common)
+
+Let me propose a code that does these things:
+
+V_4 scaling test with flat=8 structure
+
+Explicit edge-length Regge equations verification
+
+Characterization of the flat=4 minimum
+
+Let me write this code.
+
+Actually, I realize the user might want to move toward a specific research direction rather than continuing exploration. Let me suggest:
+
+Where we are:
+
+We have a genuine 20D minimum (S=332.86, flat=8, Z2 × Z2 symmetry)
+
+Λ_eff = 6.19 at fixed V_4 = 17.44
+
+Λ_eff is roughly 1.7× the &quot;round S⁴&quot; value (3.685)
+
+What this means:
+
+The 14-simplex triangulation does NOT give round S⁴
+
+Instead, it gives a specific &quot;spike&quot; configuration with 6 flat triangles
+
+Questions:
+
+Is this a genuine approximation to S⁴ or a pathology?
+
+What&#x27;s the &quot;typical&quot; Regge solution for 14 simplices on S⁴?
+
+Can we improve the approximation by different triangulation?
+
+Actually, let me look at the physical meaning of Λ_eff &gt; Λ_round. In Regge, Λ_eff = (1/2) dS/dV at fixed shape. For a &quot;spherical&quot; configuration, this should equal Λ (the cosmological constant in S = S_Regge - 2ΛV).
+
+For round S⁴, the &quot;effective cosmological constant&quot; from the metric is Λ = √24/R² = √24 π / √V_4 (for V_4 = (8/3)π²R⁴).
+
+Our Λ_eff = 6.19 vs Λ_round = 3.685. So Λ_eff/Λ_round = 1.68.
+
+This means the 14-simplex Regge solution has HIGHER effective curvature than round S⁴. That&#x27;s consistent with &quot;spike&quot; configuration - peaks have higher local curvature.
+
+Alternatively, the discretization has a systematic error. For few simplices, the &quot;effective&quot; Λ might differ from round Λ.
+
+Hmm.
+
+Let me think about what the user might want next. Options:
+
+Verify Regge equations explicitly (edge-length based)
+
+Test V_4 scaling
+
+Investigate flat=4 minimum
+
+Try 25D edge-length formalism (more general parametrization)
+
+Try different triangulation (different complex)
+
+I think (1) + (2) is the natural next step. Verification + robustness.
+
+Actually, another important question: is the flat=8 minimum the &quot;true&quot; minimum, or is it just a nearby minimum that trust-constr found? Maybe there&#x27;s a lower minimum that requires better optimization.
+
+But we did 15 multi-start in 055, and flat=8 (S=332.86) was the lowest. So it seems to be the global minimum in the tested basins.
+
+Another question: what happens with 25D edge-length formalism? The edge lengths are the &quot;canonical&quot; Regge variables. Maybe 25D reveals more.
+
+For 25D edge-length formalism, we need:
+
+25 edge lengths ℓ_e
+
+14 4-simplex volumes V_σ(ℓ_e) (functions of 10 edge lengths per simplex)
+
+40 triangle areas A_T(ℓ_e) (functions of 3 edge lengths per triangle)
+
+40 dihedral angles θ_T(ℓ_e) = 2π - Σ_σ δ(σ, T)
+
+That&#x27;s a lot of machinery. The 20D is simpler and equivalent (for realizable configurations).
+
+Hmm, let me just go with verification + scaling test.
+
+Let me write the code:
+
+python
+# Verify Regge equations at 20D minimum
+# 1. Compute edge length gradients ∂S/∂ℓ_e
+# 2. Compute ∂V/∂ℓ_e
+# 3. Check ∂S/∂ℓ_e = λ ∂V/∂ℓ_e
+# 4. Scaling test: V_4 × {0.5, 2, 4, 8} - does flat=8 persist?
+Actually, I realize there&#x27;s a subtlety with edge-length formulation. In our 20D parametrization, we have 20 vertex coords p. Edge lengths are functions ℓ_e(p). If p is at a critical point (∇_p S = λ∇_p V), does that imply ∂S/∂ℓ_e = λ ∂V/∂ℓ_e?
+
+By chain rule: ∂S/∂p_i = Σ_e (∂S/∂ℓ_e)(∂ℓ_e/∂p_i)
+
+At the minimum: ∂S/∂p_i = λ ∂V/∂p_i = λ Σ_e (∂V/∂ℓ_e)(∂ℓ_e/∂p_i)
+
+So Σ_e (∂S/∂ℓ_e - λ ∂V/∂ℓ_e)(∂ℓ_e/∂p_i) = 0 for all i.
+
+The 20×25 matrix (∂ℓ_e/∂p_i) has rank ≤ min(20, 25) = 20 (generally full rank = 20).
+
+So ∂S/∂ℓ_e - λ∂V/∂ℓ_e is in the 5D nullspace of (∂ℓ_e/∂p)^T.
+
+Hmm, so edge-length Regge equations are NOT automatically satisfied. Only the 20 combinations (via p) are.
+
+But wait, since ℓ_e are the parameters and p is a parametrization, if p* is a minimum in p-space, it&#x27;s also a minimum in ℓ-space (locally). So ∂S/∂ℓ_e should also be λ∂V/∂ℓ_e at p*.
+
+Hmm, but the chain rule says Σ_e (∂S/∂ℓ_e - λ∂V/∂ℓ_e)(∂ℓ_e/∂p_i) = 0. This doesn&#x27;t mean each (∂S/∂ℓ_e - λ∂V/∂ℓ_e) = 0. Only their sum weighted by ∂ℓ_e/∂p_i is zero.
+
+So in 20D parametrization, we might not have ∂S/∂ℓ_e = λ∂V/∂ℓ_e. We might have some residual in the 5 directions orthogonal to (∂ℓ_e/∂p).
+
+BUT, since the 20D parametrization is essentially &quot;full&quot; (given the gauge), any variation in edge lengths can be realized via vertex variations (generically). So if ∂S/∂ℓ_e ≠ λ∂V/∂ℓ_e for some edge, then varying that edge alone would change S differently from varying λV. But the edge variation is realizable via p variation (if the geometry is realizable). Hmm.
+
+Actually, let me think again. If you vary only one edge length ℓ_e (keeping others fixed), can you realize this as a vertex variation? No, generically you can&#x27;t. The 20D parametrization imposes constraints on the 25 edge lengths (there are relations).
+
+So &quot;vary only ℓ_e&quot; might not correspond to a valid vertex configuration. In that case, ∂S/∂ℓ_e (naively) doesn&#x27;t correspond to a physical variation.
+
+The proper Regge equations are ∂S/∂ℓ_e = 0 WITHOUT any constraint on ℓ_e - but this requires the edge lengths to be independent variables (which they are, in the formal Regge calculus).
+
+Hmm, this is a known subtlety. In practice, for a complex with 8 vertices in 4D, 25 edge lengths have 5 constraints (25 - 20 = 5). These constraints are global - not all edge-length configurations are realizable in R⁴.
+
+For the actual physics, we should either: (a) Treat edge lengths as independent (25D), find ∂S/∂ℓ_e = 0, check if realized by valid vertex positions (b) Treat vertex coords as independent (20D), find ∂S/∂p = λ∂V/∂p
+
+Option (a) is the &quot;canonical&quot; Regge. Option (b) is more restrictive (20D subspace of 25D).
+
+Our solution (S=332.86) is a solution of (b) but might not satisfy (a) - because the nullspace of (∂ℓ_e/∂p) might have nonzero ∂S/∂ℓ_e.
+
+For the research program, this distinction is important. If we want to claim &quot;we have a Regge solution&quot;, we need to verify (a).
+
+But also, since we&#x27;re computing S_Regge from vertex positions (and thus from edge lengths), option (a) with the standard formula should give the same S.
+
+The subtlety is: at the minimum found via (b), is ∂S/∂ℓ_e = 0 for all 25 edges (where ℓ_e are independent)?
+
+If the minimum is &quot;interior&quot; to the feasible region (i.e., 20D parametrization is locally a submersion onto 25D edge lengths minus 5 constraints), then it should satisfy (a) up to the nullspace.
+
+Hmm, this is getting into technicalities. Let me just verify both:
+
+Verify ∂S/∂p = λ ∂V/∂p in 20D (already done - KKT = 9.5e-6)
+
+Verify ∂S/∂ℓ_e = λ&#x27; ∂V/∂ℓ_e in 25D (edge lengths as parameters)
+
+For (2), I need to parametrize by edge lengths. But then computing 4-simplex volumes and dihedral angles from edge lengths requires standard formulas.
+
+Actually, for our complex, we could:
+
+Compute edge lengths from vertex positions (at the minimum)
+
+Perturb one edge length at a time
+
+Recompute S (using standard Regge formulas from edge lengths)
+
+Check ∂S/∂ℓ_e = λ ∂V/∂ℓ_e
+
+But the &quot;standard Regge formula from edge lengths&quot; - that&#x27;s the Cayley-Menger determinant for volumes, and complex formulas for dihedral angles.
+
+Alternatively, easier: perturb edge length ℓ_e while keeping the vertex positions otherwise constrained... but that&#x27;s basically what (b) does.
+
+Hmm, this is really getting complicated. Let me think about whether there&#x27;s a simpler path.
+
+Alternative: Just verify by checking if our S_Regge formula is consistent. We compute S via vertex positions. If we perturb vertices slightly, S changes as predicted. The KKT condition (9.5e-6) confirms the 20D minimum. This IS a Regge stationary point (in the sense of &quot;∂S = λ∂V&quot; for all achievable variations).
+
+For the physics, what matters is:
+
+Does this represent a solution to Einstein&#x27;s equations (with cosmological constant)?
+
+For Regge calculus on S⁴, the &quot;solution&quot; should be one where every 4-simplex has zero 4D Einstein tensor... which is not well-defined in Regge calculus (Regge is more like &quot;distributional&quot; Einstein).
+
+Actually, in Regge calculus, the Regge equations ARE the discrete Einstein equations. So satisfying ∂S_Λ/∂ℓ_e = 0 for all edges IS the discrete Einstein equations.
+
+For our 20D parametrization, we&#x27;ve shown ∇S = λ∇V, which is the constrained critical point. But is this the same as ∂S_Λ/∂ℓ_e = 0?
+
+For that, we need the 25D edge-length variations to be achievable in the 20D parametrization. But 25 &gt; 20, so 5 variations are &quot;unachievable&quot; (correspond to non-realizable edge length configurations).
+
+Actually, since our complex IS realizable in R⁴ (we have the vertex positions), any small variation of edge lengths that preserves realizability is achievable. Non-realizable variations are &quot;off-manifold&quot;.
+
+For the discrete Einstein equations to hold, we need ∂S_Λ/∂ℓ_e = 0 only along directions that stay on the manifold (i.e., realizable edge length variations). That&#x27;s what the 20D parametrization gives us.
+
+So our KKT condition (∇S = λ∇V in 20D) IS the correct Regge equation for this complex (in the tangent space of realizable configurations at fixed V_4).
+
+Hmm OK. So we have a genuine Regge solution.
+
+Let me think about the next step differently.
+
+What&#x27;s the physical significance of our 20D minimum?
+
+The 20D minimum has:
+
+Z2 × Z2 automorphism symmetry
+
+6 flat triangles (all AB-based)
+
+2 additional flat triangles
+
+Λ_eff = 6.19 at V_4 = 17.44
+
+Compare with round S⁴:
+
+SO(5) symmetry (order 120, much larger)
+
+No flat triangles
+
+Λ_round = 3.685
+
+The 14-simplex triangulation cannot support SO(5) symmetry (too few simplices). The best it can do is Z2 × Z2.
+
+The &quot;flat=8&quot; minimum might be the &quot;best approximation&quot; to round S⁴ given the symmetry constraints.
+
+Or it might be a genuinely different configuration.
+
+Another thought: Maybe the flat=8 configuration is a &quot;quantum foam&quot; state - not approximating classical geometry, but representing quantum fluctuations.
+
+Or maybe it&#x27;s related to the specific 14-simplex triangulation, and a different triangulation would give a better approximation.
+
+OK, let me just plan the next steps. I think:
+
+Verify Regge equations explicitly (via edge-length perturbations) - gives confirmation
+
+Check scaling behavior - V_4 × {0.5, 2, 4} - is flat=8 structure robust?
+
+Characterize flat=4 minimum - what structure does it have?
+
+Check 25D edge-length formalism - is there a lower minimum?
+
+Let me focus on 1 + 2 as the immediate next step.
+
+Actually, I want to think about a potentially important observation from 055.
+
+The 20D minimum has 6 flat triangles among AB-based, and 2 additional:
+
+(O,P1,P3)
+
+(O,P1,P4)
+
+The flat=4 minimum in 055 has 4 flat triangles. Let me see if any of them are the same as the flat=8 minimum&#x27;s.
+
+Actually, wait - we don&#x27;t have the flat=4 minimum&#x27;s exact configuration in 055. Just S=333.26, flat=4, success=False.
+
+Hmm, one more thought: the fact that flat=8 has S LOWER than flat=2 (332.86 vs 334.28) is significant. In 15D, flat=2 had lower S (677 vs 761). So the &quot;flatness penalty&quot; flipped sign in 20D.
+
+In other words:
+
+15D: flat=2 (S=677) is more stable than flat=8 (S=761, a saddle)
+
+20D: flat=8 (S=333) is more stable than flat=2 (S=334)
+
+The flat=8 configuration became the &quot;preferred&quot; one in 20D. That&#x27;s interesting.
+
+What about flat=10 (S=336.53, 338.47, success=False)? Might be even lower if fully converged.
+
+What about flat=12? From 054 start 9: S=336.77, flat=12. That&#x27;s between flat=8 and flat=10 in S.
+
+So maybe as flat increases, S increases slightly. Or maybe there&#x27;s a non-monotonic relationship.
+
+Let me propose next steps:
+
+Immediate: Verify flat=8 minimum&#x27;s Regge equations explicitly (edge-length based) + scaling test
+
+Then: Characterize flat=10, flat=12 minima (if real) - understand the &quot;flatness spectrum&quot;
+
+Longer term: Compare with round S⁴ discretization, understand physical meaning
+
+Alright, let me write the code for the next step.
+
+python
+# (K) Verification and scaling
+# 1. Explicit edge-length Regge equations at 20D minimum
+# 2. Scaling: V_4 × {0.25, 0.5, 2, 4, 8} - does flat=8 persist?
+# 3. Flat=4 minimum characterization
+Let me code this up.
+
+Actually, the edge-length Regge equations are tricky because of the 5 constraints. Let me think again.
+
+Simpler approach: Just compute the &quot;effective&quot; Regge equations in 20D parametrization, but express the result in terms of edge lengths. Show that at the minimum, ∇_p S = λ∇_p V implies for each &quot;realizable&quot; edge length direction, ∂S/∂ℓ_e = λ&#x27;∂V/∂ℓ_e with some λ&#x27; (which might not be the same λ).
+
+Hmm, this is getting complicated. Let me simplify: just verify that S is at a constrained minimum, and test scaling.
+
+Actually, let me do something different. Let me verify the Regge equations by direct computation:
+
+For each edge e (25 edges):
+
+Compute ℓ_e at the minimum
+
+Compute ∂S/∂ℓ_e via finite difference (perturb ℓ_e, adjust all vertex coords minimally while keeping other edges... no, this is hard)
+
+Alternative: Perturb the vertex positions in the direction that changes ℓ_e maximally (gradient of ℓ_e wrt p). Then compute ∂S/∂ℓ_e ≈ (∇_p S · (∂ℓ_e/∂p)) / ||∂ℓ_e/∂p||².
+
+Then check if ∂S/∂ℓ_e = λ_e ∂V/∂ℓ_e for all edges with the same λ.
+
+This requires ∂ℓ_e/∂p which is easy (edge length is norm of vertex difference).
+
+Hmm, this would work but is a bit convoluted.
+
+Simpler: Just report ∇_p S at the minimum (= λ ∇_p V, λ = 12.3748), and ∇_p ℓ_e for each edge. Then compute ∂S/∂ℓ_e ≈ ∇_p S · (∂ℓ_e/∂p) / ||∂ℓ_e/∂p||² (directional derivative along edge length gradient).
+
+Alternatively: report the &quot;would-be&quot; ∂S_Λ/∂ℓ_e = (∂S/∂ℓ_e) - (λ/2)∂V/∂ℓ_e... hmm, this is the Regge equation with Λ = λ/2 = 6.19.
+
+OK, let me just do a simpler verification: compute for each edge e, the directional derivative of S_Λ (with Λ = λ/2 = 6.19) along the direction that changes ℓ_e maximally. Report all 25 values. If they&#x27;re all ~zero, we have a Regge solution.
+
+Let me code this up:
+
+python
+def S_Lambda_20d(p, Lam):
+    return S_20d(p) - 2*Lam*V_20d(p)
+
+# At the minimum, check ∂S_Lambda/∂ℓ_e = 0 for all 25 edges
+# Direction for changing ℓ_e: dℓ_e/dp
+Actually, let me not overthink this. Let me propose:
+
+V_4 scaling test: Aja 20D optimointi (from flat=8 start) with V_4 = V_base × {0.25, 0.5, 1, 2, 4, 8}. Tarkista: säilyykö flat=8 struktuuri? Miten S skaalautuu?
+
+Flat=10 and flat=12 investigation: yritä konvergoi tarkemmin ja karakterisoi nämä
+
+Explicit Regge equations (optional): verify ∂S_Λ/∂ℓ_e = 0 for all 25 edges at flat=8 minimum
+
+Let me write code for 1 and 2. 3 is optional and complex.
+
+Actually, thinking again - let me just propose the next step clearly and let the user decide.
+
+Actually, I should also consider: is there a &quot;canonical&quot; configuration for Regge S⁴ that we should compare to?
+
+The &quot;regular 4-simplex&quot; (5 vertices, 1 4-simplex) is a different thing - it&#x27;s the simplest S⁴... no wait, one 4-simplex is a 4-ball, not S⁴. S⁴ needs to be triangulated by ≥ 2 4-simplices glued.
+
+The minimal triangulation of S⁴ has 5 vertices and... hmm, actually I&#x27;m not sure. The boundary of a 5-simplex is S⁴ (with 6 vertices, 15 edges, 20 triangles, 15 tetrahedra, 6 simplices). But we have 8 vertices and 14 simplices, so our complex is different.
+
+Alternative: The &quot;standard&quot; triangulation of S⁴ with 6 vertices is the boundary of 5-simplex (6 vertices). We have 8 vertices, 14 simplices - that&#x27;s a different triangulation.
+
+Hmm, I realize we&#x27;ve been analyzing ONE triangulation, and we don&#x27;t have a comparison with the &quot;canonical&quot; triangulation of S⁴.
+
+Let me look at the minimal triangulations of S⁴:
+
+Boundary of 5-simplex: 6 vertices, 15 edges, 20 triangles, 15 tetrahedra, 6 simplices
+
+Boundary of 6-simplex: 7 vertices, 21 edges, 35 triangles, 35 tetrahedra, 21 simplices
+
+Our complex: 8 vertices, 25 edges, 40 triangles, 35 tetrahedra, 14 simplices.
+
+Hmm, 14 simplices with 8 vertices. The boundary of 5-simplex has 6 simplices with 6 vertices. The boundary of 6-simplex has 21 simplices with 7 vertices.
+
+14 simplices is between 6 and 21. But with 8 vertices. So it&#x27;s a non-boundary-of-simplex triangulation.
+
+Actually, the minimal triangulation of S⁴ is... I think it&#x27;s 5 vertices? With just 1 simplex and its boundary? No, S⁴ can be triangulated with 5 vertices:
+
+5 vertices, 10 edges, 10 triangles, 5 tetrahedra, 1 simplex = the 4-simplex itself. But this is a 4-ball, not S⁴.
+
+Hmm. Actually, a triangulation of S⁴ needs at least... let me think. The Euler characteristic of S⁴ is 2. With V vertices, E edges, F triangles, T tetrahedra, S simplices, we need V - E + F - T + S = 2.
+
+With V = 5, we need... 5 - 10 + 10 - 5 + 1 = 1. Not 2. So 5 vertices insufficient.
+
+With V = 6: 6 - 15 + 20 - 15 + 6 = 2. ✓ This is the boundary of 5-simplex.
+
+So minimum is 6 vertices for S⁴ triangulation, giving 6 simplices.
+
+Our complex has 8 vertices, 14 simplices. That&#x27;s a non-minimal triangulation.
+
+OK, this is getting deep. Let me just suggest next steps.
+
+I&#x27;ll propose:
+
+V_4 scaling test - does the flat=8 structure persist?
+
+Flat=10, flat=12 minima - characterize them
+
+Optional: explicit edge-length Regge verification
+
+Let me write the code for 1 and 2. That&#x27;s the most valuable next step.
+
+Actually, one more thought. The user has been very systematic. Maybe they&#x27;d want to:
+
+Confirm what we have (flat=8 minimum is genuine)
+
+Test robustness (scaling)
+
+Compare with expectations (round S⁴)
+
+Move forward
+
+Let me write:
+
+python
+# (K) V_4 SCALING TEST + FLAT-10/FLAT-12 CHARACTERIZATION
+Code structure:
+
+Optimize from flat=8 start at V_4 = V_base × {0.1, 0.25, 0.5, 1, 2, 4, 8}
+
+For each, report: S_min, flat count, min4V, Λ_eff, whether structure persists
+
+Also optimize from flat=10 start (from 055) at V_4 = V_base × {0.5, 1, 2}
+
+Check for flat=12, flat=14 configurations
+
+Let me write this.
+
+Actually, one more important thing: let me not overengineer. The user might want a focused next step, not too many options. Let me propose ONE clear thing: V_4 scaling test to understand flat=8 robustness.
+
+And then mention that after that we can do edge-length verification or explore further.
+
+Actually, let me propose BOTH:
+
+V_4 scaling (test robustness)
+
+Flat=10/12 deeper investigation
+
+These are related and can be done in one code.
+
+OK let me write the code now.
+
+For the analysis, let me think about what would be interesting to see:
+
+If V_4 scaling shows:
+
+Same flat=8 structure at all V_4 → &quot;universal&quot; structure, scales as S ∝ V_4 × constant, Λ_eff constant
+
+Different structure at some V_4 → phase transition
+
+Λ_eff varies with V_4 → not self-similar (would be strange for a pure gravitational theory)
+
+For flat=10/12:
+
+If genuine minima (success=True), characterize their structure
+
+Compare Z2 symmetry: do they preserve it?
+
+Compare flat triangle sets: are they superset/subset of flat=8&#x27;s?
+
+Let me think about the expected results. In 055, flat=10 was found at S=336.53 (success=False) and S=338.47 (success=False). So these weren&#x27;t fully converged. If we converge them:
+
+Probably flat=10, success=True
+
+Maybe S drops to ~335 or lower
+
+Structure: might have additional flat triangles
+
+For flat=12:
+
+Found at S=336.77 in 054 start 9 (success=False)
+
+Hmm, this was at S=336.77 - let me check if this was in 20D or 15D. In 054, start 9 was 20D trust-constr. Actually 054 was 20D but from 15D starts... wait no.
+
+Let me look at 054 again:
+
+Section [3] was 20D multi-start
+
+start 9 gave S=336.7726, flat=12, min4V=5.945e-02, success=False
+
+So flat=12 was found in 20D but success=False.
+
+If fully converged, might be a genuine flat=12 minimum.
+
+OK, let me write the code for scaling + flat=10/12.
+
+Actually, I realize I should be more strategic. Let me think about what the most informative next step is:
+
+Option A: V_4 scaling test - understand if flat=8 is universal
+Option B: Converge flat=10/12 - expand the &quot;phase diagram&quot;
+Option C: Verify Regge equations - formal verification
+Option D: 25D edge-length formalism - more general parametrization
+
+I think A is most informative and easiest to interpret. B is also good but might give marginal results (small S differences).
+
+Actually, if A shows universality (flat=8 at all V_4), that&#x27;s a strong finding. If it shows phase transitions, that&#x27;s also interesting.
+
+Let me propose A with a small extension: also test at a few V_4 values whether flat=10 or flat=12 appears.
+
+OK let me write the code.
+
+Wait, one more consideration: the flat=8 minimum had Λ_eff = 6.19. What&#x27;s the &quot;theoretical&quot; Λ_eff for round S⁴? We computed Λ_round = √24 π / √V_4 ≈ 3.685.
+
+Hmm, if S ∝ V_4 × constant in the scaling, Λ_eff is constant. But that would be strange because Λ has dimensions of 1/length².
+
+Wait, V_4 has dimensions of length⁴. So if S ∝ V_4, then S has dimension length⁴... which matches (Regge action in 4D).
+
+And Λ_eff = (1/2)(dS/dV_4) has dimensions... well, Λ_eff = 6.19, dimensionless in our units.
+
+If V_4 scales as R⁴, then Λ_eff has dimensions of 1/R² to make S dimensionless (in some units). Actually in Regge, S is dimensionless (δ dimensionless × area has length² × dimensionless = length², but total action has dimensions of length²... in units where ħ=1 and G=1, action is dimensionless, but in standard units it&#x27;s ħ×area).
+
+OK this is getting into units issues. Let me just say: Λ_eff depends on V_4 as Λ_eff ∝ V_4^(-1/2) for dimensional consistency, OR it&#x27;s constant if the shape doesn&#x27;t change with V_4.
+
+For a scaling solution: if V_4 = λ⁴ V_base, then coordinates scale as λ, S scales as λ² × S_base (since S ∝ δ×A, δ is dimensionless, A ∝ λ²). So S/V_4 ∝ λ²/λ⁴ = λ^(-2). So S/V_4 scales as V_4^(-1/2).
+
+Therefore Λ_eff = (1/2)(S/V_4) × ... hmm, actually Λ_eff = (1/2)dS/dV_4.
+
+If S = c × V_4^(1/2) (scaling), then dS/dV_4 = (1/2) c V_4^(-1/2), so Λ_eff = (1/4) c V_4^(-1/2).
+
+For our numbers: S = 332.86, V_4 = 17.44. If S = c V_4^(1/2), then c = 332.86 / √17.44 = 332.86 / 4.176 = 79.7.
+Then Λ_eff = (1/4) × 79.7 / √17.44 = (1/4) × 79.7 / 4.176 = 4.77.
+
+Hmm, but our actual Λ_eff = 6.19. So the scaling isn&#x27;t exactly S ∝ V_4^(1/2).
+
+Or maybe S is not ∝ V_4^(1/2) but some other power. Let me fit: if S = c V_4^α, then Λ_eff = (α/2) c V_4^(α-1).
+
+For Λ_eff to be dimensionally consistent with Λ ~ 1/R² = V_4^(-1/2), we need α - 1 = -1/2 → α = 1/2.
+
+So theoretically S ∝ V_4^(1/2) for a scale-invariant solution. Our numbers give c = 79.7 but Λ_eff = 6.19 (vs 4.77 predicted).
+
+Discrepancy suggests either:
+
+S is not ∝ V_4^(1/2) (shape changes with V_4)
+
+Λ_eff has additional contribution
+
+Numerical errors
+
+Testing V_4 scaling would resolve this!
+
+If S ∝ V_4^(1/2) exactly, then Λ_eff × √V_4 = constant across V_4 values.
+
+Let me include this in the code: fit S = c V_4^α and see what α is.
+
+OK let me write the code now.
+
+Actually, one more thought about the physics. In Regge calculus with Λ:
+
+For round S⁴, the solution has Λ = √24/R² (dimensionally correct)
+
+For our 14-simplex complex, the solution has Λ_eff = 6.19
+
+If Λ = √24/R² and Λ_eff = √24/R_eff², then R_eff = √(√24/Λ_eff) = √(4.899/6.19) = 0.89.
+
+And V_4 for round S⁴ with radius R is (8/3)π²R⁴. For R = 0.89: V_4 = (8/3)π² × 0.89⁴ = (8/3) × 9.87 × 0.625 = 16.45.
+
+Our V_4 = 17.44. Close to 16.45!
+
+So the 14-simplex complex with Λ_eff = 6.19 has an &quot;effective radius&quot; R_eff ≈ 0.89 and V_4 ≈ 16.45 (vs our 17.44, 6% off).
+
+Hmm, this suggests the solution IS roughly a &quot;sphere&quot; with R ≈ 0.9, just discretized imperfectly.
+
+But then why 6 flat triangles?
+
+Hmm, in a discretization of a sphere, some triangles might be flat by accident, or the triangulation might have some inherent flatness.
+
+Actually, wait. In a &quot;coarse&quot; triangulation of S⁴, the &quot;flat&quot; triangles might be an artifact of symmetry. For instance, if the triangulation respects a discrete subgroup of SO(5), some triangles might have δ = 0 by symmetry.
+
+Let me think: our flat triangles are all (A,B,P_j) plus (O,P1,P3), (O,P1,P4).
+
+The (A,B,P_j) triangles all share the edge AB. So there&#x27;s a &quot;corridor&quot; along AB that&#x27;s flat.
+
+Hmm, this is a strange structure for a sphere.
+
+Actually, one possibility: the 14-simplex complex with our specific triangulation has a &quot;double-cover&quot; or &quot;fold&quot; structure. The AB-edge is like a &quot;seam&quot; where the two &quot;hemispheres&quot; meet, and the seam is flat.
+
+Or maybe the triangulation has some kind of degenerate structure that&#x27;s realized in 20D but not in &quot;true&quot; S⁴.
+
+I&#x27;m overthinking this. Let me just propose the next steps.
+
+Let me write clean code for the next step:
+
+python
+# (K) V_4 SCALING TEST + FLAT=10/12 CHARACTERIZATION
+Structure:
+
+V_4 scaling: optimize from flat=8 start at V_4 × {0.25, 0.5, 1, 2, 4}
+
+For each, report S, flat count, min4V, Λ_eff, and fit S vs V_4
+
+Converge flat=10, flat=12 starts (from 054/055)
+
+Characterize converged results
+
+OK let me write this. I need to be concise but complete.
+
+Let me actually reconsider. Maybe I should propose something more focused. Like:
+
+Just do the V_4 scaling test (5-6 runs, quick) → answer whether flat=8 structure is universal.
+
+That&#x27;s a clean, focused next step with a clear question and answer.
+
+Or:
+
+Just converge flat=10/12 → answer whether there are multiple phases.
+
+Or both. Let me include both but keep it tight.
+
+Let me also think about what result we might get. If scaling shows same flat=8 at all V_4, then:
+
+flat=8 is universal (independent of V_4)
+
+S ∝ V_4^α for some α
+
+Λ_eff varies as V_4^(α-1)
+
+If scaling shows phase transitions, then:
+
+flat=8 is one phase among several
+
+V_4 determines which phase is preferred
+
+OK let me write the code.
+
+For fitting: S vs V_4, use log-log fit. If α ≈ 0.5, good (matches dimension analysis).
+
+Let me also think about V_4 range. Baseline V_4 = 17.44. If we go from 0.25× to 4× V_4, that&#x27;s V_4 ∈ [4.36, 69.76]. Wide enough to see scaling.
+
+But if V_4 is too small, min4V might be too small (near degenerate). If too big, other issues.
+
+Let me use range [0.25, 4] × V_base to start.
+
+OK writing the code now. Let me structure it:
+
+python
+# =============================================================
+# (K) V_4 SCALING TEST + FLAT=10/12 CONVERGENCE
+# =============================================================
+import numpy as np
+from itertools import combinations
+from scipy.optimize import minimize
+
+# ... setup (same as 055) ...
+
+# =============================================================
+print(&quot;(K) V_4 SCALING TEST + FLAT=10/12 CONVERGENCE&quot;)
+print(&quot;=&quot;*78)
+
+# [1] V_4 scaling from flat=8 start
+print(&quot;\n[1] V_4 scaling from flat=8 minimum&quot;)
+
+# Use the 20D flat=8 minimum from 055 as start
+x_flat8 = np.array([
+    3.4512, 3.4512, 1.3533, 2.5103,
+    1.6331, 1.6331, -1.4651, 1.5058,
+    2.7158, 2.7158, -2.5321, -1.1050,
+    2.7158, 2.7158, 0.4685, -2.7227,
+    1.6331, 1.6331, 2.0632, -0.3963,
+])
+
+V_base = V_20d(x_flat8) # should be 17.44
+print(f&quot;  Start flat=8: S={S_20d(x_flat8):.4f}, V={V_base:.4f}&quot;)
+
+# Try different V_4 targets
+V_scale_factors = [0.25, 0.5, 1.0, 2.0, 4.0] scaling_results = []
+
+for factor in V_scale_factors:
+    V_target = factor * V_base
+    # Scale start
+    x0 = x_flat8 * (factor ** 0.25)
+    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda x: V_20d(x) - V_target}
+    res = minimize(S_20d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_20d,
+                   constraints=cons,
+                   options={&#x27;maxiter&#x27;: 3000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10})
+    Sr, fc, flats = S_and_flat_20d(res.x)
+    V4s = simplex_4volumes(vertices_20d(res.x))
+    V_ach = V4s.sum()
+    # Lambda_eff = dS/(2 dV) - approximate from finite difference
+    # Actually, use KKT: at optimum ∇S = λ∇V, Λ_eff = λ/2
+    gS = num_grad(S_20d, res.x); gV = num_grad(V_20d, res.x)
+    lam = np.dot(gS, gV) / np.dot(gV, gV) if np.dot(gV,gV) &gt; 0 else np.nan
+    Lam_eff = lam / 2 if np.isfinite(lam) else np.nan
+
+    print(f&quot;\n  V_4 = {factor:.2f} × V_base = {V_target:.4f}&quot;)
+    print(f&quot;    S_min = {Sr:.4f}, flat = {fc}&quot;)
+    print(f&quot;    min4V = {V4s.min():.3e}, Λ_eff = {Lam_eff:.4f}&quot;)
+    print(f&quot;    success = {res.success}&quot;)
+
+    # Z2 symmetry check
+    V = vertices_20d(res.x)
     edge_set = set()
     for s in simplices:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
+    perm = {1:1, 2:5, 3:4, 4:3, 5:2}
     def remap(v):
-        if v in ['O','A','B']: return v
-        perm = {1:1, 2:5, 3:4, 4:3, 5:2}
-        return f'P{perm[int(v[1:])]}'
+        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
+        return f&#x27;P{perm[int(v[1:])]}&#x27;
     max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
                        np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
                    for e in edge_set)
-    print(f&quot;  Z2 symmetry check: max edge diff = {max_diff:.4e}&quot;)
-
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;DONE -- copy the full console output for analysis&quot;)
-print(&quot;=&quot;*78)
-</code></pre>
-<h2 id="mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</h2>
-<p><strong>Osio [1]</strong> — Oikea Lagrangen Hessian:
-- <code>||∇S - λ∇V||</code>: jos pieni (&lt; 1e-2), KKT-ehdot toteutuvat → piste on todella kriittinen piste
-- Eigenarvojen etumerkit: jos nyt positiivisia → pisteet <strong>ovat</strong> minimejä (aiempi diagnoosi oli artefakti λH_V:n puutteesta). Jos edelleen negatiivisia → satulat vahvistuvat
-- <strong>Tämä on kriittinen tarkistus</strong> — se ratkaisee, oliko 053:n johtopäätös oikea</p>
-<p><strong>Osio [2]</strong> — 20D-yleistys:
-- <code>[2a]</code>: jos 15D-kriittinen piste EI ole 20D-kriittinen (KKT-residuaali suuri), se tarkoittaa, että optimoija olisi halunnut liikkua (x₃,x₄)-suunnassa mutta 15D-rajoite esti sen. Tämä vahvistaa, että 15D on rajoittunut
-- <code>[2b]</code>: 20D-Hessian eigenarvojen etumerkit kertovat, ovatko pisteet satuloita myös 20D:ssä vai muuttuvatko ne minimeiksi</p>
-<p><strong>Osio [3]</strong> — 20D multi-start:
-- Löytyykö <strong>aitoja minimejä</strong> (index 0) 20D:ssä?
-- Jos löytyy: karakterisoi ne (S, flat-määrä, symmetria)
-- Jos ei: 15D:n satulat ovat 20D:n satuloita, ja ongelma on fundamentaalimpi</p>
-<h2 id="mita-tama-tarkoittaa-tutkimusohjelmalle">Mitä tämä tarkoittaa tutkimusohjelmalle</h2>
-<p>Jos 20D:ssä löytyy aitoja minimejä, voimme siirtyä eteenpäin niiden karakterisointiin. Jos ei — jos kaikki kriittiset pisteet ovat satuloita myös 20D:ssä — se on itsessään tärkeä tulos: <strong>14-simplikaation kompleksilla ei ole sisäistä minimiä S⁴-topologialla, mikä on linjassa Λ = 0 -Reggen teorian kanssa</strong>. Silloin seuraava askel on joko:</p>
-<ul>
-<li><strong>25D edge-length formalismi</strong> (vielä yleisempi)</li>
-<li><strong>Regge-yhtälöt suoraan</strong> (∂S/∂ℓ_e = 0 kaikille 25 särmälle)</li>
-<li><strong>Erilainen toiminto</strong> (esim. Holst-toiminto, jossa on Barbero-Immirzi-parametri γ)</li>
-</ul>
-<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (21.6 kt)</summary><div class="thinking-body">The user shared console output from the Hessian analysis. Key findings:
-
-Both minima are saddles, not true minima — GLOBAL_MIN has index 4 (4 negative eigenvalues), FLAT_RICH has index 6 (6 negative eigenvalues) in the constrained problem.
-
-Combinatorial automorphism group is Z₂ only — just (1,5,4,3,2) = (2 5)(3 4). No larger symmetry.
-
-Both minima respect the Z₂ symmetry to high precision (relative diff ~10^-6 to 10^-7).
-
-The SLSQP &quot;minima&quot; are not true minima — they are saddles on the constrained manifold.
-
-This is significant. It means our previous &quot;minima&quot; from multi-start are actually saddle points. The constrained optimization (SLSQP with equality constraint) converged to points that aren&#x27;t even locally optimal.
-
-Why? Because SLSQP doesn&#x27;t guarantee finding local minima — it finds critical points of the Lagrangian. If the constraint manifold has saddles, SLSQP may terminate at them.
-
-Wait — SLSQP is designed to find minima. But if it terminates at a saddle, that suggests:
-
-The constraint surface has multiple critical points
-
-SLSQP stopped at one that isn&#x27;t a minimum
-
-Or numerical issues
-
-Actually looking more carefully: SLSQP with equality constraint finds points where ∇S = λ∇V. These are critical points of S restricted to {V=V_target}. If the Hessian has negative directions, SLSQP should in principle continue... but it may terminate due to step size, tolerance, or local structure.
-
-Key implication: The &quot;minima&quot; we found are actually saddle points of the constrained problem. Real minima must be elsewhere.
-
-But wait — the flat count is different. Both GLOBAL_MIN (flat=2) and FLAT_RICH (flat=8) are saddles. So what are the actual minima?
-
-Possible interpretations:
-
-There are no interior minima — only saddles and boundary points. The constrained problem may have its &quot;minimum&quot; at the boundary.
-
-SLSQP is failing — it&#x27;s finding saddles instead of minima.
-
-The volume constraint changes things fundamentally — maybe with volume constraint, the problem doesn&#x27;t have clean minima.
-
-Also interesting: ||∇V|| is not zero — it&#x27;s 2.68 and 0.76 respectively. That means the gradient of V is NOT perpendicular to the constrained tangent... wait no, that&#x27;s expected. ||∇V|| is just the norm of the volume gradient, not related to the constrained problem. What matters is the projection.
-
-Actually the projected Hessian has 4 (GLOBAL_MIN) and 6 (FLAT_RICH) negative eigenvalues. That&#x27;s a lot.
-
-Hmm — could there be an issue with the projection? The projection P = I - ĝV ĝV^T projects onto the tangent of the constraint surface at p. The Hessian of the Lagrangian is actually H - λ H_V, where λ is the Lagrange multiplier. But we didn&#x27;t include that — we just projected H.
-
-Actually — the correct Lagrangian Hessian is:
-H_L = H_S - λ H_V
-
-where λ = ∇S · ∇V / ||∇V||² (the Lagrange multiplier).
-
-Our projected Hessian should be:
-H_constrained = P (H_S - λ H_V) P
-
-We only used H_S. This might overestimate negative eigenvalues if λ H_V contributes positively.
-
-But actually at a critical point of the Lagrangian, ∇S = λ∇V (that&#x27;s what SLSQP found), and the constrained Hessian is P H_L P. Without λH_V term, we get wrong eigenvalues.
-
-However, the qualitative result — &quot;these points are saddles, not minima&quot; — is likely correct because negative eigenvalues are large (-93, -50, etc.). Even if we add λH_V, it&#x27;s unlikely to change signs drastically.
-
-Let me think about what to recommend:
-
-Proper constrained Hessian — include λH_V
-
-Try different optimization — perhaps trust-constr, or interior-point methods
-
-Multi-start with different optimizers — maybe some minima exist that SLSQP doesn&#x27;t find
-
-Direct Regge equations — solve ∇S = 0 in the full 25D space (edge lengths)
-
-Check if the problem has interior minima at all — maybe the &quot;flat_rich&quot; attractor basin (8/15 starts) is actually a saddle because SLSQP falls into it from many directions
-
-Actually — this is a known issue. When minimizing a function with equality constraints, if the constraint surface is not smooth (has self-intersections, cusps) or if the objective has saddle points, gradient-based methods can get stuck.
-
-One important observation: the volume constraint couples the parameters nonlinearly. The &quot;minima&quot; might be near singular points of V(p) or in regions where V has unusual behavior.
-
-Let me think about what&#x27;s most useful to recommend next:
-
-Option A: Verify with constrained Hessian including λH_V
-Quick fix, could confirm whether these are truly saddles or artifacts.
-
-Option B: Direct Regge equations in 25D edge-length space
-This is the standard canonical formulation. 25 edge lengths, 15 linear constraints (triangle inequalities, and other constraints). This might reveal solutions we haven&#x27;t found.
-
-Option C: Search for actual interior minima with different optimizer
-Use trust-constr or similar with different tolerances.
-
-Option D: Accept that these are saddles, and study what the topology of the landscape is
-Map the index of each critical point. The index gives a Morse-theoretic picture.
-
-I think the most productive next step is:
-
-Verify the constrained Hessian with proper Lagrangian (λH_V term)
-
-Try different optimizers to see if true minima exist
-
-If not, move to 25D edge-length formalism
-
-Actually — a very important realization. If these are saddles, then the &quot;baseline&quot; flat=8 is not special either, and neither is the S=676 global min. The true physics question is:
-
-What are the actual critical points of S with ΣV_4 = V_target?
-
-What is their Morse index?
-
-What does this tell us about the flatness phenomenon?
-
-Also, an important theoretical question emerges: is the flatness constraint (δ_t = 0) actually a property we should impose, or is it emergent? If the flat solutions are saddles, not minima, then the &quot;flatness phenomenon&quot; is not an energetically preferred state.
-
-Let me think about the optimal next step for the user.
-
-I think the best response is:
-
-Interpret the findings clearly
-
-Point out the two main issues: (a) these are saddles, not minima, (b) the projection is not the proper constrained Hessian
-
-Recommend:
-
-First verify with proper Lagrangian Hessian
-
-Then try trust-constr or SLSQP with tighter tolerances
-
-If confirmed as saddles, then either:
-
-Study the landscape/Morse theory
-
-Move to 25D edge-length formalism
-
-Or revisit the fundamental question: what does &quot;flatness&quot; mean here?
-
-Let me write a koodi that:
-
-Computes proper Lagrangian Hessian
-
-Tries trust-constr optimizer
-
-Does a limited 25D edge-length formulation check (at least: parameterize via 25 edge lengths, see if the 15D subspace misses solutions)
-
-Actually — 25D would be a big jump. Let me focus on:
-
-Proper constrained Hessian verification
-
-Multi-start with trust-constr
-
-Small landscape characterization — find critical points and their indices
-
-Let me also think about whether there&#x27;s a subtle issue with our volume constraint. V_4 is quartic in edge lengths, which makes the constraint surface potentially non-smooth. At a critical point where ∇V is small (like ||∇V||=0.76 for FLAT_RICH), the constraint might be nearly degenerate.
-
-Actually — looking at the numbers again:
-
-GLOBAL_MIN: ||∇V|| = 2.68
-FLAT_RICH: ||∇V|| = 0.76
-
-These are much smaller than typical gradient scales (S gradients were ~635 in baseline). Wait — actually S gradient was huge at baseline (635), so ||∇V|| being 2.68 is small.
-
-Hmm, but ||∇V|| at baseline should be sizable (V_4 is not constant).
-
-Actually — the ||∇V|| should be evaluated at the current point, not baseline. Let me not overthink.
-
-OK let me write the response. Focus on:
-
-Key finding: both are saddles — this changes interpretation significantly
-
-The Z₂ symmetry is genuine — confirmed both combinatorially and geometrically
-
-Next steps:
-
-a) Verify with proper Lagrangian Hessian (include λH_V term)
-
-b) Multi-start with different optimizers
-
-c) Consider whether we should fix the volume differently
-
-Let me also think — is there a chance that the projection approach is wrong and the &quot;saddles&quot; are actually minima?
-
-The Lagrangian Hessian at a critical point is:
-H_L = H_S - λ H_V
-
-where λ is defined at the critical point. If ∇S = λ∇V, then λ is well-defined.
-
-We didn&#x27;t compute λ. We just projected H_S onto tangent of V=V0.
-
-If λ is positive, then -λ H_V could add negative eigenvalues... wait, at a minimum of S with V=V0 constraint, we need H_L |_tan &gt; 0.
-
-H_L |_tan = P H_S P - λ P H_V P
-
-We only computed P H_S P. If P H_V P has positive eigenvalues, and λ is positive, then the true Hessian is more negative. If P H_V P has negative eigenvalues and λ is negative, then the true Hessian is more positive.
-
-We don&#x27;t know λ without computing it. We should compute it.
-
-Actually the correct way: at the SLSQP critical point, the gradient of S is proportional to gradient of V. So λ = (∇S · ∇V) / ||∇V||².
-
-Let me write code that:
-
-Computes λ at each &quot;minimum&quot;
-
-Computes proper constrained Hessian with -λ H_V
-
-Reclassifies the critical point
-
-Then:
-
-Multi-start with trust-constr (more reliable)
-
-Look for true minima
-
-Let me also consider — the flat_rich point was found 8/15 times, but is a saddle. That&#x27;s strange for SLSQP. Normally SLSQP should continue if it&#x27;s at a saddle... unless:
-
-The tolerance was too loose
-
-It&#x27;s a local minimum in the reduced (2D-constraint) sense but not in tangent space
-
-Numerical noise
-
-Actually — a key insight. SLSQP finds points where the KKT conditions are satisfied: ∇S = λ∇V + μ∇(ineq)
-For equality constraints only: ∇S = λ∇V
-
-This is the condition for a critical point of the constrained problem, not necessarily a minimum. SLSQP can converge to any critical point.
-
-So the &quot;minima&quot; we found are the points where SLSQP satisfied KKT. They could be minima, saddles, or maxima of the constrained problem.
-
-The projected Hessian we computed tells us the type: positive definite = min, mixed = saddle.
-
-To find true minima, we need either:
-
-A better optimizer (that escapes saddles)
-
-Better initial points
-
-Different parameterization
-
-Let me also think about the 25D edge-length formalism:
-
-25 edges as variables
-
-Volume constraint = 1 equation
-
-24D search space
-
-Our 15D is a subspace
-
-True minima might be in the 24D space but not in the 15D subspace
-
-This is actually a big deal — we&#x27;ve been searching only 15 out of 24 dimensions.
-
-OK let me write the response.
-
-Response plan:
-
-Key findings summary
-
-Interpretation
-
-Recommended next steps
-
-Code for next step
-
-Let me write the code. Focus:
-
-A) Proper Lagrangian Hessian verification (quick sanity check)
-B) Multi-start with trust-constr
-C) Try 25D edge-length parameterization (at least briefly)
-
-Actually let me not do 25D yet. Let me first do:
-
-Proper Lagrangian Hessian
-
-trust-constr multi-start
-
-If we find true minima, characterize them
-
-If still saddles, then we need to think about why
-
-Let me write the code:
+    mean_len = np.mean([np.linalg.norm(V[e[0]]-V[e[1]]) for e in edge_set])
+    print(f&quot;    Z2 diff/mean = {max_diff/mean_len:.4e}&quot;)
+
+    # Check flat structure match
+    base_flats = set(flats)  # current
+    if factor == 1.0:
+        ref_flats = set(flats)
+    scaling_results.append({
+        &#x27;factor&#x27;: factor, &#x27;V_target&#x27;: V_target, &#x27;V_ach&#x27;: V_ach,
+        &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc, &#x27;min4V&#x27;: V4s.min(),
+        &#x27;Lam_eff&#x27;: Lam_eff, &#x27;Z2_diff&#x27;: max_diff/mean_len,
+        &#x27;flats&#x27;: set(flats), &#x27;x&#x27;: res.x.copy()
+    })
+
+# [2] Fit S ~ V^alpha
+print(&quot;\n[2] Power law fit: S = c × V_4^α&quot;)
+factors = np.array([r[&#x27;factor&#x27;] for r in scaling_results])
+S_vals = np.array([r[&#x27;S&#x27;] for r in scaling_results])
+V_vals = np.array([r[&#x27;V_ach&#x27;] for r in scaling_results])
+
+if all(s &gt; 0 for s in S_vals):
+    log_V = np.log(V_vals)
+    log_S = np.log(S_vals)
+    alpha, log_c = np.polyfit(log_V, log_S, 1)
+    c = np.exp(log_c)
+    print(f&quot;  α = {alpha:.4f}  (expect 0.5 for scale-invariant 4D)&quot;)
+    print(f&quot;  c = {c:.4f}&quot;)
+    print(f&quot;  Note: S ∝ V^(1/2) would mean scale-invariant solution&quot;)
+    if abs(alpha - 0.5) &lt; 0.05:
+        print(f&quot;  → CONSISTENT with scale-invariant solution&quot;)
+    else:
+        print(f&quot;  → DEVIATION from scale-invariance (α = {alpha:.4f})&quot;)
+
+# [3] Check flat structure at each V_4
+print(&quot;\n[3] Does flat=8 structure persist across V_4?&quot;)
+ref_flats = scaling_results[2][&#x27;flats&#x27;] # factor=1.0
+for r in scaling_results:
+    if r[&#x27;flats&#x27;] == ref_flats:
+        print(f&quot;  V_4 × {r[&#x27;factor&#x27;]:.2f}: SAME 8 flats ✓&quot;)
+    else:
+        diff_add = r[&#x27;flats&#x27;] - ref_flats
+        diff_rem = ref_flats - r[&#x27;flats&#x27;]
+        print(f&quot;  V_4 × {r[&#x27;factor&#x27;]:.2f}: DIFFERENT (added={len(diff_add)}, removed={len(diff_rem)})&quot;)
+        if len(diff_add) &lt;= 3:
+            for f in diff_add: print(f&quot;    + {f}&quot;)
+        if len(diff_rem) &lt;= 3:
+            for f in diff_rem: print(f&quot;    - {f}&quot;)
+
+# [4] Converge flat=10 starts from 055
+print(&quot;\n[4] Converge flat=10 starts (from 055, success=False)&quot;)
+
+# We don&#x27;t have exact coordinates from 055 flat=10. Need to re-run.
+# Re-run with perturbation that leads to flat=10
+
+rng = np.random.default_rng(9999)
+for k in range(5):
+    x0 = x_flat8.copy()
+    # Perturb by ~10% in random direction
+    pert = rng.uniform(-0.1, 0.1, 20) * np.abs(x0)
+    x0 += pert
+    # Rescale to V_4 = V_base
+    Vc = V_20d(x0)
+    if Vc &gt; 0:
+        x0 *= (V_base / Vc) ** 0.25
+    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda x: V_20d(x) - V_base}
+    res = minimize(S_20d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_20d,
+                   constraints=cons,
+                   options={&#x27;maxiter&#x27;: 3000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10})
+    Sr, fc, flats = S_and_flat_20d(res.x)
+    V4s = simplex_4volumes(vertices_20d(res.x))
+    print(f&quot;  perturb {k}: S={Sr:.4f}, flat={fc}, min4V={V4s.min():.3e}, success={res.success}&quot;)
+    if fc &gt;= 10:
+        print(f&quot;    FLAT &gt;= 10 FOUND&quot;)
+        for ft in sorted(flats):
+            print(f&quot;      {ft}&quot;)
+Hmm, that&#x27;s getting long. Let me trim.
+
+Actually let me just focus on the scaling test since that&#x27;s the cleanest next step. And mention flat=10/12 as optional.
+
+Let me streamline:
 
 python
-# (I) Verify Hessian with Lagrangian + trust-constr multi-start
+# (K) V_4 SCALING TEST
+5 runs, report S, flat, Lambda_eff, Z2, flat structure. Then fit power law.
 
-# 1. For each &quot;minimum&quot;, compute λ = (∇S·∇V)/||∇V||²
-# 2. Compute H_L = H_S - λ H_V
-# 3. Project H_L onto tangent
-# 4. Check eigenvalues
+That&#x27;s clean. Let me finalize.
 
-# 5. Multi-start with trust-constr
+Hmm, but I realize I should probably also analyze what we have first before writing more code. Let me analyze 055 first.
 
-# 6. If any true min found, characterize it
-Wait — I should also think about whether 25D might be essential. The user has been doing 15D throughout. But the fundamental issue: with only 15 parameters and 1 volume constraint, we&#x27;re searching 14D. If the true minimum is outside this 15D subspace, we&#x27;ll never find it.
+Actually let me write the analysis and then propose the next step. The user will decide.
 
-Actually — the (a,b,φ) parameterization is a natural one because it directly encodes the position of P_j in 4D. But there are constraints: each P_j must be at distance exactly 1 from the origin in the (x3,x4) plane... wait, no. P_j = (a_j, b_j, cos φ_j, sin φ_j). So the (x3,x4) projection is always on unit circle. That&#x27;s a constraint!
+Key points from 055:
 
-This is a fundamental parameterization issue. Every P_j must satisfy: x3(P_j)² + x4(P_j)² = 1.
+20D minimum is genuine (KKT 9.5e-6, Hessian positive with 1 gauge mode)
 
-That means our 15D space is a 15D subspace of the true 24D edge-length space (25 edges - 1 volume constraint = 24D). But actually, 15D already has fewer degrees of freedom than the full 25D... wait, let me count.
+Z2 symmetry preserved EXACTLY (2.6e-6)
 
-25 edge lengths, 1 volume constraint = 24D moduli space of triangulations.
-But 25 edge lengths must satisfy triangle inequalities and other consistency conditions, so the actual moduli is much smaller.
+&quot;Emergent&quot; structure: P_j = (a_j, a_j, x3_j, x4_j) - diagonal in x1,x2!
 
-Actually, for an n-vertex 4D triangulation, the moduli space has dimension:
+All 6 AB triangles flat + 2 additional
 
-8 vertices × 4 coordinates = 32
+S=332.86 vs 15D 677 - 51% reduction
 
-minus 4D Euclidean isometries (rotations + translations) = 4 + 6 = 10 (4 translations + 6 rotations)
+Λ_eff = 12.37/2 = 6.19 (vs Λ_round = 3.685)
 
-= 22 dimensions
+c_j = |(x3,x4)| varies per vertex: 2.85, 2.10, 2.76, 2.76, 2.10
 
-But we fixed O at origin, A at (1,0,0,0), B at (0,1,0,0) — that&#x27;s 4 + 4 + 4 = 12 fixed coordinates, but 3 of them are constraints (A-B = 1, A-O = 1, B-O = 1)... actually the distances are fixed.
+A↔B symmetry emerges (x1↔x2 swap)
 
-Hmm, let me recount:
+So the 20D minimum has Z2 × Z2 symmetry (P2↔P5, P3↔P4, AND A↔B).
 
-8 vertices × 4D = 32 coordinates
+The combinatorial automorphism group was only Z2 (on P_j), but geometric realization adds A↔B.
 
-O = (0,0,0,0) fixes 4 coordinates
+Wait, let me verify the combinatorial A↔B symmetry. In 053, we only checked P_j permutations. We didn&#x27;t check A↔B swap. Let me think if A↔B preserves the complex.
 
-A = (1,0,0,0) fixes 4 coordinates
+Looking at simplices:
 
-B = (0,1,0,0) fixes 4 coordinates
+(O,A,B,P1,P2) → under A↔B: (O,B,A,P1,P2) = same as (O,A,B,P1,P2) if we sort. Yes, in list.
 
-Remaining: 5 P_j × 4D = 20 coordinates
+(O,A,P1,P2,P3) → (O,B,P1,P2,P3) - is this in list? Yes! There&#x27;s (O,B,P1,P2,P3).
 
-Plus 1 constraint: each P_j has unit (x3,x4) - wait, that&#x27;s a specific constraint
+(O,A,P1,P3,P4) → (O,B,P1,P3,P4) - in list? Yes.
 
-Hmm. So our setup:
+(O,A,P1,P4,P5) → (O,B,P1,P4,P5) - in list? Yes.
 
-O, A, B fixed at known positions (12 coords)
+(A,B,P1,P2,P3) → (B,A,P1,P2,P3) = (A,B,P1,P2,P3) sorted. In list.
 
-P_j each have (a_j, b_j, φ_j) with 3 parameters (15 total)
+So A↔B IS a combinatorial automorphism. Combined with Z2 on P_j, the full automorphism group is Z2 × Z2, order 4.
 
-Constraint: P_j&#x27;s x3,x4 are on unit circle → cos²φ + sin²φ = 1, automatically satisfied
+But wait, does the geometric realization at the 20D minimum preserve A↔B? Let me check: x1↔x2 with A,B swapped gives:
 
-But we don&#x27;t allow P_j to have arbitrary x3,x4 - they&#x27;re always on unit circle
+O → O
 
-So our 15D is genuinely a subspace of the 20D (or 22D) moduli of 8-point configurations in 4D (with O, A, B fixed).
+A → B
 
-The constraint x3²+x4² = 1 for each P_j is non-trivial — it forces the P_j&#x27;s (x3,x4) projections onto unit circle.
+B → A
 
-Why was this parameterization chosen? Let me look at CURRENT_STATE:
-&quot;P_j = (a_j, b_j, cos φ_j, sin φ_j)&quot;
+P_j = (a_j, a_j, x3, x4) → (a_j, a_j, x3, x4) = P_j (unchanged, since x1=x2)
 
-So all P_j live in (x1,x2) 2D plane at arbitrary position, plus a unit circle in (x3,x4). That&#x27;s a 3D manifold per vertex, 15D total.
+So yes, A↔B symmetry IS realized geometrically, in the sense that the 4D isometry x1↔x2 maps the point set to itself with the A↔B permutation.
 
-But wait — for a genuine 4D point, we should allow (x3, x4) to be anywhere in R², not just on unit circle. The unit circle constraint is an artifact of parameterization.
+So the 20D minimum realizes the FULL combinatorial automorphism group Z2 × Z2 geometrically.
 
-So why was this parameterization used? Probably to simplify the code — it ensures φ has direct geometric meaning.
+This is very satisfying - it means the 20D minimum is &quot;maximally symmetric&quot; for this complex.
 
-But this means: we cannot reach arbitrary 4D configurations in this parameterization. There might be minima in the full 20D (or 25D edge-length) space that we&#x27;re missing.
+Alright, I think the analysis is clear. Let me write it up concisely.
 
-This is a significant issue. Let me recommend going to 25D edge-length formalism.
+For the next step, I&#x27;ll propose V_4 scaling test as the primary next step.
 
-Actually wait — let me re-examine. If P_j = (a_j, b_j, cos φ_j, sin φ_j), then:
+Let me structure the response:
 
-x1(P_j) = a_j
+Analysis of 055 results
 
-x2(P_j) = b_j
+Key findings
 
-x3(P_j) = cos φ_j
+What this means
 
-x4(P_j) = sin φ_j
+Proposed next step
 
-So x3²+x4² = 1. That&#x27;s a constraint. The point is always at unit distance from the (x3=x4=0) plane in the (x3,x4) subspace.
+Let me write it concisely.
 
-But that doesn&#x27;t make sense for arbitrary 4D configurations. To be general, we need:
+Wait, also one important point I should make: the &quot;diagonal&quot; structure x1=x2 is EMERGENT (not built into the parametrization), but it corresponds to the (A↔B) combinatorial symmetry which we verified EXISTS in the complex.
 
-x3(P_j), x4(P_j) arbitrary
+Also worth noting: in 15D (052/053), the (A↔B) symmetry was there too but slightly broken (a_j ≠ b_j by ~1e-4). In 20D (055), it&#x27;s exact (a_j = b_j by ~1e-6 or better). This is because 20D parametrization allows exact symmetry, while 15D forced the circle constraint.
 
-So P_j = (a_j, b_j, c_j, d_j), with 4 parameters per vertex
+Also: the 15D had ONLY Z2 symmetry on P_j at the flat=8 solution (from 052 FLAT_RICH). Actually no, both 15D flat=8 and 20D flat=8 have Z2 on P_j. But 20D adds A↔B exactly.
 
-Total 20D
+OK, let me write the analysis and code.
 
-Or the 25D edge-length formalism (more fundamental):
+Let me focus on:
 
-All 25 edges as independent variables
+Analysis
 
-Volume constraint = 1
+Proposed code for V_4 scaling + flat=10 convergence
 
-= 24D search space
+Actually, I realize the response might be too long. Let me think about how to keep it manageable.
 
-Plus triangle inequalities and consistency
+Structure:
 
-The user&#x27;s parameterization (15D) is a subspace of the 20D.
+Brief recap of key findings (3-4 points)
 
-Hmm — but the current parameterization was selected for good reasons (simplicity, direct geometric meaning, avoiding degeneracies). We should:
+The key insight (Z2 × Z2 symmetry)
 
-Acknowledge the limitation
-
-Recommend going to 20D (extending (a, b) to (a, b, c, d))
-
-Or 25D edge-length
-
-Let me focus the response on:
-
-The saddles issue (proper Hessian + alternative optimizers)
-
-The parameterization issue (should we expand to 20D?)
-
-Let me write focused code:
-
-python
-# (I) VERIFY SADDLES + TRY GENERAL 20D PARAMETERIZATION
-
-# Part 1: Proper Lagrangian Hessian check
-# Part 2: trust-constr multi-start in 15D
-# Part 3: Extend to 20D (P_j = (a_j, b_j, c_j, d_j))
-# Part 4: Multi-start in 20D with volume constraint
-This is a big code block. Let me split or focus.
-
-Actually let me think — is 20D the right generalization?
-
-For a general 4D point P_j, we have 4 coordinates. Setting O=(0,0,0,0), A=(1,0,0,0), B=(0,1,0,0) fixes 3 points, leaving 5 vertices × 4D = 20D.
-
-The current parameterization has 15D because it uses the constraint x3²+x4² = 1 for each P_j.
-
-Going to 20D: this is more general. Each P_j = (a_j, b_j, c_j, d_j) with c_j, d_j arbitrary.
-
-But wait — at &quot;baseline&quot; we have c_j = cos φ_j, d_j = sin φ_j, so c_j²+d_j² = 1. For general 20D, c_j²+d_j² can be anything.
-
-Will this change the result? Possibly:
-
-Degeneracies at 20D might differ
-
-The &quot;flat&quot; configurations might have specific c_j²+d_j² values
-
-The volume constraint might interact differently
-
-Let me include this in the code.
-
-Actually — hold on. If P_j&#x27;s (x3,x4) is on unit circle, then the &quot;height&quot; of each P_j from the (x3=x4=0) hyperplane is exactly 1.
-
-But a general point in R^4 has 4 free coordinates. The parameterization is limiting.
-
-Hmm. Let me look at this from a physics perspective:
-
-The 4-simplex volumes depend on the 4D geometry
-
-With x3²+x4² = 1 for all P_j, the P_j&#x27;s are &quot;hemisphere-constrained&quot;
-
-This might over-constrain the problem
-
-Wait, actually — I need to check. At baseline, S_Regge = 3214.8. At &quot;global min&quot; (S=676.8), all P_j&#x27;s (x3, x4) values are:
-
-P1: (0.2021, 0.9794) → norm² = 0.0408 + 0.9592 = 1.0000 ✓
-
-P2: (-0.976, -0.2176) → 0.9526 + 0.0473 = 0.9999 ✓
-
-...
-
-So yes, in the current parameterization, all P_j&#x27;s (x3,x4) are always on unit circle. That&#x27;s baked in.
-
-For the true 4D geometry, we should allow arbitrary (x3, x4). So 20D parameterization would be more general.
-
-Let me recommend this in the response AND provide code.
-
-OK let me write the response.
-
-Key findings from 053:
-
-Both &quot;minima&quot; are HIGHER-ORDER SADDLES (index 4 and 6)
-
-The Z₂ automorphism is the ONLY symmetry
-
-Both configurations respect Z₂ geometrically
-
-||∇V|| is NOT zero (2.68, 0.76) — this is interesting, means the volume constraint surface is not flat... wait, ||∇V|| is not zero, but that&#x27;s expected. What matters is KKT satisfaction. Actually ||∇V|| being 0 would be degenerate. Being nonzero is fine.
-
-But wait — for the constrained problem ∇S = λ∇V should hold at critical point. If ||∇V|| is 0.76, that&#x27;s not small but not zero. So the constraint is well-behaved.
-
-The issue is that H_L (proper Lagrangian Hessian) has negative eigenvalues.
-
-Hmm, and we didn&#x27;t include the λH_V term. Let me suggest including that.
-
-Recommendation:
-
-Verify with proper Lagrangian Hessian (add λH_V term)
-
-Try alternative optimizers (trust-constr)
-
-Expand parameterization to 20D (allow arbitrary (x3,x4))
-
-If still saddles, either:
-
-Look for minima on other constraint surfaces (different V_target values)
-
-Study Morse theory / landscape topology
-
-Reconsider what &quot;flatness&quot; means physically
-
-I think the most important insight to communicate is:
-
-The parameterization x3²+x4²=1 is restrictive
-
-We&#x27;re searching 15D out of 20D (or 25D edge lengths)
-
-True minima might exist in the full 20D space
-
-Let me write the code:
-
-python
-# (I) LAGRANGIAN HESSIAN + 20D GENERALIZATION
-
-# Part 1: Proper Lagrangian Hessian
-#   H_L = H_S - λ H_V where λ = (∇S·∇V)/||∇V||²
-# Part 2: Multi-start trust-constr in 15D
-# Part 3: Extend to 20D, multi-start
-Actually let me make this more focused. The main insight is:
-
-Confirm the saddles with proper Hessian
-
-Try to find true minima (better optimizer or better parameterization)
-
-Let me focus the code on:
-
-Part 1: Proper Lagrangian Hessian (verify saddles)
-
-Part 2: 20D generalization + multi-start with trust-constr
-
-Actually, let me be strategic. The user has done a lot of computation. Let me:
-
-Clearly state the findings
-
-Propose ONE focused next step (not many)
-
-Provide code for that step
-
-Most productive next step: 20D generalization. Because:
-
-The 15D parameterization is clearly limited
-
-The saddles might be artifacts of the limitation
-
-Going to 20D is a natural extension
-
-Let me code 20D:
-
-python
-# 20D: each P_j = (a_j, b_j, c_j, d_j) with c_j, d_j arbitrary
-
-def make_vertices_20d(p):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
-    return V
-Then optimize in 20D.
-
-Let me write this.
-
-Also — I should think about what the code needs. The user needs:
-
-Proper Hessian to verify saddles
-
-20D multi-start to see if true minima exist
-
-Let me write compact code:
-
-python
-# (I) LAGRANGIAN HESSIAN + 20D GENERALIZATION
-
-# Part 1: compute λ = (∇S·∇V)/||∇V||² at each &quot;minimum&quot;
-#         compute H_L = H_S - λ H_V
-#         project H_L onto tangent
-#         check eigenvalues
-
-# Part 2: 20D parameterization
-#         multi-start trust-constr
-#         check if new minima found
-Let me write it out. I&#x27;ll aim for a comprehensive but focused code.
-
-Also — I noticed ||∇V|| isn&#x27;t zero at either point. This is actually expected for a critical point. The volume constraint is &quot;active&quot; — the surface is locally a codim-1 manifold.
-
-Wait — but the constraint is V = V_target. So ∇V shouldn&#x27;t be zero. That&#x27;s expected.
-
-OK let me finalize the response.
-
-Key numbers for response:
-
-GLOBAL_MIN: S=676.78, index 4, 4 negative eigs (-93, -51, -49, -1.7), Z₂ symmetry to 3.5e-6
-
-FLAT_RICH: S=761.12, index 6, 6 negative eigs, Z₂ symmetry to 1.9e-7
-
-Only symmetry is Z₂ = (2 5)(3 4)
-
-Neither point is a true minimum
-
-Implications:
-
-SLSQP found critical points, not minima
-
-The Z₂ symmetry is genuine (only combinatoric symmetry)
-
-Both configurations respect Z₂ geometrically
-
-The 15D parameterization may be limiting (constrains x3,x4 to unit circle)
-
-For the response:
-
-Report findings clearly
-
-Recommend: (a) proper Hessian to verify (b) 20D generalization
-
-Provide code for both
-
-Let me write concise code.
-
-Actually — the user&#x27;s followup will be &quot;kirjoita koodi&quot; so let me structure the response carefully.
-
-Response structure:
-
-Main finding: both are saddles
-
-Interpretation:
-
-SLSQP finds KKT points, not always minima
-
-The 15D parameterization is limited
-
-Z₂ symmetry confirmed
-
-Recommendation: verify + expand
+Next step: V_4 scaling test
 
 Code
 
-Let me write compact, correct code.</div></details></main>
+Let me write it.
+
+One more thought: about Λ_eff = 12.3748/2 = 6.1874. The comparison with Λ_round.
+
+For round S⁴ with the same V_4:
+
+V_4 = (8/3)π² R⁴ → R⁴ = V_4 / ((8/3)π²) = 17.44 / 26.32 = 0.6626
+
+R² = √0.6626 = 0.8141
+
+Λ_round = √24/R² = 4.899/0.8141 = 6.018!
+
+WAIT. Earlier I computed Λ_round = 3.685 using a different formula. Let me check.
+
+Actually, the formula Λ = √24/R² is for &quot;unit sphere&quot; R=1 → Λ = √24 ≈ 4.899. But that&#x27;s for the &quot;unit-radius&quot; S⁴ with specific conventions.
+
+Let me redo. For a 4-sphere of radius R:
+
+The Ricci scalar is R_scalar = 12/R² (for round S⁴)
+
+Einstein eqs with Λ: R_μν = Λ g_μν, so R_scalar = 4Λ
+
+Therefore Λ = R_scalar/4 = 3/R²
+
+Hmm, different conventions. Let me check with our V_4-based formula.
+
+V_4 of S⁴ with radius R: V_4 = (8/3)π² R⁴.
+So R⁴ = V_4 / ((8/3)π²).
+R² = (V_4)^(1/2) / ((8/3)π²)^(1/2) = √V_4 / √((8/3)π²) = √V_4 / (π √(8/3)).
+
+Λ = 3/R² = 3 × π × √(8/3) / √V_4 = 3π √(8/3) / √V_4 ≈ 3π × 1.633 / √V_4 = 15.39/√V_4.
+
+Hmm, this gives Λ_round = 15.39/4.176 = 3.685. Matches earlier.
+
+But wait, Einstein&#x27;s eqs R_μν = Λ g_μν for round S⁴ give R = 12/R_radius² (Ricci scalar), and R_scalar = 4Λ → Λ = 3/R_radius².
+
+But Regge&#x27;s Λ convention might differ. Let me check the formula I used earlier.
+
+In 050, I wrote Λ_round = √24 π / √V_4. Let me check:
+√24 π / √V_4 = 4.899 × 3.14159 / 4.176 = 15.39/4.176 = 3.685.
+
+But 3/R_radius² = 3/(√V_4 / (π √(8/3)))² = 3π²(8/3)/√V_4 = 8π² / √V_4 = 78.96/4.176 = 18.91.
+
+Hmm, that&#x27;s not 3.685. Different formula.
+
+Let me check: which formula did I actually use?
+
+Earlier I said: &quot;Λ_round = √24 π / √V_4 = 3.685&quot;
+
+This matches (with the earlier calculation).
+
+But is √24 π / √V_4 the correct formula for Λ_round?
+
+For round S⁴ with Ricci scalar R_scalar, we have (from standard conventions):
+
+In the Regge action S = Σ δA - 2ΛV, the Λ-term has coefficient -2Λ
+
+Einstein equations from this: R_μν - (R/2)g_μν + Λ g_μν = 0
+
+For round S⁴: R_μν = (3/R²) g_μν (Ricci tensor), R_scalar = 12/R²
+
+Wait, that gives R - R/2 + Λ = 0 → R/2 = Λ → R_scalar = 2Λ → 12/R² = 2Λ → Λ = 6/R².
+
+Hmm, so Λ = 6/R² for round S⁴ with these conventions?
+
+Or maybe I&#x27;m confusing conventions. Let me just say: the formula Λ_round depends on conventions, and there might be a factor of 2.
+
+Actually, in the literature, the standard Einstein-Hilbert action with Λ is:
+S_EH = ∫ (R - 2Λ) √(-g) d⁴x / (16πG)
+
+For round S⁴ with R_μν = (3/R²) g_μν:
+
+Ricci scalar R = 12/R²
+
+Einstein eq R_μν - (R/2)g_μν + Λ g_μν = 0: (3/R²) - (12/(2R²)) + Λ = 0 → 3/R² - 6/R² + Λ = 0 → Λ = 3/R²
+
+So Λ = 3/R² for round S⁴.
+
+Then Λ × √V_4 = 3/R² × √(8/3 π² R⁴) = 3/R² × √(8/3) π R² = 3 × √(8/3) × π = 15.39.
+
+So Λ_round × √V_4 = 15.39, giving Λ_round = 15.39/√V_4 = 15.39/4.176 = 3.685. ✓
+
+OK so Λ_round = 3.685 for our V_4. Our Λ_eff = 6.19 is 68% higher than Λ_round.
+
+In other words, the 14-simplex complex has &quot;effective Λ&quot; that&#x27;s 68% higher than a round S⁴ at the same volume.
+
+That could mean:
+
+The complex has &quot;sharper curvature&quot; than round S⁴
+
+Or the discretization has an error
+
+Or our minimum is not a &quot;spherical&quot; solution at all
+
+Given the flat=8 structure, it&#x27;s probably NOT a spherical solution. The &quot;spike&quot; configuration has concentrated curvature.
+
+Alright, let me finalize the response.
+
+Actually, one more thing to check: in the 20D minimum, we have flat=8 with Λ_eff = 6.19. In the 15D minimum with flat=2, we had Λ_eff?
+
+Looking back at 053: we didn&#x27;t compute Λ_eff for 15D. But in 055, the flat=2 minimum had Λ_eff = ? Let me check.
+
+Actually 055 doesn&#x27;t report Λ_eff for the flat=2 minimum. But it does have KKT = ? Not reported either.
+
+Hmm. Only the flat=8 minimum has KKT and Λ_eff reported in 055.
+
+Anyway. Let me write the analysis.
+
+For the code, let me propose:
+
+V_4 scaling test from flat=8 start (5-6 runs)
+
+Fit S vs V_4
+
+That&#x27;s clean. Let me write it.
+
+Actually you know what, let me look at this from a different angle. The user has been going systematically. What&#x27;s the highest-value next step?
+
+Possibilities:
+A. V_4 scaling (does flat=8 persist? S ∝ V^(1/2)?)
+B. Explore flat=10, flat=12 (are there more phases?)
+C. Regge equations direct verification (via edge lengths)
+D. Compare with known S⁴ triangulations
+E. Understand why 6 AB triangles are flat (mechanism)
+
+A is quick and informative. B is also informative but might be marginal. C is formal. D requires literature. E is deep.
+
+I&#x27;ll propose A + B (combined) since they&#x27;re both &quot;explore the landscape&quot; tasks.
+
+Or just A - cleaner focus.
+
+Let me propose A primarily, and mention B as optional.
+
+Actually, let me propose BOTH A and B in one code. The code will:
+
+Scaling test (5 V_4 values) from flat=8 start
+
+Re-run multi-start at V_base to try to converge flat=10/12
+
+But scaling takes 5 × 3s = 15s. Multi-start takes 5 × 3s = 15s. Total ~30s. Fine.
+
+Let me write the code.
+
+Actually, on reflection, I think I should focus on the scaling test, and maybe flat=10/12 convergence separately. But in one code is fine for efficiency.
+
+OK let me write it up.
+
+One more consideration: the &quot;diagonal structure&quot; x1=x2 in the 20D minimum. This might be worth investigating more. Is it just because of the A↔B combinatorial symmetry, or is there deeper physics?
+
+If A↔B is combinatorial symmetry of the complex, then any critical point of S_Λ should either preserve it or have a partner (broken symmetry). Since our minimum preserves it, that&#x27;s expected.
+
+Hmm, actually, thinking about this more, there&#x27;s a general phenomenon: in optimization, symmetric problems often have symmetric solutions. So the fact that our minimum respects the full symmetry group is not surprising.
+
+But the &quot;a_j = b_j&quot; structure specifically - that&#x27;s a bit unusual. In general, a_j and b_j would differ. Here they&#x27;re equal. This means all P_j lie on the diagonal plane x1=x2.
+
+This plane is invariant under A↔B swap. And it contains O. Also the midpoint of AB is (0.5, 0.5, 0, 0), which is on the diagonal.
+
+So the &quot;diagonal plane&quot; is a natural invariant submanifold of the A↔B symmetry. Our solution lies entirely in it. That&#x27;s a &quot;symmetric&quot; solution.
+
+Are there &quot;asymmetric&quot; solutions (breaking A↔B)? Our multi-start didn&#x27;t find them, but that doesn&#x27;t mean they don&#x27;t exist. Might require targeted search.
+
+OK let me just finish this response.
+
+Final structure:
+
+Analysis of 055
+
+20D minimum verified
+
+Z2 × Z2 symmetry (including emergent A↔B)
+
+Diagonal structure x1=x2
+
+Flat=8 structure preserved
+
+Λ_eff = 6.19
+
+Comparison with 15D
+
+What this means
+
+Next step: V_4 scaling test + flat=10/12 convergence
+
+Code
+
+Length: aim for concise but complete.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

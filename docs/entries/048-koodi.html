@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>048-koodi — Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi</title>
+  <title>048-koodi — Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio)</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="shortcut icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/style.css">
@@ -15,29 +15,38 @@
 <body>
   <nav class="topbar">
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="048-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="049-koodi-konsolituloste-analyysi.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="048-koodi-virhekonsolituloste.html">&larr; Edellinen</a> &middot; <a href="048-koodi_v2-konsolituloste-analyysi+049-koodi.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">048-koodi</span> Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi <span class="badge">code</span></h1>
-<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_006_(C)_topology_verification.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_006_(C)_topology_verification.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_006_(C)_topology_verification.ipynb" target="_blank">GitHub</a></span></div>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Kirjoita (C) topologiaverifiointi -koodi.</p></div>
+  <main><h1><span class="entry-id">048-koodi</span> Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio) <span class="badge">code</span></h1>
+<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>qg_048_lambda_expanded_regge_action.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_048_lambda_expanded_regge_action.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_048_lambda_expanded_regge_action.ipynb" target="_blank">GitHub</a></span></div>
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Kirjoita Λ-koodi.</p></div>
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
-<li><a href="#mita-tarkistukset-tekevat-ja-miksi">Mitä tarkistukset tekevät ja miksi</a></li>
-<li><a href="#mita-tulosten-perusteella-paatellaan">Mitä tulosten perusteella päätellään</a></li>
-<li><a href="#huomio-rajoituksista">Huomio rajoituksista</a></li>
+<li><a href="#mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</a></li>
 </ul>
 </div>
 </nav>
-<div class="content-card"><h1 id="colab-koodi-c-topologiaverifiointi">Colab-koodi: (C) topologiaverifiointi</h1>
-<p>Alla oleva koodi on <strong>yksi solu</strong>. Se suorittaa kahdeksan itsenäistä tarkistusta ja tulostaa lopuksi yhteenvedon. Kaikki laskenta on eksaktia (ei numeerisia approksimaatioita homologiassa — matriisit ovat pieniä ja kokonaislukukertoimisia).</p>
+<div class="content-card"><h1 id="colab-koodi-e-laajennettu-regge-toiminto">Colab-koodi: (E) Λ-laajennettu Regge-toiminto</h1>
+<p>Alla oleva koodi on <strong>yksi solu</strong>. Se tekee neljä asiaa:</p>
+<ol>
+<li><strong>Laskee 4-tilavuudet</strong> kaikille 14 simplikaatiolle (Gram-determinantti) ja raportoi baseline-tilanteen</li>
+<li><strong>Määrittää luonnollisen Λ-skaalan</strong> <code>Λ_scale = S_Regge / (2 V_4)</code> ja vertaa sitä pyöreän S⁴:n kaavaan <code>Λ_round = √24 π / √V_4</code></li>
+<li><strong>Skannaa r = Λ/Λ_scale</strong> arvoilla <code>r ∈ {−0.1, −0.01, 0, 0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30, 100}</code> ja ajaa <strong>5D φ-optimoinnin</strong> jokaisella — raportoi <code>min_4vol</code> (degeneraatiotarkistus), <code>min_dist</code> ja flat-määrän</li>
+<li><strong>Ajaa 15D-optimoinnin</strong> niille r-arvoille, jotka antavat <strong>ei-degeneraatin</strong> 5D-minimin (top 3)</li>
+</ol>
 <pre><code class="language-python"># =============================================================
-# (C) TOPOLOGY VERIFICATION — 14-simplex 4-complex
+# (E) LAMBDA-EXTENDED REGGE ACTION
+# S_Lambda = S_Regge - 2 * Lambda * V_4
 # =============================================================
 import numpy as np
 from itertools import combinations
-from collections import defaultdict
+from scipy.optimize import minimize
 
-# ---------- combinatorics ----------
+# ---------- setup ----------
+a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
+
 simplices = [
     ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
     ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
@@ -46,552 +55,411 @@ simplices = [
     ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
     ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
-vertices = sorted(set(v for s in simplices for v in s))
+triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-# ---------- helpers ----------
-def build_faces(simplices, max_dim=4):
-    faces = {d: set() for d in range(max_dim + 1)}
-    for s in simplices:
-        for d in range(1, len(s) + 1):
-            for sub in combinations(s, d):
-                faces[d-1].add(tuple(sorted(sub)))
-    return faces
+def make_vertices(a, b, phi):
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+    return V
 
-def boundary_matrix(faces, dim):
-    &quot;&quot;&quot;Return (M, upper, lower): M[i,j] = coefficient of lower_i in ∂(upper_j)&quot;&quot;&quot;
-    upper = sorted(faces.get(dim, set()))
-    lower = sorted(faces.get(dim-1, set()))
-    if not upper or not lower: return None, [], []
-    idx_l = {f: i for i, f in enumerate(lower)}
-    M = np.zeros((len(lower), len(upper)))
-    for j, simplex in enumerate(upper):
-        for i in range(len(simplex)):
-            face = simplex[:i] + simplex[i+1:]
-            M[idx_l[face], j] = (-1)**i
-    return M, upper, lower
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2)/(n1p*n2p), -1.0, 1.0))
 
-def boundary_rank(faces, dim, tol=1e-9):
-    if dim == 0: return 0
-    M, _, _ = boundary_matrix(faces, dim)
-    if M is None or M.size == 0: return 0
-    return int(np.linalg.matrix_rank(M, tol=tol))
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
 
-def betti(faces, max_dim, tol=1e-9):
-    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
-    b = []
-    for d in range(max_dim + 1):
-        n_d = len(faces.get(d, set()))
-        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
-    return b, ranks
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
 
-def euler(faces):
-    return sum(((-1)**d) * len(f) for d, f in faces.items())
+def simplex_4volume(V, sigma):
+    v0 = V[sigma[0]]
+    M = np.column_stack([V[v] - v0 for v in sigma[1:]])  # 4x4
+    return abs(np.linalg.det(M)) / 24.0
+
+def simplex_4volumes(V):
+    return np.array([simplex_4volume(V, s) for s in simplices])
+
+def S_regge_vol_flat(a, b, phi):
+    V = make_vertices(a, b, phi)
+    S_regge = 0.0; flat_count = 0
+    for tri in triangles:
+        delta = delta_for_triangle(V, tri)
+        if delta is None: continue
+        area = triangle_area(V, tri)
+        S_regge += delta * area
+        if abs(delta) &lt; 1e-6: flat_count += 1
+    return S_regge, simplex_4volumes(V), flat_count
+
+def S_Lambda_total(params, Lambda):
+    phi = params[:5]; a = params[5:10]; b = params[10:15]
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2*Lambda*V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
+
+def S_Lambda_phi(phi, Lambda, a, b):
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2*Lambda*V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
+
+def diagnostics(a, b, phi):
+    V = make_vertices(a, b, phi)
+    V4s = simplex_4volumes(V)
+    keys = ['O','A','B','P1','P2','P3','P4','P5']
+    vlist = [V[k] for k in keys]
+    md = min(np.linalg.norm(vlist[i]-vlist[j])
+             for i in range(8) for j in range(i+1, 8))
+    return V4s, md
 
 # =============================================================
-# MAIN
-# =============================================================
-faces = build_faces(simplices, 4)
 print(&quot;=&quot; * 78)
-print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;)
+print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;)
 print(&quot;=&quot; * 78)
 
-# [1] f-vector &amp; Euler
-print(&quot;\n[1] f-vector and Euler characteristic&quot;)
-for d in range(5):
-    print(f&quot;    f_{d} = {len(faces.get(d, set()))}&quot;)
-chi = euler(faces)
-print(f&quot;    χ = {chi}   (S^4: 2)   {'✓' if chi == 2 else '✗'}&quot;)
+# ---------- baseline ----------
+Sr0, V4s0, fc0 = S_regge_vol_flat(a_base, b_base, phi_base)
+V4tot0 = V4s0.sum()
+_, md_base = diagnostics(a_base, b_base, phi_base)
+lam_scale = Sr0 / (2 * V4tot0)
+lam_round = np.sqrt(24) * np.pi / np.sqrt(V4tot0)
 
-# [2] Chain complex condition ∂∘∂ = 0
-print(&quot;\n[2] Chain complex condition  (∂_k ∘ ∂_{k+1} = 0)&quot;)
-dd_ok = True
-for k in range(1, 4):
-    Mk, _, _ = boundary_matrix(faces, k)
-    Mk1, _, _ = boundary_matrix(faces, k+1)
-    if Mk is None or Mk1 is None: continue
-    prod = Mk @ Mk1
-    mx = float(np.max(np.abs(prod))) if prod.size else 0.0
-    ok = mx &lt; 1e-9
-    dd_ok &amp;= ok
-    print(f&quot;    ∂_{k}∘∂_{k+1}: max|entry| = {mx:.2e}   {'✓' if ok else '✗'}&quot;)
+print(f&quot;\n[1] Baseline:&quot;)
+print(f&quot;    S_Regge           = {Sr0:.6f}&quot;)
+print(f&quot;    V_4_total         = {V4tot0:.6e}&quot;)
+print(f&quot;    min/max simplex V_4 = {V4s0.min():.3e} / {V4s0.max():.3e}&quot;)
+print(f&quot;    flat triangles    = {fc0}/40&quot;)
+print(f&quot;    min vertex dist   = {md_base:.3e}&quot;)
+print(f&quot;    Lambda_scale = S_Regge/(2 V_4) = {lam_scale:.6e}&quot;)
+print(f&quot;    Lambda_round = sqrt(24)pi/sqrt(V_4) = {lam_round:.6e}  (round S^4 estimate)&quot;)
 
-# [3] Pseudomanifold condition
-print(&quot;\n[3] Pseudomanifold condition (every tetrahedron in exactly 2 simplices)&quot;)
-tetra_count = defaultdict(int)
-for s in simplices:
-    for tet in combinations(s, 4):
-        tetra_count[tuple(sorted(tet))] += 1
-bad = {t: c for t, c in tetra_count.items() if c != 2}
-print(f&quot;    Total tetrahedra: {len(tetra_count)}&quot;)
-print(f&quot;    Not in exactly 2: {len(bad)}&quot;)
-for t, c in list(bad.items())[:5]:
-    print(f&quot;      {t}: {c}&quot;)
-pseudo_ok = (len(bad) == 0)
-print(f&quot;    → {'✓ closed pseudomanifold' if pseudo_ok else '✗ NOT closed'}&quot;)
+# ---------- 5D phi scan ----------
+print(f&quot;\n[2] 5D phi-optimization  (a, b fixed;  Lambda = r * Lambda_scale)&quot;)
+print(f&quot;\n{'r':&gt;8s} {'Lambda':&gt;12s} {'S_regge':&gt;12s} {'S_Lambda':&gt;12s} {'2LV4/Sr':&gt;9s} &quot;
+      f&quot;{'flat':&gt;5s} {'min4V':&gt;11s} {'minDist':&gt;10s}&quot;)
+print(&quot;-&quot; * 95)
 
-# [4] Homology of the 4-complex
-print(&quot;\n[4] Homology of the 4-complex&quot;)
-betti_full, ranks_full = betti(faces, 4)
-for d in range(1, 5):
-    print(f&quot;    rank(∂_{d}) = {ranks_full[d]}&quot;)
-print(f&quot;    Betti: b_0={betti_full[0]}, b_1={betti_full[1]}, &quot;
-      f&quot;b_2={betti_full[2]}, b_3={betti_full[3]}, b_4={betti_full[4]}&quot;)
-print(f&quot;    S^4 expects: [1, 0, 0, 0, 1]&quot;)
-hom_ok = (betti_full == [1, 0, 0, 0, 1])
-print(f&quot;    → {'✓ MATCHES S^4' if hom_ok else '✗ MISMATCH'}&quot;)
-pd_ok = (betti_full[0] == betti_full[4]) and (betti_full[1] == betti_full[3])
-print(f&quot;    Poincaré duality: b_0=b_4? {betti_full[0]==betti_full[4]}, &quot;
-      f&quot;b_1=b_3? {betti_full[1]==betti_full[3]}   {'✓' if pd_ok else '✗'}&quot;)
-
-# [5] Connectedness
-print(&quot;\n[5] Connectedness&quot;)
-adj = defaultdict(set)
-for e in faces[1]:
-    u, v = e
-    adj[u].add(v); adj[v].add(u)
-visited = {vertices[0]}
-queue = [vertices[0]]
-while queue:
-    u = queue.pop()
-    for v in adj[u]:
-        if v not in visited:
-            visited.add(v); queue.append(v)
-conn_ok = (len(visited) == len(vertices))
-print(f&quot;    Reachable: {len(visited)}/{len(vertices)}   &quot;
-      f&quot;→ {'✓ connected' if conn_ok else '✗ disconnected'}&quot;)
-
-# [6] Vertex links — should all be S^3
-print(&quot;\n[6] Vertex links — each should be S^3  (b=[1,0,0,1], χ=0)&quot;)
-all_links_S3 = True
-for v in vertices:
-    facets = set()
-    for s in simplices:
-        if v in s:
-            f = tuple(sorted(set(s) - {v}))
-            if f: facets.add(f)
-    link_faces = defaultdict(set)
-    for f in facets:
-        for d in range(1, len(f) + 1):
-            for sub in combinations(f, d):
-                link_faces[d-1].add(tuple(sorted(sub)))
-    link_faces = dict(link_faces)
-
-    if not link_faces:
-        print(f&quot;    {v}: EMPTY link&quot;)
-        all_links_S3 = False
+r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
+results_5d = []
+for r in r_values:
+    Lam = r * lam_scale
+    try:
+        res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base),
+                       method='Powell',
+                       options={'xtol': 1e-6, 'ftol': 1e-8, 'maxiter': 5000})
+        phi_opt = res.x
+    except Exception as e:
+        print(f&quot;{r:8.3f} {Lam:12.4e}  FAILED: {e}&quot;)
         continue
+    Sr, V4s, fc = S_regge_vol_flat(a_base, b_base, phi_opt)
+    V4t = V4s.sum()
+    St = Sr - 2*Lam*V4t
+    _, md = diagnostics(a_base, b_base, phi_opt)
+    ratio = 2*Lam*V4t/Sr if Sr != 0 else 0.0
+    print(f&quot;{r:8.3f} {Lam:12.4e} {Sr:12.4f} {St:12.4f} {ratio:9.4f} &quot;
+          f&quot;{fc:5d} {V4s.min():11.3e} {md:10.3e}&quot;)
+    results_5d.append({'r': r, 'Lambda': Lam, 'phi_opt': phi_opt.copy(),
+                       'S_regge': Sr, 'S_total': St, 'flat': fc,
+                       'min_4vol': float(V4s.min()), 'min_dist': float(md)})
 
-    max_d = max(link_faces.keys())
-    link_betti, link_ranks = betti(link_faces, max_d)
-    link_chi = euler(link_faces)
-    fv = [len(link_faces.get(d, set())) for d in range(max_d+1)]
+# ---------- 15D full optimization ----------
+print(f&quot;\n[3] 15D full optimization  (phi, a, b free;  selected Lambda)&quot;)
+threshold_4vol = 0.01 * V4s0.min()
+candidates = [rr for rr in results_5d
+              if rr['min_4vol'] &gt; threshold_4vol and rr['Lambda'] &gt; 0]
 
-    b4 = list(link_betti) + [0] * max(0, 4 - len(link_betti))
-    is_S3 = (b4[:4] == [1, 0, 0, 1]) and (link_chi == 0)
-    if not is_S3:
-        all_links_S3 = False
-
-    print(f&quot;    {v}: facets={len(facets):2d}, f-vec={fv}, &quot;
-          f&quot;Betti={b4[:4]}, χ={link_chi}   {'✓' if is_S3 else '✗'}&quot;)
-    # closed 3-manifold check: every triangle of link in exactly 2 link-tets
-    if max_d &gt;= 3:
-        tri_cnt = defaultdict(int)
-        for s3 in link_faces.get(3, set()):
-            for tri in combinations(s3, 3):
-                tri_cnt[tuple(sorted(tri))] += 1
-        nc = [t for t, c in tri_cnt.items() if c != 2]
-        if nc:
-            print(f&quot;        ⚠ link not closed: {len(nc)} triangles not in 2 tets&quot;)
-
-print(f&quot;\n    → {'✓ ALL vertex links are S^3' if all_links_S3 else '✗ some links NOT S^3'}&quot;)
-
-# [7] Triangle links — should all be circles (S^1) for local flatness
-print(&quot;\n[7] Triangle links — each should be a circle (S^1)&quot;)
-all_circles = True
-worst = []
-for tri in sorted(faces[2]):
-    tri_set = set(tri)
-    link_vertices = set()
-    link_edges = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)):
-            extras = sorted(set(s) - tri_set)
-            for e in extras:
-                link_vertices.add(e)
-            if len(extras) == 2:
-                link_edges.add(tuple(sorted(extras)))
-
-    if not link_vertices:
-        continue
-
-    degree = defaultdict(int)
-    for e in link_edges:
-        degree[e[0]] += 1
-        degree[e[1]] += 1
-
-    degrees_ok = all(degree.get(v, 0) == 2 for v in link_vertices)
-
-    # connectedness of the link graph
-    adj = defaultdict(set)
-    for e in link_edges:
-        adj[e[0]].add(e[1]); adj[e[1]].add(e[0])
-    if link_edges:
-        start = next(iter(link_vertices))
-        vis = {start}; q = [start]
-        while q:
-            u = q.pop()
-            for w in adj[u]:
-                if w not in vis:
-                    vis.add(w); q.append(w)
-        connected = (vis == link_vertices)
-    else:
-        connected = False
-
-    is_circle = degrees_ok and connected
-    if not is_circle:
-        all_circles = False
-        worst.append((tri, dict(degree), connected))
-
-if all_circles:
-    print(f&quot;    All {len(faces[2])} triangle links are circles ✓&quot;)
+if not candidates:
+    print(f&quot;    No non-degenerate candidate &quot;
+          f&quot;(threshold min_4vol &gt; {threshold_4vol:.3e})&quot;)
 else:
-    print(f&quot;    ⚠ {len(worst)}/{len(faces[2])} triangle links NOT circles:&quot;)
-    for tri, deg, conn in worst[:10]:
-        print(f&quot;      {tri}: degrees={deg}, connected={conn}&quot;)
+    candidates_sorted = sorted(candidates, key=lambda rr: rr['S_total'])
+    tested_r = []
+    for rr in candidates_sorted:
+        if len(tested_r) &gt;= 3: break
+        if any(abs(rr['r'] - t) &lt; 1e-6 for t in tested_r): continue
+        tested_r.append(rr['r'])
 
-# [8] FINAL VERDICT
+        Lam = rr['Lambda']
+        print(f&quot;\n    --- r = {rr['r']:.3f}, Lambda = {Lam:.4e} ---&quot;)
+        p0 = np.concatenate([phi_base, a_base, b_base])
+        try:
+            res = minimize(S_Lambda_total, p0, args=(Lam,),
+                           method='Powell',
+                           options={'xtol': 1e-6, 'ftol': 1e-8,
+                                    'maxiter': 20000})
+            phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
+        except Exception as e:
+            print(f&quot;      15D FAILED: {e}&quot;)
+            continue
+
+        Sr, V4s, fc = S_regge_vol_flat(a_opt, b_opt, phi_opt)
+        V4t = V4s.sum()
+        St = Sr - 2*Lam*V4t
+        _, md = diagnostics(a_opt, b_opt, phi_opt)
+        print(f&quot;      S_Lambda = {St:.4f}&quot;)
+        print(f&quot;      S_regge  = {Sr:.4f}&quot;)
+        print(f&quot;      V_4_tot  = {V4t:.4e}&quot;)
+        print(f&quot;      2*Lam*V4 = {2*Lam*V4t:.4f}&quot;)
+        print(f&quot;      flat     = {fc}/40&quot;)
+        print(f&quot;      min 4vol = {V4s.min():.3e}  (baseline {V4s0.min():.3e})&quot;)
+        print(f&quot;      min vdist= {md:.3e}&quot;)
+        print(f&quot;      phi_opt  = {np.array2string(phi_opt, precision=4)}&quot;)
+        print(f&quot;      a_opt    = {np.array2string(a_opt, precision=4)}&quot;)
+        print(f&quot;      b_opt    = {np.array2string(b_opt, precision=4)}&quot;)
+
+        if np.std(phi_opt) &lt; 0.01:
+            mp = float(np.mean(phi_opt))
+            print(f&quot;      phi all equal = {mp:.4f}&quot;)
+            for nm, vl in [('pi+arccos(1/4)', np.pi + np.arccos(0.25)),
+                           ('pi', np.pi), ('3pi/2', 1.5*np.pi),
+                           ('2pi', 2*np.pi)]:
+                if abs(mp - vl) &lt; 0.05:
+                    print(f&quot;        -&gt; close to {nm} = {vl:.4f}&quot;)
+        # vertex coincidence check
+        for i in range(5):
+            for j in range(i+1, 5):
+                d_ab = np.hypot(a_opt[i]-a_opt[j], b_opt[i]-b_opt[j])
+                if d_ab &lt; 1.0:
+                    print(f&quot;      WARNING: P{i+1}, P{j+1} close in (a,b): &quot;
+                          f&quot;dist={d_ab:.4f}&quot;)
+
 print(&quot;\n&quot; + &quot;=&quot; * 78)
-print(&quot;FINAL VERDICT&quot;)
-print(&quot;=&quot; * 78)
-checks = {
-    'χ = 2 (Euler characteristic)': chi == 2,
-    '∂∘∂ = 0 (chain complex)': dd_ok,
-    'pseudomanifold (tet in 2 simplices)': pseudo_ok,
-    'homology = S^4  (b=[1,0,0,0,1])': hom_ok,
-    'Poincaré duality': pd_ok,
-    'connected': conn_ok,
-    'all vertex links are S^3': all_links_S3,
-    'all triangle links are circles': all_circles,
-}
-for name, ok in checks.items():
-    print(f&quot;  [{'✓' if ok else '✗'}] {name}&quot;)
-all_ok = all(checks.values())
-print(f&quot;\n  → Complex is {'S^4 ✓✓✓' if all_ok else 'NOT verified as S^4'}&quot;)
+print(&quot;DONE -- copy the full console output for analysis&quot;)
 print(&quot;=&quot; * 78)
 </code></pre>
-<h2 id="mita-tarkistukset-tekevat-ja-miksi">Mitä tarkistukset tekevät ja miksi</h2>
-<table>
-<thead>
-<tr>
-<th>#</th>
-<th>Tarkistus</th>
-<th>Merkitys</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>[1]</td>
-<td>f-vector + χ</td>
-<td>Perusrakenne: pitäisi palauttaa 8, 25, 40, 35, 14 ja χ=2</td>
-</tr>
-<tr>
-<td>[2]</td>
-<td>∂∘∂ = 0</td>
-<td>Ketjukompleksin ehto — välttämätön, että homologia on määritelty (pitäisi olla automaattinen, mutta hyvä sanity check)</td>
-</tr>
-<tr>
-<td>[3]</td>
-<td>Pseudomanifold</td>
-<td>Jokainen tetraedri täsmälleen 2 simplikaatiossa → kompleksi on "suljettu"</td>
-</tr>
-<tr>
-<td>[4]</td>
-<td><strong>Betti-luvut</strong></td>
-<td><strong>Ratkaiseva testi</strong>: S⁴:lle b₀=1, b₁=b₂=b₃=0, b₄=1</td>
-</tr>
-<tr>
-<td>[5]</td>
-<td>Yhtenäisyys</td>
-<td>1-skeleton yhtenäinen (seuraa b₀=1:stä, mutta eksplisiittinen tarkistus)</td>
-</tr>
-<tr>
-<td>[6]</td>
-<td><strong>Kärkien linkit</strong></td>
-<td>Jokaisen 8 kärjen linkki on S³ → kompleksi on lokaalisti 4-monisto</td>
-</tr>
-<tr>
-<td>[7]</td>
-<td>Kolmioiden linkit</td>
-<td>Jokaisen kolmion linkki on ympyrä → lokaali tasaisuus reunojen yli</td>
-</tr>
-<tr>
-<td>[8]</td>
-<td>Yhteenveto</td>
-<td>Kaikki ✓ → kompleksi on aidosti S⁴ (homologia + lokaali rakenne)</td>
-</tr>
-</tbody>
-</table>
-<h2 id="mita-tulosten-perusteella-paatellaan">Mitä tulosten perusteella päätellään</h2>
+<h2 id="mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</h2>
+<p><strong>Taulukko [2]</strong> kertoo, kuinka Λ muuttaa 5D-minimiä:</p>
 <ul>
-<li>Jos <strong>kaikki [1]–[7] menevät läpi</strong> → kompleksi on triangulaatio S⁴:stä (homologia + lokaali S³-linkki + pseudomanifold). Tämä on metodologinen vihreä valo siirtyä (D):hen eli Regge-toiminnon stationaarisuuteen.</li>
-<li>Jos <strong>[4] antaa jotain muuta kuin [1,0,0,0,1]</strong> → kompleksi on jokin muu 4-monisto (esim. CP² tai S²×S², joilla on eri Betti-luvut). Tämä olisi tärkeä negatiivinen tulos — se kertoisi, että 14-simplikaation kompleksi ei ole S⁴, ja Regge-analyysi pitäisi tehdä eri kontekstissa.</li>
-<li>Jos <strong>[6] antaa jonkin linkin, joka ei ole S³</strong> → kompleksi ei ole 4-monisto lainkaan (vaan pseudomanifold, jolla on singulariteetteja). Tämä olisi vakava ongelma.</li>
-<li>Jos <strong>[7] antaa kolmiolinkin, joka ei ole ympyrä</strong> → lokaali rakenne on rikki jossakin kolmiossa (edge-degeneraatio).</li>
+<li><strong>r = 0</strong> (puhdas Regge) → pitäisi palauttaa aiempi 5D-tulos: S = 2144, φ ≈ 4.459, <code>min4V → 0</code> (3D-romahtaminen)</li>
+<li><strong>Pieni r &gt; 0</strong> → Λ-termi alkaa penalisoida romahtamista; <code>min4V</code> kasvaa</li>
+<li><strong>Kriittinen r</strong> → jossakin kohdassa 5D-minimi siirtyy ei-degeneraatista degeneraattiin tai päinvastoin (vaihesiirtymä). Tämä näkyy <code>min4V</code>-sarakkeen hyppäyksenä</li>
+<li><strong>Suuri r &gt; 0</strong> → Λ-termi dominoi; minimi pyrkii maksimoimaan V_4:n, mahdollisesti epäfysikaalinen (kärjet erkanevat)</li>
+<li><strong>r &lt; 0</strong> → Λ-termi suosii pienempää V_4:ää → entistä voimakkaampi romahdus</li>
 </ul>
-<h2 id="huomio-rajoituksista">Huomio rajoituksista</h2>
-<p>Nämä tarkistukset varmistavat, että kompleksi on <strong>homologia-S⁴</strong> ja <strong>lokaalisti 4-monisto</strong>. Tämä on käytännössä riittävä ehto sille, että kyseessä on "S⁴:n triangulaatio" — mutta teknisesti Freedmanin lause (topologinen) ja PL-kategorian erot ovat hienovaraisia. Käytännössä pienellä 14-simplikaation kompleksilla ei ole muita vaihtoehtoja: jos homologia on S⁴:n ja lokaali rakenne on S³-linkki, kompleksi on S⁴.</p>
-<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tuloksen ja kerron, voidaanko siirtyä (D):hen vai tarvitaanko ensin korjauksia kompleksiin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (69.0 kt)</summary><div class="thinking-body">The user wants a topology verification code for the 4-complex. Let me think about what needs to be computed:
+<p><strong>Taulukko [3]</strong> antaa 15D-tulokset niille r-arvoille, joissa 5D-minimi on ei-degeneraatti. Katso erityisesti:</p>
+<ul>
+<li>Onko <code>phi_opt</code> taas symmetrinen (kaikki samat)? Jos kyllä ja arvo on jokin "sievä" (π, 2π, jne.), löysimme geometrisen identiteetin</li>
+<li>Onko <code>min_4vol</code> samaa suuruusluokkaa kuin baseline (ei romahdus)?</li>
+<li>Onko <code>S_Lambda</code> pienempi kuin 5D-tulos (ts. paraniko optimointi)?</li>
+<li>Muuttuuko flat-kolmioiden määrä?</li>
+</ul>
+<p><strong>Erityinen kiinnostuksen kohde:</strong> jos jokin r-arvo antaa <strong>symmetrisen ei-degeneraatin</strong> 15D-minimin, se on vahva kandidaatti "diskreetiksi pyöreäksi S⁴:ksi" — ja voimme verifioida sen analyyttisesti (esim. onko dihedral-kulma θ = 2π/n jollekin kokonaisluvulle n, tai onko <code>2Λ V_4</code> tasan jokin kaunis murto-osa <code>S_Regge</code>:sta).</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. tarkempi Λ:n viritys kriittisen r:n ympärillä, tai symmetrisen pisteen analyyttinen karakterisointi).</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (32.5 kt)</summary><div class="thinking-body">The user wants a Lambda (cosmological constant) code. I need to compute 4-volumes of 4-simplices in 4D (5 vertices each, so 5x5 Gram matrix with one vertex as origin → 4x4 determinant).
 
-Vertex links — for each of the 8 vertices, the link should be a 3-sphere (S³). The link of a vertex v is the set of simplices σ such that σ ∪ {v} is a simplex in the complex. For a 4-dimensional pseudomanifold, the link of a vertex should be a 3-manifold, and if the complex is S⁴, the link should be S³.
+Let me think about the geometry carefully:
 
-Betti numbers — b₀, b₁, b₂, b₃, b₄ of the 4-complex. For S⁴: b₀ = 1, b₁ = b₂ = b₃ = 0, b₄ = 1.
+8 vertices in R^4
 
-Euler characteristic — χ = 2 (already verified: 8 - 25 + 40 - 35 + 14 = 2)
+Each 4-simplex has 5 vertices
 
-Let me think about the mathematics of computing homology.
+4-volume = (1/4!) × sqrt(det(G)) where G is the 4×4 Gram matrix of edge vectors from one vertex
 
-For a simplicial complex K:
+Or using Cayley-Menger determinant
 
-C_k = free abelian group on k-simplices
+For each 4-simplex σ = (v0, v1, v2, v3, v4):
 
-Boundary map ∂k: C_k → C{k-1}
+Take v0 as origin
 
-H_k = ker(∂k) / im(∂{k+1})
+Edge vectors e_i = v_i - v0 for i=1..4
 
-Betti number b_k = dim(H_k) = dim(ker ∂k) - dim(im ∂{k+1}) = (n_k - rank ∂k) - rank ∂{k+1}
+G_ij = e_i · e_j
 
-Where n_k is the number of k-simplices.
+V_4 = (1/4!) × sqrt(det(G)) = (1/24) × sqrt(det(G))
 
-For the complex to be S⁴:
+Wait, let me verify: the volume of a 4-simplex in R^4 with vertices v0, v1, ..., v4 is: V = (1/4!) × |det([v1-v0, v2-v0, v3-v0, v4-v0])|
 
-b₀ = 1
+And det(M^T M) = det(M)^2 for square M, so: V = (1/24) × sqrt(det(G)) where G = M^T M is the Gram matrix.
 
-b₁ = 0
+Yes, that&#x27;s correct.
 
-b₂ = 0
+Now the total action:
+S_Λ = S_Regge - 2Λ × Σ_σ V_4(σ)
 
-b₃ = 0
+For optimization, I want to:
 
-b₄ = 1
+Compute baseline S_Λ for a few Λ values
 
-For the vertex links (which should be S³):
+Do 5D φ-optimization for several Λ values
 
-b₀ = 1
+Do 15D optimization for the Λ that gives non-degenerate minimum
 
-b₁ = 0
+But wait — what&#x27;s the natural Λ scale? The regular 4-simplex has dihedral angle θ = arccos(1/4). For a round S⁴ triangulated with N_4 = 14 simplices, Λ should be O(1) times something. Let me think...
 
-b₂ = 0
+Actually, for a round sphere S⁴ of radius R with N simplices:
 
-b₃ = 1
+Each simplex 4-volume ~ R^4 / N
 
-For a pseudomanifold of dimension n, each (n-1)-simplex is in exactly 2 n-simplices. Let me verify this too.
+Each triangle area ~ R^2 / N^(1/2)
 
-Let me also think about:
+Curvature per simplex δ ~ 1/N (deficit angle)
 
-Connected components
+S_Regge = Σ δ·A ~ R² (independent of N in some sense)
 
-Whether the complex is closed (every tetrahedron is in exactly 2 simplices)
+Actually, let&#x27;s not overthink. The standard way is:
+S_Λ = S_Regge - 2Λ × V_4_total
 
-For the link computation: the link of vertex v in complex K is:
-Lk(v) = { σ : σ ⊔ {v} ∈ K }
+where V_4_total = Σ_σ V_4(σ).
 
-This is a 3-dimensional simplicial complex. For S⁴ triangulations, Lk(v) ≅ S³.
+For round S⁴ of radius R: V_4(S⁴_R) = (8/3) π² R⁴.
 
-Let me write the code:
+And for round S⁴ with curvature, the Einstein-Hilbert action is:
+S_EH = (1/16πG) ∫ (R - 2Λ) √g d⁴x
+
+For round S⁴ with radius R: R = 12/R², ∫√g = (8/3)π²R⁴
+S_EH = (1/16πG)(12/R² - 2Λ)(8/3)π²R⁴ = (1/16πG)·(8/3)π²·(12 R² - 2Λ R⁴)
+
+Stationarity in R: d/dR (12R² - 2ΛR⁴) = 24R - 8ΛR³ = 0 → R² = 3/Λ
+So at the round solution, Λ = 3/R².
+
+For our triangulated S⁴, &quot;regular 4-simplex&quot; has edge length ℓ and radius R_eff ~ ℓ × something. The point is, Λ should be comparable to 1/ℓ² where ℓ is typical edge length.
+
+Looking at our a, b values: a_j = j³ goes from 1 to 125. So typical edge length scale in the (a, b) directions is ~125, in the (x3, x4) directions is ~2. So edge lengths vary hugely. Λ ~ 1/ℓ² ~ 1/125² ~ 6e-5 for the long edges, or ~1/4 ~ 0.25 for the short edges.
+
+Let me think about what Λ values to try. Actually let me try a range:
+
+Λ in [-1, -0.1, -0.01, 0, 0.01, 0.1, 1]
+
+But wait — 2Λ × V_4, and V_4 depends on scale. If V_4 ~ 10^10 (because edge lengths are ~100), then Λ × V_4 ~ 10^10 Λ. To get a term comparable to S_Regge ~ 3000, we&#x27;d need Λ ~ 3×10^-7.
+
+Hmm, let me think. The typical scale:
+
+V_4 of a simplex with edges ~ 100 in some directions, ~1 in others → V_4 ~ 100^4 / 24 ~ 4×10^6
+
+14 simplices → V_4_total ~ 5×10^7
+
+To match S_Regge ~ 3000: 2Λ × 5×10^7 ~ 3000 → Λ ~ 3×10^-5
+
+So my range should include values around 10^-5.
+
+Let me try: Λ ∈ [0, 1e-6, 1e-5, 1e-4, 1e-3, 1e-2, 1e-1]
+Plus negative: Λ ∈ [-1e-5, -1e-4]
+
+Actually, let me be more careful. Let me compute a &quot;natural&quot; Λ from the geometry. Or let me just try a logarithmic grid.
+
+Better plan: compute V_4_total for baseline, then choose Λ values that make 2Λ × V_4_total span from 0.1×S_Regge to 10×S_Regge.
+
+Let me structure the code:
+
+Compute baseline S_Regge, V_4_total, all V_4(σ)
+
+Report the &quot;natural&quot; Λ_scale = S_Regge / (2 × V_4_total)
+
+Try 8-10 Λ values in range, do 5D φ-optimization for each
+
+Report results: for each Λ, S_Λ_min, flat count, degeneracy check
+
+For the best Λ (non-degenerate minimum), do 15D optimization
+
+Check: does the minimum move toward round S⁴ (all vertices equidistant, uniform dihedral angles)?
+
+Also I should add a non-degeneracy check:
+
+Check all 14 4-volumes &gt; small threshold
+
+Check all edge lengths &gt; threshold
+
+Check no two vertices coincide
+
+And a flatness check at optimum: how many triangles are flat?
+
+Also worth checking: does φ_opt at the minimum equal something nice like 2π/n for integer n, or π + arccos(1/4)?
+
+Wait — for a &quot;regular&quot; S⁴ triangulation, all simplices should have equal dihedral angles θ_reg with Σ θ = 2π → θ_reg = 2π/5 (if 5 simplices per triangle). But our complex has varying vertex links (some have 5, some have 8, some have 11 facets), so a perfectly regular triangulation is impossible.
+
+Actually our vertex links have:
+
+A, B, O, P1: 11 facets
+
+P2, P5: 5 facets
+
+P3, P4: 8 facets
+
+So the &quot;mean&quot; link size is 11×4 + 5×2 + 8×2 = 44 + 10 + 16 = 70, / 8 = 8.75 tetrahedra per vertex link. This is very non-uniform.
+
+For a true regular S⁴ triangulation, we&#x27;d want all vertex links to be the boundary of a regular 4-simplex (5 tetrahedra each) or all triangulations of S³ to be combinatorially equivalent. Our complex is far from regular.
+
+So the &quot;round S⁴&quot; is not achievable with this specific combinatorics. But Λ &gt; 0 should still give a well-defined minimum.
+
+OK let me write the code. I&#x27;ll structure it as a single cell.
+
+Key implementation details:
+
+4-volume via Gram matrix
+
+S_Λ = S_Regge - 2Λ × Σ_σ V_4(σ)
+
+Non-degeneracy check
+
+Multiple Λ values
+
+Powell optimization
+
+For the optimization, since V_4 is involved and can become 0 (degenerate), the action may have kinks. Powell is still a good choice.
+
+Actually, one issue: at degenerate points (P4 = P5), V_4 becomes 0 for simplices containing both P4 and P5, which are:
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) — contains P4, P5
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) — doesn&#x27;t contain P4
+
+(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) — doesn&#x27;t contain P5
+
+So only 1 simplex contains both P4 and P5. If P4=P5, that one simplex has zero 4-volume. Others still contribute.
+
+But 15D optimum also gave φ4 = φ5 = 7.8382 and a4≈a5, b4≈b5. Wait, if all three of (a, b, φ) match, then P4 = P5 in R^4 exactly. So only 1 simplex gets V_4 = 0. But the other simplices still shrink somewhat because they share edges with P4/P5.
+
+Hmm, so the S drop from 3214 to 1298 in 15D is coming from multiple effects. Let me think... Actually, if we make P4 ≈ P5, then some 4-simplices that contain both become degenerate, but the shared edges also change. It&#x27;s complicated.
+
+Anyway, with Λ &gt; 0, the V_4 term has a &quot;regularizing&quot; effect: collapsing to lower dimension costs volume loss. This is why we try Λ &gt; 0.
+
+Let me write clean code:
 
 python
+# =============================================================
+# (E) Lambda-Extended Regge action — Lambda * V_4 term
+# =============================================================
 import numpy as np
 from itertools import combinations
-from collections import defaultdict
+from scipy.optimize import minimize
 
-# Setup
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
-
-vertices = sorted(set(v for s in simplices for v in s))
-
-# Build all faces of all dimensions
-def face_complex(simplices, dim):
-    faces = set()
-    for s in simplices:
-        if len(s) &gt;= dim + 1:
-            for f in combinations(s, dim + 1):
-                faces.add(tuple(sorted(f)))
-    return faces
-
-# 4-simplices (dim 4), triangles (dim 2), edges (dim 1), vertices (dim 0)
-# We need f-vectors for each dimension
-
-def betti_numbers(max_dim, faces_by_dim):
-    &quot;&quot;&quot;
-    faces_by_dim: dict {dim: set of sorted tuples}
-    Returns list of Betti numbers b_0, ..., b_max_dim
-    &quot;&quot;&quot;
-    # Build boundary matrices
-    # For each dim k, ∂_k: C_k -&gt; C_{k-1}
-    # We use integer SNF-like rank computation via rational (float) or exact (sympy)
-
-    # Actually, for this size, we can compute rank over Q (or Z/p) easily
-
-    def boundary_matrix(k):
-        &quot;&quot;&quot;Row = (k-1)-simplices, Col = k-simplices&quot;&quot;&quot;
-        lower = sorted(faces_by_dim.get(k-1, set()))
-        upper = sorted(faces_by_dim.get(k, set()))
-        idx_l = {f: i for i, f in enumerate(lower)}
-        idx_u = {f: j for j, f in enumerate(upper)}
-        M = np.zeros((len(lower), len(upper)), dtype=float)
-        for j, simplex in enumerate(upper):
-            for i in range(len(simplex)):
-                face = simplex[:i] + simplex[i+1:]
-                sign = (-1)**i
-                M[idx_l[face], j] = sign
-        return M
-
-    ranks = {}
-    for k in range(1, max_dim + 1):
-        M = boundary_matrix(k)
-        if M.size &gt; 0:
-            ranks[k] = np.linalg.matrix_rank(M)
-        else:
-            ranks[k] = 0
-
-    betti = []
-    for k in range(0, max_dim + 1):
-        n_k = len(faces_by_dim.get(k, set()))
-        rk = ranks.get(k, 0)
-        rk1 = ranks.get(k+1, 0)
-        b_k = (n_k - rk) - rk1
-        betti.append(b_k)
-    return betti
-Hmm, but there&#x27;s a subtlety: for the exact topology we should compute rank over Q (which np.linalg.matrix_rank does with tolerance, but for exact 0/±1 entries this should be fine).
-
-Actually, using sympy or exact arithmetic is safer. Let me use rank over rational via a simple Gaussian elimination or sympy.
-
-Actually, for these small matrices (max ~35 columns), np.linalg.matrix_rank with default tol should be fine. But let me be careful — rank of a matrix with integer entries is the same over Q and over Z (it&#x27;s the rank of the matrix as a linear map Q^n → Q^m). Let me use np.linalg.matrix_rank.
-
-Wait, one issue: rank(∂_k) depends on both lower and upper simplices being present. If a face is in a simplex, we should ensure the face is in the face set. The construction face_complex should handle this correctly since we&#x27;re including all faces of all simplices.
-
-Also, importantly: for the chain complex to be valid, ∂k ∘ ∂{k+1} = 0. This should hold automatically because the boundary operator satisfies this.
-
-Now for the vertex link computation:
-
-python
-def vertex_link(vertex, simplices):
-    &quot;&quot;&quot;Link of vertex: {σ : σ ⊔ {vertex} ∈ simplices}&quot;&quot;&quot;
-    link = set()
-    for s in simplices:
-        s_set = set(s)
-        if vertex in s_set:
-            face = tuple(sorted(s_set - {vertex}))
-            if len(face) &gt; 0:
-                link.add(face)
-    # Now close under taking faces (for a valid 3-complex)
-    all_faces = set()
-    for f in link:
-        for d in range(len(f) + 1):
-            for sub in combinations(f, d):
-                if len(sub) &gt; 0:
-                    all_faces.add(tuple(sorted(sub)))
-    return all_faces
-Wait, for the link, I need to take all faces of all simplices containing v, then remove v, then take the resulting set. Then close under faces for the simplicial complex structure.
-
-Actually the link of v is a simplicial complex. Its maximal faces are the &quot;facets&quot; of the link. Let me structure this:
-
-python
-def vertex_link_complex(vertex, simplices):
-    &quot;&quot;&quot;Return the link of vertex as a dict {dim: set of dim-simplices}&quot;&quot;&quot;
-    # Facets: for each simplex σ containing v, σ\{v} is a facet of the link
-    facets = set()
-    for s in simplices:
-        if vertex in s:
-            face = tuple(sorted(set(s) - {vertex}))
-            if len(face) &gt; 0:
-                facets.add(face)
-    # Close under faces
-    faces_by_dim = defaultdict(set)
-    for f in facets:
-        for d in range(len(f) + 1):
-            if d &gt; 0:  # exclude empty face
-                for sub in combinations(f, d):
-                    faces_by_dim[d-1].add(tuple(sorted(sub)))
-    return dict(faces_by_dim), facets
-Hmm, let me think again. If σ is a 4-simplex containing v, then σ{v} is a 3-simplex (tetrahedron). So the link of v is a 3-dimensional complex whose maximal simplices are tetrahedra (when v is interior) or triangles (when v is on the boundary).
-
-Wait, since our complex is closed, every vertex should be interior, so the link should be a closed 3-manifold.
-
-For the link of vertex O: which simplices contain O?
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;): 5 simplices
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;): 3 simplices
-
-(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;): 3 simplices
-
-So 11 simplices contain O. Removing O gives 11 tetrahedra (3-simplices) as facets of the link.
-
-Actually wait, the link can have facets that are lower-dimensional if the vertex is on a boundary. Since our complex is closed, all facets should be 3-simplices.
-
-Let me count: 11 facets for link(O). For a triangulation of S³, we need... well, S³ triangulations exist with as few as 5 tetrahedra (5-cell) but with 11 tetrahedra should be easy.
-
-Actually let me not worry about the count — the code will tell us.
-
-Let me also think about the &quot;closedness&quot; check: for a 4D pseudomanifold, every tetrahedron (3-simplex) should be in exactly 2 4-simplices. Let me check this.
-
-And: for a 4-manifold, each triangle (2-simplex) should have link = circle (S¹), each vertex link = S³.
-
-For the 4-complex to be S⁴:
-
-χ = 2 (already verified: 8 - 25 + 40 - 35 + 14 = 2)
-
-b₀ = 1, b₁ = b₂ = b₃ = 0, b₄ = 1
-
-Actually since we&#x27;re closed and orientable, Poincaré duality says b_k = b_{4-k}, so if we verify b₁=0, b₂=0, then b₃=0 too. And b₀=1 is connected, b₄=1 is orientable. Actually b₄=1 just says there&#x27;s a fundamental class. For an orientable closed 4-manifold, b₄ = 1 automatically.
-
-So the key checks are:
-
-Connectedness: b₀ = 1
-
-Simply connected: b₁ = 0
-
-H₂ = 0: b₂ = 0
-
-Orientability: for closed orientable 4-manifold, this is automatic from being pseudomanifold + something
-
-Every tetrahedron in exactly 2 4-simplices (pseudomanifold condition)
-
-For S⁴ specifically:
-
-b₀ = 1, b₁ = 0, b₂ = 0, b₃ = 0, b₄ = 1
-
-Also verify vertex links are S³:
-
-For each vertex, compute link homology: b₀=1, b₁=0, b₂=0, b₃=1
-
-And χ(link) = 0 (since χ(S³) = 0)
-
-Let me also check:
-
-Is the complex connected? (should follow from b₀ = 1)
-
-Is every tetrahedron in exactly 2 4-simplices?
-
-Let me also verify with Alexander duality or similar consistency.
-
-Actually, let me also verify that this is a valid simplicial complex — that if σ is in the complex, then every face is also in the complex. This is automatic by our construction (we build all faces from the 4-simplices).
-
-Let me write the complete code:
-
-python
-import numpy as np
-from itertools import combinations
-from collections import defaultdict
+# ---------- setup ----------
+a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
@@ -600,1094 +468,339 @@ simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
-
-def build_faces(simplices, max_dim=4):
-    faces = {d: set() for d in range(max_dim + 1)}
-    for s in simplices:
-        for d in range(1, len(s) + 1):
-            for sub in combinations(s, d):
-                faces[d-1].add(tuple(sorted(sub)))
-    return faces
-
-def boundary_rank(faces, dim):
-    &quot;&quot;&quot;Rank of ∂_dim: C_dim → C_{dim-1}, over Q&quot;&quot;&quot;
-    if dim == 0:
-        return 0
-    upper = sorted(faces.get(dim, set()))
-    lower = sorted(faces.get(dim-1, set()))
-    if not upper or not lower:
-        return 0
-    idx_u = {f: i for i, f in enumerate(upper)}
-    idx_l = {f: i for i, f in enumerate(lower)}
-    M = np.zeros((len(lower), len(upper)))
-    for j, simplex in enumerate(upper):
-        for i in range(len(simplex)):
-            face = simplex[:i] + simplex[i+1:]
-            M[idx_l[face], j] = (-1)**i
-    if M.size == 0:
-        return 0
-    return int(np.linalg.matrix_rank(M, tol=1e-9))
-
-def betti_numbers(faces, max_dim):
-    ranks = {}
-    for d in range(1, max_dim + 1):
-        ranks[d] = boundary_rank(faces, d)
-    b = []
-    for d in range(max_dim + 1):
-        n_d = len(faces.get(d, set()))
-        r_d = ranks.get(d, 0)
-        r_d1 = ranks.get(d+1, 0)
-        b.append(n_d - r_d - r_d1)
-    return b
-
-def euler_characteristic(faces):
-    chi = 0
-    for d, f in faces.items():
-        chi += ((-1)**d) * len(f)
-    return chi
-
-# ============================================================
-# Check 1: Euler characteristic
-# ============================================================
-faces = build_faces(simplices, max_dim=4)
-print(&quot;=&quot;*72)
-print(&quot;CHECK 1: f-vector and Euler characteristic&quot;)
-print(&quot;=&quot;*72)
-for d in range(5):
-    print(f&quot;  f_{d} = {len(faces.get(d, set()))}&quot;)
-chi = euler_characteristic(faces)
-print(f&quot;  χ = {chi}   (S^4 expected: 2)&quot;)
-print(f&quot;  → {&#x27;OK&#x27; if chi == 2 else &#x27;MISMATCH&#x27;}&quot;)
-
-# ============================================================
-# Check 2: pseudomanifold — every tetrahedron in exactly 2 4-simplices
-# ============================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;CHECK 2: pseudomanifold condition&quot;)
-print(&quot;=&quot;*72)
-tetra_count = defaultdict(int)
-for s in simplices:
-    for tet in combinations(s, 4):
-        tetra_count[tuple(sorted(tet))] += 1
-
-bad = {t: c for t, c in tetra_count.items() if c != 2}
-print(f&quot;  Total tetrahedra: {len(tetra_count)}&quot;)
-print(f&quot;  Tetrahedra not in exactly 2 simplices: {len(bad)}&quot;)
-if bad:
-    for t, c in list(bad.items())[:10]:
-        print(f&quot;    {t}: {c} simplices&quot;)
-print(f&quot;  → {&#x27;OK (closed pseudomanifold)&#x27; if not bad else &#x27;NOT a closed pseudomanifold&#x27;}&quot;)
-
-# Also check triangle links are circles: for each triangle, count 4-simplices containing it
-# and check the link of the triangle is a circle (which for pseudomanifold is automatic if
-# every tetrahedron is in exactly 2 4-simplices AND the link of triangle is S^1)
-# Actually the pseudomanifold condition + &quot;link of triangle is circle&quot; ensures local flatness
-# Let me check that the link of every triangle in the complex is a circle
-
-def triangle_link_count(tri):
-    &quot;&quot;&quot;Count simplices containing triangle, which gives # of triangles in link&quot;&quot;&quot;
-    tri_set = set(tri)
-    containing = [s for s in simplices if tri_set.issubset(set(s))]
-    return len(containing)
-
-# For a triangle in a 4-manifold, its link should be S^1, so exactly 2 &quot;opposite&quot;
-# 2-faces (triangles) in the link... hmm, actually this is getting complex
-# Let me just verify pseudomanifold condition properly
-
-# ============================================================
-# Check 3: Homology (Betti numbers)
-# ============================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;CHECK 3: Homology of the 4-complex (Betti numbers)&quot;)
-print(&quot;=&quot;*72)
-betti = betti_numbers(faces, 4)
-print(f&quot;  b_0 = {betti[0]}&quot;)
-print(f&quot;  b_1 = {betti[1]}&quot;)
-print(f&quot;  b_2 = {betti[2]}&quot;)
-print(f&quot;  b_3 = {betti[3]}&quot;)
-print(f&quot;  b_4 = {betti[4]}&quot;)
-print(f&quot;  S^4 expected:  b_0=1, b_1=0, b_2=0, b_3=0, b_4=1&quot;)
-match = (betti == [1, 0, 0, 0, 1])
-print(f&quot;  → {&#x27;OK — matches S^4&#x27; if match else &#x27;MISMATCH&#x27;}&quot;)
-print(f&quot;  Poincaré duality check: b_0=b_4? {betti[0]==betti[4]}, b_1=b_3? {betti[1]==betti[3]}&quot;)
-
-# ============================================================
-# Check 4: Vertex links (should all be S^3)
-# ============================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;CHECK 4: Vertex links — should all be S^3&quot;)
-print(&quot;=&quot;*72)
-vertices = sorted(set(v for s in simplices for v in s))
-print(f&quot;  {len(vertices)} vertices: {vertices}&quot;)
-
-for v in vertices:
-    # Build link of v
-    facets = set()
-    for s in simplices:
-        if v in s:
-            face = tuple(sorted(set(s) - {v}))
-            if len(face) &gt; 0:
-                facets.add(face)
-
-    # Close under faces
-    link_faces = {d: set() for d in range(4)}  # link is 3D
-    for f in facets:
-        for d in range(1, len(f) + 1):
-            for sub in combinations(f, d):
-                link_faces[d-1].add(tuple(sorted(sub)))
-
-    # Compute Betti
-    link_betti = betti_numbers(link_faces, 3)
-    link_chi = euler_characteristic(link_faces)
-
-    # S^3: b_0=1, b_1=0, b_2=0, b_3=1, chi=0
-    is_S3 = (link_betti == [1, 0, 0, 1])
-
-    print(f&quot;\n  Vertex {v}:&quot;)
-    print(f&quot;    f-vector: {[len(link_faces.get(d,set())) for d in range(4)]}&quot;)
-    print(f&quot;    Betti: b_0={link_betti[0]}, b_1={link_betti[1]}, &quot;
-          f&quot;b_2={link_betti[2]}, b_3={link_betti[3]}&quot;)
-    print(f&quot;    χ = {link_chi}&quot;)
-    print(f&quot;    → {&#x27;S^3 ✓&#x27; if is_S3 else &#x27;NOT S^3 ✗&#x27;}&quot;)
-
-# ============================================================
-# Check 5: Connectedness
-# ============================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;CHECK 5: Connectedness (via 1-skeleton)&quot;)
-print(&quot;=&quot;*72)
-edges = faces[1] adj = defaultdict(set)
-for e in edges:
-    u, v = e
-    adj[u].add(v)
-    adj[v].add(u)
-
-# BFS
-visited = set() queue = [vertices[0]]
-visited.add(vertices[0])
-while queue:
-    u = queue.pop()
-    for v in adj[u]:
-        if v not in visited:
-            visited.add(v)
-            queue.append(v)
-
-print(f&quot;  Reachable from {vertices[0]}: {len(visited)}/{len(vertices)}&quot;)
-print(f&quot;  → {&#x27;CONNECTED&#x27; if len(visited)==len(vertices) else &#x27;DISCONNECTED&#x27;}&quot;)
-
-# ============================================================
-# Summary
-# ============================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;SUMMARY&quot;)
-print(&quot;=&quot;*72)
-checks = {
-    &#x27;χ = 2&#x27;: chi == 2,
-    &#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
-    &#x27;homology matches S^4&#x27;: match,
-    &#x27;Poincaré duality&#x27;: betti[0]==betti[4] and betti[1]==betti[3],
-    &#x27;connected&#x27;: len(visited)==len(vertices),
-} all_ok = all(checks.values())
-for name, ok in checks.items():
-    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
-print(f&quot;\n  Complex is {&#x27;S^4 ✓&#x27; if all_ok else &#x27;NOT a manifold S^4 ✗&#x27;}&quot;)
-Wait, I need to think about whether the pseudomanifold condition (every tetrahedron in exactly 2 4-simplices) is enough for the complex to be a manifold. Actually no — we need every vertex link to be S³ (or at least a manifold) for it to be a 4-manifold. The pseudomanifold condition only ensures the &quot;local structure is balanced&quot; in a weaker sense.
-
-Also, I should be more careful: the &quot;link of v is S³&quot; check uses the homology of the link, which checks topological S³. But actually being S³ requires more than homology matching — but for our purposes, if b_0=1, b_1=b_2=0, b_3=1 and χ=0, plus the link is a closed orientable 3-manifold, that&#x27;s often enough in practice. But technically a homology 3-sphere could be a Poincaré sphere. Let me not worry about that level of subtlety.
-
-Actually, for a link of a vertex in a 4-manifold triangulation, being a topological S³ is what we want. Homology matching is a necessary but not sufficient condition. However, if the link is a simplicial complex with few facets (11 or so), it&#x27;s very likely topological S³ if homology matches.
-
-Let me also add a check for the triangle links to ensure local flatness. Actually, that might be overkill. The vertex link check + pseudomanifold condition + homology matching should be sufficient for our purposes.
-
-Let me also think about whether np.linalg.matrix_rank is going to be an issue. The matrix entries are 0, +1, -1, so the rank over Q (which is what np.linalg.matrix_rank approximates) should be exact with tol=1e-9. Actually for larger matrices there could be issues, but our matrices are small (at most 40×35 for ∂₃, 35×14 for ∂₄, etc.).
-
-Wait, let me check the sizes:
-
-∂₀ is 0 matrix (no ∂₀)
-
-∂₁: 25 edges × 8 vertices (wait, ∂₁ goes C_1 → C_0, so 8 rows × 25 cols)
-
-∂₂: 40 triangles × 25 edges
-
-∂₃: 35 tetrahedra × 40 triangles
-
-∂₄: 14 4-simplices × 35 tetrahedra
-
-So max matrix size is 40×35. That&#x27;s very manageable.
-
-Let me refine the code. Also, let me think about what to display: the user wants clean output. Let me make sure the output is nicely formatted.
-
-One more concern: the link of a vertex — the facets should be 3-simplices (tetrahedra) if the vertex is interior. For each vertex v, the simplices containing v are 4-simplices, and removing v gives 3-simplices (tetrahedra). So the maximal faces of the link are tetrahedra (dimension 3). Good.
-
-Let me also double-check: for vertex O, we have 11 simplices containing O, so link has 11 tetrahedra as maximal faces. And b_3 of the link should be 1 (S³ has b_3 = 1). Wait, does b_3 = 1 for S³? Yes, H_3(S³) = ℤ.
-
-But wait, for a closed orientable 3-manifold, b_3 = 1. So checking b_3 = 1 is checking orientability (which for a simplicial complex link is more subtle). Hmm.
-
-Actually, for the link of a vertex in a 4-manifold, the link is a closed 3-manifold. So:
-
-b_0 = 1 (connected)
-
-b_1, b_2 related by Poincaré duality (for closed orientable 3-manifold: b_1 = b_2)
-
-b_3 = 1 (orientable)
-
-For S³ specifically: b_1 = b_2 = 0.
-
-So the check is: b_0 = 1, b_1 = 0, b_2 = 0, b_3 = 1.
-
-Also χ(S³) = 0, which is a useful cross-check.
-
-OK, let me finalize the code. One issue: for the link, when I compute faces, I should only include faces that come from the link&#x27;s facets. If I compute faces from facets correctly, the link is a valid simplicial complex.
-
-Wait, I also need to handle the case where the link has lower-dimensional facets — this happens if the vertex is on the boundary. For a closed pseudomanifold, all vertex links should be closed 3-manifolds, so all facets should be 3-simplices.
-
-Actually, let me verify: for each vertex v, if σ is a 4-simplex containing v, then σ{v} is a 3-simplex in the link. But could a 3-simplex in the link be a face of multiple 3-simplices in the link? No — the facets of the link are exactly the σ{v} for σ containing v. So each 4-simplex containing v gives one facet (3-simplex). These are distinct (since the original 4-simplices are distinct).
-
-So link(v) has exactly as many facets as there are 4-simplices containing v. For v = O, that&#x27;s 11. For v = A, let me count:
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;): 5
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;): 3
-
-(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;): 3
-Total: 11
-
-For v = B: same as A (11). For v = P1: many.
-
-OK, let&#x27;s just run the code and see.
-
-One more thing: I want to also verify the &quot;every triangle link is S¹&quot; condition. Actually, this is a stronger condition. For a 4-manifold, each triangle&#x27;s link should be S¹ (circle). Let me add this check too.
-
-For a triangle t, the link is the set of simplices σ such that σ ⊔ t is a simplex. For each 4-simplex containing t, we get a &quot;vertex&quot; in the link... wait, no. Let me think.
-
-If t is a triangle (2-simplex), and σ is a 4-simplex containing t, then σ\t is a 2-simplex (since 4-2 = 2). So σ\t has 3 vertices and is a triangle. So the link of t has triangles as facets? No wait...
-
-Let me re-think. The link of a simplex τ in a simplicial complex K is:
-Lk(τ) = {σ : σ ∩ τ = ∅ and σ ∪ τ ∈ K}
-
-For τ = triangle (2-simplex), the simplices σ in Lk(τ) are those disjoint from τ with σ ∪ τ ∈ K.
-
-If σ is a 4-simplex containing τ, then σ ∪ τ = σ, so σ\τ has 5-3 = 2 vertices, i.e., is an edge (1-simplex). So each 4-simplex containing τ gives an edge in the link.
-
-If σ is a 3-simplex (tetrahedron) containing τ, then σ\τ is a vertex (0-simplex) in the link.
-
-So the link of a triangle has vertices (from tetrahedra containing τ) and edges (from 4-simplices containing τ) as its 1-skeleton. For a 4-manifold, this link should be a circle.
-
-The number of tetrahedra in the link (0-simplices of link) equals the number of 4-simplices containing the triangle. Wait no: tetrahedra containing τ give vertices in link, 4-simplices containing τ give edges in link.
-
-Hmm, wait. Let me recount. The link of a 2-simplex τ:
-
-0-simplices of link: σ is 3-simplex (tetrahedron) containing τ, with σ ∩ τ = τ. Then σ\τ is 1 vertex. So σ gives a 0-simplex in link. So #0-simplices of link = #tetrahedra containing τ.
-
-1-simplices of link: σ is 4-simplex containing τ. σ\τ is 2 vertices → 1-simplex in link. So #1-simplices of link = #4-simplices containing τ.
-
-For a circle S¹: 1 vertex is enough (just a loop), or more vertices with edges forming a cycle.
-
-For our complex: each triangle is in some number of tetrahedra and some number of 4-simplices. If the link of every triangle is a circle, this is a necessary condition for the 4-manifold (actually, it ensures that the local structure around each triangle is a 2D cone over S¹ = disk, which is what we need for local flatness).
-
-Let me add this check too. But let me focus on the main checks first.
-
-OK, actually I think the code is ready. Let me also add:
-
-Verify that every face of every simplex is in the faces set (valid complex)
-
-Verify ∂ₖ ∘ ∂ₖ₊₁ = 0 (chain complex condition) — this is automatic but good sanity check
-
-Let me finalize:
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+
+def make_vertices(a, b, phi):
+    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+    return V
+
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
+
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
+
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
+
+def simplex_4volume(V, sigma):
+    # V_4 = (1/24) * sqrt(det(G)) where G is 4x4 Gram from one vertex
+    v0 = V[sigma[0]]
+    edges = [V[v] - v0 for v in sigma[1:]]
+    M = np.column_stack(edges)  # 4x4 matrix
+    det = np.linalg.det(M)
+    return abs(det) / 24.0
+
+def total_4volume(V):
+    return sum(simplex_4volume(V, s) for s in simplices)
+
+def S_regge_and_vol(a, b, phi, Lambda=0.0):
+    V = make_vertices(a, b, phi)
+    S_regge = 0.0
+    flat_count = 0
+    for tri in triangles:
+        delta = delta_for_triangle(V, tri)
+        if delta is None: continue
+        area = triangle_area(V, tri)
+        S_regge += delta * area
+        if abs(delta) &lt; 1e-6: flat_count += 1
+    V4_total = total_4volume(V)
+    S_total = S_regge - 2 * Lambda * V4_total
+    return S_regge, S_total, V4_total, flat_count
+
+def S_Lambda(params, Lambda):
+    phi = params[:5]; a = params[5:10]; b = params[10:15]
+    try:
+        _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda)
+        if np.isnan(S) or np.isinf(S): return 1e10
+        return S
+    except:
+        return 1e10
+
+def S_Lambda_phi(phi, Lambda, a, b):
+    try:
+        _, S, _, _ = S_regge_and_vol(a, b, phi, Lambda)
+        if np.isnan(S) or np.isinf(S): return 1e10
+        return S
+    except:
+        return 1e10
+
+def degeneracy_check(a, b, phi):
+    &quot;&quot;&quot;Return dict with degeneracy diagnostics&quot;&quot;&quot;
+    V = make_vertices(a, b, phi)
+    vols = np.array([simplex_4volume(V, s) for s in simplices])
+    # min pairwise vertex distance
+    vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]]
+    min_dist = np.inf
+    for i in range(len(vlist)):
+        for j in range(i+1, len(vlist)):
+            d = np.linalg.norm(vlist[i] - vlist[j])
+            if d &lt; min_dist: min_dist = d
+    return {
+        &#x27;min_4vol&#x27;: float(vols.min()),
+        &#x27;max_4vol&#x27;: float(vols.max()),
+        &#x27;n_zero_4vol&#x27;: int(np.sum(vols &lt; 1e-6)),
+        &#x27;min_vertex_dist&#x27;: float(min_dist),
+    }
+Now the main part:
 
 python
-import numpy as np
-from itertools import combinations
-from collections import defaultdict
+print(&quot;=&quot; * 78)
+print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;)
+print(&quot;=&quot; * 78)
 
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
-Let me write it out cleanly. I&#x27;ll also include the triangle-link check for completeness.
-
-Actually, I realize I should also verify the orientability. For a 4-manifold, orientability means we can consistently orient all 4-simplices so that adjacent ones give opposite orientations on their shared tetrahedron. This is a Z₂ (or ℤ) cohomology condition: H⁴(K; ℤ) ≅ ℤ means orientable. For our closed pseudomanifold, if b_4 = 1 (and it&#x27;s connected), then it&#x27;s orientable.
-
-So b_4 = 1 (with connected) is equivalent to orientability for a closed 4-pseudomanifold. Good.
-
-Let me write the final code. I&#x27;ll make it comprehensive but well-organized.
-
-Also, I should think about edge cases:
-
-What if some vertex has link that&#x27;s not a manifold? E.g., if some 3-simplex in the link is in only 1 facet of the link. This would mean the vertex is on the boundary, contradicting closedness.
-
-Actually, the pseudomanifold condition (every tetrahedron in exactly 2 4-simplices) ensures that the link of each vertex is &quot;balanced&quot; but doesn&#x27;t fully guarantee it&#x27;s a closed 3-manifold.
-
-Let me add a check: for each vertex v, for each 2-simplex (triangle) τ in the link of v, count the 3-simplices (tetrahedra) of the link containing τ. This should be 2 for a closed 3-manifold.
-
-Hmm actually, in the link of v, the 2-simplices of link correspond to tetrahedra containing v in original. And 3-simplices of link correspond to 4-simplices containing v. Wait no:
-
-If v is a vertex, σ containing v. Then σ\v is a facet of the link.
-
-σ 4-simplex → σ\v is 3-simplex (tetrahedron) in link
-
-σ 3-simplex → σ\v is 2-simplex (triangle) in link
-
-σ 2-simplex → σ\v is edge in link
-
-σ 1-simplex → σ\v is vertex in link
-
-For the link to be a closed 3-manifold, we need each 2-simplex (triangle) of the link to be in exactly 2 3-simplices (tetrahedra) of the link.
-
-Each triangle in the link corresponds to a tetrahedron (3-simplex) in original containing v. Each tetrahedron of link corresponds to a 4-simplex in original containing v.
-
-So: each tetrahedron (3-simplex) in original that contains v should be in exactly 2 4-simplices containing v.
-
-But this is just: each tetrahedron in original is in exactly 2 4-simplices. Which is the pseudomanifold condition!
-
-So actually, the pseudomanifold condition already ensures that vertex links are closed 3-pseudomanifolds. Combined with homology = S³, this gives topological S³ (well, homology 3-sphere).
-
-So we don&#x27;t need an extra check — pseudomanifold condition + homology S³ is sufficient (modulo the homology 3-sphere vs S³ distinction, which is subtle but unlikely to matter here).
-
-OK, let me finalize the code. Let me also print out the &quot;sum of Betti numbers&quot; or similar summary.
-
-Also, I want to make sure I&#x27;m computing things correctly. Let me test with a small case mentally.
-
-For a single 4-simplex (which is a 4-ball, not closed):
-
-f-vector: f_0=5, f_1=10, f_2=10, f_3=5, f_4=1
-
-χ = 5 - 10 + 10 - 5 + 1 = 1 (correct for 4-ball)
-
-b_0=1, b_1=b_2=b_3=0, b_4=0 (4-ball contractible)
-
-Every tetrahedron is in 1 4-simplex (boundary tetrahedra)
-
-For our complex:
-
-f-vector: 8, 25, 40, 35, 14
-
-χ = 8 - 25 + 40 - 35 + 14 = 2 (S⁴)
-
-Expected: b_0=1, b_1=0, b_2=0, b_3=0, b_4=1
-
-OK the code should work. Let me write it cleanly now.
-
-One thing — I want to include some diagnostic info like showing the actual rank of each boundary matrix, for transparency.
-
-Let me also think about the link of each vertex carefully. For vertex O:
-
-Simplices containing O:
-
-5 simplices O,A,B,P_i,P_{i+1} (cyclic)
-
-3 simplices O,A,P1,P_i,P_{i+1} for i=2,3,4
-
-3 simplices O,B,P1,P_i,P_{i+1} for i=2,3,4
-
-Total: 11 simplices containing O
-
-So link(O) has 11 tetrahedra (facets)
-
-Now, what is the topology of this link? It&#x27;s a 3-complex with 11 tetrahedra. Let me think about the f-vector:
-
-Each tetrahedron has 4 vertices (3-simplex has 4 vertices)
-
-Actually, tetrahedra in the link are 3-simplices, which in original are tetrahedra containing O (well, σ\O for 4-simplex σ containing O)
-
-Hmm, this is getting complex. Let me just trust the code.
-
-Actually, wait. Let me reconsider. The link of vertex O — what are its facets?
-
-Facets = {σ\O : σ 4-simplex containing O}
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) → (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) → (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) → (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) → (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;)
-
-(&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)
-
-(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;)
-
-(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) → (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;)
-
-(&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)
-
-So 11 tetrahedra as facets. These tetrahedra use vertices from {A, B, P1, P2, P3, P4, P5} — that&#x27;s 7 vertices.
-
-Hmm, 11 tetrahedra on 7 vertices forming S³. That&#x27;s plausible. Let me count how many triangles, edges, vertices:
-
-Actually let me just let the code compute.
-
-Alright, let me finalize the code:
+# ---------- baseline ----------
+Sr0, S0, V40, fc0 = S_regge_and_vol(a_base, b_base, phi_base, Lambda=0.0)
+print(f&quot;\n[1] Baseline:&quot;)
+print(f&quot;    S_Regge (Lambda=0) = {Sr0:.6f}&quot;)
+print(f&quot;    V_4_total          = {V40:.6e}&quot;)
+print(f&quot;    flat triangles     = {fc0}/40&quot;)
+print(f&quot;    natural Lambda_scale = S_Regge / (2 V_4) = {Sr0/(2*V40):.6e}&quot;)
+Then try Lambda values:
 
 python
-import numpy as np
-from itertools import combinations
-from collections import defaultdict
-
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+# Choose Lambda values to span S_Lambda term from 10% to 10x of S_Regge
+lam_scale = Sr0 / (2 * V40)
+Lambda_values = [
+    0.0,
+    lam_scale * 0.01,
+    lam_scale * 0.1,
+    lam_scale * 0.3,
+    lam_scale * 1.0,
+    lam_scale * 3.0,
+    lam_scale * 10.0,
+    lam_scale * 30.0,
+    -lam_scale * 0.1,
+    -lam_scale * 1.0,
 ]
+For each, do 5D φ optimization with a, b fixed:
 
-def build_faces(simplices, max_dim=4):
-    faces = {d: set() for d in range(max_dim + 1)}
-    for s in simplices:
-        for d in range(1, len(s) + 1):
-            for sub in combinations(s, d):
-                faces[d-1].add(tuple(sorted(sub)))
-    return faces
+python
+print(&quot;\n[2] 5D phi-optimization for various Lambda (a, b fixed)&quot;)
+print(f&quot;\n{&#x27;Lambda&#x27;:&gt;14s} {&#x27;2Lam*V4/Sr&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;flat&#x27;:&gt;6s} {&#x27;min4V&#x27;:&gt;12s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 
-def boundary_rank(faces, dim, tol=1e-9):
-    if dim == 0:
-        return 0
-    upper = sorted(faces.get(dim, set()))
-    lower = sorted(faces.get(dim-1, set()))
-    if not upper or not lower:
-        return 0
-    idx_l = {f: i for i, f in enumerate(lower)}
-    M = np.zeros((len(lower), len(upper)))
-    for j, simplex in enumerate(upper):
-        for i in range(len(simplex)):
-            face = simplex[:i] + simplex[i+1:]
-            M[idx_l[face], j] = (-1)**i
-    return int(np.linalg.matrix_rank(M, tol=tol))
+results_5d = []
+for Lam in Lambda_values:
+    res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base),
+                   method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000})
+    phi_opt = res.x
+    Sr, St, V4t, fc = S_regge_and_vol(a_base, b_base, phi_opt, Lam)
+    deg = degeneracy_check(a_base, b_base, phi_opt)
+    ratio = 2 * Lam * V4t / Sr if Sr != 0 else 0
+    print(f&quot;{Lam:14.4e} {ratio:12.4f} {Sr:12.4f} {St:12.4f} {fc:6d} {deg[&#x27;min_4vol&#x27;]:12.3e} {deg[&#x27;min_vertex_dist&#x27;]:10.3e}&quot;)
+    results_5d.append({&#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt, &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc, **deg})
+Hmm, the ratio column might be confusing. Let me simplify.
 
-def betti_numbers(faces, max_dim, tol=1e-9):
-    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
-    betti = []
-    for d in range(max_dim + 1):
-        n_d = len(faces.get(d, set()))
-        b_d = n_d - ranks.get(d, 0) - ranks.get(d+1, 0)
-        betti.append(b_d)
-    return betti, ranks
+Then pick the best Lambda (non-degenerate) and do 15D optimization:
 
-def euler_characteristic(faces):
-    return sum(((-1)**d) * len(f) for d, f in faces.items())
+python
+print(&quot;\n[3] 15D full optimization for Lambda values that gave non-degenerate 5D minima&quot;)
+# Non-degenerate: min_4vol &gt; 1e-3 * baseline min_4vol
+_, _, _, _ = S_regge_and_vol(a_base, b_base, phi_base, 0.0)
+V_baseline = make_vertices(a_base, b_base, phi_base) base_min_4v = min(simplex_4volume(V_baseline, s) for s in simplices)
+print(f&quot;    baseline min 4-volume = {base_min_4v:.6e}&quot;)
 
-def vertex_link(v, simplices):
-    &quot;&quot;&quot;Build the link of vertex v as a dict {dim: set of faces}&quot;&quot;&quot;
-    facets = set()
-    for s in simplices:
-        if v in s:
-            face = tuple(sorted(set(s) - {v}))
-            if len(face) &gt; 0:
-                facets.add(face)
-    # Close under faces
-    link_faces = defaultdict(set)
-    for f in facets:
-        for d in range(1, len(f) + 1):
-            for sub in combinations(f, d):
-                link_faces[d-1].add(tuple(sorted(sub)))
-    return dict(link_faces), facets
+# Pick Lambda that gives best (lowest S) non-degenerate 5D min
+good = [r for r in results_5d if r[&#x27;min_4vol&#x27;] &gt; 0.1 * base_min_4v and r[&#x27;Lambda&#x27;] &gt; 0]
+if good:
+    good_sorted = sorted(good, key=lambda r: r[&#x27;S_total&#x27;])
+    best_5d = good_sorted[0]
+    best_Lam = best_5d[&#x27;Lambda&#x27;]
+    print(f&quot;\n    best non-degenerate Lambda: {best_Lam:.6e}&quot;)
+    print(f&quot;    5D S_Lambda min: {best_5d[&#x27;S_total&#x27;]:.4f}, flat={best_5d[&#x27;flat&#x27;]}&quot;)
 
-# ============================================================
-# Main analysis
-# ============================================================
-
-faces = build_faces(simplices, 4)
-print(&quot;=&quot;*76)
-print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;)
-print(&quot;=&quot;*76)
-
-# --- f-vector ---
-print(&quot;\n[1] f-vector&quot;)
-for d in range(5):
-    print(f&quot;    f_{d} = {len(faces.get(d, set()))}&quot;)
-chi = euler_characteristic(faces)
-print(f&quot;\n    χ = {chi}   (expected S^4: 2)   → {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
-
-# --- pseudomanifold ---
-print(&quot;\n[2] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;)
-tetra_count = defaultdict(int)
-for s in simplices:
-    for tet in combinations(s, 4):
-        tetra_count[tuple(sorted(tet))] += 1
-bad = {t: c for t, c in tetra_count.items() if c != 2}
-print(f&quot;    Tetrahedra: {len(tetra_count)}&quot;)
-print(f&quot;    Not in exactly 2: {len(bad)}&quot;)
-if bad:
-    for t, c in list(bad.items())[:5]:
-        print(f&quot;      {t}: count={c}&quot;)
-print(f&quot;    → {&#x27;✓ closed pseudomanifold&#x27; if not bad else &#x27;✗ NOT pseudomanifold&#x27;}&quot;)
-
-# --- homology ---
-print(&quot;\n[3] Homology of full 4-complex&quot;)
-betti, ranks = betti_numbers(faces, 4)
-for d in range(1, 5):
-    print(f&quot;    rank(∂_{d}) = {ranks[d]}&quot;)
-print(f&quot;    b_0 = {betti[0]}&quot;)
-print(f&quot;    b_1 = {betti[1]}&quot;)
-print(f&quot;    b_2 = {betti[2]}&quot;)
-print(f&quot;    b_3 = {betti[3]}&quot;)
-print(f&quot;    b_4 = {betti[4]}&quot;)
-match_S4 = (betti == [1, 0, 0, 0, 1])
-print(f&quot;\n    S^4 expected: [1, 0, 0, 0, 1]&quot;)
-print(f&quot;    → {&#x27;✓ MATCHES S^4&#x27; if match_S4 else &#x27;✗ MISMATCH&#x27;}&quot;)
-print(f&quot;    Poincaré duality: b_0=b_4? {betti[0]==betti[4]}  b_1=b_3? {betti[1]==betti[3]}&quot;)
-
-# --- vertex links ---
-print(&quot;\n[4] Vertex links — each should be S^3 (b_0=1, b_1=0, b_2=0, b_3=1, χ=0)&quot;)
-vertices = sorted(set(v for s in simplices for v in s)) all_links_S3 = True
-for v in vertices:
-    link_faces, facets = vertex_link(v, simplices)
-    if not link_faces:
-        print(f&quot;    {v}: EMPTY link&quot;)
-        all_links_S3 = False
-        continue
-    max_d = max(link_faces.keys())
-    link_betti, link_ranks = betti_numbers(link_faces, max_d)
-    link_chi = euler_characteristic(link_faces)
-    fv = [len(link_faces.get(d, set())) for d in range(max_d + 1)]
-
-    # For S^3: [1, 0, 0, 1]
-    if len(link_betti) &gt;= 4:
-        is_S3 = (link_betti[:4] == [1, 0, 0, 1]) and link_chi == 0
-    else:
-        is_S3 = False
-
-    if not is_S3:
-        all_links_S3 = False
-
-    print(f&quot;\n    Vertex {v}:&quot;)
-    print(f&quot;      facets: {len(facets)}&quot;)
-    print(f&quot;      f-vector: {fv}&quot;)
-    print(f&quot;      rank(∂_1..)={[link_ranks.get(d,0) for d in range(1, max_d+1)]}&quot;)
-    print(f&quot;      Betti: {link_betti}&quot;)
-    print(f&quot;      χ = {link_chi}&quot;)
-    print(f&quot;      → {&#x27;✓ S^3&#x27; if is_S3 else &#x27;✗ NOT S^3&#x27;}&quot;)
-
-    # Check if link is closed: every 2-simplex in exactly 2 3-simplices
-    if max_d &gt;= 3:
-        tri_in_link = defaultdict(int)
-        for s3 in link_faces.get(3, set()):
-            for tri in combinations(s3, 3):
-                tri_in_link[tuple(sorted(tri))] += 1
-        not_closed = {t: c for t, c in tri_in_link.items() if c != 2}
-        if not_closed:
-            print(f&quot;      ⚠ link not closed: {len(not_closed)} triangles not in exactly 2 tets&quot;)
-
-print(f&quot;\n    → {&#x27;✓ ALL LINKS ARE S^3&#x27; if all_links_S3 else &#x27;✗ some links are NOT S^3&#x27;}&quot;)
-
-# --- connectedness ---
-print(&quot;\n[5] Connectedness&quot;)
-edges = faces[1] adj = defaultdict(set)
-for e in edges:
-    u, v = e
-    adj[u].add(v)
-    adj[v].add(u)
-visited = {vertices[0]} queue = [vertices[0]]
-while queue:
-    u = queue.pop()
-    for v in adj[u]:
-        if v not in visited:
-            visited.add(v)
-            queue.append(v)
-connected = (len(visited) == len(vertices))
-print(f&quot;    Reachable: {len(visited)}/{len(vertices)}  → {&#x27;✓ connected&#x27; if connected else &#x27;✗ disconnected&#x27;}&quot;)
-
-# --- triangle links (circle check for local flatness) ---
-print(&quot;\n[6] Triangle links — each should be a circle (S^1)&quot;)
-all_circles = True
-for tri in sorted(faces[2]):
-    tri_set = set(tri)
-    containing_4 = [s for s in simplices if tri_set.issubset(set(s))]
-    n4 = len(containing_4)
-    # For a triangle in a 4-manifold: the link is S^1 which typically has
-    # at least 1 vertex and 1 edge. But the minimal S^1 is a loop.
-    # Actually in a simplicial complex, the link is a 1-complex.
-    # Its vertices = 3-simplices (tetrahedra) containing triangle
-    # Its edges = 4-simplices containing triangle
-    # For S^1 (circle): we need #vertices = #edges (cycle)
-    containing_3 = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)) and len(s) == 4:
-            containing_3.add(tuple(sorted(set(s) - tri_set)))
-    n3 = len(containing_3)
-    # For S^1: n3 == n4 (Euler characteristic 0 for circle)
-    # Actually a circle in simplicial form: n vertices, n edges, alternating
-    if n3 == n4 and n3 &gt;= 3:
-        pass
-    elif n3 == n4 and n3 == 1:
-        # single vertex, single loop edge - degenerate
-        pass
-    elif n3 == n4 and n3 == 2:
-        pass
-    else:
-        # Might still be a circle if the vertices form a cycle
-        pass
-
-    # Better check: build the 1-complex link explicitly
-    # 0-simplices: tetrahedra containing tri (represented by the &quot;extra&quot; vertex)
-    # 1-simplices: 4-simplices containing tri (represented by pair of extras)
-    extra_v_from_3 = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)) and len(s) == 4:
-            extra_v_from_3.add(tuple(sorted(set(s) - tri_set)))
-
-    edges_in_link = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)) and len(s) == 5:
-            extra = tuple(sorted(set(s) - tri_set))
-            edges_in_link.add(extra)
-
-    # A circle&#x27;s 1-complex has all vertices degree 2
-    degree = defaultdict(int)
-    for e in edges_in_link:
-        u, v = e
-        degree[u] += 1
-        degree[v] += 1
-
-    # If all degrees are 2 and connected → circle
-    if degree and all(d == 2 for d in degree.values()):
-        pass  # OK, likely circle
-    else:
-        # Not a circle - could be pathological
-        all_circles = False
-        print(f&quot;    ⚠ {tri}: degrees={dict(degree)}, #tets={n3}, #4-simplices={n4}&quot;)
-
-if all_circles:
-    print(f&quot;    All {len(faces[2])} triangle links have degree-2 vertices → likely circles ✓&quot;)
+    p0 = np.concatenate([phi_base, a_base, b_base])
+    res_15 = minimize(S_Lambda, p0, args=(best_Lam,), method=&#x27;Powell&#x27;,
+                       options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000})
+    phi_opt = res_15.x[:5]; a_opt = res_15.x[5:10]; b_opt = res_15.x[10:15]
+    Sr, St, V4t, fc = S_regge_and_vol(a_opt, b_opt, phi_opt, best_Lam)
+    deg = degeneracy_check(a_opt, b_opt, phi_opt)
+    print(f&quot;\n    15D S_Lambda min: {St:.4f}&quot;)
+    print(f&quot;      S_regge = {Sr:.4f}, V_4 = {V4t:.4e}&quot;)
+    print(f&quot;      flat = {fc}/40&quot;)
+    print(f&quot;      phi_opt = {np.array2string(phi_opt, precision=4)}&quot;)
+    print(f&quot;      a_opt   = {np.array2string(a_opt, precision=4)}&quot;)
+    print(f&quot;      b_opt   = {np.array2string(b_opt, precision=4)}&quot;)
+    print(f&quot;      min 4-vol = {deg[&#x27;min_4vol&#x27;]:.4e}&quot;)
+    print(f&quot;      min vertex dist = {deg[&#x27;min_vertex_dist&#x27;]:.4e}&quot;)
+    # Check for equal phi values
+    if np.std(phi_opt) &lt; 0.01:
+        print(f&quot;      phi_opt all equal: mean = {np.mean(phi_opt):.4f}&quot;)
+        # compare with special angles
+        mean_phi = np.mean(phi_opt)
+        for name, val in [(&#x27;pi+arccos(1/4)&#x27;, np.pi + np.arccos(0.25)),
+                          (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi), (&#x27;3pi/2&#x27;, 1.5*np.pi)]:
+            if abs(mean_phi - val) &lt; 0.1:
+                print(f&quot;        -&gt; close to {name} = {val:.4f}&quot;)
 else:
-    print(f&quot;    → ✗ some triangle links are NOT circles&quot;)
+    print(&quot;\n    No non-degenerate Lambda found in 5D scan&quot;)
+Hmm, one issue. The S_Lambda function is not directly compatible with scipy.optimize.minimize when we pass args. Let me fix:
 
-# --- summary ---
-print(&quot;\n&quot; + &quot;=&quot;*76)
-print(&quot;FINAL VERDICT&quot;)
-print(&quot;=&quot;*76)
-checks = {
-    &#x27;χ = 2&#x27;: chi == 2,
-    &#x27;pseudomanifold (every tet in 2 simplices)&#x27;: not bad,
-    &#x27;homology matches S^4&#x27;: match_S4,
-    &#x27;all vertex links are S^3&#x27;: all_links_S3,
-    &#x27;connected&#x27;: connected,
-    &#x27;triangle links are circles&#x27;: all_circles,
-}
-for name, ok in checks.items():
-    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
+Actually, minimize(S_Lambda, p0, args=(best_Lam,), ...) should work since minimize passes *args to the function. Let me confirm... yes, args parameter unpacks to the function.
 
-all_ok = all(checks.values())
-print(f&quot;\n  Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;)
-print(&quot;=&quot;*76)
-Wait, I have a potential bug in the triangle link degree check. Let me think again.
+But wait, my S_Lambda is defined as def S_Lambda(params, Lambda). So minimize(S_Lambda, p0, args=(best_Lam,)) calls S_Lambda(x, best_Lam) — good.
 
-For a triangle τ in a 4-manifold, the link Lk(τ) should be a circle.
+And minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base)) calls S_Lambda_phi(x, Lam, a_base, b_base) — good.
 
-The link is the complex: {σ : σ ∩ τ = ∅, σ ∪ τ ∈ K}.
+OK let me also think about what might go wrong:
 
-Vertices of link = edges e such that e ∪ τ ∈ K. But e has 2 vertices, τ has 3. e ∪ τ has 5 vertices → that&#x27;s a 4-simplex. So vertices of link correspond to pairs {u,v} disjoint from τ such that τ ∪ {u,v} is a 4-simplex.
+Powell with many iterations can be slow. 14D is 19057 evaluations earlier, should be fine.
 
-Hmm wait, I had it wrong. Let me redo.
+The 4-volume computation might have sign issues — I use abs(det), should be fine.
 
-The link of a 2-simplex τ (triangle):
+At degenerate points, V4 might be 0 or near 0, and Lambda × V4 might have strange behavior.
 
-A simplex σ is in Lk(τ) iff σ ∩ τ = ∅ and σ ∪ τ ∈ K.
+Let me also add a check: does phi_opt change smoothly with Lambda? If it jumps, there&#x27;s a first-order transition (phase transition). That would be interesting!
 
-σ can be a vertex (0-simplex) → σ ∪ τ has 4 vertices → is a 3-simplex (tetrahedron) in K
+Actually, let me also add more Lambda values and make a proper scan. And let me think about what Λ values to use.
 
-σ can be an edge (1-simplex) → σ ∪ τ has 5 vertices → is a 4-simplex in K
+We know V_4_total ~ 4×10^6 (let me estimate). Let me just compute it first and then choose Λ values based on the actual number.
 
-σ can be a triangle → σ ∪ τ has 6 vertices → is a 5-simplex (doesn&#x27;t exist)
+Alright, let me finalize the code. Let me also add:
 
-So Lk(τ) is a 1-dimensional complex:
+A specific check for the &quot;π + arccos(1/4)&quot; solution from the 5D run — does it persist at Λ ≠ 0, and does V_4 regularize it?
 
-0-simplices of link: {u} where u ∉ τ and τ ∪ {u} is a 3-simplex (tetrahedron) in K
+Phase diagram: plot S_min(Λ) and flat_count(Λ)
 
-Equivalently, tetrahedra containing τ; each tetrahedron contributes a vertex to link
+Also I realize the result at Lambda=0 should equal the previous run. Let me verify.
 
-1-simplices of link: {u,v} where u,v ∉ τ and τ ∪ {u,v} is a 4-simplex in K
+I&#x27;ll structure the output so the user can easily paste it back.
 
-Equivalently, 4-simplices containing τ; each contributes an edge to link
+One more thought: for reasonable Lambda values, the &quot;natural&quot; Λ would be something like 1/R² where R is the effective radius. For round S⁴ with 14 simplices, R ~ edge length. But our edges vary wildly (from 1 to ~125). So &quot;natural&quot; Λ is ill-defined.
 
-So my code above had it backwards for n3 vs n4:
+Let me just compute natural_scale = S_Regge / (2 V_4_total) and try multiples of that.
 
-n3 (tetrahedra containing tri) = # vertices in link
+Actually let me compute the 5D minimum at Λ=0 first — it was 2144 with 6 flats. At Λ &gt; 0, we should penalize the 3D collapse because V_4 → 0. So we should get a minimum with V_4 &gt; 0.
 
-n4 (4-simplices containing tri) = # edges in link
+Let me try:
 
-And for S^1 (circle): # vertices = # edges. So n3 = n4.
+Lambda=0: 5D min is degenerate (V_4 → 0), S = 2144
 
-Also, degree of each vertex in link should be 2 (circle structure).
+Lambda &gt; 0: penalizes collapse, forces V_4 &gt; 0
 
-My code above: &quot;containing_3&quot; collects set(s) - tri_set for 4-simplices, so it actually counts 4-simplices (2 extra vertices), not 3-simplices. Let me fix:
+At very large Lambda, the minimum is pushed to maximize V_4, which could push everything apart.
 
-Actually wait, containing_3 = set() and then iterating over simplices where len(s) == 4 (tetrahedra)... hmm let me re-read.
+At the right Lambda, we should get a &quot;balanced&quot; minimum where both terms matter.
+
+Let me pick Lambda values based on the balance: Lambda_scale = S_Regge / (2 V_4). At Lambda = Lambda_scale, both terms are comparable.
+
+Try:
+
+Lambda = [0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0] × Lambda_scale
+
+And negative: [-0.1, -1.0] × Lambda_scale
+
+OK let me just write the code cleanly.
+
+Wait, one more thing. The user&#x27;s last run showed the 5D minimum at Lambda=0 has S=2144 with phi_opt all = 4.459. But at this point V_4 = ? We didn&#x27;t compute it, but the fact that φ all equal to π + arccos(1/4) means all P_j are in a 2D plane → V_4 might be 0 (3D collapse) or might still be finite.
+
+Actually let me think. If all φ_j = π + arccos(1/4), then:
+
+cos φ_j = -1/4 for all j
+
+sin φ_j = -√15/4 for all j
+
+So P_j = (a_j, b_j, -1/4, -√15/4).
+
+The 4-simplex (O, A, B, P_j, P_k) has vertices:
+
+O = (0,0,0,0)
+
+A = (1,0,0,0)
+
+B = (0,1,0,0)
+
+P_j = (a_j, b_j, -1/4, -√15/4)
+
+P_k = (a_k, b_k, -1/4, -√15/4)
+
+Edge vectors from O:
+
+e1 = (1,0,0,0)
+
+e2 = (0,1,0,0)
+
+e3 = (a_j, b_j, -1/4, -√15/4)
+
+e4 = (a_k, b_k, -1/4, -√15/4)
+
+Matrix M = [[1, 0, a_j, a_k], [0, 1, b_j, b_k], [0, 0, -1/4, -1/4], [0, 0, -√15/4, -√15/4]]
+
+det(M) = 1 × 1 × [(-1/4)(-√15/4) - (-1/4)(-√15/4)] = 1 × 1 × 0 = 0
+
+So all simplices with (O, A, B, P_j, P_k) structure have V_4 = 0! This is indeed the degenerate case.
+
+So at Λ &gt; 0, this collapse costs V_4 loss, and the minimum should move away.
+
+Great, this confirms my understanding. The Λ term should regularize the collapse.
+
+Let me also think about what &quot;balanced&quot; minimum looks like:
+
+At the degenerate collapse, S_Regge = 2144 but V_4 = 0, so S_Lambda = 2144
+
+At baseline, S_Regge = 3214, V_4 = 5×10^6, so S_Lambda = 3214 - 2Λ × 5×10^6
+
+For a balance where both terms matter:
+
+Λ × 10^6 ~ 1000 → Λ ~ 10^-3? Hmm, but V_4 has a specific value.
+
+Let me compute V_4 at baseline exactly. My estimate was 5×10^6 but it might be different.
+
+Actually I&#x27;ll just let the code compute it and choose Lambda_scale = S_Regge / (2 V_4).
+
+The user&#x27;s 5D optimum had S_min = 2144, phi all ≈ 4.459. If Λ term penalty at that point is 2Λ × 0 = 0, then S_Lambda = 2144. So at small Λ, the collapse is still preferred unless Λ × V_4_baseline &gt; (S_Regge_baseline - 2144) = 1070. That means: 2Λ × V_4_baseline &gt; 1070 Λ &gt; 1070 / (2 × 5×10^6) ~ 10^-4
+
+So for Λ &gt; 10^-4, the collapse is penalized. Let me try Λ from 10^-6 to 10^-2 (around this scale).
+
+Actually let me just be smart. Let me compute V_4_baseline and V_4 at the 5D degenerate optimum, then choose Lambda values that span the crossover.
+
+Alternative: just parametrize by ratio r = 2Λ × V_4_baseline / S_Regge_baseline, and use r = 0, 0.01, 0.1, 0.3, 1, 3, 10. Then Λ = r × S_Regge_baseline / (2 V_4_baseline).
+
+Let me finalize. I think I have enough. Let me write the code.
 
 python
-containing_3 = set()
-for s in simplices:
-    if tri_set.issubset(set(s)) and len(s) == 4:
-        containing_3.add(tuple(sorted(set(s) - tri_set)))
-So this iterates over 4-simplices? No, len(s) == 4 means 4 vertices = 3-simplex = tetrahedron. But our simplices list contains only 4-simplices (5 vertices each). So len(s) == 4 is never true for our simplices list!
-
-Wait, actually, simplices is the list of 4-simplices only. Let me check: yes, each element has 5 vertices. So len(s) == 4 in that loop is always False.
-
-That&#x27;s a bug. Let me fix it. But I need to construct the tetrahedra containing τ myself from the 4-simplices:
-
-python
-# Find tetrahedra (3-simplices) containing τ
-tetra_containing = set()
-for s in simplices:
-    if tri_set.issubset(set(s)):
-        # Each 4-simplex containing τ has 2 &quot;extra&quot; vertices
-        extras = list(set(s) - tri_set)
-        # τ + one extra = tetrahedron
-        for e in extras:
-            tetra_containing.add(tuple(sorted(tri_set | {e})))
-Or simpler:
-
-python
-# For each 4-simplex containing τ, extract its 4 vertices&#x27; subsets of size 4
-# that contain τ
-for s in simplices:
-    if tri_set.issubset(set(s)):
-        for tet in combinations(s, 4):
-            if tri_set.issubset(set(tet)):
-                tetra_containing.add(tuple(sorted(tet)))
-Then the link vertices correspond to tetrahedra containing τ (each tetrahedron has one &quot;extra&quot; vertex relative to τ).
-And link edges correspond to 4-simplices containing τ (each has 2 extra vertices).
-
-So:
-
-vertices in link = # tetrahedra containing τ edges in link = # 4-simplices containing τ
-And for S^1: these should be equal.
-
-Let me fix the code.
-
-Actually, let me simplify. Since the pseudomanifold condition already says every tetrahedron is in exactly 2 4-simplices, and for the triangle link to be a circle, we need... hmm, this is getting complex.
-
-Let me just do a clean check:
-
-For each triangle τ, build its link:
-
-Vertices: for each tetrahedron containing τ, its &quot;extra&quot; vertex (there&#x27;s exactly 1 such vertex per tetrahedron since τ has 3 and tet has 4)
-
-Edges: for each 4-simplex containing τ, its 2 &quot;extra&quot; vertices (form an edge)
-
-Then check if the graph (vertices, edges) forms a single cycle.
-
-python
-def check_triangle_link(tri, simplices):
-    tri_set = set(tri)
-
-    # Vertices of link = tetrahedra containing tri, &quot;extra&quot; vertex
-    link_vertices = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)):
-            extras = set(s) - tri_set
-            for e in extras:
-                # Each extra vertex gives a tetrahedron τ ∪ {e}
-                link_vertices.add(e)
-
-    # Actually we should count each tetrahedron containing τ, not each extra
-    # Hmm, since a 4-simplex has 2 extras, both extras give tetrahedra containing τ
-    # So link_vertices = set of all vertices u with τ ∪ {u} ∈ K (i.e., τ ∪ {u} is a tetrahedron in K)
-    # Since our K is determined by 4-simplices, τ ∪ {u} is a tetrahedron in K iff
-    # there&#x27;s a 4-simplex containing τ ∪ {u}
-
-    # Correct: link_vertices = {u : ∃ 4-simplex s with τ ∪ {u} ⊆ s}
-
-    # Edges of link = {u,v} where τ ∪ {u,v} is a 4-simplex in K
-    link_edges = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)):
-            extras = tuple(sorted(set(s) - tri_set))
-            if len(extras) == 2:
-                link_edges.add(extras)
-
-    # Build graph
-    degree = defaultdict(int)
-    for e in link_edges:
-        degree[e[0]] += 1
-        degree[e[1]] += 1
-
-    # For S^1: every vertex in link_vertices has degree 2, edges form single cycle
-
-    # Check degree 2
-    if not all(degree.get(v, 0) == 2 for v in link_vertices):
-        return False, f&quot;degree != 2: {dict(degree)}&quot;
-
-    # Check edges form single connected component (BFS)
-    if not link_edges:
-        return False, &quot;no edges&quot;
-
-    # BFS
-    adj = defaultdict(set)
-    for e in link_edges:
-        adj[e[0]].add(e[1])
-        adj[e[1]].add(e[0])
-
-    start = next(iter(link_vertices))
-    visited = {start}
-    queue = [start]
-    while queue:
-        u = queue.pop()
-        for v in adj[u]:
-            if v not in visited:
-                visited.add(v)
-                queue.append(v)
-
-    if visited != link_vertices:
-        return False, &quot;disconnected&quot;
-
-    return True, &quot;circle&quot;
-OK let me just write the full code cleanly now. I&#x27;ll include all these checks.
-
-Actually, thinking more carefully: I realize the pseudomanifold condition + homology matching + connectedness + vertex links being S³ is probably sufficient. The triangle link check might be overkill, but it&#x27;s a good sanity check for local flatness.
-
-Let me finalize the code. I&#x27;ll structure it cleanly.
-
-One concern about np.linalg.matrix_rank: for boundary matrices with entries in {0, +1, -1}, rank over reals might have numerical issues if the matrix is large. But our matrices are small (max 40×35), so this should be fine.
-
-Actually let me use sympy or exact arithmetic to be safe. Or use scipy.linalg.lu or something. Actually, let me just use np.linalg.matrix_rank with tol=1e-9 which should be fine for these small matrices with integer entries.
-
-Hmm, but what about the link of each vertex? That&#x27;s a smaller complex. Its boundary matrices are even smaller. Should be fine.
-
-Let me also think about: if the link has no 3-simplices (e.g., if the link is lower-dimensional), the betti_numbers call might fail. Let me handle that.
-
-Actually, for a vertex in a 4-manifold, the link should be 3-dimensional (S³). So it should have 3-simplices.
-
-For our complex: every vertex is in at least one 4-simplex (I think), so its link has at least one 3-simplex. Let me verify: all 8 vertices appear in the simplices list, so each vertex is in at least one 4-simplex. So each link is 3-dimensional.
-
-OK, code is ready. Let me write it out.
-
-Also let me think about the &quot;total&quot; output length. It might be long. Let me structure it well.
-
-Actually, thinking about the vertex link more carefully: for vertex v, the link has tetrahedra as facets (3-simplices). Some tetrahedra might share faces. The link is automatically a valid simplicial complex if we close under faces.
-
-But wait, could the link have &quot;dangling&quot; faces that aren&#x27;t part of any tetrahedron? This would mean some face in the link is not a face of any link facet. But since the link facets come from 4-simplices containing v, and every face of a 4-simplex containing v gives a face in the link... should be fine.
-
-Actually, one subtlety: if two 4-simplices σ₁, σ₂ contain v, and they share a tetrahedron τ (3-simplex) with v ∈ τ, then in the link, τ\v is a triangle shared by σ₁\v and σ₂\v (both tetrahedra in link). This is exactly what we expect for the link of v in a manifold.
-
-If they share a tetrahedron τ that doesn&#x27;t contain v, then in the link, τ is a tetrahedron... wait, τ is 4 vertices, and if v ∉ τ, then τ can&#x27;t be in the link (link is defined for simplices σ with σ ∩ {v} = ∅ and σ ∪ {v} ∈ K). If τ is a 4-simplex face (wait, τ is tetrahedron, 3-simplex) not containing v, and τ ∪ {v} is a 4-simplex... then τ (3-simplex) IS in the link. Hmm.
-
-OK, I&#x27;m overthinking. The link of v as I&#x27;m computing it is:
-Lk(v) = {σ\v : σ ∈ K, v ∈ σ, σ ≠ {v}}
-
-This includes:
-
-σ = 4-simplex containing v → σ\v = tetrahedron (3-simplex) → link facet
-
-σ = 3-simplex containing v → σ\v = triangle (2-simplex) → could be face of link facet, or standalone
-
-σ = 2-simplex containing v → σ\v = edge → could be face
-
-σ = 1-simplex containing v → σ\v = vertex
-
-For the link to be a &quot;proper&quot; simplicial complex, every simplex in the link should be a face of some maximal facet. For a closed 4-manifold, all link facets should be 3-simplices (tetrahedra), and all lower-dim simplices should be faces of these facets.
-
-But if v is on a &quot;boundary&quot; (which shouldn&#x27;t happen for closed), some simplices in link could be &quot;dangling&quot;.
-
-For our complex, since every vertex is in at least one 4-simplex (verified), the link has at least one tetrahedron. And since the complex is a closed pseudomanifold, every tetrahedron (in K) is in 2 4-simplices, so the link&#x27;s facets should be &quot;balanced&quot;.
-
-OK, enough analysis. Let me write the code.
-
-Hmm, one more consideration: I want to also handle the edge case where link has no facets (empty link). This shouldn&#x27;t happen for our complex.
-
-Let me finalize. I&#x27;ll make the code clean and well-commented.
-
-Actually I realize there might be an issue with my vertex_link function. Let me trace through for vertex O:
-
-For each 4-simplex s containing O, we compute s{O}, which is 4 vertices (tetrahedron, 3-simplex). Then we add all faces of this tetrahedron to link_faces.
-
-The link_faces dict will have:
-
-link_faces[3] = set of tetrahedra (facets)
-
-link_faces[2] = set of triangles
-
-link_faces[1] = set of edges
-
-link_faces[0] = set of vertices
-
-But note: some lower-dim faces might come from multiple facets (that&#x27;s fine, we use set).
-
-Now, for the link to be S³:
-
-f-vector should be something like [n_0, n_1, n_2, n_3] where n_3 = # tetrahedra
-
-Betti: [1, 0, 0, 1]
-
-For S³, we know χ = 0 and f-vector satisfies certain constraints. With 11 tetrahedra, we can figure out the f-vector.
-
-Well, the code will tell us. Let me just run it.
-
-Actually let me also add a check for the total complex to make sure the boundary operator satisfies ∂ ∘ ∂ = 0.
-
-python
-def check_dd_zero(faces, max_dim):
-    &quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0 for each k&quot;&quot;&quot;
-    for k in range(1, max_dim):
-        upper = sorted(faces.get(k+1, set()))
-        mid = sorted(faces.get(k, set()))
-        lower = sorted(faces.get(k-1, set()))
-        if not upper or not mid or not lower:
-            continue
-        idx_m = {f: i for i, f in enumerate(mid)}
-        idx_l = {f: i for i, f in enumerate(lower)}
-
-        # ∂_k : C_k → C_{k-1}
-        D_k = np.zeros((len(lower), len(mid)))
-        for j, simplex in enumerate(mid):
-            for i in range(len(simplex)):
-                face = simplex[:i] + simplex[i+1:]
-                D_k[idx_l[face], j] = (-1)**i
-
-        # ∂_{k+1} : C_{k+1} → C_k
-        D_k1 = np.zeros((len(mid), len(upper)))
-        for j, simplex in enumerate(upper):
-            for i in range(len(simplex)):
-                face = simplex[:i] + simplex[i+1:]
-                D_k1[idx_m[face], j] = (-1)**i
-
-        product = D_k @ D_k1
-        max_abs = np.max(np.abs(product))
-        ok = max_abs &lt; 1e-9
-        print(f&quot;    ∂_{k}∘∂_{k+1} = 0? max|entry| = {max_abs:.2e}  {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
-OK let me include this too.
-
-One more thing: I want to display the results compactly. Let me structure the output.
-
-For the vertex links, there might be a lot of output (8 vertices × several lines each). Let me format compactly.
-
-Final code structure:
-
-Setup (simplices, functions)
-
-f-vector + χ
-
-Chain complex condition (∂∂=0)
-
-Pseudomanifold condition
-
-Full complex homology
-
-Vertex links (each with homology)
-
-Triangle links (circle check)
-
-Connectedness
-
-Summary
-
-Let me write it now. I&#x27;ll keep it well-organized.
-
-Actually, one last thing: for the vertex links, I want to double-check my understanding of what &quot;S³&quot; means here. A simplicial 3-sphere is a 3-dimensional simplicial complex homeomorphic to S³. Its homology is Z in dim 0 and dim 3, and 0 elsewhere. Its Euler characteristic is 0.
-
-But being homology 3-sphere doesn&#x27;t imply topological 3-sphere in general (e.g., Poincaré homology sphere). However, for our purposes, if the link is a closed orientable 3-pseudomanifold with b_0=1, b_1=0, b_2=0, b_3=1, we can be quite confident it&#x27;s S³ (it would require a very special link to be a non-trivial homology 3-sphere).
-
-Also, since the link has only ~11 tetrahedra, it&#x27;s very small and a non-trivial homology 3-sphere would need more tetrahedra (Poincaré sphere has 16 tetrahedra minimum).
-
-So checking b_0=1, b_1=0, b_2=0, b_3=1, χ=0 should be sufficient in practice.
-
-Let me also verify: for a closed orientable 3-manifold, b_3 = 1 automatically (top homology class). And for S³, b_1 = b_2 = 0. So the key checks are b_1 = 0 and b_2 = 0.
-
-Alright, let me finalize the code.
-
-One more concern: what if the link&#x27;s max dim is less than 3 (e.g., no 3-simplices)? Let me handle that.
-
-For our complex, every vertex is in at least one 4-simplex, so its link has at least one 3-simplex. So max_d = 3 for all links.
-
-OK, final code below. Let me also test my understanding of the simplices list — each is a 5-tuple (4-simplex, 5 vertices).
-
-Alright:
-
-python
+# =============================================================
+# (E) LAMBDA-EXTENDED REGGE ACTION
+# Adding cosmological constant: S_Lambda = S_Regge - 2 Lambda * V_4
+# =============================================================
 import numpy as np
 from itertools import combinations
-from collections import defaultdict
+from scipy.optimize import minimize
 
-# ============================================================
-# SETUP
-# ============================================================
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-] vertices = sorted(set(v for s in simplices for v in s))
-
-def build_faces(simplices, max_dim=4):
-    faces = {d: set() for d in range(max_dim + 1)}
-    for s in simplices:
-        for d in range(1, len(s) + 1):
-            for sub in combinations(s, d):
-                faces[d-1].add(tuple(sorted(sub)))
-    return faces
-
-def boundary_matrix(faces, dim):
-    upper = sorted(faces.get(dim, set()))
-    lower = sorted(faces.get(dim-1, set()))
-    if not upper or not lower:
-        return None, [], []
-    idx_l = {f: i for i, f in enumerate(lower)}
-    M = np.zeros((len(lower), len(upper)))
-    for j, simplex in enumerate(upper):
-        for i in range(len(simplex)):
-            face = simplex[:i] + simplex[i+1:]
-            M[idx_l[face], j] = (-1)**i
-    return M, upper, lower
-
-def boundary_rank(faces, dim, tol=1e-9):
-    if dim == 0:
-        return 0
-    M, _, _ = boundary_matrix(faces, dim)
-    if M is None or M.size == 0:
-        return 0
-    return int(np.linalg.matrix_rank(M, tol=tol))
-
-def betti(faces, max_dim, tol=1e-9):
-    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
-    b = []
-    for d in range(max_dim + 1):
-        n_d = len(faces.get(d, set()))
-        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
-    return b, ranks
-
-def euler(faces):
-    return sum(((-1)**d) * len(f) for d, f in faces.items())
-
-def check_dd(faces, max_dim):
-    &quot;&quot;&quot;Verify ∂_k ∘ ∂_{k+1} = 0&quot;&quot;&quot;
-    results = []
-    for k in range(1, max_dim):
-        Mk, _, _ = boundary_matrix(faces, k)
-        Mk1, _, _ = boundary_matrix(faces, k+1)
-        if Mk is None or Mk1 is None:
-            continue
-        if Mk.shape[1] != Mk1.shape[0]:
-            results.append((k, None))
-            continue
-        prod = Mk @ Mk1
-        results.append((k, float(np.max(np.abs(prod))) if prod.size else 0.0))
-    return results
-Hmm, this is getting long. Let me just write the full code in one go, keeping it clean.
-
-Actually, one important note: the boundary_matrix function indexes idx_l[face] which will fail if face is not in lower. But since lower is faces[dim-1] and every face of a dim-simplex is in faces[dim-1] (by our construction), this should work.
-
-Let me finalize:
-
-python
-import numpy as np
-from itertools import combinations
-from collections import defaultdict
+# ---------- setup ----------
+a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
+phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
@@ -1696,395 +809,267 @@ simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-def build_faces(simplices, max_dim=4):
-    faces = {d: set() for d in range(max_dim + 1)}
-    for s in simplices:
-        for d in range(1, len(s) + 1):
-            for sub in combinations(s, d):
-                faces[d-1].add(tuple(sorted(sub)))
-    return faces
+def make_vertices(a, b, phi):
+    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+    return V
 
-def boundary_matrix(faces, dim):
-    upper = sorted(faces.get(dim, set()))
-    lower = sorted(faces.get(dim-1, set()))
-    if not upper or not lower: return None, [], []
-    idx_l = {f: i for i, f in enumerate(lower)}
-    M = np.zeros((len(lower), len(upper)))
-    for j, simplex in enumerate(upper):
-        for i in range(len(simplex)):
-            face = simplex[:i] + simplex[i+1:]
-            M[idx_l[face], j] = (-1)**i
-    return M, upper, lower
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2) / (n1p*n2p), -1.0, 1.0))
 
-def boundary_rank(faces, dim, tol=1e-9):
-    if dim == 0: return 0
-    M, _, _ = boundary_matrix(faces, dim)
-    if M is None or M.size == 0: return 0
-    return int(np.linalg.matrix_rank(M, tol=tol))
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
 
-def betti(faces, max_dim, tol=1e-9):
-    ranks = {d: boundary_rank(faces, d, tol) for d in range(1, max_dim + 1)}
-    b = []
-    for d in range(max_dim + 1):
-        n_d = len(faces.get(d, set()))
-        b.append(n_d - ranks.get(d, 0) - ranks.get(d+1, 0))
-    return b, ranks
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
 
-def euler(faces):
-    return sum(((-1)**d) * len(f) for d, f in faces.items())
+def simplex_4volume(V, sigma):
+    v0 = V[sigma[0]]
+    edges = np.column_stack([V[v] - v0 for v in sigma[1:]])
+    return abs(np.linalg.det(edges)) / 24.0
 
-# ============================================================
-# Main
-# ============================================================
-faces = build_faces(simplices, 4)
-print(&quot;=&quot;*78)
-print(&quot;(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex&quot;)
-print(&quot;=&quot;*78)
+def simplex_4volumes(V):
+    return np.array([simplex_4volume(V, s) for s in simplices])
 
-# [1] f-vector and Euler
-print(&quot;\n[1] f-vector and Euler characteristic&quot;)
-for d in range(5):
-    print(f&quot;    f_{d} = {len(faces.get(d, set()))}&quot;)
-chi = euler(faces)
-print(f&quot;    χ = {chi}   (S^4: 2)  {&#x27;✓&#x27; if chi == 2 else &#x27;✗&#x27;}&quot;)
+def S_regge_vol_flat(a, b, phi):
+    V = make_vertices(a, b, phi)
+    S_regge = 0.0; flat_count = 0
+    for tri in triangles:
+        delta = delta_for_triangle(V, tri)
+        if delta is None: continue
+        area = triangle_area(V, tri)
+        S_regge += delta * area
+        if abs(delta) &lt; 1e-6: flat_count += 1
+    V4s = simplex_4volumes(V)
+    return S_regge, V4s, flat_count
 
-# [2] Chain complex condition
-print(&quot;\n[2] Chain complex condition  (∂_k ∘ ∂_{k+1} = 0)&quot;)
-dd_ok = True
-for k in range(1, 4):
-    Mk, _, _ = boundary_matrix(faces, k)
-    Mk1, _, _ = boundary_matrix(faces, k+1)
-    if Mk is None or Mk1 is None: continue
-    prod = Mk @ Mk1
-    mx = float(np.max(np.abs(prod))) if prod.size else 0.0
-    ok = mx &lt; 1e-9
-    dd_ok &amp;= ok
-    print(f&quot;    ∂_{k}∘∂_{k+1}: max|entry| = {mx:.2e}  {&#x27;✓&#x27; if ok else &#x27;✗&#x27;}&quot;)
+def S_Lambda_total(params, Lambda):
+    phi = params[:5]; a = params[5:10]; b = params[10:15]
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2 * Lambda * V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
 
-# [3] Pseudomanifold
-print(&quot;\n[3] Pseudomanifold condition (each tetrahedron in exactly 2 simplices)&quot;)
-tetra_count = defaultdict(int)
-for s in simplices:
-    for tet in combinations(s, 4):
-        tetra_count[tuple(sorted(tet))] += 1
-bad = {t: c for t, c in tetra_count.items() if c != 2}
-print(f&quot;    Total tetrahedra: {len(tetra_count)}&quot;)
-print(f&quot;    Not in exactly 2: {len(bad)}&quot;)
-for t, c in list(bad.items())[:5]:
-    print(f&quot;      {t}: {c}&quot;)
-pseudo_ok = (len(bad) == 0)
-print(f&quot;    → {&#x27;✓&#x27; if pseudo_ok else &#x27;✗&#x27;}&quot;)
+def S_Lambda_phi(phi, Lambda, a, b):
+    try:
+        Sr, V4s, _ = S_regge_vol_flat(a, b, phi)
+        S = Sr - 2 * Lambda * V4s.sum()
+        return S if np.isfinite(S) else 1e10
+    except:
+        return 1e10
 
-# [4] Homology of 4-complex
-print(&quot;\n[4] Homology of the 4-complex&quot;)
-betti_full, ranks_full = betti(faces, 4)
-for d in range(1, 5):
-    print(f&quot;    rank(∂_{d}) = {ranks_full[d]}&quot;)
-print(f&quot;    Betti: b_0={betti_full[0]}, b_1={betti_full[1]}, &quot;
-      f&quot;b_2={betti_full[2]}, b_3={betti_full[3]}, b_4={betti_full[4]}&quot;)
-print(f&quot;    S^4 expects: [1, 0, 0, 0, 1]&quot;)
-hom_ok = (betti_full == [1, 0, 0, 0, 1])
-print(f&quot;    → {&#x27;✓ MATCHES S^4&#x27; if hom_ok else &#x27;✗ MISMATCH&#x27;}&quot;)
-pd_ok = (betti_full[0] == betti_full[4]) and (betti_full[1] == betti_full[3])
-print(f&quot;    Poincaré duality: b_0=b_4? {betti_full[0]==betti_full[4]}, &quot;
-      f&quot;b_1=b_3? {betti_full[1]==betti_full[3]}  → {&#x27;✓&#x27; if pd_ok else &#x27;✗&#x27;}&quot;)
+def diagnostics(a, b, phi):
+    V = make_vertices(a, b, phi)
+    V4s = simplex_4volumes(V)
+    vlist = [V[k] for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]]
+    md = min(np.linalg.norm(vlist[i]-vlist[j]) for i in range(8) for j in range(i+1,8))
+    return V4s, md
 
-# [5] Connectedness
-print(&quot;\n[5] Connectedness&quot;)
-adj = defaultdict(set)
-for e in faces[1]:
-    u, v = e
-    adj[u].add(v); adj[v].add(u)
-visited = {vertices[0]} queue = [vertices[0]]
-while queue:
-    u = queue.pop()
-    for v in adj[u]:
-        if v not in visited:
-            visited.add(v); queue.append(v)
-conn_ok = (len(visited) == len(vertices))
-print(f&quot;    Reachable: {len(visited)}/{len(vertices)}  → {&#x27;✓&#x27; if conn_ok else &#x27;✗&#x27;}&quot;)
+# =============================================================
+print(&quot;=&quot; * 78)
+print(&quot;(E) LAMBDA-EXTENDED REGGE ACTION&quot;)
+print(&quot;=&quot; * 78)
 
-# [6] Vertex links
-print(&quot;\n[6] Vertex links — each should be S^3 (b=[1,0,0,1], χ=0)&quot;)
-all_links_S3 = True
-for v in vertices:
-    # Build link
-    facets = set()
-    for s in simplices:
-        if v in s:
-            f = tuple(sorted(set(s) - {v}))
-            if f: facets.add(f)
-    link_faces = defaultdict(set)
-    for f in facets:
-        for d in range(1, len(f) + 1):
-            for sub in combinations(f, d):
-                link_faces[d-1].add(tuple(sorted(sub)))
-    link_faces = dict(link_faces)
+Sr0, V4s0, fc0 = S_regge_vol_flat(a_base, b_base, phi_base)
+V4tot0 = V4s0.sum()
+print(f&quot;\n[1] Baseline:&quot;)
+print(f&quot;    S_Regge           = {Sr0:.6f}&quot;)
+print(f&quot;    V_4_total         = {V4tot0:.6e}&quot;)
+print(f&quot;    min/max V_4 per simplex = {V4s0.min():.3e} / {V4s0.max():.3e}&quot;)
+print(f&quot;    flat triangles    = {fc0}/40&quot;)
+lam_scale = Sr0 / (2 * V4tot0)
+print(f&quot;    Lambda_scale      = S_Regge / (2 V_4) = {lam_scale:.6e}&quot;)
 
-    if not link_faces:
-        print(f&quot;    {v}: EMPTY&quot;)
-        all_links_S3 = False
-        continue
+# ---------- 5D phi-scan for Lambda values ----------
+print(f&quot;\n[2] 5D phi-optimization (a, b fixed)&quot;)
+print(f&quot;    Lambda = r * Lambda_scale, r = relative strength&quot;)
+print(f&quot;\n{&#x27;r&#x27;:&gt;8s} {&#x27;Lambda&#x27;:&gt;12s} {&#x27;S_Regge&#x27;:&gt;12s} {&#x27;S_Lam&#x27;:&gt;12s} {&#x27;2LV4/Sr&#x27;:&gt;9s} {&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 
-    max_d = max(link_faces.keys())
-    link_betti, link_ranks = betti(link_faces, max_d)
-    link_chi = euler(link_faces)
-    fv = [len(link_faces.get(d, set())) for d in range(max_d+1)]
+r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0] results_5d = []
+for r in r_values:
+    Lam = r * lam_scale
+    res = minimize(S_Lambda_phi, phi_base, args=(Lam, a_base, b_base),
+                   method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000})
+    phi_opt = res.x
+    Sr, V4s, fc = S_regge_vol_flat(a_base, b_base, phi_opt)
+    V4t = V4s.sum()
+    St = Sr - 2*Lam*V4t
+    V4s_d, md = diagnostics(a_base, b_base, phi_opt)
+    ratio = 2*Lam*V4t/Sr if Sr != 0 else 0
+    print(f&quot;{r:8.3f} {Lam:12.4e} {Sr:12.4f} {St:12.4f} {ratio:9.4f} {fc:5d} {V4s_d.min():11.3e} {md:10.3e}&quot;)
+    results_5d.append({&#x27;r&#x27;: r, &#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt.copy(),
+                       &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc,
+                       &#x27;min_4vol&#x27;: float(V4s_d.min()), &#x27;min_dist&#x27;: md})
 
-    # Normalize betti to length 4 (pad with 0)
-    b4 = link_betti + [0]*(4 - len(link_betti))
-    is_S3 = (b4[:4] == [1, 0, 0, 1]) and (link_chi == 0)
-    if not is_S3:
-        all_links_S3 = False
+# baseline for comparison
+V4s_base, md_base = diagnostics(a_base, b_base, phi_base)
+print(f&quot;\n    baseline min 4-vol = {V4s_base.min():.3e}, min vertex dist = {md_base:.3e}&quot;)
 
-    print(f&quot;    {v}: facets={len(facets):2d}, f-vec={fv}, &quot;
-          f&quot;Betti={b4[:4]}, χ={link_chi}  {&#x27;✓&#x27; if is_S3 else &#x27;✗&#x27;}&quot;)
-
-print(f&quot;\n    → {&#x27;✓ ALL vertex links are S^3&#x27; if all_links_S3 else &#x27;✗ some links NOT S^3&#x27;}&quot;)
-
-# [7] Triangle links (circle check for local flatness)
-print(&quot;\n[7] Triangle links — each should be a circle (S^1)&quot;)
-all_circles = True worst = []
-for tri in sorted(faces[2]):
-    tri_set = set(tri)
-    # Vertices of link = &quot;extra&quot; vertices u with τ∪{u} a tetrahedron in K
-    # Since K is generated by 4-simplices, τ∪{u} is a face iff there&#x27;s a 4-simplex containing τ∪{u}
-    link_vertices = set()
-    link_edges = set()
-    for s in simplices:
-        if tri_set.issubset(set(s)):
-            extras = list(set(s) - tri_set)
-            for e in extras:
-                link_vertices.add(e)
-            if len(extras) == 2:
-                link_edges.add(tuple(sorted(extras)))
-
-    # Build graph and check degree 2
-    degree = defaultdict(int)
-    for e in link_edges:
-        degree[e[0]] += 1
-        degree[e[1]] += 1
-
-    if not link_vertices:
-        continue
-
-    degrees_ok = all(degree.get(v, 0) == 2 for v in link_vertices)
-    # Connectedness
-    adj = defaultdict(set)
-    for e in link_edges:
-        adj[e[0]].add(e[1]); adj[e[1]].add(e[0])
-    if link_edges:
-        start = next(iter(link_vertices))
-        vis = {start}; q = [start]
-        while q:
-            u = q.pop()
-            for w in adj[u]:
-                if w not in vis:
-                    vis.add(w); q.append(w)
-        connected = (vis == link_vertices)
-    else:
-        connected = False
-
-    is_circle = degrees_ok and connected
-    if not is_circle:
-        all_circles = False
-        worst.append((tri, dict(degree), connected))
-
-if all_circles:
-    print(f&quot;    All {len(faces[2])} triangle links: degree-2 &amp; connected → circles ✓&quot;)
+# ---------- 15D full optimization for selected r values ----------
+print(f&quot;\n[3] 15D full optimization for promising Lambda values&quot;)
+# Pick r values that give non-degenerate 5D minima (min_4vol &gt; 0.01 * baseline min_4vol)
+candidates = [rr for rr in results_5d if rr[&#x27;min_4vol&#x27;] &gt; 0.01 * V4s_base.min() and rr[&#x27;Lambda&#x27;] &gt; 0]
+if not candidates:
+    print(&quot;    No non-degenerate candidate found; skipping 15D&quot;)
 else:
-    print(f&quot;    ⚠ {len(worst)}/{len(faces[2])} triangle links NOT circles:&quot;)
-    for tri, deg, conn in worst[:10]:
-        print(f&quot;      {tri}: degrees={deg}, connected={conn}&quot;)
+    # Sort by lowest S_total
+    candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;S_total&#x27;])
+    # Run 15D for the top 3 distinct r
+    tested = []
+    for rr in candidates_sorted:
+        if len(tested) &gt;= 3: break
+        if any(abs(rr[&#x27;r&#x27;] - t) &lt; 1e-6 for t in tested): continue
+        tested.append(rr[&#x27;r&#x27;])
 
-# [8] FINAL VERDICT
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;FINAL VERDICT&quot;)
-print(&quot;=&quot;*78)
-checks = {
-    &#x27;χ = 2 (Euler characteristic)&#x27;: chi == 2,
-    &#x27;∂∘∂ = 0 (chain complex)&#x27;: dd_ok,
-    &#x27;pseudomanifold (tet in 2 simplices)&#x27;: pseudo_ok,
-    &#x27;homology = S^4 (b=[1,0,0,0,1])&#x27;: hom_ok,
-    &#x27;Poincaré duality&#x27;: pd_ok,
-    &#x27;connected&#x27;: conn_ok,
-    &#x27;all vertex links are S^3&#x27;: all_links_S3,
-    &#x27;all triangle links are circles&#x27;: all_circles,
-}
-for name, ok in checks.items():
-    print(f&quot;  [{&#x27;✓&#x27; if ok else &#x27;✗&#x27;}] {name}&quot;)
-all_ok = all(checks.values())
-print(f&quot;\n  → Complex is {&#x27;S^4 ✓✓✓&#x27; if all_ok else &#x27;NOT verified as S^4&#x27;}&quot;)
-print(&quot;=&quot;*78)
-I think this is good. Let me double check the triangle link check once more.
+        Lam = rr[&#x27;Lambda&#x27;]
+        print(f&quot;\n    --- r = {rr[&#x27;r&#x27;]:.3f}, Lambda = {Lam:.4e} ---&quot;)
+        p0 = np.concatenate([phi_base, a_base, b_base])
+        res = minimize(S_Lambda_total, p0, args=(Lam,),
+                       method=&#x27;Powell&#x27;, options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 20000})
+        phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
+        Sr, V4s, fc = S_regge_vol_flat(a_opt, b_opt, phi_opt)
+        V4t = V4s.sum()
+        St = Sr - 2*Lam*V4t
+        _, md = diagnostics(a_opt, b_opt, phi_opt)
+        print(f&quot;      S_total  = {St:.4f}&quot;)
+        print(f&quot;      S_regge  = {Sr:.4f}&quot;)
+        print(f&quot;      V_4_tot  = {V4t:.4e}&quot;)
+        print(f&quot;      2*Lam*V4 = {2*Lam*V4t:.4f}&quot;)
+        print(f&quot;      flat     = {fc}/40&quot;)
+        print(f&quot;      min 4vol = {V4s.min():.3e} (baseline {V4s_base.min():.3e})&quot;)
+        print(f&quot;      min vdist= {md:.3e}&quot;)
+        print(f&quot;      phi_opt  = {np.array2string(phi_opt, precision=4)}&quot;)
+        print(f&quot;      a_opt    = {np.array2string(a_opt, precision=4)}&quot;)
+        print(f&quot;      b_opt    = {np.array2string(b_opt, precision=4)}&quot;)
 
-For triangle τ, in the link (which is 1-dimensional for a triangle in a 4-manifold):
+        # Check equalities / degeneracies
+        if np.std(phi_opt) &lt; 0.01:
+            mp = float(np.mean(phi_opt))
+            print(f&quot;      phi all equal = {mp:.4f}&quot;)
+            for nm, vl in [(&#x27;pi+arccos(1/4)&#x27;, np.pi+np.arccos(0.25)),
+                           (&#x27;pi&#x27;, np.pi), (&#x27;2pi&#x27;, 2*np.pi)]:
+                if abs(mp - vl) &lt; 0.05:
+                    print(f&quot;        -&gt; close to {nm} = {vl:.4f}&quot;)
+        # Check vertex coincidences
+        for i in range(5):
+            for j in range(i+1, 5):
+                d_ab = np.hypot(a_opt[i]-a_opt[j], b_opt[i]-b_opt[j])
+                if d_ab &lt; 1.0:
+                    print(f&quot;      WARNING: P{i+1}, P{j+1} a,b close: dist={d_ab:.4f}&quot;)
 
-0-simplices (vertices): u with τ∪{u} being a tetrahedron in K
+print(&quot;\n&quot; + &quot;=&quot; * 78)
+print(&quot;DONE&quot;)
+print(&quot;=&quot; * 78)
+Hmm, I should double check the 5D scan. The Powell optimization might be slow for 12 values. Let me estimate: ~2000-5000 evals per λ × 12 = 24000-60000 evals total. Each eval computes 40 triangles × dihedral angles, maybe 0.1-0.5ms. So ~10-30 seconds. OK, fine.
 
-τ has 3 vertices. τ∪{u} has 4 vertices → 3-simplex (tetrahedron).
+But then 15D optimization is 20000 evals × 3 = 60000 evals, each maybe 0.3ms → 18 seconds. Fine.
 
-τ∪{u} is a face of some 4-simplex s (containing τ) iff u ∈ s\τ.
+Total maybe 1 minute. Acceptable.
 
-So vertices of link = {u : ∃ 4-simplex s ⊇ τ with u ∈ s\τ}
+One concern: at large Λ (r=100), the minimum might push V_4 → max, which could involve vertices going far apart. The optimization might take long or find very large values. Let me add a max iterations limit.
 
-1-simplices (edges): {u,v} with τ∪{u,v} being a 4-simplex in K
+Actually, let me also add a small check: if S_total at 15D is smaller than at 5D but with degenerate V_4, warn about it.
 
-τ has 3 vertices. τ∪{u,v} has 5 vertices → 4-simplex.
+Let me also verify: at r=0 (Lambda=0), the 5D result should match the previous run (S=2144, φ all ≈ 4.459). Let me not add special checks; just let the output show it.
 
-τ∪{u,v} is in K iff it&#x27;s one of our simplices.
+One more concern: the &quot;min 4vol at baseline&quot; I compute — let me make sure baseline has non-zero V_4 for all simplices. Should be true given the top-10 contributions showing non-zero areas. Let me trust it.
 
-So edges of link = {{u,v} : τ∪{u,v} ∈ K}
+Actually wait — let me double check the 4-volume formula. The 4-simplex with 5 vertices v0..v4 has volume:
 
-For S^1 (circle): # vertices = # edges, all vertices degree 2, connected.
+V = (1/4!) * |det([v1-v0, v2-v0, v3-v0, v4-v0])|
 
-In my code:
+The det of a 4×4 matrix M where columns are edge vectors: |det(M)|. Then V = |det(M)|/24.
 
-link_vertices: I add each extra vertex from each 4-simplex containing τ. Since a 4-simplex has 2 extras, I add both. Good.
+Correct.
 
-link_edges: pairs of extras from 4-simplices containing τ. Each 4-simplex gives 1 edge. Good.
+Let me also think about whether the 4-volume should have a sign convention. In Regge calculus, 4-volume is usually positive. Using |det| is correct.
 
-Then I check degree 2 for all vertices and connectedness.
+For the action S_Λ = S_Regge - 2Λ V_4:
 
-For a circle with n vertices and n edges: each vertex has degree 2. Yes.
+If Λ &gt; 0 (de Sitter-like), V_4 term has negative coefficient → encourages larger volume
 
-For example, if τ is in exactly 3 4-simplices with extras {u,v}, {v,w}, {w,u}:
+If Λ &lt; 0 (anti-de Sitter), V_4 term has positive coefficient → encourages smaller volume
 
-link_vertices = {u, v, w}
+Standard convention: S = (1/16πG) ∫ (R - 2Λ) √g. When discretized, S_Regge = (1/16πG) ∫ R √g and the Λ term is -2Λ/(16πG) ∫ √g. So S = S_Regge - 2Λ × V_4 (up to normalization).
 
-link_edges = {{u,v}, {v,w}, {w,u}}
+OK my formula is correct in standard convention.
 
-Degrees: u=2, v=2, w=2 ✓
+Actually, one more consideration: in some conventions, it&#x27;s S_Λ = S_Regge + 2Λ V_4. Let me be careful. The sign convention is: S = (1/16πG) ∫ (R - 2Λ) √g d⁴x = S_EH - (2Λ/16πG) V_4
 
-Connected ✓
+So the Λ contribution is -2Λ V_4, not +2Λ V_4. Unless we define it differently.
 
-This is a triangle (3-cycle) = S^1 ✓
+Hmm, but many papers write S = S_EH + 2Λ V_4. It depends on metric signature convention. Let me just use S = S_Regge - 2Λ V_4, and note this convention.
 
-Or if τ is in 4 4-simplices: {u,v}, {v,w}, {w,x}, {x,u}:
+Actually, for the user&#x27;s purposes, the sign doesn&#x27;t matter much — we can scan both positive and negative r values and see where the interesting physics is. Let me include both.
 
-link_vertices = {u,v,w,x}
+I already have r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0], which covers both signs.
 
-link_edges = {{u,v}, {v,w}, {w,x}, {x,u}}
+Let me finalize. Also, the negative Λ values might cause V_4 to try to grow, pushing vertices apart. Let me add some bounds to the optimization or a warning if the optimization goes very far.
 
-Degrees: all 2 ✓
+Actually let me just add bounds for the 5D scan on phi (which must stay in a reasonable range):
+bounds_phi = [(-2np.pi, 4np.pi)]*5 # allow phi1 to range widely
 
-Connected ✓
+Hmm but phi_base has values up to 5π/3 ≈ 5.24, and pi+arccos(1/4) ≈ 4.46. Let me be permissive:
 
-4-cycle = S^1 ✓
+bounds_phi = [(-2np.pi, 4np.pi)]*5
 
-Or if τ is in 3 4-simplices with extras {u,v}, {v,w}, {w,u}, plus a 4th with extras {v,u} (duplicate edge):
+This allows phi up to ~12.57. Fine.
 
-Wait, {v,u} = {u,v}, so same edge. So duplicate. That would mean two 4-simplices share the same pair of extras, which means they share 5 vertices (τ + u + v) = identical 4-simplices. Not possible.
+Actually, for Powell, bounds might not help much. Let me just not add them and see if things work.
 
-So edges are always distinct.
+OK let me finalize the code. One more concern — I should double-check the sign of min_4vol at baseline. Let me trust my analysis that baseline has all 4-volumes &gt; 0.
 
-OK, checking degree and connectedness is sufficient for circle.
+Alright, final code coming up.
 
-Alright, final code:
+Actually, I realize I should be more careful about the output formatting. The user will copy-paste and I need to read it easily. Let me keep the tables clean.
 
-Let me also double-check: could a triangle τ be in 0 4-simplices? That would mean the triangle isn&#x27;t in any of our 4-simplices. But since we build faces from 4-simplices, every triangle is in at least one 4-simplex. So τ is always in at least one 4-simplex.
-
-Good. So link_vertices is always non-empty.
-
-For a circle, minimum is 3 vertices (a 3-cycle). Since every triangle is in at least one 4-simplex with 2 extras, but we need degree 2 for the extras...
-
-Actually, let me think about the minimum: if τ is in 1 4-simplex with extras {u,v}:
-
-link_vertices = {u,v}
-
-link_edges = {{u,v}}
-
-degree(u) = 1, degree(v) = 1
-
-Not degree 2 → not a circle ✗
-
-If τ is in 2 4-simplices with extras {u,v} and {u,v}... duplicate, not possible.
-
-If τ is in 2 4-simplices with extras {u,v} and {v,w}:
-
-link_vertices = {u,v,w}
-
-link_edges = {{u,v}, {v,w}}
-
-degree(u)=1, v=2, w=1 → not degree 2 for u, w ✗
-
-If τ is in 3 4-simplices with extras {u,v}, {v,w}, {w,u}:
-
-link_vertices = {u,v,w}
-
-link_edges = {{u,v}, {v,w}, {w,u}}
-
-degrees all 2 ✓, connected ✓ → circle ✓
-
-So for a proper circle, τ needs to be in at least 3 4-simplices (in general position). Good.
-
-But wait, this is if each 4-simplex gives a distinct &quot;extra pair&quot;. For a pseudomanifold, this should be automatic.
-
-OK, code is fine.
-
-One more consideration: the &quot;extras&quot; of a 4-simplex containing τ. Since τ has 3 vertices and 4-simplex has 5, extras = 2 vertices. So each 4-simplex gives exactly 2 extras.
-
-Alright, let me finalize. This code is comprehensive enough.
-
-Actually, let me also add a &quot;quick summary&quot; at the top so the user can see the main results quickly. And maybe include the theory notes about what to expect.
-
-Let me write the final version.
-
-Also I realize I should mention: for the complex to be a manifold S^4, we technically need more than just the vertex links being S³ and the complex being a pseudomanifold. But for our purposes (a simplicial complex that&#x27;s meant to be a triangulation of S^4), the key checks are:
-
-It&#x27;s a closed 4-pseudomanifold (every tetrahedron in 2 4-simplices)
-
-Each vertex link is S³ (this is the local manifold condition at vertices)
-
-The triangle links being circles ensures local flatness at edges (not strictly needed for manifold, but a strong sanity check)
-
-Global homology matches S^4
-
-Connected
-
-This is essentially a complete check for &quot;is this a triangulation of a homology 4-sphere&quot;. For it to be specifically S^4 (not just homology S^4), we&#x27;d need to know it&#x27;s homeomorphic to S^4, which is more subtle. But for 4-manifolds with these properties and small size, it&#x27;s almost certainly S^4 (the simplicial complex is a valid triangulation of something; if it&#x27;s a closed 4-manifold with the homology of S^4 and nontrivial π₁... but that requires more work to check).
-
-For our purposes, these checks should be sufficient to say &quot;the complex is consistent with being a triangulation of S^4&quot; and proceed to Regge calculus analysis.
-
-OK, let me just write the code cleanly. I&#x27;ll include a note about limitations.
-
-Actually, one concern: the pseudomanifold condition + vertex links being S^3 ensures we have a &quot;closed 4-manifold&quot; in the PL category. But the topology could be any closed 4-manifold with these properties. To be S^4 specifically, we need more.
-
-For a closed simply-connected 4-manifold, if b_2 = 0, then by Poincaré duality b_2 = 0 (already given), and by Freedman&#x27;s theorem (for topological 4-manifolds), it&#x27;s S^4. But this is deep and beyond our scope.
-
-For practical purposes, if:
-
-b_0 = 1, b_1 = 0, b_2 = 0, b_3 = 0, b_4 = 1
-
-all vertex links are S^3
-
-it&#x27;s a closed pseudomanifold
-
-Then it&#x27;s a &quot;homology 4-sphere&quot;, which by Freedman&#x27;s theorem (topologically) is S^4. For the PL/simplicial category, it&#x27;s more subtle but very likely S^4 for such a small complex.
-
-OK, I&#x27;ll note this in the code output as a caveat.
+Also for the &quot;5D scan&quot;, when 5D gives degeneracy (min_4vol → 0), the 15D scan should probably NOT run for that Λ (because 5D already shows degeneracy). So my selection &quot;min_4vol &gt; 0.01 * V4s_base.min()&quot; is important.
 
 Let me finalize.
 
-Also, thinking about how to keep the output manageable: 8 vertices with individual link outputs could be verbose. Let me format it compactly.
+One more thing — I want to add the &quot;natural&quot; Λ interpretation. For round S⁴ with radius R: Λ = 3/R². If V_4 ~ V_4(S⁴_R) = (8/3)π² R⁴, then:
+R⁴ = V_4 × 3 / (8π²) → R = (3 V_4 / (8π²))^(1/4) Λ_round = 3/R² = 3 / sqrt(3 V_4 / (8π²)) = 3 × (8π²/3)^(1/2) / sqrt(V_4) = √(24π²/V_4) = √24 π / √V_4
 
-Final code:
+For baseline V_4 ~ 5×10^6 (my guess): Λ_round ~ √24 π / √(5×10^6) = 4.9 × 3.14 / 2236 = 0.0069
 
-I&#x27;ll write it now. Let me also add a &quot;quick summary at top&quot; section.
+Hmm, that&#x27;s in the range of lam_scale. Good.
 
-Actually, I realize I should think about computational cost of the triangle link check (40 triangles × potentially checking all simplices). That&#x27;s 40 × 14 = 560 operations, very fast.
+Let me add this as a note in the output.
 
-And for the betti computation of each link, the matrices are small (link has at most 11 tetrahedra, so ∂₃ is at most ~20 × 11). Fast.
-
-OK, code is ready. Let me write it out.
-
-One more improvement: I should also verify that the 4-simplices list actually produces the claimed f-vector (8, 25, 40, 35, 14). This is a basic sanity check.
-
-Actually, the code will print this in section [1], so it&#x27;s covered.
-
-Alright, writing the final code now. I&#x27;ll aim for clarity and completeness.</div></details></main>
+Alright, finalizing.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

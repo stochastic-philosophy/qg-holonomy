@@ -1,192 +1,98 @@
-# 052-koodi-konsolituloste — Konsolituloste (G): 15× multi-start sekä globaalin ja flat=8-minimin geometriat
+# 052-koodi-konsolituloste — Konsolituloste (I): Oikea Lagrangen Hessian (H_S − λH_V) ja 20D multi-start
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_052_lagrangian_hessian_and_20d.ipynb
 
 ## Content
 ==============================================================================
-(G) GEOMETRY CHARACTERIZATION of optimal configurations
+(I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION
 ==============================================================================
 
-[1] Multi-start at V_target = V_base = 17.4405
-    n_starts = 15, seed = 2024
-  start  0: S=  939.7223, flat= 9, min4V=2.831e-10, minDist=1.000e+00
-  start  1: S=  676.7799, flat= 2, min4V=3.800e-02, minDist=1.000e+00
-  start  2: S=  676.7799, flat= 2, min4V=3.800e-02, minDist=1.000e+00
-  start  3: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start  4: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start  5: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start  6: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start  7: S=  841.1732, flat= 4, min4V=1.936e-02, minDist=1.000e+00
-  start  8: S=  761.1239, flat= 8, min4V=3.831e-02, minDist=1.000e+00
-  start  9: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start 10: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start 11: S=  761.1239, flat= 8, min4V=3.831e-02, minDist=1.000e+00
-  start 12: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
-  start 13: S=  761.1239, flat= 8, min4V=3.831e-02, minDist=1.000e+00
-  start 14: S=  713.6445, flat= 4, min4V=3.767e-02, minDist=1.000e+00
+[1] Proper Lagrangian Hessian (including λ H_V term)
+    λ = (∇S · ∇V) / ||∇V||²
+    H_L = H_S - λ H_V
+    Project H_L onto tangent of {V = V_0}
 
-    Global min:  S=676.7799, flat=2, start=2
-    Flat>=7 min: S=761.1239, flat=8, start=11
+  --- GLOBAL_MIN ---
+  ||∇S|| = 1.0301e+02
+  ||∇V|| = 2.6765e+00
+  λ      = +3.8488e+01
+  ||∇S - λ∇V|| = 1.4413e-03   (should be small if at critical point)
+  Tangent eigs (14):  pos=14, neg=0, index=0
+  Smallest 5 eigs: ['+2.42e-02', '+2.95e-01', '+8.61e-01', '+1.25e+00', '+6.20e+00']
+  Largest 3 eigs:  ['+1.43e+02', '+1.85e+02', '+4.55e+02']
+  → TRUE LOCAL MINIMUM (constrained)
 
-==============================================================================
-[GEOMETRY] BASELINE
-==============================================================================
-  S_Regge  = 3214.826798
-  V_4_tot  = 17.440541
-  flat     = 8/40
-  min4V    = 3.6084e-02
-  minDist  = 1.0000e+00
-
-  Parameters:
-    P1: φ=  +0.00000  a=   1.00000  b=   1.00000
-    P2: φ=  +1.57080  a=   8.00000  b=   8.00000
-    P3: φ=  +3.14159  a=  27.00000  b=  27.00000
-    P4: φ=  +4.18879  a=  64.00000  b=  64.00000
-    P5: φ=  +5.23599  a= 125.00000  b= 125.00000
-
-  Vertices (4D coords):
-    O  = [   +0.0000    +0.0000    +0.0000    +0.0000]
-    A  = [   +1.0000    +0.0000    +0.0000    +0.0000]
-    B  = [   +0.0000    +1.0000    +0.0000    +0.0000]
-    P1 = [   +1.0000    +1.0000    +1.0000    +0.0000]
-    P2 = [   +8.0000    +8.0000    +0.0000    +1.0000]
-    P3 = [  +27.0000   +27.0000    -1.0000    +0.0000]
-    P4 = [  +64.0000   +64.0000    -0.5000    -0.8660]
-    P5 = [ +125.0000  +125.0000    +0.5000    -0.8660]
-
-  Edge lengths (25):
-    min=1.0000  max=176.7795  mean=57.1903  std=60.5001
-    max/min = 176.78
-    all sorted: [1.0, 1.0, 1.414, 1.414, 1.414, 1.732, 10.0, 10.677, 10.677, 11.358, 26.907, 36.824, 37.497, 37.497, 38.197, 52.335, 86.273, 89.112, 89.811, 89.811, 90.515, 175.365, 176.074, 176.074, 176.78]
-
-  Simplex 4-volumes (14):
-    min=0.03608  max=4.36621  mean=1.24575  std=1.20543
-    sorted: [0.0361, 0.0361, 0.0361, 0.0417, 0.0417, 1.0104, 1.0104, 1.1667, 1.1667, 1.9486, 2.1651, 2.1651, 2.25, 4.3662]
-
-  Triangles (40):
-    areas: min=0.5000  max=124.5020  mean=40.5337
-    |δ|:   min=0.0000e+00  max=5.8953  median=1.5571
-    flat triangles (8):
-      ('A', 'B', 'O')
-      ('A', 'B', 'P2')
-      ('A', 'B', 'P3')
-      ('A', 'O', 'P5')
-      ('B', 'O', 'P5')
-      ('O', 'P1', 'P3')
-      ('O', 'P1', 'P5')
-      ('O', 'P4', 'P5')
+  --- FLAT_RICH ---
+  ||∇S|| = 3.2947e+01
+  ||∇V|| = 7.5625e-01
+  λ      = +4.3566e+01
+  ||∇S - λ∇V|| = 2.7589e-03   (should be small if at critical point)
+  Tangent eigs (14):  pos=13, neg=1, index=1
+  Smallest 5 eigs: ['-3.73e-02', '+2.91e-01', '+3.02e-01', '+3.64e-01', '+2.64e+00']
+  Largest 3 eigs:  ['+2.73e+02', '+2.93e+02', '+4.50e+02']
+  → SADDLE (index 1)
 
 ==============================================================================
-[GEOMETRY] GLOBAL MINIMUM
+[2] 20D GENERALIZATION  (P_j = (x1,x2,x3,x4), NO unit circle constraint)
 ==============================================================================
-  S_Regge  = 676.779943
-  V_4_tot  = 17.440541
-  flat     = 2/40
-  min4V    = 3.7996e-02
-  minDist  = 1.0000e+00
 
-  Parameters:
-    P1: φ=  +1.36726  a=  14.30600  b=  14.30602
-    P2: φ=  +9.64412  a=  12.78668  b=  12.78670
-    P3: φ=  +5.33222  a=  13.98102  b=  13.98105
-    P4: φ=  +3.68549  a=  13.98103  b=  13.98105
-    P5: φ=  +5.65677  a=  12.78678  b=  12.78681
+[2a] Check: is 15D critical point also 20D critical?
+  GLOBAL_MIN: ||∇S_20D - λ∇V_20D|| = 1.0024e+02   (gradient norm in 15D subspace: 1.0301e+02)
+  FLAT_RICH: ||∇S_20D - λ∇V_20D|| = 5.5488e+01   (gradient norm in 15D subspace: 3.2947e+01)
 
-  Vertices (4D coords):
-    O  = [   +0.0000    +0.0000    +0.0000    +0.0000]
-    A  = [   +1.0000    +0.0000    +0.0000    +0.0000]
-    B  = [   +0.0000    +1.0000    +0.0000    +0.0000]
-    P1 = [  +14.3060   +14.3060    +0.2021    +0.9794]
-    P2 = [  +12.7867   +12.7867    -0.9760    -0.2176]
-    P3 = [  +13.9810   +13.9810    +0.5809    -0.8140]
-    P4 = [  +13.9810   +13.9811    -0.8557    -0.5175]
-    P5 = [  +12.7868   +12.7868    +0.8101    -0.5862]
+[2b] 20D Lagrangian Hessian at 15D-converted points
 
-  Edge lengths (25):
-    min=1.0000  max=20.2565  mean=12.0062  std=8.3066
-    max/min = 20.26
-    all sorted: [1.0, 1.0, 1.414, 1.467, 1.89, 1.89, 2.373, 2.373, 2.727, 2.727, 17.419, 17.419, 17.419, 17.419, 18.111, 18.111, 19.104, 19.104, 19.104, 19.104, 19.563, 19.563, 19.797, 19.797, 20.256]
+  --- GLOBAL_MIN_20D ---
+  ||∇S|| = 2.5758e+02
+  ||∇V|| = 1.6720e+01
+  λ      = +1.4191e+01
+  ||∇S - λ∇V|| = 1.0024e+02   (should be small if at critical point)
+  Tangent eigs (19):  pos=15, neg=4, index=4
+  Smallest 5 eigs: ['-1.88e+01', '-8.84e-01', '-3.16e-01', '-9.31e-02', '+2.95e-01']
+  Largest 3 eigs:  ['+1.41e+02', '+1.43e+02', '+1.96e+02']
+  → HIGH-ORDER SADDLE (index 4)
 
-  Simplex 4-volumes (14):
-    min=0.03800  max=2.83489  mean=1.24575  std=1.03577
-    sorted: [0.038, 0.038, 0.0384, 0.0384, 0.0415, 1.4489, 1.4489, 1.4709, 1.4709, 1.4709, 1.4709, 2.7951, 2.8349, 2.8349]
-
-  Triangles (40):
-    areas: min=0.5000  max=18.3347  mean=11.9121
-    |δ|:   min=8.8818e-16  max=6.1309  median=2.7388
-    flat triangles (2):
-      ('A', 'B', 'P2')
-      ('A', 'B', 'P5')
+  --- FLAT_RICH_20D ---
+  ||∇S|| = 2.8305e+02
+  ||∇V|| = 1.5916e+01
+  λ      = +1.7439e+01
+  ||∇S - λ∇V|| = 5.5488e+01   (should be small if at critical point)
+  Tangent eigs (19):  pos=16, neg=3, index=3
+  Smallest 5 eigs: ['-8.89e-01', '-3.36e-01', '-8.50e-02', '+3.61e-01', '+5.75e-01']
+  Largest 3 eigs:  ['+1.55e+02', '+1.83e+02', '+2.05e+02']
+  → HIGH-ORDER SADDLE (index 3)
 
 ==============================================================================
-[GEOMETRY] FLAT-RICH LOCAL MIN
+[3] 20D MULTI-START with trust-constr
 ==============================================================================
-  S_Regge  = 761.123870
-  V_4_tot  = 17.440541
-  flat     = 8/40
-  min4V    = 3.8313e-02
-  minDist  = 1.0000e+00
+  V_target = 17.440541
+  start  0: S=  334.2799, flat= 2, min4V=9.357e-02, success=False
+  start  1: S=  332.8552, flat= 8, min4V=2.257e-01, success=False
+  start  2: S=  342.0305, flat= 4, min4V=6.485e-02, success=False
+  start  3: S=  335.4331, flat= 5, min4V=8.129e-02, success=False
+  start  4: S=  333.1482, flat= 3, min4V=1.897e-01, success=False
+  start  5: S= 2498.7567, flat= 4, min4V=6.490e-03, success=False
+  start  6: S= 1607.2741, flat= 4, min4V=1.449e-02, success=False
+  start  7: S= 1400.2618, flat= 2, min4V=1.126e-01, success=False
+  start  8: S=  333.1331, flat= 3, min4V=2.185e-01, success=False
+  start  9: S=  336.7726, flat=12, min4V=5.945e-02, success=False
 
-  Parameters:
-    P1: φ=  +7.36020  a=  17.98184  b=  17.98180
-    P2: φ=  +2.24386  a=   2.28006  b=   2.28005
-    P3: φ=  +3.41151  a=  17.32602  b=  17.32598
-    P4: φ= +11.30888  a=  17.32602  b=  17.32598
-    P5: φ=  +6.19334  a=   2.28007  b=   2.28006
+  Best 20D: S=332.8552, flat=8
 
-  Vertices (4D coords):
-    O  = [   +0.0000    +0.0000    +0.0000    +0.0000]
-    A  = [   +1.0000    +0.0000    +0.0000    +0.0000]
-    B  = [   +0.0000    +1.0000    +0.0000    +0.0000]
-    P1 = [  +17.9818   +17.9818    +0.4740    +0.8805]
-    P2 = [   +2.2801    +2.2801    -0.6234    +0.7819]
-    P3 = [  +17.3260   +17.3260    -0.9638    -0.2667]
-    P4 = [  +17.3260   +17.3260    +0.3082    -0.9513]
-    P5 = [   +2.2801    +2.2801    +0.9960    -0.0897]
+  [3b] Lagrangian Hessian at best 20D result
 
-  Edge lengths (25):
-    min=1.0000  max=25.4498  mean=13.3328  std=10.7108
-    max/min = 25.45
-    all sorted: [1.0, 1.0, 1.414, 1.445, 2.06, 2.06, 2.799, 2.8, 2.8, 2.8, 3.376, 3.376, 21.307, 21.307, 22.233, 22.233, 23.827, 23.827, 23.827, 23.827, 24.523, 24.523, 24.753, 24.753, 25.45]
-
-  Simplex 4-volumes (14):
-    min=0.03831  max=3.48096  mean=1.24575  std=1.07364
-    sorted: [0.0383, 0.0383, 0.0383, 0.0383, 0.0416, 1.2844, 1.2844, 1.2844, 1.2844, 1.7914, 1.7914, 2.5222, 2.5222, 3.481]
-
-  Triangles (40):
-    areas: min=0.5000  max=22.9645  mean=12.5452
-    |δ|:   min=0.0000e+00  max=6.1498  median=1.1803
-    flat triangles (8):
-      ('A', 'B', 'O')
-      ('A', 'B', 'P1')
-      ('A', 'B', 'P2')
-      ('A', 'B', 'P3')
-      ('A', 'B', 'P4')
-      ('A', 'B', 'P5')
-      ('O', 'P1', 'P3')
-      ('O', 'P1', 'P4')
+  --- BEST_20D ---
+  ||∇S|| = 8.5109e+01
+  ||∇V|| = 6.8776e+00
+  λ      = +1.2375e+01
+  ||∇S - λ∇V|| = 8.4095e-03   (should be small if at critical point)
+  Tangent eigs (19):  pos=19, neg=0, index=0
+  Smallest 5 eigs: ['+3.67e-04', '+2.59e-01', '+3.31e-01', '+2.36e+00', '+3.45e+00']
+  Largest 3 eigs:  ['+2.02e+01', '+2.31e+01', '+2.52e+01']
+  → TRUE LOCAL MINIMUM (constrained)
+  Z2 symmetry check: max edge diff = 2.0103e-03
 
 ==============================================================================
-[3] P_j-permutation symmetry check (tolerance: 5% of edge length)
-==============================================================================
-    baseline: no P_j-symmetry
-    global_min: 1 symmetries
-      perm=(1, 5, 4, 3, 2), max_diff=1.5148e-04
-    flat_rich: 1 symmetries
-      perm=(1, 5, 4, 3, 2), max_diff=1.1871e-05
-
-==============================================================================
-[4] Flat-triangle comparison between configurations
-==============================================================================
-    Baseline flats (8): [('A', 'B', 'O'), ('A', 'B', 'P2'), ('A', 'B', 'P3'), ('A', 'O', 'P5'), ('B', 'O', 'P5'), ('O', 'P1', 'P3'), ('O', 'P1', 'P5'), ('O', 'P4', 'P5')]
-    Global-min flats (2): [('A', 'B', 'P2'), ('A', 'B', 'P5')]
-    Overlap: 1 triangles
-      shared: [('A', 'B', 'P2')]
-    Flat-rich flats (8): [('A', 'B', 'O'), ('A', 'B', 'P1'), ('A', 'B', 'P2'), ('A', 'B', 'P3'), ('A', 'B', 'P4'), ('A', 'B', 'P5'), ('O', 'P1', 'P3'), ('O', 'P1', 'P4')]
-    Overlap with baseline: 4 triangles
-      shared: [('A', 'B', 'O'), ('A', 'B', 'P2'), ('A', 'B', 'P3'), ('O', 'P1', 'P3')]
-
-==============================================================================
-DONE — copy the full console output for analysis
+DONE -- copy the full console output for analysis
 ==============================================================================
 

@@ -1,97 +1,84 @@
-# 052-koodi-konsolituloste-analyysi+053-koodi — Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit
+# 052-koodi-konsolituloste-analyysi+053-koodi — Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi
 
 Attachments: 052-koodi-konsolituloste.md
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_052_lagrangian_hessian_and_20d.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_053_20d_minimum_verification.ipynb
 
 ## Prompt
 [052-koodi-konsolituloste.md]
 Liitteenä konsolituloste.
 
 ## Content
-# Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂
+# Konsolitulosteen analyysi — λH_V korjasi diagnoosin, ja 20D vapautti geometrian
 
-Tulos on merkittävä: **löysimme piilotetun symmetrian**, joka ei ollut lähtökonfiguraatiossa. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
+Neljä keskeistä löydöstä, joista jokainen muuttaa kuvaa.
 
-## 1. Multi-start paljastaa selkeän maiseman
+## 1. 15D-diagnoosi kääntyi
 
-Nyt näemme selvästi **neljä eri lokaalia minimiä**:
+Kun lisäsin oikean Lagrangen Hessian `H_L = H_S − λH_V`, tulos muuttui:
 
-| S | flat | starttien määrä | Huomio |
-|---|---|---|---|
-| 676.78 | 2 | 2/15 | **globaali** |
-| 713.64 | 4 | **8/15** | **dominoiva lokaali** |
-| 761.12 | 8 | 3/15 | **flat-rikas** |
-| 841.17 | 4 | 1/15 | marginaali |
-
-Huomaa: **4-flat-lokaali (S=713) on kaikkein laajin altaan** — 8/15 starteista päätyy sinne. Globaali minimi on "kapeampi" (vain 2/15). Tämä on tärkeä havainto: 4-flat-minimi saattaa olla **termodynaamisesti dominoiva**, vaikka se ei ole absoluuttinen minimi.
-
-## 2. **Piilotettu symmetria: Z₂ permutaatio (2 5)(3 4)**
-
-Molemmat minimit kunnioittavat permutaatiota `perm = (1, 5, 4, 3, 2)`, joka on involution:
-
-- **P1 pysyy paikallaan**
-- **P2 ↔ P5** (a_2 ≈ a_5, b_2 ≈ b_5)
-- **P3 ↔ P4** (a_3 ≈ a_4, b_3 ≈ b_4)
-
-Tarkistetaan globaalin minimin arvot:
-
-| | a | b |
+| Piste | 15D-analyysi 053 | **15D-analyysi 054** |
 |---|---|---|
-| P2 | 12.78668 | 12.78670 |
-| P5 | 12.78678 | 12.78681 |
-| **ero** | **1e-4** | **1e-4** |
+| GLOBAL_MIN | index 4 (satula) | **index 0 (aito min!)** |
+| FLAT_RICH | index 6 (satula) | **index 1 (satula)** |
 
-| | a | b |
+Aiempi "molemmat satuloita" -tulos oli **artefakti**, koska H_V-termi puuttui. Oikea diagnoosi:
+
+- **GLOBAL_MIN (S = 676.78, flat = 2) on aito 15D-lokaaliminimi** (pienin eigenarvo +2.4e-2, 14 pos / 0 neg)
+- **FLAT_RICH (S = 761.12, flat = 8) on index-1 satula** — yksi negatiivinen suunta (−3.7e-2), joka vie kohti matalampaa S:ää
+
+KKT-residuaalit olivat 1.4e-3 ja 2.8e-3 — vahvistavat, että pisteet ovat todella kriittisiä.
+
+## 2. 20D vapauttaa geometrian — ja S putoaa 51%
+
+Tämä on suurin löydös. 15D-kriittiset pisteet **eivät ole** 20D-kriittisiä (KKT 100 ja 55), ja 20D-Hessian näyttää niille index 4 ja 3 (korkeamman kertaluvun satuloita).
+
+Mutta 20D multi-start löysi **täysin uuden minimin**:
+
+- **S = 332.86** (vs. 676.78 15D:ssä) → **−51 %**
+- **flat = 8** (säilyy!)
+- **min4V = 2.257e-1** (vs. baseline 3.608e-2) → **6× suurempi** = paljon säännöllisempi geometria
+- 19 pos / 0 neg tangentti-Hessian → **aito lokaaliminimi 20D:ssä**
+- KKT = 8.4e-3 → vahvistettu kriittinen piste
+
+**Syy:** 15D-parametrisaatio `P_j = (a_j, b_j, cos φ_j, sin φ_j)` pakottaa jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: `x₃² + x₄² = 1`. Tämä oli valinta vaiheessa 029–032, ei fysikaalinen rajoite. 20D sallii `|(x₃,x₄)| ≠ 1`, ja optimoija käytti tämän hyväkseen — kärjet liikkuivat eri "korkeuksille".
+
+## 3. Z₂-symmetria rikkoutuu (tai konvergenssi on kesken)
+
+| | 15D | 20D |
 |---|---|---|
-| P3 | 13.98102 | 13.98105 |
-| P4 | 13.98103 | 13.98105 |
-| **ero** | **1e-5** | **0** |
+| Z₂ edge-diff | 4.2e-5 (GLOBAL_MIN), 2.5e-6 (FLAT_RICH) | **2.0e-3** (best 20D) |
 
-**Erot ovat 4-5 suuruusluokkaa pienempiä kuin tyypillinen särmänpituus.** Symmetria on siis käytännössä eksakti.
+Symmetria on 20D:ssä **50× löysempi**. Kaksi selitystä:
+- (a) 20D-minimi todella rikkoo Z₂:n spontaanisti — mutta silloin pitäisi olla kaksi symmetristä kopiota (P₂↔P₅-permutoitu pari)
+- (b) **Konvergenssi on kesken** — trust-constr jäi `success=False`:aan (maxiter = 300)
 
-**Tämä on emergentti symmetria:** lähtökonfiguraatiossa a_j = j³ = (1,8,27,64,125) ei ole symmetrinen (a₂=8 ≠ a₅=125). Optimoija kuitenkin löysi konfiguraation, jossa tämä Z₂-symmetria on palautettu. Tämä kertoo, että **klassinen ratkaisu (stationaaripiste) kunnioittaa kompleksin automaattista symmetriaa**, vaikka lähtökohta ei.
+`(b)` on todennäköisempi: kaikki 20D-ajot sanoivat `success=False`. Tarvitaan tiukempi optimointi.
 
-## 3. Flat-rikas minimi on rakenteellisesti erityinen
+## 4. flat = 12 -löydös ja sen merkitys
 
-Flat-rikkaan minimin 8 flat-kolmiota:
+Start 9 antoi **S = 336.77, flat = 12**. Tämä on lähellä best (332.86) mutta **12 flat-kolmiota** (vs. best 8). Uusi faasi, jota ei nähty 15D:ssä lainkaan.
 
-```
-(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)  ← 6/6 AB-kolmiota!
-(O,P1,P3), (O,P1,P4)                                        ← 2 lisää
-```
+Jos tämä kestää tiukemman konvergenssin, se on aidosti uusi rakenne — ja saattaa liittyä johonkin säännönmukaisuuteen (esim. "kaikki AB-särmän kolmiot flat" tai vastaava).
 
-**Kaikki särmän AB sisältämät kolmiot ovat flat!** Tämä on vahva rakenteellinen ominaisuus: särmän AB "ympäristö" on paikallisesti tasainen. Tämä vastaa AB-Rich -vaihetta, jonka näimme aiemmin 2D-skannauksessa (`φ₁ ≥ 0.5`).
+## Fysikaalinen tulkinta
 
-Globaali minimi puolestaan säilyttää vain 2 flat-kolmiota: `(A,B,P2)` ja `(A,B,P5)` — jotka ovat **symmetriset pariensa** (perm vaihtaa P2↔P5)!
+15D-rajoite `|(x₃,x₄)| = 1` oli **piilottanut** aidon 4D-geometrian. 20D antaa jokaiselle P_j:lle oman "korkeuden" (x₃,x₄)-tasossa. Tämä selittää:
 
-## 4. Mitä tämä tarkoittaa
+- **S putoaa 51 %**: dihedral-kulmat pienenevät, kun kärjet voivat optimoida korkeutensa
+- **min4V paranee 6×**: 4-tilavuudet jakautuvat tasaisemmin → säännöllisempi kompleksi
+- **flat = 8 säilyy**: flatness on rakenteellinen ominaisuus, ei riipu (x₃,x₄)-korkeudesta
 
-- **Z₂-symmetria on aidosti olemassa** ja se on emergentti klassisella tasolla
-- **Flat-rikas minimi on erityinen** — se säilyttää 6/6 AB-kolmioista flat
-- **S⁴ ei ole Ricci-flat** — kuten teoriakin ennustaa
-- **Eri minimien välillä on selkeä hierarkia**, joka ei ole pelkästään "S pienin = paras"
-
-## Mikä on seuraava askel
-
-Ennen kuin katsomme eteenpäin (esim. 25D edge-length formalism tai Regge-yhtälöt suoraan), tarvitsemme kaksi asiaa:
-
-1. **Hessian-analyysi** — ovatko löydetyt pisteet *aitoja* lokaaleja minimejä (kaikki eigenarvot positiivisia) vai satuloita?
-2. **Täydellinen automaattinen symmetriaryhmä** — onko (2 5)(3 4) ainoa symmetria, vai onko kompleksilla suurempi symmetriaryhmä (jota optimoija ei ole realisoinut)?
-
-Kirjoitetaan koodi näihin.
-
-# Colab-koodi: (H) Hessian-analyysi + täydellinen symmetriaryhmä
+# Colab-koodi: (J) 20D-minimin verifiointi ja karakterisointi
 
 ```python
 # =============================================================
-# (H) HESSIAN ANALYSIS + FULL AUTOMORPHISM GROUP
+# (J) 20D MINIMUM VERIFICATION + CHARACTERIZATION
 # =============================================================
 import numpy as np
-from itertools import combinations, permutations
+from itertools import combinations
 from scipy.optimize import minimize
 
-# ---------- setup ----------
 a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
@@ -105,13 +92,6 @@ simplices = [
     ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
-
-def make_vertices(a, b, phi):
-    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
-         'B': np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
     e1 = v1 - v0; n1 = np.linalg.norm(e1)
@@ -157,232 +137,268 @@ def simplex_4volume(V, sigma):
 def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
-def S_regge_only(phi, a, b):
-    V = make_vertices(a, b, phi); S = 0.0; fc = 0
+def vertices_20d(p):
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
+    for i in range(5):
+        V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
+    return V
+
+def S_20d(p):
+    try:
+        V = vertices_20d(p); S = 0.0
+        for tri in triangles:
+            d = delta_for_triangle(V, tri)
+            if d is None: continue
+            S += d * triangle_area(V, tri)
+        return S if np.isfinite(S) else 1e10
+    except: return 1e10
+
+def V_20d(p):
+    try: return simplex_4volumes(vertices_20d(p)).sum()
+    except: return 0.0
+
+def S_and_flat_20d(p):
+    V = vertices_20d(p); S = 0.0; fc = 0; flats = []
     for tri in triangles:
         d = delta_for_triangle(V, tri)
         if d is None: continue
         S += d * triangle_area(V, tri)
-        if abs(d) < 1e-6: fc += 1
-    return S, fc
+        if abs(d) < 1e-6: fc += 1; flats.append(tri)
+    return S, fc, flats
 
-def V_4_only(phi, a, b):
-    return simplex_4volumes(make_vertices(a, b, phi)).sum()
+# =============================================================
+print("="*78)
+print("(J) 20D MINIMUM VERIFICATION + CHARACTERIZATION")
+print("="*78)
 
-phi_bounds = [(-2*np.pi, 4*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds = phi_bounds + a_bounds + b_bounds
+# ---------- [1] Tight re-optimization ----------
+# 15D-derived starts
+p20_global = np.array([
+    14.30600, 14.30602, np.cos(1.36726), np.sin(1.36726),
+    12.78668, 12.78670, np.cos(9.64412), np.sin(9.64412),
+    13.98102, 13.98105, np.cos(5.33222), np.sin(5.33222),
+    13.98103, 13.98105, np.cos(3.68549), np.sin(3.68549),
+    12.78678, 12.78681, np.cos(5.65677), np.sin(5.65677),
+])
+p20_flatrich = np.array([
+    17.98184, 17.98180, np.cos(7.36020), np.sin(7.36020),
+    2.28006, 2.28005, np.cos(2.24386), np.sin(2.24386),
+    17.32602, 17.32598, np.cos(3.41151), np.sin(3.41151),
+    17.32602, 17.32598, np.cos(11.30888), np.sin(11.30888),
+    2.28007, 2.28006, np.cos(6.19334), np.sin(6.19334),
+])
 
-def S_wrap(x):
-    try:
-        S, _ = S_regge_only(x[:5], x[5:10], x[10:15])
-        return S if np.isfinite(S) else 1e10
-    except: return 1e10
+V4_target = V_20d(np.array([
+    a_base[0], b_base[0], 1.0, 0.0,
+    a_base[1], b_base[1], 0.0, 1.0,
+    a_base[2], b_base[2], -1.0, 0.0,
+    a_base[3], b_base[3], -0.5, -0.8660254,
+    a_base[4], b_base[4], 0.5, -0.8660254,
+]))
+print(f"\n[1] Tight re-optimization (V_target = {V4_target:.6f})")
 
-def V_constraint(V_target):
+def V_constraint(Vt):
     def f(x):
-        try: return V_4_only(x[:5], x[5:10], x[10:15]) - V_target
+        try: return V_20d(x) - Vt
         except: return 1e5
     return f
 
-# ---------- reference ----------
-V4_base = V_4_only(phi_base, a_base, b_base)
+bounds_20d = []
+for i in range(5):
+    bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
+cons = {'type': 'eq', 'fun': V_constraint(V4_target)}
 
-print("="*78)
-print("(H) HESSIAN + FULL AUTOMORPHISM GROUP")
-print("="*78)
-
-# =============================================================
-# [1] Refine known minima from 052
-# =============================================================
-initial_minima = {
-    'GLOBAL_MIN': {
-        'phi': np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
-        'a':   np.array([14.30600, 12.78668, 13.98102, 13.98103, 12.78678]),
-        'b':   np.array([14.30602, 12.78670, 13.98105, 13.98105, 12.78681]),
-    },
-    'FLAT_RICH': {
-        'phi': np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
-        'a':   np.array([17.98184, 2.28006, 17.32602, 17.32602, 2.28007]),
-        'b':   np.array([17.98180, 2.28005, 17.32598, 17.32598, 2.28006]),
-    },
-}
-
-print("\n[1] Refine known minima")
-cons = {'type': 'eq', 'fun': V_constraint(V4_base)}
 refined = {}
-for name, vals in initial_minima.items():
-    x0 = np.concatenate([vals['phi'], vals['a'], vals['b']])
-    res = minimize(S_wrap, x0, method='SLSQP', bounds=bounds,
-                   constraints=cons,
-                   options={'maxiter': 400, 'ftol': 1e-10})
-    phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
-    Sr, fc = S_regge_only(phi, a, b)
-    refined[name] = {'phi': phi.copy(), 'a': a.copy(), 'b': b.copy(),
-                     'S': Sr, 'flat': fc}
-    print(f"  {name}: S={Sr:.6f}, flat={fc}, success={res.success}")
+for label, x0 in [('from_15D_global', p20_global),
+                  ('from_15D_flatrich', p20_flatrich)]:
+    try:
+        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
+                       constraints=cons,
+                       options={'maxiter': 3000, 'gtol': 1e-10,
+                                'xtol': 1e-10, 'verbose': 0})
+        Sr, fc, flats = S_and_flat_20d(res.x)
+        V4s = simplex_4volumes(vertices_20d(res.x))
+        refined[label] = {'x': res.x.copy(), 'S': Sr, 'flat': fc,
+                          'flats': flats, 'V4s': V4s, 'success': res.success}
+        print(f"  {label}: S={Sr:.6f}, flat={fc}, min4V={V4s.min():.3e}, "
+              f"success={res.success}")
+    except Exception as e:
+        print(f"  {label}: FAILED ({type(e).__name__}: {str(e)[:60]})")
 
-# =============================================================
-# [2] HESSIAN (15x15 unconstrained)
-# =============================================================
-def compute_hessian(p, eps=1e-6):
-    n = len(p)
-    H = np.zeros((n, n))
-    f0 = S_wrap(p)
-    for i in range(n):
-        for j in range(i, n):
-            if i == j:
-                pp = p.copy(); pp[i] += eps
-                pm = p.copy(); pm[i] -= eps
-                H[i, i] = (S_wrap(pp) - 2*f0 + S_wrap(pm)) / eps**2
-            else:
-                ppp = p.copy(); ppp[i] += eps; ppp[j] += eps
-                ppm = p.copy(); ppm[i] += eps; ppm[j] -= eps
-                pmp = p.copy(); pmp[i] -= eps; pmp[j] += eps
-                pmm = p.copy(); pmm[i] -= eps; pmm[j] -= eps
-                H[i, j] = (S_wrap(ppp) - S_wrap(ppm) - S_wrap(pmp) + S_wrap(pmm)) / (4*eps**2)
-                H[j, i] = H[i, j]
-    return H
+# ---------- [2] Multi-start tight (search for flat=12 etc.) ----------
+print(f"\n[2] Multi-start tight (10 starts, seed=5555, trust-constr)")
 
-print("\n[2] HESSIAN (15x15, unconstrained)")
-for name, cfg in refined.items():
-    p = np.concatenate([cfg['phi'], cfg['a'], cfg['b']])
-    H = compute_hessian(p)
-    eigs = np.sort(np.linalg.eigvalsh(H))
-    n_pos = sum(1 for e in eigs if e > 1e-3)
-    n_neg = sum(1 for e in eigs if e < -1e-3)
-    n_zero = 15 - n_pos - n_neg
-    print(f"\n  {name}:  S={cfg['S']:.4f}")
-    print(f"    Positive: {n_pos}   Negative: {n_neg}   Zero/near-zero: {n_zero}")
-    print(f"    Eigenvalues (sorted):")
-    for i, e in enumerate(eigs):
-        tag = '+' if e > 1e-3 else ('-' if e < -1e-3 else '~0')
-        print(f"      λ{i+1:2d} = {e:+12.4e}  [{tag}]")
+def baseline_20d_array():
+    return np.array([
+        a_base[0], b_base[0], 1.0, 0.0,
+        a_base[1], b_base[1], 0.0, 1.0,
+        a_base[2], b_base[2], -1.0, 0.0,
+        a_base[3], b_base[3], -0.5, -0.8660254,
+        a_base[4], b_base[4], 0.5, -0.8660254,
+    ])
 
-# =============================================================
-# [3] COMBINATORIAL AUTOMORPHISM GROUP
-# =============================================================
-def is_comb_sym(perm):
-    def remap(v):
-        if v in ['O','A','B']: return v
-        return f'P{perm[int(v[1:])-1]}'
-    simplex_set = {tuple(sorted(s)) for s in simplices}
-    for s in simplices:
-        if tuple(sorted(remap(v) for v in s)) not in simplex_set:
-            return False
-    return True
+rng = np.random.default_rng(5555)
+for k in range(10):
+    if k == 0: x0 = p20_global.copy()
+    elif k == 1: x0 = p20_flatrich.copy()
+    else:
+        x0 = baseline_20d_array().copy()
+        # perturb in "physical" scale: x1,x2 by ~50%, x3,x4 by ~0.5
+        d = rng.uniform(-1, 1, 20)
+        x0[0::4] += d[0::4] * 30   # x1
+        x0[1::4] += d[1::4] * 30   # x2
+        x0[2::4] += d[2::4] * 0.3  # x3
+        x0[3::4] += d[3::4] * 0.3  # x4
+        try:
+            Vc = V_20d(x0)
+            if Vc > 0: x0 *= (V4_target / Vc)**0.25
+        except: pass
+    try:
+        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
+                       constraints=cons,
+                       options={'maxiter': 2000, 'gtol': 1e-10,
+                                'xtol': 1e-10, 'verbose': 0})
+        Sr, fc, flats = S_and_flat_20d(res.x)
+        V4s = simplex_4volumes(vertices_20d(res.x))
+        key = f'ms_{k}'
+        refined[key] = {'x': res.x.copy(), 'S': Sr, 'flat': fc,
+                        'flats': flats, 'V4s': V4s, 'success': res.success}
+        print(f"  start {k:2d}: S={Sr:10.4f}, flat={fc:2d}, "
+              f"min4V={V4s.min():.3e}, success={res.success}")
+    except Exception as e:
+        print(f"  start {k:2d}: FAILED ({type(e).__name__})")
 
-print("\n[3] COMBINATORIAL AUTOMORPHISM GROUP")
-print("    (all permutations of {P1..P5} preserving the 14-simplex complex)")
+# ---------- [3] Characterize the best ----------
+all_runs = list(refined.values())
+best = min(all_runs, key=lambda r: r['S'])
+print(f"\n{'='*78}")
+print(f"[3] BEST 20D RESULT: S={best['S']:.6f}, flat={best['flat']}")
+print(f"{'='*78}")
 
-all_perms = list(permutations([1,2,3,4,5]))
-comb_syms = [perm for perm in all_perms
-             if perm != (1,2,3,4,5) and is_comb_sym(perm)]
-print(f"    Trivial: (1,2,3,4,5)")
-print(f"    Non-trivial: {len(comb_syms)}")
+x = best['x']
+V = vertices_20d(x)
 
-def cycle_notation(perm):
-    # perm is 1-indexed, perm[i] is image of i+1
-    mapping = {i+1: perm[i] for i in range(5)}
-    seen = set(); cycles = []
-    for i in range(1, 6):
-        if i in seen: continue
-        cyc = []; j = i
-        while j not in seen:
-            seen.add(j); cyc.append(j); j = mapping[j]
-        if len(cyc) > 1: cycles.append(tuple(cyc))
-    return cycles if cycles else None
+print(f"\n  Vertex coordinates and |(x3,x4)|, |(x1,x2)|:")
+print(f"  {'v':>3s} {'x1':>10s} {'x2':>10s} {'x3':>10s} {'x4':>10s} "
+      f"{'|(x3,x4)|':>10s} {'|(x1,x2)|':>10s}")
+for i in range(5):
+    x1, x2, x3, x4 = x[4*i:4*i+4]
+    print(f"  P{i+1:d} {x1:10.4f} {x2:10.4f} {x3:10.4f} {x4:10.4f} "
+          f"{np.hypot(x3,x4):10.4f} {np.hypot(x1,x2):10.4f}")
 
-for p in comb_syms:
-    cn = cycle_notation(p)
-    print(f"    {p}   cycles: {cn}")
+c_vals = [np.hypot(x[4*i+2], x[4*i+3]) for i in range(5)]
+print(f"\n  c_j = |(x3,x4)| for P_j: {[round(float(c),4) for c in c_vals]}")
+if all(abs(c - c_vals[0]) < 0.01 for c in c_vals):
+    print(f"  → All c_j equal ≈ {c_vals[0]:.4f}  (uniform scaling in (x3,x4))")
+else:
+    print(f"  → c_j varies per vertex (genuinely 4D-irregular geometry)")
 
-# =============================================================
-# [4] GEOMETRIC SYMMETRY AT EACH MINIMUM
-# =============================================================
-def edge_length_diff(perm, V):
-    edge_set = set()
-    for s in simplices:
-        for e in combinations(s, 2):
-            edge_set.add(tuple(sorted(e)))
-    def remap(v):
-        if v in ['O','A','B']: return v
-        return f'P{perm[int(v[1:])-1]}'
-    max_diff = 0.0
-    for e in edge_set:
-        ep = tuple(sorted([remap(e[0]), remap(e[1])]))
-        d1 = np.linalg.norm(V[e[0]] - V[e[1]])
-        d2 = np.linalg.norm(V[ep[0]] - V[ep[1]])
-        max_diff = max(max_diff, abs(d1 - d2))
-    return max_diff
+edge_set = set()
+for s in simplices:
+    for e in combinations(s, 2):
+        edge_set.add(tuple(sorted(e)))
+lengths = np.array([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
+print(f"\n  Edge lengths (25): min={lengths.min():.4f}, max={lengths.max():.4f}, "
+      f"mean={lengths.mean():.4f}, max/min={lengths.max()/lengths.min():.2f}")
 
-print("\n[4] GEOMETRIC SYMMETRY (edge lengths preserved)")
-print("    tolerance: max edge diff < 0.01")
+V4s = best['V4s']
+print(f"\n  4-volumes (14): min={V4s.min():.5f}, max={V4s.max():.5f}, "
+      f"mean={V4s.mean():.5f}, max/min={V4s.max()/V4s.min():.2f}")
+print(f"  sorted: {[round(float(v), 4) for v in np.sort(V4s)]}")
 
-for name, cfg in refined.items():
-    V = make_vertices(cfg['a'], cfg['b'], cfg['phi'])
-    edge_set = set()
-    for s in simplices:
-        for e in combinations(s, 2):
-            edge_set.add(tuple(sorted(e)))
-    mean_len = np.mean([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
-    print(f"\n  {name}:  (mean edge length = {mean_len:.4f})")
+print(f"\n  Flat triangles ({best['flat']}):")
+for ft in sorted(best['flats']):
+    print(f"    {ft}")
 
-    geo_hits = []
-    for p in comb_syms:
-        md = edge_length_diff(p, V)
-        rel = md / mean_len
-        if md < 0.01:
-            geo_hits.append((p, md, rel))
-            print(f"    {p}: max_diff={md:.4e} (rel={rel:.4e})  ✓ SYMMETRY")
-        elif md < 1.0:
-            print(f"    {p}: max_diff={md:.4e} (rel={rel:.4e})  ✗ near-symmetry")
-    print(f"    → {len(geo_hits)} genuine geometric symmetries")
+# Z2 symmetry
+perm = {1:1, 2:5, 3:4, 4:3, 5:2}
+def remap(v):
+    if v in ['O','A','B']: return v
+    return f'P{perm[int(v[1:])]}'
+max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
+                   np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
+               for e in edge_set)
+print(f"\n  Z2 symmetry: max edge diff = {max_diff:.4e} "
+      f"(rel to mean: {max_diff/lengths.mean():.4e})")
 
-# =============================================================
-# [5] CONSTRAINED HESSIAN (project onto tangent of ΣV_4 = V_base)
-# =============================================================
-print("\n[5] CONSTRAINED HESSIAN  (project onto tangent of ΣV_4 = V_base)")
-
-for name, cfg in refined.items():
-    p = np.concatenate([cfg['phi'], cfg['a'], cfg['b']])
-    # ∇V
-    eps = 1e-5
-    gV = np.zeros(15)
-    for i in range(15):
+# KKT + tangent Hessian
+def num_grad(f, p, eps=1e-5):
+    g = np.zeros(len(p))
+    for i in range(len(p)):
         pp = p.copy(); pp[i] += eps
         pm = p.copy(); pm[i] -= eps
-        gV[i] = (V_4_only(pp[:5], pp[5:10], pp[10:15])
-                 - V_4_only(pm[:5], pm[5:10], pm[10:15])) / (2*eps)
+        g[i] = (f(pp) - f(pm)) / (2*eps)
+    return g
 
-    gV_norm = gV / np.linalg.norm(gV)
-    P = np.eye(15) - np.outer(gV_norm, gV_norm)
+def num_hess(f, p, eps=1e-5):
+    n = len(p); H = np.zeros((n, n)); f0 = f(p)
+    for i in range(n):
+        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
+        H[i,i] = (f(pp) - 2*f0 + f(pm)) / eps**2
+    for i in range(n):
+        for j in range(i+1, n):
+            ppp = p.copy(); ppp[i]+=eps; ppp[j]+=eps
+            ppm = p.copy(); ppm[i]+=eps; ppm[j]-=eps
+            pmp = p.copy(); pmp[i]-=eps; pmp[j]+=eps
+            pmm = p.copy(); pmm[i]-=eps; pmm[j]-=eps
+            H[i,j] = (f(ppp) - f(ppm) - f(pmp) + f(pmm)) / (4*eps**2)
+            H[j,i] = H[i,j]
+    return H
 
-    H = compute_hessian(p)
-    H_proj = P @ H @ P
-    eigs = np.sort(np.linalg.eigvalsh(H_proj))
-    # Drop the trivial zero mode from projection (largest is the constraint direction)
-    nz_eigs = eigs[np.abs(eigs) > 1e-4]
-    n_pos = sum(1 for e in nz_eigs if e > 0)
-    n_neg = sum(1 for e in nz_eigs if e < 0)
+gS = num_grad(S_20d, x); gV = num_grad(V_20d, x)
+lam = np.dot(gS, gV) / np.dot(gV, gV)
+kkt = np.linalg.norm(gS - lam*gV)
+print(f"\n  KKT: ||∇S − λ∇V|| = {kkt:.4e}, λ = {lam:.4f}")
 
-    print(f"\n  {name}:")
-    print(f"    ||∇V|| = {np.linalg.norm(gV):.4e}")
-    print(f"    Tangent eigenvalues ({len(nz_eigs)}):")
-    print(f"    Positive: {n_pos}, Negative: {n_neg}")
-    for i, e in enumerate(nz_eigs):
-        tag = '+' if e > 0 else '-'
-        print(f"      μ{i+1:2d} = {e:+12.4e}  [{tag}]")
+H_S = num_hess(S_20d, x); H_V = num_hess(V_20d, x)
+H_L = H_S - lam * H_V
+gV_hat = gV / np.linalg.norm(gV)
+P = np.eye(20) - np.outer(gV_hat, gV_hat)
+H_proj = P @ H_L @ P
+eigs, evecs = np.linalg.eigh(H_proj)
+idx = np.argsort(eigs); eigs = eigs[idx]; evecs = evecs[:, idx]
 
-    if n_neg == 0:
-        print(f"    → TRUE LOCAL MINIMUM in constrained problem")
-    elif n_neg == 1:
-        print(f"    → SADDLE (index 1)")
-    elif n_neg <= 3:
-        print(f"    → SADDLE (index {n_neg})")
-    else:
-        print(f"    → HIGHER-ORDER SADDLE (index {n_neg})")
+print(f"\n  Tangent Hessian (20D, projected):")
+print(f"    pos={sum(1 for e in eigs if e > 1e-4)}, "
+      f"neg={sum(1 for e in eigs if e < -1e-4)}")
+print(f"    smallest 5: {[f'{e:+.3e}' for e in eigs[:5]]}")
+print(f"    largest 3:  {[f'{e:+.3e}' for e in eigs[-3:]]}")
+
+if eigs[0] > 1e-4:
+    print(f"    → TRUE LOCAL MINIMUM (index 0)")
+elif eigs[0] > -1e-3:
+    print(f"    → NEAR-ZERO mode (eig={eigs[0]:.3e}) — soft direction")
+else:
+    print(f"    → SADDLE (index ≥ 1)")
+
+# ---------- [4] Flat-rich results ----------
+print(f"\n{'='*78}")
+print("[4] FLAT-RICH 20D RESULTS (flat >= 10)")
+print(f"{'='*78}")
+flat_rich = [r for r in all_runs if r['flat'] >= 10]
+if flat_rich:
+    for i, fr in enumerate(sorted(flat_rich, key=lambda r: r['S'])):
+        print(f"\n  #{i+1}: S={fr['S']:.4f}, flat={fr['flat']}, "
+              f"min4V={fr['V4s'].min():.3e}, success={fr['success']}")
+        xf = fr['x']
+        cf = [round(float(np.hypot(xf[4*j+2], xf[4*j+3])), 4) for j in range(5)]
+        print(f"      c_j = {cf}")
+        for ft in sorted(fr['flats']):
+            print(f"      flat: {ft}")
+else:
+    print("  None found in this run.")
+
+# ---------- [5] Compare 15D vs 20D ----------
+print(f"\n{'='*78}")
+print("[5] 15D GLOBAL_MIN vs 20D BEST — what changed")
+print(f"{'='*78}")
+print(f"  15D GLOBAL_MIN: S=676.7799, flat=2, min4V=3.800e-2")
+print(f"  20D BEST:       S={best['S']:.4f}, flat={best['flat']}, "
+      f"min4V={best['V4s'].min():.3e}")
+print(f"  ΔS = {best['S']-676.7799:+.4f}  "
+      f"({100*(676.7799-best['S'])/676.7799:+.2f}%)")
+print(f"  min4V ratio (20D/15D) = {best['V4s'].min()/3.800e-2:.2f}×")
 
 print("\n" + "="*78)
 print("DONE -- copy the full console output for analysis")
@@ -391,17 +407,27 @@ print("="*78)
 
 ## Mitä tuloksista katsoa
 
-**Hessian [2]:** Unconstrained 15×15 -eigenarvot. Odotettavissa:
-- Useita negatiivisia (koska piste ei ole stationaarinen vapaassa avaruudessa — vain rajoitetussa)
-- Muutama nolla (constraint-suunta ∇V)
-- Positiivisia (aidot min-suunnat)
+**Osio [1] ja [2]**: `success` pitäisi nyt olla `True` useimmilla ajoilla. Jos ei — trust-constr ei konvergoi, ja tarvitaan `maxiter=10000` tai eri menetelmä.
 
-**Combinatorial symmetries [3]:** Koko kompleksin symmetriaryhmä. Tähän mennessä olemme nähneet vain yhden: (2 5)(3 4) P1:n kiinnittävän involution. Jos löytyy useampia, kompleksilla on suurempi symmetriaryhmä kuin luulimme.
+**Osio [3] — `c_j = |(x3,x4)|` jokaiselle P_j:lle**:
+- Jos kaikki `c_j` samat → 20D vapaus on vain skaalannut geometriaa (uniform scale in x₃,x₄) — yksinkertainen tulos
+- Jos `c_j` vaihtelee → aito 4D-geometria (kärjet eri "korkeuksilla") — tämä on fysikaalisesti kiinnostavampi
+- Jos jokin `c_j = 0` → P_j on (x₁,x₂)-tasossa — mahdollista degeneraatiota
 
-**Geometric symmetry [4]:** Realisoituvatko löydetyt symmetriat kussakin minimissä? (2 5)(3 4) pitäisi näkyä molemmissa. Muut symmetriat saattavat realisoitua tai olla realisoitumatta.
+**Osio [3] — Z₂ symmetria**: jos nyt 2e-3 → < 1e-5, niin symmetria oli konvergenssin puutetta. Jos pysyy 2e-3, symmetria on aidosti rikkoutunut.
 
-**Constrained Hessian [5]:** Tämä on **ratkaiseva testi**. Jos kaikki 14 tangentin eigenarvoa ovat positiivisia → kyseessä on **aito lokaali minimi** rajoitetussa ongelmassa. Jos jokin on negatiivinen → kyseessä on **satula** ja minimi on muualla.
+**Osio [3] — pienin eigenarvo**: jos +1e-6 tai suurempi → puhdas min. Jos ~0 tai negatiivinen → soft mode / satula.
 
-Erityisesti: jos flat-rikas (S=761) osoittautuu satulaksi, se ei ole "aito" faasi — vain välivaihe globaaliin minimiin. Jos se on aito minimi, se on itsenäinen faasi, jolla on oma termodynaaminen merkitys.
+**Osio [4] — flat=12**: toistuuko? Jos kyllä, se on toinen faasi. Jos ei, se oli 054:n konvergenssikesken jäänne.
 
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalism, tai Hessian-pohjainen hajoaminen).
+**Osio [5]**: numeerinen yhteenveto — kuinka paljon 20D paransi.
+
+## Mitä tämän jälkeen
+
+Jos 20D-minimi on aito (index 0) ja `c_j` vaihtelee per vertex, olemme löytäneet **aidon 4D-geometrian**, joka on S⁴-topologialla ja minivoi Regge-toiminnon. Seuraavat askeleet olisivat:
+
+- **Regge-yhtälöt differentiaalisesti**: laske `∂S/∂ℓ_e = 0` 25 särmälle ja tarkista, toteutuvatko ne (analyyttinen, ei optimointi)
+- **Fysikaalinen tulkinta**: mitä 20D-minimin geometria edustaa? Onko se lähellä jotain tunnettua (esim. hyperkuutio, säännöllinen 4-simplikaatio)?
+- **25D edge-length formalism**: jos haluat vapauttaa vielä enemmän (25 särmän pituudet parametreina), mutta 20D on jo luonnollinen parametrisaatio tälle kompleksille
+
+Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.

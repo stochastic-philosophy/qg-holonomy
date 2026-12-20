@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>044-koodi-konsolituloste — Konsolituloste (A+B): 4 uutta flatia ja 19 flat-kolmion φ₁-skannaus</title>
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="shortcut icon" href="../favicon.ico">
+  <link rel="stylesheet" href="../assets/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+  <nav class="topbar">
+    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
+    <div><a href="../index.html">Etusivu</a> &middot; <a href="044-koodi-konsolituloste-analyysi.html">&larr; Edellinen</a> &middot; <a href="044-koodi.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
+  </nav>
+  <main><h1><span class="entry-id">044-koodi-konsolituloste</span> Konsolituloste (A+B): 4 uutta flatia ja 19 flat-kolmion φ₁-skannaus <span class="badge">console</span></h1>
+<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>qg_044_two_perturbations_and_phi1_scan.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb" target="_blank">GitHub</a></span></div>
+<div class="terminal">Triangles reconstructed: 40 (expected 40)
+
+========================================================================
+BASELINE  (default parameters)
+========================================================================
+Flat triangles found: 8 (expected 8)
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)  δ = 0.000e+00
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)  δ = 0.000e+00
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)  δ = 0.000e+00
+  (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)  δ = -8.882e-16
+  (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)  δ = -8.882e-16
+  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)  δ = 0.000e+00
+  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)  δ = 2.665e-15
+  (&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)  δ = 1.865e-14
+Match CURRENT_STATE 8-list: True
+
+========================================================================
+(A)  PERTURBATIONS
+========================================================================
+
+--- phi1 - 0.5 ---
+  total flats: 10   new: 4   lost: 2
+  NEW flats:
+    + (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 8.881784e-16
+    + (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 8.881784e-16
+    + (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   δ = 0.000000e+00
+    + (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   δ = -3.552714e-15
+  LOST flats:
+    - (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -1.253909e-01
+    - (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02
+  suspicious triangles:
+    (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -1.253909e-01   flat? False
+    (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02   flat? False
+
+--- phi3 + 0.5 ---
+  total flats: 10   new: 4   lost: 2
+  NEW flats:
+    + (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 1.776357e-15
+    + (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 1.776357e-15
+    + (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   δ = 0.000000e+00
+    + (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   δ = 3.552714e-15
+  LOST flats:
+    - (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -3.315370e-01
+    - (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02
+  suspicious triangles:
+    (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -3.315370e-01   flat? False
+    (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02   flat? False
+
+========================================================================
+(B)  SCAN phi_1 in [-1, +1]   (N=401)
+========================================================================
+NaNs (degenerate configs): 0
+
+--- per-triangle classification ---
+triangle                         min|δ|    @phi1*  flat_pts  status
+-----------------------------------------------------------------------------------------------
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)              0.000e+00   +0.7000        99  INTERVALS: [+0.5050,+1.0000]
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)              0.000e+00   -0.9850       401  ALWAYS_FLAT
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)              0.000e+00   -0.3950       288  INTERVALS: [-0.4400,+1.0000]
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)              0.000e+00   +0.6650        99  INTERVALS: [+0.5050,+1.0000]
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)              0.000e+00   +0.5200        99  INTERVALS: [+0.5050,+1.0000]
+(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
+(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)             0.000e+00   -0.4450       290  INTERVALS: [-0.4500,+1.0000]
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             0.000e+00   -1.0000       211  INTERVALS: [-1.0000,-0.4500], [+0.5000,+1.0000]
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)             0.000e+00   -0.8150       301  INTERVALS: [-1.0000,+0.5000]
+(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             3.553e-15   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)             1.865e-14   -1.0000       301  INTERVALS: [-1.0000,+0.5000]
+(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            0.000e+00   -0.4450         2  INTERVALS: [-0.4500,-0.4400]
+(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            5.329e-15   +0.5050         1  INTERVALS: [+0.5000,+0.5050]
+
+--- refined local minima (|δ|_grid &lt; 1e-2) ---
+triangle                          phi1*   |δ(phi1*)|
+-------------------------------------------------------
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               -0.995406   0.0000e+00
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)              +0.697639   4.4409e-15
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)              -0.979234   0.0000e+00
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)              -0.397358   0.0000e+00
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)              +0.669307   0.0000e+00
+(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)              +0.522444   1.7764e-15
+(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              -0.992715   0.0000e+00
+(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              -0.992379   0.0000e+00
+(&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             +0.044470   5.7892e-10
+(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              -0.992715   0.0000e+00
+(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              -0.992379   0.0000e+00
+(&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             +0.044470   5.7892e-10
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)             -0.435000   0.0000e+00
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             -0.996008   0.0000e+00
+(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)             -0.812223   1.7764e-15
+(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             -0.990000   3.5527e-15
+(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)             -0.990000   1.8652e-14
+(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            -0.445035   0.0000e+00
+(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            +0.504388   1.7764e-15
+
+--- explicit tracking of (A,B,P3) and (O,P1,P3) ---
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4400,+1.0000]
+    around -0.4400: δ = -1.719e-02 → +7.017e-14
+    around +1.0000: δ = +0.000e+00 → +0.000e+00
+  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000]
+    around -0.4500: δ = +4.454e-02 → +0.000e+00
+    around +1.0000: δ = +0.000e+00 → +0.000e+00
+
+--- triangles that become flat somewhere in [-1,+1] but are NOT in baseline 8 ---
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.7000
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.6650
+  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.5200
+  (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   flat_pts=211/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=3.553e-15 @ phi1=-1.0000
+  (&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   flat_pts=2/401   min|δ|=0.000e+00 @ phi1=-0.4450
+  (&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)   flat_pts=1/401   min|δ|=5.329e-15 @ phi1=+0.5050
+
+[DONE] copy the console output into the chat for analysis.
+</div></main>
+  <script>hljs.highlightAll();</script>
+</body>
+</html>

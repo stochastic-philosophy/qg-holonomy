@@ -1,83 +1,43 @@
-# 049-koodi-konsolituloste — Konsolituloste (D): Numeerinen gradientti, 5D φ- ja 15D-optimointi
+# 049-koodi-konsolituloste — Konsolituloste (F): Kiinteän V₄:n minimointi ja 10× multi-start
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_049_volume_constrained_minimization.ipynb
 
 ## Content
 ==============================================================================
-(D) REGGE EQUATIONS / STATIONARITY
+(F) FIXED-VOLUME MINIMIZATION  (canonical Regge)
 ==============================================================================
 
-[1] Baseline S_Regge = 3214.826798
-    flat triangles: 8/40
+Baseline: S_Regge = 3214.826798, V_4 = 1.744054e+01, flat = 8/40
 
-    Top 10 contributions:
-    triangle                          delta         area        contrib
-    ('A', 'P1', 'P5')               +5.2226     107.5334      +561.6081
-    ('B', 'P1', 'P5')               +5.2226     107.5334      +561.6081
-    ('A', 'P4', 'P5')               +5.3607      82.1215      +440.2259
-    ('B', 'P4', 'P5')               +5.3607      82.1215      +440.2259
-    ('A', 'P3', 'P4')               +5.4747      43.2254      +236.6482
-    ('B', 'P3', 'P4')               +5.4747      43.2254      +236.6482
-    ('P1', 'P4', 'P5')              +1.7040     115.4586      +196.7439
-    ('A', 'B', 'P5')                +1.0170     124.5020      +126.6221
-    ('P1', 'P3', 'P4')              +1.4102      63.5512       +89.6230
-    ('A', 'P2', 'P3')               +4.0330      21.6795       +87.4324
-
-[2] Numerical gradient ∂S/∂p in 15-parameter space
-    (phi1..phi5, a1..a5, b1..b5)
-
-       param           dS/dp
-        phi1        -29.6847
-        phi2         -7.3215
-        phi3       -146.9268
-        phi4       -334.8655
-        phi5       +518.7985
-          a1         -3.5495
-          a2         +2.2680
-          a3         +2.8893
-          a4         +4.0220
-          a5        +10.0776
-          b1         -3.5495
-          b2         +2.2680
-          b3         +2.8893
-          b4         +4.0220
-          b5        +10.0776
-
-    ||grad_phi S||     = 635.4597
-    ||grad_(a,b) S||   = 16.9603
-    ||grad S||_total   = 635.6860
-
-[3] 5D optimization in phi-space (a, b fixed)
-    S_initial = 3214.826798
-    S_min     = 2144.237607
-    dS        = +1070.589191   (+33.30%)
-    success   = True
-    nfev      = 2376
-    phi_opt   = [4.4586 4.4653 4.4587 4.459  4.4595]
-    flat count at optimum: 6/40  (baseline 8)
-    ||phi_opt - phi_base|| = 5.5379
-
-[4] 15D full optimization  (phi, a, b all free)
-    S_min   = 1298.272044
-    dS      = +1916.554754   (+59.62%)
-    success = True
-    nfev    = 19057
-    phi_opt = [7.7174 7.7239 7.747  7.8382 7.8382]
-    a_opt   = [ 2.5338  9.0734 23.5373 77.3861 77.386 ]
-    b_opt   = [ 2.4542  8.7807 22.7733 74.8671 74.867 ]
-    flat count at optimum: 12/40
-
-    ||a_opt||/||a_base|| = 0.7843
-    ||b_opt||/||b_base|| = 0.7588
+ V0/V_base     V_target        S_min  flat       min4V    minDist        Λ_eff  #bt
+--------------------------------------------------------------------------------------------------
+      0.25   4.3601e+00     176.2075     2   3.785e-02  1.000e+00          nan    0
+      0.50   8.7203e+00     341.7881     2   3.792e-02  1.000e+00          nan    0
+      1.00   1.7441e+01     676.7799     2   3.800e-02  1.000e+00      19.1344    0
+      2.00   3.4881e+01    1348.6561     2   3.804e-02  1.000e+00      19.2438    0
+      4.00   6.9762e+01    2693.3367     2   3.807e-02  1.000e+00      19.2708    0
+      8.00   1.3952e+02    5383.1913     2   3.807e-02  1.000e+00      19.2776    0
+     16.00   2.7905e+02   10763.7009     2   3.804e-02  1.000e+00      19.2807    0
+     32.00   5.5810e+02   21624.9661     2   3.875e-02  1.000e+00      19.4014    0
 
 ==============================================================================
-SUMMARY
+MULTI-START at V_target = V_base  (10 random initializations)
 ==============================================================================
-  S_baseline            = 3214.826798   (flat=8/40)
-  S_min (5D phi-opt)    = 2144.237607   (flat=6/40)
-  S_min (15D full-opt)  = 1298.272044   (flat=12/40)
-  ||grad_phi S||        = 635.4597
-  ||grad_(a,b) S||      = 16.9603
-  baseline stationary?  NO (|grad| = 635.686)
+  start  0: S=  939.7223, V=1.744e+01, flat= 9, min4V=2.831e-10, n_bound= 0, success=True
+  start  1: S=  676.7799, V=1.744e+01, flat= 2, min4V=3.800e-02, n_bound= 0, success=True
+  start  2: S=  718.4844, V=1.744e+01, flat= 4, min4V=3.335e-02, n_bound= 0, success=True
+  start  3: S=  676.7799, V=1.744e+01, flat= 2, min4V=3.800e-02, n_bound= 0, success=True
+  start  4: S=  713.6445, V=1.744e+01, flat= 4, min4V=3.767e-02, n_bound= 0, success=True
+  start  5: S=  676.7799, V=1.744e+01, flat= 2, min4V=3.800e-02, n_bound= 0, success=True
+  start  6: S= 1252.9158, V=1.744e+01, flat= 6, min4V=4.377e-16, n_bound= 2, success=True
+  start  7: S=  676.7799, V=1.744e+01, flat= 2, min4V=3.800e-02, n_bound= 0, success=True
+  start  8: S=  845.9929, V=1.744e+01, flat= 8, min4V=5.616e-04, n_bound= 0, success=True
+  start  9: S=  676.7799, V=1.744e+01, flat= 2, min4V=3.800e-02, n_bound= 0, success=True
+
+Best: S=676.7799, flat=2/40, n_bound=0
+  phi_opt = [ 1.8901 -2.3994 12.1383 10.4915 -0.1036]
+
+==============================================================================
+DONE -- copy the console output for analysis
 ==============================================================================
 

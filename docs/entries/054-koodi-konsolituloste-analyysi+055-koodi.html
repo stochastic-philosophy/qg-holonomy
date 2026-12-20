@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>054-koodi-konsolituloste-analyysi+055-koodi — Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi</title>
+  <title>054-koodi-konsolituloste-analyysi+055-koodi — Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ)</title>
   <link rel="icon" type="image/png" href="../assets/favicon.png">
   <link rel="shortcut icon" href="../favicon.ico">
   <link rel="stylesheet" href="../assets/style.css">
@@ -17,106 +17,89 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="053-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="054-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">054-koodi-konsolituloste-analyysi+055-koodi</span> Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi <span class="badge">theory,code</span></h1>
-<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb" target="_blank">GitHub</a></span></div>
+  <main><h1><span class="entry-id">054-koodi-konsolituloste-analyysi+055-koodi</span> Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) <span class="badge">theory,code</span></h1>
+<div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>qg_054_v4_scaling_test.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_054_v4_scaling_test.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_054_v4_scaling_test.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>qg_055_scale_invariant_21d_parametrization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb" target="_blank">GitHub</a></span></div>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="054-koodi-konsolituloste.html">📎 054-koodi-konsolituloste.md</a>
 Liitteenä konsolituloste.</p></div>
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
-<li><a href="#1-15d-diagnoosi-kaantyi">1. 15D-diagnoosi kääntyi</a></li>
-<li><a href="#2-20d-vapauttaa-geometrian-ja-s-putoaa-51">2. 20D vapauttaa geometrian — ja S putoaa 51%</a></li>
-<li><a href="#3-z2-symmetria-rikkoutuu-tai-konvergenssi-on-kesken">3. Z₂-symmetria rikkoutuu (tai konvergenssi on kesken)</a></li>
-<li><a href="#4-flat-12-loydos-ja-sen-merkitys">4. flat = 12 -löydös ja sen merkitys</a></li>
-<li><a href="#fysikaalinen-tulkinta">Fysikaalinen tulkinta</a></li>
+<li><a href="#1-loydokset">1. Löydökset</a></li>
+<li><a href="#2-miksi-05-ankkurointi">2. Miksi α ≠ 0.5 — ankkurointi</a></li>
+<li><a href="#3-testi-anna-an-ja-bn-skaalata-mukana">3. Testi: anna A:n ja B:n skaalata mukana</a></li>
 <li><a href="#mita-tuloksista-katsoa">Mitä tuloksista katsoa</a></li>
 <li><a href="#mita-taman-jalkeen">Mitä tämän jälkeen</a></li>
 </ul>
 </div>
 </nav>
-<div class="content-card"><h1 id="konsolitulosteen-analyysi-h_v-korjasi-diagnoosin-ja-20d-vapautti-geometrian">Konsolitulosteen analyysi — λH_V korjasi diagnoosin, ja 20D vapautti geometrian</h1>
-<p>Neljä keskeistä löydöstä, joista jokainen muuttaa kuvaa.</p>
-<h2 id="1-15d-diagnoosi-kaantyi">1. 15D-diagnoosi kääntyi</h2>
-<p>Kun lisäsin oikean Lagrangen Hessian <code>H_L = H_S − λH_V</code>, tulos muuttui:</p>
-<table>
-<thead>
-<tr>
-<th>Piste</th>
-<th>15D-analyysi 053</th>
-<th><strong>15D-analyysi 054</strong></th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>GLOBAL_MIN</td>
-<td>index 4 (satula)</td>
-<td><strong>index 0 (aito min!)</strong></td>
-</tr>
-<tr>
-<td>FLAT_RICH</td>
-<td>index 6 (satula)</td>
-<td><strong>index 1 (satula)</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Aiempi "molemmat satuloita" -tulos oli <strong>artefakti</strong>, koska H_V-termi puuttui. Oikea diagnoosi:</p>
-<ul>
-<li><strong>GLOBAL_MIN (S = 676.78, flat = 2) on aito 15D-lokaaliminimi</strong> (pienin eigenarvo +2.4e-2, 14 pos / 0 neg)</li>
-<li><strong>FLAT_RICH (S = 761.12, flat = 8) on index-1 satula</strong> — yksi negatiivinen suunta (−3.7e-2), joka vie kohti matalampaa S:ää</li>
-</ul>
-<p>KKT-residuaalit olivat 1.4e-3 ja 2.8e-3 — vahvistavat, että pisteet ovat todella kriittisiä.</p>
-<h2 id="2-20d-vapauttaa-geometrian-ja-s-putoaa-51">2. 20D vapauttaa geometrian — ja S putoaa 51%</h2>
-<p>Tämä on suurin löydös. 15D-kriittiset pisteet <strong>eivät ole</strong> 20D-kriittisiä (KKT 100 ja 55), ja 20D-Hessian näyttää niille index 4 ja 3 (korkeamman kertaluvun satuloita).</p>
-<p>Mutta 20D multi-start löysi <strong>täysin uuden minimin</strong>:</p>
-<ul>
-<li><strong>S = 332.86</strong> (vs. 676.78 15D:ssä) → <strong>−51 %</strong></li>
-<li><strong>flat = 8</strong> (säilyy!)</li>
-<li><strong>min4V = 2.257e-1</strong> (vs. baseline 3.608e-2) → <strong>6× suurempi</strong> = paljon säännöllisempi geometria</li>
-<li>19 pos / 0 neg tangentti-Hessian → <strong>aito lokaaliminimi 20D:ssä</strong></li>
-<li>KKT = 8.4e-3 → vahvistettu kriittinen piste</li>
-</ul>
-<p><strong>Syy:</strong> 15D-parametrisaatio <code>P_j = (a_j, b_j, cos φ_j, sin φ_j)</code> pakottaa jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: <code>x₃² + x₄² = 1</code>. Tämä oli valinta vaiheessa 029–032, ei fysikaalinen rajoite. 20D sallii <code>|(x₃,x₄)| ≠ 1</code>, ja optimoija käytti tämän hyväkseen — kärjet liikkuivat eri "korkeuksille".</p>
-<h2 id="3-z2-symmetria-rikkoutuu-tai-konvergenssi-on-kesken">3. Z₂-symmetria rikkoutuu (tai konvergenssi on kesken)</h2>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-05-paljastaa-piilotetun-ankkuroinnin">Konsolitulosteen analyysi — α ≠ 0.5 paljastaa piilotetun ankkuroinnin</h1>
+<p>Tämä on metodologisesti tärkeä löydös. Käyn läpi miksi α ei ole 0.5 ja miten se korjataan.</p>
+<h2 id="1-loydokset">1. Löydökset</h2>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>15D</th>
-<th>20D</th>
+<th>Tulos</th>
+<th>Odotus (4D-skaalainvarianssi)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Z₂ edge-diff</td>
-<td>4.2e-5 (GLOBAL_MIN), 2.5e-6 (FLAT_RICH)</td>
-<td><strong>2.0e-3</strong> (best 20D)</td>
+<td>α (S ~ V^α)</td>
+<td><strong>0.6471</strong></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Λ_eff × √V₄</td>
+<td>vaihtelee (20.7 → 32.3, +56 %)</td>
+<td>vakio</td>
+</tr>
+<tr>
+<td>Flat=8 -rakenne</td>
+<td><strong>säilyy eksaktisti kaikilla V₄</strong></td>
+<td>–</td>
 </tr>
 </tbody>
 </table>
-<p>Symmetria on 20D:ssä <strong>50× löysempi</strong>. Kaksi selitystä:
-- (a) 20D-minimi todella rikkoo Z₂:n spontaanisti — mutta silloin pitäisi olla kaksi symmetristä kopiota (P₂↔P₅-permutoitu pari)
-- (b) <strong>Konvergenssi on kesken</strong> — trust-constr jäi <code>success=False</code>:aan (maxiter = 300)</p>
-<p><code>(b)</code> on todennäköisempi: kaikki 20D-ajot sanoivat <code>success=False</code>. Tarvitaan tiukempi optimointi.</p>
-<h2 id="4-flat-12-loydos-ja-sen-merkitys">4. flat = 12 -löydös ja sen merkitys</h2>
-<p>Start 9 antoi <strong>S = 336.77, flat = 12</strong>. Tämä on lähellä best (332.86) mutta <strong>12 flat-kolmiota</strong> (vs. best 8). Uusi faasi, jota ei nähty 15D:ssä lainkaan.</p>
-<p>Jos tämä kestää tiukemman konvergenssin, se on aidosti uusi rakenne — ja saattaa liittyä johonkin säännönmukaisuuteen (esim. "kaikki AB-särmän kolmiot flat" tai vastaava).</p>
-<h2 id="fysikaalinen-tulkinta">Fysikaalinen tulkinta</h2>
-<p>15D-rajoite <code>|(x₃,x₄)| = 1</code> oli <strong>piilottanut</strong> aidon 4D-geometrian. 20D antaa jokaiselle P_j:lle oman "korkeuden" (x₃,x₄)-tasossa. Tämä selittää:</p>
+<p>Kaksi eri ilmiötä:</p>
 <ul>
-<li><strong>S putoaa 51 %</strong>: dihedral-kulmat pienenevät, kun kärjet voivat optimoida korkeutensa</li>
-<li><strong>min4V paranee 6×</strong>: 4-tilavuudet jakautuvat tasaisemmin → säännöllisempi kompleksi</li>
-<li><strong>flat = 8 säilyy</strong>: flatness on rakenteellinen ominaisuus, ei riipu (x₃,x₄)-korkeudesta</li>
+<li><strong>Flat=8 on kova rakenne</strong> — se ei riipu V₄:stä lainkaan</li>
+<li><strong>Geometria ei ole itsesimilaari</strong> — muoto muuttuu V₄:n mukana</li>
 </ul>
-<h1 id="colab-koodi-j-20d-minimin-verifiointi-ja-karakterisointi">Colab-koodi: (J) 20D-minimin verifiointi ja karakterisointi</h1>
+<h2 id="2-miksi-05-ankkurointi">2. Miksi α ≠ 0.5 — ankkurointi</h2>
+<p>Tämä ei ole fysikaalinen tulos vaan <strong>parametrisaation artefakti</strong>. Katsotaan parametrisaatiota:</p>
+<pre><code>O = (0, 0, 0, 0)       ← kiinnitetty
+A = (1, 0, 0, 0)       ← kiinnitetty, |OA| = 1
+B = (0, 1, 0, 0)       ← kiinnitetty, |OB| = 1, A·B = 0
+P₁..P₅ = vapaa (20 DOF)
+</code></pre>
+<p><strong>Kriittinen havainto:</strong> jokainen 14:stä simplikaatiosta sisältää <strong>vähintään yhden</strong> kärjistä O, A, B. Koko kompleksi on "OAB-kirja" — kaikki 14 4-simplikaatiota rakentuvat kolmion (O,A,B) ympärille.</p>
+<p>Tämä tarkoittaa: <strong>kun V₄ skaalataan kertoimella 16, kolmio (O,A,B) ei skaalaa</strong> — sen pinta-ala on aina √2/2. Siksi:</p>
+<ul>
+<li><strong>Pienellä V₄:llä</strong> (0.25 × baseline): P_j:t on pakotettu hyvin lähelle OAB-tasoa → korkea efektiivinen kaarevuus (Λ_eff = 9.9)</li>
+<li><strong>Suurella V₄:llä</strong> (4 × baseline): P_j:t voivat levitä kauas → matalampi kaarevuus (Λ_eff = 3.87)</li>
+</ul>
+<p>Suhde Λ_eff(V₄) ~ V₄^(−0.34) ei ole dimensionaalinen laki — se on <strong>kahden kilpailevan skaalan sekoitus</strong>: kiinteä |OA| = 1 vs. V₄^(1/4).</p>
+<h2 id="3-testi-anna-an-ja-bn-skaalata-mukana">3. Testi: anna A:n ja B:n skaalata mukana</h2>
+<p>Korjaus on yksinkertainen: lisää parametri <strong>ℓ</strong>, joka skaaltaa sekä A:n että B:n:</p>
+<pre><code>O = (0, 0, 0, 0)
+A = (ℓ, 0, 0, 0)
+B = (0, ℓ, 0, 0)
+P_j = vapaa (20 DOF)
+</code></pre>
+<p>Nyt parametrejä on <strong>21</strong>. Kun V₄ skaalataan, ℓ voi skaalata mukana → geometria voi olla aidosti itsesimilaari.</p>
+<p><strong>Odotus:</strong> jos ankkurointi oli syy, uudessa 21D-parametrisaatiossa:
+- α → <strong>0.5</strong>
+- Λ_eff × √V₄ → <strong>vakio</strong>
+- Optimaalinen ℓ ~ V₄^(1/4) (skaalautuu oikein)
+- Flat=8 säilyy (koska se on rakenteellinen)</p>
+<h1 id="colab-koodi-l-skaalainvariantti-21d-formulaatio">Colab-koodi: (L) Skaalainvariantti 21D-formulaatio</h1>
 <pre><code class="language-python"># =============================================================
-# (J) 20D MINIMUM VERIFICATION + CHARACTERIZATION
+# (L) SCALE-INVARIANT 21D PARAMETERIZATION
+# A = (ell, 0, 0, 0), B = (0, ell, 0, 0), ell free
 # =============================================================
 import numpy as np
 from itertools import combinations
 from scipy.optimize import minimize
-
-a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
     ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
@@ -172,16 +155,19 @@ def simplex_4volume(V, sigma):
 def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
-def vertices_20d(p):
-    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
-         'B': np.array([0.,1.,0.,0.])}
+def vertices_21d(p):
+    &quot;&quot;&quot;p = [ell, x_P1(4), ..., x_P5(4)]&quot;&quot;&quot;
+    ell = p[0]
+    V = {'O': np.array([0.,0.,0.,0.]),
+         'A': np.array([ell,0.,0.,0.]),
+         'B': np.array([0.,ell,0.,0.])}
     for i in range(5):
-        V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
+        V[f'P{i+1}'] = p[1+4*i:5+4*i].copy()
     return V
 
-def S_20d(p):
+def S_21d(p):
     try:
-        V = vertices_20d(p); S = 0.0
+        V = vertices_21d(p); S = 0.0
         for tri in triangles:
             d = delta_for_triangle(V, tri)
             if d is None: continue
@@ -189,12 +175,12 @@ def S_20d(p):
         return S if np.isfinite(S) else 1e10
     except: return 1e10
 
-def V_20d(p):
-    try: return simplex_4volumes(vertices_20d(p)).sum()
+def V_21d(p):
+    try: return simplex_4volumes(vertices_21d(p)).sum()
     except: return 0.0
 
-def S_and_flat_20d(p):
-    V = vertices_20d(p); S = 0.0; fc = 0; flats = []
+def S_and_flat_21d(p):
+    V = vertices_21d(p); S = 0.0; fc = 0; flats = []
     for tri in triangles:
         d = delta_for_triangle(V, tri)
         if d is None: continue
@@ -202,1229 +188,876 @@ def S_and_flat_20d(p):
         if abs(d) &lt; 1e-6: fc += 1; flats.append(tri)
     return S, fc, flats
 
-# =============================================================
-print(&quot;=&quot;*78)
-print(&quot;(J) 20D MINIMUM VERIFICATION + CHARACTERIZATION&quot;)
-print(&quot;=&quot;*78)
-
-# ---------- [1] Tight re-optimization ----------
-# 15D-derived starts
-p20_global = np.array([
-    14.30600, 14.30602, np.cos(1.36726), np.sin(1.36726),
-    12.78668, 12.78670, np.cos(9.64412), np.sin(9.64412),
-    13.98102, 13.98105, np.cos(5.33222), np.sin(5.33222),
-    13.98103, 13.98105, np.cos(3.68549), np.sin(3.68549),
-    12.78678, 12.78681, np.cos(5.65677), np.sin(5.65677),
-])
-p20_flatrich = np.array([
-    17.98184, 17.98180, np.cos(7.36020), np.sin(7.36020),
-    2.28006, 2.28005, np.cos(2.24386), np.sin(2.24386),
-    17.32602, 17.32598, np.cos(3.41151), np.sin(3.41151),
-    17.32602, 17.32598, np.cos(11.30888), np.sin(11.30888),
-    2.28007, 2.28006, np.cos(6.19334), np.sin(6.19334),
-])
-
-V4_target = V_20d(np.array([
-    a_base[0], b_base[0], 1.0, 0.0,
-    a_base[1], b_base[1], 0.0, 1.0,
-    a_base[2], b_base[2], -1.0, 0.0,
-    a_base[3], b_base[3], -0.5, -0.8660254,
-    a_base[4], b_base[4], 0.5, -0.8660254,
-]))
-print(f&quot;\n[1] Tight re-optimization (V_target = {V4_target:.6f})&quot;)
-
-def V_constraint(Vt):
-    def f(x):
-        try: return V_20d(x) - Vt
-        except: return 1e5
-    return f
-
-bounds_20d = []
-for i in range(5):
-    bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
-cons = {'type': 'eq', 'fun': V_constraint(V4_target)}
-
-refined = {}
-for label, x0 in [('from_15D_global', p20_global),
-                  ('from_15D_flatrich', p20_flatrich)]:
-    try:
-        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
-                       constraints=cons,
-                       options={'maxiter': 3000, 'gtol': 1e-10,
-                                'xtol': 1e-10, 'verbose': 0})
-        Sr, fc, flats = S_and_flat_20d(res.x)
-        V4s = simplex_4volumes(vertices_20d(res.x))
-        refined[label] = {'x': res.x.copy(), 'S': Sr, 'flat': fc,
-                          'flats': flats, 'V4s': V4s, 'success': res.success}
-        print(f&quot;  {label}: S={Sr:.6f}, flat={fc}, min4V={V4s.min():.3e}, &quot;
-              f&quot;success={res.success}&quot;)
-    except Exception as e:
-        print(f&quot;  {label}: FAILED ({type(e).__name__}: {str(e)[:60]})&quot;)
-
-# ---------- [2] Multi-start tight (search for flat=12 etc.) ----------
-print(f&quot;\n[2] Multi-start tight (10 starts, seed=5555, trust-constr)&quot;)
-
-def baseline_20d_array():
-    return np.array([
-        a_base[0], b_base[0], 1.0, 0.0,
-        a_base[1], b_base[1], 0.0, 1.0,
-        a_base[2], b_base[2], -1.0, 0.0,
-        a_base[3], b_base[3], -0.5, -0.8660254,
-        a_base[4], b_base[4], 0.5, -0.8660254,
-    ])
-
-rng = np.random.default_rng(5555)
-for k in range(10):
-    if k == 0: x0 = p20_global.copy()
-    elif k == 1: x0 = p20_flatrich.copy()
-    else:
-        x0 = baseline_20d_array().copy()
-        # perturb in &quot;physical&quot; scale: x1,x2 by ~50%, x3,x4 by ~0.5
-        d = rng.uniform(-1, 1, 20)
-        x0[0::4] += d[0::4] * 30   # x1
-        x0[1::4] += d[1::4] * 30   # x2
-        x0[2::4] += d[2::4] * 0.3  # x3
-        x0[3::4] += d[3::4] * 0.3  # x4
-        try:
-            Vc = V_20d(x0)
-            if Vc &gt; 0: x0 *= (V4_target / Vc)**0.25
-        except: pass
-    try:
-        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
-                       constraints=cons,
-                       options={'maxiter': 2000, 'gtol': 1e-10,
-                                'xtol': 1e-10, 'verbose': 0})
-        Sr, fc, flats = S_and_flat_20d(res.x)
-        V4s = simplex_4volumes(vertices_20d(res.x))
-        key = f'ms_{k}'
-        refined[key] = {'x': res.x.copy(), 'S': Sr, 'flat': fc,
-                        'flats': flats, 'V4s': V4s, 'success': res.success}
-        print(f&quot;  start {k:2d}: S={Sr:10.4f}, flat={fc:2d}, &quot;
-              f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
-    except Exception as e:
-        print(f&quot;  start {k:2d}: FAILED ({type(e).__name__})&quot;)
-
-# ---------- [3] Characterize the best ----------
-all_runs = list(refined.values())
-best = min(all_runs, key=lambda r: r['S'])
-print(f&quot;\n{'='*78}&quot;)
-print(f&quot;[3] BEST 20D RESULT: S={best['S']:.6f}, flat={best['flat']}&quot;)
-print(f&quot;{'='*78}&quot;)
-
-x = best['x']
-V = vertices_20d(x)
-
-print(f&quot;\n  Vertex coordinates and |(x3,x4)|, |(x1,x2)|:&quot;)
-print(f&quot;  {'v':&gt;3s} {'x1':&gt;10s} {'x2':&gt;10s} {'x3':&gt;10s} {'x4':&gt;10s} &quot;
-      f&quot;{'|(x3,x4)|':&gt;10s} {'|(x1,x2)|':&gt;10s}&quot;)
-for i in range(5):
-    x1, x2, x3, x4 = x[4*i:4*i+4]
-    print(f&quot;  P{i+1:d} {x1:10.4f} {x2:10.4f} {x3:10.4f} {x4:10.4f} &quot;
-          f&quot;{np.hypot(x3,x4):10.4f} {np.hypot(x1,x2):10.4f}&quot;)
-
-c_vals = [np.hypot(x[4*i+2], x[4*i+3]) for i in range(5)]
-print(f&quot;\n  c_j = |(x3,x4)| for P_j: {[round(float(c),4) for c in c_vals]}&quot;)
-if all(abs(c - c_vals[0]) &lt; 0.01 for c in c_vals):
-    print(f&quot;  → All c_j equal ≈ {c_vals[0]:.4f}  (uniform scaling in (x3,x4))&quot;)
-else:
-    print(f&quot;  → c_j varies per vertex (genuinely 4D-irregular geometry)&quot;)
-
-edge_set = set()
-for s in simplices:
-    for e in combinations(s, 2):
-        edge_set.add(tuple(sorted(e)))
-lengths = np.array([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
-print(f&quot;\n  Edge lengths (25): min={lengths.min():.4f}, max={lengths.max():.4f}, &quot;
-      f&quot;mean={lengths.mean():.4f}, max/min={lengths.max()/lengths.min():.2f}&quot;)
-
-V4s = best['V4s']
-print(f&quot;\n  4-volumes (14): min={V4s.min():.5f}, max={V4s.max():.5f}, &quot;
-      f&quot;mean={V4s.mean():.5f}, max/min={V4s.max()/V4s.min():.2f}&quot;)
-print(f&quot;  sorted: {[round(float(v), 4) for v in np.sort(V4s)]}&quot;)
-
-print(f&quot;\n  Flat triangles ({best['flat']}):&quot;)
-for ft in sorted(best['flats']):
-    print(f&quot;    {ft}&quot;)
-
-# Z2 symmetry
-perm = {1:1, 2:5, 3:4, 4:3, 5:2}
-def remap(v):
-    if v in ['O','A','B']: return v
-    return f'P{perm[int(v[1:])]}'
-max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
-                   np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
-               for e in edge_set)
-print(f&quot;\n  Z2 symmetry: max edge diff = {max_diff:.4e} &quot;
-      f&quot;(rel to mean: {max_diff/lengths.mean():.4e})&quot;)
-
-# KKT + tangent Hessian
-def num_grad(f, p, eps=1e-5):
+def num_grad(f, p, eps=1e-6):
     g = np.zeros(len(p))
     for i in range(len(p)):
-        pp = p.copy(); pp[i] += eps
-        pm = p.copy(); pm[i] -= eps
+        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
         g[i] = (f(pp) - f(pm)) / (2*eps)
     return g
 
-def num_hess(f, p, eps=1e-5):
-    n = len(p); H = np.zeros((n, n)); f0 = f(p)
-    for i in range(n):
-        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
-        H[i,i] = (f(pp) - 2*f0 + f(pm)) / eps**2
-    for i in range(n):
-        for j in range(i+1, n):
-            ppp = p.copy(); ppp[i]+=eps; ppp[j]+=eps
-            ppm = p.copy(); ppm[i]+=eps; ppm[j]-=eps
-            pmp = p.copy(); pmp[i]-=eps; pmp[j]+=eps
-            pmm = p.copy(); pmm[i]-=eps; pmm[j]-=eps
-            H[i,j] = (f(ppp) - f(ppm) - f(pmp) + f(pmm)) / (4*eps**2)
-            H[j,i] = H[i,j]
-    return H
-
-gS = num_grad(S_20d, x); gV = num_grad(V_20d, x)
-lam = np.dot(gS, gV) / np.dot(gV, gV)
-kkt = np.linalg.norm(gS - lam*gV)
-print(f&quot;\n  KKT: ||∇S − λ∇V|| = {kkt:.4e}, λ = {lam:.4f}&quot;)
-
-H_S = num_hess(S_20d, x); H_V = num_hess(V_20d, x)
-H_L = H_S - lam * H_V
-gV_hat = gV / np.linalg.norm(gV)
-P = np.eye(20) - np.outer(gV_hat, gV_hat)
-H_proj = P @ H_L @ P
-eigs, evecs = np.linalg.eigh(H_proj)
-idx = np.argsort(eigs); eigs = eigs[idx]; evecs = evecs[:, idx]
-
-print(f&quot;\n  Tangent Hessian (20D, projected):&quot;)
-print(f&quot;    pos={sum(1 for e in eigs if e &gt; 1e-4)}, &quot;
-      f&quot;neg={sum(1 for e in eigs if e &lt; -1e-4)}&quot;)
-print(f&quot;    smallest 5: {[f'{e:+.3e}' for e in eigs[:5]]}&quot;)
-print(f&quot;    largest 3:  {[f'{e:+.3e}' for e in eigs[-3:]]}&quot;)
-
-if eigs[0] &gt; 1e-4:
-    print(f&quot;    → TRUE LOCAL MINIMUM (index 0)&quot;)
-elif eigs[0] &gt; -1e-3:
-    print(f&quot;    → NEAR-ZERO mode (eig={eigs[0]:.3e}) — soft direction&quot;)
-else:
-    print(f&quot;    → SADDLE (index ≥ 1)&quot;)
-
-# ---------- [4] Flat-rich results ----------
-print(f&quot;\n{'='*78}&quot;)
-print(&quot;[4] FLAT-RICH 20D RESULTS (flat &gt;= 10)&quot;)
-print(f&quot;{'='*78}&quot;)
-flat_rich = [r for r in all_runs if r['flat'] &gt;= 10]
-if flat_rich:
-    for i, fr in enumerate(sorted(flat_rich, key=lambda r: r['S'])):
-        print(f&quot;\n  #{i+1}: S={fr['S']:.4f}, flat={fr['flat']}, &quot;
-              f&quot;min4V={fr['V4s'].min():.3e}, success={fr['success']}&quot;)
-        xf = fr['x']
-        cf = [round(float(np.hypot(xf[4*j+2], xf[4*j+3])), 4) for j in range(5)]
-        print(f&quot;      c_j = {cf}&quot;)
-        for ft in sorted(fr['flats']):
-            print(f&quot;      flat: {ft}&quot;)
-else:
-    print(&quot;  None found in this run.&quot;)
-
-# ---------- [5] Compare 15D vs 20D ----------
-print(f&quot;\n{'='*78}&quot;)
-print(&quot;[5] 15D GLOBAL_MIN vs 20D BEST — what changed&quot;)
-print(f&quot;{'='*78}&quot;)
-print(f&quot;  15D GLOBAL_MIN: S=676.7799, flat=2, min4V=3.800e-2&quot;)
-print(f&quot;  20D BEST:       S={best['S']:.4f}, flat={best['flat']}, &quot;
-      f&quot;min4V={best['V4s'].min():.3e}&quot;)
-print(f&quot;  ΔS = {best['S']-676.7799:+.4f}  &quot;
-      f&quot;({100*(676.7799-best['S'])/676.7799:+.2f}%)&quot;)
-print(f&quot;  min4V ratio (20D/15D) = {best['V4s'].min()/3.800e-2:.2f}×&quot;)
-
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;DONE -- copy the full console output for analysis&quot;)
-print(&quot;=&quot;*78)
-</code></pre>
-<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
-<p><strong>Osio [1] ja [2]</strong>: <code>success</code> pitäisi nyt olla <code>True</code> useimmilla ajoilla. Jos ei — trust-constr ei konvergoi, ja tarvitaan <code>maxiter=10000</code> tai eri menetelmä.</p>
-<p><strong>Osio [3] — <code>c_j = |(x3,x4)|</code> jokaiselle P_j:lle</strong>:
-- Jos kaikki <code>c_j</code> samat → 20D vapaus on vain skaalannut geometriaa (uniform scale in x₃,x₄) — yksinkertainen tulos
-- Jos <code>c_j</code> vaihtelee → aito 4D-geometria (kärjet eri "korkeuksilla") — tämä on fysikaalisesti kiinnostavampi
-- Jos jokin <code>c_j = 0</code> → P_j on (x₁,x₂)-tasossa — mahdollista degeneraatiota</p>
-<p><strong>Osio [3] — Z₂ symmetria</strong>: jos nyt 2e-3 → &lt; 1e-5, niin symmetria oli konvergenssin puutetta. Jos pysyy 2e-3, symmetria on aidosti rikkoutunut.</p>
-<p><strong>Osio [3] — pienin eigenarvo</strong>: jos +1e-6 tai suurempi → puhdas min. Jos ~0 tai negatiivinen → soft mode / satula.</p>
-<p><strong>Osio [4] — flat=12</strong>: toistuuko? Jos kyllä, se on toinen faasi. Jos ei, se oli 054:n konvergenssikesken jäänne.</p>
-<p><strong>Osio [5]</strong>: numeerinen yhteenveto — kuinka paljon 20D paransi.</p>
-<h2 id="mita-taman-jalkeen">Mitä tämän jälkeen</h2>
-<p>Jos 20D-minimi on aito (index 0) ja <code>c_j</code> vaihtelee per vertex, olemme löytäneet <strong>aidon 4D-geometrian</strong>, joka on S⁴-topologialla ja minivoi Regge-toiminnon. Seuraavat askeleet olisivat:</p>
-<ul>
-<li><strong>Regge-yhtälöt differentiaalisesti</strong>: laske <code>∂S/∂ℓ_e = 0</code> 25 särmälle ja tarkista, toteutuvatko ne (analyyttinen, ei optimointi)</li>
-<li><strong>Fysikaalinen tulkinta</strong>: mitä 20D-minimin geometria edustaa? Onko se lähellä jotain tunnettua (esim. hyperkuutio, säännöllinen 4-simplikaatio)?</li>
-<li><strong>25D edge-length formalism</strong>: jos haluat vapauttaa vielä enemmän (25 särmän pituudet parametreina), mutta 20D on jo luonnollinen parametrisaatio tälle kompleksille</li>
-</ul>
-<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (33.7 kt)</summary><div class="thinking-body">The user has given me results from the 20D generalization. Let me analyze:
-
-Lagrangian Hessian fix: GLOBAL_MIN is now confirmed as TRUE LOCAL MINIMUM in 15D! FLAT_RICH is a saddle (index 1). So the λH_V term indeed fixed the diagnosis.
-
-20D generalization:
-
-15D critical points are NOT 20D critical (KKT residuals 100 and 55)
-
-20D Hessians show they&#x27;re high-order saddles in 20D
-
-But then 20D multi-start found NEW minima with S ≈ 332-342, MUCH lower than 15D&#x27;s 676
-
-20D results: Many starts converge to S≈333-342 with different flat counts (2, 3, 4, 5, 8, 12). Best is S=332.86, flat=8, but &quot;success=False&quot; for all starts!
-
-Best 20D analysis: KKT residual = 8.4e-3 (small but not super tight). Hessian has 19 pos, 0 neg, but smallest eigen is 3.67e-4 (essentially zero, so it&#x27;s barely a minimum, possibly at edge of being a saddle). Z2 symmetry max edge diff = 2e-3 — much larger than 15D&#x27;s 4e-5, so symmetry is only approximate in 20D.
-
-Concerning: All trust-constr runs say success=False. This means the optimizer didn&#x27;t fully converge — likely hit maxiter. The S values are suspiciously similar (332-342) for many starts, suggesting they all converge to something close, but not tight.
-
-Important observation: flat=12 in one start! That&#x27;s new. In 15D we never saw more than 8 flats.
-
-Key questions/concerns:
-
-All starts say success=False — need to understand why (maxiter? gtol?)
-
-The 15D &quot;GLOBAL_MIN&quot; is confirmed as a true 15D minimum, S=676.78
-
-The 20D minima S=333 are HALF of 15D. That&#x27;s a huge drop — what changed?
-
-20D minima might be at the boundary (z-component not on unit circle) — check if |(x₃,x₄)| ≠ 1
-
-Or could be genuinely different geometry
-
-Let me think about what to recommend:
-
-Verify the 20D minimum is real:
-
-Tighten convergence (increase maxiter, tighter tolerances)
-
-Check if parameters are physically sensible (no vertex collision, |P_j| finite)
-
-Compute 4-volume distribution to see if any simplex is nearly degenerate
-
-Check the &quot;unit circle&quot; constraint violation:
-
-15D had x₃²+x₄²=1 for all P_j
-
-20D may have moved off the circle — this is the &quot;degree of freedom&quot; that gave the improvement
-
-Check |(x₃,x₄)| for each P_j in 20D solution
-
-Compare 15D vs 20D minima:
-
-Are they geometrically similar or completely different?
-
-Is 20D minimum just the 15D minimum with x₃,x₄ rescaled?
-
-If |(x₃,x₄)| = c ≠ 1 for all j, then the geometry is scaled but shape-preserving
-
-The flat=12 case (start 9): This is interesting. Does it survive with better convergence? Are there more flats in 20D space?
-
-Should we push further to 25D edge-length formalism?
-
-Let me suggest a targeted follow-up:
-
-Analysis needed:
-
-Check the 20D solution&#x27;s geometry (vertices, |(x₃,x₄)|, edge lengths)
-
-Tighten convergence: use better starting points, tighter tolerances
-
-Question whether the &quot;unit circle&quot; constraint was physically meaningful
-
-Key physical question: Does |(x₃,x₄)| = 1 for P_j mean something? In the original construction, P_j = (a_j, b_j, cos φ_j, sin φ_j), which puts P_j at distance 1 from the (x₁,x₂)-plane in the (x₃,x₄)-plane. This is an artificial choice — the true 4D coordinates should be free.
-
-So 20D is more physical, and the S=333 solution is the more meaningful minimum.
-
-But wait — let me check: 15D at V_4 = 17.44 gave S = 676.78 (global min). 20D at V_4 = 17.44 gave S = 333 (best). So 20D is HALF. That&#x27;s suspicious — but could be genuine if the 15D constraint forced higher dihedral angles.
-
-Actually, from the 047-052 progression:
-
-Baseline: S = 3214.83, flat = 8
-
-5D (φ only) optimal: S = 2144, φ ≈ 4.46
-
-15D (φ,a,b) optimal: S = 676.78, flat = 2
-
-20D (all coords) optimal: S = 333, flat = 8 (best)
-
-So we have progressive improvement. Each step allows more freedom and S drops.
-
-Should we recommend 25D?
-
-In the 25D edge-length formalism, we&#x27;d have 25 edge lengths as parameters (matching 25 edges of the complex), subject to triangle inequalities and Cayley-Menger determinants for 4-simplex volumes. This is the standard Regge formulation and is most general for a fixed complex topology.
-
-Actually 20D is quite general — for 5 vertices in 4D with O, A, B fixed, 20 DOFs is exactly correct. 25D edge-length formalism has constraints (triangle inequalities etc.) which may or may not be useful.
-
-So 20D is already the &quot;natural&quot; parametrization for this problem.
-
-What next?
-
-Verify the 20D minimum is genuine (tighter convergence, checks)
-
-Characterize the 20D geometry — is it &quot;nicer&quot; than 15D?
-
-Check symmetry structure — is Z2 symmetry restored better in 20D?
-
-Check flat count in 20D — is flat=8 or flat=12 stable?
-
-Question the physical significance — what does the (x₃,x₄) freedom mean?
-
-Let me write a comprehensive verification code:
-
-(J) 20D minimum verification and characterization
-
-Refine the best 20D result with tighter tolerances
-
-Check the geometry in detail:
-
-|(x₃,x₄)| for each P_j
-
-Edge lengths distribution
-
-4-volumes distribution
-
-Flat triangles
-
-Test if Z2 symmetry is restored with tighter convergence
-
-Test the flat=12 solution from start 9
-
-Compare 15D and 20D solutions — what specifically changed?
-
-Try edge-length formalism (25D) if needed
-
-Let me draft the code carefully. Key concerns:
-
-The success=False in all 20D runs needs to be understood
-
-The best is at start 1 with S=332.86, flat=8, but &quot;success=False&quot;
-
-For convergence issues, use:
-
-trust-constr with tighter tolerances
-
-Or try SLSQP in 20D
-
-Multiple methods to cross-check
-
-Also, the 15D &quot;GLOBAL_MIN&quot; being a true minimum at S=676.78 vs 20D minimum at S=333 — the 20D is 51% lower. This is a big drop. What happened?
-
-I think what happened: 15D forces |(x₃,x₄)| = 1 for P_j. In 20D, this can be different. If for P_j the &quot;height&quot; (in x₃,x₄ plane) is c_j ≠ 1, then:
-
-Triangles containing P_j have different areas
-
-Dihedral angles change
-
-The total S changes
-
-So the 20D solution is geometrically different from 15D. The constraint |P_j| = 1 in (x₃,x₄) plane was indeed a strong restriction.
-
-Interesting: the O, A, B vertices are at (0,0,0,0), (1,0,0,0), (0,1,0,0). They&#x27;re all in the (x₁,x₂)-plane with x₃=x₄=0. So distance from O to any P_j is √(a_j² + b_j² + c_j²) where c_j = |(x₃,x₄)| for P_j.
-
-At baseline, c_j = 1 for all j. In 20D optimum, c_j varies.
-
-This means the 20D minimum is a real geometric configuration that wasn&#x27;t accessible in 15D.
-
-Let me structure the response:
-
-Interpretation of 054 results
-
-Key findings:
-
-15D GLOBAL_MIN is TRUE MIN (S=676.78) — λH_V fix worked
-
-15D FLAT_RICH is saddle (index 1)
-
-20D minimum drops S to 333 (51% below 15D!)
-
-All 20D runs say success=False — convergence concerns
-
-Z2 symmetry in 20D is approximate (2e-3 vs 4e-5 in 15D) — need better convergence
-
-flat=12 appeared in start 9 — new!
-
-Next code: (J) 20D verification and deeper characterization
-
-Let me write the (J) code:
-
-(J) Verification and characterization of 20D minimum
-
-Parts:
-
-[1] Re-converge the 20D minima with multiple methods (SLSQP, trust-constr with higher maxiter, maybe BFGS-penalty)
-
-[2] Check the geometry: |(x₃,x₄)|, edge lengths, 4-volumes
-
-[3] Compare 15D GLOBAL_MIN to 20D BEST — what&#x27;s different?
-
-[4] Test Z2 symmetry restoration with tighter convergence
-
-[5] Investigate the flat=12 case
-
-[6] Check if any simplex is nearly degenerate
-
-Let me also think about the physical meaning:
-
-15D parameterization: P_j = (a_j, b_j, cos φ_j, sin φ_j) — this is quite specific, putting P_j in a &quot;tube&quot; at unit distance from (x₁,x₂) plane
-
-20D: P_j = (x1_j, x2_j, x3_j, x4_j) — fully general
-
-The 15D constraint may have been physically motivated: it came from the &quot;meridian&quot; interpretation where φ_j is the angle in the (x₃,x₄) plane
-
-But actually, in the original construction from 029-032, the P_j were placed with (x₃,x₄) = (cos φ_j, sin φ_j) — this was arbitrary
-
-So 20D is genuinely more general. The fact that S drops 51% suggests the 15D constraint was significant.
-
-But wait — could the 20D minimum be &quot;cheating&quot; by moving to some degenerate geometry? Let me check:
-
-min4V = 2.257e-1 (baseline 3.608e-2) — actually LARGER than baseline! Good, no degeneracy
-
-flat = 8 — same as baseline
-
-V = 17.44 — same constraint
-
-Wait, min4V = 2.257e-1 is 6x larger than baseline 3.608e-2. That&#x27;s actually MORE regular geometry. Very interesting!
-
-And the min4V values across 20D starts: 9.4e-2, 2.3e-1, 6.5e-2, 8.1e-2, 1.9e-1, 6.5e-3, 1.4e-2, 1.1e-1, 2.2e-1, 5.9e-2 — most are 6-22x baseline. So 20D finds much more &quot;regular&quot; geometries.
-
-This makes sense: 15D&#x27;s constraint was forcing irregular geometries. 20D is more natural.
-
-Best 20D: S=332.86, flat=8, min4V=2.257e-1. This is:
-
-S: 90% below baseline (3214)
-
-flat: 8 (same as baseline)
-
-min4V: 6x baseline → more &quot;regular&quot; geometry
-
-Z2 symmetry: approximate (2e-3)
-
-So 20D found a much better minimum that preserves flat count and has more regular geometry!
-
-Now the convergence issue: all success=False. Need to tighten.
-
-Also for the flat=12 case (start 9): S=336.77, flat=12, min4V=5.95e-2. This is close to best (333) but has 12 flats. Very interesting — could be a distinct phase.
-
-Let me write (J):
-
-Actually, I should be careful. The main result of 054 is:
-
-15D GLOBAL_MIN is a TRUE local min — the earlier diagnosis was wrong, λH_V fixed it
-
-15D FLAT_RICH is index-1 saddle
-
-20D minimum is MUCH lower (S=333 vs 676) — the (x₃,x₄) constraint was significant
-
-Convergence is poor (success=False) — need to verify
-
-The next logical step is verification. Let me write (J):
-
-Wait, one more thing to check. Let me re-read the 054 output carefully:
-
-15D GLOBAL_MIN: ||∇S - λ∇V|| = 1.44e-3 — very small, confirmed KKT point
-
-15D FLAT_RICH: ||∇S - λ∇V|| = 2.76e-3 — also small
-
-20D at 15D-converted point: ||∇S - λ∇V|| = 100.24 — LARGE! So 15D point is NOT 20D critical point
-
-20D BEST: ||∇S - λ∇V|| = 8.4e-3 — small, so it IS a 20D critical point
-
-But BEST 20D says success=False from trust-constr. However the KKT residual is small. So the trust-constr may have stopped for numerical reasons but got close.
-
-The Hessian check (19 pos, 0 neg) is consistent with true minimum. But smallest eigen 3.67e-4 is suspiciously small — could be near-zero mode (gauge-like). Actually this could be a soft mode or gauge direction. Let me note this.
-
-OK let me write (J) code. I&#x27;ll focus on:
-
-Tighter convergence (BFGS / SLSQP alternatives)
-
-Geometry characterization
-
-Flat=12 investigation
-
-Symmetry analysis
-
-Comparison of 15D vs 20D
-
-Let me draft this carefully:
-
-python
-# (J) 20D minimum verification and characterization
-Structure:
-
-Setup (same as before)
-
-[1] Re-optimize 20D best with multiple methods, tighter tolerances
-
-[2] Geometry dump: |(x3,x4)| for each P_j, edge lengths, 4-volumes, flat triangles
-
-[3] Comparison with 15D GLOBAL_MIN
-
-[4] Investigate the flat=12 case from start 9
-
-[5] Check Z2 symmetry restoration
-
-[6] Soft-mode analysis (smallest Hessian eigenvector)
-
-Actually let me also check: is there a &quot;trivial&quot; gauge direction that could explain small eigenvalues? No — the complex has no gauge invariance in this parametrization. So small eigenvalue is meaningful.
-
-Wait, 3.67e-4 could be due to:
-
-Near-flat direction (continuous degeneracy)
-
-Numerical artifact from finite differences
-
-Truly small but positive
-
-Let me include in the code: check the smallest eigenvector and understand what it looks like.
-
-Let me also think about: is 332 the true minimum, or does further optimization find even lower?
-
-For the flat=12 case, we should check if it&#x27;s a true min or a saddle.
-
-OK, let me write (J):
-
-Actually thinking more carefully, I want to keep the code focused and not too long. Let me include:
-
-Re-optimize 20D best (and flat=12 case) with SLSQP too
-
-Geometry analysis
-
-Comparison 15D vs 20D
-
-Z2 symmetry check with tight tolerance
-
-Smallest eigenvector analysis for 20D best
-
-Let me draft the response:
-
-Interpretation of 054:
-
-Big news 1: λH_V fix worked — 15D GLOBAL_MIN is TRUE minimum (index 0), FLAT_RICH is index-1 saddle
-
-Big news 2: 20D drops S by 51% (333 vs 676), preserving flat=8, and gives min4V=0.226 (6x baseline!)
-
-Big news 3: 20D optimum has geometry that 15D cannot access (|(x₃,x₄)| ≠ 1)
-
-Concern: all 20D runs say success=False (likely maxiter or gtol issues)
-
-New: flat=12 appeared in one 20D start
-
-What to do:
-
-Verify 20D minimum more carefully
-
-Check geometry details (esp. |(x₃,x₄)|)
-
-Understand what the 15D constraint was hiding
-
-Check flat=12 case
-
-Let me write the code carefully. I want to also address:
-
-The 15D |(x₃,x₄)|=1 constraint was picked in 029-032. What was the physical reason?
-
-If |(x₃,x₄)| = c_j varies, what does it mean geometrically?
-
-Actually let me just check what makes sense. Let me write the code now:
-
-For (J) I&#x27;ll do:
-
-python
-# =============================================================
-# (J) 20D MINIMUM VERIFICATION AND CHARACTERIZATION
-# =============================================================
-Sections:
-
-[1] Re-optimize: use SLSQP + trust-constr with tighter settings; get precise 20D min
-
-[2] Geometry: |(x₃,x₄)|, edge lengths, 4-volumes, flat triangles
-
-[3] 15D vs 20D comparison
-
-[4] Flat=12 case analysis
-
-[5] Z2 symmetry with tight tolerance
-
-[6] Smallest eigenvector analysis
-
-Let me write the code:
-
-Also, an important point: the &quot;success=False&quot; from trust-constr with 300 maxiter. Let me increase maxiter to 2000 and use tighter tolerance.
-
-Actually one more thing — let me check what makes S drop. Is it because the (x₃,x₄) plane positions changed? Or are a,b also different?
-
-From the 054 output:
-
-15D GLOBAL_MIN: a=(14.31, 12.79, 13.98, 13.98, 12.79), b same
-
-20D BEST: didn&#x27;t print a,b values
-
-So I need to print the 20D best parameters. Let me include this in the analysis.
-
-Let me also add:
-
-Check if |(x₃,x₄)| is same for all P_j (that would mean it&#x27;s a uniform rescale)
-
-If it&#x27;s different per P_j, that&#x27;s the geometry being truly 4D (not effectively 3D)
-
-I&#x27;ll write the code now.
-
-Actually I want to be careful about being too verbose. Let me structure clearly:
-
-Analysis of 054: 4 key points + what&#x27;s next
-Then the (J) code
-
-Let me make the response focused and the code well-organized.
-
-Actually, one more consideration. Let me check the flat=12 case more carefully:
-
-text start 9: S= 336.7726, flat=12, min4V=5.945e-02, success=False flat=12 at S=336.77 — very close to best (332.86). This is interesting. If it converges to a genuine min with 12 flats, that&#x27;s a major finding: the 20D space has a phase with 12 flat triangles.
-
-Let me write the code accordingly.
-
-For Z2 symmetry check on 20D best: got max edge diff = 2.0e-3. In 15D this was 4e-5. So 20D symmetry is much less exact. This suggests either:
-
-20D minimum breaks Z2 (spontaneously)
-
-Or convergence isn&#x27;t tight enough
-
-Or 20D has slightly different geometric structure
-
-Re-optimizing with tighter tolerance would clarify.
-
-OK let me write the response. Structure:
-
-Analysis of 054 (concise but thorough)
-
-(J) code
-
-Length-wise, let me be focused. The user wants actionable next steps.
-
-Let me draft (J) code:
-
-python
-# =============================================================
-# (J) 20D MINIMUM VERIFICATION AND CHARACTERIZATION
-# =============================================================
-import numpy as np
-from itertools import combinations
-from scipy.optimize import minimize
-
-# ---------- setup ----------
-a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
-
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
-
-def dihedral_angle(v0, v1, v2, u1, u2):
-    e1 = v1 - v0; n1 = np.linalg.norm(e1)
-    if n1 &lt; 1e-14: return None
-    b1 = e1 / n1
-    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
-    n2 = np.linalg.norm(e2p)
-    if n2 &lt; 1e-14: return None
-    b2 = e2p / n2
-    def proj(v):
-        w = v - v0
-        w -= np.dot(w, b1) * b1
-        w -= np.dot(w, b2) * b2
-        return w
-    pu1, pu2 = proj(u1), proj(u2)
-    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
-    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
-    return np.arccos(np.clip(np.dot(pu1, pu2)/(n1p*n2p), -1.0, 1.0))
-
-def delta_for_triangle(V, tri):
-    tri_set = set(tri); thetas = []
-    for sigma in simplices:
-        if tri_set.issubset(set(sigma)):
-            extras = [v for v in sigma if v not in tri_set]
-            v0, v1, v2 = [V[v] for v in tri]
-            u1, u2 = [V[v] for v in extras]
-            th = dihedral_angle(v0, v1, v2, u1, u2)
-            if th is not None: thetas.append(th)
-    return None if not thetas else 2*np.pi - sum(thetas)
-
-def triangle_area(V, tri):
-    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
-    v1 = p2 - p1; v2 = p3 - p1
-    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
-                  [np.dot(v2,v1), np.dot(v2,v2)]])
-    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
-
-def simplex_4volume(V, sigma):
-    v0 = V[sigma[0]]
-    M = np.column_stack([V[v] - v0 for v in sigma[1:]])
-    return abs(np.linalg.det(M)) / 24.0
-
-def simplex_4volumes(V):
-    return np.array([simplex_4volume(V, s) for s in simplices])
-
-def vertices_20d(p):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
-    return V
-
-def S_20d(p):
-    try:
-        V = vertices_20d(p)
-        S = 0.0
-        for tri in triangles:
-            d = delta_for_triangle(V, tri)
-            if d is None: continue
-            S += d * triangle_area(V, tri)
-        return S if np.isfinite(S) else 1e10
-    except: return 1e10
-
-def V_20d(p):
-    try: return simplex_4volumes(vertices_20d(p)).sum()
-    except: return 0.0
-
-def S_and_flat_20d(p):
-    V = vertices_20d(p)
-    S = 0.0; fc = 0; flats = []
-    for tri in triangles:
-        d = delta_for_triangle(V, tri)
-        if d is None: continue
-        S += d * triangle_area(V, tri)
-        if abs(d) &lt; 1e-6:
-            fc += 1; flats.append(tri)
-    return S, fc, flats
-
-# ---------- setup ----------
-# Re-optimize from 054 results. Need to recover x0 vectors.
-# We know 054 gave specific starts; we&#x27;ll recreate them.
-
-V4_base = V_20d(np.array([a_base[0], b_base[0], 1, 0,
-                          a_base[1], b_base[1], 0, 1,
-                          a_base[2], b_base[2], -1, 0,
-                          a_base[3], b_base[3], -0.5, -0.866025,
-                          a_base[4], b_base[4], 0.5, -0.866025]))
-
-# 15D GLOBAL_MIN converted to 20D
-p20_global_15d = np.array([
-    14.30600, 14.30602, np.cos(1.36726), np.sin(1.36726),
-    12.78668, 12.78670, np.cos(9.64412), np.sin(9.64412),
-    13.98102, 13.98105, np.cos(5.33222), np.sin(5.33222),
-    13.98103, 13.98105, np.cos(3.68549), np.sin(3.68549),
-    12.78678, 12.78681, np.cos(5.65677), np.sin(5.65677),
+# Best 20D flat=8 minimum from 055
+x_20d_flat8 = np.array([
+    3.4512, 3.4512, 1.3533, 2.5103,
+    1.6331, 1.6331, -1.4651, 1.5058,
+    2.7158, 2.7158, -2.5321, -1.1050,
+    2.7158, 2.7158, 0.4685, -2.7227,
+    1.6331, 1.6331, 2.0632, -0.3963,
 ])
-
-# From 054, best 20D was start 1. We don&#x27;t have its params stored,
-# but start 0-4 gave S≈333-342. Let&#x27;s re-optimize from these.
+# Convert to 21D with ell = 1.0
+x_21d_init = np.concatenate([[1.0], x_20d_flat8])
 
 print(&quot;=&quot;*78)
-print(&quot;(J) 20D MINIMUM VERIFICATION AND CHARACTERIZATION&quot;)
+print(&quot;(L) SCALE-INVARIANT 21D PARAMETERIZATION&quot;)
 print(&quot;=&quot;*78)
 
-def V_constraint(V_target):
+# ---------- [1] Verify initial point ----------
+print(&quot;\n[1] Initial verification&quot;)
+V_init = V_21d(x_21d_init)
+S_init, fc_init, _ = S_and_flat_21d(x_21d_init)
+print(f&quot;    V_4 = {V_init:.6f}&quot;)
+print(f&quot;    S   = {S_init:.6f}&quot;)
+print(f&quot;    flat = {fc_init}&quot;)
+print(f&quot;    ell = {x_21d_init[0]:.4f}&quot;)
+
+# ---------- [2] Multi-start at V_target = V_init ----------
+print(f&quot;\n[2] Multi-start at V_target = {V_init:.6f}&quot;)
+
+bounds_21d = [(0.01, 500.0)] + [(-1000, 1000)] * 20
+
+def V_constraint(Vt):
     def f(x):
-        try: return V_20d(x) - V_target
+        try: return V_21d(x) - Vt
         except: return 1e5
     return f
 
-bounds_20d = []
-for i in range(5):
-    bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
+rng = np.random.default_rng(12345)
+best_at_base = None
+refined_21d = []
 
-# ---------- [1] Re-optimize with multiple methods ----------
-print(&quot;\n[1] Re-optimize 20D best with MULTIPLE methods&quot;)
-
-# Reconstruct starts from 054
-rng = np.random.default_rng(777)
-starts_20d = []
-# start 0: global min 15D converted
-starts_20d.append(p20_global_15d.copy())
-# start 1: flat rich 15D converted
-starts_20d.append(np.array([
-    17.98184, 17.98180, np.cos(7.36020), np.sin(7.36020),
-    2.28006, 2.28005, np.cos(2.24386), np.sin(2.24386),
-    17.32602, 17.32598, np.cos(3.41151), np.sin(3.41151),
-    17.32602, 17.32598, np.cos(11.30888), np.sin(11.30888),
-    2.28007, 2.28006, np.cos(6.19334), np.sin(6.19334),
-]))
-# starts 2-4: baseline perturbation with random seed 777
-baseline_20d = np.array([a_base[0], b_base[0], 1.0, 0.0,
-                         a_base[1], b_base[1], 0.0, 1.0,
-                         a_base[2], b_base[2], -1.0, 0.0,
-                         a_base[3], b_base[3], -0.5, -0.866025,
-                         a_base[4], b_base[4], 0.5, -0.866025])
-for k in range(3):
-    x0 = baseline_20d.copy()
-    x0 += rng.uniform(-2, 2, 20) * np.array([30, 30, 0.5, 0.5]*5)
-    try:
-        V_c = V_20d(x0)
-        if V_c &gt; 0:
-            scale = (V4_base / V_c)**0.25
-            x0 *= scale
-    except: pass
-    starts_20d.append(x0.copy())
-
-# Try multiple methods with tighter tolerances
-methods = [
-    (&#x27;SLSQP_tight&#x27;, &#x27;SLSQP&#x27;, {&#x27;maxiter&#x27;: 1000, &#x27;ftol&#x27;: 1e-12}),
-    (&#x27;trust-constr_tight&#x27;, &#x27;trust-constr&#x27;, {&#x27;maxiter&#x27;: 2000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10}),
-]
-
-refined_20d = {} cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V4_base)}
-
-for method_name, method, opts in methods:
-    print(f&quot;\n  === {method_name} ===&quot;)
-    for k, x0 in enumerate(starts_20d):
-        try:
-            res = minimize(S_20d, x0, method=method, bounds=bounds_20d,
-                           constraints=cons, options=opts)
-            S_val = res.fun
-            V_val = V_20d(res.x)
-            S_chk, fc, flats = S_and_flat_20d(res.x)
-            V4s = simplex_4volumes(vertices_20d(res.x))
-            print(f&quot;    start {k}: S={S_val:10.4f}, flat={fc:2d}, &quot;
-                  f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
-            key = f&quot;{method_name}_s{k}&quot;
-            refined_20d[key] = {&#x27;x&#x27;: res.x.copy(), &#x27;S&#x27;: S_val, &#x27;flat&#x27;: fc,
-                                &#x27;flats&#x27;: flats, &#x27;V4s&#x27;: V4s, &#x27;success&#x27;: res.success}
-        except Exception as e:
-            print(f&quot;    start {k}: FAILED ({type(e).__name__}: {str(e)[:60]})&quot;)
-
-# ---------- [2] Analyze the best 20D result ----------
-all_20d = list(refined_20d.values())
-if all_20d:
-    best = min(all_20d, key=lambda r: r[&#x27;S&#x27;])
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-    print(f&quot;[2] BEST 20D RESULT: S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
-    x = best[&#x27;x&#x27;]
-    V = vertices_20d(x)
-
-    print(f&quot;\n  Parameters (x1, x2, x3, x4) per P_j:&quot;)
-    print(f&quot;  {&#x27;vertex&#x27;:&gt;6s} {&#x27;x1&#x27;:&gt;10s} {&#x27;x2&#x27;:&gt;10s} {&#x27;x3&#x27;:&gt;10s} {&#x27;x4&#x27;:&gt;10s} &quot;
-          f&quot;{&#x27;|(x3,x4)|&#x27;:&gt;10s} {&#x27;|(x1,x2)|&#x27;:&gt;10s}&quot;)
-    for i in range(5):
-        x1, x2, x3, x4 = x[4*i], x[4*i+1], x[4*i+2], x[4*i+3]
-        print(f&quot;  P{i+1:d}     {x1:10.4f} {x2:10.4f} {x3:10.4f} {x4:10.4f} &quot;
-              f&quot;{np.hypot(x3,x4):10.4f} {np.hypot(x1,x2):10.4f}&quot;)
-
-    print(f&quot;\n  |(x3,x4)| values: {[round(float(np.hypot(x[4*i+2], x[4*i+3])), 4) for i in range(5)]}&quot;)
-    print(f&quot;  If all ~1: 15D-consistent; if varying: 20D geometry&quot;)
-
-    # Edge lengths
-    edge_set = set()
-    for s in simplices:
-        for e in combinations(s, 2):
-            edge_set.add(tuple(sorted(e)))
-    lengths = np.array([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
-    print(f&quot;\n  Edge lengths: min={lengths.min():.4f}, max={lengths.max():.4f}, &quot;
-          f&quot;mean={lengths.mean():.4f}, std={lengths.std():.4f}&quot;)
-    print(f&quot;  max/min = {lengths.max()/lengths.min():.2f}&quot;)
-
-    # 4-volumes
-    V4s = best[&#x27;V4s&#x27;]
-    print(f&quot;\n  4-volumes: min={V4s.min():.5f}, max={V4s.max():.5f}, &quot;
-          f&quot;mean={V4s.mean():.5f}, std={V4s.std():.5f}&quot;)
-    print(f&quot;  sorted: {[round(float(x), 4) for x in np.sort(V4s)]}&quot;)
-
-    print(f&quot;\n  Flat triangles ({best[&#x27;flat&#x27;]}):&quot;)
-    for ft in sorted(best[&#x27;flats&#x27;]):
-        print(f&quot;    {ft}&quot;)
-
-    # KKT check
-    def num_grad(f, p, eps=1e-5):
-        g = np.zeros(len(p))
-        for i in range(len(p)):
-            pp = p.copy(); pp[i] += eps
-            pm = p.copy(); pm[i] -= eps
-            g[i] = (f(pp) - f(pm)) / (2*eps)
-        return g
-    gS = num_grad(S_20d, x); gV = num_grad(V_20d, x)
-    lam = np.dot(gS, gV) / np.dot(gV, gV)
-    kkt = np.linalg.norm(gS - lam*gV)
-    print(f&quot;\n  KKT: ||∇S - λ∇V|| = {kkt:.4e}, λ = {lam:.4f}&quot;)
-
-    # Z2 symmetry
-    perm = {1:1, 2:5, 3:4, 4:3, 5:2}
-    def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])]}&#x27;
-    max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
-                       np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
-                   for e in edge_set)
-    print(f&quot;  Z2 symmetry: max edge diff = {max_diff:.4e}&quot;)
-
-    # Smallest eigenvector
-    def num_hess(f, p, eps=1e-5):
-        n = len(p); H = np.zeros((n, n))
-        f0 = f(p)
-        for i in range(n):
-            pp = p.copy(); pp[i] += eps
-            pm = p.copy(); pm[i] -= eps
-            H[i,i] = (f(pp) - 2*f0 + f(pm)) / eps**2
-        for i in range(n):
-            for j in range(i+1, n):
-                ppp = p.copy(); ppp[i]+=eps; ppp[j]+=eps
-                ppm = p.copy(); ppm[i]+=eps; ppm[j]-=eps
-                pmp = p.copy(); pmp[i]-=eps; pmp[j]+=eps
-                pmm = p.copy(); pmm[i]-=eps; pmm[j]-=eps
-                H[i,j] = (f(ppp) - f(ppm) - f(pmp) + f(pmm)) / (4*eps**2)
-                H[j,i] = H[i,j]
-        return H
-
-    H_S = num_hess(S_20d, x)
-    H_V = num_hess(V_20d, x)
-    H_L = H_S - lam * H_V
-    gV_hat = gV / np.linalg.norm(gV)
-    P = np.eye(20) - np.outer(gV_hat, gV_hat)
-    H_proj = P @ H_L @ P
-    eigs, evecs = np.linalg.eigh(H_proj)
-    # sort
-    idx = np.argsort(eigs)
-    eigs = eigs[idx]; evecs = evecs[:, idx]
-
-    # drop constraint mode (smallest |eig| but check)
-    print(f&quot;\n  Tangent eigenvalues ({len(eigs)}):&quot;)
-    print(f&quot;  pos={sum(1 for e in eigs if e &gt; 1e-4)}, &quot;
-          f&quot;neg={sum(1 for e in eigs if e &lt; -1e-4)}&quot;)
-    print(f&quot;  Smallest 5: {[f&#x27;{e:+.3e}&#x27; for e in eigs[:5]]}&quot;)
-    print(f&quot;  Largest 3:  {[f&#x27;{e:+.3e}&#x27; for e in eigs[-3:]]}&quot;)
-
-    # Smallest non-constraint eigenvector
-    for i in range(len(eigs)):
-        if abs(eigs[i]) &gt; 1e-4:
-            vmin = evecs[:, i]
-            print(f&quot;\n  Smallest nontrivial eig: {eigs[i]:+.3e}&quot;)
-            print(f&quot;  Eigenvector (per P_j):&quot;)
-            for j in range(5):
-                print(f&quot;    P{j+1}: {[f&#x27;{vmin[4*j+k]:+.3f}&#x27; for k in range(4)]}&quot;)
-            break
-
-    # ---------- [3] Compare to 15D GLOBAL_MIN ----------
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-    print(&quot;[3] 15D GLOBAL_MIN vs 20D BEST&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
-    # 15D GLOBAL_MIN: S=676.78, flat=2, a=(14.31,12.79,13.98,13.98,12.79)
-    print(f&quot;  15D GLOBAL_MIN: S=676.78, flat=2&quot;)
-    print(f&quot;  20D BEST:       S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}&quot;)
-    print(f&quot;  Drop:            {(676.78 - best[&#x27;S&#x27;])/676.78 * 100:.1f}%&quot;)
-
-    # ---------- [4] Flat=12 case ----------
-    flat12 = [r for r in all_20d if r[&#x27;flat&#x27;] &gt;= 10]
-    if flat12:
-        f12 = min(flat12, key=lambda r: r[&#x27;S&#x27;])
-        print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-        print(f&quot;[4] FLAT-RICH 20D RESULT: S={f12[&#x27;S&#x27;]:.4f}, flat={f12[&#x27;flat&#x27;]}&quot;)
-        print(f&quot;{&#x27;=&#x27;*78}&quot;)
-        x12 = f12[&#x27;x&#x27;]
-        V12 = vertices_20d(x12)
-        V4s12 = simplex_4volumes(V12)
-        print(f&quot;  min4V = {V4s12.min():.3e}&quot;)
-        print(f&quot;  flat triangles ({f12[&#x27;flat&#x27;]}):&quot;)
-        for ft in sorted(f12[&#x27;flats&#x27;]):
-            print(f&quot;    {ft}&quot;)
+for k in range(8):
+    if k == 0:
+        x0 = x_21d_init.copy()
     else:
-        print(f&quot;\n[4] No flat&gt;=10 results found in current run&quot;)
+        x0 = x_21d_init.copy()
+        # perturb in &quot;physical&quot; scale — note: ell also perturbed
+        x0[0] *= rng.uniform(0.7, 1.4)
+        for i in range(20):
+            x0[1+i] += rng.uniform(-1, 1) * (2.0 if i%4&lt;2 else 0.3)
 
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-print(&quot;DONE -- copy the full console output for analysis&quot;)
-print(f&quot;{&#x27;=&#x27;*78}&quot;)
-Hmm, this is quite long. Let me try to trim while keeping the key analyses.
+    cons = {'type': 'eq', 'fun': V_constraint(V_init)}
+    try:
+        res = minimize(S_21d, x0, method='trust-constr', bounds=bounds_21d,
+                       constraints=cons,
+                       options={'maxiter': 4000, 'gtol': 1e-10, 'xtol': 1e-10})
+        Sr, fc, flats = S_and_flat_21d(res.x)
+        V4s = simplex_4volumes(vertices_21d(res.x))
+        refined_21d.append({'x': res.x.copy(), 'S': Sr, 'flat': fc,
+                            'flats': set(flats), 'V4s': V4s,
+                            'ell': res.x[0], 'success': res.success})
+        print(f&quot;    start {k}: S={Sr:10.4f}, flat={fc:2d}, ell={res.x[0]:8.4f}, &quot;
+              f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
+    except Exception as e:
+        print(f&quot;    start {k}: FAILED ({type(e).__name__})&quot;)
 
-Actually the code above is quite comprehensive. Let me think about what&#x27;s most important:
+if not refined_21d:
+    print(&quot;NO RESULTS — exit&quot;)
+else:
+    best_at_base = min(refined_21d, key=lambda r: r['S'])
+    print(f&quot;\n    Best: S={best_at_base['S']:.4f}, flat={best_at_base['flat']}, &quot;
+          f&quot;ell={best_at_base['ell']:.4f}&quot;)
 
-Re-optimize tightly — the success=False needs to be fixed or explained
+    # ---------- [3] Scaling test with 21D ----------
+    print(f&quot;\n[3] V_4 scaling test (21D)&quot;)
+    print(f&quot;    Using best 21D as start; ell scales as V^(1/4)&quot;)
 
-|(x₃,x₄)| check — this is the key question about what the 20D freedom did
+    factors = [0.25, 0.5, 1.0, 2.0, 4.0]
+    results = []
 
-flat=12 case — is it real?
+    print(f&quot;\n{'factor':&gt;7s} {'V_4':&gt;11s} {'S_min':&gt;11s} {'flat':&gt;5s} &quot;
+          f&quot;{'ell':&gt;10s} {'ell/V^.25':&gt;11s} {'Λ_eff':&gt;10s} {'S/V^.5':&gt;10s}&quot;)
+    print(&quot;-&quot;*92)
 
-Symmetry check — tighter
+    for factor in factors:
+        V_target = factor * V_init
+        # Scale initial guess: ell ~ V^0.25
+        x0 = best_at_base['x'].copy()
+        scale = factor ** 0.25
+        x0[0] *= scale
+        x0[1:] *= scale   # scale P_j too
+        cons = {'type': 'eq', 'fun': V_constraint(V_target)}
+        try:
+            res = minimize(S_21d, x0, method='trust-constr', bounds=bounds_21d,
+                           constraints=cons,
+                           options={'maxiter': 4000, 'gtol': 1e-10, 'xtol': 1e-10})
+            Sr, fc, flats = S_and_flat_21d(res.x)
+            V4s = simplex_4volumes(vertices_21d(res.x))
+            V_ach = V4s.sum()
+            ell_opt = res.x[0]
 
-Compare 15D vs 20D — how did geometry change?
+            gS = num_grad(S_21d, res.x); gV = num_grad(V_21d, res.x)
+            lam = np.dot(gS, gV) / np.dot(gV, gV)
+            Lam_eff = lam / 2
 
-Let me also think about the interpretation. The user needs to understand:
+            ell_ratio = ell_opt / (V_ach**0.25)
+            S_ratio = Sr / np.sqrt(V_ach)
 
-Why does S drop 51%? (because the (x₃,x₄) freedom was hiding better geometry)
+            print(f&quot;{factor:7.2f} {V_ach:11.4f} {Sr:11.4f} {fc:5d} &quot;
+                  f&quot;{ell_opt:10.4f} {ell_ratio:11.4f} {Lam_eff:10.4f} &quot;
+                  f&quot;{S_ratio:10.4f}&quot;)
 
-Is the 15D constraint physical? (yes, it came from parametrization P_j = (a_j, b_j, cos φ, sin φ), which puts P_j on a unit circle in the (x₃,x₄) plane)
+            results.append({
+                'factor': factor, 'V': V_ach, 'S': Sr, 'flat': fc,
+                'ell': ell_opt, 'Lam_eff': Lam_eff,
+                'S_over_sqrtV': S_ratio, 'ell_over_V025': ell_ratio,
+                'flats': set(flats)
+            })
+        except Exception as e:
+            print(f&quot;{factor:7.2f}  FAILED: {type(e).__name__}&quot;)
 
-What does |(x₃,x₄)| ≠ 1 mean physically? (P_j is at different &quot;heights&quot; in the 4D space, not all at height 1)
+    # ---------- [4] Scaling analysis ----------
+    print(f&quot;\n{'='*78}&quot;)
+    print(&quot;[4] SCALING ANALYSIS (21D)&quot;)
+    print(f&quot;{'='*78}&quot;)
 
-Actually let me reconsider the physical interpretation. In the original construction:
+    if len(results) &gt;= 3:
+        V_arr = np.array([r['V'] for r in results])
+        S_arr = np.array([r['S'] for r in results])
+        Lam_arr = np.array([r['Lam_eff'] for r in results])
+        ell_arr = np.array([r['ell'] for r in results])
+
+        # S ~ V^α
+        log_V = np.log(V_arr); log_S = np.log(S_arr)
+        alpha, log_c = np.polyfit(log_V, log_S, 1)
+        print(f&quot;\n  S ~ c × V^α:&quot;)
+        print(f&quot;    α = {alpha:.4f}   (expect 0.5 for scale-invariance)&quot;)
+
+        if abs(alpha - 0.5) &lt; 0.01:
+            print(f&quot;    → ✓ SELF-SIMILAR (α = 0.5)&quot;)
+        elif abs(alpha - 0.5) &lt; 0.05:
+            print(f&quot;    → ≈ approximately self-similar&quot;)
+        else:
+            print(f&quot;    → ✗ NOT self-similar (α = {alpha:.4f})&quot;)
+
+        # ell ~ V^β
+        log_ell = np.log(ell_arr)
+        beta, log_ell_c = np.polyfit(log_V, log_ell, 1)
+        print(f&quot;\n  ell ~ V^β:&quot;)
+        print(f&quot;    β = {beta:.4f}   (expect 0.25 for self-similar)&quot;)
+        if abs(beta - 0.25) &lt; 0.01:
+            print(f&quot;    → ✓ ell scales as V^(1/4)&quot;)
+        else:
+            print(f&quot;    → ell scales differently: V^{beta:.4f}&quot;)
+
+        # Λ_eff × √V
+        product = Lam_arr * np.sqrt(V_arr)
+        print(f&quot;\n  Λ_eff × √V_4:&quot;)
+        for r, p in zip(results, product):
+            print(f&quot;    factor={r['factor']:.2f}: Λ_eff × √V = {p:.4f}&quot;)
+        rel_std = np.std(product) / np.mean(product)
+        print(f&quot;    std/mean = {rel_std:.4f}&quot;)
+        if rel_std &lt; 0.02:
+            print(f&quot;    → ✓ CONSTANT — self-similar solution&quot;)
+        elif rel_std &lt; 0.05:
+            print(f&quot;    → ≈ approximately constant&quot;)
+        else:
+            print(f&quot;    → ✗ VARIES — not self-similar&quot;)
+
+        # Flat structure
+        print(f&quot;\n  Flat structure consistency:&quot;)
+        ref_flats = None
+        for r in results:
+            if r['factor'] == 1.0: ref_flats = r['flats']
+        for r in results:
+            same = (r['flats'] == ref_flats) if ref_flats else False
+            print(f&quot;    factor={r['factor']:.2f}: {r['flat']} flats, &quot;
+                  f&quot;same as factor=1? {'YES' if same else 'NO'}&quot;)
+
+    # ---------- [5] Compare 20D vs 21D at V_base ----------
+    print(f&quot;\n{'='*78}&quot;)
+    print(&quot;[5] 20D vs 21D at V_base&quot;)
+    print(f&quot;{'='*78}&quot;)
+    S_20d_at_base = 332.8538
+    print(f&quot;  20D (ell fixed=1): S = {S_20d_at_base:.4f}&quot;)
+    print(f&quot;  21D (ell free):    S = {best_at_base['S']:.4f}, ell = {best_at_base['ell']:.4f}&quot;)
+    print(f&quot;  ΔS = {best_at_base['S'] - S_20d_at_base:+.4f}&quot;)
+    if best_at_base['ell'] &gt; 0.99 and best_at_base['ell'] &lt; 1.01:
+        print(f&quot;  → ell ≈ 1 → 21D reproduces 20D (as expected)&quot;)
+    else:
+        print(f&quot;  → ell = {best_at_base['ell']:.4f} ≠ 1 — different solution&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot;*78)
+print(&quot;DONE -- copy the console output for analysis&quot;)
+print(&quot;=&quot;*78)
+</code></pre>
+<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
+<p><strong>Taulukon <code>ell</code>-sarake ja <code>ell/V^0.25</code></strong>: jos <code>ell</code> skaalautuu V₄^(1/4):n kanssa, niin ℓ × V₄^(−1/4) on vakio. Tämä kertoo, että <strong>ℓ on "oikea" skaala</strong> — koko kompleksi skaalautuu itsesimilaaristi.</p>
+<p><strong><code>S/V^0.5</code>-sarake</strong>: jos pysyy ~vakiona (~79.7 → kaikki rivit samat), niin α = 0.5 ja olemme löytäneet aidon itsesimilaarin ratkaisun.</p>
+<p><strong><code>Λ_eff</code>-sarake</strong>: jos <code>Λ_eff × √V</code> on vakio (&lt; 2 % poikkeama), niin Λ_eff skaalautuu oikein.</p>
+<p><strong>Flat-rakenne</strong>: pitäisi säilyä identtisenä (sama 8 flat-kolmiota) — flatness on rakenteellinen.</p>
+<p><strong>Osio [5]</strong>: jos 21D:n optimi antaa ℓ ≈ 1, se reproduoi 20D:n. Jos ℓ poikkeaa selvästi, 21D löysi aidon uuden ratkaisun.</p>
+<h2 id="mita-taman-jalkeen">Mitä tämän jälkeen</h2>
+<p>Jos α = 0.5 toteutuu → vihreä valo: meillä on <strong>itsesimilaari 14-simplikaation S⁴-ratkaisu</strong>, jolla on hyvin määritelty Λ_eff. Seuraava askel olisi karakterisoida tämä ratkaisu (muoto, särmänpituudet, vertailu tunnettuihin).</p>
+<p>Jos α edelleen ≠ 0.5 → ankkurointi ei ollut ainoa syy. Silloin todennäköisesti:
+- <strong>14-simplikaation kompleksi on liian pieni</strong> itsesimilaarille ratkaisulle — tarvitaan suurempi triangulaatio
+- Tai kyse on aidosta 4D-gravitaation diskreetin mallin fysiikasta (ei odoteta itsesimilaarisuutta)</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (29.6 kt)</summary><div class="thinking-body">The user has provided the console output for test (K). Let me analyze the results.
+
+Key findings:
+
+S scales as V^0.6471 — NOT V^0.5 (scale invariance broken)
+
+Λ_eff × √V_4 varies (not constant)
+
+Flat structure is IDENTICAL (same 8 flats) across all V_4 values
+
+This is very interesting. Let me think about what this means:
+
+Scale invariance of pure Einstein-Hilbert + Λ in 4D requires S ∝ √V_4, so α = 0.5. But we get α = 0.6471
+
+Λ_eff × √V varies from 20.68 to 32.31 (~56% increase) — so shape is V-dependent
+
+But the flat structure is fixed (same 8 flats) — topological/structural feature is V-independent
+
+Wait, let me reconsider. If the solution truly has shape that depends on V, then flat structure could still be preserved if flatness is combinatorial/topological. But actually flatness is a geometric property (dihedral angle sum = 2π), so if shape changes, flatness might change.
+
+Hmm, but the flats are exactly the same 8 triangles. That&#x27;s remarkable.
+
+Actually let me think again. In a self-similar solution, S ∝ V^(n-2)/n = V^(2/4) = V^0.5. If α = 0.65, the solution is NOT self-similar — the geometry truly changes with volume.
+
+But the flat structure being preserved across this deformation means the flatness is a rigid combinatorial/geometric feature — the fact that these specific triangles stay flat is not tied to a particular scale.
+
+Wait — but this is puzzling. If the shape changes, why do the same triangles stay flat?
+
+Possible explanation: the flat=8 subset is determined by an exact geometric identity that holds on a specific submanifold of shape space, and that submanifold happens to intersect all V values. So the flatness locus is a manifold, and we keep finding points on it.
+
+Another possibility: the optimizer keeps hitting the same local minimum &quot;shape&quot; family where the same combinatorial structure of flat triangles appears, even though metric details change.
+
+Actually wait — let me reconsider. Λ_eff varies from 9.9 to 3.87 (factor 2.56 decrease) as V goes from 0.25 to 4 (factor 16 increase). So Λ_eff ~ V^(-1/2)? Let me check:
+
+At V=4.36, Λ=9.90
+
+At V=69.76, Λ=3.87
+
+Ratio of V: 16; ratio of Λ: 2.56. If Λ ~ V^(-1/2), then ratio should be 4. If Λ ~ V^(-1/4), ratio should be 2.
+
+Actually let&#x27;s check Λ × √V:
+
+9.904 × √4.36 = 9.904 × 2.088 = 20.68
+
+3.868 × √69.76 = 3.868 × 8.352 = 32.31
+
+So Λ × √V increases with V, but not dramatically. If it were truly scale-invariant, it would be constant.
+
+Alternatively, let&#x27;s look at Λ × V^α where α is the S exponent (0.65):
+
+9.904 × 4.36^(0.65/2)... no that doesn&#x27;t work dimensionally
+
+Actually let&#x27;s think about what determines Λ_eff. In Einstein-Hilbert + Λ: S = ∫ (R - 2Λ) √g d⁴x = R·V - 2ΛV
+
+So dS/dV = R - 2Λ (at fixed R and Λ... but really R varies with shape)
+
+For Regge action S_Regge = Σ δ_T A_T (dimensionally ~ ℓ² × 1/something?), wait no.
+
+Actually let me think about the dimensional analysis more carefully. Regge action in 4D:
+
+δ_T is dimensionless (angle)
+
+A_T is area ~ ℓ²
+
+So S_Regge ~ ℓ²
+
+But also δ_T ~ ℓ²/R² (deficit angle is curvature × area scale, dimensionally curvature 1/ℓ² × ℓ²)
+
+Hmm, actually in Regge calculus S_Regge = Σ_T A_T δ_T has dimension [length]² (same as action/ℏ in classical limit but for Regge we can treat it as dimensionless after G factors)
+
+For 4D, if we scale all ℓ → sℓ:
+
+A_T → s² A_T
+
+δ_T stays same (angles)
+
+So S → s² S
+
+V_4 → s⁴ V_4
+
+Therefore S ~ V^(2/4) = V^0.5
+
+So α = 0.5 is expected for scale invariance.
+
+We got α = 0.6471. That&#x27;s a significant deviation.
+
+But wait — the Λ_eff varies. If we had truly scale-invariant solutions, Λ_eff × V^(-1/2) would be constant (since Λ has dimension 1/ℓ², and V^(1/4) ~ ℓ, so Λ × V^(1/2) ~ (1/ℓ²) × ℓ² = dimensionless constant).
+
+Hmm let me think about this. In 4D with Λ:
+Einstein: R - 2Λ = 0 (vacuum Einstein with cosmological constant) R is scalar curvature ~ 1/ℓ²
+So Λ ~ 1/ℓ²
+
+If we have a solution at scale ℓ with Λ_ℓ, then at scale sℓ we&#x27;d need Λ_sℓ = Λ_ℓ/s²
+
+So Λ_eff × ℓ² = const = Λ_eff × V^(1/2) = const
+
+But we get Λ_eff × √V varying from 20.68 to 32.31. So the solution is NOT scale invariant in the standard sense.
+
+Let me look at what this means physically.
+
+Alternatively, maybe the scaling is different because the Lagrangian coefficient (1/G) isn&#x27;t being rescaled. Let me think...
+
+Actually wait — in our problem, V_4 IS fixed (by constraint). So we&#x27;re not free to scale both Λ and V. We&#x27;re just asking: given a V_4, what&#x27;s the minimizing shape and what&#x27;s Λ_eff?
+
+If the &quot;true&quot; solution had a specific Λ, then for each V we&#x27;d minimize S_Regge - 2ΛV at that Λ. Since Λ is fixed, changing V_4 changes the effective solution shape.
+
+But we&#x27;re doing the reverse: we fix V_4 and minimize S_Regge at fixed V_4. This gives us Λ_eff(V_4) = (1/2)∂S/∂V_4.
+
+If the theory has a specific Λ, we should find one V_4 where Λ_eff(V_4) = Λ. But Λ_eff varies with V_4.
+
+So what V_4 should we pick? Well, we can&#x27;t pick without knowing Λ.
+
+Hmm, but the real physical question is: does this model have a preferred volume (scale)?
+
+Let me look again. Actually the results show:
+
+Λ_eff = 9.90 at V=4.36 (V^0.5 = 2.09) Λ_eff = 3.87 at V=69.76 (V^0.5 = 8.35)
+
+If Λ_eff ~ V^(-α) with α = ?: log(9.90/3.87) / log(69.76/4.36) = log(2.56) / log(16) = 0.94/2.77 = 0.34
+
+So Λ_eff ~ V^(-0.34) roughly. Hmm, that&#x27;s neither 0.5 nor 0.
+
+Actually let&#x27;s think. If Λ_eff ~ V^β with β = -0.34, then Λ_eff × V^0.34 = const.
+
+Or, if we think of Λ_eff as effective curvature, and curvature ~ 1/R² where R is characteristic radius ~ V^(1/4): Λ_eff ~ V^(-1/2)
+
+But we get ~V^(-0.34) which is weaker scaling.
+
+So the solution is neither self-similar nor &quot;fixed metric + Λ&quot;.
+
+Possible interpretation: the &quot;effective curvature&quot; is not determined purely by volume — there are shape degrees of freedom that matter.
+
+Also interesting: since flat=8 is preserved across all V, that means the flatness is a &quot;topological/structural&quot; feature, robust under volume changes.
+
+Physical interpretation attempts:
+
+The solution is genuinely scale-dependent. This means no unique scale emerges from pure Regge action (as expected in Λ=0), but now with Λ there&#x27;s still no natural scale because we&#x27;re fixing V_4.
+
+Wait — but we don&#x27;t fix Λ, we fix V_4. So actually Λ is emergent. Perhaps we should flip the logic: for a given Λ, find the V_4 where Λ_eff(V_4) = Λ.
+
+This would give a family of solutions parameterized by Λ, each with a specific V_4.
+
+Hmm, this is getting at the heart of the problem. Let me suggest continuing with:
+
+(L) Find Λ fixed points: for a given Λ, which V_4 makes Λ_eff(V_4) = Λ?
+
+Or (L&#x27;) Analyze what determines the shape — is there a specific &quot;canonical&quot; V_4?
+
+Actually wait. Let me think about this differently. Λ_eff × V^0.5 varying means:
+
+Small V: Λ_eff × √V is smaller (20.68)
+
+Large V: Λ_eff × √V is larger (32.31)
+
+Or equivalently, Λ_eff/V^(-0.5) increases with V. Hmm.
+
+Let me try: Λ_eff × V^α with α such that product is constant: log(9.90/3.87) = α × log(69.76/4.36) → 0.94 = α × 2.77 → α = 0.34
+
+So Λ_eff ~ V^(-0.34). That&#x27;s consistent with roughly V^(-1/3).
+
+Or equivalently, if R_eff ~ Λ_eff ~ V^(-1/3) then R_eff ~ V^(-1/3), whereas for a &quot;uniform&quot; shape R_eff should be ~V^(-1/2). So small volumes have higher curvature relative to &quot;expected&quot;.
+
+Alternative viewpoint: what if the &quot;effective dimension&quot; is different from 4? In D dimensions, S ~ V^((D-2)/D):
+
+D=4: S ~ V^(2/4) = V^0.5
+
+D=3: S ~ V^(1/3) = V^0.333
+
+D=5: S ~ V^(3/5) = V^0.6
+
+We got α = 0.647, close to D=5 (0.6) or D=6 (0.667).
+
+Hmm interesting! α = 0.647 ≈ 2/3 ≈ 0.667 = D_eff where (D-2)/D = 2/3 → 3D-6 = 2D → D = 6.
+
+Wait no: (D-2)/D = 0.647 → D-2 = 0.647 D → 0.353 D = 2 → D ≈ 5.67
+
+Or if it were 6, would be (6-2)/6 = 4/6 = 0.667. Close to 0.647.
+
+Hmm, so effective dimension might be ~5-6? But this could just be because the &quot;shape&quot; is not uniform — some parts scale differently from others.
+
+Actually there&#x27;s another possibility: the effective dimension varies with V. That would be weird. Let me not overinterpret.
+
+Key observations to report:
+
+α = 0.647, NOT 0.5: solution is not scale invariant
+
+Flat structure preserved exactly (8 flats) across all V: flatness is structural, not scale-dependent
+
+Λ_eff × √V varies: shape changes with V
+
+Λ_eff ~ V^(-0.34): some effective scaling
+
+Now what should the next step be?
+
+Actually let me reconsider whether this is even a &quot;problem&quot;. In classical GR in 4D:
+
+Pure EH (Λ=0): no S⁴ solution
+
+With Λ&gt;0: round S⁴ is unique solution at specific Λ (Λ × R² = 3)
+
+For our complex:
+
+Fixed V_4: minimize S_Regge → gives a solution with Λ_eff(V_4)
+
+Different V_4 → different Λ_eff
+
+The &quot;physical&quot; solution would be one where Λ_eff equals whatever Λ we chose. But we don&#x27;t have a specific Λ from outside.
+
+So the &quot;true&quot; solution is parameterized by (Λ, V_4) with Λ = Λ_eff(V_4).
+
+Hmm, but in our problem, we&#x27;re not free to choose Λ — we&#x27;re choosing V_4.
+
+Wait — I should be careful. Λ in Einstein-Hilbert is a parameter (fundamental constant of the theory). Different Λ give different solutions. We were given a specific V_4 (baseline) and asked: what&#x27;s the shape?
+
+If we instead fix Λ and vary V_4, we&#x27;d get a unique solution for each Λ.
+
+So the question becomes: which Λ is the &quot;physical&quot; one? Or equivalently, what determines the physical V_4?
+
+One natural answer: the volume scale is where the shape &quot;stabilizes&quot; — i.e., where the shape stops changing with V. But the shape DOES change (Λ_eff × √V varies).
+
+Another: the volume where flat=8 is preserved (all V here).
+
+Hmm, another thought — let me look at this more carefully. Maybe the solution is &quot;asymptotic to scale invariance&quot; at large V?
+
+Λ_eff × √V at V=4.36 → 20.68 at V=69.76 → 32.31
+
+Is this tending to some limit? Let&#x27;s see differences:
+
+20.68 → 23.12 (+2.44)
+
+23.12 → 25.84 (+2.72)
+
+25.84 → 28.89 (+3.05)
+
+28.89 → 32.31 (+3.42)
+
+Steps increasing but slowing? Hard to say from 5 points. Could converge to ~40 or could keep growing slowly.
+
+If asymptotically scale-invariant (Λ_eff × √V → const), then at large V we&#x27;d see convergence. Not clear from these 5 points.
+
+Another thing worth noting: at V=4.36, flat=8 AND min4V=0.092 is still healthy (not collapsed). So this isn&#x27;t a degeneracy.
+
+OK, let me structure my response. I&#x27;ll:
+
+Report key findings clearly
+
+Point out that α ≠ 0.5 means NOT self-similar
+
+Note the flat structure is rigid
+
+Discuss Λ_eff scaling
+
+Suggest next steps
+
+What next steps would be natural?
+
+(L) Follow the Λ_eff(V) curve more densely — is Λ_eff × √V converging to some value? Or diverging?
+
+(M) Direct Regge equations ∂S/∂ℓ_e = 0 — instead of fixing V, solve the 25 equations directly. This is the pure canonical form of Regge equations.
+
+(N) Analyze WHY α ≠ 0.5 — is there a specific reason? Perhaps because (a) the complex is not topologically S⁴ in some subtle way, or (b) because the reference &quot;flat&quot; (A, B, O) plane gives an absolute scale that&#x27;s NOT rescaled (A=(1,0,0,0) and B=(0,1,0,0) are fixed at 1!).
+
+OH! This is important! The A and B coordinates are FIXED at length 1 from O. So the &quot;size&quot; of the edge AB (and hence the &quot;size&quot; of the reference plane) is fixed.
+
+If we scale V_4 by factor 16, but the AB edge is still fixed at |AB| = √2, then we&#x27;re forcing a mismatch between the &quot;inner&quot; scale (AB) and the &quot;outer&quot; scale (V_4).
+
+This means the shape is NOT free to scale uniformly — the (O, A, B) triangle is pinned. So there&#x27;s no pure scale-invariance possible!
+
+Let me verify: in our parametrization, O, A, B are FIXED. P_j are free 4D coords. So V_4 includes both the AB contribution and the P_j contribution. If V_4 is multiplied by 16, we cannot just scale everything by 2 because A, B are fixed.
+
+This is a very important insight. The α ≠ 0.5 could be a consequence of this anchoring.
+
+Let me suggest a fix: scale O, A, B too! Or more generally, consider a &quot;completely free&quot; 25D formulation where ALL coordinates are free, with O at origin and using a gauge fixing (e.g. A fixed at (1,0,0,0) via translation+rotation+gauge).
+
+Actually the natural formulation would be:
+
+All 8 vertices free = 32 coords
+
+Mod out by 4D translations (4) and rotations (6) = 22 physical DOF
+
+Or fix O=(0,0,0,0), A=(1,0,0,0), B=(0,1,0,0) after gauge-fixing = 20 DOF
+
+But wait — fixing |OA| = |OB| = 1 and angle AOB = 90° is NOT general. The general gauge fixing would be:
 
 O = (0,0,0,0)
 
-A = (1,0,0,0), B = (0,1,0,0)
+A = (ℓ_A, 0, 0, 0) — A along x-axis at some length ℓ_A
 
-P_j = (a_j, b_j, cos φ_j, sin φ_j)
+B = (b₁, b₂, 0, 0) — B in x-y plane at some position (b₁, b₂)
 
-The (x₃,x₄) part is on the unit circle. Why? In 029-032, this was chosen to move the P_j vertices away from the (a_j, b_j) plane where they&#x27;d be degenerate with O, A, B.
+With ℓ_A, b₁, b₂ free. Then we have 20 + 3 = 23 DOF (or more if we don&#x27;t fix perpendicularity).
 
-But the (x₃,x₄) = (cos φ, sin φ) choice forces |(x₃,x₄)| = 1 exactly. This is arbitrary.
+Hmm actually for gauge fixing 4D: 4 translations + 6 rotations = 10 gauge freedoms. 32 - 10 = 22 physical DOF.
 
-In 20D, |(x₃,x₄)| can vary per vertex. This is more general.
+To gauge-fix: O=(0,0,0,0), A=(ℓ_A, 0, 0, 0), B=(b₁, b₂, 0, 0). That fixes 10 = 4+1+1+2... wait:
 
-If in the 20D minimum, all |(x₃,x₄)| = c (same value), then it&#x27;s like a uniform scale in the (x₃,x₄) plane. If they&#x27;re different, the geometry is truly 4D-irregular.
+O=(0,0,0,0): 4 conditions (translation)
 
-OK, let me finalize the response. Key points:
+A=(ℓ_A, 0, 0, 0): 3 conditions (A on x-axis), ℓ_A is free parameter
 
-Confirmed: 15D GLOBAL_MIN is TRUE local min (λH_V fix worked)
+B=(b₁, b₂, 0, 0): 2 conditions (B in xy-plane), b₁, b₂ free parameters
 
-Confirmed: 15D FLAT_RICH is index-1 saddle
+Total: 4+3+2 = 9 conditions. Plus we need one more. Setting A=(1,0,0,0) uses up one more (fixing ℓ_A=1), so we have A, B fixed exactly. That&#x27;s 10 conditions total (translation 4 + rotations 3 + something else).
 
-Big new finding: 20D drops S by 51% (333 vs 676) — the (x₃,x₄)=1 constraint was significant
+Hmm let me count more carefully. 4D has 4 translations + 6 rotations = 10 gauge freedoms. To eliminate all 10:
 
-Concern: all 20D runs say success=False — need tighter optimization
+O = (0,0,0,0): 4 conditions (translations)
 
-New: flat=12 appears (start 9, S=336.77)
+A = (ℓ_A, 0, 0, 0): 3 conditions (3 rotations that put A on x-axis)
 
-Preserved: flat=8 in best 20D result (S=332.86)
+B = (b₁, b₂, 0, 0): 2 conditions (rotations that keep A on x-axis and put B in xy-plane)
 
-min4V improvement: 20D gives 0.226 vs 0.036 baseline — much more regular geometry
+Total: 4+3+2 = 9 conditions, leaving 1 more rotation? No wait.
 
-Next step: (J) verification and characterization
+Let&#x27;s think about rotation group SO(4). Its dimension is 6. Fixing A on x-axis uses 3 (rotations that move A). Then fixing B in xy-plane: after A is on x-axis, we have SO(3) acting on the other 3 coords (y, z, w). To put B in xy-plane uses 1 rotation of that SO(3) (rotate around x-axis). So 6 total rotations used.
 
-Let me be concise but thorough in the response. Let me structure:
+Then SO(3) of remaining (y, z, w) rotations still has 2 dimensions (rotations around x-axis don&#x27;t fix A anymore since A is on x-axis, but they still act on B in xy-plane which is fixed... wait).
 
-Analysis of 054 (focused, 4 key points)
+Actually let me redo:
 
-What this means (physical interpretation)
+SO(4) = 6 parameters
 
-(J) code
+Fixed A = (ℓ, 0, 0, 0): we used 3 rotations + 4 translations, so far 7
 
-Then I should keep the response reasonably tight.
+Fixed B = (b₁, b₂, 0, 0): B&#x27;s y and w components must be zero. That&#x27;s 2 conditions. But only 2 rotations left? We used 3 rotations to put A on x-axis, leaving 3 rotations (those preserving x-axis, i.e. SO(3) on (y,z,w)).
 
-Let me finalize the code. The one issue I noticed — I need to make sure the 15D GLOBAL_MIN is reproduced (S=676.78), and then get the 20D results properly.
+To put B (which is in some direction) into xy-plane (so B_w = 0), we use 1 rotation. Then B_y, B_z are free but we can also rotate in (y,z) plane if we want...
 
-Actually, let me think about the &quot;success=False&quot; issue more carefully:
+Hmm, the remaining SO(2) rotation in the (y,z) plane preserves x-axis and xy-plane. So after fixing A, B as above, there&#x27;s still SO(2) freedom (rotation around x-axis in (y,z) plane) IF B is on z=0 too.
 
-trust-constr with maxiter=300 in 054 — likely hit maxiter
+Wait, but we set B = (b₁, b₂, 0, 0), so B has b_w = 0. But rotation in (z,w) plane changes B_w from 0 to something. So we can&#x27;t do that rotation. Similarly (y,z) plane rotation would change B_y, B_z. Hmm.
 
-Need to increase maxiter significantly (2000+)
+OK let me just count: SO(4) has 6 dim. To eliminate all rotations:
 
-gtol, xtol should be tighter (1e-10 or 1e-12)
+Fix A along x-axis: 3 conditions (2 remaining SO(3) still acts on other coords)
 
-Also, the flat=12 case in 054 was start 9. I don&#x27;t know its x-vector. But I can re-generate it by running the same seed and conditions.
+Within SO(3) on (y,z,w), fix B in xy-plane: puts B_w = 0 (1 condition, but there&#x27;s more freedom)
 
-Actually, better approach: just re-run the multi-start with tight tolerances and collect results. Let me be careful about reconstruction.
+Actually the standard gauge fixing for lattice gravity: O=(0,0,0,0), A=(1,0,0,0), B=(0,1,0,0)... but that over-fixes since A, B don&#x27;t need to be unit length or orthogonal!
 
-Hmm, but 054&#x27;s start 1 gave the best S=332.86. I want to preserve that. The x vector wasn&#x27;t printed. So I need to recover it. Either:
+OK, I think the cleanest way is: 32 vertices - 4 translations - 6 rotations = 22 physical DOF.
 
-Re-optimize from 15D GLOBAL_MIN converted (which was start 0, gave S=334.28)
+Our 20D parametrization: O, A, B fixed (each 4 coords) = 12 fixed, P1..P5 free = 20 free. Total = 32 - 12 = 20 physical DOF, but 12 fixed includes some gauge freedoms (10) plus 2 extra (fixing |OA|=|OB|=1 and angle AOB=90°).
 
-Or re-generate the random seed 777 sequence
+So our 20D is 22D gauge-fixed MINUS 2 extra constraints. That&#x27;s the extra constraint I was thinking about!
 
-Both should work. Let me use both approaches.
+The 2 extra constraints:
 
-Wait, but start 1 was flat_rich 15D converted, which gave S=332.86. And start 0 was GLOBAL_MIN 15D converted, giving S=334.28. So the flat_rich 15D point, when allowed 20D freedom, gives a LOWER minimum than GLOBAL_MIN 15D!
+|OA| = 1 (fixes overall length scale in one direction)
 
-That&#x27;s very interesting: the 15D index-1 saddle (FLAT_RICH) becomes a better 20D starting point than the 15D minimum (GLOBAL_MIN).
+A·B = 0 (fixes angle AOB)
 
-Let me include this in the analysis and code.
+If we want to be gauge-invariant, we&#x27;d need to let O, A, B move (with appropriate gauge fixing, e.g., &quot;center of mass at origin, A along x-axis, B in xy-plane, and |OA| = |OB| = 1&quot; as gauge conditions — but those gauge conditions are things we CAN impose for convenience, not constraints to violate).
 
-OK let me finalize. I&#x27;ll trim the code a bit and make it comprehensive.
+Actually wait. For gauge-invariance we should be able to gauge-fix to A=(1,0,0,0), B=(0,1,0,0) IF the gauge conditions are just &quot;put A on x-axis at some length ℓ_A, B in xy-plane at some (b₁, b₂)&quot;. But the FULL gauge fixing needs to allow ℓ_A, b₁, b₂ to vary.
 
-Actually one more concern: the code with num_hess 20x20 is O(20^2) ~ 400 evaluations of S_20d per Hessian. That&#x27;s fine. And 15D num_hess is 15^2 ~ 225 evals. All manageable.
+So actually I think our 20D parametrization is: 32 total coordinates, with 10 gauge fixings (O=0, A on x-axis, B in xy-plane) AND 2 extra constraints (|OA|=1, |OB|=1, A⊥B).
 
-But the multi-start with trust-constr takes a while. Let me limit to 5 starts per method.
+Wait, |OA| = |OB| = 1 means 1 extra constraint (both fixed to 1). And A·B = 0 is another. So 2 extra constraints.
 
-Actually let me not run too many starts. Better: take the 5 &quot;good&quot; starts from 054 (S&lt;350) and re-optimize each with 2 methods and tighter tolerance. And also try the 2 previous 15D points converted to 20D.
+But in our 20D, we don&#x27;t let O, A, B move at all. We just fix them at their baseline positions. That&#x27;s 12 coordinates fixed. Gauge fixing should only fix 10. So we&#x27;re over-fixing by 2.
 
-Total: 5 x 2 = 10 optimization runs. Should be fast.
+This over-fixing means our 20D is really 22D gauge-fixed minus 2 constraints. The extra constraints are: |OA| = 1, |OB| = 1, and A·B = 0. Actually |OA|=1 and A·B=0 determines B&#x27;s location along x... no wait:
 
-Let me finalize:
+If A = (1, 0, 0, 0), |OA| = 1 automatically.
+If B = (0, 1, 0, 0), |OB| = 1 and A·B = 0.
+
+So fixing A = (1,0,0,0) uses: 3 gauge freedoms for direction + 1 for length = 4 conditions on A.
+Similarly fixing B = (0,1,0,0) uses: 2 gauge (in remaining SO(3)) + 1 for length + 1 for perpendicularity = 4 conditions on B.
+
+Total: 4 + 4 = 8 conditions, not 10. Hmm.
+
+Wait, let me recount. To fix A completely at (1,0,0,0):
+
+Translate O to origin: 4 conditions (uses 4 of 10 gauge)
+
+Rotate A onto x-axis: 3 conditions (uses 3 of 6 remaining)
+
+Scale so |A| = 1: 1 condition (but scaling is not a gauge freedom if we don&#x27;t have scale invariance in the action)
+
+So without scale invariance, we have 7 gauge freedoms used. With scaling allowed (4D is scale invariant in the Einstein-Hilbert action at Λ=0), we&#x27;d use 8.
+
+Then to fix B at (0,1,0,0):
+
+Rotate B into xy-plane: uses SO(2) rotations in (y,z,w) plane. Actually rotations around x-axis are SO(3) on (y,z,w). To put B at (b₁, b₂, 0, 0), use 1 rotation (puts B in xy-plane within (y,z)).
+
+Fix |B| = 1: 1 condition
+
+Fix angle A·B = 0: 1 more condition
+
+Hmm this is getting complicated. Let me just accept the fact that our 20D parametrization does something specific, and the α ≠ 0.5 might be an artifact of fixing A, B.
+
+Actually let me look at the more physical version: if we want SCALE INVARIANCE, we should let A, B scale too. But then we can&#x27;t have O, A, B fixed at specific values.
+
+Let me suggest: (L) Scale A and B with the configuration — set A = (ℓ, 0, 0, 0), B = (0, ℓ, 0, 0) with ℓ a free parameter. Then we have 20 + 1 = 21 free parameters. Actually we need to be careful: we scale A and B, but this is like letting the &quot;inner&quot; scale vary with V_4.
+
+Hmm actually wait. If we let A, B scale, then we can rescale everything uniformly. In that case, the shape is invariant and only the overall scale matters. Then Λ_eff × √V = const (true scale invariance). Let me test this!
+
+Or alternatively: maybe the α ≠ 0.5 is not a bug but a real feature of the model. The 14-simplex complex, due to its small size, has strong &quot;anisotropy&quot; that doesn&#x27;t wash out at any scale.
+
+Hmm. Let me also think about this: what if the flat=8 constraint is contributing to the α ≠ 0.5? The flat subset is preserved, and if flatness is a discrete property, the &quot;shape&quot; is somewhat pinned.
+
+OK let me not overthink this. Let me report the findings clearly and suggest the two tests:
+
+Scale A, B with ℓ (add ℓ to the parametrization) — see if this restores α = 0.5
+
+Dense scan of Λ_eff(V) — see asymptotic behavior
+
+Actually, there&#x27;s a much simpler explanation I should check first. Let me re-examine.
+
+If A, B are fixed at (1,0,0,0) and (0,1,0,0), then the edge AB has length √2. This edge length is an additional &quot;ruler&quot; that&#x27;s the same for all configurations (all our V_4 test cases). The P_j positions relative to this &quot;ruler&quot; determine the geometry.
+
+At large V_4, the P_j are far from the AB plane (roughly), and small changes in AB&#x27;s &quot;anchoring effect&quot; are relatively small. So at large V_4, maybe we converge to a scale-invariant family.
+
+Actually the numbers show Λ_eff × √V INCREASING with V. So the &quot;shape&quot; is getting MORE compact, or Λ is getting relatively smaller... hmm.
+
+Or: at small V_4, P_j are close to AB plane, so AB dominates. At large V_4, P_j are far, AB is small perturbation. So the shape changes from &quot;AB-dominated&quot; to &quot;P-dominated&quot;.
+
+This would explain the α ≠ 0.5.
+
+OK let me write the response. I&#x27;ll be structured:
+
+1. Key findings:
+
+α = 0.647 ≠ 0.5 → solution is NOT self-similar in 4D
+
+Λ_eff × √V_4 varies (20.7 → 32.3, +56%)
+
+Flat structure is RIGID (same 8 flats at all V)
+
+2. Possible explanations:
+
+(a) A, B fixed at (1,0,0,0) and (0,1,0,0) anchor the geometry — this &quot;ruler&quot; is not scaled with V_4
+
+(b) The complex itself has inherent anisotropy (small size)
+
+(c) Genuine physics of 4D quantum gravity on this triangulation
+
+3. Test: let A, B scale too (add ℓ parameter) — this should restore scale invariance if (a) is the cause.
+
+4. What does Λ_eff ~ V^(-0.34) mean?
+
+Let me draft. And then the code for (L).
+
+Actually, I realize the code for (L) needs to be careful about how we let A, B scale. Simple approach: add a parameter ℓ that scales A and B:
+
+A = (ℓ, 0, 0, 0)
+
+B = (0, ℓ, 0, 0)
+
+Then 21 parameters total. Constraint V_4 = V_target. Minimize S.
+
+If the answer is α = 0.5, then (a) is the cause. If still α ≠ 0.5, then it&#x27;s intrinsic to the model.
+
+Actually hmm, but then Λ_eff would need to scale too. Let&#x27;s think about it.
+
+For a truly self-similar solution:
+
+ℓ_P ~ s ℓ_P
+
+A, B scale by s
+
+V_4 ~ s⁴ V_4
+
+S ~ s² S
+
+Λ_eff ~ 1/s² Λ_eff = Λ_eff / s²
+
+If we scale V_4 by 16, then s = 16^(1/4) = 2, and Λ_eff should scale by 1/4. So Λ_eff(V=4×V_base) should be Λ_eff(V_base)/4.
+
+Observed:
+
+Λ_eff at factor=1 is 6.19
+
+Λ_eff at factor=4 is 3.87
+
+Ratio: 3.87/6.19 = 0.625. Not 0.25 (that would be 1/4 = 0.25 if self-similar with s=2).
+
+So truly not self-similar even ignoring A, B scaling.
+
+Hmm. Let me think about what the observed scaling means.
+
+Λ_eff ~ V^(-0.34). If Λ_eff were ~ V^(-0.5), we&#x27;d have self-similar (s=2 → Λ ~ 1/4, but observed ~ 0.63).
+
+If Λ_eff were ~ V^(-0.25), that would be weird (not a natural dimension).
+
+Λ_eff ~ V^(-1/3) is what we see approximately. In 3D, self-similar would give Λ ~ 1/ℓ² ~ 1/V^(2/3), which is V^(-0.667), not V^(-0.333).
+
+Or maybe: S ~ V^(2/3) is the 3D scaling. In 3D, S ~ V^(2/3) where V is 3-volume. Hmm.
+
+Actually maybe we&#x27;re seeing some &quot;effective dimension&quot; different from 4. But this complex is genuinely 4D combinatorially...
+
+Let me check: if α = 0.647, then S ~ V^0.647. If we interpret this as D_eff where (D-2)/D = 0.647: D = 2/(1-0.647) = 2/0.353 = 5.67. Weird value.
+
+If we interpret as &quot;effective dimension in some other formula&quot;... I don&#x27;t know.
+
+Let me focus on testing (a): scale A, B. That&#x27;s the cleanest test.
+
+Actually, let me also suggest examining the shape at different V_4 more carefully — maybe the &quot;flat&quot; nature pins things, or maybe there&#x27;s some feature like &quot;at large V_4, the P&#x27;s pull far apart while A, B stay near&quot; or similar.
+
+OK let me write the code and response.
+
+For the code (L), I&#x27;ll:
+
+Add ℓ parameter that scales A, B
+
+Optimize at V_4 = {0.25, 1, 4} × V_base
+
+Compare: does α become 0.5?
+
+Also characterize the shape at each V_4 (are P_j more spread out at large V?)
+
+Also I should consider: maybe the &quot;true&quot; gauge-invariant formulation is 25D edge-length formalism. That&#x27;s the canonical Regge formulation. Let me consider suggesting that too.
+
+Hmm, but for a complete test, let me focus on the simplest fix first: scale A, B.
+
+Also, one more thought: the α = 0.647 might be showing that at very large V, we&#x27;d get a different α. Let me suggest a wider range of V values.
+
+Let me write the response and code.
+
+Actually wait, let me think about the fixed A, B issue more carefully.
+
+In gauge-fixed formulation:
+
+O = (0, 0, 0, 0)
+
+A = (ℓ_A, 0, 0, 0)
+
+B = (b₁, b₂, 0, 0)
+
+The parameters ℓ_A, b₁, b₂ are NOT gauge freedoms, they&#x27;re physical. They describe the &quot;size&quot; of the AB segment.
+
+Our parametrization fixes ℓ_A = 1, b₁ = 0, b₂ = 1. This is 3 extra conditions beyond gauge fixing.
+
+Adding them back = 23 free parameters (instead of 20). Let&#x27;s call this 23D generalized.
+
+Even more generally, we could let ALL 8 vertices move (32 params), gauge fix 10 = 22 physical. Adding scale (like self-similar) = 1 more, but that&#x27;s gauge if we have scale invariance.
+
+Let me think about the cleanest next test. Two options:
+
+Option A: scale A, B (add ℓ) — 21D, tests if AB anchoring is the cause
+Option B: full 23D (O, A, B gauge-fixed generically) — 23D, tests scale invariance more properly
+
+Let me suggest Option A first (simpler, more targeted). Or do both.
+
+Actually, let me think about what&#x27;s physically most interesting. If the model has some natural &quot;shape&quot; that&#x27;s determined by the 14-simplex combinatorics, then any scale-fixing gauge should work. But if the shape is &quot;locked&quot; by A, B being at specific positions, then the gauge choice matters.
+
+The cleanest test: use 23D parametrization (O=(0,0,0,0) fixed, but A=(ℓ,0,0,0), B=(b₁,b₂,0,0) with ℓ, b₁, b₂ free). Then V_4 varies freely (no additional constraint needed except V_4 = V_target). This is what&#x27;s called &quot;fully gauge-fixed&quot; formulation.
+
+Let me write this.
+
+Actually I realize there might be an issue with just letting ℓ scale: if we let ℓ scale AND we constrain V_4 = V_target, we might find that the optimal ℓ is always proportional to V_target^(1/4). In that case, the shape is truly self-similar and we&#x27;d get α = 0.5.
+
+Let me code this up.
 
 python
-# Best starts from 054 (approximate reconstruction)
-starts = [
-    (&quot;15D_GLOBAL&quot;, p20_global_15d),
-    (&quot;15D_FLATRICH&quot;, p20_flat_15d),
-    # starts 2-4 from rng(777) random sequence
-    (&quot;rand_0&quot;, ...),
-    (&quot;rand_1&quot;, ...),
-    (&quot;rand_2&quot;, ...),
-]
-Hmm, actually the flat=12 case was start 9, not in 0-4. So I&#x27;ll miss it. But the user should know about it, and might want to explore it separately.
+# Add ℓ parameter that scales A and B
+# p = [ℓ, x_P1(4), x_P2(4), ..., x_P5(4)]  → 21 params
+# Or p = [ℓ, b₁, b₂, ...]  → 23 params (fully gauge-fixed)
+Actually let me do 21D first (just ℓ), because it&#x27;s cleaner.
 
-Alternative approach: run multi-start with 10-15 starts, tight tolerances, trust-constr, and check if flat=12 reappears.
+Wait, let me also consider: should we scale A and B together with ℓ? Yes:
 
-Let me do:
+A = (ℓ, 0, 0, 0)
 
-Re-run 10 starts (including 15D-converted starts) with tight tolerances
+B = (0, ℓ, 0, 0)
 
-Characterize any S&lt;400 results
+That preserves the &quot;unit square&quot; structure but scales it.
 
-Specifically look for flat&gt;=10 results
+21D: ℓ + 20 P_j coords.
 
-This should be more robust.
-
-Let me finalize the code:
+Let me code this.
 
 python
-# (J) - final version
-# - [1] Tight re-optimization from 15D-derived starts + random starts
-# - [2] Characterize best 20D result (geometry, |(x3,x4)|, symmetry, Hessian)
-# - [3] Investigate flat-rich 20D results
-# - [4] Compare 15D vs 20D
-Actually, let me simplify. I&#x27;ll do:
+def vertices_21d(p):
+    ell = p[0]
+    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
+         &#x27;A&#x27;: np.array([ell,0.,0.,0.]),
+         &#x27;B&#x27;: np.array([0.,ell,0.,0.])}
+    for i in range(5):
+        V[f&#x27;P{i+1}&#x27;] = np.array(p[1+4*i:5+4*i])
+    return V
+Then optimize S at various V_4.
 
-2 starts (15D GLOBAL, 15D FLATRICH) + 8 random (with a fresh seed)
+Also, since A, B now scale, we should expect:
 
-Tight trust-constr (maxiter=2000, gtol=1e-10)
+S ~ V^0.5 (self-similar)
 
-Characterize results
+Λ_eff × √V = const
 
-Let me write out the final code carefully.
+Shape of P_j relative to ℓ should be V-independent
 
-Actually looking at this again, the code is getting long. Let me make it focused and tight. The key things I want:
+Let me test this.
 
-Tight optimization (multiple methods)
+Also good idea: check what the optimal ℓ is at each V_4. If ℓ ~ V^(1/4), then scale invariance is restored.
 
-|(x3,x4)| check
+OK let me write the response.
 
-Symmetry with tight tolerance
+One more thought: also important to look at whether the flat=8 structure survives 21D. If yes, then it&#x27;s truly scale-invariant AND flat=8 is a robust feature.
 
-Smallest eigenvector
+Alright, drafting the response now.
 
-flat=12 search
+Also — the user showed me a warning message:
 
-OK final code plan:
+text
+UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.
+This is a benign warning from trust-constr suggesting it&#x27;s using quasi-Newton. Not a problem — it converged successfully in all cases.
 
-python
-# (J) 20D verification — three parts
-# [1] Tight re-optimization from 15D-derived starts, both methods
-# [2] Full characterization of best 20D
-# [3] flat=12 case: multi-start with tight tolerance, look for flat&gt;=10
-I&#x27;ll keep the code as-is above but maybe trim. Let me just go with it.
+Let me now write up the analysis and code.
 
-Let me count the length... it&#x27;s substantial but that&#x27;s expected for this analysis.
+Structure of response:
 
-Actually let me streamline: I&#x27;ll skip the &quot;compare 15D vs 20D&quot; section details since 20D parameters will show |(x3,x4)| values, and that&#x27;s the key comparison.
+Key findings recap
 
-Final code I&#x27;ll use:
+Why α ≠ 0.5 (my hypothesis: A, B anchoring)
 
-Hmm, thinking more, let me make the code shorter and more focused. Key sections:
+Testing this (code L)
 
-Re-optimize 15D-derived 20D starts with tight tolerance
+What to look for
 
-Characterize best
+Let me draft.
 
-Look for flat=12 with multi-start
+Actually wait, I want to double-check my understanding of what&#x27;s happening. The scaling:
 
-Let me trim aggressively:
+V_4 factor = 0.25 → S = 136.88, Λ_eff = 9.904
 
-python
-# (J) 20D minimum verification
-Let me just go with what I have but trim comments. Actually it&#x27;s fine, comprehensive is good.
+V_4 factor = 4.00 → S = 822.64, Λ_eff = 3.868
 
-One thing I want to add: check if the 20D result is &quot;on the unit circle&quot; for any P_j — i.e., if |(x₃,x₄)| = 1 for some P_j but not others. That would be very informative.
+Ratio S: 822.64/136.88 = 6.01. Ratio V_4^0.5: √(4.00/0.25) = √16 = 4. So S scales faster than V^0.5. If S ~ V^0.647, then S(4)/S(0.25) = 16^0.647 = 6.00. ✓ Consistent.
 
-OK let me write the final response.</div></details></main>
+Ratio Λ_eff: 3.868/9.904 = 0.391. Ratio V_4^(-0.5): (4.00/0.25)^(-0.5) = 16^(-0.5) = 0.25. So Λ_eff scales LESS than V^(-0.5). If Λ ~ V^(-0.34), then Λ(4)/Λ(0.25) = 16^(-0.34) = 0.39. ✓
+
+Interesting. So Λ_eff is falling slower than V^(-1/2) would predict.
+
+Physical interpretation: at small V_4, the geometry has relatively higher curvature (Λ_eff); at large V_4, relatively lower curvature. So &quot;density of curvature&quot; is higher at small V.
+
+For self-similar solution, Λ_eff ~ V^(-1/2), which would mean curvature × V^(1/2) is constant.
+
+But we&#x27;re seeing curvature × V^(0.34) ~ constant. So the geometry is &quot;more curved than expected&quot; at small V.
+
+Physical reason: at small V_4, the (A, B, O) reference triangle with |OA| = |OB| = 1 dominates. The AB edge has length √2. If V_4 is small (say V_4 = 4), then most of V_4 could be &quot;occupied&quot; by the AB-related region. If V_4 is large, the AB region is a small fraction.
+
+Actually here&#x27;s the thing: the fixed AB triangle contributes to V_4. The 14 simplices all involve O, A, or B (let me verify — the 5 &quot;kirjasivua&quot; are all OAB-* and the 9 &quot;korjaussimplikaatiota&quot; involve O-A, O-B, or A-B as edges). Yes! Every simplex has at least one of O, A, B.
+
+So the AB reference triangle is not just a boundary, it&#x27;s PART of every simplex. This means V_4 is &quot;polluted&quot; by the fixed AB plane.
+
+At small V_4, the P_j have to be very close to O, A, B to make V_4 small. The result: degenerate geometry with high curvature.
+
+At large V_4, the P_j can be far away, and the AB contribution is small.
+
+This is the physical explanation for why α ≠ 0.5: the fixed AB reference contaminates V_4.
+
+To test this: let A, B scale with ℓ. Then at small V_4, the AB plane is also small, and at large V_4, it&#x27;s also large. The &quot;shape&quot; becomes scale-invariant.
+
+Great, this is a testable hypothesis. Let me code it.
+
+Alright, writing the response.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -1,114 +1,105 @@
-# 053-koodi-konsolituloste — Konsolituloste (H): 15D-Hessianin ominaisarvot ja Z₂-automorfismiryhmä
+# 053-koodi-konsolituloste — Konsolituloste (J): 20D-minimin KKT- ja Hessian-verifiointi (S = 332.86, flat = 8)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_053_20d_minimum_verification.ipynb
 
 ## Content
 ==============================================================================
-(H) HESSIAN + FULL AUTOMORPHISM GROUP
+(J) 20D MINIMUM VERIFICATION + CHARACTERIZATION
 ==============================================================================
 
-[1] Refine known minima
-  GLOBAL_MIN: S=676.779943, flat=2, success=True
-  FLAT_RICH: S=761.123870, flat=8, success=True
+[1] Tight re-optimization (V_target = 17.440541)
+  from_15D_global: S=334.279890, flat=2, min4V=9.357e-02, success=True
+  from_15D_flatrich: S=332.855154, flat=8, min4V=2.263e-01, success=True
 
-[2] HESSIAN (15x15, unconstrained)
+[2] Multi-start tight (10 starts, seed=5555, trust-constr)
+  start  0: S=  334.2799, flat= 2, min4V=9.357e-02, success=True
+  start  1: S=  332.8552, flat= 8, min4V=2.263e-01, success=True
+  start  2: S=  336.5299, flat=10, min4V=1.379e-01, success=False
+  start  3: S=  333.2669, flat= 4, min4V=1.825e-01, success=False
+  start  4: S=  335.4875, flat= 4, min4V=7.785e-02, success=False
+  start  5: S=  333.2642, flat= 4, min4V=1.807e-01, success=False
+  start  6: S=  333.2518, flat= 2, min4V=1.463e-01, success=False
+  start  7: S=  338.4682, flat=10, min4V=6.971e-02, success=False
+  start  8: S=  333.2643, flat= 4, min4V=1.819e-01, success=False
+  start  9: S=  333.8218, flat= 8, min4V=2.306e-01, success=False
 
-  GLOBAL_MIN:  S=676.7799
-    Positive: 10   Negative: 5   Zero/near-zero: 0
-    Eigenvalues (sorted):
-      λ 1 =  -9.8488e+01  [-]
-      λ 2 =  -9.3459e+01  [-]
-      λ 3 =  -5.0587e+01  [-]
-      λ 4 =  -3.6455e+01  [-]
-      λ 5 =  -2.9896e-01  [-]
-      λ 6 =  +5.8612e-01  [+]
-      λ 7 =  +1.1523e+00  [+]
-      λ 8 =  +2.4143e+00  [+]
-      λ 9 =  +2.9686e+00  [+]
-      λ10 =  +9.2347e+00  [+]
-      λ11 =  +1.1368e+01  [+]
-      λ12 =  +5.7993e+01  [+]
-      λ13 =  +6.2377e+01  [+]
-      λ14 =  +1.2673e+02  [+]
-      λ15 =  +1.4487e+02  [+]
+==============================================================================
+[3] BEST 20D RESULT: S=332.855154, flat=8
+==============================================================================
 
-  FLAT_RICH:  S=761.1239
-    Positive: 9   Negative: 6   Zero/near-zero: 0
-    Eigenvalues (sorted):
-      λ 1 =  -9.5870e+01  [-]
-      λ 2 =  -8.2020e+01  [-]
-      λ 3 =  -6.7651e+00  [-]
-      λ 4 =  -2.5676e+00  [-]
-      λ 5 =  -1.1936e+00  [-]
-      λ 6 =  -9.9132e-01  [-]
-      λ 7 =  +1.7475e-01  [+]
-      λ 8 =  +2.1009e-01  [+]
-      λ 9 =  +4.7007e+00  [+]
-      λ10 =  +7.3412e+00  [+]
-      λ11 =  +9.7076e+00  [+]
-      λ12 =  +8.5750e+01  [+]
-      λ13 =  +8.6684e+01  [+]
-      λ14 =  +1.2426e+02  [+]
-      λ15 =  +1.4729e+02  [+]
+  Vertex coordinates and |(x3,x4)|, |(x1,x2)|:
+    v         x1         x2         x3         x4  |(x3,x4)|  |(x1,x2)|
+  P1     3.4512     3.4512     1.3533     2.5103     2.8519     4.8808
+  P2     1.6331     1.6331    -1.4651     1.5058     2.1009     2.3095
+  P3     2.7158     2.7158    -2.5321    -1.1050     2.7627     3.8407
+  P4     2.7158     2.7158     0.4685    -2.7227     2.7627     3.8407
+  P5     1.6331     1.6331     2.0632    -0.3963     2.1009     2.3095
 
-[3] COMBINATORIAL AUTOMORPHISM GROUP
-    (all permutations of {P1..P5} preserving the 14-simplex complex)
-    Trivial: (1,2,3,4,5)
-    Non-trivial: 1
-    (1, 5, 4, 3, 2)   cycles: [(2, 5), (3, 4)]
+  c_j = |(x3,x4)| for P_j: [2.8519, 2.1009, 2.7627, 2.7627, 2.1009]
+  → c_j varies per vertex (genuinely 4D-irregular geometry)
 
-[4] GEOMETRIC SYMMETRY (edge lengths preserved)
-    tolerance: max edge diff < 0.01
+  Edge lengths (25): min=1.0000, max=5.6529, mean=3.6562, max/min=5.65
 
-  GLOBAL_MIN:  (mean edge length = 12.0062)
-    (1, 5, 4, 3, 2): max_diff=4.2267e-05 (rel=3.5204e-06)  ✓ SYMMETRY
-    → 1 genuine geometric symmetries
+  4-volumes (14): min=0.22632, max=3.61796, mean=1.24575, max/min=15.99
+  sorted: [0.2263, 0.2263, 0.2381, 0.2381, 0.3088, 1.0971, 1.0971, 1.0971, 1.0971, 1.9323, 1.9323, 2.1659, 2.1659, 3.618]
 
-  FLAT_RICH:  (mean edge length = 13.3328)
-    (1, 5, 4, 3, 2): max_diff=2.4763e-06 (rel=1.8573e-07)  ✓ SYMMETRY
-    → 1 genuine geometric symmetries
+  Flat triangles (8):
+    ('A', 'B', 'O')
+    ('A', 'B', 'P1')
+    ('A', 'B', 'P2')
+    ('A', 'B', 'P3')
+    ('A', 'B', 'P4')
+    ('A', 'B', 'P5')
+    ('O', 'P1', 'P3')
+    ('O', 'P1', 'P4')
 
-[5] CONSTRAINED HESSIAN  (project onto tangent of ΣV_4 = V_base)
+  Z2 symmetry: max edge diff = 2.6204e-06 (rel to mean: 7.1669e-07)
 
-  GLOBAL_MIN:
-    ||∇V|| = 2.6765e+00
-    Tangent eigenvalues (14):
-    Positive: 10, Negative: 4
-      μ 1 =  -9.3931e+01  [-]
-      μ 2 =  -5.0932e+01  [-]
-      μ 3 =  -4.9015e+01  [-]
-      μ 4 =  -1.6626e+00  [-]
-      μ 5 =  +1.0281e-01  [+]
-      μ 6 =  +6.2833e-01  [+]
-      μ 7 =  +2.1891e+00  [+]
-      μ 8 =  +2.6920e+00  [+]
-      μ 9 =  +9.2064e+00  [+]
-      μ10 =  +1.1365e+01  [+]
-      μ11 =  +5.7993e+01  [+]
-      μ12 =  +6.2376e+01  [+]
-      μ13 =  +1.2673e+02  [+]
-      μ14 =  +1.4487e+02  [+]
-    → HIGHER-ORDER SADDLE (index 4)
+  KKT: ||∇S − λ∇V|| = 9.5113e-06, λ = 12.3748
 
-  FLAT_RICH:
-    ||∇V|| = 7.5622e-01
-    Tangent eigenvalues (14):
-    Positive: 8, Negative: 6
-      μ 1 =  -9.5784e+01  [-]
-      μ 2 =  -3.0387e+01  [-]
-      μ 3 =  -3.3067e+00  [-]
-      μ 4 =  -2.5171e+00  [-]
-      μ 5 =  -1.1760e+00  [-]
-      μ 6 =  -2.7432e-01  [-]
-      μ 7 =  +2.0765e-01  [+]
-      μ 8 =  +2.6424e+00  [+]
-      μ 9 =  +5.9685e+00  [+]
-      μ10 =  +9.6829e+00  [+]
-      μ11 =  +8.5750e+01  [+]
-      μ12 =  +8.6684e+01  [+]
-      μ13 =  +1.2426e+02  [+]
-      μ14 =  +1.4729e+02  [+]
-    → HIGHER-ORDER SADDLE (index 6)
+  Tangent Hessian (20D, projected):
+    pos=19, neg=0
+    smallest 5: ['+5.340e-15', '+9.340e-04', '+2.592e-01', '+3.325e-01', '+2.366e+00']
+    largest 3:  ['+2.018e+01', '+2.307e+01', '+2.522e+01']
+    → NEAR-ZERO mode (eig=5.340e-15) — soft direction
+
+==============================================================================
+[4] FLAT-RICH 20D RESULTS (flat >= 10)
+==============================================================================
+
+  #1: S=336.5299, flat=10, min4V=1.379e-01, success=False
+      c_j = [5.1604, 2.8457, 3.5037, 3.4255, 2.8405]
+      flat: ('A', 'B', 'P1')
+      flat: ('A', 'O', 'P3')
+      flat: ('A', 'O', 'P4')
+      flat: ('B', 'O', 'P3')
+      flat: ('B', 'O', 'P4')
+      flat: ('O', 'P1', 'P3')
+      flat: ('O', 'P1', 'P4')
+      flat: ('O', 'P2', 'P3')
+      flat: ('O', 'P3', 'P4')
+      flat: ('O', 'P4', 'P5')
+
+  #2: S=338.4682, flat=10, min4V=6.971e-02, success=False
+      c_j = [4.4114, 2.9354, 4.3089, 4.2467, 1.5783]
+      flat: ('A', 'B', 'P3')
+      flat: ('A', 'O', 'P1')
+      flat: ('A', 'O', 'P5')
+      flat: ('B', 'O', 'P1')
+      flat: ('B', 'O', 'P5')
+      flat: ('O', 'P1', 'P2')
+      flat: ('O', 'P1', 'P3')
+      flat: ('O', 'P1', 'P4')
+      flat: ('O', 'P1', 'P5')
+      flat: ('O', 'P4', 'P5')
+
+==============================================================================
+[5] 15D GLOBAL_MIN vs 20D BEST — what changed
+==============================================================================
+  15D GLOBAL_MIN: S=676.7799, flat=2, min4V=3.800e-2
+  20D BEST:       S=332.8552, flat=8, min4V=2.263e-01
+  ΔS = -343.9247  (+50.82%)
+  min4V ratio (20D/15D) = 5.96×
 
 ==============================================================================
 DONE -- copy the full console output for analysis

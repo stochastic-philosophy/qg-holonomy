@@ -1,92 +1,98 @@
-# 053-koodi-konsolituloste-analyysi+054-koodi — Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D
+# 053-koodi-konsolituloste-analyysi+054-koodi — Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti
 
 Attachments: 053-koodi-konsolituloste.md
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_053_20d_minimum_verification.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_054_v4_scaling_test.ipynb
 
 ## Prompt
 [053-koodi-konsolituloste.md]
 Liitteenä konsolituloste.
 
 ## Content
-# Konsolitulosteen analyysi — molemmat "minimit" ovat satuloita
+# Konsolitulosteen analyysi — 20D-minimi on aito, symmetria paljastui täydelliseksi
 
-Tämä on käännekohta. Käyn läpi löydökset ja kerron, mitä ne tarkoittavat ja mitä seuraavaksi pitää tehdä.
+Tämä on tutkimusohjelman kannalta ratkaiseva tulos. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
 
-## 1. Päälöydös: kumpikaan piste ei ole aito minimi
+## 1. 20D-minimi on aito kriittinen piste
 
-| Konfiguraatio | S | **Index** | Negatiivisia eigenarvoja |
-|---|---|---|---|
-| GLOBAL_MIN | 676.78 | **4** | 4 (mm. −94, −51, −49, −1.66) |
-| FLAT_RICH | 761.12 | **6** | 6 (mm. −95.8, −30.4, −3.3) |
-
-Molemmat ovat **korkeamman kertaluvun satuloita** rajoitetussa ongelmassa. Tämä tarkoittaa:
-
-- **SLSQP löysi KKT-pisteitä, ei minimejä** — optimointi pysähtyi pisteeseen, joka on vakaa "joissakin suunnissa" mutta epävakaa useissa
-- **Kumpikaan ei ole paikallinen minimi** edes 14D tangenttiavaruudessa
-- **Multi-startin "dominoiva allas" (8/15) ei ole allas** vaan satulan vetovoima-alue, johon SLSQP konvergoi
-
-Tämä ei ole bugi — se on tunnettu piirre SLSQP:ssa: se ratkaisee KKT-ehdot eikä takaa, että tulos on minimi.
-
-## 2. Mahdollinen tekninen selitys: λH_V puuttuu
-
-Käytin projisoitua Hessiania `P H_S P`, mutta **oikea Lagrangen Hessian** on
-
-$$H_L = H_S - \lambda H_V, \quad \lambda = \frac{\nabla S \cdot \nabla V}{\|\nabla V\|^2}$$
-
-λH_V-termi voi muuttaa eigenarvojen etumerkkejä. Jos λ on positiivinen ja H_V:llä on negatiivisia eigenarvoja, `−λH_V` lisää positiivisia. Jos taas H_V on positiivisesti definiitti ja λ > 0, se tekee Hessianista entistä negatiivisemman.
-
-**Tämä on tarkistettava ennen kuin satuladiagnoosi on lopullinen.** On mahdollista, että oikea H_L antaa positiivisia eigenarvoja ja pisteet ovatkin minimejä.
-
-## 3. Z₂-symmetria vahvistettu — ja se on ainoa
-
-Kombinatorinen automaattiryhmä on **täsmälleen Z₂**:
-
-- Triviaali: (1,2,3,4,5)
-- Ei-triviaali: **(2 5)(3 4)** — eli P₁ kiinnitetty, P₂↔P₅, P₃↔P₄
-
-Molemmat löydetyt pisteet kunnioittavat tätä symmetriaa geometrisesti:
-
-| | max edge diff | rel. diff |
+| Mittari | Arvo | Tulkinta |
 |---|---|---|
-| GLOBAL_MIN | 4.23e-5 | 3.5e-6 |
-| FLAT_RICH | 2.48e-6 | 1.9e-7 |
+| KKT `‖∇S − λ∇V‖` | **9.5e-6** | Erittäin pieni → aito kriittinen piste |
+| Tangentti-Hessian | 19 pos / 0 neg | Positiivisesti definiitti |
+| Pienin eigenarvo | **5.34e-15** | Numeerisesti nolla = SO(2)-gauge-moodi |
+| `λ = 2Λ_eff` | 12.3748 | → **Λ_eff = 6.19** |
 
-**Symmetria on emergentti** — se ei ole lähtökonfiguraatiossa (a = j³), mutta optimoija löysi sen.
+Viimeinen eigenarvo on SO(2)-gauge (kierto (x₃,x₄)-tasossa, joka kiinnittää O, A, B:n), joten 18 fyysistä suuntaa ovat kaikki positiivisia. **20D-minimi on todellinen lokaaliminimi rajoitetussa ongelmassa.**
 
-## 4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut
+## 2. Piilotettu symmetria: Z₂ × Z₂
 
-Tämä on tärkein tekninen havainto: nykyinen parametrisaatio
+Kombinatorinen automaattiryhmä on Z₂ (P₂↔P₅, P₃↔P₄), mutta 20D-minimi realisoi **suuremman ryhmän** geometrisesti:
 
-$$P_j = (a_j, b_j, \cos\varphi_j, \sin\varphi_j)$$
+**Havainto 1:** Jokaisella P_j:llä on `x₁ = x₂` tarkalleen:
 
-**pakottaa** jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: `x₃² + x₄² = 1`. Tämä ei ole fysikaalinen rajoite — se on parametrisaation artefakti.
+| | x₁ | x₂ |
+|---|---|---|
+| P₁ | 3.4512 | 3.4512 |
+| P₂ | 1.6331 | 1.6331 |
+| P₃ | 2.7158 | 2.7158 |
+| P₄ | 2.7158 | 2.7158 |
+| P₅ | 1.6331 | 1.6331 |
 
-Yleisessä 4D-konfiguraatiossa (O, A, B kiinnitettyinä) on **20 vapausastetta** (5 P_j × 4 koordinaattia), ei 15. Nykyinen 15D-avaruus on **20D:n osajoukko**.
+Tämä tarkoittaa, että **kaikki viisi P_j:tä ovat diagonaalitasolla x₁ = x₂**. Tämä taso on invariantti isometrian `x₁↔x₂` alla, joka puolestaan vaihtaa A↔B (A=(1,0,0,0) → (0,1,0,0)=B). Ja (A↔B) **on** kompleksin kombinatorinen automaatti (tarkistin: jokainen (O,A,P,...) -simplex vastaa (O,B,P,...) -simplexia).
 
-**Seuraus:** on täysin mahdollista, että aidot minimit ovat 20D-avaruudessa mutta 15D-osajoukon ulkopuolella. Satulat, jotka löysimme, saattavat olla 15D:n "leikkauspisteitä" 20D:n satuloiden tai minien kanssa.
+**Seuraus:** 20D-minimi realisoi **koko kombinatorisen automaattiryhmän Z₂ × Z₂** (P₂↔P₅, P₃↔P₄ JA A↔B). Tämä on "maksimaalisesti symmetrinen" konfiguraatio tälle kompleksille.
 
-## 5. Mitä seuraavaksi
+Huomaa ero 15D:hen: 15D-parametrisaatiossa `P_j = (a_j, b_j, cos φ_j, sin φ_j)` oli a_j ≈ b_j mutta ei tarkalleen (ero ~1e-4). 20D:ssä rajoite poistui, ja `a_j = b_j` tarkentui ~1e-6:een. **A↔B-symmetria on emergentti 20D:ssä.**
 
-Kaksi askelta, tässä järjestyksessä:
+## 3. Flat-rakenne on pysyvä ja rakenteellinen
 
-**(I-a) Oikea Lagrangen Hessian** — lisää λH_V-termi ja tarkista, muuttuuko satuladiagnoosi. Nopea tarkistus.
+20D-minimin flat-kolmiot:
 
-**(I-b) 20D-yleistys** — vapauta (x₃,x₄)-rajoite, aja multi-start trust-constr -menetelmällä, etsi aidot minimit.
+```
+(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)   ← kaikki 6 AB-kolmiota!
+(O,P1,P3), (O,P1,P4)                                         ← 2 lisää
+```
 
-Kirjoitan koodin, joka tekee molemmat.
+**Sama 8:n joukko kuin 15D flat-rich -ratkaisussa (052/053).** Tämä on vahva todiste siitä, että flatness on geometrinen rakenne eikä sattuma — se säilyi 51 %:n pudotuksessa S:ssä ja parametrisaation vaihdoksessa.
 
-# Colab-koodi: (I) Oikea Lagrangen Hessian + 20D-yleistys
+Erityisen kiinnostavaa: **kaikki kuusi AB-särmän kolmiota ovat flat.** Tämä tarkoittaa, että AB-särmän "kupu" on paikallisesti tasainen — jokaisessa (A,B,P_j)-kolmiossa dihedral-kulmien summa on täsmälleen 2π.
+
+## 4. Λ_eff vs. Λ_round
+
+| | Λ |
+|---|---|
+| 20D-minimi | **6.19** |
+| Pyöreä S⁴ samalla V₄:llä | **3.69** |
+| Suhde | **1.68×** |
+
+14-simplikaation kompleksi on **olennaisesti "piikikkäämpi"** kuin pyöreä S⁴ — sen efektiivinen kosmologinen vakio on 68 % korkeampi. Tämä on linjassa sen kanssa, että flat-rakenteen "kupolit" keräävät kaarevuutta reunoille.
+
+## 5. Mitä tämä tarkoittaa tutkimusohjelmalle
+
+Olemme nyt vahvistaneet, että:
+
+1. **14-simplikaation kompleksilla on aito 20D-lokaaliminimi** S⁴-topologialla, kiinteällä V₄:llä, Lagrangen kertoimella Λ_eff = 6.19
+2. **Ratkaisu kunnioittaa koko Z₂ × Z₂-symmetriaryhmää** — se on symmetrisin mahdollinen konfiguraatio
+3. **Flat=8 on rakenteellinen ominaisuus**, ei artefakti
+4. **Ratkaisu ei ole lähellä pyöreää S⁴:tä** — Λ_eff/Λ_round = 1.68
+
+## Seuraava askel: (K) V₄-skaalaustesti
+
+Ennen kuin siirrymme eteenpäin (esim. Regge-yhtälöt suoraan tai 25D formalismi), tarvitsemme vastauksen yhteen kysymykseen: **onko flat=8-minimi universaali rakenne, joka skaalautuu V₄:n mukana, vai faasi, joka valitaan tietyllä V₄:llä?**
+
+Testi: optimoi uudelleen V₄ = {0.25, 0.5, 1, 2, 4} × V_base ja tarkista:
+- Säilyykö flat=8-rakenne?
+- Skaalautuuko S ∝ V₄^α? Dimensionaalisesti odotetaan α = 1/2
+- Onko Λ_eff × √V₄ vakio (kuten teoriassa pitäisi)?
 
 ```python
 # =============================================================
-# (I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION
+# (K) V_4 SCALING TEST
 # =============================================================
 import numpy as np
 from itertools import combinations
 from scipy.optimize import minimize
 
-# ---------- setup ----------
 a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
@@ -145,16 +151,6 @@ def simplex_4volume(V, sigma):
 def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
-# ---------- 15D (original) parameterization ----------
-def vertices_15d(p):
-    phi = p[:5]; a = p[5:10]; b = p[10:15]
-    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
-         'B': np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
-
-# ---------- 20D (generalized) parameterization ----------
 def vertices_20d(p):
     V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
          'B': np.array([0.,1.,0.,0.])}
@@ -162,28 +158,13 @@ def vertices_20d(p):
         V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
     return V
 
-def S_regge_V(V):
-    S = 0.0; fc = 0
-    for tri in triangles:
-        d = delta_for_triangle(V, tri)
-        if d is None: continue
-        S += d * triangle_area(V, tri)
-        if abs(d) < 1e-6: fc += 1
-    return S, fc
-
-def S_15d(p):
-    try:
-        S, _ = S_regge_V(vertices_15d(p))
-        return S if np.isfinite(S) else 1e10
-    except: return 1e10
-
-def V_15d(p):
-    try: return simplex_4volumes(vertices_15d(p)).sum()
-    except: return 0.0
-
 def S_20d(p):
     try:
-        S, _ = S_regge_V(vertices_20d(p))
+        V = vertices_20d(p); S = 0.0
+        for tri in triangles:
+            d = delta_for_triangle(V, tri)
+            if d is None: continue
+            S += d * triangle_area(V, tri)
         return S if np.isfinite(S) else 1e10
     except: return 1e10
 
@@ -191,247 +172,169 @@ def V_20d(p):
     try: return simplex_4volumes(vertices_20d(p)).sum()
     except: return 0.0
 
-def convert_15d_to_20d(p15):
-    phi = p15[:5]; a = p15[5:10]; b = p15[10:15]
-    out = np.zeros(20)
-    for i in range(5):
-        out[4*i]   = a[i]
-        out[4*i+1] = b[i]
-        out[4*i+2] = np.cos(phi[i])
-        out[4*i+3] = np.sin(phi[i])
-    return out
+def S_and_flat_20d(p):
+    V = vertices_20d(p); S = 0.0; fc = 0; flats = []
+    for tri in triangles:
+        d = delta_for_triangle(V, tri)
+        if d is None: continue
+        S += d * triangle_area(V, tri)
+        if abs(d) < 1e-6: fc += 1; flats.append(tri)
+    return S, fc, flats
 
-def numerical_grad(f, p, eps=1e-5):
+def num_grad(f, p, eps=1e-5):
     g = np.zeros(len(p))
     for i in range(len(p)):
-        pp = p.copy(); pp[i] += eps
-        pm = p.copy(); pm[i] -= eps
+        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
         g[i] = (f(pp) - f(pm)) / (2*eps)
     return g
 
-def numerical_hess(f, p, eps=1e-5):
-    n = len(p); H = np.zeros((n, n))
-    f0 = f(p)
-    for i in range(n):
-        pp = p.copy(); pp[i] += eps
-        pm = p.copy(); pm[i] -= eps
-        H[i, i] = (f(pp) - 2*f0 + f(pm)) / eps**2
-    for i in range(n):
-        for j in range(i+1, n):
-            ppp = p.copy(); ppp[i]+=eps; ppp[j]+=eps
-            ppm = p.copy(); ppm[i]+=eps; ppm[j]-=eps
-            pmp = p.copy(); pmp[i]-=eps; pmp[j]+=eps
-            pmm = p.copy(); pmm[i]-=eps; pmm[j]-=eps
-            H[i,j] = (f(ppp) - f(ppm) - f(pmp) + f(pmm)) / (4*eps**2)
-            H[j,i] = H[i,j]
-    return H
-
-# Reference configuration (from 053)
-p15_global = np.concatenate([
-    [1.36726, 9.64412, 5.33222, 3.68549, 5.65677],
-    [14.30600, 12.78668, 13.98102, 13.98103, 12.78678],
-    [14.30602, 12.78670, 13.98105, 13.98105, 12.78681],
+# Best 20D flat=8 minimum from 055
+x_flat8 = np.array([
+    3.4512, 3.4512, 1.3533, 2.5103,
+    1.6331, 1.6331, -1.4651, 1.5058,
+    2.7158, 2.7158, -2.5321, -1.1050,
+    2.7158, 2.7158, 0.4685, -2.7227,
+    1.6331, 1.6331, 2.0632, -0.3963,
 ])
-p15_flat = np.concatenate([
-    [7.36020, 2.24386, 3.41151, 11.30888, 6.19334],
-    [17.98184, 2.28006, 17.32602, 17.32602, 2.28007],
-    [17.98180, 2.28005, 17.32598, 17.32598, 2.28006],
-])
+V_base = V_20d(x_flat8)
 
-print("="*78)
-print("(I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION")
-print("="*78)
-
-# =============================================================
-# [1] Proper Lagrangian Hessian: H_L = H_S - λ H_V
-# =============================================================
-print("\n[1] Proper Lagrangian Hessian (including λ H_V term)")
-print("    λ = (∇S · ∇V) / ||∇V||²")
-print("    H_L = H_S - λ H_V")
-print("    Project H_L onto tangent of {V = V_0}")
-
-def analyze_lagrangian_hessian(name, p, V_of_p, S_of_p, dim):
-    gS = numerical_grad(S_of_p, p)
-    gV = numerical_grad(V_of_p, p)
-    nV = np.linalg.norm(gV)
-    lam = np.dot(gS, gV) / (nV**2) if nV > 0 else 0.0
-
-    print(f"\n  --- {name} ---")
-    print(f"  ||∇S|| = {np.linalg.norm(gS):.4e}")
-    print(f"  ||∇V|| = {nV:.4e}")
-    print(f"  λ      = {lam:+.4e}")
-
-    # KKT residual: ∇S - λ∇V
-    kkt_res = np.linalg.norm(gS - lam * gV)
-    print(f"  ||∇S - λ∇V|| = {kkt_res:.4e}   (should be small if at critical point)")
-
-    H_S = numerical_hess(S_of_p, p)
-    H_V = numerical_hess(V_of_p, p)
-    H_L = H_S - lam * H_V
-
-    # Project onto tangent of V=V0
-    gV_hat = gV / nV
-    P = np.eye(dim) - np.outer(gV_hat, gV_hat)
-    H_proj = P @ H_L @ P
-
-    eigs = np.sort(np.linalg.eigvalsh(H_proj))
-    # drop trivial (constraint) mode
-    nz = eigs[np.abs(eigs) > 1e-4]
-    npos = sum(1 for e in nz if e > 0)
-    nneg = sum(1 for e in nz if e < 0)
-
-    print(f"  Tangent eigs ({len(nz)}):  pos={npos}, neg={nneg}, index={nneg}")
-    print(f"  Smallest 5 eigs: {[f'{e:+.2e}' for e in nz[:5]]}")
-    print(f"  Largest 3 eigs:  {[f'{e:+.2e}' for e in nz[-3:]]}")
-
-    if nneg == 0:
-        print(f"  → TRUE LOCAL MINIMUM (constrained)")
-    elif nneg <= 2:
-        print(f"  → SADDLE (index {nneg})")
-    else:
-        print(f"  → HIGH-ORDER SADDLE (index {nneg})")
-
-    return {'lam': lam, 'kkt': kkt_res, 'index': nneg, 'eigs': nz}
-
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    analyze_lagrangian_hessian(name, p15, V_15d, S_15d, 15)
-
-# =============================================================
-# [2] 20D generalization: does it change the conclusion?
-# =============================================================
-print("\n" + "="*78)
-print("[2] 20D GENERALIZATION  (P_j = (x1,x2,x3,x4), NO unit circle constraint)")
-print("="*78)
-
-# Verify the 15D minima are also 20D critical points?
-print("\n[2a] Check: is 15D critical point also 20D critical?")
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    p20 = convert_15d_to_20d(p15)
-    gS20 = numerical_grad(S_20d, p20)
-    gV20 = numerical_grad(V_20d, p20)
-    nV = np.linalg.norm(gV20)
-    lam = np.dot(gS20, gV20) / (nV**2) if nV > 0 else 0.0
-    kkt = np.linalg.norm(gS20 - lam*gV20)
-    print(f"  {name}: ||∇S_20D - λ∇V_20D|| = {kkt:.4e}   "
-          f"(gradient norm in 15D subspace: {np.linalg.norm(numerical_grad(S_15d, p15)):.4e})")
-
-# [2b] 20D Hessian at these points
-print("\n[2b] 20D Lagrangian Hessian at 15D-converted points")
-for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
-    p20 = convert_15d_to_20d(p15)
-    analyze_lagrangian_hessian(name + '_20D', p20, V_20d, S_20d, 20)
-
-# =============================================================
-# [3] 20D multi-start trust-constr
-# =============================================================
-print("\n" + "="*78)
-print("[3] 20D MULTI-START with trust-constr")
-print("="*78)
-
-V4_base = V_15d(np.concatenate([phi_base, a_base, b_base]))
-print(f"  V_target = {V4_base:.6f}")
-
-def V_constraint_20d(V_target):
-    def f(x):
-        try: return V_20d(x) - V_target
-        except: return 1e5
-    return f
-
-# Bounds in 20D
 bounds_20d = []
 for i in range(5):
     bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
 
-rng = np.random.default_rng(777)
-n_starts = 10
-results_20d = []
+print("="*78)
+print("(K) V_4 SCALING TEST")
+print("="*78)
+print(f"\nV_base = {V_base:.6f}")
+Sr_check, fc_check, _ = S_and_flat_20d(x_flat8)
+print(f"Start: S={Sr_check:.4f}, flat={fc_check}")
 
-for k in range(n_starts):
-    if k == 0:
-        x0 = convert_15d_to_20d(p15_global)
-    elif k == 1:
-        x0 = convert_15d_to_20d(p15_flat)
-    else:
-        # Random perturbation of baseline
-        x0 = convert_15d_to_20d(np.concatenate([phi_base, a_base, b_base]))
-        x0 += rng.uniform(-2, 2, 20) * np.array([30, 30, 0.5, 0.5]*5)
-        try:
-            V_check = V_20d(x0)
-            if V_check > 0:
-                scale = (V4_base / V_check)**0.25
-                x0 *= scale
-        except: pass
+factors = [0.25, 0.5, 1.0, 2.0, 4.0]
+results = []
 
-    cons = {'type': 'eq', 'fun': V_constraint_20d(V4_base)}
+print(f"\n{'factor':>8s} {'V_4':>12s} {'S_min':>12s} {'flat':>5s} "
+      f"{'min4V':>11s} {'Λ_eff':>10s} {'Z2 rel':>10s} {'S/V^0.5':>10s}")
+print("-"*90)
+
+for factor in factors:
+    V_target = factor * V_base
+    # Scale start to preserve shape
+    x0 = x_flat8 * (factor ** 0.25)
+    cons = {'type': 'eq', 'fun': lambda x, Vt=V_target: V_20d(x) - Vt}
     try:
         res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
                        constraints=cons,
-                       options={'maxiter': 300, 'gtol': 1e-8, 'xtol': 1e-8,
-                                'verbose': 0})
-        S_val = res.fun
-        V_val = V_20d(res.x)
+                       options={'maxiter': 3000, 'gtol': 1e-10, 'xtol': 1e-10})
+        Sr, fc, flats = S_and_flat_20d(res.x)
         V4s = simplex_4volumes(vertices_20d(res.x))
-        fc = S_regge_V(vertices_20d(res.x))[1]
-        results_20d.append({
-            'start': k, 'S': S_val, 'V': V_val, 'flat': fc,
-            'min4V': V4s.min(), 'x': res.x.copy(),
-            'success': res.success
-        })
-        print(f"  start {k:2d}: S={S_val:10.4f}, flat={fc:2d}, "
-              f"min4V={V4s.min():.3e}, success={res.success}")
-    except Exception as e:
-        print(f"  start {k:2d}: FAILED ({type(e).__name__}: {str(e)[:60]})")
+        V_ach = V4s.sum()
 
-if results_20d:
-    best = min(results_20d, key=lambda r: r['S'])
-    print(f"\n  Best 20D: S={best['S']:.4f}, flat={best['flat']}")
+        # Λ_eff from KKT
+        gS = num_grad(S_20d, res.x); gV = num_grad(V_20d, res.x)
+        nV2 = np.dot(gV, gV)
+        lam = np.dot(gS, gV) / nV2 if nV2 > 0 else np.nan
+        Lam_eff = lam / 2 if np.isfinite(lam) else np.nan
 
-    # Analyze the best
-    print(f"\n  [3b] Lagrangian Hessian at best 20D result")
-    analyze_lagrangian_hessian('BEST_20D', best['x'], V_20d, S_20d, 20)
-
-    # Check if it's still symmetric under Z2
-    V = vertices_20d(best['x'])
-    edge_set = set()
-    for s in simplices:
-        for e in combinations(s, 2):
-            edge_set.add(tuple(sorted(e)))
-    def remap(v):
-        if v in ['O','A','B']: return v
+        # Z2 symmetry
+        V = vertices_20d(res.x)
+        edge_set = set()
+        for s in simplices:
+            for e in combinations(s, 2):
+                edge_set.add(tuple(sorted(e)))
         perm = {1:1, 2:5, 3:4, 4:3, 5:2}
-        return f'P{perm[int(v[1:])]}'
-    max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
-                       np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
-                   for e in edge_set)
-    print(f"  Z2 symmetry check: max edge diff = {max_diff:.4e}")
+        def remap(v):
+            if v in ['O','A','B']: return v
+            return f'P{perm[int(v[1:])]}'
+        max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
+                           np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
+                       for e in edge_set)
+        mean_len = np.mean([np.linalg.norm(V[e[0]]-V[e[1]]) for e in edge_set])
+        z2_rel = max_diff / mean_len
+
+        ratio = Sr / np.sqrt(V_ach) if V_ach > 0 else np.nan
+
+        print(f"{factor:8.2f} {V_ach:12.4f} {Sr:12.4f} {fc:5d} "
+              f"{V4s.min():11.3e} {Lam_eff:10.4f} {z2_rel:10.3e} {ratio:10.4f}")
+
+        results.append({
+            'factor': factor, 'V_4': V_ach, 'S': Sr, 'flat': fc,
+            'min4V': V4s.min(), 'Lam_eff': Lam_eff, 'z2_rel': z2_rel,
+            'flats': set(flats), 'success': res.success
+        })
+    except Exception as e:
+        print(f"{factor:8.2f}  FAILED: {type(e).__name__}: {str(e)[:50]}")
+
+# ---------- Analysis ----------
+print("\n" + "="*78)
+print("SCALING ANALYSIS")
+print("="*78)
+
+if len(results) >= 3:
+    V_arr = np.array([r['V_4'] for r in results])
+    S_arr = np.array([r['S'] for r in results])
+    Lam_arr = np.array([r['Lam_eff'] for r in results])
+
+    # Log-log fit S ~ V^α
+    log_V = np.log(V_arr)
+    log_S = np.log(S_arr)
+    alpha, log_c = np.polyfit(log_V, log_S, 1)
+    print(f"\n  Power law fit:  S ~ c × V_4^α")
+    print(f"    α = {alpha:.4f}   (expect 0.5 for scale-invariance)")
+    print(f"    c = {np.exp(log_c):.4f}")
+
+    if abs(alpha - 0.5) < 0.05:
+        print(f"    → CONSISTENT with scale-invariance (α ≈ 0.5)")
+    else:
+        print(f"    → DEVIATION: α = {alpha:.4f}, not 0.5")
+
+    # Λ_eff × √V_4 should be constant for scale-invariant
+    product = Lam_arr * np.sqrt(V_arr)
+    print(f"\n  Λ_eff × √V_4:")
+    for r, p in zip(results, product):
+        print(f"    factor={r['factor']:.2f}: Λ_eff×√V = {p:.4f}")
+    if np.std(product) / np.mean(product) < 0.05:
+        print(f"    → CONSTANT (std/mean = {np.std(product)/np.mean(product):.3f})")
+        print(f"    → Consistent with scale-invariant solution")
+    else:
+        print(f"    → VARIES (std/mean = {np.std(product)/np.mean(product):.3f})")
+        print(f"    → Shape changes with V_4 (not self-similar)")
+
+# ---------- Flat structure comparison ----------
+print("\n  Flat structure across V_4:")
+ref_flats = None
+for r in results:
+    if r['factor'] == 1.0:
+        ref_flats = r['flats']; break
+
+if ref_flats is not None:
+    for r in results:
+        if r['flats'] == ref_flats:
+            print(f"    factor={r['factor']:.2f}: SAME 8 flats ✓")
+        else:
+            added = r['flats'] - ref_flats
+            removed = ref_flats - r['flats']
+            print(f"    factor={r['factor']:.2f}: DIFFERENT "
+                  f"(+{len(added)} / -{len(removed)})")
+            for f in sorted(added)[:3]:
+                print(f"      + {f}")
+            for f in sorted(removed)[:3]:
+                print(f"      - {f}")
+else:
+    print("    (no factor=1.0 reference found)")
 
 print("\n" + "="*78)
-print("DONE -- copy the full console output for analysis")
+print("DONE -- copy the console output for analysis")
 print("="*78)
 ```
 
-## Mitä tuloksista kannattaa katsoa
+## Mitä tuloksista katsoa
 
-**Osio [1]** — Oikea Lagrangen Hessian:
-- `||∇S - λ∇V||`: jos pieni (< 1e-2), KKT-ehdot toteutuvat → piste on todella kriittinen piste
-- Eigenarvojen etumerkit: jos nyt positiivisia → pisteet **ovat** minimejä (aiempi diagnoosi oli artefakti λH_V:n puutteesta). Jos edelleen negatiivisia → satulat vahvistuvat
-- **Tämä on kriittinen tarkistus** — se ratkaisee, oliko 053:n johtopäätös oikea
+**Taulukon `S/V^0.5`-sarake**: jos pysyy vakiona (~79.7 kaikilla V₄-arvoilla), se on vahva todiste **itsesimilaarista** ratkaisusta (S⁴:n skaalainvarianssi 4D:ssä).
 
-**Osio [2]** — 20D-yleistys:
-- `[2a]`: jos 15D-kriittinen piste EI ole 20D-kriittinen (KKT-residuaali suuri), se tarkoittaa, että optimoija olisi halunnut liikkua (x₃,x₄)-suunnassa mutta 15D-rajoite esti sen. Tämä vahvistaa, että 15D on rajoittunut
-- `[2b]`: 20D-Hessian eigenarvojen etumerkit kertovat, ovatko pisteet satuloita myös 20D:ssä vai muuttuvatko ne minimeiksi
+**`Λ_eff`-sarake**: jos `Λ_eff × √V₄` on vakio, ratkaisu on aidosti itsesimilaari. Jos se vaihtelee, geometria muuttuu V₄:n mukana.
 
-**Osio [3]** — 20D multi-start:
-- Löytyykö **aitoja minimejä** (index 0) 20D:ssä?
-- Jos löytyy: karakterisoi ne (S, flat-määrä, symmetria)
-- Jos ei: 15D:n satulat ovat 20D:n satuloita, ja ongelma on fundamentaalimpi
+**`flat`-sarake**: jos pysyy 8:ssa kaikilla V₄-arvoilla, flat=8-rakenne on universaali. Jos jokin V₄ antaa eri määrän, löysimme **vaihesiirtymän**.
 
-## Mitä tämä tarkoittaa tutkimusohjelmalle
+**`Z2 rel`-sarake**: jos pysyy ~1e-7, symmetria on eksakti kaikilla V₄-arvoilla. Jos kasvaa, symmetria rikkoutuu jossakin pisteessä.
 
-Jos 20D:ssä löytyy aitoja minimejä, voimme siirtyä eteenpäin niiden karakterisointiin. Jos ei — jos kaikki kriittiset pisteet ovat satuloita myös 20D:ssä — se on itsessään tärkeä tulos: **14-simplikaation kompleksilla ei ole sisäistä minimiä S⁴-topologialla, mikä on linjassa Λ = 0 -Reggen teorian kanssa**. Silloin seuraava askel on joko:
-
-- **25D edge-length formalismi** (vielä yleisempi)
-- **Regge-yhtälöt suoraan** (∂S/∂ℓ_e = 0 kaikille 25 särmälle)
-- **Erilainen toiminto** (esim. Holst-toiminto, jossa on Barbero-Immirzi-parametri γ)
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.
+Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalismi tai vertailu tunnettuihin S⁴-triangulaatioihin).

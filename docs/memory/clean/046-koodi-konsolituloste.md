@@ -1,123 +1,70 @@
-# 046-koodi-konsolituloste — Konsolituloste (A+B): 4 uutta flatia ja 19 flat-kolmion φ₁-skannaus
+# 046-koodi-konsolituloste — Konsolituloste (C): Topologiaverifiointi — Betti [1,0,0,0,1], kaikki linkit S³ (S⁴ ✓)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_004_(A)_two_perturbations_+_(B)_phi_1-scan.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_046_s4_topology_verification.ipynb
 
 ## Content
-Triangles reconstructed: 40 (expected 40)
+==============================================================================
+(C) TOPOLOGY VERIFICATION — 14-simplex 4-complex
+==============================================================================
 
-========================================================================
-BASELINE  (default parameters)
-========================================================================
-Flat triangles found: 8 (expected 8)
-  ('A', 'B', 'O')  δ = 0.000e+00
-  ('A', 'B', 'P2')  δ = 0.000e+00
-  ('A', 'B', 'P3')  δ = 0.000e+00
-  ('A', 'O', 'P5')  δ = -8.882e-16
-  ('B', 'O', 'P5')  δ = -8.882e-16
-  ('O', 'P1', 'P3')  δ = 0.000e+00
-  ('O', 'P1', 'P5')  δ = 2.665e-15
-  ('O', 'P4', 'P5')  δ = 1.865e-14
-Match CURRENT_STATE 8-list: True
+[1] f-vector and Euler characteristic
+    f_0 = 8
+    f_1 = 25
+    f_2 = 40
+    f_3 = 35
+    f_4 = 14
+    χ = 2   (S^4: 2)   ✓
 
-========================================================================
-(A)  PERTURBATIONS
-========================================================================
+[2] Chain complex condition  (∂_k ∘ ∂_{k+1} = 0)
+    ∂_1∘∂_2: max|entry| = 0.00e+00   ✓
+    ∂_2∘∂_3: max|entry| = 0.00e+00   ✓
+    ∂_3∘∂_4: max|entry| = 0.00e+00   ✓
 
---- phi1 - 0.5 ---
-  total flats: 10   new: 4   lost: 2
-  NEW flats:
-    + ('A', 'O', 'P4')   δ = 8.881784e-16
-    + ('B', 'O', 'P4')   δ = 8.881784e-16
-    + ('O', 'P1', 'P4')   δ = 0.000000e+00
-    + ('O', 'P3', 'P4')   δ = -3.552714e-15
-  LOST flats:
-    - ('A', 'B', 'P3')   δ = -1.253909e-01
-    - ('O', 'P1', 'P3')   δ = 4.862878e-02
-  suspicious triangles:
-    ('A', 'B', 'P3')   δ = -1.253909e-01   flat? False
-    ('O', 'P1', 'P3')   δ = 4.862878e-02   flat? False
+[3] Pseudomanifold condition (every tetrahedron in exactly 2 simplices)
+    Total tetrahedra: 35
+    Not in exactly 2: 0
+    → ✓ closed pseudomanifold
 
---- phi3 + 0.5 ---
-  total flats: 10   new: 4   lost: 2
-  NEW flats:
-    + ('A', 'O', 'P4')   δ = 1.776357e-15
-    + ('B', 'O', 'P4')   δ = 1.776357e-15
-    + ('O', 'P1', 'P4')   δ = 0.000000e+00
-    + ('O', 'P3', 'P4')   δ = 3.552714e-15
-  LOST flats:
-    - ('A', 'B', 'P3')   δ = -3.315370e-01
-    - ('O', 'P1', 'P3')   δ = 4.862878e-02
-  suspicious triangles:
-    ('A', 'B', 'P3')   δ = -3.315370e-01   flat? False
-    ('O', 'P1', 'P3')   δ = 4.862878e-02   flat? False
+[4] Homology of the 4-complex
+    rank(∂_1) = 7
+    rank(∂_2) = 18
+    rank(∂_3) = 22
+    rank(∂_4) = 13
+    Betti: b_0=1, b_1=0, b_2=0, b_3=0, b_4=1
+    S^4 expects: [1, 0, 0, 0, 1]
+    → ✓ MATCHES S^4
+    Poincaré duality: b_0=b_4? True, b_1=b_3? True   ✓
 
-========================================================================
-(B)  SCAN phi_1 in [-1, +1]   (N=401)
-========================================================================
-NaNs (degenerate configs): 0
+[5] Connectedness
+    Reachable: 8/8   → ✓ connected
 
---- per-triangle classification ---
-triangle                         min|δ|    @phi1*  flat_pts  status
------------------------------------------------------------------------------------------------
-('A', 'B', 'O')               0.000e+00   -0.9950       401  ALWAYS_FLAT
-('A', 'B', 'P1')              0.000e+00   +0.7000        99  INTERVALS: [+0.5050,+1.0000]
-('A', 'B', 'P2')              0.000e+00   -0.9850       401  ALWAYS_FLAT
-('A', 'B', 'P3')              0.000e+00   -0.3950       288  INTERVALS: [-0.4400,+1.0000]
-('A', 'B', 'P4')              0.000e+00   +0.6650        99  INTERVALS: [+0.5050,+1.0000]
-('A', 'B', 'P5')              0.000e+00   +0.5200        99  INTERVALS: [+0.5050,+1.0000]
-('A', 'O', 'P4')              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-('A', 'O', 'P5')              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
-('B', 'O', 'P4')              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-('B', 'O', 'P5')              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
-('O', 'P1', 'P3')             0.000e+00   -0.4450       290  INTERVALS: [-0.4500,+1.0000]
-('O', 'P1', 'P4')             0.000e+00   -1.0000       211  INTERVALS: [-1.0000,-0.4500], [+0.5000,+1.0000]
-('O', 'P1', 'P5')             0.000e+00   -0.8150       301  INTERVALS: [-1.0000,+0.5000]
-('O', 'P3', 'P4')             3.553e-15   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-('O', 'P4', 'P5')             1.865e-14   -1.0000       301  INTERVALS: [-1.0000,+0.5000]
-('P1', 'P3', 'P4')            0.000e+00   -0.4450         2  INTERVALS: [-0.4500,-0.4400]
-('P1', 'P4', 'P5')            5.329e-15   +0.5050         1  INTERVALS: [+0.5000,+0.5050]
+[6] Vertex links — each should be S^3  (b=[1,0,0,1], χ=0)
+    A: facets=11, f-vec=[7, 18, 22, 11], Betti=[1, 0, 0, 1], χ=0   ✓
+    B: facets=11, f-vec=[7, 18, 22, 11], Betti=[1, 0, 0, 1], χ=0   ✓
+    O: facets=11, f-vec=[7, 18, 22, 11], Betti=[1, 0, 0, 1], χ=0   ✓
+    P1: facets=11, f-vec=[7, 18, 22, 11], Betti=[1, 0, 0, 1], χ=0   ✓
+    P2: facets= 5, f-vec=[5, 10, 10, 5], Betti=[1, 0, 0, 1], χ=0   ✓
+    P3: facets= 8, f-vec=[6, 14, 16, 8], Betti=[1, 0, 0, 1], χ=0   ✓
+    P4: facets= 8, f-vec=[6, 14, 16, 8], Betti=[1, 0, 0, 1], χ=0   ✓
+    P5: facets= 5, f-vec=[5, 10, 10, 5], Betti=[1, 0, 0, 1], χ=0   ✓
 
---- refined local minima (|δ|_grid < 1e-2) ---
-triangle                          phi1*   |δ(phi1*)|
--------------------------------------------------------
-('A', 'B', 'O')               -0.995406   0.0000e+00
-('A', 'B', 'P1')              +0.697639   4.4409e-15
-('A', 'B', 'P2')              -0.979234   0.0000e+00
-('A', 'B', 'P3')              -0.397358   0.0000e+00
-('A', 'B', 'P4')              +0.669307   0.0000e+00
-('A', 'B', 'P5')              +0.522444   1.7764e-15
-('A', 'O', 'P4')              -0.992715   0.0000e+00
-('A', 'O', 'P5')              -0.992379   0.0000e+00
-('A', 'P1', 'P4')             +0.044470   5.7892e-10
-('B', 'O', 'P4')              -0.992715   0.0000e+00
-('B', 'O', 'P5')              -0.992379   0.0000e+00
-('B', 'P1', 'P4')             +0.044470   5.7892e-10
-('O', 'P1', 'P3')             -0.435000   0.0000e+00
-('O', 'P1', 'P4')             -0.996008   0.0000e+00
-('O', 'P1', 'P5')             -0.812223   1.7764e-15
-('O', 'P3', 'P4')             -0.990000   3.5527e-15
-('O', 'P4', 'P5')             -0.990000   1.8652e-14
-('P1', 'P3', 'P4')            -0.445035   0.0000e+00
-('P1', 'P4', 'P5')            +0.504388   1.7764e-15
+    → ✓ ALL vertex links are S^3
 
---- explicit tracking of (A,B,P3) and (O,P1,P3) ---
-  ('A', 'B', 'P3'): flat intervals = [-0.4400,+1.0000]
-    around -0.4400: δ = -1.719e-02 → +7.017e-14
-    around +1.0000: δ = +0.000e+00 → +0.000e+00
-  ('O', 'P1', 'P3'): flat intervals = [-0.4500,+1.0000]
-    around -0.4500: δ = +4.454e-02 → +0.000e+00
-    around +1.0000: δ = +0.000e+00 → +0.000e+00
+[7] Triangle links — each should be a circle (S^1)
+    All 40 triangle links are circles ✓
 
---- triangles that become flat somewhere in [-1,+1] but are NOT in baseline 8 ---
-  ('A', 'B', 'P1')   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.7000
-  ('A', 'B', 'P4')   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.6650
-  ('A', 'B', 'P5')   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.5200
-  ('A', 'O', 'P4')   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  ('B', 'O', 'P4')   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  ('O', 'P1', 'P4')   flat_pts=211/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  ('O', 'P3', 'P4')   flat_pts=111/401   min|δ|=3.553e-15 @ phi1=-1.0000
-  ('P1', 'P3', 'P4')   flat_pts=2/401   min|δ|=0.000e+00 @ phi1=-0.4450
-  ('P1', 'P4', 'P5')   flat_pts=1/401   min|δ|=5.329e-15 @ phi1=+0.5050
+==============================================================================
+FINAL VERDICT
+==============================================================================
+  [✓] χ = 2 (Euler characteristic)
+  [✓] ∂∘∂ = 0 (chain complex)
+  [✓] pseudomanifold (tet in 2 simplices)
+  [✓] homology = S^4  (b=[1,0,0,0,1])
+  [✓] Poincaré duality
+  [✓] connected
+  [✓] all vertex links are S^3
+  [✓] all triangle links are circles
 
-[DONE] copy the console output into the chat for analysis.
+  → Complex is S^4 ✓✓✓
+==============================================================================
 

@@ -1,6 +1,6 @@
 {
   "project": "qg-holonomy",
-  "range": "009-058",
+  "range": "009-056",
   "statuses": {
     "chosen": "Valittu ja edistetty haara",
     "unexplored": "Tutkimaton haara (avoin paluupiste)",
@@ -186,16 +186,16 @@
       "branches": [
         {
           "option": "Q7b28/29",
-          "label": "Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 048)",
+          "label": "Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 046)",
           "status": "chosen",
-          "target": "048"
+          "target": "046"
         },
         {
           "option": "Q7b30",
-          "label": "Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038–040)",
+          "label": "Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038)",
           "status": "chosen",
           "target": "038",
-          "note": "Käsinlasku (033–036) kumottiin Colab-ajolla (039–040): 8/40 flat, ei 3/40"
+          "note": "Käsinlasku (033–036) kumottiin Colab-ajolla (038): 8/40 flat, ei 3/40"
         },
         {
           "option": "Q7b31",
@@ -206,15 +206,15 @@
       ]
     },
     {
-      "id": "040",
-      "file": "040-(039-konsolituloste_01-analyysi).md",
+      "id": "038",
+      "file": "038.md",
       "title": "Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83",
       "branches": [
         {
           "option": "Q7b30⁸⁗",
-          "label": "(a_j, b_j)-herkkyystesti 88/88 → φ-perturbaatiot 72 ajoa (041–043)",
+          "label": "(a_j, b_j)-herkkyystesti 88/88 (039) → φ-perturbaatiot 72 ajoa (040)",
           "status": "chosen",
-          "target": "041"
+          "target": "039"
         },
         {
           "option": "Q7b30⁸⁵",
@@ -225,93 +225,93 @@
       ]
     },
     {
-      "id": "043",
-      "file": "043-(042-konsolituloste_01-analyysi).md",
+      "id": "040",
+      "file": "040-koodi-konsolituloste-analyysi.md",
       "title": "Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota",
       "branches": [
         {
           "option": "A+B",
-          "label": "Tunnista uudet flatit + 1D/2D-skannaus (046–047) → 3 hierarkiatasoa",
+          "label": "Tunnista uudet flatit + 1D/2D-skannaus (044–045) → 3 hierarkiatasoa",
           "status": "chosen",
-          "target": "046"
+          "target": "044"
         }
       ]
     },
     {
-      "id": "048",
-      "file": "048-koodi-konsolituloste-analyysi+049-koodi.md",
+      "id": "046",
+      "file": "046-koodi-konsolituloste-analyysi+047-koodi.md",
       "title": "Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴",
       "branches": [
         {
           "option": "D (Λ=0)",
           "label": "Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-prisma, P₄=P₅)",
           "status": "dead_end",
-          "target": "049",
+          "target": "047",
           "note": "S⁴:llä ei ole Ricci-flat-metriikkaa"
         },
         {
           "option": "E (S_Λ)",
           "label": "Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta → karkaa / satula",
           "status": "dead_end",
-          "target": "050",
+          "target": "048",
           "note": "Pyöreä S⁴ on S_Λ:n satula konformimoodin takia"
         },
         {
           "option": "F (V₄ vakio)",
           "label": "Kanoninen kiinteän 4-tilavuuden minimointi (15D)",
           "status": "chosen",
-          "target": "051"
+          "target": "049"
         }
       ]
     },
     {
-      "id": "053",
-      "file": "053-koodi-konsolituloste-analyysi+054-koodi.md",
+      "id": "051",
+      "file": "051-koodi-konsolituloste-analyysi+052-koodi.md",
       "title": "15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)",
       "branches": [
         {
           "option": "15D naive",
           "label": "Projisoitu Hessian ilman −λH_V-termiä (virheellinen satuladiagnoosi)",
           "status": "superseded",
-          "target": "053",
-          "note": "Korjattu Lagrangen Hessianilla kohdassa 054"
+          "target": "051",
+          "note": "Korjattu Lagrangen Hessianilla kohdassa 052"
         },
         {
           "option": "I–J (20D)",
           "label": "Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), Z₂ × Z₂, flat = 8",
           "status": "chosen",
-          "target": "054"
+          "target": "052"
         }
       ]
     },
     {
-      "id": "056",
-      "file": "056-koodi-konsolituloste-analyysi+057-koodi.md",
+      "id": "054",
+      "file": "054-koodi-konsolituloste-analyysi+055-koodi.md",
       "title": "20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi",
       "branches": [
         {
           "option": "20D (ℓ=1)",
           "label": "Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin",
           "status": "superseded",
-          "target": "056",
-          "note": "Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 057"
+          "target": "054",
+          "note": "Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 055"
         },
         {
           "option": "L–M (21D)",
           "label": "Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.59, index 0 minimi",
           "status": "chosen",
-          "target": "057"
+          "target": "055"
         }
       ]
     },
     {
-      "id": "058",
-      "file": "058-koodi-konsolituloste.md",
+      "id": "056",
+      "file": "056-koodi-konsolituloste.md",
       "title": "21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)",
       "branches": [
         {
           "option": "N1",
-          "label": "Analysoi 058-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)",
+          "label": "Analysoi 056-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)",
           "status": "unexplored",
           "target": null
         },

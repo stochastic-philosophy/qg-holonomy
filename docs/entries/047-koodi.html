@@ -289,7 +289,7 @@ print(&quot;=&quot;*80)
 - Jos <code>(P1,P3,P4)</code> näkyy <code>POINT</code> tai hyvin lyhyt viiva → 1D-kiss ei laajene 2D-käyräksi
 - Jos jokin näkyy <code>2D REGION</code> → flatness on aidosti 2-ulotteinen alue (yllättävä ja merkittävä löydös)</p>
 <p><strong>ASCII-kuvat</strong> antavat välittömän visuaalisen tuntuman: suorat viivat, pisteet ja alueet erottuvat heti.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (88.6 kt)</summary><div class="thinking-body">The user wants me to write Colab code for:
+<details class="thinking"><summary>Deepseek-ajattelu (82.9 kt)</summary><div class="thinking-body">The user wants me to write Colab code for:
 
 Precise root-finding of critical points (transition points)
 
@@ -367,9 +367,7 @@ Transitions from scan analysis:
 
 Wait, &quot;around -0.4500&quot; - let me re-read. The tracking says:
 
-text
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000]
-    around -0.4500: δ = +4.454e-02 → +0.000e+00
+text (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000] around -0.4500: δ = +4.454e-02 → +0.000e+00
 This shows at index before -0.45 (so -0.455) δ = +0.0445, and at index after -0.45 (so -0.445) δ = 0. So the transition is right around -0.45 where δ drops from ~0.0445 to 0 (or rather crosses zero somewhere near there).
 
 But wait — δ = 0 on one side and +0.0445 on the other, and the &quot;flat&quot; side has δ = 0. So δ(φ₁) must drop from 0.0445 to 0, which means it touches 0 rather than crossing it. Or it&#x27;s a sharp transition.
@@ -508,10 +506,7 @@ Also, for the specific (O,P1,P3) triangle, check if the flat set in 2D is a line
 
 Let me write the code:
 
-python
-import numpy as np
-from itertools import combinations
-from scipy.optimize import brentq, minimize_scalar
+python import numpy as np from itertools import combinations from scipy.optimize import brentq, minimize_scalar
 
 # ... same geometry setup ...
 
@@ -525,251 +520,80 @@ from scipy.optimize import brentq, minimize_scalar
 # and check both sign-change and near-zero minima.
 
 def find_root_near(tri, phi1_hint, window=0.02, n_bracket=101):
-    &quot;&quot;&quot;
-    Find exact zero of delta(phi1) near phi1_hint.
-    Returns (best_estimate, |delta|_min, method)
-    &quot;&quot;&quot;
-    phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, n_bracket)
-    deltas = []
-    for p1 in phi1_vals:
-        phi = phi_base.copy(); phi[0] = p1
-        V = make_vertices(a_base, b_base, phi)
-        dd = delta_for_triangle(V, tri)
-        deltas.append(dd if dd is not None else np.nan)
-    deltas = np.array(deltas)
-    
-    # Check sign changes
-    for i in range(len(phi1_vals)-1):
-        if np.isnan(deltas[i]) or np.isnan(deltas[i+1]):
-            continue
-        if deltas[i] * deltas[i+1] &lt; 0:
-            # brentq on this bracket
-            def f(x):
-                phi = phi_base.copy(); phi[0] = x
-                V = make_vertices(a_base, b_base, phi)
-                dd = delta_for_triangle(V, tri)
-                return dd
-            try:
-                root = brentq(f, phi1_vals[i], phi1_vals[i+1], xtol=1e-12)
-                return root, abs(f(root)), &quot;SIGN_CHANGE&quot;
-            except:
-                pass
-    
-    # No sign change - check if there&#x27;s a near-zero minimum (kiss)
-    abs_d = np.abs(deltas)
-    j = np.nanargmin(abs_d)
-    if abs_d[j] &lt; 1e-4:
-        lo = phi1_vals[max(0, j-1)]
-        hi = phi1_vals[min(len(phi1_vals)-1, j+1)]
-        def abs_f(x):
-            phi = phi_base.copy(); phi[0] = x
-            V = make_vertices(a_base, b_base, phi)
-            dd = delta_for_triangle(V, tri)
-            return abs(dd) if dd is not None else 1e10
-        res = minimize_scalar(abs_f, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;: 1e-12})
-        return res.x, res.fun, &quot;KISS&quot;
-    
-    return None, None, &quot;NONE&quot;
+&quot;&quot;&quot;
+Find exact zero of delta(phi1) near phi1_hint.
+Returns (best_estimate, |delta|_min, method)
+&quot;&quot;&quot; phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, n_bracket) deltas = [] for p1 in phi1_vals: phi = phi_base.copy(); phi[0] = p1 V = make_vertices(a_base, b_base, phi) dd = delta_for_triangle(V, tri) deltas.append(dd if dd is not None else np.nan) deltas = np.array(deltas)
 
-# Test on the specific transitions ===\n&quot;)
+# Check sign changes for i in range(len(phi1_vals)-1): if np.isnan(deltas[i]) or np.isnan(deltas[i+1]): continue if deltas[i] * deltas[i+1] &lt; 0:
+# brentq on this bracket def f(x): phi = phi_base.copy(); phi[0] = x V = make_vertices(a_base, b_base, phi) dd = delta_for_triangle(V, tri) return dd try: root = brentq(f, phi1_vals[i], phi1_vals[i+1], xtol=1e-12) return root, abs(f(root)), &quot;SIGN_CHANGE&quot; except: pass
 
-# Kissing points
-kissing_candidates = [
-    ((&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.445),
-    ((&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.505),
-    ((&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-    ((&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-]
-for tri, hint in kissing_candidates:
-    root, fval, method = find_root_near(tri, hint, window=0.02)
-    print(f&quot;{tri}: phi1*={root}, |δ|={fval:.3e}, {method}&quot;)
+# No sign change - check if there&#x27;s a near-zero minimum (kiss) abs_d = np.abs(deltas) j = np.nanargmin(abs_d) if abs_d[j] &lt; 1e-4: lo = phi1_vals[max(0, j-1)] hi = phi1_vals[min(len(phi1_vals)-1, j+1)] def abs_f(x): phi = phi_base.copy(); phi[0] = x V = make_vertices(a_base, b_base, phi) dd = delta_for_triangle(V, tri) return abs(dd) if dd is not None else 1e10 res = minimize_scalar(abs_f, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;: 1e-12}) return res.x, res.fun, &quot;KISS&quot;
+
+return None, None, &quot;NONE&quot;
+
+# Test on the specific transitions print(&quot;=== PART A: 1D refined transitions ===\n&quot;)
+
+# Kissing points kissing_candidates = [ ((&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.445), ((&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.505), ((&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), ((&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), ] for tri, hint in kissing_candidates: root, fval, method = find_root_near(tri, hint, window=0.02) print(f&quot;{tri}: phi1*={root}, |δ|={fval:.3e}, {method}&quot;)
 
 # Interval boundaries (need special handling - find where |δ| drops to 0)
-# For each, find the boundary where flatness starts
-print(&quot;\n=== PART A2: Interval boundaries (where |δ| drops below ε) ===\n&quot;)
+# For each, find the boundary where flatness starts print(&quot;\n=== PART A2: Interval boundaries (where |δ| drops below ε) ===\n&quot;)
 
 # For each triangle with an interval, find where the interval boundary is
-# by using brentq on |δ(phi1)| - eps = 0
-def find_boundary(tri, phi1_hint, side=&#x27;left&#x27;, window=0.03, eps=1e-8):
-    &quot;&quot;&quot;Find where |δ| transitions from ~0 (flat side) to &gt; eps.&quot;&quot;&quot;
-    # Scan finely
-    if side == &#x27;left&#x27;:
-        # flat is to the right of boundary
-        phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201)
-    else:
-        phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201)
-    
-    abs_deltas = []
-    for p1 in phi1_vals:
-        phi = phi_base.copy(); phi[0] = p1
-        V = make_vertices(a_base, b_base, phi)
-        dd = delta_for_triangle(V, tri)
-        abs_deltas.append(abs(dd) if dd is not None else np.nan)
-    abs_deltas = np.array(abs_deltas)
-    
-    # Find transition: last point below eps going from left
-    flat_mask = abs_deltas &lt; eps
-    if not np.any(flat_mask):
-        return None
-    
-    if side == &#x27;left&#x27;:
-        # Find first flat point
-        first_flat = np.where(flat_mask)[0][0]
-        if first_flat == 0:
-            return None
-        i0, i1 = first_flat - 1, first_flat
-    else:
-        last_flat = np.where(flat_mask)[0][-1]
-        if last_flat == len(phi1_vals) - 1:
-            return None
-        i0, i1 = last_flat, last_flat + 1
-    
-    # Brentq on |δ| - eps
-    def g(x):
-        phi = phi_base.copy(); phi[0] = x
-        V = make_vertices(a_base, b_base, phi)
-        dd = delta_for_triangle(V, tri)
-        return abs(dd) - eps if dd is not None else 1e10
-    try:
-        root = brentq(g, phi1_vals[i0], phi1_vals[i1], xtol=1e-12)
-        return root
-    except:
-        return None
+# by using brentq on |δ(phi1)| - eps = 0 def find_boundary(tri, phi1_hint, side=&#x27;left&#x27;, window=0.03, eps=1e-8):
+&quot;&quot;&quot;Find where |δ| transitions from ~0 (flat side) to &gt; eps.&quot;&quot;&quot;
+# Scan finely if side == &#x27;left&#x27;:
+# flat is to the right of boundary phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201) else: phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201)
 
-boundary_candidates = [
-    ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.45, &#x27;left&#x27;),
-    ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.44, &#x27;left&#x27;),
-    ((&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;),
-    ((&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;),
-    ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;),  # left interval
-    ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.50, &#x27;left&#x27;),   # right interval
-    ((&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;),
-    ((&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;),
-    ((&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;),
-    ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;),
-    ((&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;),
-    ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.505, &#x27;left&#x27;),
-    ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.505, &#x27;left&#x27;),
-    ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.505, &#x27;left&#x27;),
-]
-for tri, hint, side in boundary_candidates:
-    root = find_boundary(tri, hint, side=side)
-    print(f&quot;{tri} ({side}): phi1* = {root}&quot;)
+abs_deltas = [] for p1 in phi1_vals: phi = phi_base.copy(); phi[0] = p1 V = make_vertices(a_base, b_base, phi) dd = delta_for_triangle(V, tri) abs_deltas.append(abs(dd) if dd is not None else np.nan) abs_deltas = np.array(abs_deltas)
 
-# ============ PART B: 2D scan (φ₁, φ₃) ============
-print(&quot;\n=== PART B: 2D scan (φ₁, φ₃) ===\n&quot;)
+# Find transition: last point below eps going from left flat_mask = abs_deltas &lt; eps if not np.any(flat_mask): return None
 
-N = 51  # resolution
-phi1_grid = np.linspace(-1.0, 1.0, N)
-phi3_grid = np.linspace(np.pi - 1.0, np.pi + 1.0, N)
+if side == &#x27;left&#x27;:
+# Find first flat point first_flat = np.where(flat_mask)[0][0] if first_flat == 0: return None i0, i1 = first_flat - 1, first_flat else: last_flat = np.where(flat_mask)[0][-1] if last_flat == len(phi1_vals) - 1: return None i0, i1 = last_flat, last_flat + 1
 
-# For each triangle, store 2D mask
-flat_masks = {tri: np.zeros((N, N), dtype=bool) for tri in triangles}
-delta_grids = {tri: np.full((N, N), np.nan) for tri in triangles}
+# Brentq on |δ| - eps def g(x): phi = phi_base.copy(); phi[0] = x V = make_vertices(a_base, b_base, phi) dd = delta_for_triangle(V, tri) return abs(dd) - eps if dd is not None else 1e10 try: root = brentq(g, phi1_vals[i0], phi1_vals[i1], xtol=1e-12) return root except: return None
 
-for i, p1 in enumerate(phi1_grid):
-    for j, p3 in enumerate(phi3_grid):
-        phi = phi_base.copy()
-        phi[0] = p1
-        phi[2] = p3
-        V = make_vertices(a_base, b_base, phi)
-        for tri in triangles:
-            dd = delta_for_triangle(V, tri)
-            if dd is not None:
-                delta_grids[tri][i, j] = dd
-                flat_masks[tri][i, j] = abs(dd) &lt; 1e-6
+boundary_candidates = [ ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.45, &#x27;left&#x27;), ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.44, &#x27;left&#x27;), ((&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;), ((&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;), ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;), # left interval ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.50, &#x27;left&#x27;), # right interval ((&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.45, &#x27;right&#x27;), ((&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;), ((&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;), ((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;), ((&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.50, &#x27;right&#x27;), ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.505, &#x27;left&#x27;), ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.505, &#x27;left&#x27;), ((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.505, &#x27;left&#x27;), ] for tri, hint, side in boundary_candidates: root = find_boundary(tri, hint, side=side) print(f&quot;{tri} ({side}): phi1* = {root}&quot;)
 
-# Analyze each triangle&#x27;s flatness locus
-print(f&quot;{&#x27;triangle&#x27;:28s} {&#x27;#flat&#x27;:&gt;6s} {&#x27;%flat&#x27;:&gt;6s}  classification&quot;)
-print(&quot;-&quot;*90)
+# ============ PART B: 2D scan (φ₁, φ₃) ============ print(&quot;\n=== PART B: 2D scan (φ₁, φ₃) ===\n&quot;)
 
-for tri in triangles:
-    mask = flat_masks[tri]
-    n_flat = mask.sum()
-    pct = 100 * n_flat / (N * N)
-    
-    if n_flat == 0:
-        continue
-    
-    # Get coordinates of flat points
-    ii, jj = np.where(mask)
-    pts = np.column_stack([phi1_grid[ii], phi3_grid[jj] - np.pi])  # shift φ₃ around 0
-    
-    if n_flat == 1:
-        cls = f&quot;ISOLATED POINT at (φ₁={pts[0,0]:.3f}, φ₃-π={pts[0,1]:.3f})&quot;
-    else:
-        # PCA
-        pts_centered = pts - pts.mean(axis=0)
-        cov = pts_centered.T @ pts_centered / n_flat
-        eigvals, eigvecs = np.linalg.eigh(cov)
-        # Ratio of eigenvalues
-        ratio = eigvals[0] / (eigvals[1] + 1e-15)  # small ratio → thin curve
-        
-        if ratio &lt; 0.01:
-            # Thin curve - check if straight line
-            # Fit line: direction is eigvecs[:, 1] (largest)
-            direction = eigvecs[:, 1]
-            # Check residuals perpendicular to line
-            normal = eigvecs[:, 0]
-            residuals = pts_centered @ normal
-            max_residual = np.max(np.abs(residuals))
-            
-            # Slope of line
-            if abs(direction[0]) &gt; 1e-10:
-                slope = direction[1] / direction[0]
-            else:
-                slope = np.inf
-            
-            # Check if slope is close to specific values
-            if abs(slope - 1.0) &lt; 0.1:
-                line_type = &quot;LINE φ₁ - φ₃ = const (slope 1)&quot;
-            elif abs(slope + 1.0) &lt; 0.1:
-                line_type = &quot;LINE φ₁ + φ₃ = const (slope -1)&quot;
-            elif abs(slope) &lt; 0.05:
-                line_type = &quot;HORIZONTAL (φ₁ const)&quot;
-            elif abs(slope) &gt; 20:
-                line_type = &quot;VERTICAL (φ₃ const)&quot;
-            else:
-                line_type = f&quot;LINE slope={slope:.3f}&quot;
-            
-            cls = f&quot;1D CURVE: {line_type}, max_resid={max_residual:.4f}&quot;
-        elif ratio &lt; 0.1:
-            cls = f&quot;THIN REGION (eigval ratio {ratio:.4f})&quot;
-        else:
-            cls = f&quot;2D REGION (eigval ratio {ratio:.4f})&quot;
-    
-    print(f&quot;{str(tri):28s} {n_flat:6d} {pct:5.1f}%  {cls}&quot;)
+N = 51 # resolution phi1_grid = np.linspace(-1.0, 1.0, N) phi3_grid = np.linspace(np.pi - 1.0, np.pi + 1.0, N)
+
+# For each triangle, store 2D mask flat_masks = {tri: np.zeros((N, N), dtype=bool) for tri in triangles} delta_grids = {tri: np.full((N, N), np.nan) for tri in triangles}
+
+for i, p1 in enumerate(phi1_grid): for j, p3 in enumerate(phi3_grid): phi = phi_base.copy() phi[0] = p1 phi[2] = p3 V = make_vertices(a_base, b_base, phi) for tri in triangles: dd = delta_for_triangle(V, tri) if dd is not None: delta_grids[tri][i, j] = dd flat_masks[tri][i, j] = abs(dd) &lt; 1e-6
+
+# Analyze each triangle&#x27;s flatness locus print(f&quot;{&#x27;triangle&#x27;:28s} {&#x27;#flat&#x27;:&gt;6s} {&#x27;%flat&#x27;:&gt;6s} classification&quot;) print(&quot;-&quot;*90)
+
+for tri in triangles: mask = flat_masks[tri] n_flat = mask.sum() pct = 100 * n_flat / (N * N)
+
+if n_flat == 0: continue
+
+# Get coordinates of flat points ii, jj = np.where(mask) pts = np.column_stack([phi1_grid[ii], phi3_grid[jj] - np.pi]) # shift φ₃ around 0
+
+if n_flat == 1: cls = f&quot;ISOLATED POINT at (φ₁={pts[0,0]:.3f}, φ₃-π={pts[0,1]:.3f})&quot; else:
+# PCA pts_centered = pts - pts.mean(axis=0) cov = pts_centered.T @ pts_centered / n_flat eigvals, eigvecs = np.linalg.eigh(cov)
+# Ratio of eigenvalues ratio = eigvals[0] / (eigvals[1] + 1e-15) # small ratio → thin curve
+
+if ratio &lt; 0.01:
+# Thin curve - check if straight line
+# Fit line: direction is eigvecs[:, 1] (largest) direction = eigvecs[:, 1]
+# Check residuals perpendicular to line normal = eigvecs[:, 0] residuals = pts_centered @ normal max_residual = np.max(np.abs(residuals))
+
+# Slope of line if abs(direction[0]) &gt; 1e-10: slope = direction[1] / direction[0] else: slope = np.inf
+
+# Check if slope is close to specific values if abs(slope - 1.0) &lt; 0.1: line_type = &quot;LINE φ₁ - φ₃ = const (slope 1)&quot; elif abs(slope + 1.0) &lt; 0.1: line_type = &quot;LINE φ₁ + φ₃ = const (slope -1)&quot; elif abs(slope) &lt; 0.05: line_type = &quot;HORIZONTAL (φ₁ const)&quot; elif abs(slope) &gt; 20: line_type = &quot;VERTICAL (φ₃ const)&quot; else: line_type = f&quot;LINE slope={slope:.3f}&quot;
+
+cls = f&quot;1D CURVE: {line_type}, max_resid={max_residual:.4f}&quot; elif ratio &lt; 0.1: cls = f&quot;THIN REGION (eigval ratio {ratio:.4f})&quot; else: cls = f&quot;2D REGION (eigval ratio {ratio:.4f})&quot;
+
+print(f&quot;{str(tri):28s} {n_flat:6d} {pct:5.1f}% {cls}&quot;)
 
 # Specific check for (O,P1,P3): is it φ₁ - φ₃ = c?
-print(&quot;\n=== Specific check: is (O,P1,P3) flatness φ₁ - φ₃ = c? ===\n&quot;)
-tri = tuple(sorted((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;)))
-mask = flat_masks[tri]
-ii, jj = np.where(mask)
-if len(ii) &gt; 0:
-    p1s = phi1_grid[ii]
-    p3s = phi3_grid[jj]
-    diffs = p1s - (p3s - np.pi)  # φ₁ - (φ₃ - π)
-    print(f&quot;φ₁ - (φ₃ - π) range: [{diffs.min():.4f}, {diffs.max():.4f}]&quot;)
-    print(f&quot;Mean: {diffs.mean():.4f}, Std: {diffs.std():.4f}&quot;)
-    # Check if flat set matches &quot;φ₁ - (φ₃ - π) ≈ const&quot;
-    if diffs.std() &lt; 0.05:
-        print(f&quot;→ CONFIRMED: flatness locus is φ₁ - (φ₃-π) ≈ {diffs.mean():.4f}&quot;)
-    else:
-        print(f&quot;→ NOT a simple linear combination (std too large)&quot;)
+print(&quot;\n=== Specific check: is (O,P1,P3) flatness φ₁ - φ₃ = c? ===\n&quot;) tri = tuple(sorted((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;))) mask = flat_masks[tri] ii, jj = np.where(mask) if len(ii) &gt; 0: p1s = phi1_grid[ii] p3s = phi3_grid[jj] diffs = p1s - (p3s - np.pi) # φ₁ - (φ₃ - π) print(f&quot;φ₁ - (φ₃ - π) range: [{diffs.min():.4f}, {diffs.max():.4f}]&quot;) print(f&quot;Mean: {diffs.mean():.4f}, Std: {diffs.std():.4f}&quot;)
+# Check if flat set matches &quot;φ₁ - (φ₃ - π) ≈ const&quot; if diffs.std() &lt; 0.05: print(f&quot;→ CONFIRMED: flatness locus is φ₁ - (φ₃-π) ≈ {diffs.mean():.4f}&quot;) else: print(f&quot;→ NOT a simple linear combination (std too large)&quot;)
 
-# Same for other key triangles ===\n&quot;)
-for tri_name in [(&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;)]:
-    tri = tuple(sorted(tri_name))
-    mask = flat_masks[tri]
-    ii, jj = np.where(mask)
-    if len(ii) &gt; 0:
-        p1s = phi1_grid[ii]
-        p3s = phi3_grid[jj] - np.pi
-        diffs = p1s - p3s
-        sums = p1s + p3s
-        print(f&quot;{tri_name}:&quot;)
-        print(f&quot;  φ₁-φ₃ shifted: mean={diffs.mean():.4f}, std={diffs.std():.4f}&quot;)
-        print(f&quot;  φ₁+φ₃ shifted: mean={sums.mean():.4f}, std={sums.std():.4f}&quot;)
+# Same for other key triangles print(&quot;\n=== Same check for other key triangles ===\n&quot;) for tri_name in [(&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;)]: tri = tuple(sorted(tri_name)) mask = flat_masks[tri] ii, jj = np.where(mask) if len(ii) &gt; 0: p1s = phi1_grid[ii] p3s = phi3_grid[jj] - np.pi diffs = p1s - p3s sums = p1s + p3s print(f&quot;{tri_name}:&quot;) print(f&quot; φ₁-φ₃ shifted: mean={diffs.mean():.4f}, std={diffs.std():.4f}&quot;) print(f&quot; φ₁+φ₃ shifted: mean={sums.mean():.4f}, std={sums.std():.4f}&quot;)
 Hmm, this is getting long. Let me think about what&#x27;s most useful and clean.
 
 Actually, the most informative part of the 2D scan is:
@@ -788,9 +612,7 @@ But we can still find a numerical boundary: the point where |δ(φ₁)| drops be
 
 Actually, let me reconsider. Looking at the tracking:
 
-text
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000]
-    around -0.4500: δ = +4.454e-02 → +0.000e+00
+text (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000] around -0.4500: δ = +4.454e-02 → +0.000e+00
 Wait, the two deltas at ±0.005 from -0.45: one side has δ=0.0445, other side has δ=0. The transition is somewhere between -0.455 and -0.445. This is a very sharp transition (0.0445 drop in 0.01 window). It&#x27;s likely there&#x27;s actually a sign change or a very sharp &quot;step&quot; function.
 
 Hmm. Actually let me re-examine. The tracking printed deltas at grid points 1 step before and 1 step after the boundary. The grid is φ₁ ∈ [-1, 1] with N=401, so step = 2/400 = 0.005. So:
@@ -805,9 +627,7 @@ Wait but the interval is [-0.4500, +1.0000], and &quot;around -0.4500&quot; show
 
 Wait, no. Let me re-read:
 
-text
-print(f&quot;    around {a:+.4f}: δ = {delta_tbl[i, max(0,np.searchsorted(phi1_grid,a)-1)]:+.3e} → &quot;
-      f&quot;{delta_tbl[i, min(N-1,np.searchsorted(phi1_grid,a)+1)]:+.3e}&quot;)
+text print(f&quot; around {a:+.4f}: δ = {delta_tbl[i, max(0,np.searchsorted(phi1_grid,a)-1)]:+.3e} → &quot; f&quot;{delta_tbl[i, min(N-1,np.searchsorted(phi1_grid,a)+1)]:+.3e}&quot;)
 For a = -0.45: searchsorted finds index where grid &gt;= -0.45. That&#x27;s index k with φ₁[k] ≈ -0.45. Then -1 = k-1, +1 = k+1. So:
 
 delta_tbl[k-1] (φ₁[k-1] ≈ -0.455) = 0.0445
@@ -901,269 +721,89 @@ Clear printing structure
 
 Let me finalize the code:
 
-python
-import numpy as np
-from itertools import combinations
-from scipy.optimize import brentq, minimize_scalar
+python import numpy as np from itertools import combinations from scipy.optimize import brentq, minimize_scalar
 
-# ============ Geometry setup (same as before) ============
-a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
+# ============ Geometry setup (same as before) ============ a_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) b_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
+simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
 
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
+def make_vertices(a, b, phi): V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
+&#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+&#x27;B&#x27;: np.array([0.,1.,0.,0.])} for i in range(5):
+V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])]) return V
 
-def dihedral_angle(v0, v1, v2, u1, u2):
-    e1 = v1 - v0
-    n1 = np.linalg.norm(e1)
-    if n1 &lt; 1e-14: return None
-    b1 = e1 / n1
-    e2 = v2 - v0
-    e2p = e2 - np.dot(e2, b1) * b1
-    n2 = np.linalg.norm(e2p)
-    if n2 &lt; 1e-14: return None
-    b2 = e2p / n2
-    def proj_orth(v):
-        w = v - v0
-        w -= np.dot(w, b1) * b1
-        w -= np.dot(w, b2) * b2
-        return w
-    pu1, pu2 = proj_orth(u1), proj_orth(u2)
-    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
-    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
-    c = np.clip(np.dot(pu1, pu2) / (n1p * n2p), -1.0, 1.0)
-    return np.arccos(c)
+def dihedral_angle(v0, v1, v2, u1, u2): e1 = v1 - v0 n1 = np.linalg.norm(e1) if n1 &lt; 1e-14: return None b1 = e1 / n1 e2 = v2 - v0 e2p = e2 - np.dot(e2, b1) * b1 n2 = np.linalg.norm(e2p) if n2 &lt; 1e-14: return None b2 = e2p / n2 def proj_orth(v): w = v - v0 w -= np.dot(w, b1) * b1 w -= np.dot(w, b2) * b2 return w pu1, pu2 = proj_orth(u1), proj_orth(u2) n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2) if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None c = np.clip(np.dot(pu1, pu2) / (n1p * n2p), -1.0, 1.0) return np.arccos(c)
 
-def delta_for_triangle(V, tri):
-    tri_set = set(tri)
-    thetas = []
-    for sigma in simplices:
-        if tri_set.issubset(set(sigma)):
-            extras = [v for v in sigma if v not in tri_set]
-            v0, v1, v2 = [V[v] for v in tri]
-            u1, u2 = [V[v] for v in extras]
-            th = dihedral_angle(v0, v1, v2, u1, u2)
-            if th is not None: thetas.append(th)
-    return None if not thetas else 2*np.pi - sum(thetas)
+def delta_for_triangle(V, tri): tri_set = set(tri) thetas = [] for sigma in simplices: if tri_set.issubset(set(sigma)): extras = [v for v in sigma if v not in tri_set] v0, v1, v2 = [V[v] for v in tri] u1, u2 = [V[v] for v in extras] th = dihedral_angle(v0, v1, v2, u1, u2) if th is not None: thetas.append(th) return None if not thetas else 2*np.pi - sum(thetas)
 
-def delta_at(phi_vec, tri):
-    V = make_vertices(a_base, b_base, phi_vec)
-    return delta_for_triangle(V, tri)
+def delta_at(phi_vec, tri): V = make_vertices(a_base, b_base, phi_vec) return delta_for_triangle(V, tri)
 
-# ============ PART A: Refined root finding ============
-print(&quot;=&quot;*72)
-print(&quot;PART A: 1D refined root finding&quot;)
-print(&quot;=&quot;*72)
+# ============ PART A: Refined root finding ============ print(&quot;=&quot;*72) print(&quot;PART A: 1D refined root finding&quot;) print(&quot;=&quot;*72)
 
 def refine_zero_1d(tri, phi1_hint, window=0.02, eps=1e-8):
-    &quot;&quot;&quot;Find precise boundary where |δ| crosses eps.&quot;&quot;&quot;
-    phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201)
-    deltas = []
-    for p1 in phi1_vals:
-        phi = phi_base.copy(); phi[0] = p1
-        dd = delta_at(phi, tri)
-        deltas.append(dd if dd is not None else np.nan)
-    deltas = np.array(deltas)
-    
-    # Look for sign change in δ - eps (this handles &quot;flat → non-flat&quot; transitions)
-    # Or sign change in δ + eps
-    roots = []
-    for sign in [+1, -1]:
-        shifted = deltas - sign * eps
-        for i in range(len(phi1_vals)-1):
-            if np.isnan(shifted[i]) or np.isnan(shifted[i+1]):
-                continue
-            if shifted[i] * shifted[i+1] &lt; 0:
-                try:
-                    def g(x):
-                        phi = phi_base.copy(); phi[0] = x
-                        dd = delta_at(phi, tri)
-                        return (dd - sign*eps) if dd is not None else 1e10
-                    r = brentq(g, phi1_vals[i], phi1_vals[i+1], xtol=1e-12)
-                    roots.append((r, sign, abs(delta_at(np.concatenate([[r], phi_base[1:]]), tri))))
-                except:
-                    pass
-    
-    # Also check absolute minima
-    abs_d = np.abs(deltas)
-    j = np.nanargmin(abs_d)
-    if abs_d[j] &lt; 1e-4:
-        lo = phi1_vals[max(0,j-1)]; hi = phi1_vals[min(len(phi1_vals)-1,j+1)]
-        def af(x):
-            phi = phi_base.copy(); phi[0] = x
-            dd = delta_at(phi, tri)
-            return abs(dd) if dd is not None else 1e10
-        res = minimize_scalar(af, bounds=(lo,hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-12})
-        roots.append((res.x, 0, res.fun))
-    
-    return roots
+&quot;&quot;&quot;Find precise boundary where |δ| crosses eps.&quot;&quot;&quot; phi1_vals = np.linspace(phi1_hint - window, phi1_hint + window, 201) deltas = [] for p1 in phi1_vals: phi = phi_base.copy(); phi[0] = p1 dd = delta_at(phi, tri) deltas.append(dd if dd is not None else np.nan) deltas = np.array(deltas)
 
-# Test transitions
-transitions = [
-    (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.445),
-    (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.505),
-    (&#x27;kiss&#x27;, (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-    (&#x27;kiss&#x27;, (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.45),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.44),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45),
-    (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.45),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.50),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.45),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50),
-    (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.50),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.50),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.505),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.505),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.505),
-]
+# Look for sign change in δ - eps (this handles &quot;flat → non-flat&quot; transitions)
+# Or sign change in δ + eps roots = [] for sign in [+1, -1]: shifted = deltas - sign * eps for i in range(len(phi1_vals)-1): if np.isnan(shifted[i]) or np.isnan(shifted[i+1]): continue if shifted[i] * shifted[i+1] &lt; 0: try: def g(x): phi = phi_base.copy(); phi[0] = x dd = delta_at(phi, tri) return (dd - sign*eps) if dd is not None else 1e10 r = brentq(g, phi1_vals[i], phi1_vals[i+1], xtol=1e-12) roots.append((r, sign, abs(delta_at(np.concatenate([[r], phi_base[1:]]), tri)))) except: pass
 
-for kind, tri, hint in transitions:
-    roots = refine_zero_1d(tri, hint)
-    print(f&quot;\n{kind} {tri} near φ₁ = {hint}&quot;)
-    for r, sign, |f| in [(r, s, f) for r, s, f in roots]:
-        print(f&quot;  root: φ₁* = {r:.6f}, |δ| = {f:.3e}, sign_eps = {sign}&quot;)
+# Also check absolute minima abs_d = np.abs(deltas) j = np.nanargmin(abs_d) if abs_d[j] &lt; 1e-4: lo = phi1_vals[max(0,j-1)]; hi = phi1_vals[min(len(phi1_vals)-1,j+1)] def af(x): phi = phi_base.copy(); phi[0] = x dd = delta_at(phi, tri) return abs(dd) if dd is not None else 1e10 res = minimize_scalar(af, bounds=(lo,hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-12}) roots.append((res.x, 0, res.fun))
 
-# Check if critical values are &quot;nice&quot; algebraic numbers
-print(&quot;\n=== Algebraic candidates for critical values ===&quot;)
-candidates = {
-    &quot;-π/7&quot;: -np.pi/7,
-    &quot;-π/8&quot;: -np.pi/8,
-    &quot;-π/9&quot;: -np.pi/9,
-    &quot;-π/6&quot;: -np.pi/6,
-    &quot;-π/4&quot;: -np.pi/4,
-    &quot;-2/5&quot;: -0.4,
-    &quot;-4/9&quot;: -4/9,
-    &quot;-7/16&quot;: -7/16,
-    &quot;-0.45&quot;: -0.45,
-    &quot;+1/2&quot;: 0.5,
-    &quot;+π/6&quot;: np.pi/6,
-    &quot;+π/7&quot;: np.pi/7,
-    &quot;+π/8&quot;: np.pi/8,
-}
+return roots
 
-# ============ PART B: 2D scan ============
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;PART B: 2D scan (φ₁, φ₃)&quot;)
-print(&quot;=&quot;*72)
+# Test transitions transitions = [ (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.445), (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.505), (&#x27;kiss&#x27;, (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), (&#x27;kiss&#x27;, (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.45), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.44), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45), (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.45), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.45), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.50), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.45), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50), (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.50), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.50), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.50), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.505), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.505), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.505), ]
 
-N = 51
-phi1_grid = np.linspace(-1.0, 1.0, N)
-phi3_grid = np.linspace(np.pi - 1.0, np.pi + 1.0, N)
+for kind, tri, hint in transitions: roots = refine_zero_1d(tri, hint) print(f&quot;\n{kind} {tri} near φ₁ = {hint}&quot;) for r, sign, |f| in [(r, s, f) for r, s, f in roots]: print(f&quot; root: φ₁* = {r:.6f}, |δ| = {f:.3e}, sign_eps = {sign}&quot;)
 
-print(f&quot;Grid: {N}x{N} = {N*N} points&quot;)
-print(&quot;Computing...&quot;)
+# Check if critical values are &quot;nice&quot; algebraic numbers print(&quot;\n=== Algebraic candidates for critical values ===&quot;) candidates = {
+&quot;-π/7&quot;: -np.pi/7,
+&quot;-π/8&quot;: -np.pi/8,
+&quot;-π/9&quot;: -np.pi/9,
+&quot;-π/6&quot;: -np.pi/6,
+&quot;-π/4&quot;: -np.pi/4,
+&quot;-2/5&quot;: -0.4,
+&quot;-4/9&quot;: -4/9,
+&quot;-7/16&quot;: -7/16,
+&quot;-0.45&quot;: -0.45,
+&quot;+1/2&quot;: 0.5,
+&quot;+π/6&quot;: np.pi/6,
+&quot;+π/7&quot;: np.pi/7,
+&quot;+π/8&quot;: np.pi/8, }
+
+# ============ PART B: 2D scan ============ print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;PART B: 2D scan (φ₁, φ₃)&quot;) print(&quot;=&quot;*72)
+
+N = 51 phi1_grid = np.linspace(-1.0, 1.0, N) phi3_grid = np.linspace(np.pi - 1.0, np.pi + 1.0, N)
+
+print(f&quot;Grid: {N}x{N} = {N*N} points&quot;) print(&quot;Computing...&quot;)
 
 flat_masks = {tri: np.zeros((N, N), dtype=bool) for tri in triangles}
 FLAT_THR = 1e-6
 
-for i, p1 in enumerate(phi1_grid):
-    for j, p3 in enumerate(phi3_grid):
-        phi = phi_base.copy()
-        phi[0] = p1
-        phi[2] = p3
-        V = make_vertices(a_base, b_base, phi)
-        for tri in triangles:
-            dd = delta_for_triangle(V, tri)
-            if dd is not None and abs(dd) &lt; FLAT_THR:
-                flat_masks[tri][i, j] = True
+for i, p1 in enumerate(phi1_grid): for j, p3 in enumerate(phi3_grid): phi = phi_base.copy() phi[0] = p1 phi[2] = p3 V = make_vertices(a_base, b_base, phi) for tri in triangles: dd = delta_for_triangle(V, tri) if dd is not None and abs(dd) &lt; FLAT_THR: flat_masks[tri][i, j] = True
 
 print(&quot;Done.\n&quot;)
 
-# Classify each triangle&#x27;s flat locus
-print(f&quot;{&#x27;triangle&#x27;:28s} {&#x27;N_flat&#x27;:&gt;6s} {&#x27;%&#x27;:&gt;5s}  classification&quot;)
-print(&quot;-&quot;*100)
+# Classify each triangle&#x27;s flat locus print(f&quot;{&#x27;triangle&#x27;:28s} {&#x27;N_flat&#x27;:&gt;6s} {&#x27;%&#x27;:&gt;5s} classification&quot;) print(&quot;-&quot;*100)
 
-flat_phi1_range = {}
-flat_phi3_range = {}
-for tri in triangles:
-    mask = flat_masks[tri]
-    n_flat = int(mask.sum())
-    if n_flat == 0:
-        continue
-    pct = 100 * n_flat / (N * N)
-    ii, jj = np.where(mask)
-    p1s = phi1_grid[ii]
-    p3s = phi3_grid[jj]
-    flat_phi1_range[tri] = (p1s.min(), p1s.max())
-    flat_phi3_range[tri] = (p3s.min(), p3s.max())
-    
-    if n_flat == 1:
-        cls = f&quot;ISOLATED POINT at (φ₁={p1s[0]:.3f}, φ₃-π={p3s[0]-np.pi:.3f})&quot;
-    else:
-        pts = np.column_stack([p1s, p3s])
-        pts_c = pts - pts.mean(axis=0)
-        cov = pts_c.T @ pts_c / n_flat
-        eigvals, eigvecs = np.linalg.eigh(cov)
-        ratio = eigvals[0] / (eigvals[1] + 1e-15)
-        
-        if ratio &lt; 0.02:
-            # Thin curve
-            direction = eigvecs[:, 1]
-            normal = eigvecs[:, 0]
-            residuals = pts_c @ normal
-            max_resid = np.max(np.abs(residuals))
-            
-            if abs(direction[0]) &gt; 1e-10:
-                slope = direction[1] / direction[0]
-            else:
-                slope = np.inf
-            
-            # Check specific slopes
-            if abs(slope - 1.0) &lt; 0.15:
-                line_type = &quot;LINE slope~+1 (φ₁ - φ₃ = c)&quot;
-            elif abs(slope + 1.0) &lt; 0.15:
-                line_type = &quot;LINE slope~-1 (φ₁ + φ₃ = c)&quot;
-            elif abs(slope) &lt; 0.05:
-                line_type = &quot;HORIZONTAL (φ₁ = c)&quot;
-            elif abs(slope) &gt; 20:
-                line_type = &quot;VERTICAL (φ₃ = c)&quot;
-            else:
-                line_type = f&quot;LINE slope={slope:.3f}&quot;
-            
-            cls = f&quot;1D {line_type}, max_resid={max_resid:.4f}&quot;
-        elif ratio &lt; 0.1:
-            cls = f&quot;THIN 2D (ratio={ratio:.4f})&quot;
-        else:
-            cls = f&quot;2D REGION (ratio={ratio:.4f})&quot;
-    
-    print(f&quot;{str(tri):28s} {n_flat:6d} {pct:4.1f}%  {cls}&quot;)
+flat_phi1_range = {} flat_phi3_range = {} for tri in triangles: mask = flat_masks[tri] n_flat = int(mask.sum()) if n_flat == 0: continue pct = 100 * n_flat / (N * N) ii, jj = np.where(mask) p1s = phi1_grid[ii] p3s = phi3_grid[jj] flat_phi1_range[tri] = (p1s.min(), p1s.max()) flat_phi3_range[tri] = (p3s.min(), p3s.max())
 
-# Specific check for slope-1 lines
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;Check: do any triangles have φ₁ - (φ₃ - π) = const flat locus?&quot;)
-print(&quot;(This would confirm the part A symmetry)&quot;)
-print(&quot;=&quot;*72)
+if n_flat == 1: cls = f&quot;ISOLATED POINT at (φ₁={p1s[0]:.3f}, φ₃-π={p3s[0]-np.pi:.3f})&quot; else: pts = np.column_stack([p1s, p3s]) pts_c = pts - pts.mean(axis=0) cov = pts_c.T @ pts_c / n_flat eigvals, eigvecs = np.linalg.eigh(cov) ratio = eigvals[0] / (eigvals[1] + 1e-15)
 
-for tri in triangles:
-    mask = flat_masks[tri]
-    if mask.sum() &lt; 10: continue
-    ii, jj = np.where(mask)
-    p1s = phi1_grid[ii]
-    p3s = phi3_grid[jj] - np.pi  # shift to 0-centered
-    diff = p1s - p3s  # φ₁ - (φ₃ - π)
-    diff_std = diff.std()
-    if diff_std &lt; 0.05:
-        print(f&quot;  {tri}: φ₁ - (φ₃-π) = {diff.mean():.4f} ± {diff_std:.4f}  ← MATCH&quot;)
+if ratio &lt; 0.02:
+# Thin curve direction = eigvecs[:, 1] normal = eigvecs[:, 0] residuals = pts_c @ normal max_resid = np.max(np.abs(residuals))
+
+if abs(direction[0]) &gt; 1e-10: slope = direction[1] / direction[0] else: slope = np.inf
+
+# Check specific slopes if abs(slope - 1.0) &lt; 0.15: line_type = &quot;LINE slope~+1 (φ₁ - φ₃ = c)&quot; elif abs(slope + 1.0) &lt; 0.15: line_type = &quot;LINE slope~-1 (φ₁ + φ₃ = c)&quot; elif abs(slope) &lt; 0.05: line_type = &quot;HORIZONTAL (φ₁ = c)&quot; elif abs(slope) &gt; 20: line_type = &quot;VERTICAL (φ₃ = c)&quot; else: line_type = f&quot;LINE slope={slope:.3f}&quot;
+
+cls = f&quot;1D {line_type}, max_resid={max_resid:.4f}&quot; elif ratio &lt; 0.1: cls = f&quot;THIN 2D (ratio={ratio:.4f})&quot; else: cls = f&quot;2D REGION (ratio={ratio:.4f})&quot;
+
+print(f&quot;{str(tri):28s} {n_flat:6d} {pct:4.1f}% {cls}&quot;)
+
+# Specific check for slope-1 lines print(&quot;\n&quot; + &quot;=&quot;*72) print(&quot;Check: do any triangles have φ₁ - (φ₃ - π) = const flat locus?&quot;) print(&quot;(This would confirm the part A symmetry)&quot;) print(&quot;=&quot;*72)
+
+for tri in triangles: mask = flat_masks[tri] if mask.sum() &lt; 10: continue ii, jj = np.where(mask) p1s = phi1_grid[ii] p3s = phi3_grid[jj] - np.pi # shift to 0-centered diff = p1s - p3s # φ₁ - (φ₃ - π) diff_std = diff.std() if diff_std &lt; 0.05: print(f&quot; {tri}: φ₁ - (φ₃-π) = {diff.mean():.4f} ± {diff_std:.4f} ← MATCH&quot;)
 
 print(&quot;\n[DONE] Copy console output back for analysis.&quot;)
 Hmm, wait, there&#x27;s an issue with the syntax for r, sign, |f| in ... — Python doesn&#x27;t allow |f| as a variable name. Let me fix that.
@@ -1238,16 +878,13 @@ For (P1,P3,P4) at φ₁ ≈ -0.445: the min|δ| was 0 at this point, and the sur
 
 Looking at the tracking data:
 
-text
-(&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): flat intervals = [-0.4500,-0.4400]
-2 grid points flat. At -0.455, -0.450, -0.445, -0.440, -0.435 — which of these are flat?
+text (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): flat intervals = [-0.4500,-0.4400] 2 grid points flat. At -0.455, -0.450, -0.445, -0.440, -0.435 — which of these are flat?
 
 Actually the grid in the previous run was N=401, so spacing was 0.005. The flat interval is [-0.4500, -0.4400], which is 2 grid points: -0.45 and -0.445 (since -0.440 is technically at the boundary, and the interval notation means both endpoints are included... but the count says flat_pts=2, which is 2 points).
 
 Let me look at the &quot;refined local minima&quot; for (P1,P3,P4):
 
-text
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            -0.445035   0.0000e+00
+text (&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;) -0.445035 0.0000e+00
 So the minimum is at -0.445035 with |δ| = 0. This is within the 2 grid points [-0.45, -0.445] that are flat.
 
 For brentq to work, we need δ to change sign. Let me check: at -0.455 (not flat), δ = ? At -0.45 (flat), δ = 0. At -0.445 (flat, min at -0.445035), δ = 0. At -0.44 (not flat?), δ = ?
@@ -1453,50 +1090,19 @@ For robustness, let me try all three approaches and report the best.
 
 Let me write cleaner code:
 
-python
-def find_transition_1d(tri, phi1_hint, window=0.02):
-    &quot;&quot;&quot;Find exact transition point near phi1_hint.&quot;&quot;&quot;
-    # Fine scan
-    grid = np.linspace(phi1_hint - window, phi1_hint + window, 401)
-    deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) 
-                       for p in grid])
-    deltas = np.where(np.isnan(deltas), np.inf, deltas)
-    
-    results = []
-    
-    # Approach 1: sign change in δ (crossing zero)
-    for i in range(len(grid) - 1):
-        if deltas[i] * deltas[i+1] &lt; 0:
-            try:
-                f = lambda x: delta_at(np.concatenate([[x], phi_base[1:]]), tri)
-                root = brentq(f, grid[i], grid[i+1], xtol=1e-14)
-                results.append((&#x27;SIGN_CHANGE&#x27;, root, abs(f(root))))
-            except: pass
-    
-    # Approach 2: |δ| minimum (kiss)
-    abs_d = np.abs(deltas)
-    j = np.argmin(abs_d)
-    if abs_d[j] &lt; 1e-3:
-        lo = grid[max(0, j-1)]; hi = grid[min(len(grid)-1, j+1)]
-        try:
-            f_abs = lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri))
-            res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, 
-                                  options={&#x27;xatol&#x27;: 1e-14})
-            results.append((&#x27;KISS&#x27;, res.x, res.fun))
-        except: pass
-    
-    # Approach 3: |δ| - eps boundary (interval boundary)
-    eps = 1e-10
-    for i in range(len(grid) - 1):
-        v1, v2 = abs_d[i] - eps, abs_d[i+1] - eps
-        if v1 * v2 &lt; 0:
-            try:
-                f_abs = lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri)) - eps
-                root = brentq(f_abs, grid[i], grid[i+1], xtol=1e-14)
-                results.append((&#x27;BOUNDARY_EPS&#x27;, root, abs_d_at(root)))
-            except: pass
-    
-    return results
+python def find_transition_1d(tri, phi1_hint, window=0.02):
+&quot;&quot;&quot;Find exact transition point near phi1_hint.&quot;&quot;&quot;
+# Fine scan grid = np.linspace(phi1_hint - window, phi1_hint + window, 401) deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) for p in grid]) deltas = np.where(np.isnan(deltas), np.inf, deltas)
+
+results = []
+
+# Approach 1: sign change in δ (crossing zero) for i in range(len(grid) - 1): if deltas[i] * deltas[i+1] &lt; 0: try: f = lambda x: delta_at(np.concatenate([[x], phi_base[1:]]), tri) root = brentq(f, grid[i], grid[i+1], xtol=1e-14) results.append((&#x27;SIGN_CHANGE&#x27;, root, abs(f(root)))) except: pass
+
+# Approach 2: |δ| minimum (kiss) abs_d = np.abs(deltas) j = np.argmin(abs_d) if abs_d[j] &lt; 1e-3: lo = grid[max(0, j-1)]; hi = grid[min(len(grid)-1, j+1)] try: f_abs = lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri)) res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;: 1e-14}) results.append((&#x27;KISS&#x27;, res.x, res.fun)) except: pass
+
+# Approach 3: |δ| - eps boundary (interval boundary) eps = 1e-10 for i in range(len(grid) - 1): v1, v2 = abs_d[i] - eps, abs_d[i+1] - eps if v1 * v2 &lt; 0: try: f_abs = lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri)) - eps root = brentq(f_abs, grid[i], grid[i+1], xtol=1e-14) results.append((&#x27;BOUNDARY_EPS&#x27;, root, abs_d_at(root))) except: pass
+
+return results
 Hmm, this is getting complex. Let me simplify by focusing on what we want:
 
 For each transition, find the exact φ₁* value. Report:
@@ -1521,22 +1127,13 @@ Hmm, this is subtle. Let me just accept ~1e-10 precision and report.
 
 For the purpose of the analysis, let me just find the minimum |δ| in the local region and report it. That&#x27;s the most robust approach.
 
-python
-def find_transition_1d(tri, phi1_hint, window=0.02):
-    grid = np.linspace(phi1_hint - window, phi1_hint + window, 401)
-    deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) for p in grid])
-    
-    # Find minimum |δ| (kiss or sign change both minimize |δ| to 0)
-    abs_d = np.abs(deltas)
-    j = np.argmin(abs_d)
-    lo = grid[max(0, j-2)]; hi = grid[min(len(grid)-1, j+2)]
-    
-    def f_abs(x):
-        dd = delta_at(np.concatenate([[x], phi_base[1:]]), tri)
-        return abs(dd) if dd is not None else 1e10
-    
-    res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-14})
-    return res.x, res.fun
+python def find_transition_1d(tri, phi1_hint, window=0.02): grid = np.linspace(phi1_hint - window, phi1_hint + window, 401) deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) for p in grid])
+
+# Find minimum |δ| (kiss or sign change both minimize |δ| to 0) abs_d = np.abs(deltas) j = np.argmin(abs_d) lo = grid[max(0, j-2)]; hi = grid[min(len(grid)-1, j+2)]
+
+def f_abs(x): dd = delta_at(np.concatenate([[x], phi_base[1:]]), tri) return abs(dd) if dd is not None else 1e10
+
+res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-14}) return res.x, res.fun
 This finds the exact minimum of |δ|. If it&#x27;s ~0, it&#x27;s a transition (whether sign change, kiss, or boundary).
 
 For the &quot;interval boundary&quot; case where δ stays 0 on one side, the minimum of |δ| will be 0 at any point in the flat interval — so minimize_scalar will find some point in the flat region, not the boundary.
@@ -1551,33 +1148,13 @@ Find boundary of flat region (catches interval boundaries)
 
 For 2, the &quot;boundary&quot; is where |δ| transitions from &lt;eps to &gt;eps. Use brentq on |δ| - eps.
 
-python
-def find_transition_1d(tri, phi1_hint, window=0.02):
-    grid = np.linspace(phi1_hint - window, phi1_hint + window, 401)
-    deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) for p in grid])
-    abs_d = np.abs(deltas)
-    
-    # Approach 1: minimum |δ|
-    j = np.argmin(abs_d)
-    lo1, hi1 = grid[max(0, j-2)], grid[min(len(grid)-1, j+2)]
-    res1 = minimize_scalar(lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri)),
-                           bounds=(lo1, hi1), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-14})
-    
-    # Approach 2: boundary of flat region (|δ| = eps)
-    eps = 1e-8
-    shifted = abs_d - eps
-    boundaries = []
-    for i in range(len(grid) - 1):
-        if shifted[i] * shifted[i+1] &lt; 0 and np.isfinite(shifted[i]) and np.isfinite(shifted[i+1]):
-            try:
-                def g(x):
-                    dd = delta_at(np.concatenate([[x], phi_base[1:]]), tri)
-                    return abs(dd) - eps if dd is not None else 1e10
-                root = brentq(g, grid[i], grid[i+1], xtol=1e-14)
-                boundaries.append(root)
-            except: pass
-    
-    return {&#x27;min&#x27;: (res1.x, res1.fun), &#x27;boundaries&#x27;: boundaries}
+python def find_transition_1d(tri, phi1_hint, window=0.02): grid = np.linspace(phi1_hint - window, phi1_hint + window, 401) deltas = np.array([delta_at(np.concatenate([[p], phi_base[1:]]), tri) for p in grid]) abs_d = np.abs(deltas)
+
+# Approach 1: minimum |δ| j = np.argmin(abs_d) lo1, hi1 = grid[max(0, j-2)], grid[min(len(grid)-1, j+2)] res1 = minimize_scalar(lambda x: abs(delta_at(np.concatenate([[x], phi_base[1:]]), tri)), bounds=(lo1, hi1), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;:1e-14})
+
+# Approach 2: boundary of flat region (|δ| = eps) eps = 1e-8 shifted = abs_d - eps boundaries = [] for i in range(len(grid) - 1): if shifted[i] * shifted[i+1] &lt; 0 and np.isfinite(shifted[i]) and np.isfinite(shifted[i+1]): try: def g(x): dd = delta_at(np.concatenate([[x], phi_base[1:]]), tri) return abs(dd) - eps if dd is not None else 1e10 root = brentq(g, grid[i], grid[i+1], xtol=1e-14) boundaries.append(root) except: pass
+
+return {&#x27;min&#x27;: (res1.x, res1.fun), &#x27;boundaries&#x27;: boundaries}
 OK this is reasonable. Let me finalize.
 
 Actually wait, I realize there&#x27;s redundancy. If |δ| minimum is 0 (from kiss/sign-change), then approach 1 gives a clean answer. If |δ| minimum is not 0 (interval case where minimum is in flat region), approach 2 gives boundaries.
@@ -1590,30 +1167,13 @@ Let me write the final code now. I think I&#x27;ve thought enough.
 
 One last thing: let me make the algebraic check useful. For each critical value, find closest &quot;nice&quot; number:
 
-python
-nice_values = []
-# Rational fractions with small denominators
-for p in range(-20, 21):
-    for q in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]:
-        nice_values.append(p/q)
-# Multiples of π
-for p in range(-10, 11):
-    for q in [1, 2, 3, 4, 5, 6, 7, 8]:
-        nice_values.append(p * np.pi / q)
+python nice_values = []
+# Rational fractions with small denominators for p in range(-20, 21): for q in [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]: nice_values.append(p/q)
+# Multiples of π for p in range(-10, 11): for q in [1, 2, 3, 4, 5, 6, 7, 8]: nice_values.append(p * np.pi / q)
 
 nice_values = sorted(set(nice_values))
 
-def find_closest_nice(x, tolerance=1e-4):
-    best_diff = float(&#x27;inf&#x27;)
-    best_val = None
-    for nv in nice_values:
-        diff = abs(x - nv)
-        if diff &lt; best_diff:
-            best_diff = diff
-            best_val = nv
-    if best_diff &lt; tolerance:
-        return best_val, best_diff
-    return None, best_diff
+def find_closest_nice(x, tolerance=1e-4): best_diff = float(&#x27;inf&#x27;) best_val = None for nv in nice_values: diff = abs(x - nv) if diff &lt; best_diff: best_diff = diff best_val = nv if best_diff &lt; tolerance: return best_val, best_diff return None, best_diff
 OK let me finalize the code.
 
 Actually you know what, I realize the &quot;nice values&quot; approach might be misleading. If we scan through many candidates, we might find &quot;matches&quot; that are coincidences. Let me just report the exact values and let the user/me interpret.
@@ -1628,16 +1188,7 @@ Actually, that&#x27;s a great specific test. Let me add it.
 
 python
 # Test: does δ(O,P1,P3) depend only on φ₁ - φ₃?
-tri = (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;)
-print(&quot;\n=== Test: is δ(O,P1,P3) a function of φ₁ - φ₃ alone? ===&quot;)
-print(&quot;(If yes, δ(a, b) = δ(a+c, b+c) for any shift c)&quot;)
-for c in [0.1, 0.3, 0.5, 1.0]:
-    phi = phi_base.copy()
-    phi[0] = -0.3; phi[2] = np.pi + 0.2
-    d1 = delta_at(phi, tri)
-    phi[0] = -0.3 + c; phi[2] = np.pi + 0.2 + c
-    d2 = delta_at(phi, tri)
-    print(f&quot;  shift c={c}: δ(a,b)={d1:.6e}, δ(a+c,b+c)={d2:.6e}, |diff|={abs(d1-d2):.3e}&quot;)
+tri = (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;) print(&quot;\n=== Test: is δ(O,P1,P3) a function of φ₁ - φ₃ alone? ===&quot;) print(&quot;(If yes, δ(a, b) = δ(a+c, b+c) for any shift c)&quot;) for c in [0.1, 0.3, 0.5, 1.0]: phi = phi_base.copy() phi[0] = -0.3; phi[2] = np.pi + 0.2 d1 = delta_at(phi, tri) phi[0] = -0.3 + c; phi[2] = np.pi + 0.2 + c d2 = delta_at(phi, tri) print(f&quot; shift c={c}: δ(a,b)={d1:.6e}, δ(a+c,b+c)={d2:.6e}, |diff|={abs(d1-d2):.3e}&quot;)
 If |diff| ≈ 0 for all c, then δ depends only on φ₁ - φ₃ (in shifted coordinates, φ₁ - (φ₃-π)).
 
 Similarly, test for other triangles.
@@ -1656,20 +1207,9 @@ Let me write it now.
 
 Actually, I want to make the &quot;symmetry test&quot; more rigorous. Instead of just checking a few shifts, check multiple (φ₁, φ₃) points along the same &quot;φ₁ - φ₃ = c&quot; line, and verify δ is constant.
 
-python
-def test_shift_symmetry(tri, p1_0, p3_0, shifts):
-    &quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for various c.&quot;&quot;&quot;
-    results = []
-    for c in shifts:
-        phi = phi_base.copy()
-        phi[0] = p1_0 + c
-        phi[2] = p3_0 + c
-        d = delta_at(phi, tri)
-        results.append((c, d))
-    # Compare all to c=0
-    d0 = results[len(shifts)//2][1]  # middle = no shift
-    max_diff = max(abs(d - d0) for _, d in results)
-    return results, max_diff
+python def test_shift_symmetry(tri, p1_0, p3_0, shifts):
+&quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for various c.&quot;&quot;&quot; results = [] for c in shifts: phi = phi_base.copy() phi[0] = p1_0 + c phi[2] = p3_0 + c d = delta_at(phi, tri) results.append((c, d))
+# Compare all to c=0 d0 = results[len(shifts)//2][1] # middle = no shift max_diff = max(abs(d - d0) for _, d in results) return results, max_diff
 OK, let me write the complete code now. I&#x27;m going to make it comprehensive but clean.
 
 Structure:
@@ -1800,26 +1340,11 @@ Let me be concise and clean.
 
 One thing I want to add: I want to print a 2D ASCII visualization for a few key triangles. This will make the pattern immediately visible.
 
-python
-def ascii_plot(mask, phi1_grid, phi3_grid_shifted):
-    &quot;&quot;&quot;Print a 2D ASCII plot of the flat mask.&quot;&quot;&quot;
-    lines = []
-    # y-axis is phi3 (top = high phi3)
-    for j in range(len(phi3_grid_shifted)-1, -1, -1):
-        row = &quot;&quot;
-        for i in range(len(phi1_grid)):
-            row += &quot;█&quot; if mask[i, j] else &quot;.&quot;
-        p3_val = phi3_grid_shifted[j]
-        lines.append(f&quot;{p3_val:+.2f} {row}&quot;)
-    # x-axis
-    x_line = &quot;     &quot;
-    for i in range(0, len(phi1_grid), 10):
-        x_line += f&quot;{(phi1_grid[i]-phi1_grid[0]):.2f}&quot;.ljust(10)
-    # legend
-    print(f&quot;     φ₁: [{phi1_grid[0]:.2f}, {phi1_grid[-1]:.2f}]&quot;)
-    print(f&quot;     φ₃-π: [{phi3_grid_shifted[0]:.2f}, {phi3_grid_shifted[-1]:.2f}]&quot;)
-    for line in lines:
-        print(line)
+python def ascii_plot(mask, phi1_grid, phi3_grid_shifted):
+&quot;&quot;&quot;Print a 2D ASCII plot of the flat mask.&quot;&quot;&quot; lines = []
+# y-axis is phi3 (top = high phi3) for j in range(len(phi3_grid_shifted)-1, -1, -1): row = &quot;&quot; for i in range(len(phi1_grid)): row += &quot;█&quot; if mask[i, j] else &quot;.&quot; p3_val = phi3_grid_shifted[j] lines.append(f&quot;{p3_val:+.2f} {row}&quot;)
+# x-axis x_line = &quot; &quot; for i in range(0, len(phi1_grid), 10): x_line += f&quot;{(phi1_grid[i]-phi1_grid[0]):.2f}&quot;.ljust(10)
+# legend print(f&quot; φ₁: [{phi1_grid[0]:.2f}, {phi1_grid[-1]:.2f}]&quot;) print(f&quot; φ₃-π: [{phi3_grid_shifted[0]:.2f}, {phi3_grid_shifted[-1]:.2f}]&quot;) for line in lines: print(line)
 This will show patterns like lines, points, regions very clearly.
 
 Let me include ASCII plots for interesting triangles.
@@ -1900,45 +1425,16 @@ For &quot;kind&quot;: &#x27;left_boundary&#x27; (flat on right), &#x27;right_bou
 
 Actually let me simplify: for each (triangle, hint), try both brentq (for sign change) and minimize (for kiss). Report both.
 
-python
-def analyze_transition(tri, hint, window=0.03):
-    &quot;&quot;&quot;Find precise transition near hint. Returns dict.&quot;&quot;&quot;
-    grid = np.linspace(hint - window, hint + window, 401)
-    deltas = np.array([_delta_at_phi1(p, tri) for p in grid])
-    
-    # Try brentq for sign changes
-    brentq_roots = []
-    for i in range(len(grid)-1):
-        if deltas[i] * deltas[i+1] &lt; 0:
-            try:
-                def f(x):
-                    return _delta_at_phi1(x, tri)
-                root = brentq(f, grid[i], grid[i+1], xtol=1e-14)
-                brentq_roots.append((root, f(root)))
-            except:
-                pass
-    
-    # Try minimize |δ| for kisses
-    min_result = None
-    abs_d = np.abs(deltas)
-    j = np.argmin(abs_d)
-    if abs_d[j] &lt; 1e-3:
-        lo = grid[max(0, j-2)]
-        hi = grid[min(len(grid)-1, j+2)]
-        try:
-            def f_abs(x):
-                d = _delta_at_phi1(x, tri)
-                return abs(d) if d is not None else 1e10
-            res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, 
-                                   options={&#x27;xatol&#x27;: 1e-14})
-            min_result = (res.x, res.fun)
-        except:
-            pass
-    
-    return {
-        &#x27;brentq_roots&#x27;: brentq_roots,
-        &#x27;min_abs&#x27;: min_result,
-    }
+python def analyze_transition(tri, hint, window=0.03):
+&quot;&quot;&quot;Find precise transition near hint. Returns dict.&quot;&quot;&quot; grid = np.linspace(hint - window, hint + window, 401) deltas = np.array([_delta_at_phi1(p, tri) for p in grid])
+
+# Try brentq for sign changes brentq_roots = [] for i in range(len(grid)-1): if deltas[i] * deltas[i+1] &lt; 0: try: def f(x): return _delta_at_phi1(x, tri) root = brentq(f, grid[i], grid[i+1], xtol=1e-14) brentq_roots.append((root, f(root))) except: pass
+
+# Try minimize |δ| for kisses min_result = None abs_d = np.abs(deltas) j = np.argmin(abs_d) if abs_d[j] &lt; 1e-3: lo = grid[max(0, j-2)] hi = grid[min(len(grid)-1, j+2)] try: def f_abs(x): d = _delta_at_phi1(x, tri) return abs(d) if d is not None else 1e10 res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;: 1e-14}) min_result = (res.x, res.fun) except: pass
+
+return {
+&#x27;brentq_roots&#x27;: brentq_roots,
+&#x27;min_abs&#x27;: min_result, }
 Hmm, this is getting long. Let me just write the code cleanly and trust the structure.
 
 Let me also handle the potential issue that delta_at_phi1 might return None for some configurations. I should return np.nan or a large number in those cases.
@@ -2071,311 +1567,95 @@ For the 2D scan, I don&#x27;t have hints. Just do 51×51.
 
 OK final code:
 
-python
-import numpy as np
-from itertools import combinations
-from scipy.optimize import brentq, minimize_scalar
+python import numpy as np from itertools import combinations from scipy.optimize import brentq, minimize_scalar
 
-# ============ SETUP ============
-a_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
-phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
+# ============ SETUP ============ a_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) b_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0]) phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
-simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
+simplices = [ (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), ]
 
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
-def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
-    for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
-    return V
+def make_vertices(a, b, phi): V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
+&#x27;A&#x27;: np.array([1.,0.,0.,0.]),
+&#x27;B&#x27;: np.array([0.,1.,0.,0.])} for i in range(5):
+V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])]) return V
 
-def dihedral_angle(v0, v1, v2, u1, u2):
-    e1 = v1 - v0
-    n1 = np.linalg.norm(e1)
-    if n1 &lt; 1e-14: return None
-    b1 = e1 / n1
-    e2 = v2 - v0
-    e2p = e2 - np.dot(e2, b1) * b1
-    n2 = np.linalg.norm(e2p)
-    if n2 &lt; 1e-14: return None
-    b2 = e2p / n2
-    def proj(v):
-        w = v - v0
-        w -= np.dot(w, b1) * b1
-        w -= np.dot(w, b2) * b2
-        return w
-    pu1, pu2 = proj(u1), proj(u2)
-    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
-    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
-    c = np.clip(np.dot(pu1, pu2) / (n1p * n2p), -1.0, 1.0)
-    return np.arccos(c)
+def dihedral_angle(v0, v1, v2, u1, u2): e1 = v1 - v0 n1 = np.linalg.norm(e1) if n1 &lt; 1e-14: return None b1 = e1 / n1 e2 = v2 - v0 e2p = e2 - np.dot(e2, b1) * b1 n2 = np.linalg.norm(e2p) if n2 &lt; 1e-14: return None b2 = e2p / n2 def proj(v): w = v - v0 w -= np.dot(w, b1) * b1 w -= np.dot(w, b2) * b2 return w pu1, pu2 = proj(u1), proj(u2) n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2) if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None c = np.clip(np.dot(pu1, pu2) / (n1p * n2p), -1.0, 1.0) return np.arccos(c)
 
-def delta_for_triangle(V, tri):
-    tri_set = set(tri)
-    thetas = []
-    for sigma in simplices:
-        if tri_set.issubset(set(sigma)):
-            extras = [v for v in sigma if v not in tri_set]
-            v0, v1, v2 = [V[v] for v in tri]
-            u1, u2 = [V[v] for v in extras]
-            th = dihedral_angle(v0, v1, v2, u1, u2)
-            if th is not None: thetas.append(th)
-    return None if not thetas else 2*np.pi - sum(thetas)
+def delta_for_triangle(V, tri): tri_set = set(tri) thetas = [] for sigma in simplices: if tri_set.issubset(set(sigma)): extras = [v for v in sigma if v not in tri_set] v0, v1, v2 = [V[v] for v in tri] u1, u2 = [V[v] for v in extras] th = dihedral_angle(v0, v1, v2, u1, u2) if th is not None: thetas.append(th) return None if not thetas else 2*np.pi - sum(thetas)
 
-def delta_at_phi1(phi1_val, tri):
-    phi = phi_base.copy()
-    phi[0] = phi1_val
-    V = make_vertices(a_base, b_base, phi)
-    return delta_for_triangle(V, tri)
+def delta_at_phi1(phi1_val, tri): phi = phi_base.copy() phi[0] = phi1_val V = make_vertices(a_base, b_base, phi) return delta_for_triangle(V, tri)
 
-def delta_at_phi1_phi3(phi1_val, phi3_val, tri):
-    phi = phi_base.copy()
-    phi[0] = phi1_val
-    phi[2] = phi3_val
-    V = make_vertices(a_base, b_base, phi)
-    return delta_for_triangle(V, tri)
+def delta_at_phi1_phi3(phi1_val, phi3_val, tri): phi = phi_base.copy() phi[0] = phi1_val phi[2] = phi3_val V = make_vertices(a_base, b_base, phi) return delta_for_triangle(V, tri)
 
-# ============ PART A: 1D transitions ============
-print(&quot;=&quot;*78)
-print(&quot;PART A: Refined 1D transition points  (φ₁ near hint)&quot;)
-print(&quot;=&quot;*78)
+# ============ PART A: 1D transitions ============ print(&quot;=&quot;*78) print(&quot;PART A: Refined 1D transition points (φ₁ near hint)&quot;) print(&quot;=&quot;*78)
 
-hint_list = [
-    (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.4450),
-    (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.5044),
-    (&#x27;kiss?&#x27;, (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-    (&#x27;kiss?&#x27;, (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.4500),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.4400),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.4500),
-    (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.4500),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.4500),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.5000),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.4500),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.5000),
-    (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.5000),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.5000),
-    (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.5000),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.5050),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.5050),
-    (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.5050),
-]
+hint_list = [ (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.4450), (&#x27;kiss&#x27;, (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.5044), (&#x27;kiss?&#x27;, (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), (&#x27;kiss?&#x27;, (&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.0445), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.4500), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.4400), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.4500), (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P4&#x27;), -0.4500), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), -0.4500), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), +0.5000), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), -0.4500), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.5000), (&#x27;interval&#x27;, (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), +0.5000), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), +0.5000), (&#x27;interval&#x27;, (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), +0.5000), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;), +0.5050), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;), +0.5050), (&#x27;interval&#x27;, (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;), +0.5050), ]
 
 def refine_transition(tri, hint, window=0.02):
-    &quot;&quot;&quot;Find exact transition point near hint.&quot;&quot;&quot;
-    grid = np.linspace(hint - window, hint + window, 801)
-    vals = np.array([delta_at_phi1(p, tri) for p in grid])
-    vals = np.where(np.isnan(vals), 0.0, vals)
-    
-    # Method 1: brentq on δ - eps (handles interval boundaries)
-    eps = 1e-10
-    boundaries = []
-    for i in range(len(grid)-1):
-        v1 = vals[i] - eps; v2 = vals[i+1] - eps
-        if v1 * v2 &lt; 0:
-            try:
-                root = brentq(lambda x: delta_at_phi1(x, tri) - eps, grid[i], grid[i+1], xtol=1e-14)
-                boundaries.append(root)
-            except: pass
-    
-    # Also try brentq on δ + eps (other sign)
-    for i in range(len(grid)-1):
-        v1 = vals[i] + eps; v2 = vals[i+1] + eps
-        if v1 * v2 &lt; 0:
-            try:
-                root = brentq(lambda x: delta_at_phi1(x, tri) + eps, grid[i], grid[i+1], xtol=1e-14)
-                boundaries.append(root)
-            except: pass
-    
-    # Method 2: minimize |δ| for kisses
-    abs_vals = np.abs(vals)
-    j = np.argmin(abs_vals)
-    kiss_result = None
-    if abs_vals[j] &lt; 1e-3:
-        lo = grid[max(0, j-2)]
-        hi = grid[min(len(grid)-1, j+2)]
-        try:
-            def f_abs(x):
-                d = delta_at_phi1(x, tri)
-                return abs(d) if d is not None else 1e10
-            res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;,
-                                   options={&#x27;xatol&#x27;: 1e-14})
-            kiss_result = (res.x, res.fun)
-        except: pass
-    
-    return {&#x27;boundaries&#x27;: boundaries, &#x27;kiss&#x27;: kiss_result}
+&quot;&quot;&quot;Find exact transition point near hint.&quot;&quot;&quot; grid = np.linspace(hint - window, hint + window, 801) vals = np.array([delta_at_phi1(p, tri) for p in grid]) vals = np.where(np.isnan(vals), 0.0, vals)
 
-print(f&quot;\n{&#x27;triangle&#x27;:26s} {&#x27;hint&#x27;:&gt;9s} {&#x27;type&#x27;:&gt;10s} {&#x27;refined φ₁*&#x27;:&gt;14s} {&#x27;|δ| at φ₁*&#x27;:&gt;12s}&quot;)
-print(&quot;-&quot;*78)
+# Method 1: brentq on δ - eps (handles interval boundaries) eps = 1e-10 boundaries = [] for i in range(len(grid)-1): v1 = vals[i] - eps; v2 = vals[i+1] - eps if v1 * v2 &lt; 0: try: root = brentq(lambda x: delta_at_phi1(x, tri) - eps, grid[i], grid[i+1], xtol=1e-14) boundaries.append(root) except: pass
 
-for kind, tri, hint in hint_list:
-    res = refine_transition(tri, hint)
-    if res[&#x27;kiss&#x27;] is not None and res[&#x27;kiss&#x27;][1] &lt; 1e-8:
-        phi1_star, fval = res[&#x27;kiss&#x27;]
-        print(f&quot;{str(tri):26s} {hint:+9.4f} {&#x27;KISS&#x27;:&gt;10s} {phi1_star:+14.8f} {fval:12.3e}&quot;)
-    for b in res[&#x27;boundaries&#x27;]:
-        try:
-            fval = abs(delta_at_phi1(b, tri))
-        except:
-            fval = np.nan
-        print(f&quot;{str(tri):26s} {hint:+9.4f} {&#x27;BOUNDARY&#x27;:&gt;10s} {b:+14.8f} {fval:12.3e}&quot;)
+# Also try brentq on δ + eps (other sign) for i in range(len(grid)-1): v1 = vals[i] + eps; v2 = vals[i+1] + eps if v1 * v2 &lt; 0: try: root = brentq(lambda x: delta_at_phi1(x, tri) + eps, grid[i], grid[i+1], xtol=1e-14) boundaries.append(root) except: pass
 
-# ============ PART A2: Symmetry test (φ₁ - φ₃) ============
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;PART A2: Shift symmetry test — does δ depend only on (φ₁ - φ₃)?&quot;)
-print(&quot;=&quot;*78)
+# Method 2: minimize |δ| for kisses abs_vals = np.abs(vals) j = np.argmin(abs_vals) kiss_result = None if abs_vals[j] &lt; 1e-3: lo = grid[max(0, j-2)] hi = grid[min(len(grid)-1, j+2)] try: def f_abs(x): d = delta_at_phi1(x, tri) return abs(d) if d is not None else 1e10 res = minimize_scalar(f_abs, bounds=(lo, hi), method=&#x27;bounded&#x27;, options={&#x27;xatol&#x27;: 1e-14}) kiss_result = (res.x, res.fun) except: pass
+
+return {&#x27;boundaries&#x27;: boundaries, &#x27;kiss&#x27;: kiss_result}
+
+print(f&quot;\n{&#x27;triangle&#x27;:26s} {&#x27;hint&#x27;:&gt;9s} {&#x27;type&#x27;:&gt;10s} {&#x27;refined φ₁*&#x27;:&gt;14s} {&#x27;|δ| at φ₁*&#x27;:&gt;12s}&quot;) print(&quot;-&quot;*78)
+
+for kind, tri, hint in hint_list: res = refine_transition(tri, hint) if res[&#x27;kiss&#x27;] is not None and res[&#x27;kiss&#x27;][1] &lt; 1e-8: phi1_star, fval = res[&#x27;kiss&#x27;] print(f&quot;{str(tri):26s} {hint:+9.4f} {&#x27;KISS&#x27;:&gt;10s} {phi1_star:+14.8f} {fval:12.3e}&quot;) for b in res[&#x27;boundaries&#x27;]: try: fval = abs(delta_at_phi1(b, tri)) except: fval = np.nan print(f&quot;{str(tri):26s} {hint:+9.4f} {&#x27;BOUNDARY&#x27;:&gt;10s} {b:+14.8f} {fval:12.3e}&quot;)
+
+# ============ PART A2: Symmetry test (φ₁ - φ₃) ============ print(&quot;\n&quot; + &quot;=&quot;*78) print(&quot;PART A2: Shift symmetry test — does δ depend only on (φ₁ - φ₃)?&quot;) print(&quot;=&quot;*78)
 
 def test_shift_symmetry(tri, p1_0, p3_0, shift=0.5):
-    &quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for several c.&quot;&quot;&quot;
-    print(f&quot;\nTriangle {tri}, base point (φ₁={p1_0}, φ₃-π={p3_0-np.pi}):&quot;)
-    print(f&quot;{&#x27;c&#x27;:&gt;8s} {&#x27;φ₁&#x27;:&gt;8s} {&#x27;φ₃-π&#x27;:&gt;8s} {&#x27;δ&#x27;:&gt;15s} {&#x27;|δ - δ₀|&#x27;:&gt;12s}&quot;)
-    print(&quot;-&quot;*55)
-    
-    # Reference (no shift)
-    d0 = delta_at_phi1_phi3(p1_0, p3_0, tri)
-    print(f&quot;{0.0:&gt;8.3f} {p1_0:&gt;8.3f} {p3_0-np.pi:&gt;8.3f} {d0:&gt;15.6e} {&#x27;—&#x27;:&gt;12s}&quot;)
-    
-    for c in [-1.0, -0.5, 0.0, 0.5, 1.0]:
-        if c == 0: continue
-        p1 = p1_0 + c
-        p3 = p3_0 + c
-        d = delta_at_phi1_phi3(p1, p3, tri)
-        diff = abs(d - d0) if d is not None and d0 is not None else np.nan
-        print(f&quot;{c:&gt;8.3f} {p1:&gt;8.3f} {p3-np.pi:&gt;8.3f} {d:&gt;15.6e} {diff:&gt;12.3e}&quot;)
+&quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for several c.&quot;&quot;&quot; print(f&quot;\nTriangle {tri}, base point (φ₁={p1_0}, φ₃-π={p3_0-np.pi}):&quot;) print(f&quot;{&#x27;c&#x27;:&gt;8s} {&#x27;φ₁&#x27;:&gt;8s} {&#x27;φ₃-π&#x27;:&gt;8s} {&#x27;δ&#x27;:&gt;15s} {&#x27;|δ - δ₀|&#x27;:&gt;12s}&quot;) print(&quot;-&quot;*55)
 
-# Test (O,P1,P3) — should be φ₁ - φ₃ invariant
-test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.3, np.pi, shift=0.5)
-test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), 0.7, np.pi, shift=0.5)
+# Reference (no shift) d0 = delta_at_phi1_phi3(p1_0, p3_0, tri) print(f&quot;{0.0:&gt;8.3f} {p1_0:&gt;8.3f} {p3_0-np.pi:&gt;8.3f} {d0:&gt;15.6e} {&#x27;—&#x27;:&gt;12s}&quot;)
 
-# Test (A,B,P3) — expected different behavior
-test_shift_symmetry((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.3, np.pi, shift=0.5)
-test_shift_symmetry((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), 0.7, np.pi, shift=0.5)
+for c in [-1.0, -0.5, 0.0, 0.5, 1.0]: if c == 0: continue p1 = p1_0 + c p3 = p3_0 + c d = delta_at_phi1_phi3(p1, p3, tri) diff = abs(d - d0) if d is not None and d0 is not None else np.nan print(f&quot;{c:&gt;8.3f} {p1:&gt;8.3f} {p3-np.pi:&gt;8.3f} {d:&gt;15.6e} {diff:&gt;12.3e}&quot;)
 
-# Test (O,P1,P5) — expected φ₁ - φ₃ invariant too
-test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), -0.3, np.pi, shift=0.5)
-test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), 0.7, np.pi, shift=0.5)
+# Test (O,P1,P3) — should be φ₁ - φ₃ invariant test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), -0.3, np.pi, shift=0.5) test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), 0.7, np.pi, shift=0.5)
 
-# ============ PART B: 2D scan ============
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;PART B: 2D scan (φ₁, φ₃-π) ∈ [-1,1] × [-1,1]&quot;)
-print(&quot;=&quot;*78)
+# Test (A,B,P3) — expected different behavior test_shift_symmetry((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), -0.3, np.pi, shift=0.5) test_shift_symmetry((&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), 0.7, np.pi, shift=0.5)
 
-N = 51
-p1_grid = np.linspace(-1.0, 1.0, N)
-p3_grid = np.linspace(-1.0, 1.0, N)  # This is (φ₃ - π)
-phi3_grid = p3_grid + np.pi  # Actual φ₃
+# Test (O,P1,P5) — expected φ₁ - φ₃ invariant too test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), -0.3, np.pi, shift=0.5) test_shift_symmetry((&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), 0.7, np.pi, shift=0.5)
 
-FLAT_THR = 1e-6
-flat_masks = {}
+# ============ PART B: 2D scan ============ print(&quot;\n&quot; + &quot;=&quot;*78) print(&quot;PART B: 2D scan (φ₁, φ₃-π) ∈ [-1,1] × [-1,1]&quot;) print(&quot;=&quot;*78)
 
-print(f&quot;Grid: {N}×{N} = {N*N} points&quot;)
-print(&quot;Computing...&quot;)
-for tri in triangles:
-    mask = np.zeros((N, N), dtype=bool)
-    for i, p1 in enumerate(p1_grid):
-        for j, p3 in enumerate(p3_grid):
-            dd = delta_at_phi1_phi3(p1, phi3_grid[j], tri)
-            if dd is not None and abs(dd) &lt; FLAT_THR:
-                mask[i, j] = True
-    flat_masks[tri] = mask
-print(&quot;Done.\n&quot;)
+N = 51 p1_grid = np.linspace(-1.0, 1.0, N) p3_grid = np.linspace(-1.0, 1.0, N) # This is (φ₃ - π) phi3_grid = p3_grid + np.pi # Actual φ₃
 
-# Classification
-print(f&quot;{&#x27;triangle&#x27;:26s} {&#x27;#flat&#x27;:&gt;6s} {&#x27;%&#x27;:&gt;5s}  classification&quot;)
-print(&quot;-&quot;*100)
+FLAT_THR = 1e-6 flat_masks = {}
 
-interesting = []
-for tri in triangles:
-    mask = flat_masks[tri]
-    n_flat = int(mask.sum())
-    if n_flat == 0: continue
-    pct = 100 * n_flat / (N * N)
-    ii, jj = np.where(mask)
-    p1s = p1_grid[ii]; p3s = p3_grid[jj]
-    
-    if n_flat == 1:
-        cls = f&quot;POINT at (φ₁={p1s[0]:+.3f}, φ₃-π={p3s[0]:+.3f})&quot;
-    else:
-        pts = np.column_stack([p1s, p3s])
-        pts_c = pts - pts.mean(axis=0)
-        cov = pts_c.T @ pts_c / n_flat
-        eigvals, eigvecs = np.linalg.eigh(cov)
-        ratio = eigvals[0] / (eigvals[1] + 1e-15)
-        
-        if ratio &lt; 0.02:
-            # Thin curve
-            direction = eigvecs[:, 1]
-            normal = eigvecs[:, 0]
-            residuals = pts_c @ normal
-            max_resid = np.max(np.abs(residuals))
-            
-            if abs(direction[0]) &gt; 1e-10:
-                slope = direction[1] / direction[0]
-            else:
-                slope = np.inf
-            
-            if abs(slope - 1.0) &lt; 0.15:
-                line_type = &quot;LINE φ₃-φ₁=c (slope +1)&quot;
-            elif abs(slope + 1.0) &lt; 0.15:
-                line_type = &quot;LINE φ₃+φ₁=c (slope -1)&quot;
-            elif abs(slope) &lt; 0.05:
-                line_type = &quot;HORIZONTAL φ₃=const&quot;
-            elif abs(slope) &gt; 20:
-                line_type = &quot;VERTICAL φ₁=const&quot;
-            else:
-                line_type = f&quot;LINE slope={slope:+.3f}&quot;
-            
-            cls = f&quot;1D {line_type}, resid={max_resid:.3f}&quot;
-        else:
-            cls = f&quot;2D REGION (ratio={ratio:.3f})&quot;
-    
-    print(f&quot;{str(tri):26s} {n_flat:6d} {pct:4.1f}%  {cls}&quot;)
-    interesting.append((tri, n_flat))
+print(f&quot;Grid: {N}×{N} = {N*N} points&quot;) print(&quot;Computing...&quot;) for tri in triangles: mask = np.zeros((N, N), dtype=bool) for i, p1 in enumerate(p1_grid): for j, p3 in enumerate(p3_grid): dd = delta_at_phi1_phi3(p1, phi3_grid[j], tri) if dd is not None and abs(dd) &lt; FLAT_THR: mask[i, j] = True flat_masks[tri] = mask print(&quot;Done.\n&quot;)
 
-# ============ PART B2: ASCII plots for key triangles ============
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;PART B2: ASCII plots of flat loci for key triangles&quot;)
-print(&quot;(█ = flat, · = not flat; x-axis: φ₁, y-axis: φ₃-π)&quot;)
-print(&quot;=&quot;*78)
+# Classification print(f&quot;{&#x27;triangle&#x27;:26s} {&#x27;#flat&#x27;:&gt;6s} {&#x27;%&#x27;:&gt;5s} classification&quot;) print(&quot;-&quot;*100)
 
-key_triangles = [
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;),  # main φ₁-φ₃ invariant candidate
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),   # another interval
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;),  # suspected φ₁-φ₃ invariant
-    (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), # kiss in 1D
-    (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), # kiss in 1D
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;),  # two intervals in 1D
-    (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;),  # borderline kiss
-]
+interesting = [] for tri in triangles: mask = flat_masks[tri] n_flat = int(mask.sum()) if n_flat == 0: continue pct = 100 * n_flat / (N * N) ii, jj = np.where(mask) p1s = p1_grid[ii]; p3s = p3_grid[jj]
 
-for tri_key in key_triangles:
-    tri = tuple(sorted(tri_key))
-    if tri not in flat_masks: continue
-    mask = flat_masks[tri]
-    print(f&quot;\n--- {tri} ---&quot;)
-    # Print y-axis from top to bottom (high p3-π to low)
-    for j in range(N-1, -1, -3):  # every 3rd row for compactness
-        row = &quot;&quot;.join(&quot;█&quot; if mask[i, j] else &quot;·&quot; for i in range(N))
-        print(f&quot;{p3_grid[j]:+5.2f} {row}&quot;)
-    # x-axis
-    print(&quot;      &quot; + &quot;&quot;.join(f&quot;{p1_grid[i]:+5.1f}&quot; if i % 10 == 0 else &quot;     &quot; 
-                              for i in range(0, N, 10)))
-    print(f&quot;      φ₁ ∈ [{p1_grid[0]:+.2f}, {p1_grid[-1]:+.2f}],  φ₃-π ∈ [{p3_grid[0]:+.2f}, {p3_grid[-1]:+.2f}]&quot;)
+if n_flat == 1: cls = f&quot;POINT at (φ₁={p1s[0]:+.3f}, φ₃-π={p3s[0]:+.3f})&quot; else: pts = np.column_stack([p1s, p3s]) pts_c = pts - pts.mean(axis=0) cov = pts_c.T @ pts_c / n_flat eigvals, eigvecs = np.linalg.eigh(cov) ratio = eigvals[0] / (eigvals[1] + 1e-15)
 
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;DONE — copy console output for analysis&quot;)
-print(&quot;=&quot;*78)
+if ratio &lt; 0.02:
+# Thin curve direction = eigvecs[:, 1] normal = eigvecs[:, 0] residuals = pts_c @ normal max_resid = np.max(np.abs(residuals))
+
+if abs(direction[0]) &gt; 1e-10: slope = direction[1] / direction[0] else: slope = np.inf
+
+if abs(slope - 1.0) &lt; 0.15: line_type = &quot;LINE φ₃-φ₁=c (slope +1)&quot; elif abs(slope + 1.0) &lt; 0.15: line_type = &quot;LINE φ₃+φ₁=c (slope -1)&quot; elif abs(slope) &lt; 0.05: line_type = &quot;HORIZONTAL φ₃=const&quot; elif abs(slope) &gt; 20: line_type = &quot;VERTICAL φ₁=const&quot; else: line_type = f&quot;LINE slope={slope:+.3f}&quot;
+
+cls = f&quot;1D {line_type}, resid={max_resid:.3f}&quot; else: cls = f&quot;2D REGION (ratio={ratio:.3f})&quot;
+
+print(f&quot;{str(tri):26s} {n_flat:6d} {pct:4.1f}% {cls}&quot;) interesting.append((tri, n_flat))
+
+# ============ PART B2: ASCII plots for key triangles ============ print(&quot;\n&quot; + &quot;=&quot;*78) print(&quot;PART B2: ASCII plots of flat loci for key triangles&quot;) print(&quot;(█ = flat, · = not flat; x-axis: φ₁, y-axis: φ₃-π)&quot;) print(&quot;=&quot;*78)
+
+key_triangles = [ (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), # main φ₁-φ₃ invariant candidate (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), # another interval (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), # suspected φ₁-φ₃ invariant (&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), # kiss in 1D (&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), # kiss in 1D (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), # two intervals in 1D (&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;), # borderline kiss ]
+
+for tri_key in key_triangles: tri = tuple(sorted(tri_key)) if tri not in flat_masks: continue mask = flat_masks[tri] print(f&quot;\n--- {tri} ---&quot;)
+# Print y-axis from top to bottom (high p3-π to low) for j in range(N-1, -1, -3): # every 3rd row for compactness row = &quot;&quot;.join(&quot;█&quot; if mask[i, j] else &quot;·&quot; for i in range(N)) print(f&quot;{p3_grid[j]:+5.2f} {row}&quot;)
+# x-axis print(&quot; &quot; + &quot;&quot;.join(f&quot;{p1_grid[i]:+5.1f}&quot; if i % 10 == 0 else &quot; &quot; for i in range(0, N, 10))) print(f&quot; φ₁ ∈ [{p1_grid[0]:+.2f}, {p1_grid[-1]:+.2f}], φ₃-π ∈ [{p3_grid[0]:+.2f}, {p3_grid[-1]:+.2f}]&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot;*78) print(&quot;DONE — copy console output for analysis&quot;) print(&quot;=&quot;*78)
 This should work. Let me trace through to make sure there are no bugs.
 
 Wait, there&#x27;s a subtle issue with the ASCII plot. When I print for j in range(N-1, -1, -3), I&#x27;m skipping every 3rd row. But the y-axis label shows the φ₃-π value at that row. That&#x27;s fine.
@@ -2385,49 +1665,28 @@ The x-axis label is a bit awkward: I print a bunch of +5.1f values at every 10th
 Actually the x-axis format might not align with the 51-char row. Let me fix:
 
 python
-    # x-axis: print every 10th value at the appropriate position
-    x_labels = [&#x27; &#x27;] * N
-    for i in range(0, N, 10):
-        s = f&quot;{p1_grid[i]:+.1f}&quot;
-        for k, ch in enumerate(s):
-            if i + k &lt; N: x_labels[i + k] = ch
-    print(&quot;      &quot; + &quot;&quot;.join(x_labels))
+# x-axis: print every 10th value at the appropriate position x_labels = [&#x27; &#x27;] * N for i in range(0, N, 10): s = f&quot;{p1_grid[i]:+.1f}&quot; for k, ch in enumerate(s): if i + k &lt; N: x_labels[i + k] = ch print(&quot; &quot; + &quot;&quot;.join(x_labels))
 Hmm, but this might overwrite. Let me be more careful:
 
-python
-    x_axis = &quot; &quot; * N
-    for i in range(0, N, 10):
-        s = f&quot;{p1_grid[i]:+.1f}&quot;
-        for k, ch in enumerate(s):
-            if i + k &lt; N and x_axis[i + k] == &quot; &quot;:
-                x_axis[i + k] = ch
-    print(&quot;      &quot; + x_axis)
+python x_axis = &quot; &quot; * N for i in range(0, N, 10): s = f&quot;{p1_grid[i]:+.1f}&quot; for k, ch in enumerate(s): if i + k &lt; N and x_axis[i + k] == &quot; &quot;: x_axis[i + k] = ch print(&quot; &quot; + x_axis)
 OK this is better.
 
 Actually, let me simplify: just print the labels without worrying about perfect alignment. The user can interpret.
 
-python
-    print(f&quot;      φ₁: {p1_grid[0]:+.2f} ({&#x27;─&#x27;*N}) {p1_grid[-1]:+.2f}&quot;)
+python print(f&quot; φ₁: {p1_grid[0]:+.2f} ({&#x27;─&#x27;*N}) {p1_grid[-1]:+.2f}&quot;)
 Or even simpler, just note the range:
 
-python
-    print(f&quot;      φ₁ ∈ [{p1_grid[0]:+.2f}, {p1_grid[-1]:+.2f}],  φ₃-π ∈ [{p3_grid[0]:+.2f}, {p3_grid[-1]:+.2f}]&quot;)
+python print(f&quot; φ₁ ∈ [{p1_grid[0]:+.2f}, {p1_grid[-1]:+.2f}], φ₃-π ∈ [{p3_grid[0]:+.2f}, {p3_grid[-1]:+.2f}]&quot;)
 That&#x27;s cleaner and doesn&#x27;t need alignment.
 
 Let me also double-check the symmetry test:
 
-python
-def test_shift_symmetry(tri, p1_0, p3_0, shift=0.5):
-    &quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for several c.&quot;&quot;&quot;
-shift=0.5 parameter isn&#x27;t used. Let me remove it. Actually the shifts are hardcoded as [-1.0, -0.5, 0.0, 0.5, 1.0]. Fine.
+python def test_shift_symmetry(tri, p1_0, p3_0, shift=0.5):
+&quot;&quot;&quot;Test if δ(p1, p3) = δ(p1 + c, p3 + c) for several c.&quot;&quot;&quot; shift=0.5 parameter isn&#x27;t used. Let me remove it. Actually the shifts are hardcoded as [-1.0, -0.5, 0.0, 0.5, 1.0]. Fine.
 
 Also, delta_at_phi1_phi3(p1, p3, tri) — is p3 the actual φ₃ or the shifted one? Let me check:
 
-python
-def delta_at_phi1_phi3(phi1_val, phi3_val, tri):
-    phi = phi_base.copy()
-    phi[0] = phi1_val
-    phi[2] = phi3_val
+python def delta_at_phi1_phi3(phi1_val, phi3_val, tri): phi = phi_base.copy() phi[0] = phi1_val phi[2] = phi3_val
 So it uses the actual φ₃ (not shifted). Good. So when I call delta_at_phi1_phi3(p1_0, p3_0, tri), p3_0 must be the actual φ₃ value, not shifted.
 
 In the test, I pass p3_0 = np.pi. Good.
@@ -2476,8 +1735,7 @@ The previous refined minimum was at φ₁ = -0.435 for (O,P1,P3) with min|δ| = 
 
 Wait, in the &quot;refined local minima&quot; output:
 
-text
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)             -0.435000   0.0000e+00
+text (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;) -0.435000 0.0000e+00
 So min|δ| = 0 at φ₁ = -0.435. That&#x27;s inside the flat region [-0.45, 1.0]. Makes sense.
 
 The boundary is at φ₁ ≈ -0.45 where δ goes from 0.0445 to 0.

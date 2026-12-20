@@ -250,8 +250,7 @@ But this still depends on the triangulation... or does it? In the continuum limi
 
 New idea: relative deficit angle
 
-Define δ_t relative to the &quot;average&quot; deficit angle:
-δ̃_t = δ_t - (1/N) Σ_t δ_t
+Define δ_t relative to the &quot;average&quot; deficit angle: δ̃_t = δ_t - (1/N) Σ_t δ_t
 
 For a 4-simplex (N=10), by symmetry δ̃_t = 0 for all t (all triangles have the same δ_t).
 
@@ -261,8 +260,7 @@ Is this diff-invariant? Still depends on triangulation... but it&#x27;s a &quot;
 
 Better idea: relational via areas
 
-Since areas A_t are gauge-invariant (functions of j_t), define:
-δ(A) = &quot;deficit angle at the triangle with area A&quot;
+Since areas A_t are gauge-invariant (functions of j_t), define: δ(A) = &quot;deficit angle at the triangle with area A&quot;
 
 But this requires inverting A_t → t, which is problematic if multiple triangles have the same area.
 
@@ -346,11 +344,9 @@ For the shared triangles, they&#x27;re surrounded by: 2 tetrahedra from σ₁ + 
 
 Actually depends on whether we consider this as a 4D manifold with boundary or a closed 4-manifold. Let me consider two 4-simplices glued along a tetrahedron as a &quot;4-ball&quot; with boundary (a specific triangulated 4-ball).
 
-For the shared triangles (interior to the gluing), deficit angle:
-δ_t = 2π - Σ (dihedral angles from tetrahedra around t)
+For the shared triangles (interior to the gluing), deficit angle: δ_t = 2π - Σ (dihedral angles from tetrahedra around t)
 
-For exterior triangles (from σ₁ only):
-δ_t = 2π - (dihedral angles from σ₁&#x27;s 2 tetrahedra around t) - (boundary contribution)
+For exterior triangles (from σ₁ only): δ_t = 2π - (dihedral angles from σ₁&#x27;s 2 tetrahedra around t) - (boundary contribution)
 
 The boundary contribution is π if it&#x27;s a flat boundary, or other values.
 
@@ -473,9 +469,7 @@ Idea: choose a reference structure — e.g., a specific triangle t₀ whose area
 
 But &quot;smallest&quot; is a choice among equal areas... need tie-breaking.
 
-Alternative: use the &quot;center of mass&quot; or &quot;averaged&quot; curvature:
-δ̄ = (1/N) Σ_t δ_t — this is a simple average
-δ_t^rel = δ_t - δ̄ — relative to average
+Alternative: use the &quot;center of mass&quot; or &quot;averaged&quot; curvature: δ̄ = (1/N) Σ_t δ_t — this is a simple average δ_t^rel = δ_t - δ̄ — relative to average
 
 For a regular 4-simplex: δ̄ = δ, so δ_t^rel = 0 (trivial, consistent with symmetry).
 
@@ -501,10 +495,7 @@ Integrated S_Regge: triangulation-independent (in continuum limit)
 
 Only S_Regge (or things derived from it) is truly gauge-invariant
 
-Conclusion: relational construction doesn&#x27;t fix the triangulation dependence — it only fixes the labeling issue within a given triangulation. To get a genuinely gauge-invariant curvature quantity, you need either:
-(a) The integrated action S_Regge
-(b) A relational construction that also picks out a specific triangle via matter or other structures (beyond pure spin foam)
-(c) A continuum limit where triangulation dependence disappears
+Conclusion: relational construction doesn&#x27;t fix the triangulation dependence — it only fixes the labeling issue within a given triangulation. To get a genuinely gauge-invariant curvature quantity, you need either: (a) The integrated action S_Regge (b) A relational construction that also picks out a specific triangle via matter or other structures (beyond pure spin foam) (c) A continuum limit where triangulation dependence disappears
 
 Proposed relational construction (the best one available):
 
@@ -672,21 +663,17 @@ Similar for other boundary triangles
 
 So: 4 interior (3 tetrahedra) + 12 boundary (2 tetrahedra).
 
-δ_int = 2π - 3θ = 2π - 3·1.3181 = 2.3289 rad
-δ_bdy = 2π - 2θ = 2π - 2.6362 = 3.6470 rad
+δ_int = 2π - 3θ = 2π - 3·1.3181 = 2.3289 rad δ_bdy = 2π - 2θ = 2π - 2.6362 = 3.6470 rad
 
 Sum: 4·2.3289 + 12·3.6470 = 9.3156 + 43.764 = 53.08 rad
 
 Average: 53.08/16 = 3.3175 rad
 
-Relative to average:
-δ_int^rel = 2.3289 - 3.3175 = -0.9886
-δ_bdy^rel = 3.6470 - 3.3175 = +0.3295
+Relative to average: δ_int^rel = 2.3289 - 3.3175 = -0.9886 δ_bdy^rel = 3.6470 - 3.3175 = +0.3295
 
 These are well-defined but triangulation-dependent.
 
-Total Regge action (with all triangles):
-S = Σ δ_t A = (4·2.3289 + 12·3.6470)·A = 53.08·(√3/4)l² ≈ 22.98 l²
+Total Regge action (with all triangles): S = Σ δ_t A = (4·2.3289 + 12·3.6470)·A = 53.08·(√3/4)l² ≈ 22.98 l²
 
 Hmm, but this is a 4-ball with boundary. The Regge action with boundary has additional terms (Gibbons-Hawking-York). Let me not worry about that for now — the point is that S_Regge is well-defined.
 

@@ -218,8 +218,7 @@ Hmm, but the two planes intersect in a 2-dimensional subspace (the triangle). So
 The triangle is spanned by e1-e3 and e2-e3, so it&#x27;s in the plane x4=0 and x1+x2+x3=1 (wait, e1,e2,e3 all satisfy x1+x2+x3=1 and x4=0). Let me recheck: e1=(1,0,0,0), e2=(0,1,0,0), e3=(0,0,1,0). These satisfy x1+x2+x3=1, x4=0. Yes.
 
 The perpendicular space to the triangle: vectors that are orthogonal to both e1-e3 and e2-e3.
-e1-e3 = (1,0,-1,0)
-e2-e3 = (0,1,-1,0)
+e1-e3 = (1,0,-1,0) e2-e3 = (0,1,-1,0)
 Orthogonal complement: vectors v with v·(e1-e3)=0 and v·(e2-e3)=0. So v1=v3 and v2=v3, i.e., v=(a,a,a,b). This is a 2D space spanned by (1,1,1,0) and (0,0,0,1).
 
 In this 2D space:
@@ -228,8 +227,7 @@ Inward normal to x4=0: (0,0,0,1) projected to span{(1,1,1,0),(0,0,0,1)} gives (0
 
 Inward normal to x1+x2+x3+x4=1: (-1,-1,-1,-1). Project to span: we need to project onto span{(1,1,1,0),(0,0,0,1)}. Note (-1,-1,-1,-1) is already in span (a=-1, b=-1). So it&#x27;s (-1,-1,-1,-1).
 
-Angle between (0,0,0,1) and (-1,-1,-1,-1):
-cos θ = [(0,0,0,1)·(-1,-1,-1,-1)] / (1·2) = -1/2.
+Angle between (0,0,0,1) and (-1,-1,-1,-1): cos θ = [(0,0,0,1)·(-1,-1,-1,-1)] / (1·2) = -1/2.
 
 Wait, |(-1,-1,-1,-1)| = 2. |(0,0,0,1)| = 1.
 
@@ -763,9 +761,7 @@ Hmm, but T=(0,e1,e2) is in all 4, so it&#x27;s counted twice here (once for S1-S
 
 Let me just list every triangle and count in how many simplices it appears.
 
-Triangles involving 0:
-(0, e1, e2): in S1, S2, S3, S4 → 4 times. Total angle: 4·(π/2) = 2π (Type A in each). δ=0. ✓
-(0, e1, e3): in S1, S2. Angle: π/2 + π/2 = π. δ = π.
+Triangles involving 0: (0, e1, e2): in S1, S2, S3, S4 → 4 times. Total angle: 4·(π/2) = 2π (Type A in each). δ=0. ✓ (0, e1, e3): in S1, S2. Angle: π/2 + π/2 = π. δ = π.
 (0, e2, e3): in S1, S2. Angle: π/2 + π/2 = π. δ = π.
 (0, e1, -e3): in S3, S4. Angle: π/2 + π/2 = π. δ = π.
 (0, e2, -e3): in S3, S4. Angle: π/2 + π/2 = π. δ = π.
@@ -778,8 +774,7 @@ Triangles involving 0:
 (0, -e3, -e4): in S3. Angle: π/2. δ = 3π/2.
 (0, -e3, e4): in S4. Angle: π/2. δ = 3π/2.
 
-Triangles not involving 0:
-(e1, e2, e3): in S1, S2. Type B in each. Angle: π/3 + π/3 = 2π/3. δ = 4π/3.
+Triangles not involving 0: (e1, e2, e3): in S1, S2. Type B in each. Angle: π/3 + π/3 = 2π/3. δ = 4π/3.
 (e1, e2, -e3): in S3, S4. Type B in each. Angle: 2π/3. δ = 4π/3.
 (e1, e2, e4): in S1, S4. Type B in each. Angle: 2π/3. δ = 4π/3.
 (e1, e2, -e4): in S2, S3. Type B in each. Angle: 2π/3. δ = 4π/3.

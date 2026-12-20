@@ -279,9 +279,7 @@ Alternative approach: directly compute the SU(2) holonomy for a simple configura
 
 Let me consider a very simple case: flat space with a single conical singularity. In 2D, a cone with deficit angle δ has holonomy R(δ) around the apex. In 4D, the analogous object is a &quot;straight cosmic string&quot; — a 2D surface of deficit angle δ (the string worldsheet is 2D, but the deficit is in the 2D transverse space).
 
-In Ashtekar variables, the holonomy of the connection around a loop enclosing the cosmic string is:
-h = exp(i δ σ_3 / 2) (in an appropriate gauge)
-where δ is the deficit angle.
+In Ashtekar variables, the holonomy of the connection around a loop enclosing the cosmic string is: h = exp(i δ σ_3 / 2) (in an appropriate gauge) where δ is the deficit angle.
 
 This is standard and doesn&#x27;t require the full 4-simplex machinery.
 
@@ -312,23 +310,13 @@ For small δ_t: Tr_j(h) ≈ (2j+1) - (2j+1) j(j+1) δ_t²/6 + ...
 
 Hmm, let me compute this more carefully.
 
-Tr_j(e^{i δ J_3}) where J_3 has eigenvalues m = -j, ..., j:
-= Σ_{m=-j}^{j} e^{i m δ}
-= e^{-ijδ} (1 + e^{iδ} + ... + e^{2ijδ})
-= e^{-ijδ} (e^{i(2j+1)δ} - 1)/(e^{iδ} - 1)
-= (e^{i(j+1/2)δ} - e^{-i(j+1/2)δ}) / (e^{iδ/2} - e^{-iδ/2})
-= sin((2j+1)δ/2) / sin(δ/2)
+Tr_j(e^{i δ J_3}) where J_3 has eigenvalues m = -j, ..., j: = Σ_{m=-j}^{j} e^{i m δ} = e^{-ijδ} (1 + e^{iδ} + ... + e^{2ijδ}) = e^{-ijδ} (e^{i(2j+1)δ} - 1)/(e^{iδ} - 1) = (e^{i(j+1/2)δ} - e^{-i(j+1/2)δ}) / (e^{iδ/2} - e^{-iδ/2}) = sin((2j+1)δ/2) / sin(δ/2)
 
 For small δ: ≈ (2j+1) [1 - (2j+1)²δ²/24 + ...] + ... hmm let me redo.
 
-sin((2j+1)δ/2)/sin(δ/2) ≈ [(2j+1)δ/2 - ((2j+1)δ/2)³/6] / [δ/2 - (δ/2)³/6]
-≈ (2j+1) [1 - (2j+1)²δ²/24] / [1 - δ²/24]
-≈ (2j+1) [1 - ((2j+1)² - 1)δ²/24]
-= (2j+1) [1 - (4j² + 4j)δ²/24]
-= (2j+1) [1 - j(j+1)δ²/6]
+sin((2j+1)δ/2)/sin(δ/2) ≈ [(2j+1)δ/2 - ((2j+1)δ/2)³/6] / [δ/2 - (δ/2)³/6] ≈ (2j+1) [1 - (2j+1)²δ²/24] / [1 - δ²/24] ≈ (2j+1) [1 - ((2j+1)² - 1)δ²/24] = (2j+1) [1 - (4j² + 4j)δ²/24] = (2j+1) [1 - j(j+1)δ²/6]
 
-So the &quot;deficit angle&quot; can be extracted from the trace:
-δ² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
+So the &quot;deficit angle&quot; can be extracted from the trace: δ² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
 
 But this is just the leading behavior. For finite δ, there are corrections.
 
@@ -644,15 +632,13 @@ I&#x27;ll try to be concrete with the trace formula and the semiclassical extrac
 
 Let me write the trace formula more carefully.
 
-For a holonomy h ∈ SU(2) that is a rotation by angle θ around axis n:
-h = exp(i θ n·σ/2)
+For a holonomy h ∈ SU(2) that is a rotation by angle θ around axis n: h = exp(i θ n·σ/2)
 In representation j: Tr_j(h) = sin((2j+1)θ/2)/sin(θ/2)
 
 This is for a pure rotation. In the semiclassical limit θ = δ_t small:
 Tr_j(h) ≈ (2j+1) - (2j+1)j(j+1)δ_t²/6 + O(δ_t⁴)
 
-Solving for δ_t:
-δ_t² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
+Solving for δ_t: δ_t² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
 
 This is the extraction formula.
 

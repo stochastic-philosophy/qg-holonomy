@@ -255,8 +255,7 @@ Type B: t = (e1,e2,e3), two tetrahedra on x_4=0 and sum x_i = 1.
 The normal to x_4=0 pointing inward is +e_4 (since we want to go into x_4 &gt; 0 region).
 The normal to sum x_i = 1 pointing inward is -(1,1,1,1)/√2 (since we want sum x_i &lt; 1).
 
-The interior dihedral angle is π - angle between the inward normals:
-cos(angle between inward normals) = (e_4) · (-(1,1,1,1)/√2) / (1·√2) = -1/2
+The interior dihedral angle is π - angle between the inward normals: cos(angle between inward normals) = (e_4) · (-(1,1,1,1)/√2) / (1·√2) = -1/2
 So angle between inward normals = 2π/3.
 Interior dihedral angle = π - 2π/3 = π/3. ✓
 
@@ -430,14 +429,9 @@ For t = (0, e1, e2) with sides 1, 1, √2: we need
 
 Wait, but I need to be careful which side is which. t = {0, e1, e2}: vertices V_1 = 0, V_2 = e1, V_3 = e2.
 
-|V_1 - V_2| = 1
-|V_1 - V_3| = 1
-|V_2 - V_3| = √2
+|V_1 - V_2| = 1 |V_1 - V_3| = 1 |V_2 - V_3| = √2
 
-For these to be (v_1, v_2, v_3) in a right simplex with edge lengths a_1, a_2, a_3, a_4:
-|v_1 - v_2| = √(a_1^2 + a_2^2)
-|v_1 - v_3| = √(a_1^2 + a_3^2)
-|v_2 - v_3| = √(a_2^2 + a_3^2)
+For these to be (v_1, v_2, v_3) in a right simplex with edge lengths a_1, a_2, a_3, a_4: |v_1 - v_2| = √(a_1^2 + a_2^2) |v_1 - v_3| = √(a_1^2 + a_3^2) |v_2 - v_3| = √(a_2^2 + a_3^2)
 
 Setting V_1 = v_1, V_2 = v_2, V_3 = v_3:
 √(a_1^2 + a_2^2) = 1
@@ -450,27 +444,17 @@ From first: a_1^2 + 1 = 1 → a_1 = 0. Degenerate!
 
 Hmm, that&#x27;s a problem. Let me reconsider the vertex ordering.
 
-|V_1 - V_2| = 1 (say this is a_1 - a_2 side)
-|V_1 - V_3| = √2 (say this is a_1 - a_3 side)
-|V_2 - V_3| = 1 (say this is a_2 - a_3 side)
+|V_1 - V_2| = 1 (say this is a_1 - a_2 side) |V_1 - V_3| = √2 (say this is a_1 - a_3 side) |V_2 - V_3| = 1 (say this is a_2 - a_3 side)
 
-Then:
-a_1^2 + a_2^2 = 1
-a_1^2 + a_3^2 = 2
-a_2^2 + a_3^2 = 1
+Then: a_1^2 + a_2^2 = 1 a_1^2 + a_3^2 = 2 a_2^2 + a_3^2 = 1
 
 From 1st and 3rd: a_1^2 = a_3^2 → a_1 = a_3.
 From 2nd: 2a_1^2 = 2 → a_1 = a_3 = 1.
 From 1st: 1 + a_2^2 = 1 → a_2 = 0. Degenerate!
 
-Another ordering:
-|V_1 - V_2| = √2
-|V_1 - V_3| = 1
-|V_2 - V_3| = 1
+Another ordering: |V_1 - V_2| = √2 |V_1 - V_3| = 1 |V_2 - V_3| = 1
 
-a_1^2 + a_2^2 = 2
-a_1^2 + a_3^2 = 1
-a_2^2 + a_3^2 = 1
+a_1^2 + a_2^2 = 2 a_1^2 + a_3^2 = 1 a_2^2 + a_3^2 = 1
 
 From 2nd and 3rd: a_1^2 = a_2^2 → a_1 = a_2.
 From 1st: 2a_1^2 = 2 → a_1 = a_2 = 1.
@@ -594,8 +578,7 @@ So interior dihedral angle θ = arccos((1/a_4)/D) where D = √(1/a_1^2 + 1/a_2^
 
 For θ to equal π/3, we need (1/a_4)/D = 1/2, i.e., 1/a_4 = D/2, i.e., 4/a_4^2 = D^2 = sum 1/a_i^2.
 
-4/a_4^2 = 1/a_1^2 + 1/a_2^2 + 1/a_3^2 + 1/a_4^2
-3/a_4^2 = 1/a_1^2 + 1/a_2^2 + 1/a_3^2
+4/a_4^2 = 1/a_1^2 + 1/a_2^2 + 1/a_3^2 + 1/a_4^2 3/a_4^2 = 1/a_1^2 + 1/a_2^2 + 1/a_3^2
 
 For equal a_i = 1: 3 = 3. ✓
 
@@ -605,8 +588,7 @@ But we don&#x27;t need θ = π/3 necessarily. We need θ_3 + θ_4 + θ_5 = π, w
 
 And for t to be Type B: t is a triangle with sides √(a_1^2+a_2^2), √(a_1^2+a_3^2), √(a_2^2+a_3^2). This must match t&#x27;s actual shape (right isosceles with sides 1,1,√2).
 
-Let me check if there&#x27;s a right simplex where t = (1,1,√2) is Type B. We need:
-{√(a_1^2+a_2^2), √(a_1^2+a_3^2), √(a_2^2+a_3^2)} = {1, 1, √2}
+Let me check if there&#x27;s a right simplex where t = (1,1,√2) is Type B. We need: {√(a_1^2+a_2^2), √(a_1^2+a_3^2), √(a_2^2+a_3^2)} = {1, 1, √2}
 
 Ordering matters. Let&#x27;s say:
 √(a_1^2+a_2^2) = 1 (this is the &quot;middle&quot; side, hypotenuse would be √2)
@@ -833,13 +815,7 @@ P_2 = (1,0,0,0)
 P_3 = (0,1,0,0)
 P_4 = (a_1, a_2, r cos φ, r sin φ)
 
-Edge lengths:
-|P_1-P_2| = 1
-|P_1-P_3| = 1
-|P_2-P_3| = √2
-|P_1-P_4| = √(a_1^2 + a_2^2 + r^2)
-|P_2-P_4| = √((1-a_1)^2 + a_2^2 + r^2)
-|P_3-P_4| = √(a_1^2 + (1-a_2)^2 + r^2)
+Edge lengths: |P_1-P_2| = 1 |P_1-P_3| = 1 |P_2-P_3| = √2 |P_1-P_4| = √(a_1^2 + a_2^2 + r^2) |P_2-P_4| = √((1-a_1)^2 + a_2^2 + r^2) |P_3-P_4| = √(a_1^2 + (1-a_2)^2 + r^2)
 
 For two tetrahedra F = {P_1,P_2,P_3,P_4} and F&#x27; = {P_1,P_2,P_3,P&#x27;_4} with P&#x27;_4 = (a&#x27;_1,a&#x27;_2,r&#x27; cos φ&#x27;, r&#x27; sin φ&#x27;) to be congruent, we need:
 
@@ -923,11 +899,7 @@ Total: θ_1 + θ_2 + θ_3 + θ_4 + θ_5 = φ_2 - φ_1 + φ_3 - φ_2 + ... + (φ_
 
 So any monotonic choice of φ&#x27;s gives flatness. For (2,3): choose θ_1 = θ_2 = π/2, and θ_3 + θ_4 + θ_5 = π. This is achievable: e.g., θ_3 = θ_4 = θ_5 = π/3.
 
-φ_1 = 0
-φ_2 = π/2
-φ_3 = π (after page 2)
-φ_4 = π + π/3 = 4π/3
-φ_5 = 4π/3 + π/3 = 5π/3
+φ_1 = 0 φ_2 = π/2 φ_3 = π (after page 2) φ_4 = π + π/3 = 4π/3 φ_5 = 4π/3 + π/3 = 5π/3
 Page 5: from φ_5 to φ_1 + 2π = 2π. θ_5 = 2π - 5π/3 = π/3. ✓
 
 Total: π/2 + π/2 + π/3 + π/3 + π/3 = π + π = 2π. ✓
@@ -1515,8 +1487,7 @@ Wait, t&#x27;s link: vertices = tetrahedra containing t = covers C_j (5 of them)
 For a 2-simplex (triangle) t in a 4D complex, the link is a 1-dimensional complex (circle). Vertices of link = tetrahedra containing t (5). Edges of link = 4-simplices containing t, but each 4-simplex containing t contains 2 tetrahedra, so it contributes an edge connecting those 2 tetrahedra.
 
 Page 1 = C_1 ∪ C_2: contributes edge (C_1, C_2) to link of t.
-Page 2 = C_2 ∪ C_3: edge (C_2, C_3).
-...
+Page 2 = C_2 ∪ C_3: edge (C_2, C_3)....
 Page 5 = C_5 ∪ C_1: edge (C_5, C_1).
 
 So link of t: 5 vertices, 5 edges forming a 5-cycle C_5. χ = 5 - 5 = 0. Topologically: circle. ✓
@@ -1763,8 +1734,7 @@ Great, this is a clean explicit construction.
 
 Let me verify page 4 has dihedral π/3:
 P_4 = r(-1/2, -√3/2) at angle 4π/3
-P_5 = r(1/2, -√3/2) at angle 5π/3
-Δφ = 5π/3 - 4π/3 = π/3 ✓
+P_5 = r(1/2, -√3/2) at angle 5π/3 Δφ = 5π/3 - 4π/3 = π/3 ✓
 
 Page 5:
 P_5 at 5π/3, P_1 at 0. Going the short way: 0 - 5π/3 = -5π/3, absolute value &gt; π, so we go the other way: 2π - 5π/3 = π/3. ✓

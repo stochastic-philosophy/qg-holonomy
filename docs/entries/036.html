@@ -173,14 +173,27 @@ Need count triangles. Earlier: 40 distinct triangles. Types by vertex subsets. N
 
 Vertices: O=0, A=e1, B=e2, P1...P5. Let P_i.
 
-4-simplices:S1={O,A,B,P1,P2}S2={O,A,B,P2,P3}S3={O,A,B,P3,P4}S4={O,A,B,P4,P5}S5={O,A,B,P5,P1}A2={O,A,P1,P2,P3}A3={O,A,P1,P3,P4}A4={O,A,P1,P4,P5}B2={O,B,P1,P2,P3}B3={O,B,P1,P3,P4}B4={O,B,P1,P4,P5}C2={A,B,P1,P2,P3}C3={A,B,P1,P3,P4}C4={A,B,P1,P4,P5}
+4-simplices:
+S1={O,A,B,P1,P2}
+S2={O,A,B,P2,P3}
+S3={O,A,B,P3,P4}
+S4={O,A,B,P4,P5}
+S5={O,A,B,P5,P1}
+A2={O,A,P1,P2,P3}
+A3={O,A,P1,P3,P4}
+A4={O,A,P1,P4,P5}
+B2={O,B,P1,P2,P3}
+B3={O,B,P1,P3,P4}
+B4={O,B,P1,P4,P5}
+C2={A,B,P1,P2,P3}
+C3={A,B,P1,P3,P4}
+C4={A,B,P1,P4,P5}
 
 Need all triangles contained in any. Classify:
 
 1 t={O,A,B}. Count 1.
 
-2 Triangles with two from {O,A,B} and one P:
-{O,A,P_j}, {O,B,P_j}, {A,B,P_j}. Which j occur? O,A,P_j: A2/A3/A4 include P1 plus P2..P5? A2 has P1,P2,P3; A3 P1,P3,P4; A4 P1,P4,P5. Union P1..P5. So {O,A,P_j} for j=1..5 count5. Similarly {O,B,P_j} count5. {A,B,P_j}: S_i all P_j + C_i includes P1..P5 count5. Total 15.
+2 Triangles with two from {O,A,B} and one P: {O,A,P_j}, {O,B,P_j}, {A,B,P_j}. Which j occur? O,A,P_j: A2/A3/A4 include P1 plus P2..P5? A2 has P1,P2,P3; A3 P1,P3,P4; A4 P1,P4,P5. Union P1..P5. So {O,A,P_j} for j=1..5 count5. Similarly {O,B,P_j} count5. {A,B,P_j}: S_i all P_j + C_i includes P1..P5 count5. Total 15.
 
 3 Triangles with one from {O,A,B} and two P: {O,P_i,P_j}, {A,P_i,P_j}, {B,P_i,P_j}. Need pairs (i,j) that co-occur in some simplex. Pair set: S sides pairs consecutive cyclic: (1,2),(2,3),(3,4),(4,5),(5,1). Corrections: A/B/C with P1 and consecutive pairs (2,3),(3,4),(4,5). So all pairs: cyclic 5 + (2,3),(3,4),(4,5) = (2,3),(3,4),(4,5) already? Consecutive includes (2,3),(3,4),(4,5); cyclic includes (1,2),(2,3),(3,4),(4,5),(5,1). Union: (1,2),(2,3),(3,4),(4,5),(5,1). Also corrections have P1 with P2? yes A2 has P1,P2,P3 includes (1,2),(1,3),(2,3); A3 has (1,3),(1,4),(3,4); A4 has (1,4),(1,5),(4,5). So additional pairs: (1,3),(1,4),(1,5). Pair (1,5) already cyclic. So all pairs: (1,2),(2,3),(3,4),(4,5),(5,1),(1,3),(1,4). That&#x27;s 7 pairs. For each one base vertex O/A/B? Check {O,P_i,P_j}: O appears with pairs in S and A/B corrections? O with P pairs in S (consecutive) and A/B corrections (1,2? A2 has O,A,P1,P2,P3 gives {O,P1,P2},{O,P1,P3},{O,P2,P3}; B similarly; no C). Also A/B corrections include (1,4),(1,5). So O pairs = all 7? A2,A3,A4 union pairs: (1,2),(1,3),(2,3),(1,4),(3,4),(1,5),(4,5). Plus B same. Plus S consecutive. Union yes 7. For A base: {A,P_i,P_j}: in S and A corrections (A with O) and C corrections (A with B). C has (1,2),(1,3),(2,3),(1,4),(1,5),(4,5). Same 7. B base: S, B corrections, C corrections. Same 7. So count 3*7=21.
 
@@ -196,7 +209,13 @@ Maybe we can compute several representative with approximate using formulas. Nee
 
 Could exploit that many triangles have 2 or 3 simplices. Need compute via coordinates. This is tedious but possible for selected.
 
-Let&#x27;s set coordinates: O=(0,0,0,0)A=(1,0,0,0)B=(0,1,0,0)P1=(1,1,1,0)P2=(8,8,0,1)P3=(27,27,-1,0)
+Let&#x27;s set coordinates:
+O=(0,0,0,0)
+A=(1,0,0,0)
+B=(0,1,0,0)
+P1=(1,1,1,0)
+P2=(8,8,0,1)
+P3=(27,27,-1,0)
 P4=(64,64,-1/2,-√3/2)
 P5=(125,125,1/2,-√3/2)
 
@@ -263,8 +282,7 @@ Could present classification table with counts and representative δ values. Nee
 
 Maybe make table:
 
-Type:
-1 t: count1 δ=0.
+Type: 1 t: count1 δ=0.
 2 {O,A,P_j} and {O,B,P_j}: count10. Values for j: need maybe representative j=1 δ≈5.90 rad; j=2 δ≈2.81 rad; etc. Could list only range 0.8–5.9 rad; none 0.
 3 {A,B,P_j}: count5: δ: j1 -0.011, j2 0, j3 0, j4 -0.846, j5 +1.018 rad. We have.
 4 {O,P_i,P_j}, {A,P_i,P_j}, {B,P_i,P_j}: count21. Need range. Could say all nonzero; representative {O,P1,P2} δ≈? We computed earlier (0,P1,P2) δ≈0.35 rad (20°). That was for T=0,P1,P2? Earlier Q7b30 (c) T=(0,P1,P2): δ≈20°≈0.35. Good. Other pairs maybe. Need not list all.

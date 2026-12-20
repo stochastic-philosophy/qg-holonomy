@@ -137,7 +137,7 @@ V_{\rm loop}^{\rm step}=V_{42}V_{34}V_{23}.
 </ul>
 <p>Se on <strong>eri malli</strong> kuin kubittispin-malli, mutta se on se rakenne, jota LQG-analogiasi vaatii. Kubittispin-malli oli askel kohti geometriaa korrelaatioista; \(U(1)\)-hilagauge-teoria on askel kohti holonomiaa kaarevuudesta.</p>
 <p>Jos haluat, seuraavaksi voi laskea <strong>\(U(1)\)-hilagauge-teorian tetraedrillä</strong>: Gauss-lain fysikaalisen avaruuden dimensio, Wilson-silmukoiden spektri ja niiden suhde tetraedrin geometriaan. Se on konkreettinen ja laskettavissa oleva seuraava askel, ja se vie Q4:n (kärkikohtainen kaarevuus) ja Q4f:n (dressatun holonomian olemassaolo) aidosti eteenpäin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (73.2 kt)</summary><div class="thinking-body">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
+<details class="thinking"><summary>Deepseek-ajattelu (73.3 kt)</summary><div class="thinking-body">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
 
 Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &quot;dress&quot; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
 
@@ -171,20 +171,11 @@ But wait: the naive P U_loop P is a product of these compressions. Let me comput
 
 Actually, for the disphenoid state, we worked in the one-down-spin basis e_1,...,e_4 and W = u^⊥. Let me set up the calculation.
 
-Let me use a basis adapted to W:
-w_1 = e_1 - e_2
-w_2 = e_3 - e_4
-w_3 = (e_1+e_2-e_3-e_4)/2 (normalized... let me check)
+Let me use a basis adapted to W: w_1 = e_1 - e_2 w_2 = e_3 - e_4 w_3 = (e_1+e_2-e_3-e_4)/2 (normalized... let me check)
 
-Actually let&#x27;s pick:
-w_1 = (e_1-e_2)/√2
-w_2 = (e_3-e_4)/√2
-w_3 = (e_1+e_2-e_3-e_4)/2
+Actually let&#x27;s pick: w_1 = (e_1-e_2)/√2 w_2 = (e_3-e_4)/√2 w_3 = (e_1+e_2-e_3-e_4)/2
 
-Check orthogonal:
-⟨w_1,w_2⟩ = (0+0-0+0)/2 = 0 ✓
-⟨w_1,w_3⟩ = (1+1)/2/√2·... let me compute: w_1 = (1,-1,0,0)/√2, w_3 = (1,1,-1,-1)/2. ⟨w_1,w_3⟩ = (1·1 + (-1)·1 + 0 + 0)/(√2·2) = 0 ✓
-⟨w_2,w_3⟩ = (0+0+(-1)(-1)+(-1)(-1))/(√2·2) = 2/(2√2) = 1/√2 ≠ 0.
+Check orthogonal: ⟨w_1,w_2⟩ = (0+0-0+0)/2 = 0 ✓ ⟨w_1,w_3⟩ = (1+1)/2/√2·... let me compute: w_1 = (1,-1,0,0)/√2, w_3 = (1,1,-1,-1)/2. ⟨w_1,w_3⟩ = (1·1 + (-1)·1 + 0 + 0)/(√2·2) = 0 ✓ ⟨w_2,w_3⟩ = (0+0+(-1)(-1)+(-1)(-1))/(√2·2) = 2/(2√2) = 1/√2 ≠ 0.
 
 Let me fix w_3. Standard: w_3 = (1,1,-1,-1)/2, ⟨w_2,w_3⟩ = (0+0+1·(-1)+(-1)·(-1))/(√2·2)... wait let me redo.
 
@@ -238,15 +229,13 @@ c = e^{-i3π/4}
 
 Check: a·b = e^{-iπ/4}·e^{i3π/4} = e^{iπ/2} = i. Hmm.
 
-b/a = e^{iπ} = -1, so b = -a. ✓
-c/a = e^{-i3π/4}/e^{-iπ/4} = e^{-iπ/2} = -i. So c = -ia = a·(-i) = e^{-iπ/4}·(-i)...
+b/a = e^{iπ} = -1, so b = -a. ✓ c/a = e^{-i3π/4}/e^{-iπ/4} = e^{-iπ/2} = -i. So c = -ia = a·(-i) = e^{-iπ/4}·(-i)...
 
 e^{-i3π/4} vs -i·e^{-iπ/4} = e^{-iπ/2}·e^{-iπ/4} = e^{-i3π/4}. ✓ Good.
 
 At τ=π/2: p=0, q=a, and the &quot;outside&quot; phase is c=e^{-i3π/4}.
 
-U_ij = q(|i⟩⟨j|+|j⟩⟨i|) + c(sum outside)
-= a(|i⟩⟨j|+|j⟩⟨i|) + a³·(outside)
+U_ij = q(|i⟩⟨j|+|j⟩⟨i|) + c(sum outside) = a(|i⟩⟨j|+|j⟩⟨i|) + a³·(outside)
 
 Wait, but we need to be careful. The pair Hamiltonian has eigenstates:
 
@@ -256,16 +245,12 @@ singlet: (|↑↓⟩-|↓↑⟩)/√2
 
 In the one-down-spin sector (which is what we&#x27;re working in), the pair (i,j) with one down and one up: |↑_i ↓_j⟩ and |↓_i ↑_j⟩.
 
-|↑↓⟩+|↓↑⟩)/√2 = triplet m=0, eigenvalue 1/2 (since H_ij triplet m=0 = 1/2)
-|↑↓⟩-|↓↑⟩)/√2 = singlet, eigenvalue -3/2.
+|↑↓⟩+|↓↑⟩)/√2 = triplet m=0, eigenvalue 1/2 (since H_ij triplet m=0 = 1/2) |↑↓⟩-|↓↑⟩)/√2 = singlet, eigenvalue -3/2.
 
 U|triplet m=0⟩ = e^{-iτ/2}|triplet m=0⟩ = a|t_0⟩
 U|singlet⟩ = e^{+i3τ/2}|singlet⟩ = b|s⟩
 
-So U|↑↓⟩ = U(t_0+s)/√2 = (a·t_0 + b·s)/√2
-= (a·(↑↓+↓↑)/√2 + b·(↑↓-↓↑)/√2)/√2
-= ((a+b)↑↓ + (a-b)↓↑)/2
-= p·|↑↓⟩ + q·|↓↑⟩
+So U|↑↓⟩ = U(t_0+s)/√2 = (a·t_0 + b·s)/√2 = (a·(↑↓+↓↑)/√2 + b·(↑↓-↓↑)/√2)/√2 = ((a+b)↑↓ + (a-b)↓↑)/2 = p·|↑↓⟩ + q·|↓↑⟩
 
 where p=(a+b)/2, q=(a-b)/2. ✓ (matches earlier)
 
@@ -277,10 +262,7 @@ U_ij: |i⟩ → q|j⟩ + ... wait |i⟩ in one-down-spin basis means &quot;down 
 
 And if k is the down spin with k∉{i,j}: pair (i,j) is ↑↑ → c|k⟩ = a³|k⟩.
 
-So U_ij:
-|i⟩ → a|j⟩ (since p=0, q=a)
-|j⟩ → a|i⟩
-|k⟩ → a³|k⟩ for k∉{i,j}
+So U_ij: |i⟩ → a|j⟩ (since p=0, q=a) |j⟩ → a|i⟩ |k⟩ → a³|k⟩ for k∉{i,j}
 
 Now P U_ij P as a map W→W. Let&#x27;s compute.
 
@@ -295,21 +277,14 @@ P: subtract mean. Mean = (a³ + 0 + (-a) + 0)/4 = (a³-a)/4.
 
 P U_23 w_1 = (a³e_1 - ae_3)/√2 - (a³-a)/4 · (e_1+e_2+e_3+e_4)
 
-Components:
-e_1: a³/√2 - (a³-a)/4
-e_2: -(a³-a)/4
-e_3: -a/√2 - (a³-a)/4
-e_4: -(a³-a)/4
+Components: e_1: a³/√2 - (a³-a)/4 e_2: -(a³-a)/4 e_3: -a/√2 - (a³-a)/4 e_4: -(a³-a)/4
 
 Let me plug in a = e^{-iπ/4} = (1-i)/√2, a³ = e^{-i3π/4} = (-1-i)/√2.
 
 a³-a = (-1-i)/√2 - (1-i)/√2 = -2/√2 = -√2.
 (a³-a)/4 = -√2/4.
 
-e_1: a³/√2 + √2/4 = (-1-i)/(2) + √2/4 = (-1-i)/2 + √2/4
-e_2: √2/4
-e_3: -a/√2 + √2/4 = -(1-i)/2 + √2/4 = (-1+i)/2 + √2/4
-e_4: √2/4
+e_1: a³/√2 + √2/4 = (-1-i)/(2) + √2/4 = (-1-i)/2 + √2/4 e_2: √2/4 e_3: -a/√2 + √2/4 = -(1-i)/2 + √2/4 = (-1+i)/2 + √2/4 e_4: √2/4
 
 Hmm, this is getting messy. Let me instead compute in the W basis directly.
 
@@ -382,9 +357,7 @@ Hmm let me express in W basis. Any vector in W can be written as αw_1+βw_2+γw
 
 Let me compute the inner products:
 
-⟨w_1, P U_23 w_1⟩ = ⟨w_1, U_23 w_1⟩ (since w_1∈W, P preserves inner product with W)
-= ⟨(e_1-e_2)/√2, (a³e_1 - ae_3)/√2⟩
-= (1/2)(a³·1 - 0 - 0 + 0)... wait: (e_1-e_2)·(a³e_1 - ae_3) = a³·1 + (-1)·0...
+⟨w_1, P U_23 w_1⟩ = ⟨w_1, U_23 w_1⟩ (since w_1∈W, P preserves inner product with W) = ⟨(e_1-e_2)/√2, (a³e_1 - ae_3)/√2⟩ = (1/2)(a³·1 - 0 - 0 + 0)... wait: (e_1-e_2)·(a³e_1 - ae_3) = a³·1 + (-1)·0...
 
 Actually ⟨e_1-e_2, a³e_1 - ae_3⟩ = a³⟨e_1,e_1⟩ - a⟨e_1,e_3⟩ - a³⟨e_2,e_1⟩ + a⟨e_2,e_3⟩ = a³ - 0 - 0 + 0 = a³.
 
@@ -428,8 +401,7 @@ Let me be systematic: ⟨e_3, v⟩ = v_3, ⟨e_4, v⟩ = v_4. v = (a³e_1+ae_3-a
 
 ⟨w_3, A_23 w_3⟩ = ⟨w_3, U_23 w_3⟩ (since w_3∈W) = ⟨(e_1+e_2-e_3-e_4)/2, (a³e_1+ae_3-ae_2-a³e_4)/2⟩ = (1/4)(a³·1 + (-1)·(-a) - 1·(a)...
 
-Hmm, let me just expand: ⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩
-= ⟨e_1, a³e_1⟩ + ⟨e_1, ae_3⟩ + ⟨e_1, -ae_2⟩ + ⟨e_1, -a³e_4⟩
+Hmm, let me just expand: ⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ = ⟨e_1, a³e_1⟩ + ⟨e_1, ae_3⟩ + ⟨e_1, -ae_2⟩ + ⟨e_1, -a³e_4⟩
 
 ⟨e_2, a³e_1⟩ + ⟨e_2, ae_3⟩ + ⟨e_2, -ae_2⟩ + ⟨e_2, -a³e_4⟩
 
@@ -437,8 +409,7 @@ Hmm, let me just expand: ⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩
 
 ⟨e_4, a³e_1⟩ - ⟨e_4, ae_3⟩ - ⟨e_4, -ae_2⟩ - ⟨e_4, -a³e_4⟩
 
-= a³ + 0 + 0 + 0 + 0 + 0 - a + 0 - 0 - a - 0 - 0 - 0 - 0 - 0 + a³
-= 2a³ - 2a
+= a³ + 0 + 0 + 0 + 0 + 0 - a + 0 - 0 - a - 0 - 0 - 0 - 0 - 0 + a³ = 2a³ - 2a
 
 So ⟨w_3, A_23 w_3⟩ = (2a³-2a)/4 = (a³-a)/2 = -√2/2·... wait, a³-a = -√2, so = -√2/2.
 
@@ -446,9 +417,7 @@ Hmm, that&#x27;s real. Interesting.
 
 So the matrix A_23 = P U_23 P|_W in basis (w_1,w_2,w_3) is:
 
-A_23 = [[a³/2, -a/2, -i/2],
-[-a/2, a³/2, -i/2],
-[-i/2, -i/2, -√2/2]]
+A_23 = [[a³/2, -a/2, -i/2], [-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
 
 Wait, I need to double check the off-diagonal.
 
@@ -537,7 +506,9 @@ On a basis state e_k (single down spin at k):
 
 e_1:
 
-U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1 = a³ e_1
+U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1
+
+U_34: e_1 → c e_1 = a³ e_1
 
 U_42: e_1 → a·e_1 (since 1 outside pair 42... wait, pair 42: |4⟩⟨2|+|2⟩⟨4| term. e_1 is in the &quot;outside&quot; complement. So a³ e_1.)
 
@@ -557,7 +528,9 @@ So U_loop e_2 = a·a·a·e_2 = a³ e_2. ✓
 
 e_3:
 
-U_23: e_3 → a e_2 = a³ e_2
+U_23: e_3 → a e_2
+
+U_34: e_2 → c e_2 = a³ e_2
 
 U_42: e_2 → a e_4
 
@@ -567,7 +540,9 @@ e_4:
 
 U_23: e_4 → c e_4 = a³ e_4
 
-U_34: e_4 → a e_3 = a³ e_3
+U_34: e_4 → a e_3
+
+U_42: e_3 → c e_3 = a³ e_3
 
 So U_loop e_4 = a³·a·a³·e_3 = a^7 e_3. ✓
 
@@ -629,9 +604,7 @@ This is the &quot;closest unitary to P U P on W&quot;.
 
 Let&#x27;s compute this. For A_23 at τ=π/2:
 
-A_23 = [[a³/2, -a/2, -i/2],
-[-a/2, a³/2, -i/2],
-[-i/2, -i/2, -√2/2]]
+A_23 = [[a³/2, -a/2, -i/2], [-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
 
 with a=e^{-iπ/4}= (1-i)/√2, a³ = e^{-i3π/4}=(-1-i)/√2.
 
@@ -659,14 +632,11 @@ A†[3,3] = -√2/2
 
 Hmm, A† ≠ A. Let me verify A†A is Hermitian: yes, by construction.
 
-A†A[1,1] = Σ_k A†[1,k]A[k,1] = A†[1,1]A[1,1] + A†[1,2]A[2,1] + A†[1,3]A[3,1]
-= |A[1,1]|² + |A[2,1]|² + |A[3,1]|²...
+A†A[1,1] = Σ_k A†[1,k]A[k,1] = A†[1,1]A[1,1] + A†[1,2]A[2,1] + A†[1,3]A[3,1] = |A[1,1]|² + |A[2,1]|² + |A[3,1]|²...
 
 Wait, A†[1,2]·A[2,1] = A[2,1]·A[2,1] = |A[2,1]|². And A†[1,3]·A[3,1] = A[3,1]·A[3,1] = |A[3,1]|².
 
-|A[1,1]|² = |(-1-i)/(2√2)|² = (1+1)/8 = 1/4
-|A[2,1]|² = |(-1+i)/(2√2)|² = 2/8 = 1/4
-|A[3,1]|² = |-i/2|² = 1/4
+|A[1,1]|² = |(-1-i)/(2√2)|² = (1+1)/8 = 1/4 |A[2,1]|² = |(-1+i)/(2√2)|² = 2/8 = 1/4 |A[3,1]|² = |-i/2|² = 1/4
 
 Sum = 3/4. So (A†A)[1,1] = 3/4.
 
@@ -674,13 +644,9 @@ By symmetry (1↔2), (A†A)[2,2] = 3/4.
 
 (A†A)[3,3] = |A[1,3]|² + |A[2,3]|² + |A[3,3]|² = 1/4 + 1/4 + 1/2 = 1. Hmm wait, |A[3,3]|² = |-√2/2|² = 1/2. So sum = 1/4 + 1/4 + 1/2 = 1.
 
-(A†A)[1,2] = Σ_k A†[1,k]A[k,2] = A†[1,1]A[1,2] + A†[1,2]A[2,2] + A†[1,3]A[3,2]
-= A[1,1]·A[1,2] + A[2,1]·A[2,2] + A[3,1]*·A[3,2]
-= [(-1+i)/(2√2)]·[(-1+i)/(2√2)] + [(-1-i)/(2√2)]·[(-1-i)/(2√2)] + [i/2]·[-i/2]
-= [(-1+i)² + (-1-i)²]/(4·2) + (i·(-i))/4
+(A†A)[1,2] = Σ_k A†[1,k]A[k,2] = A†[1,1]A[1,2] + A†[1,2]A[2,2] + A†[1,3]A[3,2] = A[1,1]·A[1,2] + A[2,1]·A[2,2] + A[3,1]*·A[3,2] = [(-1+i)/(2√2)]·[(-1+i)/(2√2)] + [(-1-i)/(2√2)]·[(-1-i)/(2√2)] + [i/2]·[-i/2] = [(-1+i)² + (-1-i)²]/(4·2) + (i·(-i))/4
 
-(-1+i)² = 1 - 2i - 1 = -2i
-(-1-i)² = 1 + 2i - 1 = 2i
+(-1+i)² = 1 - 2i - 1 = -2i (-1-i)² = 1 + 2i - 1 = 2i
 Sum = 0
 
 i·(-i) = -i² = 1
@@ -694,13 +660,9 @@ So (A†A)[1,2] = 0 + 1/4 = 1/4.
 
 Hmm, but is this Hermitian? (A†A)[2,1] should equal (A†A)[1,2]* = 1/4 (real). Let me trust Hermiticity.
 
-(A†A)[1,3] = Σ_k A†[1,k]A[k,3] = A[1,1]A[1,3] + A[2,1]A[2,3] + A[3,1]*A[3,3]
-= [(-1+i)/(2√2)]·[-i/2] + [(-1-i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
-= [(-1+i)(-i) + (-1-i)(-i)]/(4√2) + (i·(-√2))/4
-= [(i + 1) + (i - 1)]/(4√2)...
+(A†A)[1,3] = Σ_k A†[1,k]A[k,3] = A[1,1]A[1,3] + A[2,1]A[2,3] + A[3,1]*A[3,3] = [(-1+i)/(2√2)]·[-i/2] + [(-1-i)/(2√2)]·[-i/2] + [i/2]·[-√2/2] = [(-1+i)(-i) + (-1-i)(-i)]/(4√2) + (i·(-√2))/4 = [(i + 1) + (i - 1)]/(4√2)...
 
-(-1+i)(-i) = i + i² = i - 1
-(-1-i)(-i) = i + i² = i - 1
+(-1+i)(-i) = i + i² = i - 1 (-1-i)(-i) = i + i² = i - 1
 
 So sum = (i-1)+(i-1) = 2i - 2.
 
@@ -714,11 +676,7 @@ So (A†A)[1,3] = -1/(2√2) ≈ -0.354.
 
 (A†A)[2,3] by symmetry (1↔2): should also be -1/(2√2).
 
-Let me verify: A†[2,k]A[k,3] for k=1,2,3: A[2,1]A[1,3] + A[2,2]A[2,3] + A[2,3]*A[3,3]
-= [(-1-i)/(2√2)]·[-i/2] + [(-1+i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
-= [(-1-i)(-i) + (-1+i)(-i)]/(4√2) - i√2/4
-(-1-i)(-i) = i + i² = i - 1
-(-1+i)(-i) = i - i² = i + 1
+Let me verify: A†[2,k]A[k,3] for k=1,2,3: A[2,1]A[1,3] + A[2,2]A[2,3] + A[2,3]*A[3,3] = [(-1-i)/(2√2)]·[-i/2] + [(-1+i)/(2√2)]·[-i/2] + [i/2]·[-√2/2] = [(-1-i)(-i) + (-1+i)(-i)]/(4√2) - i√2/4 (-1-i)(-i) = i + i² = i - 1 (-1+i)(-i) = i - i² = i + 1
 Sum = 2i. So 2i/(4√2) = i/(2√2).
 And -i√2/4 = -i/(2√2). Sum = 0.
 
@@ -909,10 +867,7 @@ For pair (2,3):
 
 |4⟩ → a³|4⟩
 
-In W basis:
-w_1 = (e_1-e_2)/√2
-w_2 = (e_3-e_4)/√2
-w_3 = (e_1+e_2-e_3-e_4)/2
+In W basis: w_1 = (e_1-e_2)/√2 w_2 = (e_3-e_4)/√2 w_3 = (e_1+e_2-e_3-e_4)/2
 
 A_23 = P_W U_23 P_W|_W.
 
@@ -932,8 +887,7 @@ U_23 w_3 = U_23(e_1+e_2-e_3-e_4)/2 = (a³e_1 + a e_3 - a e_2 - a³ e_4)/2
 
 ⟨w_1, U_23 w_3⟩ = (1/(2√2))⟨e_1-e_2, a³e_1 + ae_3 - ae_2 - a³e_4⟩ = (1/(2√2))(a³ - 0 + 0 + 0 - (0 + 0 - a + 0))
 
-Wait: ⟨e_1, a³e_1+ae_3-ae_2-a³e_4⟩ = a³
-⟨e_2, ...⟩ = -a
+Wait: ⟨e_1, a³e_1+ae_3-ae_2-a³e_4⟩ = a³ ⟨e_2, ...⟩ = -a
 So ⟨e_1-e_2, ...⟩ = a³ - (-a) = a³ + a
 So = (a³+a)/(2√2) = -i√2/(2√2) = -i/2 ✓
 
@@ -943,8 +897,7 @@ Wait: ⟨e_3, a³e_1-ae_3⟩ = -a. ⟨e_4, ...⟩ = 0. So ⟨e_3-e_4, ...⟩ = -
 
 Hmm, so ⟨w_2, U_23 w_1⟩ = -a/2. And ⟨w_1, U_23 w_2⟩ = -a/2. So symmetric? Let me recheck.
 
-⟨w_1, U_23 w_2⟩ = -a/2
-⟨w_2, U_23 w_1⟩ = -a/2
+⟨w_1, U_23 w_2⟩ = -a/2 ⟨w_2, U_23 w_1⟩ = -a/2
 
 But these should be related by ⟨w_1, U_23 w_2⟩ = ⟨U_23† w_1, w_2⟩. Since U_23† = U_23^{-1} = e^{iH_23τ}, not equal to U_23.
 
@@ -956,19 +909,12 @@ Actually let me just trust the calculation. ⟨w_1, U_23 w_2⟩ = -a/2 and ⟨w_
 
 Wait let me recompute ⟨w_2, U_23 w_1⟩.
 
-U_23 w_1 = (a³e_1 - ae_3)/√2
-w_2 = (e_3-e_4)/√2
+U_23 w_1 = (a³e_1 - ae_3)/√2 w_2 = (e_3-e_4)/√2
 
-⟨w_2, U_23 w_1⟩ = (1/2)⟨e_3-e_4, a³e_1-ae_3⟩
-= (1/2)(⟨e_3, a³e_1⟩ + ⟨e_3, -ae_3⟩ + ⟨-e_4, a³e_1⟩ + ⟨-e_4, -ae_3⟩)
-= (1/2)(0 + (-a) + 0 + 0) = -a/2
+⟨w_2, U_23 w_1⟩ = (1/2)⟨e_3-e_4, a³e_1-ae_3⟩ = (1/2)(⟨e_3, a³e_1⟩ + ⟨e_3, -ae_3⟩ + ⟨-e_4, a³e_1⟩ + ⟨-e_4, -ae_3⟩) = (1/2)(0 + (-a) + 0 + 0) = -a/2
 
 And ⟨w_1, U_23 w_2⟩:
-U_23 w_2 = (ae_2 - a³e_4)/√2
-w_1 = (e_1-e_2)/√2
-⟨w_1, U_23 w_2⟩ = (1/2)⟨e_1-e_2, ae_2-a³e_4⟩
-= (1/2)(⟨e_1,ae_2⟩ + ⟨e_1,-a³e_4⟩ + ⟨-e_2,ae_2⟩ + ⟨-e_2,-a³e_4⟩)
-= (1/2)(0+0+(-a)+0) = -a/2
+U_23 w_2 = (ae_2 - a³e_4)/√2 w_1 = (e_1-e_2)/√2 ⟨w_1, U_23 w_2⟩ = (1/2)⟨e_1-e_2, ae_2-a³e_4⟩ = (1/2)(⟨e_1,ae_2⟩ + ⟨e_1,-a³e_4⟩ + ⟨-e_2,ae_2⟩ + ⟨-e_2,-a³e_4⟩) = (1/2)(0+0+(-a)+0) = -a/2
 
 OK so both are -a/2. Fine. Not symmetric as matrix entries (they&#x27;re both -a/2, but complex conjugate check: ⟨w_1, U_23 w_2⟩* = -a*/2 = -(1+i)/(2√2), while ⟨w_2, U_23 w_1⟩ = -a/2 = -(1-i)/(2√2). So not Hermitian unless a is real. ✓ consistent with U_23 not being Hermitian.)
 
@@ -979,37 +925,22 @@ Continuing:
 Wait: ⟨e_3, ae_2⟩=0, ⟨e_3, -a³e_4⟩=0, ⟨-e_4, ae_2⟩=0, ⟨-e_4, -a³e_4⟩=a³.
 So = (1/2)(a³) = a³/2. ✓
 
-⟨w_2, U_23 w_3⟩ = (1/(2√2))⟨e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩
-⟨e_3, v⟩ = v_3 = a
-⟨e_4, v⟩ = v_4 = -a³
-⟨e_3-e_4, v⟩ = a - (-a³) = a + a³
-= (a+a³)/(2√2) = -i/2 ✓
+⟨w_2, U_23 w_3⟩ = (1/(2√2))⟨e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ ⟨e_3, v⟩ = v_3 = a ⟨e_4, v⟩ = v_4 = -a³ ⟨e_3-e_4, v⟩ = a - (-a³) = a + a³ = (a+a³)/(2√2) = -i/2 ✓
 
-⟨w_3, U_23 w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a³e_1-ae_3⟩
-⟨e_1, ·⟩ = a³, ⟨e_2, ·⟩=0, ⟨e_3, ·⟩=-a, ⟨e_4, ·⟩=0
-= a³ + 0 - (-a) - 0 = a³ + a
-= (a³+a)/(2√2) = -i/2
+⟨w_3, U_23 w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a³e_1-ae_3⟩ ⟨e_1, ·⟩ = a³, ⟨e_2, ·⟩=0, ⟨e_3, ·⟩=-a, ⟨e_4, ·⟩=0 = a³ + 0 - (-a) - 0 = a³ + a = (a³+a)/(2√2) = -i/2
 
 Wait: ⟨e_1+e_2-e_3-e_4, v⟩ where v = a³e_1-ae_3.
 v_1 = a³, v_2 = 0, v_3 = -a, v_4 = 0.
 ⟨e_1+e_2-e_3-e_4, v⟩ = v_1 + v_2 - v_3 - v_4 = a³ + 0 - (-a) - 0 = a³ + a.
 Yes, = (a³+a)/(2√2) = -i/2. ✓
 
-⟨w_3, U_23 w_2⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, ae_2 - a³e_4⟩
-v_1=0, v_2=a, v_3=0, v_4=-a³
-= 0 + a - 0 - (-a³) = a + a³
-= (a+a³)/(2√2) = -i/2 ✓
+⟨w_3, U_23 w_2⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, ae_2 - a³e_4⟩ v_1=0, v_2=a, v_3=0, v_4=-a³ = 0 + a - 0 - (-a³) = a + a³ = (a+a³)/(2√2) = -i/2 ✓
 
-⟨w_3, U_23 w_3⟩ = (1/4)⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩
-v_1=a³, v_2=-a, v_3=a, v_4=-a³
-= v_1 + v_2 - v_3 - v_4 = a³ + (-a) - a - (-a³) = 2a³ - 2a
-= (2a³-2a)/4 = (a³-a)/2 = -√2/2
+⟨w_3, U_23 w_3⟩ = (1/4)⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ v_1=a³, v_2=-a, v_3=a, v_4=-a³ = v_1 + v_2 - v_3 - v_4 = a³ + (-a) - a - (-a³) = 2a³ - 2a = (2a³-2a)/4 = (a³-a)/2 = -√2/2
 
 So the matrix A_23 (in basis w_1, w_2, w_3):
 
-A_23 = (1/2) [[a³, -a, -i],
-[-a, a³, -i],
-[-i, -i, -√2]]
+A_23 = (1/2) [[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
 
 Hmm wait, let me double-check the entries:
 A[1,1] = a³/2
@@ -1141,7 +1072,8 @@ Let me compute A = P_W U_loop P_W|_W directly.
 U_loop = U_42 U_34 U_23. From before:
 U_loop e_1 = a^9 e_1
 U_loop e_2 = a³ e_2
-U_loop e_3 = a^5 e_4 = a^7 e_3
+U_loop e_3 = a^5 e_4
+U_loop e_4 = a^7 e_3
 
 So U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
 
@@ -1163,9 +1095,7 @@ a³(a^6-a^4-a^2+1) = e^{-i3π/4}·2(1+i) = (-1-i)/√2 · 2(1+i) = (-1-i)(1+i)·
 
 Hmm, let me redo: a^9+a³-a^5-a^7.
 
-a^9 = e^{-i9π/4} = e^{-iπ/4} = a
-a³ = e^{-i3π/4}
-a^5 = e^{-i5π/4} = e^{i3π/4} = -a³ (since e^{i3π/4} = -e^{-iπ/4}·e^{iπ}...
+a^9 = e^{-i9π/4} = e^{-iπ/4} = a a³ = e^{-i3π/4} a^5 = e^{-i5π/4} = e^{i3π/4} = -a³ (since e^{i3π/4} = -e^{-iπ/4}·e^{iπ}...
 
 Actually e^{-i5π/4} = e^{i3π/4} (mod 2π). e^{i3π/4} = -e^{-iπ/4} = -a. Wait: e^{i3π/4} = (-1+i)/√2, e^{-iπ/4} = (1-i)/√2. So e^{i3π/4} = -e^{-iπ/4}? (-1+i)/√2 vs -(1-i)/√2 = (-1+i)/√2. Yes! So a^5 = e^{-i5π/4} = e^{i3π/4} = -a.
 
@@ -1185,11 +1115,7 @@ wait, Pv = v - (Σv_k)/4·u. Σv_k for v = U_loop w_3 = (a^9 + a³ - a^5 - a^7)/
 
 So Pv = v - (-i√2/4)·u = v + (i√2/4)u.
 
-Components:
-e_1: a^9/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4
-e_2: a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4
-e_3: -a^7/2 + i√2/4 = -(-a³)/2 + i√2/4 = a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4
-e_4: -a^5/2 + i√2/4 = -(-a)/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4
+Components: e_1: a^9/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4 e_2: a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4 e_3: -a^7/2 + i√2/4 = -(-a³)/2 + i√2/4 = a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4 e_4: -a^5/2 + i√2/4 = -(-a)/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4
 
 So P U_loop w_3 = (α, β, β, α) with α = (1-i)/(2√2) + i√2/4, β = (-1-i)/(2√2) + i√2/4.
 
@@ -1201,8 +1127,7 @@ Hmm, this is tedious. Let me compute ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ (s
 
 w_3 = (e_1+e_2-e_3-e_4)/2
 
-= (1/4)(a^9·1 + a³·1 + (-1)(-a^7) + (-1)(-a^5))
-= (1/4)(a^9 + a³ + a^7 + a^5)
+= (1/4)(a^9·1 + a³·1 + (-1)(-a^7) + (-1)(-a^5)) = (1/4)(a^9 + a³ + a^7 + a^5)
 
 a^9 = a, a^3, a^7 = -a³, a^5 = -a.
 
@@ -1220,54 +1145,39 @@ Actually, let me be more efficient. I&#x27;ll compute A as a 3×3 matrix on W by
 
 Recall U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
 
-⟨w_1, U_loop w_1⟩:
-w_1 = (e_1-e_2)/√2
-U_loop w_1 = (a^9 e_1 - a³ e_2)/√2
-⟨w_1, U_loop w_1⟩ = (1/2)(a^9 + a³) = (a+a³)/2 = -i√2/2 = -i/√2
+⟨w_1, U_loop w_1⟩: w_1 = (e_1-e_2)/√2
+U_loop w_1 = (a^9 e_1 - a³ e_2)/√2 ⟨w_1, U_loop w_1⟩ = (1/2)(a^9 + a³) = (a+a³)/2 = -i√2/2 = -i/√2
 
-⟨w_1, U_loop w_2⟩:
-w_2 = (e_3-e_4)/√2
-U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2
-w_1 = (e_1-e_2)/√2
-⟨w_1, U_loop w_2⟩ = (1/2)⟨e_1-e_2, a^5 e_4 - a^7 e_3⟩ = 0 (since e_1,e_2 orthogonal to e_3,e_4)
+⟨w_1, U_loop w_2⟩: w_2 = (e_3-e_4)/√2
+U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2 w_1 = (e_1-e_2)/√2 ⟨w_1, U_loop w_2⟩ = (1/2)⟨e_1-e_2, a^5 e_4 - a^7 e_3⟩ = 0 (since e_1,e_2 orthogonal to e_3,e_4)
 
-⟨w_1, U_loop w_3⟩:
-w_3 = (e_1+e_2-e_3-e_4)/2
-U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2
-⟨w_1, ·⟩ = (1/(2√2))⟨e_1-e_2, a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(a^9 - a³) = (1/(2√2))(a - a³)
+⟨w_1, U_loop w_3⟩: w_3 = (e_1+e_2-e_3-e_4)/2
+U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 ⟨w_1, ·⟩ = (1/(2√2))⟨e_1-e_2, a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(a^9 - a³) = (1/(2√2))(a - a³)
 
 a - a³ = (1-i)/√2 - (-1-i)/√2 = (1-i+1+i)/√2 = 2/√2 = √2.
 So = √2/(2√2) = 1/2.
 
-⟨w_2, U_loop w_1⟩:
-w_2 = (e_3-e_4)/√2
-U_loop w_1 = (a^9 e_1 - a³ e_2)/√2
-⟨w_2, ·⟩ = 0.
+⟨w_2, U_loop w_1⟩: w_2 = (e_3-e_4)/√2
+U_loop w_1 = (a^9 e_1 - a³ e_2)/√2 ⟨w_2, ·⟩ = 0.
 
 ⟨w_2, U_loop w_2⟩:
-U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2
-⟨w_2, ·⟩ = (1/2)⟨e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/2)(-a^7 + a^5) = (1/2)(a^5 - a^7)
+U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2 ⟨w_2, ·⟩ = (1/2)⟨e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/2)(-a^7 + a^5) = (1/2)(a^5 - a^7)
 
 a^5 = -a, a^7 = -a³. So a^5 - a^7 = -a + a³ = a³ - a = -√2.
 = -√2/2.
 
 ⟨w_2, U_loop w_3⟩:
-U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2
-⟨w_2, ·⟩ = (1/(2√2))⟨e_3-e_4, ·⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
+U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 ⟨w_2, ·⟩ = (1/(2√2))⟨e_3-e_4, ·⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
 
-⟨w_3, U_loop w_1⟩:
-⟨w_3, U_loop w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a^9 e_1 - a³ e_2⟩ = (1/(2√2))(a^9 - (-a³)) = (1/(2√2))(a^9 + a³) = (a+a³)/(2√2) = -i√2/(2√2) = -i/2.
+⟨w_3, U_loop w_1⟩: ⟨w_3, U_loop w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a^9 e_1 - a³ e_2⟩ = (1/(2√2))(a^9 - (-a³)) = (1/(2√2))(a^9 + a³) = (a+a³)/(2√2) = -i√2/(2√2) = -i/2.
 
-⟨w_3, U_loop w_2⟩:
-= (1/(2√2))⟨e_1+e_2-e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
+⟨w_3, U_loop w_2⟩: = (1/(2√2))⟨e_1+e_2-e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
 
 ⟨w_3, U_loop w_3⟩: = 0 (computed above).
 
 So A = P_W U_loop P_W|_W in basis (w_1,w_2,w_3):
 
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2],
-[-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
 Let me verify: A[1,1] = -i/√2, A[1,2] = 0, A[1,3] = 1/2, A[2,1] = 0, A[2,2] = -√2/2, A[2,3] = -1/2, A[3,1] = -i/2, A[3,2] = -1/2, A[3,3] = 0.
 
@@ -1295,15 +1205,11 @@ U_ij^dressed = exp(i arg(P_W U_ij P_W))... no, this doesn&#x27;t work for matric
 
 OK let me just compute the polar decomposition numerically and see what happens.
 
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2],
-[-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
 Compute A†A:
 
-A† = [[i/√2, 0, i/2],
-[0, -√2/2, -1/2],
-[1/2, -1/2, 0]]
+A† = [[i/√2, 0, i/2], [0, -√2/2, -1/2], [1/2, -1/2, 0]]
 
 A†A[1,1] = i/√2·(-i/√2) + 0·0 + i/2·(-i/2) = 1/2 + 1/4 = 3/4
 A†A[1,2] = i/√2·0 + 0·(-√2/2) + i/2·(-1/2) = -i/4
@@ -1317,14 +1223,11 @@ A†A[3,1] = (1/2)(-i/√2) + (-1/2)·0 + 0·(-i/2) = -i/(2√2)
 A†A[3,2] = (1/2)·0 + (-1/2)(-√2/2) + 0·(-1/2) = √2/4
 A†A[3,3] = (1/2)² + (-1/2)² + 0² = 1/4 + 1/4 = 1/2
 
-So A†A = [[3/4, -i/4, i/(2√2)],
-[i/4, 3/4, √2/4],
-[-i/(2√2), √2/4, 1/2]]
+So A†A = [[3/4, -i/4, i/(2√2)], [i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
 
 Is this Hermitian? (A†A)† = A†A should hold.
 [A†A]†[1,2] = (A†A[2,1])* = (i/4)* = -i/4. ✓ matches A†A[1,2] = -i/4.
-[A†A]†[1,3] = (A†A[3,1])* = (-i/(2√2))* = i/(2√2). ✓
-[A†A]†[2,3] = (A†A[3,2])* = (√2/4)* = √2/4. ✓
+[A†A]†[1,3] = (A†A[3,1])* = (-i/(2√2))* = i/(2√2). ✓ [A†A]†[2,3] = (A†A[3,2])* = (√2/4)* = √2/4. ✓
 Good, Hermitian.
 
 Now, eigenvalues of A†A. Trace = 3/4 + 3/4 + 1/2 = 2.
@@ -1332,16 +1235,9 @@ This is a real symmetric (Hermitian) matrix. Eigenvalues should be positive (sin
 
 det(A†A) = det(A)². Let me compute det(A).
 
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2],
-[-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
-det = -i/√2·[(-√2/2)(0) - (-1/2)(-1/2)] - 0·[...] + 1/2·[0·(-1/2) - (-√2/2)(-i/2)]
-= -i/√2·(-1/4) + 1/2·(√2/2·i/2)
-= i/(4√2) + 1/2·(i√2/4)
-= i/(4√2) + i√2/8
-= i/(4√2) + i/(4√2) (since √2/8 = 1/(4√2))
-= 2i/(4√2) = i/(2√2)
+det = -i/√2·[(-√2/2)(0) - (-1/2)(-1/2)] - 0·[...] + 1/2·[0·(-1/2) - (-√2/2)(-i/2)] = -i/√2·(-1/4) + 1/2·(√2/2·i/2) = i/(4√2) + 1/2·(i√2/4) = i/(4√2) + i√2/8 = i/(4√2) + i/(4√2) (since √2/8 = 1/(4√2)) = 2i/(4√2) = i/(2√2)
 
 |det(A)|² = 1/8. So det(A†A) = 1/8 &gt; 0. All eigenvalues positive. Good.
 
@@ -1349,11 +1245,7 @@ Now eigenvalues of A†A. Let me denote them λ₁, λ₂, λ₃, with λ₁λ�
 
 Characteristic polynomial: λ³ - 2λ² + c₂λ - 1/8 = 0.
 
-c₂ = sum of 2×2 principal minors:
-c₂ = (3/4·3/4 - |-i/4|²) + (3/4·1/2 - |i/(2√2)|²) + (3/4·1/2 - |√2/4|²)
-= (9/16 - 1/16) + (3/8 - 1/8) + (3/8 - 2/16)
-= 8/16 + 2/8 + (3/8 - 1/8)
-= 1/2 + 1/4 + 1/4 = 1.
+c₂ = sum of 2×2 principal minors: c₂ = (3/4·3/4 - |-i/4|²) + (3/4·1/2 - |i/(2√2)|²) + (3/4·1/2 - |√2/4|²) = (9/16 - 1/16) + (3/8 - 1/8) + (3/8 - 2/16) = 8/16 + 2/8 + (3/8 - 1/8) = 1/2 + 1/4 + 1/4 = 1.
 
 So char poly: λ³ - 2λ² + λ - 1/8 = 0.
 
@@ -1433,9 +1325,7 @@ Actually, let me try to also compute the polar decomposition V and see if it has
 
 Hmm, computing (A†A)^{-1/2} by hand is painful. Let me see if I can do it.
 
-A†A = [[3/4, -i/4, i/(2√2)],
-[i/4, 3/4, √2/4],
-[-i/(2√2), √2/4, 1/2]]
+A†A = [[3/4, -i/4, i/(2√2)], [i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
 
 Eigenvalues: 1/2, (3+√5)/4, (3-√5)/4.
 

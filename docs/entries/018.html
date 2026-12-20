@@ -151,7 +151,7 @@ A\in\mathfrak{iso}(2,1).
 </ul>
 <p>Seuraava askel on siis <strong>ISO(2,1)-gauge-teoria tetraedrillä</strong>: siinä on ei-abelilainen holonomia, joka redusoituu Regge-deficit-angleen, ja 2+1D:ssä on valmis Chern–Simons-toiminta. Se on ensimmäinen malli tässä ketjussa, jossa <strong>sekä kinematiikka että dynamiikka</strong> ovat olemassa ja Regge-raja on ymmärrettävissä.</p>
 <p>Jos haluat, seuraavaksi voi laskea ISO(2,1)-holonomian yhdelle taholle ja näyttää, että sen rotaatio-osa on \(\delta_v\) ja että Chern–Simons-toiminta redusoituu Regge-toimintoon.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (59.8 kt)</summary><div class="thinking-body">The user wants me to proceed with the U(1) lattice gauge theory on a tetrahedron calculation. Let me work through this carefully.
+<details class="thinking"><summary>Deepseek-ajattelu (59.9 kt)</summary><div class="thinking-body">The user wants me to proceed with the U(1) lattice gauge theory on a tetrahedron calculation. Let me work through this carefully.
 
 Setup:
 
@@ -319,13 +319,8 @@ Face 134: θ_{13} + θ_{34} - θ_{14}
 
 Face 234: θ_{23} + θ_{34} - θ_{24}
 
-Sum of face 123 + face 124 - face 134 + face 234:
-(θ_{12} + θ_{23} - θ_{13}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{23} + θ_{34} - θ_{24})
-= 2θ_{12} + 2θ_{23} - 2θ_{13} + 2θ_{14} - 2θ_{14} + 2θ_{34} - 2θ_{34} + 2θ_{24} - 2θ_{24}
-Wait, let me redo:
-= θ_{12} + θ_{23} - θ_{13} + θ_{12} + θ_{24} - θ_{14} - θ_{13} - θ_{34} + θ_{14} + θ_{23} + θ_{34} - θ_{24}
-= 2θ_{12} + 2θ_{23} - 2θ_{13} - θ_{34} + θ_{34} - θ_{24} + θ_{24} - θ_{14} + θ_{14}
-= 2θ_{12} + 2θ_{23} - 2θ_{13}
+Sum of face 123 + face 124 - face 134 + face 234: (θ_{12} + θ_{23} - θ_{13}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{23} + θ_{34} - θ_{24}) = 2θ_{12} + 2θ_{23} - 2θ_{13} + 2θ_{14} - 2θ_{14} + 2θ_{34} - 2θ_{34} + 2θ_{24} - 2θ_{24}
+Wait, let me redo: = θ_{12} + θ_{23} - θ_{13} + θ_{12} + θ_{24} - θ_{14} - θ_{13} - θ_{34} + θ_{14} + θ_{23} + θ_{34} - θ_{24} = 2θ_{12} + 2θ_{23} - 2θ_{13} - θ_{34} + θ_{34} - θ_{24} + θ_{24} - θ_{14} + θ_{14} = 2θ_{12} + 2θ_{23} - 2θ_{13}
 
 Hmm, that&#x27;s not zero. Let me try with orientations differently.
 
@@ -345,10 +340,7 @@ F_{134} = θ_{13} + θ_{34} + θ_{41} = θ_{13} + θ_{34} - θ_{14}
 
 F_{234} = θ_{23} + θ_{34} + θ_{42} = θ_{23} + θ_{34} - θ_{24}
 
-Sum: F_{123} + F_{124} + F_{134} + F_{234}... hmm let me just compute:
-= θ_{12}+θ_{23}-θ_{13} + θ_{12}+θ_{24}-θ_{14} + θ_{13}+θ_{34}-θ_{14} + θ_{23}+θ_{34}-θ_{24}
-= 2θ_{12} + 2θ_{23} - θ_{13}+θ_{13} + θ_{24}-θ_{24} - 2θ_{14} + 2θ_{34}
-= 2θ_{12} + 2θ_{23} - 2θ_{14} + 2θ_{34}
+Sum: F_{123} + F_{124} + F_{134} + F_{234}... hmm let me just compute: = θ_{12}+θ_{23}-θ_{13} + θ_{12}+θ_{24}-θ_{14} + θ_{13}+θ_{34}-θ_{14} + θ_{23}+θ_{34}-θ_{24} = 2θ_{12} + 2θ_{23} - θ_{13}+θ_{13} + θ_{24}-θ_{24} - 2θ_{14} + 2θ_{34} = 2θ_{12} + 2θ_{23} - 2θ_{14} + 2θ_{34}
 
 Not zero. That&#x27;s weird.
 
@@ -360,8 +352,7 @@ Face 123: viewed from outside (below), should be oriented 1→2→3 (if 1,2,3 ar
 
 Face 124: outward normal points toward... this is getting complex.
 
-Alternative: use the boundary of tetrahedron as a 2-chain. The boundary of the 3-simplex [1234] is:
-∂[1234] = [234] - [134] + [124] - [123] (using standard simplicial boundary with orientation)
+Alternative: use the boundary of tetrahedron as a 2-chain. The boundary of the 3-simplex [1234] is: ∂[1234] = [234] - [134] + [124] - [123] (using standard simplicial boundary with orientation)
 
 So if we orient consistently via boundary, then:
 F_{234} - F_{134} + F_{124} - F_{123} = 0
@@ -373,15 +364,11 @@ F_{134} with orientation 1→3→4→1: θ_{13} + θ_{34} + θ_{41} = θ_{13} + 
 F_{124} with orientation 1→2→4→1: θ_{12} + θ_{24} + θ_{41} = θ_{12} + θ_{24} - θ_{14}
 F_{123} with orientation 1→2→3→1: θ_{12} + θ_{23} + θ_{31} = θ_{12} + θ_{23} - θ_{13}
 
-F_{234} - F_{134} + F_{124} - F_{123}:
-= (θ_{23} + θ_{34} - θ_{24}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{12} + θ_{23} - θ_{13})
-= θ_{23} + θ_{34} - θ_{24} - θ_{13} - θ_{34} + θ_{14} + θ_{12} + θ_{24} - θ_{14} - θ_{12} - θ_{23} + θ_{13}
-= 0 ✓
+F_{234} - F_{134} + F_{124} - F_{123}: = (θ_{23} + θ_{34} - θ_{24}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{12} + θ_{23} - θ_{13}) = θ_{23} + θ_{34} - θ_{24} - θ_{13} - θ_{34} + θ_{14} + θ_{12} + θ_{24} - θ_{14} - θ_{12} - θ_{23} + θ_{13} = 0 ✓
 
 Good. So with consistent orientation (all faces oriented as boundary), the sum of face loops = 0. Thus only 3 independent face loops.
 
-Now, the &quot;vertex deficit angle&quot; is a different thing. For a 2D triangulated manifold, the deficit angle at vertex v is:
-δ_v = 2π - sum of angles of faces meeting at v
+Now, the &quot;vertex deficit angle&quot; is a different thing. For a 2D triangulated manifold, the deficit angle at vertex v is: δ_v = 2π - sum of angles of faces meeting at v
 
 In terms of the U(1) gauge theory, if we think of &quot;angle&quot; as &quot;connection&quot;, then the sum of angles of faces meeting at v = 2π - (dual plaquette phase around v).
 
@@ -465,7 +452,9 @@ Wilson loops: 4 face loops F_1, F_2, F_3, F_4 with F_1 + F_2 + F_3 + F_4 = 0 (wi
 
 Now: &quot;vertex deficit angle&quot;. In Regge calculus on tetrahedron surface:
 
-Vertices: 4, each with deficit angle δ_v = 4π (Gauss-Bonnet)
+Vertices: 4, each with deficit angle δ_v
+
+Sum of deficit angles: sum_v δ_v = 4π (Gauss-Bonnet)
 
 For regular tetrahedron (all face angles 60°): each vertex has 3 faces × 60° = 180°, δ_v = 2π - π = π. Sum = 4π ✓
 
@@ -489,8 +478,7 @@ Wilson loop around face f: W_f = exp(i φ_f), where φ_f = sum of edge phases ar
 
 Then gauge invariance of W_f is automatic (since gauge transformations on edges don&#x27;t change closed loop phases).
 
-At vertex v, the deficit angle might correspond to sum of phases of faces meeting at v:
-δ_v^{U(1)} = sum_{f ∋ v} φ_f (with signs)
+At vertex v, the deficit angle might correspond to sum of phases of faces meeting at v: δ_v^{U(1)} = sum_{f ∋ v} φ_f (with signs)
 
 But this is a combination of face Wilson loops, so it&#x27;s gauge-invariant.
 
@@ -510,14 +498,11 @@ If we define δ_1 = φ_{123} + φ_{124} + φ_{134} (sum of face Wilson loops mee
 
 Using proper orientation for faces: I need to be careful.
 
-Actually the correct formula: at vertex v, the &quot;angular deficit&quot; is:
-δ_v = 2π - sum of &quot;face angles&quot; at v
+Actually the correct formula: at vertex v, the &quot;angular deficit&quot; is: δ_v = 2π - sum of &quot;face angles&quot; at v
 
-In U(1) gauge theory on the dual lattice, this becomes:
-δ_v^{U(1)} = sum of phases around dual plaquette at v
+In U(1) gauge theory on the dual lattice, this becomes: δ_v^{U(1)} = sum of phases around dual plaquette at v
 
-Which in primal language is:
-δ_v^{U(1)} = sum of primal edge phases around v (weighted appropriately)
+Which in primal language is: δ_v^{U(1)} = sum of primal edge phases around v (weighted appropriately)
 
 But primal edge phases around v = sum of outgoing θ&#x27;s = Gauss law = 0 (for pure gauge theory)!
 
@@ -774,8 +759,7 @@ Let me think about whether we can add dynamics. We could add a &quot;Yang-Mills&
 
 Then the dynamics: H = (g^2/2) sum_e E_e^2 + (1/g^2) sum_f (1 - cos(F_f))
 
-Wait, the Kogut-Susskind Hamiltonian is:
-H = (g^2/2) sum_e E_e^2 - (1/g^2) sum_f cos(F_f) (in strong coupling limit)
+Wait, the Kogut-Susskind Hamiltonian is: H = (g^2/2) sum_e E_e^2 - (1/g^2) sum_f cos(F_f) (in strong coupling limit)
 
 Or similar. This is a dynamics for the U(1) gauge theory. It doesn&#x27;t come from GR but is an internal dynamics.
 
@@ -930,8 +914,7 @@ So: deficit angle at vertex v ↔ Wilson loop around dual face v ↔ (in primal)
 
 Hmm, let me try to write the &quot;vertex deficit angle&quot; in U(1) language more carefully.
 
-In Regge calculus, deficit angle at vertex v:
-δ_v = 2π - sum_{f ∋ v} θ_f^{Regge}
+In Regge calculus, deficit angle at vertex v: δ_v = 2π - sum_{f ∋ v} θ_f^{Regge}
 
 where θ_f^{Regge} is the angle of face f at vertex v. Sum over the 3 faces meeting at v.
 
@@ -1080,8 +1063,7 @@ But this is a KINEMATIC parallel, not a DERIVATION of GR from U(1).
 
 Now what would be a good next step?
 
-Options:
-(a) Add matter to tetrahedron model: charge q_v at each vertex, Gauss law = q_v, &quot;vertex deficit angle&quot; = q_v. Compute the spectrum of &quot;deficit angles&quot; and compare to Regge.
+Options: (a) Add matter to tetrahedron model: charge q_v at each vertex, Gauss law = q_v, &quot;vertex deficit angle&quot; = q_v. Compute the spectrum of &quot;deficit angles&quot; and compare to Regge.
 
 (b) Add dynamics: Kogut-Susskind Hamiltonian, study quantum states with &quot;curvature&quot;.
 
@@ -1324,8 +1306,7 @@ Missing: metric, dynamics.
 
 Now: could we ADD dynamics (Kogut-Susskind Hamiltonian) and see if the state with q_v = -1 is preferred?
 
-Kogut-Susskind Hamiltonian for Z_2:
-H = -J sum_f (product of σ_z around face f) - h sum_e σ_x(e)
+Kogut-Susskind Hamiltonian for Z_2: H = -J sum_f (product of σ_z around face f) - h sum_e σ_x(e)
 
 Ground state: superposition of configurations, not just Wilson loop eigenstates.
 
@@ -1425,8 +1406,7 @@ Hmm, but the user asked to proceed with the U(1) tetrahedron. Let me first do th
 
 OK let me structure my response:
 
-1. Setup: Z_2 gauge theory on tetrahedron
-6 edges with Z_2 (σ_z = ±1)
+1. Setup: Z_2 gauge theory on tetrahedron 6 edges with Z_2 (σ_z = ±1)
 
 4 faces, each with Wilson loop W_f
 
@@ -1439,15 +1419,16 @@ Before constraint: 2^6 = 64
 
 Physical: 2^3 = 8
 
-3. Wilson loop algebra
-4 W_f with product = 1 (boundary)
+3. Wilson loop algebra 4 W_f with product = 1 (boundary)
 
 3 independent
 
 Eigenvalues ±1
 
 4. &quot;Vertex deficit angle&quot;
-Dual Wilson loop at v = product of σ_z at v = G_v = q_v = 1 (trivial)
+Dual Wilson loop at v = product of σ_z at v = G_v = q_v
+
+Pure gauge: q_v = 1 (trivial)
 
 Charge q_v = -1: &quot;δ_v = π&quot; (analog to regular tetrahedron)
 

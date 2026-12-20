@@ -136,24 +136,16 @@ If down at k not i,j: pair state |↑↑&gt;, no change (E=3/2).
 
 Thus U_ij on one-down basis: for basis |i&gt;, |j&gt; (down at i or j), it acts as 2x2 matrix in {|i&gt;,|j&gt;} with eigenstates triplet m=0 (|↑↓&gt;+|↓↑&gt;)/√2 and singlet (|↑↓&gt;-|↓↑&gt;)/√2. Need phase for triplet m=0 e^{-i τ/2}; singlet e^{+i 3τ/2} (since E_s=-3/2, exp(-i(-3/2)τ)=e^{i3τ/2}). For basis |k&gt; outside pair, phase e^{-i 3τ/2} (triplet ++ E=3/2). Wait if down not in pair, pair is ↑↑ m=+1 E=3/2, so phase e^{-i3τ/2}. Good.
 
-So define phases:
-a = e^{-i τ/2} for triplet m=0
-b = e^{+i 3τ/2} for singlet
-c = e^{-i 3τ/2} for ↑↑ (outside).
+So define phases: a = e^{-i τ/2} for triplet m=0 b = e^{+i 3τ/2} for singlet c = e^{-i 3τ/2} for ↑↑ (outside).
 
 Then on {|i&gt;,|j&gt;}, matrix in basis (|i&gt; = down at i = |↓↑&gt;? Need map. Let&#x27;s define |i&gt; means qubit i down, j up: |↓↑&gt;. |j&gt; means |↑↓&gt;. Triplet |t0&gt;=(|i&gt;+|j&gt;)/√2? |↓↑&gt; + |↑↓&gt; yes. Singlet |s&gt;=(|i&gt;-|j&gt;)/√2? Usually (|↑↓&gt;-|↓↑&gt;)/√2; sign. Need choose. Let |t0&gt;=(|i&gt;+|j&gt;)/√2, |s&gt;=(|i&gt;-|j&gt;)/√2. Then matrix:
 U_ij = a |t0&gt;&lt;t0| + b |s&gt;&lt;s| + c sum_{k≠i,j}|k&gt;&lt;k|.
-In {|i&gt;,|j&gt;}:
-|t&gt;&lt;t| = 1/2 [[1,1],[1,1]]
-|s&gt;&lt;s| = 1/2 [[1,-1],[-1,1]]
+In {|i&gt;,|j&gt;}: |t&gt;&lt;t| = 1/2 [[1,1],[1,1]] |s&gt;&lt;s| = 1/2 [[1,-1],[-1,1]]
 So 2x2 = 1/2[[a+b, a-b],[a-b,a+b]]. Good.
 
 We need product U_23 U_34 U_42 around triangle 234, acting on one-down 4D, then project P: a=(1/2,1/2,-1/2,-1/2). But note loop around vertex 1 uses edges 23,34,42; all involve indices 2,3,4, not 1. However U_ij can move down among pair. Starting state has components at all. We can compute 4x4 product. Need choose order: holonomy around vertex 1 maybe U_{42} U_{34} U_{23}? Order affects due noncommute. Need compute one consistent; maybe product U_23 then U_34 then U_42: U_loop = U_{42} U_{34} U_{23} if acting right-to-left. Earlier I wrote U_23 U_34 U_42; ambiguous. We can compute matrix and perhaps also inverse order. Need present. We need compute P U_loop P |ψ&gt; and see. We can use symbolic phases. Need maybe choose τ arbitrary; maybe express in phases. Need compute.
 
-Let&#x27;s compute carefully. Set phases:
-a = exp(-i τ/2)
-b = exp(+i 3τ/2)
-c = exp(-i 3τ/2)
+Let&#x27;s compute carefully. Set phases: a = exp(-i τ/2) b = exp(+i 3τ/2) c = exp(-i 3τ/2)
 Let p = (a+b)/2, q = (a-b)/2. Then for pair (i,j):
 U_ij = p (|i&gt;&lt;i|+|j&gt;&lt;j|) + q(|i&gt;&lt;j|+|j&gt;&lt;i|) + c ∑_{k≠i,j}|k&gt;&lt;k|.
 Wait diagonal in pair p, off q. Yes.
@@ -167,25 +159,16 @@ pair 2,3: p on |2&gt;,|3|, q off 2-3.
 
 outside 1,4: c on |1&gt;,|4&gt;.
 So:
-U23:
-row/col 1: c
-2: p, q to3
-3: q, p
-4: c.
+U23: row/col 1: c 2: p, q to3 3: q, p 4: c.
 
-U34:
-pair 3,4: p diag, q off; outside 1,2: c.
+U34: pair 3,4: p diag, q off; outside 1,2: c.
 U42 (pair 4,2): pair 4,2 p diag q off; outside 1,3: c.
 
 Compute product M = U42 U34 U23. We can compute entries.
 
 Let&#x27;s do step by step. Use vector basis. Compute U34 U23 first N. Need columns = images of basis.
 
-U23 images:
-e1 -&gt; c e1
-e2 -&gt; p e2 + q e3
-e3 -&gt; q e2 + p e3
-e4 -&gt; c e4.
+U23 images: e1 -&gt; c e1 e2 -&gt; p e2 + q e3 e3 -&gt; q e2 + p e3 e4 -&gt; c e4.
 
 Apply U34:
 U34: e1-&gt;c e1; e2-&gt; c e2; e3-&gt; p e3 + q e4; e4-&gt; q e3 + p e4. (pair 3,4 p diag q off; outside 1,2 c)
@@ -199,52 +182,32 @@ U42: e1-&gt;c e1; e3-&gt;c e3; e2-&gt; p e2 + q e4; e4-&gt; q e2 + p e4.
 
 M e1 = U42(c^2 e1)= c^3 e1.
 
-M e2 = U42(p c e2 + p q e3 + q^2 e4)
-= p c (p e2 + q e4) + p q (c e3) + q^2 (q e2 + p e4)
-Coefficients:
-e2: p^2 c + q^3
-e4: p c q + q^2 p = p q c + p q^2 = p q (c+q)
-e3: p q c.
+M e2 = U42(p c e2 + p q e3 + q^2 e4) = p c (p e2 + q e4) + p q (c e3) + q^2 (q e2 + p e4)
+Coefficients: e2: p^2 c + q^3 e4: p c q + q^2 p = p q c + p q^2 = p q (c+q) e3: p q c.
 So M e2 = (p^2 c + q^3) e2 + p q c e3 + p q(c+q) e4. Wait q^2* p e4 = p q^2; p c*q e4 = p q c. yes.
 
-M e3 = U42(q c e2 + p^2 e3 + p q e4)
-= q c (p e2 + q e4) + p^2(c e3) + p q(q e2 + p e4)
-Coefficients:
-e2: q c p + p q^2 = p q(c+q)
-e3: p^2 c
-e4: q^2 c + p^2 q = q(q c + p^2)
+M e3 = U42(q c e2 + p^2 e3 + p q e4) = q c (p e2 + q e4) + p^2(c e3) + p q(q e2 + p e4)
+Coefficients: e2: q c p + p q^2 = p q(c+q) e3: p^2 c e4: q^2 c + p^2 q = q(q c + p^2)
 So M e3 = p q(c+q) e2 + p^2 c e3 + q(q c + p^2) e4.
 
-M e4 = U42(c q e3 + c p e4)
-= c q (c e3) + c p(q e2 + p e4)
-= c p q e2 + c^2 q e3 + c p^2 e4.
+M e4 = U42(c q e3 + c p e4) = c q (c e3) + c p(q e2 + p e4) = c p q e2 + c^2 q e3 + c p^2 e4.
 So M e4 = c p q e2 + c^2 q e3 + c p^2 e4.
 
-Check columns. Matrix M rows e1..e4:
-row1: [c^3, 0,0,0]
-row2: [0, p^2 c + q^3, p q(c+q), c p q]
-row3: [0, p q c, p^2 c, c^2 q]
-row4: [0, p q(c+q), q(q c + p^2), c p^2]
+Check columns. Matrix M rows e1..e4: row1: [c^3, 0,0,0] row2: [0, p^2 c + q^3, p q(c+q), c p q] row3: [0, p q c, p^2 c, c^2 q] row4: [0, p q(c+q), q(q c + p^2), c p^2]
 Need ensure column entries. Yes.
 
-We need act on |ψ&gt; with coefficients a_vec = (1/2,1/2,-1/2,-1/2). But note constraint sum zero. Need compute M ψ. Since e1 component decoupled with c^3. Mψ:
-component 1 = c^3 * (1/2) = c^3/2.
+We need act on |ψ&gt; with coefficients a_vec = (1/2,1/2,-1/2,-1/2). But note constraint sum zero. Need compute M ψ. Since e1 component decoupled with c^3. Mψ: component 1 = c^3 * (1/2) = c^3/2.
 
 Components 2-4: Need multiply submatrix by vector (1/2, -1/2, -1/2)? Wait vector components indices 2=+1/2, 3=-1/2, 4=-1/2. Yes.
 
 Let v2=1/2, v3=-1/2, v4=-1/2.
 
-Component 2 = (p^2 c + q^3)(1/2) + p q(c+q)(-1/2) + c p q*(-1/2)
-= 1/2 [ p^2 c + q^3 - p q(c+q) - c p q ].
+Component 2 = (p^2 c + q^3)(1/2) + p q(c+q)(-1/2) + c p q*(-1/2) = 1/2 [ p^2 c + q^3 - p q(c+q) - c p q ].
 Simplify: -p q(c+q) - c p q = -p q(2c+q). So comp2 = 1/2[ p^2 c + q^3 - 2 p q c - p q^2].
 
-Component 3 = p q c(1/2) + p^2 c(-1/2) + c^2 q*(-1/2)
-= 1/2[ p q c - p^2 c - c^2 q].
+Component 3 = p q c(1/2) + p^2 c(-1/2) + c^2 q*(-1/2) = 1/2[ p q c - p^2 c - c^2 q].
 
-Component 4 = p q(c+q)(1/2) + q(qc+p^2)(-1/2) + c p^2*(-1/2)
-= 1/2[ p q(c+q) - q(qc+p^2) - c p^2]
-= 1/2[ p q c + p q^2 - q^2 c - q p^2 - c p^2]
-=1/2[ p q(c+q) - q^2 c - p^2(q+c)].
+Component 4 = p q(c+q)(1/2) + q(qc+p^2)(-1/2) + c p^2*(-1/2) = 1/2[ p q(c+q) - q(qc+p^2) - c p^2] = 1/2[ p q c + p q^2 - q^2 c - q p^2 - c p^2] =1/2[ p q(c+q) - q^2 c - p^2(q+c)].
 
 Need project onto constraint P: sum components =0? P maps vector to its sum-zero part: P v = v - (1/4)(sum v) 1. Since constraint is orthogonal to all-ones? Basis |k&gt; with equal coefficients sum=0, yes projector onto sum-zero in 4D. But also S=1,m=1 subspace is exactly sum coefficients=0? Check dimension 3; yes. So P v = v - mean.
 
@@ -256,16 +219,13 @@ C3 = 1/2[ p q c - p^2 c - c^2 q].
 C4 = 1/2[ p q c + p q^2 - q^2 c - q p^2 - c p^2].
 
 Sum*2 = c^3 + [p^2 c + q^3 -2pqc - p q^2] + [p q c - p^2 c - c^2 q] + [p q c + p q^2 - q^2 c - q p^2 - c p^2].
-Group:
-p^2 c - p^2 c cancel? C2 + C3 has p^2 c - p^2 c =0. Then C4 has -c p^2 and -q p^2. Wait C2 p^2 c, C3 -p^2 c cancel, C4 -c p^2 = -p^2 c, and - q p^2. So net -p^2 c - q p^2? Let&#x27;s regroup carefully.
+Group: p^2 c - p^2 c cancel? C2 + C3 has p^2 c - p^2 c =0. Then C4 has -c p^2 and -q p^2. Wait C2 p^2 c, C3 -p^2 c cancel, C4 -c p^2 = -p^2 c, and - q p^2. So net -p^2 c - q p^2? Let&#x27;s regroup carefully.
 
-List terms:
-c^3
+List terms: c^3
 
 p^2 c
 
-q^3
--2 p q c
+q^3 -2 p q c
 
 p q^2
 
@@ -291,9 +251,7 @@ p q c: -2 +1+1 =0.
 p q^2: -p q^2 + p q^2=0.
 -c^2 q - q^2 c = -c q(c+q).
 -q p^2.
-So 2S = c^3 + q^3 - p^2 c - q p^2 - c q(c+q)
-= c^3 + q^3 - p^2(c+q) - c q(c+q)
-= c^3 + q^3 - (c+q)(p^2 + c q).
+So 2S = c^3 + q^3 - p^2 c - q p^2 - c q(c+q) = c^3 + q^3 - p^2(c+q) - c q(c+q) = c^3 + q^3 - (c+q)(p^2 + c q).
 But p=(a+b)/2, q=(a-b)/2. Note p+q=a, p-q=b? Actually p+q=a, p-q=b. Also p^2 - q^2=ab. But p^2 + c q? Hmm.
 
 Maybe there is identity because a,b,c phases with relation? a=e^{-iτ/2}, b=e^{i3τ/2}=a? b = e^{i3τ/2}, c=e^{-i3τ/2}=1/b. Also a = e^{-iτ/2}. Relation b =? b = e^{i3τ/2} = (e^{-iτ/2})^{-3}? a^{-3}=e^{i3τ/2}=b. Yes b=a^{-3}. c=e^{-i3τ/2}=a^3. So b=a^{-3}, c=a^3. Also a b = e^{iτ}? Hmm.
@@ -302,8 +260,7 @@ p=(a+b)/2=(a+a^{-3})/2. q=(a-b)/2=(a-a^{-3})/2.
 
 Could simplify S. But maybe not zero. Need P v. If S not zero, projection removes mean; result maybe not proportional to ψ. Need compute.
 
-Maybe we can compute numerically for a convenient τ, e.g., τ=π/2 or τ=π? But need show. Could choose τ such that phases simple. Need avoid degeneracies. Let&#x27;s pick τ=π/2? Then a=e^{-iπ/4}, b=e^{i3π/4}= -? e^{i3π/4}; c=e^{-i3π/4}. Not super simple. τ=π: a=e^{-iπ/2}=-i, b=e^{i3π/2}=-i? e^{i3π/2}=-i. c=e^{-i3π/2}=i. Then a=b=-i, so q=(a-b)/2=0, p=-i. That simplifies U_ij = p on pair diagonal, no mixing; c=i outside. Then holonomy? Let&#x27;s see q=0. Then M:
-e1 c^3 = i^3? c=i, c^3=-i.
+Maybe we can compute numerically for a convenient τ, e.g., τ=π/2 or τ=π? But need show. Could choose τ such that phases simple. Need avoid degeneracies. Let&#x27;s pick τ=π/2? Then a=e^{-iπ/4}, b=e^{i3π/4}= -? e^{i3π/4}; c=e^{-i3π/4}. Not super simple. τ=π: a=e^{-iπ/2}=-i, b=e^{i3π/2}=-i? e^{i3π/2}=-i. c=e^{-i3π/2}=i. Then a=b=-i, so q=(a-b)/2=0, p=-i. That simplifies U_ij = p on pair diagonal, no mixing; c=i outside. Then holonomy? Let&#x27;s see q=0. Then M: e1 c^3 = i^3? c=i, c^3=-i.
 e2: p^2 c +0 = (-i)^2 * i = (-1)i=-i.
 e3: p^2 c = -i.
 e4: c p^2 = i(-1)=-i.
@@ -322,11 +279,7 @@ Use p,q. Could expand in a,b and c=1/b. Let&#x27;s do.
 
 p=(a+b)/2, q=(a-b)/2.
 
-Need terms:
-p^2 = (a^2+2ab+b^2)/4
-q^2=(a^2-2ab+b^2)/4
-q^3=(a^3 -3a^2b+3ab^2 - b^3)/8
-p q = (a^2 - b^2)/4.
+Need terms: p^2 = (a^2+2ab+b^2)/4 q^2=(a^2-2ab+b^2)/4 q^3=(a^3 -3a^2b+3ab^2 - b^3)/8 p q = (a^2 - b^2)/4.
 p q^2 = p q*q? Use p q = (a^2-b^2)/4; q=(a-b)/2 =&gt; p q^2 = (a^2-b^2)(a-b)/8 = (a-b)^2(a+b)/8? (a^2-b^2)=(a-b)(a+b), times (a-b)= (a-b)^2(a+b)/8.
 2 p q c = 2 * (a^2-b^2)/4 * c = (a^2-b^2)c/2.
 p^2 c = c (a^2+2ab+b^2)/4.
@@ -342,33 +295,27 @@ Maybe we can derive general projected matrix and state. Need answer in Finnish, 
 
 Let&#x27;s compute more systematically perhaps using symbolic with phases. Need maybe compute P U_loop P as 3x3 matrix in constraint basis. Could derive matrix entries using our M. But maybe enough to show action on ψ. Need compute P M ψ. Let&#x27;s compute v components and S, then P v. Need maybe compare to ψ. Could present formula. But we can simplify and maybe find whether P M ψ proportional for our disphenoid. Let&#x27;s test with a numeric τ to see. Choose τ=π/3 as above: a=e^{-iπ/6}=cos30 - i sin30 = √3/2 - i/2. b=i, c=-i. p=(a+b)/2 = (√3/2 + i/2? wait a + i = √3/2 + i(1 -? a imaginary -1/2 + i = √3/2 + i/2) /2 = √3/4 + i/4. q=(a-b)/2=(√3/2 - i/2 - i)/2=√3/4 - 3i/4. c=-i. This is messy.
 
-Maybe choose τ=π/2: a=e^{-iπ/4}=(1-i)/√2; b=e^{i3π/4}=(-1+i)/√2; c=e^{-i3π/4}=(-1-i)/√2. Notice b=-a? a=(1-i)/√2, b=(-1+i)/√2 = -a. Yes! Because e^{i3π/4} = - e^{-iπ/4}? e^{i3π/4} / e^{-iπ/4}=e^{iπ}=-1. So b=-a. Then p=(a+b)/2=0, q=(a-b)/2=a. c=e^{-i3π/4}. Nice. p=0 simplifies. Let&#x27;s use τ=π/2. Then p=0, q=a. c? a=e^{-iπ/4}; c=e^{-i3π/4}=? a^3=e^{-i3π/4}=c. Also q=a. Then matrices: U_ij has zero diag on pair, off q; outside c. Product formula with p=0:
-M columns:
-e1 c^3.
+Maybe choose τ=π/2: a=e^{-iπ/4}=(1-i)/√2; b=e^{i3π/4}=(-1+i)/√2; c=e^{-i3π/4}=(-1-i)/√2. Notice b=-a? a=(1-i)/√2, b=(-1+i)/√2 = -a. Yes! Because e^{i3π/4} = - e^{-iπ/4}? e^{i3π/4} / e^{-iπ/4}=e^{iπ}=-1. So b=-a. Then p=(a+b)/2=0, q=(a-b)/2=a. c=e^{-i3π/4}. Nice. p=0 simplifies. Let&#x27;s use τ=π/2. Then p=0, q=a. c? a=e^{-iπ/4}; c=e^{-i3π/4}=? a^3=e^{-i3π/4}=c. Also q=a. Then matrices: U_ij has zero diag on pair, off q; outside c. Product formula with p=0: M columns: e1 c^3.
 e2: q^3 e2? Formula M e2: (0+ q^3)e2 +0 e3 +0 e4 = q^3 e2.
 e3: 0 e2 +0 e3 + q(q c +0) e4 = q^2 c e4.
 e4: 0 e2 + c^2 q e3 +0 e4 = c^2 q e3.
-Wait check M e3 = q(qc+p^2)e4 = q^2 c e4. M e4 = c^2 q e3. So M maps e3↔e4 with coefficients q^2 c and c^2 q. But q=a, c=a^3. q^2 c = a^2 a^3=a^5; c^2 q=a^6 a=a^7. Not same. Hmm. M e2=q^3=a^3=c? e1 c^3=a^9? Need compute. Then Mψ:
-v1=c^3/2.
+Wait check M e3 = q(qc+p^2)e4 = q^2 c e4. M e4 = c^2 q e3. So M maps e3↔e4 with coefficients q^2 c and c^2 q. But q=a, c=a^3. q^2 c = a^2 a^3=a^5; c^2 q=a^6 a=a^7. Not same. Hmm. M e2=q^3=a^3=c? e1 c^3=a^9? Need compute. Then Mψ: v1=c^3/2.
 v2=q^3/2 = a^3/2 = c/2.
 v3 from e4 coefficient? M e4 has c^2 q e3, and ψ has -1/2 e4, so v3 = - (c^2 q)/2.
 v4 from e3 coefficient q^2 c, times -1/2 =&gt; - (q^2 c)/2.
-So v=(c^3, a^3, -c^2 q, -q^2 c)/2. With q=a,c=a^3:
-v=(a^9, a^3, -a^6a? c^2 q=a^6a=a^7, -a^7; -a^2a^3? q^2 c=a^2a^3=a^5) /2. So v=(a^9,a^3,-a^7,-a^5)/2.
+So v=(c^3, a^3, -c^2 q, -q^2 c)/2. With q=a,c=a^3: v=(a^9, a^3, -a^6a? c^2 q=a^6a=a^7, -a^7; -a^2a^3? q^2 c=a^2a^3=a^5) /2. So v=(a^9,a^3,-a^7,-a^5)/2.
 Project P: subtract mean S/4. Need see not proportional. Sum = (a^9+a^3-a^7-a^5)/2. Factor? a^3(1+a^6 - a^4 - a^2)? Maybe. Not zero likely. Need compare v1 vs v2: a^9 vs a^3. a^6=e^{-i3π/2}=i? a=e^{-iπ/4}, a^6=e^{-i3π/2}=i. Not equal. So not proportional. Good.
 
 But maybe τ=π/2 not generic but okay. Need maybe present this as example. But the answer should &quot;etäänn ehdotuksen mukaan&quot; = proceed with holonomy around vertex for disphenoid. Need compute and state result. We can present general matrix and then a concrete τ. Need not solve all. Need mention order. Need clarify loop around vertex 1 is triangle 234. Need compute projected holonomy; it doesn&#x27;t preserve constraint; projection yields nontrivial rotation. Need maybe calculate for τ=π/2. Need ensure signs/order.
 
 Let&#x27;s verify product order and loop. We used U_loop=U_42 U_34 U_23. If reverse, different. We can state valitsin järjestyksen 23→34→42. Need maybe compute inverse order? Not necessary but mention order matters and is open question. But maybe for holonomy around vertex, orientation matters. Need note.
 
-Need compute P v explicitly for τ=π/2 maybe. Let&#x27;s get numeric components maybe. a=e^{-iπ/4}=(1-i)/√2. Powers:
-a^2=e^{-iπ/2}=-i.
+Need compute P v explicitly for τ=π/2 maybe. Let&#x27;s get numeric components maybe. a=e^{-iπ/4}=(1-i)/√2. Powers: a^2=e^{-iπ/2}=-i.
 a^3=e^{-i3π/4}=(-1-i)/√2.
 a^5=e^{-i5π/4}=(-1+i)/√2? e^{-i5π/4}=cos(-225)= -√2/2 + i√2/2 = (-1+i)/√2.
 a^7=e^{-i7π/4}=e^{iπ/4}=(1+i)/√2.
 a^9=e^{-i9π/4}=e^{-iπ/4}=a=(1-i)/√2.
-So v components:
-v1=a^9/2=a/2=(1-i)/(2√2).
+So v components: v1=a^9/2=a/2=(1-i)/(2√2).
 v2=a^3/2=(-1-i)/(2√2).
 v3=-a^7/2=-(1+i)/(2√2).
 v4=-a^5/2=-(-1+i)/(2√2)=(1-i)/(2√2). Wait -a^5 = -(-1+i)/√2 = (1-i)/√2. So v4=(1-i)/(2√2). Thus v1=v4=a/2, v2=(-1-i)/(2√2), v3=-(1+i)/(2√2). Note v3 =? -(1+i)=(-1-i) = same as v2 numerator? v2=(-1-i)/(2√2), v3=-(1+i)/(2√2)=(-1-i)/(2√2). So v2=v3! Nice. v=(A,B,B,A) with A=(1-i)/(2√2), B=(-1-i)/(2√2). Sum S=2A+2B =2(A+B). A+B = [(1-i)+(-1-i)]/(2√2)=(-2i)/(2√2)= -i/√2. So S= -2i/√2 = -i√2? Wait 2(A+B)=2*(-i/√2)= -i√2. But v components have denominator 2√2; let&#x27;s check A=(1-i)/(2√2), B=(-1-i)/(2√2). A+B=(-2i)/(2√2)= -i/√2. S=2A+2B= -2i/√2= -i√2. Yes.

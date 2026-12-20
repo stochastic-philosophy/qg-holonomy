@@ -152,7 +152,7 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on ei-geomet
 <p><strong>(B) \(\gamma\to i\) -raja.</strong> Tutki, mitä tapahtuu, kun \(\gamma\to i\). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j), ja saattaa olla, että \(\delta_t\):stä tulee eksakti — tai että Regge-rakenne katoaa. Tämä vastaisi suoraan Q7b5′:een (yhteys 2+1D:hen).</p>
 <p>Suosittelen <strong>(B)</strong>:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa selittää, miksi \(\delta_t\) on 3+1D:ssä vain semiclassical-käsite: ehkä eksakti raja on olemassa mutta vaatii \(\gamma\to i\):n. (A) on teknisempi eikä tuota uutta käsitteellistä sisältöä.</p>
 <p>Kumpi — (A) prefaktori vai (B) \(\gamma\to i\)?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (45.9 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
+<details class="thinking"><summary>Deepseek-ajattelu (46.4 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
 
 EPRL (Engle-Pereira-Rovelli-Livine) vertex amplitude. The key results:
 
@@ -164,8 +164,7 @@ The asymptotics: for large spins, the amplitude oscillates as exp(i S_Regge) whe
 
 Let me work out the details carefully and honestly.
 
-The EPRL amplitude for a 4-simplex:
-A = sum over intertwiners (15j symbol) with specific coherent states
+The EPRL amplitude for a 4-simplex: A = sum over intertwiners (15j symbol) with specific coherent states
 
 Key elements:
 
@@ -220,8 +219,7 @@ Each tetrahedron (dual to a vertex) has 4 faces
 
 Each face is shared by 2 tetrahedra
 
-EPRL amplitude:
-A = sum_{intertwiners} (prod of CG coefficients) * (15j symbol)
+EPRL amplitude: A = sum_{intertwiners} (prod of CG coefficients) * (15j symbol)
 
 The 15j symbol has 15 indices: 10 edge spins + 5 intertwiner labels.
 
@@ -442,8 +440,7 @@ Actually the convention in Regge calculus is: deficit = 2π - sum of dihedral an
 
 For regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 75.5°, deficit ≈ 209°. That&#x27;s &gt; π.
 
-In EPRL asymptotics, the delta_f that appears is:
-delta_f = π - θ_dihedral (for the &quot;supplement&quot;)... hmm, or is it the deficit itself?
+In EPRL asymptotics, the delta_f that appears is: delta_f = π - θ_dihedral (for the &quot;supplement&quot;)... hmm, or is it the deficit itself?
 
 Let me think about this more carefully. Barrett et al define the deficit angle as:
 
@@ -473,12 +470,11 @@ where S_Regge = sum_f γ_f j_f δ_f, and δ_f is defined as:
 
 For a &quot;geometric&quot; 4-simplex (all boundary data closes), δ_f is the deficit angle of the reconstructed 4-simplex.
 
-But for a 4-simplex, the deficit angle at a face is:
-δ_f = 2π - (sum of dihedral angles of tetrahedra around face f)
+But for a 4-simplex, the deficit angle at a face is: δ_f = 2π - (sum of dihedral angles of tetrahedra around face f)
 
-In a single 4-simplex, there are 2 tetrahedra around each face, so:
-δ_f = 2π - 2θ_dihedral = arccos(1/4) ≈ 1.318 rad
-δ_f = 2π - 2(1.318) ≈ 3.647 rad
+In a single 4-simplex, there are 2 tetrahedra around each face, so: δ_f = 2π - 2θ_dihedral
+
+For regular: θ_dihedral = arccos(1/4) ≈ 1.318 rad δ_f = 2π - 2(1.318) ≈ 3.647 rad
 
 But wait, in 4D Regge calculus, deficit angle is at triangles (2-simplices), and the sum is over tetrahedra (3-simplices). Each triangle in a 4-simplex is shared by 2 tetrahedra.
 
@@ -513,8 +509,7 @@ In Barrett et al, the δ_f that appears in the phase is the &quot;geometric&quot
 
 δ_f = 2π - (sum over all tetrahedra sharing face f of dihedral angle)
 
-In a 4-simplex, each face is shared by exactly 2 tetrahedra, so:
-δ_f = 2π - 2θ_dihedral
+In a 4-simplex, each face is shared by exactly 2 tetrahedra, so: δ_f = 2π - 2θ_dihedral
 
 For regular 4-simplex: δ_f = 2π - 2 arccos(1/4)
 
@@ -531,8 +526,7 @@ j_f: SU(2) spins on faces
 
 Intertwiner labels: k_e (edge spins)
 
-The amplitude has the form:
-A = sum_{k_e} (prod of (2k_e+1)) * {15j}_EPRL
+The amplitude has the form: A = sum_{k_e} (prod of (2k_e+1)) * {15j}_EPRL
 
 The asymptotics (for large j):
 A ~ N * exp(i sum_f γ j_f δ_f) + conjugate
@@ -580,13 +574,10 @@ Boundary data closes (it&#x27;s a valid 4-simplex geometry)
 Closure: at each tetrahedron (vertex), sum of the 4 face normals weighted by areas = 0
 For regular tetrahedron with all areas equal: sum of 4 normals = 0. ✓
 
-Dihedral angle between two tetrahedral facets of regular 4-simplex:
-θ_dihedral = arccos(1/4) ≈ 1.3181 rad ≈ 75.52°
+Dihedral angle between two tetrahedral facets of regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 1.3181 rad ≈ 75.52°
 
-Deficit angle at a face:
-δ_f = 2π - 2θ_dihedral (if 2 tetrahedra around face)
-For regular 4-simplex, this is indeed the case:
-δ_f = 2π - 2 arccos(1/4) ≈ 3.647 rad
+Deficit angle at a face: δ_f = 2π - 2θ_dihedral (if 2 tetrahedra around face)
+For regular 4-simplex, this is indeed the case: δ_f = 2π - 2 arccos(1/4) ≈ 3.647 rad
 
 Actually, I want to double-check this. In a 4-simplex, there are 5 tetrahedra. Each face (triangle) is shared by 2 of them (since C(5,2) = 10 triangles and 5*4/2 = 10 face-tetrahedron incidences... wait, 5 tetrahedra * 4 faces each / 2 = 10 triangles, yes each triangle in 2 tetrahedra).
 
@@ -678,14 +669,13 @@ Let me write this up.
 
 Actually, I want to double check one more thing. In Barrett et al, for regular 4-simplex, what is the exact deficit angle?
 
-I recall there&#x27;s a subtlety: in 4D Regge calculus, the deficit angle at a triangle is:
-δ_t = 2π - sum_{tetrahedra t contains} θ_t
+I recall there&#x27;s a subtlety: in 4D Regge calculus, the deficit angle at a triangle is: δ_t = 2π - sum_{tetrahedra t contains} θ_t
 
 For a single 4-simplex, there are 2 tetrahedra containing each triangle (since in a 4-simplex, each face/2-simplex is in exactly 2 facets/3-simplices — wait, is that right? 5 vertices, each 3-simplex uses 4 vertices, so C(5,4) = 5 tetrahedra. Each triangle uses 3 vertices, C(5,3) = 10 triangles. Each tetrahedron contains 4 triangles. So 5*4/2 = 10, each triangle in 2 tetrahedra. ✓)
 
-So for single 4-simplex:
-δ_f = 2π - 2θ_dihedral = arccos(1/4) ≈ 1.318 rad
-δ_f ≈ 6.283 - 2.636 = 3.647 rad
+So for single 4-simplex: δ_f = 2π - 2θ_dihedral
+
+For regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 1.318 rad δ_f ≈ 6.283 - 2.636 = 3.647 rad
 
 S_Regge = ∑_{10 faces} γ j δ_f = 10 γ j δ_f ≈ 36.47 γ j
 
@@ -752,9 +742,10 @@ S_Regge = ∑_f γ j_f δ_f
 
 For regular case: S_Regge = 10 γ j (2π - 2 arccos(1/4))
 
-Numerically: 2π - 2 arccos(1/4) ≈ 6.283 - 2.636 = 3.647
-10 * 3.647 = 36.47
-S_Regge ≈ 36.47 γ j = 1: S_Regge ≈ 36.47, which is a huge phase (oscillates rapidly).
+Numerically: 2π - 2 arccos(1/4) ≈ 6.283 - 2.636 = 3.647 10 * 3.647 = 36.47
+S_Regge ≈ 36.47 γ j
+
+For γ = 1, j = 1: S_Regge ≈ 36.47, which is a huge phase (oscillates rapidly).
 
 Hmm, but for small j (like j = 1/2), S_Regge ≈ 18.2, still large.
 
@@ -866,16 +857,13 @@ S_Regge = ∑_f γ_f j_f δ_f
 
 and δ_f is the deficit angle of the 4-simplex geometry reconstructed from σ.
 
-For a single 4-simplex, the &quot;deficit angle&quot; at a face f is:
-δ_f = 2π - ∑_{tetrahedra t ⊃ f} θ_t(f)
+For a single 4-simplex, the &quot;deficit angle&quot; at a face f is: δ_f = 2π - ∑_{tetrahedra t ⊃ f} θ_t(f)
 
 where the sum is over tetrahedra (3-simplices) containing the face f, and θ_t(f) is the dihedral angle of tetrahedron t at face f.
 
-In a single 4-simplex, 2 tetrahedra share each face, so:
-δ_f = 2π - (θ_1(f) + θ_2(f))
+In a single 4-simplex, 2 tetrahedra share each face, so: δ_f = 2π - (θ_1(f) + θ_2(f))
 
-For regular 4-simplex, θ_1(f) = θ_2(f) = θ_dihedral = arccos(1/4):
-δ_f = 2π - 2 arccos(1/4)
+For regular 4-simplex, θ_1(f) = θ_2(f) = θ_dihedral = arccos(1/4): δ_f = 2π - 2 arccos(1/4)
 
 Good, same as before.
 
@@ -885,8 +873,7 @@ Hmm, wait. Actually I recall that in Barrett et al, for spacelike faces, the pha
 
 S = ∑_f γ j_f δ_f
 
-But for timelike faces, it&#x27;s different. For all faces spacelike and γ real, we get:
-S = γ ∑_f j_f δ_f
+But for timelike faces, it&#x27;s different. For all faces spacelike and γ real, we get: S = γ ∑_f j_f δ_f
 
 So S_Regge = γ * (∑ j_f δ_f) = γ * (10 j δ_f) for regular case.
 
@@ -946,8 +933,7 @@ Let me structure:
 1. EPRL amplitude setup
 2. Barrett et al asymptotic formula
 3. Regular 4-simplex: explicit numbers
-4. What δ_f is (and isn&#x27;t)
-5. γ and prefactor
+4. What δ_f is (and isn&#x27;t) 5. γ and prefactor
 6. New open questions
 Actually let me also mention: in the EPRL literature, there&#x27;s an important distinction between:
 
@@ -986,110 +972,173 @@ Let me estimate length: aim for a response similar to previous ones (~1500-2500 
 
 Here&#x27;s my draft:
 
-1. EPRL-amplitudi nelisimplikaatiolle
-4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Kullakin on spin jf ja koherentti tila ∣jf,nf⟩, missä
-n
-f
-∈ S2nf
+1. EPRL-amplitudi nelisimplikaatiolle 4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Kullakin on spin j f j f
 
- ∈S 
-2
-  on kolmion normaali.
+ja koherentti tila ∣ j f, n f ⟩ ∣j f
+
+,n f
+
+⟩, missä n f
+∈ S 2 n f
+
+∈S 2 on kolmion normaali.
 
 EPRL-amplitudi on summa viidestä kärkien intertwineristä:
 
-Av(jf,nf)=∑i1,
-… ,i5∏v=15AvEPRL(jf,iv,nf)
-⋅ {15j}(jf,iv),Av(jf,nf)=i1,…,i
-5
+A v ( j f, n f) = ∑ i 1,
+…, i 5 ∏ v = 1 5 A v E P R L ( j f, i v, n f) ⋅ { 15 j } ( j f, i v), A v
 
- 
+(j f
+
+,n f
+
+)= i 1
+
+,…,i 5
+
 ∑
 
-  
-v=1∏5AvEPRL(jf,iv,nf)⋅{15j}(j f,iv), missä AvEPRL on EPRL-vertex ja {15j}
-{15j} on 15j-symboli.
+v=1 ∏ 5
+
+A v
+EPRL
+
+(j f
+
+,i v
+
+,n f
+
+)⋅{15j}(j f
+
+,i v
+
+), missä A v E P R L A v
+EPRL
+
+on EPRL-vertex ja { 15 j } {15j} on 15j-symboli.
 
 Käytännöllisempi muoto (Barrett et al 2009): kirjoitetaan amplitudi koherenttitilojen avulla ja käytetään stationaarivaiheapproksimaatiota.
 
 2. Barrett et al asymptotiikka
-Barrett, Dowdall, Fairbairn, Hellmann, Pereira (2009) osoittivat: kun jf→
-∞
-j 
-f
+Barrett, Dowdall, Fairbairn, Hellmann, Pereira (2009) osoittivat: kun j f →
+∞ j f
 
- →∞ ja reunadata on &quot;geometrinen&quot; (closure-ehdot toteutuvat),
+→∞ ja reunadata on &quot;geometrinen&quot; (closure-ehdot toteutuvat),
 
-A
-v
-∼ ∑σNσexp
-⁡ (iSσ),Av
+A v
+∼ ∑ σ N σ exp
+⁡ ( i S σ), A v
 
- ∼ σ∑Nσexp(iSσ), missä
+∼ σ ∑
 
-σ
-σ käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: σ+σ+jaσ−σ−, jotka liittyvät pariteetilla)
+N σ
 
-Sσ=∑fγfjfδf(σ)Sσ=∑fγfjfδf(σ)δf(σ)δf(σ) on ratkaisun
-σ
-σ määrittämä 4-simplikaation deficit angle
+exp(iS σ
 
-γf on EPRL-parametri (spacelike-tahoille
-γ
-γ, timelike-tahoille −1/γ tai vastaava)
+), missä
 
-Nσ on Hessian-determinantista tuleva prefaktori
+σ käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: σ + σ +
+
+ja σ − σ −
+
+, jotka liittyvät pariteetilla)
+
+S σ = ∑ f γ f j f δ f ( σ) S σ
+
+=∑ f
+
+γ f
+
+j f
+
+δ f
+
+(σ)
+
+δ f ( σ) δ f
+
+(σ) on ratkaisun σ määrittämä 4-simplikaation deficit angle
+
+γ f γ f
+
+on EPRL-parametri (spacelike-tahoille γ, timelike-tahoille − 1 / γ −1/γ tai vastaava)
+
+N σ N σ
+
+on Hessian-determinantista tuleva prefaktori
 
 Tämä on keskeinen tulos: kvanttiamplitudin vaihe on Regge-toiminto.
 
 3. Säännöllinen 4-simplikaatio: eksplisiittinen lasku
 Säännölliselle 4-simplikaatiolle:
 
-kaikkijf=jjf=j kaikki koherenttitilat vastaavat säännöllisen 4-simplikaation tahonormaaleja
+kaikki j f = j j f
+
+=j
+
+kaikki koherenttitilat vastaavat säännöllisen 4-simplikaation tahonormaaleja
 
 closure-ehdot toteutuvat (säännöllinen tetraedri: 4 normaalia summautuvat nollaan)
 
 Dihedral-kulma: säännöllisen 4-simplikaation kahden tetraedritahon välinen dihedral-kulma on
 
-θdih=arccos
+θ d i h = arccos
 ⁡
- ⁣ (14)≈1.318rad≈75.52
-∘ .θdih=arccos(41)≈1.318 rad≈75.52
-∘
- .
-(Yleistapauksessa säännöllisen 
-n
-n-simplexin dihedral-kulma on 
-arccos
-⁡ (1/n)arccos(1/n).)
+⁣ ( 1 4) ≈ 1.318 rad ≈ 75.52
+∘.
+θ dih
+
+=arccos( 4 1
+
+)≈1.318 rad≈75.52
+∘.
+(Yleistapauksessa säännöllisen n n-simplexin dihedral-kulma on arccos
+⁡ ( 1 / n) arccos(1/n).)
 
 Deficit angle: yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten
 
-δf=2π−2θdih=2π−2arccos
+δ f = 2 π − 2 θ d i h = 2 π − 2 arccos
 ⁡
- ⁣ (14)≈3.647rad.δf=2π−2θdih=2π−2arccos(41)≈3.647 rad. Huom:δf
-&gt; πδf
+⁣ ( 1 4) ≈ 3.647 rad.
+δ f
 
- &gt;π. Tämä on odotettua: yksittäinen 4-simplikaatio on &quot;terävä&quot; singulariteetti, ja deficit angle voi olla &gt; π. Se ei ole ongelma — se on vain geometriaa.
+=2π−2θ dih
 
-Regge-toiminto:SRegge=∑f=110γjδf=10γj
-⋅ (2π−2arccos
-⁡ 14)≈36.47γj.SRegge=f=1∑10γjδf
+=2π−2arccos( 4 1
 
- =10γj⋅(2π−2arccos 41)≈36.47γj.
-Siis vaihe on lineaarinen 
-j
-j:ssä, kuten pitääkin: 
+)≈3.647 rad.
+Huom: δ f
+&gt; π δ f
+
+&gt;π. Tämä on odotettua: yksittäinen 4-simplikaatio on &quot;terävä&quot; singulariteetti, ja deficit angle voi olla &gt; π. Se ei ole ongelma — se on vain geometriaa.
+
+Regge-toiminto:
+
+S R e g g e = ∑ f = 1 10 γ j δ f = 10 γ j ⋅ ( 2 π − 2 arccos
+⁡ 1 4) ≈ 36.47
+
+γ j.
 S
-∼ O(j)
+Regge
+
+= f=1 ∑ 10
+
+γjδ f
+
+=10γj⋅(2π−2arccos 4 1
+
+)≈36.47γj.
+Siis vaihe on lineaarinen j j:ssä, kuten pitääkin: S
+∼ O ( j)
 S∼O(j).
 
-4. Mitä δf on ja mitä se ei ole
+4. Mitä δ f δ f
+
+on ja mitä se ei ole
 On:
 
-geometrinen suure, joka määritellään ratkaisun 
-σ
-σ kautta
+geometrinen suure, joka määritellään ratkaisun σ kautta
 
 kvanttiamplitudin vaiheen parametri (ei operaattorin ominaisarvo)
 
@@ -1097,135 +1146,140 @@ semiclassical-rajassa hyvin määritelty
 
 Ei ole:
 
-operaattori, jolla olisi ominaisarvot δf suoraan mitattavissa oleva suure kvanttiteoriassa
+operaattori, jolla olisi ominaisarvot δ f δ f
 
-sama asia kuin 2+1D:n δv
+suoraan mitattavissa oleva suure kvanttiteoriassa
 
-  (siellä se oli eksakti holonomian kulma)
+sama asia kuin 2+1D:n δ v δ v
+
+(siellä se oli eksakti holonomian kulma)
 
 Vertailu:
 
-2+1D (Turaev–Viro)	3+1D (EPRL)
-δ
-δ:n asema	kvantittunut (quantum group)	ei kvantittunut
-δ
-δ:n lähde	holonomian kulma eksaktisti	amplitudin vaihe semiclassical
+2+1D (Turaev–Viro)	3+1D (EPRL) δ:n asema	kvantittunut (quantum group)	ei kvantittunut δ:n lähde	holonomian kulma eksaktisti	amplitudin vaihe semiclassical
 Operaattori?	kyllä (holonomian kulma)	ei (vain vaihe)
-Tämä on uusi rakenteellinen ero: 2+1D:ssä 
-δ
-δ on aidosti kvanttisuure, 3+1D:ssä se on semiclassical-käsite.
+Tämä on uusi rakenteellinen ero: 2+1D:ssä δ on aidosti kvanttisuure, 3+1D:ssä se on semiclassical-käsite.
 
-5. 
-γ
-γ:n rooli ja prefaktori
-γ
-γ:n rooli:
+5.
+γ:n rooli ja prefaktori γ:n rooli:
 
-γ
-γ skaalautuu vaiheessa: 
-S
-∝
+γ skaalautuu vaiheessa: S
+∝ γ
+S∝γ
+
 γ=1 antaa klassisen Regge-toiminnon
 
-γ=±i (self-dual) antaa eksaktin kaavan Wigner-symboleilla
+γ = ± i γ=±i (self-dual) antaa eksaktin kaavan Wigner-symboleilla
 
-γ
 γ on Immirzi-parametri, jonka fyysinen arvo on avoin
 
-PrefaktoriNσNσ:Nσ
-∼
-1
-det
-⁡ HσNσ
+Prefaktori N σ N σ
 
- ∼ 
-detH 
-σ
+:
 
- 
+N σ
+∼ 1 det
+⁡ H σ N σ
 
- 
+∼ detH σ
+
 1
 
- 
-missä Hσ on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle Hσ on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu j−k:na jollakin
-k
-k:lla.
+missä H σ H σ
+
+on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle H σ H σ
+
+on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu j − k j −k:na jollakin k k:lla.
 
 Amplitudin muoto:
 
-A
-v
-∼ 2Ncos
+A v
+∼ 2 N cos
 ⁡
- ⁣ (SRegge+ϕ)Av
+⁣ ( S R e g g e + ϕ) A v
 
- ∼2Ncos(S Regge+ϕ)koskaσ+σ+jaσ−σ− antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
+∼2Ncos(S
+Regge
+
++ϕ) koska σ + σ +
+
+ja σ − σ −
+
+antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
 
 6. Mitä tämä antoi
 Ratkaisi:
 
 ✓
-✓ δt esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
+✓ δ t δ t
+
+esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
 
 ✓
-✓ Säännölliselle 4-simplikaatiolle SRegge on laskettu
+✓ Säännölliselle 4-simplikaatiolle S R e g g e S
+Regge
+
+on laskettu
 
 ✓
-✓ 
-γ
-γ-riippuvuus on selvä: 
-S
-∝
-γ
+✓ γ-riippuvuus on selvä: S
+∝ γ
 S∝γ
 
 ✓
-✓ Asymptotiikka on &quot;cosine&quot;-muotoa: 
-A
-∼ 2Ncos
-⁡ (S)
+✓ Asymptotiikka on &quot;cosine&quot;-muotoa: A
+∼ 2 N cos
+⁡ ( S)
 A∼2Ncos(S)
 
 Ei ratkaissut:
 
-××δtδt ei ole operaattori, jolla olisi ominaisarvot
+× × δ t δ t
 
-×
-× Asymptotiikka toimii vain &quot;geometriselle&quot; reunadatalle (closure-ehdot toteutuvat)
+ei ole operaattori, jolla olisi ominaisarvot
 
-×
-× Prefaktori Nσ ja sen
-j
-j-skaalaus vaativat erillisen laskun
+× × Asymptotiikka toimii vain &quot;geometriselle&quot; reunadatalle (closure-ehdot toteutuvat)
 
-××γγ:n fyysinen arvo on avoin
+× × Prefaktori N σ N σ
 
-7. Uudet avoimet kysymykset
-(Q7b2&#x27;) Onko olemassa eksakti kvanttiversio δt:stä, joka ei ole pelkkä semiclassical-vaihe?
+ja sen j j-skaalaus vaativat erillisen laskun
+
+× × γ:n fyysinen arvo on avoin
+
+7. Uudet avoimet kysymykset (Q7b2&#x27;) Onko olemassa eksakti kvanttiversio δ t δ t
+
+:stä, joka ei ole pelkkä semiclassical-vaihe?
 Kandidaatteja:
 
-Turaev–Viro 4D:ssä: on olemassa 4D-kvanttigravitaatiomalleja (Crane–Yetter, Barrett–Crane), joissa on kvantittunut 
-δ
-δ. Mutta ne eivät ole EPRL.
+Turaev–Viro 4D:ssä: on olemassa 4D-kvanttigravitaatiomalleja (Crane–Yetter, Barrett–Crane), joissa on kvantittunut δ. Mutta ne eivät ole EPRL.
 
-Spin-verkon operaattori: yritä rakentaa operaattori, jonka ominaisarvot olisivat δt. Ongelma: δt ei ole paikallinen, ja se riippuu koko triangulaatiosta.
+Spin-verkon operaattori: yritä rakentaa operaattori, jonka ominaisarvot olisivat δ t δ t
 
-EPRL:n laajennus: on ehdotettu malleja, joissa δt on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
+. Ongelma: δ t δ t
 
-(Q7b3&#x27;) Prefaktorin eksplisiittinen lasku. Nσ ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
+ei ole paikallinen, ja se riippuu koko triangulaatiosta.
 
-(Q7b4&#x27;) 
-γ
-γ:n fyysinen merkitys.
-Miksi 
-γ
-γ skaalautuu vaiheessa? Onko 
-γ
-γ todella Immirzi-parametri vai jotain muuta? Tämä on LQG:n avoin ongelma.
+EPRL:n laajennus: on ehdotettu malleja, joissa δ t δ t
+
+on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
+
+(Q7b3&#x27;) Prefaktorin eksplisiittinen lasku.
+N σ N σ
+
+ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
+
+(Q7b4&#x27;) γ:n fyysinen merkitys.
+Miksi γ skaalautuu vaiheessa? Onko γ todella Immirzi-parametri vai jotain muuta? Tämä on LQG:n avoin ongelma.
 
 (Q7b5&#x27;) Yhteys 2+1D:hen.
-2+1D:ssä δv oli eksakti holonomian kulma; 3+1D:ssä δt on vain vaihe. Onko olemassa rajalla (esim. γ→i), jossa δt:stä tulee eksakti?
+2+1D:ssä δ v δ v
+
+oli eksakti holonomian kulma; 3+1D:ssä δ t δ t
+
+on vain vaihe. Onko olemassa rajalla (esim.
+γ → i γ→i), jossa δ t δ t
+
+:stä tulee eksakti?
 
 (Q7b6&#x27;) &quot;Geometrisen&quot; reunadatan raja.
 EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on &quot;ei-geometrisen&quot; datan fysikaalinen tulkinta? Onko se superpositio geometrioista?
@@ -1233,11 +1287,13 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on &quot;ei-
 8. Seuraava askel
 Kaksi luontevaa jatkoa:
 
-(A) Prefaktorin lasku. Laske Nσ ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu
-j
-j:n funktiona.
+(A) Prefaktorin lasku. Laske N σ N σ
 
-(B)γ→iγ→i -raja. Tutki, mitä tapahtuu, kun γ→i (self-dual). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti, ja on mahdollista, että δt:stä tulee eksakti (kuten 2+1D:ssä).
+ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu j j:n funktiona.
+
+(B) γ → i γ→i -raja. Tutki, mitä tapahtuu, kun γ → i γ→i (self-dual). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti, ja on mahdollista, että δ t δ t
+
+:stä tulee eksakti (kuten 2+1D:ssä).
 
 Suosittelen (B):tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa vastata Q7b5&#x27;:een (yhteys 2+1D:hen). (A) on teknisempi.
 
@@ -1245,8 +1301,7 @@ Kumpi?
 
 Hmm, wait. I should double-check some things. Let me reconsider.
 
-Actually, in Barrett et al 2009, I recall the phase is:
-S = ∑_f γ j_f δ_f
+Actually, in Barrett et al 2009, I recall the phase is: S = ∑_f γ j_f δ_f
 
 But actually there&#x27;s a subtlety: for the EPRL model with γ ≠ 1, the &quot;geometric&quot; interpretation is subtle. The boundary data gives j_f (SU(2) spins), and the reconstructed 4-simplex has areas proportional to j_f, but the &quot;effective&quot; Regge action might be γ times the standard one, or something more complicated.
 
@@ -1254,8 +1309,7 @@ Also, there&#x27;s a well-known issue: for γ = ±i (self-dual), the EPRL amplit
 
 Hmm, but actually I recall that for real γ, the phase is ∑_f γ j_f δ_f, and for γ = 1 it matches Regge. For general γ, it&#x27;s γ times Regge.
 
-But wait — there&#x27;s also the issue that in EPRL, the &quot;spacelike&quot; faces have different γ dependence than &quot;timelike&quot; faces. For all spacelike faces and real γ:
-S = γ ∑_f j_f δ_f
+But wait — there&#x27;s also the issue that in EPRL, the &quot;spacelike&quot; faces have different γ dependence than &quot;timelike&quot; faces. For all spacelike faces and real γ: S = γ ∑_f j_f δ_f
 
 And the conjugate solution gives -S.
 
@@ -1285,15 +1339,13 @@ In Barrett et al, the deficit angle is defined from the &quot;reconstructed&quot
 
 For the regular case, the v_f reconstruct the regular 4-simplex geometry.
 
-The deficit angle δ_f is then defined as the angle between the reconstructed 4-normals to adjacent tetrahedral facets. For a single 4-simplex:
-δ_f = 2π - 2θ_dihedral (if convention is &quot;deficit angle&quot;)
+The deficit angle δ_f is then defined as the angle between the reconstructed 4-normals to adjacent tetrahedral facets. For a single 4-simplex: δ_f = 2π - 2θ_dihedral (if convention is &quot;deficit angle&quot;)
 
 Or it could be π - θ_dihedral (if &quot;angle deficit&quot; is defined differently).
 
 I&#x27;ll present 2π - 2θ_dihedral and note it&#x27;s the standard Regge convention.
 
-Hmm, actually let me reconsider one more time. In 4D Regge calculus, deficit angles are at triangles (2-simplices). The deficit angle is:
-δ_t = 2π - ∑{4-simplices containing t} θ{4-simplex}(t)
+Hmm, actually let me reconsider one more time. In 4D Regge calculus, deficit angles are at triangles (2-simplices). The deficit angle is: δ_t = 2π - ∑{4-simplices containing t} θ{4-simplex}(t)
 
 For a single 4-simplex in isolation, the sum is just one term (if we consider the 4-simplex as a triangulation of a 4-ball) or two terms (if we consider the 4-simplex&#x27;s boundary).
 
@@ -1307,8 +1359,7 @@ In Barrett et al, the δ_f is defined as follows (I recall): for each solution �
 
 or something like that.
 
-Wait, actually I think I remember now. In Barrett et al, the deficit angle for a single 4-simplex is:
-δ_f = 2π - 2θ_dihedral (standard Regge deficit)
+Wait, actually I think I remember now. In Barrett et al, the deficit angle for a single 4-simplex is: δ_f = 2π - 2θ_dihedral (standard Regge deficit)
 
 OR
 
@@ -1322,8 +1373,7 @@ The difference matters for the phase. For θ ≈ 75.5°:
 
 Hmm. I&#x27;m not 100% sure which convention Barrett et al use. Let me just present both and note the convention.
 
-Actually, I recall that in Barrett et al (2009, eq. 4.7 or so), the deficit angle is defined as:
-δ_f = 2π - ∑ θ_dihedral
+Actually, I recall that in Barrett et al (2009, eq. 4.7 or so), the deficit angle is defined as: δ_f = 2π - ∑ θ_dihedral
 
 For a single 4-simplex, this gives δ_f = 2π - 2θ_dihedral (since each face is in 2 tetrahedra within the 4-simplex boundary... wait, no).
 
@@ -1331,13 +1381,11 @@ Hmm, let me think about this differently. In a single 4-simplex, the boundary is
 
 Wait no. The 4-simplex is a single 4D object. Its boundary consists of 5 tetrahedra. Each triangle (2-simplex) of the 4-simplex is shared by exactly 2 of the 5 tetrahedra (the two facets that share it). So in a single 4-simplex, around each triangle there are 2 tetrahedra.
 
-If we&#x27;re doing Regge calculus on the 4-simplex as a &quot;piece&quot;, the deficit angle at a triangle would be:
-δ_f = 2π - 2θ_dihedral
+If we&#x27;re doing Regge calculus on the 4-simplex as a &quot;piece&quot;, the deficit angle at a triangle would be: δ_f = 2π - 2θ_dihedral
 
 OK I&#x27;ll go with this and note it&#x27;s the standard convention.
 
-Let me also add: for the EPRL amplitude with γ, the phase is:
-S = ∑_f γ j_f δ_f
+Let me also add: for the EPRL amplitude with γ, the phase is: S = ∑_f γ j_f δ_f
 
 Actually wait, I want to double-check the γ factor. In Barrett et al (2009):
 

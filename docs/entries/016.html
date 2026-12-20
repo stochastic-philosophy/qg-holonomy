@@ -172,16 +172,14 @@ Now in the one-down-spin space, the relevant pair states are:
 
 If the down spin is outside {i,j}: state |k⟩ with k∉{i,j}. Then sites i,j are both up, so they&#x27;re in |↑↑⟩ = triplet m=1, eigenvalue 3/2. So phase e^{-i3τ/2} = c.
 
-If the down spin is at i or j: states |i⟩, |j⟩. These are |↓↑⟩ and |↑↓⟩ at sites (i,j). These decompose as triplet m=0 + singlet:
-|↓↑⟩ = (1/√2)(|t_0⟩ + |s⟩), |↑↓⟩ = (1/√2)(|t_0⟩ - |s⟩).
+If the down spin is at i or j: states |i⟩, |j⟩. These are |↓↑⟩ and |↑↓⟩ at sites (i,j). These decompose as triplet m=0 + singlet: |↓↑⟩ = (1/√2)(|t_0⟩ + |s⟩), |↑↓⟩ = (1/√2)(|t_0⟩ - |s⟩).
 Triplet m=0 has eigenvalue 1/2, singlet has eigenvalue -3/2.
 So U_{ij} acting on span{|i⟩,|j⟩}:
 U_{ij}(|i⟩+|j⟩)/√2 = e^{-iτ/2}(|i⟩+|j⟩)/√2 (triplet part),
 U_{ij}(|i⟩-|j⟩)/√2 = e^{i3τ/2}(|i⟩-|j⟩)/√2 (singlet part).
 So in the basis {|i⟩,|j⟩}: U_{ij} = e^{-iτ/2} P_triplet + e^{i3τ/2} P_singlet where P_triplet = (1/2)|i⟩+⟨i|... wait.
 
-Let me just write it as matrices. In basis {|i⟩,|j⟩}:
-|i⟩ = (1/√2)(|t_0⟩+... hmm, |↓↑⟩ = (1/√2)(|t_0⟩+|s⟩). And |t_0⟩ = (1/√2)(|↓↑⟩+|↑↓⟩), |s⟩ = (1/√2)(|↓↑⟩-|↑↓⟩).
+Let me just write it as matrices. In basis {|i⟩,|j⟩}: |i⟩ = (1/√2)(|t_0⟩+... hmm, |↓↑⟩ = (1/√2)(|t_0⟩+|s⟩). And |t_0⟩ = (1/√2)(|↓↑⟩+|↑↓⟩), |s⟩ = (1/√2)(|↓↑⟩-|↑↓⟩).
 
 So U_{ij}|i⟩ = U_{ij}|↓↑⟩ = (1/√2)(e^{-iτ/2}|t_0⟩ + e^{i3τ/2}|s⟩) = (1/2)(e^{-iτ/2}+e^{i3τ/2})|i⟩ + (1/2)(e^{-iτ/2}-e^{i3τ/2})|j⟩ = p|i⟩ + q|j⟩.
 
@@ -225,11 +223,7 @@ U_42|2⟩ = p|2⟩ + q|4⟩.
 U_42|3⟩ = c|3⟩.
 U_42|4⟩ = q|2⟩ + p|4⟩.
 
-Apply to pc|2⟩ + pq|3⟩ + q²|4⟩:
-= pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩)
-= p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩
-= (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩
-= (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩
+Apply to pc|2⟩ + pq|3⟩ + q²|4⟩: = pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩) = p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩ = (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩ = (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩
 
 Hmm wait, let me redo. pqc·|4⟩ + q²·p|4⟩ = pqc|4⟩ + pq²|4⟩ = pq(c+q)|4⟩. Yes.
 
@@ -293,14 +287,10 @@ U_23|2⟩: pair (2,3), |2⟩ ∈ pair. U_23|2⟩ = p|2⟩+q|3⟩.
 U_34 on p|2⟩+q|3⟩: |2⟩ outside (3,4), so c|2⟩; |3⟩ ∈ pair (3,4), so p|3⟩+q|4⟩.
 = pc|2⟩ + q(p|3⟩+q|4⟩) = pc|2⟩ + pq|3⟩ + q²|4⟩.
 
-U_42 on pc|2⟩+pq|3⟩+q²|4⟩:
-|2⟩ ∈ pair (4,2): U_42|2⟩ = p|2⟩+q|4⟩.
+U_42 on pc|2⟩+pq|3⟩+q²|4⟩: |2⟩ ∈ pair (4,2): U_42|2⟩ = p|2⟩+q|4⟩.
 |3⟩ outside (4,2): c|3⟩.
 |4⟩ ∈ pair (4,2): U_42|4⟩ = q|2⟩+p|4⟩.
-= pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩)
-= p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩
-= (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩
-= (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩.
+= pc(p|2⟩+q|4⟩) + pq·c|3⟩ + q²(q|2⟩+p|4⟩) = p²c|2⟩ + pqc|4⟩ + pqc|3⟩ + q³|2⟩ + pq²|4⟩ = (p²c+q³)|2⟩ + pqc|3⟩ + (pqc+pq²)|4⟩ = (p²c+q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩.
 
 For |3⟩:
 
@@ -309,14 +299,10 @@ U_23|3⟩ = q|2⟩+p|3⟩.
 U_34 on q|2⟩+p|3⟩: |2⟩ outside, c|2⟩; |3⟩ ∈ pair, p|3⟩+q|4⟩.
 = qc|2⟩ + p(p|3⟩+q|4⟩) = qc|2⟩+p²|3⟩+pq|4⟩.
 
-U_42 on qc|2⟩+p²|3⟩+pq|4⟩:
-|2⟩ ∈ (4,2): p|2⟩+q|4⟩.
+U_42 on qc|2⟩+p²|3⟩+pq|4⟩: |2⟩ ∈ (4,2): p|2⟩+q|4⟩.
 |3⟩ outside: c|3⟩.
 |4⟩ ∈ (4,2): q|2⟩+p|4⟩.
-= qc(p|2⟩+q|4⟩) + p²c|3⟩ + pq(q|2⟩+p|4⟩)
-= qpc|2⟩ + q²c|4⟩ + p²c|3⟩ + pq²|2⟩ + p²q|4⟩
-= (pqc+pq²)|2⟩ + p²c|3⟩ + (q²c+p²q)|4⟩
-= pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩.
+= qc(p|2⟩+q|4⟩) + p²c|3⟩ + pq(q|2⟩+p|4⟩) = qpc|2⟩ + q²c|4⟩ + p²c|3⟩ + pq²|2⟩ + p²q|4⟩ = (pqc+pq²)|2⟩ + p²c|3⟩ + (q²c+p²q)|4⟩ = pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩.
 
 For |4⟩:
 
@@ -324,8 +310,7 @@ U_23|4⟩ = c|4⟩.
 
 U_34|4⟩ = U_34(c|4⟩) = c(q|3⟩+p|4⟩) = cq|3⟩+cp|4⟩.
 
-U_42 on cq|3⟩+cp|4⟩:
-|3⟩ outside: c|3⟩ → c·cq|3⟩ = c²q|3⟩.
+U_42 on cq|3⟩+cp|4⟩: |3⟩ outside: c|3⟩ → c·cq|3⟩ = c²q|3⟩.
 |4⟩ ∈ pair: q|2⟩+p|4⟩ → cp(q|2⟩+p|4⟩) = cpq|2⟩+cp²|4⟩.
 = c²q|3⟩ + cpq|2⟩ + cp²|4⟩.
 
@@ -337,17 +322,11 @@ Coefficient of |2⟩: (1/2)[(p²c+q³) - pq(c+q) - cpq] = (1/2)[p²c + q³ - pqc
 
 Hmm, wait I need to be careful. U_loop|3⟩ coefficient of |2⟩ is pq(c+q), and U_loop|4⟩ coefficient of |2⟩ is cpq.
 
-So coefficient of |2⟩ in U_loop|ψ⟩:
-(1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff]
-= (1/2)[(p²c+q³) - pq(c+q) - cpq]
-= (1/2)[p²c + q³ - pqc - pq² - cpq]
-= (1/2)[p²c + q³ - 2pqc - pq²].
+So coefficient of |2⟩ in U_loop|ψ⟩: (1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff] = (1/2)[(p²c+q³) - pq(c+q) - cpq] = (1/2)[p²c + q³ - pqc - pq² - cpq] = (1/2)[p²c + q³ - 2pqc - pq²].
 
-Coefficient of |3⟩: (1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff]
-= (1/2)[pqc - p²c - c²q].
+Coefficient of |3⟩: (1/2)[U_loop|2⟩ coeff - U_loop|3⟩ coeff - U_loop|4⟩ coeff] = (1/2)[pqc - p²c - c²q].
 
-Coefficient of |4⟩: (1/2)[pq(c+q) - q(qc+p²) - cp²]
-= (1/2)[pqc + pq² - q²c - p²q - cp²].
+Coefficient of |4⟩: (1/2)[pq(c+q) - q(qc+p²) - cp²] = (1/2)[pqc + pq² - q²c - p²q - cp²].
 
 Now, the sum of coefficients should be 0 if U_loop|ψ⟩ ∈ W. Let me sum:
 
@@ -366,9 +345,7 @@ T2 = p²c + q³ - 2pqc - pq²
 T3 = pqc - p²c - c²q
 T4 = pqc + pq² - q²c - p²q - cp²
 
-T1+T2+T3+T4:
-= c³ + p²c - p²c + q³ - 2pqc + pqc + pqc - pq² + pq² - c²q - q²c - p²q - cp²
-= c³ + q³ - c²q - q²c - p²q - cp²
+T1+T2+T3+T4: = c³ + p²c - p²c + q³ - 2pqc + pqc + pqc - pq² + pq² - c²q - q²c - p²q - cp² = c³ + q³ - c²q - q²c - p²q - cp²
 
 Hmm. Now I need relations between p, q, c.
 
@@ -416,32 +393,21 @@ Then I computed:
 
 U_loop|1⟩ = c³|1⟩ = a^9|1⟩. Since a^9 = e^{-i9π/4} = e^{-iπ/4} (since 9π/4 = 2π + π/4, so e^{-i9π/4} = e^{-iπ/4}). So U_loop|1⟩ = a|1⟩ = e^{-iπ/4}|1⟩. So |1⟩ IS eigenvector.
 
-U_loop|2⟩: with p=0, q=a, c=a³:
-(p²c + q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩
-= (0 + a³)|2⟩ + 0|3⟩ + 0|4⟩
-= a³|2⟩.
+U_loop|2⟩: with p=0, q=a, c=a³: (p²c + q³)|2⟩ + pqc|3⟩ + pq(c+q)|4⟩ = (0 + a³)|2⟩ + 0|3⟩ + 0|4⟩ = a³|2⟩.
 
 So U_loop|2⟩ = a³|2⟩ = c|2⟩.
 
-U_loop|3⟩: with p=0, q=a, c=a³:
-pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩
-= 0|2⟩ + 0|3⟩ + a(a·a³+0)|4⟩
-= a·a⁴|4⟩ = a⁵|4⟩.
+U_loop|3⟩: with p=0, q=a, c=a³: pq(c+q)|2⟩ + p²c|3⟩ + q(qc+p²)|4⟩ = 0|2⟩ + 0|3⟩ + a(a·a³+0)|4⟩ = a·a⁴|4⟩ = a⁵|4⟩.
 
 So U_loop|3⟩ = a⁵|4⟩ = e^{-i5π/4}|4⟩.
 
 Wait, earlier I wrote U_loop e_3 = q²c e_4 = a⁵e_4. ✓
 
-U_loop|4⟩: with p=0, q=a, c=a³:
-c²q|3⟩ + cpq|2⟩ + cp²|4⟩
-= a⁶·a|3⟩ + 0|2⟩ + 0|4⟩
-= a⁷|3⟩.
+U_loop|4⟩: with p=0, q=a, c=a³: c²q|3⟩ + cpq|2⟩ + cp²|4⟩ = a⁶·a|3⟩ + 0|2⟩ + 0|4⟩ = a⁷|3⟩.
 
 So U_loop|4⟩ = a⁷|3⟩ = e^{-i7π/4}|3⟩ = e^{iπ/4}|3⟩.
 
-Now U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩)
-= (1/2)(a|1⟩ + a³|2⟩ - a⁵|4⟩ - a⁷|3⟩)
-= (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
+Now U_loop|ψ⟩ = (1/2)(U_loop|1⟩ + U_loop|2⟩ - U_loop|3⟩ - U_loop|4⟩) = (1/2)(a|1⟩ + a³|2⟩ - a⁵|4⟩ - a⁷|3⟩) = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
 
 Now, with a = e^{-iπ/4}:
 
@@ -461,8 +427,7 @@ Wait let me be more careful. a⁵ = e^{-i5π/4}. -a⁵ = -e^{-i5π/4} = e^{iπ}�
 
 And -a⁷ = -e^{-i7π/4} = e^{iπ}·e^{-i7π/4} = e^{-i3π/4}. So -a⁷ = e^{-i3π/4}.
 
-So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + (-a⁷)|3⟩ + (-a⁵)|4⟩)
-= (1/2)(a|1⟩ + a³|2⟩ + e^{-i3π/4}|3⟩ + a|4⟩)
+So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + (-a⁷)|3⟩ + (-a⁵)|4⟩) = (1/2)(a|1⟩ + a³|2⟩ + e^{-i3π/4}|3⟩ + a|4⟩)
 
 Hmm, wait. Let me just plug in numbers. a = e^{-iπ/4} = (1-i)/√2. a³ = e^{-i3π/4} = (-1-i)/√2. a⁵ = e^{-i5π/4} = -(1-i)/√2 = a·(-1)·... hmm wait. Let me just compute: e^{-i5π/4} = e^{i3π/4} = (-1+i)/√2. And -a⁵ = -e^{i3π/4} = (1-i)/√2 = a. ✓
 
@@ -486,8 +451,7 @@ Yes, this matches what I just recomputed. a^9 = a (since a^8 = e^{-i2π} = 1, so
 
 So U_loop|ψ⟩ = (1/2)(a|1⟩ + a³|2⟩ - a⁷|3⟩ - a⁵|4⟩).
 
-Now let me compute the sum of coefficients:
-a + a³ - a⁷ - a⁵ = a + a³ - e^{iπ/4} - e^{-i5π/4}.
+Now let me compute the sum of coefficients: a + a³ - a⁷ - a⁵ = a + a³ - e^{iπ/4} - e^{-i5π/4}.
 
 With a = e^{-iπ/4}: a + a³ = e^{-iπ/4} + e^{-i3π/4} = (1-i)/√2 + (-1-i)/√2 = -2i/√2 = -i√2.
 
@@ -589,8 +553,7 @@ So U_loop|ψ⟩ ∉ W.
 
 But wait, I earlier showed that if |1⟩ is an eigenvector of U_loop, then U_loop preserves W. Let me recheck this logic.
 
-If U_loop|1⟩ = λ|1⟩ for some λ, then for v ∈ W (i.e., ⟨1|v⟩ = 0):
-⟨1|U_loop|v⟩ = ⟨U_loop†1|v⟩ = ⟨λ̄·1|v⟩ = λ̄⟨1|v⟩ = 0.
+If U_loop|1⟩ = λ|1⟩ for some λ, then for v ∈ W (i.e., ⟨1|v⟩ = 0): ⟨1|U_loop|v⟩ = ⟨U_loop†1|v⟩ = ⟨λ̄·1|v⟩ = λ̄⟨1|v⟩ = 0.
 
 So ⟨1|U_loop v⟩ = 0, i.e., U_loop v ∈ W. So U_loop preserves W.
 
@@ -686,7 +649,8 @@ U_loop u = U_loop(e_1 + e_2 + e_3 + e_4) = U_loop e_1 + U_loop e_2 + U_loop e_3 
 At τ=π/2:
 U_loop e_1 = a e_1
 U_loop e_2 = a³ e_2
-U_loop e_3 = a⁵ e_4 = a⁷ e_3
+U_loop e_3 = a⁵ e_4
+U_loop e_4 = a⁷ e_3
 
 So U_loop u = a e_1 + a³ e_2 + a⁷ e_3 + a⁵ e_4.
 
@@ -849,14 +813,12 @@ So p² = e^{iτ}cos²τ, q² = -e^{iτ}sin²τ, pq = -i e^{iτ}cosτ sinτ.
 
 Now, let me define the condition U_loop u = λu. Four coefficients equal to λ:
 
-(1) c³ = λ
-(2) p²c + q³ + 2pqc + pq² = λ
-(3) pqc + p²c + c²q = λ
-(4) pqc + pq² + q²c + p²q + cp² = λ = c³ = e^{-i9τ/2}.
+(1) c³ = λ (2) p²c + q³ + 2pqc + pq² = λ (3) pqc + p²c + c²q = λ (4) pqc + pq² + q²c + p²q + cp² = λ
+
+From (1): λ = c³ = e^{-i9τ/2}.
 
 (2) = λ: p²c + q³ + 2pqc + pq² = c³.
-Substituting:
-p²c = e^{iτ}cos²τ · e^{-i3τ/2} = e^{-iτ/2}cos²τ.
+Substituting: p²c = e^{iτ}cos²τ · e^{-i3τ/2} = e^{-iτ/2}cos²τ.
 q³ = (-i)³e^{i3τ/2}sin³τ = i e^{i3τ/2}sin³τ.
 2pqc = 2(-i e^{iτ}cosτ sinτ)e^{-i3τ/2} = -2i e^{-iτ/2}cosτ sinτ.
 pq² = (-i e^{iτ}cosτ sinτ)(-e^{iτ}sin²τ) = i e^{2iτ}cosτ sin³τ.
@@ -971,8 +933,7 @@ Let me set x = τ/2 to simplify. Then e^{-i3τ} = e^{-i6x}, etc. Hmm, still mess
 Let me try a different parameterization. Let me compute numerically.
 
 τ = 0: e^{-i0} + i e^{i0}·0 = 1 + 0 = 1 = cos0 ✓.
-τ = π: e^{-i3π} + i e^{-iπ}·0 = -1 + 0 = -1. cosπ = -1. ✓
-τ = 2π: same as τ=0.
+τ = π: e^{-i3π} + i e^{-iπ}·0 = -1 + 0 = -1. cosπ = -1. ✓ τ = 2π: same as τ=0.
 
 τ = π/3: e^{-iπ} + i e^{-iπ/3}·(√3/2) = -1 + i(1/2 - i√3/2)(√3/2) = -1 + (i√3/2 + 3/4)/2... let me compute. e^{-iπ/3} = 1/2 - i√3/2. i·e^{-iπ/3}·sin(π/3) = i(1/2 - i√3/2)(√3/2) = (i√3/2 + 3/4). So LHS = -1 + i√3/2 + 3/4 = -1/4 + i√3/2. RHS = cos(π/3) = 1/2. -1/4 + i√3/2 ≠ 1/2. ✗
 
@@ -1039,10 +1000,7 @@ From (1)=(3) and (1)=(4) and (1)=(2). If all four are necessary, then τ=nπ (fr
 
 At τ=π: p=-i, q=0, c=i.
 
-(1): c³ = i³ = -i. ✓
-(2): p²c + q³ + 2pqc + pq² = (-i)²·i + 0 + 0 + 0 = (-1)i = -i. ✓
-(3): pqc + p²c + c²q = 0 + (-i)²·i + 0 = -i. ✓
-(4): pqc + pq² + q²c + p²q + cp² = 0 + 0 + 0 + 0 + i·(-1) = -i. ✓
+(1): c³ = i³ = -i. ✓ (2): p²c + q³ + 2pqc + pq² = (-i)²·i + 0 + 0 + 0 = (-1)i = -i. ✓ (3): pqc + p²c + c²q = 0 + (-i)²·i + 0 = -i. ✓ (4): pqc + pq² + q²c + p²q + cp² = 0 + 0 + 0 + 0 + i·(-1) = -i. ✓
 
 Great, all four equal at τ=π. ✓
 

@@ -259,15 +259,27 @@ S_5 = (0,e1,e2,P_5,P_1)
 
 The 3 corrections to (0,e1):
 
-(0,e1,P_1,P_2,P_3)(0,e1,P_1,P_3,P_4)(0,e1,P_1,P_4,P_5)
+(0,e1,P_1,P_2,P_3)
+
+(0,e1,P_1,P_3,P_4)
+
+(0,e1,P_1,P_4,P_5)
 
 3 to (0,e2):
 
-(0,e2,P_1,P_2,P_3)(0,e2,P_1,P_3,P_4)(0,e2,P_1,P_4,P_5)
+(0,e2,P_1,P_2,P_3)
+
+(0,e2,P_1,P_3,P_4)
+
+(0,e2,P_1,P_4,P_5)
 
 3 to (e1,e2):
 
-(e1,e2,P_1,P_2,P_3)(e1,e2,P_1,P_3,P_4)(e1,e2,P_1,P_4,P_5)
+(e1,e2,P_1,P_2,P_3)
+
+(e1,e2,P_1,P_3,P_4)
+
+(e1,e2,P_1,P_4,P_5)
 
 Now I need to check other edges. The edges of the full complex:
 
@@ -458,7 +470,17 @@ S_1 = (0,e1,e2,P_1,P_2)
 
 S_5 = (0,e1,e2,P_5,P_1)
 
-(0,e1,P_1,P_2,P_3)(0,e1,P_1,P_3,P_4)(0,e1,P_1,P_4,P_5)(0,e2,P_1,P_2,P_3)(0,e2,P_1,P_3,P_4)(0,e2,P_1,P_4,P_5)
+(0,e1,P_1,P_2,P_3)
+
+(0,e1,P_1,P_3,P_4)
+
+(0,e1,P_1,P_4,P_5)
+
+(0,e2,P_1,P_2,P_3)
+
+(0,e2,P_1,P_3,P_4)
+
+(0,e2,P_1,P_4,P_5)
 
 That&#x27;s 8 simplices, so 8 link triangles.
 
@@ -556,7 +578,11 @@ Hmm, let me check edge (P_1, P_2). What simplices contain P_1 and P_2?
 
 S_1 = (0,e1,e2,P_1,P_2)
 
-(0,e1,P_1,P_2,P_3)(0,e2,P_1,P_2,P_3)(e1,e2,P_1,P_2,P_3)
+(0,e1,P_1,P_2,P_3)
+
+(0,e2,P_1,P_2,P_3)
+
+(e1,e2,P_1,P_2,P_3)
 
 (0,e1,P_1,P_4,P_5)? No, that doesn&#x27;t have P_2
 
@@ -640,7 +666,17 @@ For (e1,e2,P_1,P_2,P_3): tetrahedra containing (P_1,P_2): (e1,e2,P_1,P_2), (e1,P
 
 Distinct tetrahedra containing (P_1,P_2):
 
-(0,e1,P_1,P_2)(0,e2,P_1,P_2)(e1,e2,P_1,P_2)(0,P_3,P_1,P_2)(e1,P_3,P_1,P_2)(e2,P_3,P_1,P_2)
+(0,e1,P_1,P_2)
+
+(0,e2,P_1,P_2)
+
+(e1,e2,P_1,P_2)
+
+(0,P_3,P_1,P_2)
+
+(e1,P_3,P_1,P_2)
+
+(e2,P_3,P_1,P_2)
 
 That&#x27;s 6 tetrahedra, so 6 link edges.
 
@@ -692,15 +728,9 @@ Link vertices: 0, e1, e2, P_2, P_4 (5 vertices)
 
 Tetrahedra containing (P_1,P_3): each of the 6 4-simplices contributes 3 tetrahedra containing (P_1,P_3).
 
-(0,e1,P_1,P_2,P_3): (0,e1,P_1,P_3), (0,P_2,P_1,P_3), (e1,P_2,P_1,P_3)
-(0,e1,P_1,P_3,P_4): (0,e1,P_1,P_3), (0,P_4,P_1,P_3), (e1,P_4,P_1,P_3)
-(0,e2,P_1,P_2,P_3): (0,e2,P_1,P_3), (0,P_2,P_1,P_3), (e2,P_2,P_1,P_3)
-(0,e2,P_1,P_3,P_4): (0,e2,P_1,P_3), (0,P_4,P_1,P_3), (e2,P_4,P_1,P_3)
-(e1,e2,P_1,P_2,P_3): (e1,e2,P_1,P_3), (e1,P_2,P_1,P_3), (e2,P_2,P_1,P_3)
-(e1,e2,P_1,P_3,P_4): (e1,e2,P_1,P_3), (e1,P_4,P_1,P_3), (e2,P_4,P_1,P_3)
+(0,e1,P_1,P_2,P_3): (0,e1,P_1,P_3), (0,P_2,P_1,P_3), (e1,P_2,P_1,P_3) (0,e1,P_1,P_3,P_4): (0,e1,P_1,P_3), (0,P_4,P_1,P_3), (e1,P_4,P_1,P_3) (0,e2,P_1,P_2,P_3): (0,e2,P_1,P_3), (0,P_2,P_1,P_3), (e2,P_2,P_1,P_3) (0,e2,P_1,P_3,P_4): (0,e2,P_1,P_3), (0,P_4,P_1,P_3), (e2,P_4,P_1,P_3) (e1,e2,P_1,P_2,P_3): (e1,e2,P_1,P_3), (e1,P_2,P_1,P_3), (e2,P_2,P_1,P_3) (e1,e2,P_1,P_3,P_4): (e1,e2,P_1,P_3), (e1,P_4,P_1,P_3), (e2,P_4,P_1,P_3)
 
-Distinct tetrahedra containing (P_1,P_3):
-(0,e1,P_1,P_3), (0,P_2,P_1,P_3), (e1,P_2,P_1,P_3), (0,P_4,P_1,P_3), (e1,P_4,P_1,P_3), (0,e2,P_1,P_3), (e2,P_2,P_1,P_3), (e2,P_4,P_1,P_3), (e1,e2,P_1,P_3)
+Distinct tetrahedra containing (P_1,P_3): (0,e1,P_1,P_3), (0,P_2,P_1,P_3), (e1,P_2,P_1,P_3), (0,P_4,P_1,P_3), (e1,P_4,P_1,P_3), (0,e2,P_1,P_3), (e2,P_2,P_1,P_3), (e2,P_4,P_1,P_3), (e1,e2,P_1,P_3)
 
 That&#x27;s 9 tetrahedra → 9 link edges.
 
@@ -712,16 +742,7 @@ Link has:
 
 Wait, for K_5 we&#x27;d have 10 edges. We have 9, so one edge is missing. Let me see which one.
 
-Edges from tetrahedra (pairs of the 5 vertices):
-(0,e1,P_1,P_3) → (0,e1)
-(0,P_2,P_1,P_3) → (0,P_2)
-(e1,P_2,P_1,P_3) → (e1,P_2)
-(0,P_4,P_1,P_3) → (0,P_4)
-(e1,P_4,P_1,P_3) → (e1,P_4)
-(0,e2,P_1,P_3) → (0,e2)
-(e2,P_2,P_1,P_3) → (e2,P_2)
-(e2,P_4,P_1,P_3) → (e2,P_4)
-(e1,e2,P_1,P_3) → (e1,e2)
+Edges from tetrahedra (pairs of the 5 vertices): (0,e1,P_1,P_3) → (0,e1) (0,P_2,P_1,P_3) → (0,P_2) (e1,P_2,P_1,P_3) → (e1,P_2) (0,P_4,P_1,P_3) → (0,P_4) (e1,P_4,P_1,P_3) → (e1,P_4) (0,e2,P_1,P_3) → (0,e2) (e2,P_2,P_1,P_3) → (e2,P_2) (e2,P_4,P_1,P_3) → (e2,P_4) (e1,e2,P_1,P_3) → (e1,e2)
 
 Missing: (P_2,P_4)
 
@@ -756,8 +777,7 @@ Simplex (0,e2,P_1,P_3,P_4): link triangle (0, e2, P_4)
 Simplex (e1,e2,P_1,P_2,P_3): link triangle (e1, e2, P_2)
 Simplex (e1,e2,P_1,P_3,P_4): link triangle (e1, e2, P_4)
 
-So the link has 5 vertices {0, e1, e2, P_2, P_4} and 6 triangles:
-(0,e1,P_2), (0,e1,P_4), (0,e2,P_2), (0,e2,P_4), (e1,e2,P_2), (e1,e2,P_4)
+So the link has 5 vertices {0, e1, e2, P_2, P_4} and 6 triangles: (0,e1,P_2), (0,e1,P_4), (0,e2,P_2), (0,e2,P_4), (e1,e2,P_2), (e1,e2,P_4)
 
 Let me check that these form S²:
 
@@ -811,11 +831,7 @@ P_4: (0,e1,P_4), (0,e2,P_4), (e1,e2,P_4) → 3 triangles
 
 For each vertex, neighbors and edges among them form a cycle (to check manifold condition):
 
-Around vertex 0: triangles containing 0 give neighbor edges:
-(0,e1,P_2) → edge (e1,P_2)
-(0,e1,P_4) → edge (e1,P_4)
-(0,e2,P_2) → edge (e2,P_2)
-(0,e2,P_4) → edge (e2,P_4)
+Around vertex 0: triangles containing 0 give neighbor edges: (0,e1,P_2) → edge (e1,P_2) (0,e1,P_4) → edge (e1,P_4) (0,e2,P_2) → edge (e2,P_2) (0,e2,P_4) → edge (e2,P_4)
 Neighbors: e1, e2, P_2, P_4. Edges among them: (e1,P_2), (e1,P_4), (e2,P_2), (e2,P_4). Also (e1,e2) and (P_2,P_4)?
 
 Is (e1,e2) among neighbors of 0? From (0,e1,P_2) and (0,e2,P_2), they share... wait, edges among neighbors come from triangles containing 0. Triangles with 0: (0,e1,P_2), (0,e1,P_4), (0,e2,P_2), (0,e2,P_4). So edges among neighbors {e1, e2, P_2, P_4}:
@@ -843,8 +859,7 @@ Edges among neighbors:
 
 (e2,P_2) from (e1,e2,P_2)
 
-(e2,P_4) from (e1,e2,P_4)
-4-cycle 0-P_2-e2-P_4-0. ✓
+(e2,P_4) from (e1,e2,P_4) 4-cycle 0-P_2-e2-P_4-0. ✓
 
 Around vertex e2: same by symmetry. ✓
 
@@ -889,12 +904,9 @@ From (e1,e2,P_1,P_2,P_3): (e1,e2,P_1,P_2), (e1,e2,P_1,P_3), (e1,e2,P_2,P_3) → 
 From (e1,e2,P_1,P_3,P_4): link edges (P_1,P_3), (P_1,P_4), (P_3,P_4)
 From (e1,e2,P_1,P_4,P_5): link edges (P_1,P_4), (P_1,P_5), (P_4,P_5)
 
-Union of link edges:
-(0,P_1), (0,P_2), (0,P_5), (P_1,P_2), (P_1,P_5), (P_1,P_3), (P_2,P_3), (P_1,P_4), (P_3,P_4), (P_4,P_5)
+Union of link edges: (0,P_1), (0,P_2), (0,P_5), (P_1,P_2), (P_1,P_5), (P_1,P_3), (P_2,P_3), (P_1,P_4), (P_3,P_4), (P_4,P_5)
 
-Wait let me recount:
-(0,P_1), (0,P_2), (0,P_5)
-(P_1,P_2), (P_1,P_3), (P_1,P_4), (P_1,P_5) (P_2,P_3)(P_3,P_4)(P_4,P_5)
+Wait let me recount: (0,P_1), (0,P_2), (0,P_5) (P_1,P_2), (P_1,P_3), (P_1,P_4), (P_1,P_5) (P_2,P_3) (P_3,P_4) (P_4,P_5)
 
 That&#x27;s 3 + 4 + 1 + 1 + 1 = 10 edges. Hmm, but expected 9.
 
@@ -982,10 +994,7 @@ For (e1,e2,P_1,P_2,P_3): (P_1,P_2), (P_1,P_3), (P_2,P_3)
 For (e1,e2,P_1,P_3,P_4): (P_1,P_3), (P_1,P_4), (P_3,P_4)
 For (e1,e2,P_1,P_4,P_5): (P_1,P_4), (P_1,P_5), (P_4,P_5)
 
-Union of link edges:
-(0,P_1), (0,P_2), (0,P_3), (0,P_4), (0,P_5)
-(P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1)
-(P_1,P_3), (P_1,P_4)
+Union of link edges: (0,P_1), (0,P_2), (0,P_3), (0,P_4), (0,P_5) (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1) (P_1,P_3), (P_1,P_4)
 
 That&#x27;s 5 + 5 + 2 = 12 edges.
 
@@ -1019,10 +1028,7 @@ For (0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2) → (P_1,P_2), (P_1,P_3), (P_2,P_3)
 For (0,e1,P_1,P_3,P_4): (P_1,P_3), (P_1,P_4), (P_3,P_4)
 For (0,e1,P_1,P_4,P_5): (P_1,P_4), (P_1,P_5), (P_4,P_5)
 
-Union:
-(e2,P_1), (e2,P_2), (e2,P_3), (e2,P_4), (e2,P_5)
-(P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1)
-(P_1,P_3), (P_1,P_4)
+Union: (e2,P_1), (e2,P_2), (e2,P_3), (e2,P_4), (e2,P_5) (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1) (P_1,P_3), (P_1,P_4)
 
 That&#x27;s 5 + 5 + 2 = 12 edges.
 
@@ -1059,14 +1065,9 @@ Link edges: tetrahedra containing (0,P_3).
 Each of the 6 4-simplices gives 3 tetrahedra with (0,P_3).
 
 S_2 = (0,e1,e2,P_2,P_3): (0,P_3,e1,e2), (0,P_3,e1,P_2), (0,P_3,e2,P_2) → link edges (e1,e2), (e1,P_2), (e2,P_2)
-S_3 = (0,e1,e2,P_3,P_4): (0,P_3,e1,e2), (0,P_3,e1,P_4), (0,P_3,e2,P_4) → (e1,e2), (e1,P_4), (e2,P_4)
-(0,e1,P_1,P_2,P_3): (0,P_3,e1,P_1), (0,P_3,e1,P_2), (0,P_3,P_1,P_2) → (e1,P_1), (e1,P_2), (P_1,P_2)
-(0,e1,P_1,P_3,P_4): (0,P_3,e1,P_1), (0,P_3,e1,P_4), (0,P_3,P_1,P_4) → (e1,P_1), (e1,P_4), (P_1,P_4)
-(0,e2,P_1,P_2,P_3): (0,P_3,e2,P_1), (0,P_3,e2,P_2), (0,P_3,P_1,P_2) → (e2,P_1), (e2,P_2), (P_1,P_2)
-(0,e2,P_1,P_3,P_4): (0,P_3,e2,P_1), (0,P_3,e2,P_4), (0,P_3,P_1,P_4) → (e2,P_1), (e2,P_4), (P_1,P_4)
+S_3 = (0,e1,e2,P_3,P_4): (0,P_3,e1,e2), (0,P_3,e1,P_4), (0,P_3,e2,P_4) → (e1,e2), (e1,P_4), (e2,P_4) (0,e1,P_1,P_2,P_3): (0,P_3,e1,P_1), (0,P_3,e1,P_2), (0,P_3,P_1,P_2) → (e1,P_1), (e1,P_2), (P_1,P_2) (0,e1,P_1,P_3,P_4): (0,P_3,e1,P_1), (0,P_3,e1,P_4), (0,P_3,P_1,P_4) → (e1,P_1), (e1,P_4), (P_1,P_4) (0,e2,P_1,P_2,P_3): (0,P_3,e2,P_1), (0,P_3,e2,P_2), (0,P_3,P_1,P_2) → (e2,P_1), (e2,P_2), (P_1,P_2) (0,e2,P_1,P_3,P_4): (0,P_3,e2,P_1), (0,P_3,e2,P_4), (0,P_3,P_1,P_4) → (e2,P_1), (e2,P_4), (P_1,P_4)
 
-Union of link edges:
-(e1,e2), (e1,P_1), (e1,P_2), (e1,P_4), (e2,P_1), (e2,P_2), (e2,P_4), (P_1,P_2), (P_1,P_4)
+Union of link edges: (e1,e2), (e1,P_1), (e1,P_2), (e1,P_4), (e2,P_1), (e2,P_2), (e2,P_4), (P_1,P_2), (P_1,P_4)
 
 That&#x27;s 9 edges.
 
@@ -1110,13 +1111,7 @@ So link of (0,P_3) is S². ✓
 
 Now edge (P_1, P_3) we checked earlier. What about edge (P_1, P_4)? Let me check.
 
-Simplices containing (P_1, P_4):
-(0,e1,P_1,P_3,P_4): yes
-(0,e1,P_1,P_4,P_5): yes
-(0,e2,P_1,P_3,P_4): yes
-(0,e2,P_1,P_4,P_5): yes
-(e1,e2,P_1,P_3,P_4): yes
-(e1,e2,P_1,P_4,P_5): yes
+Simplices containing (P_1, P_4): (0,e1,P_1,P_3,P_4): yes (0,e1,P_1,P_4,P_5): yes (0,e2,P_1,P_3,P_4): yes (0,e2,P_1,P_4,P_5): yes (e1,e2,P_1,P_3,P_4): yes (e1,e2,P_1,P_4,P_5): yes
 Book sides: none (no book side has both P_1 and P_4)
 
 6 simplices.
@@ -1133,16 +1128,9 @@ Distinct: (0,P_1,P_4), (e1,P_1,P_4), (e2,P_1,P_4), (P_3,P_1,P_4), (P_5,P_1,P_4).
 
 Link vertices: 0, e1, e2, P_3, P_5 (5 vertices)
 
-Link edges (tetrahedra with (P_1,P_4)):
-(0,e1,P_1,P_3,P_4): (0,P_1,P_4,e1), (0,P_1,P_4,P_3), (e1,P_1,P_4,P_3) → (0,e1), (0,P_3), (e1,P_3)
-(0,e1,P_1,P_4,P_5): (0,P_1,P_4,e1), (0,P_1,P_4,P_5), (e1,P_1,P_4,P_5) → (0,e1), (0,P_5), (e1,P_5)
-(0,e2,P_1,P_3,P_4): (0,e2), (0,P_3), (e2,P_3)
-(0,e2,P_1,P_4,P_5): (0,e2), (0,P_5), (e2,P_5)
-(e1,e2,P_1,P_3,P_4): (e1,e2), (e1,P_3), (e2,P_3)
-(e1,e2,P_1,P_4,P_5): (e1,e2), (e1,P_5), (e2,P_5)
+Link edges (tetrahedra with (P_1,P_4)): (0,e1,P_1,P_3,P_4): (0,P_1,P_4,e1), (0,P_1,P_4,P_3), (e1,P_1,P_4,P_3) → (0,e1), (0,P_3), (e1,P_3) (0,e1,P_1,P_4,P_5): (0,P_1,P_4,e1), (0,P_1,P_4,P_5), (e1,P_1,P_4,P_5) → (0,e1), (0,P_5), (e1,P_5) (0,e2,P_1,P_3,P_4): (0,e2), (0,P_3), (e2,P_3) (0,e2,P_1,P_4,P_5): (0,e2), (0,P_5), (e2,P_5) (e1,e2,P_1,P_3,P_4): (e1,e2), (e1,P_3), (e2,P_3) (e1,e2,P_1,P_4,P_5): (e1,e2), (e1,P_5), (e2,P_5)
 
-Union:
-(0,e1), (0,P_3), (e1,P_3), (0,P_5), (e1,P_5), (0,e2), (e2,P_3), (e2,P_5), (e1,e2)
+Union: (0,e1), (0,P_3), (e1,P_3), (0,P_5), (e1,P_5), (0,e2), (e2,P_3), (e2,P_5), (e1,e2)
 
 9 edges.
 
@@ -1181,9 +1169,7 @@ Distinct: (0,P_1,P_2), (0,e1,P_2), (0,e2,P_2), (0,P_2,P_3). 4 vertices.
 Link edges (tetrahedra with (0,P_2)): 4 simplices × 3 tetrahedra each = 12 tetrahedra (some may coincide).
 
 S_1: (0,e1,e2,P_1,P_2) → (0,P_2,e1,e2), (0,P_2,e1,P_1), (0,P_2,e2,P_1) → (e1,e2), (e1,P_1), (e2,P_1)
-S_2: (0,e1,e2,P_2,P_3) → (e1,e2), (e1,P_3), (e2,P_3)
-(0,e1,P_1,P_2,P_3): (0,P_2,e1,P_1), (0,P_2,e1,P_3), (0,P_2,P_1,P_3) → (e1,P_1), (e1,P_3), (P_1,P_3)
-(0,e2,P_1,P_2,P_3): (0,P_2,e2,P_1), (0,P_2,e2,P_3), (0,P_2,P_1,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
+S_2: (0,e1,e2,P_2,P_3) → (e1,e2), (e1,P_3), (e2,P_3) (0,e1,P_1,P_2,P_3): (0,P_2,e1,P_1), (0,P_2,e1,P_3), (0,P_2,P_1,P_3) → (e1,P_1), (e1,P_3), (P_1,P_3) (0,e2,P_1,P_2,P_3): (0,P_2,e2,P_1), (0,P_2,e2,P_3), (0,P_2,P_1,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
 
 Union: (e1,e2), (e1,P_1), (e2,P_1), (e1,P_3), (e2,P_3), (P_1,P_3)
 
@@ -1220,11 +1206,7 @@ Distinct: (0,P_3,P_4), (0,e1,P_4), (0,e2,P_4), (0,P_4,P_5), (0,P_1,P_4). 5 verti
 Link edges (tetrahedra with (0,P_4)):
 
 S_3 = (0,e1,e2,P_3,P_4): (0,P_4,e1,e2), (0,P_4,e1,P_3), (0,P_4,e2,P_3) → (e1,e2), (e1,P_3), (e2,P_3)
-S_4 = (0,e1,e2,P_4,P_5): (e1,e2), (e1,P_5), (e2,P_5)
-(0,e1,P_1,P_3,P_4): (0,P_4,e1,P_1), (0,P_4,e1,P_3), (0,P_4,P_1,P_3) → (e1,P_1), (e1,P_3), (P_1,P_3)
-(0,e1,P_1,P_4,P_5): (0,P_4,e1,P_1), (0,P_4,e1,P_5), (0,P_4,P_1,P_5) → (e1,P_1), (e1,P_5), (P_1,P_5)
-(0,e2,P_1,P_3,P_4): (0,P_4,e2,P_1), (0,P_4,e2,P_3), (0,P_4,P_1,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
-(0,e2,P_1,P_4,P_5): (0,P_4,e2,P_1), (0,P_4,e2,P_5), (0,P_4,P_1,P_5) → (e2,P_1), (e2,P_5), (P_1,P_5)
+S_4 = (0,e1,e2,P_4,P_5): (e1,e2), (e1,P_5), (e2,P_5) (0,e1,P_1,P_3,P_4): (0,P_4,e1,P_1), (0,P_4,e1,P_3), (0,P_4,P_1,P_3) → (e1,P_1), (e1,P_3), (P_1,P_3) (0,e1,P_1,P_4,P_5): (0,P_4,e1,P_1), (0,P_4,e1,P_5), (0,P_4,P_1,P_5) → (e1,P_1), (e1,P_5), (P_1,P_5) (0,e2,P_1,P_3,P_4): (0,P_4,e2,P_1), (0,P_4,e2,P_3), (0,P_4,P_1,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3) (0,e2,P_1,P_4,P_5): (0,P_4,e2,P_1), (0,P_4,e2,P_5), (0,P_4,P_1,P_5) → (e2,P_1), (e2,P_5), (P_1,P_5)
 
 Union: (e1,e2), (e1,P_3), (e2,P_3), (e1,P_5), (e2,P_5), (e1,P_1), (e2,P_1), (P_1,P_3), (P_1,P_5)
 
@@ -1234,11 +1216,7 @@ Union: (e1,e2), (e1,P_3), (e2,P_3), (e1,P_5), (e2,P_5), (e1,P_1), (e2,P_1), (P_1
 
 Link triangles (6 simplices):
 S_3 → (e1, e2, P_3)
-S_4 → (e1, e2, P_5)
-(0,e1,P_1,P_3,P_4) → (e1, P_1, P_3)
-(0,e1,P_1,P_4,P_5) → (e1, P_1, P_5)
-(0,e2,P_1,P_3,P_4) → (e2, P_1, P_3)
-(0,e2,P_1,P_4,P_5) → (e2, P_1, P_5)
+S_4 → (e1, e2, P_5) (0,e1,P_1,P_3,P_4) → (e1, P_1, P_3) (0,e1,P_1,P_4,P_5) → (e1, P_1, P_5) (0,e2,P_1,P_3,P_4) → (e2, P_1, P_3) (0,e2,P_1,P_4,P_5) → (e2, P_1, P_5)
 
 Similar to (0,P_3) case (with P_2 → P_5). By symmetry, S². ✓
 
@@ -1252,39 +1230,26 @@ Corrections: (0,e1,P_1,P_3,P_4), (0,e1,P_1,P_4,P_5), (e1,e2,P_1,P_3,P_4), (e1,e2
 
 Link vertices (triangles with (e1,P_4)):
 S_3: (0,P_4,e1), (e2,P_4,e1), (P_3,P_4,e1)
-S_4: (0,P_4,e1), (e2,P_4,e1), (P_5,P_4,e1)
-(0,e1,P_1,P_3,P_4): (0,P_4,e1), (P_1,P_4,e1), (P_3,P_4,e1)
-(0,e1,P_1,P_4,P_5): (0,P_4,e1), (P_1,P_4,e1), (P_5,P_4,e1)
-(e1,e2,P_1,P_3,P_4): (e2,P_4,e1), (P_1,P_4,e1), (P_3,P_4,e1)
-(e1,e2,P_1,P_4,P_5): (e2,P_4,e1), (P_1,P_4,e1), (P_5,P_4,e1)
+S_4: (0,P_4,e1), (e2,P_4,e1), (P_5,P_4,e1) (0,e1,P_1,P_3,P_4): (0,P_4,e1), (P_1,P_4,e1), (P_3,P_4,e1) (0,e1,P_1,P_4,P_5): (0,P_4,e1), (P_1,P_4,e1), (P_5,P_4,e1) (e1,e2,P_1,P_3,P_4): (e2,P_4,e1), (P_1,P_4,e1), (P_3,P_4,e1) (e1,e2,P_1,P_4,P_5): (e2,P_4,e1), (P_1,P_4,e1), (P_5,P_4,e1)
 
 Distinct: (0,e1,P_4), (e1,e2,P_4), (e1,P_3,P_4), (e1,P_4,P_5), (e1,P_1,P_4). 5 vertices.
 
 Link edges (tetrahedra with (e1,P_4)):
 
 S_3 = (0,e1,e2,P_3,P_4): (0,e1,P_4,e2), (0,e1,P_4,P_3), (e1,e2,P_4,P_3) → (0,e2), (0,P_3), (e2,P_3)
-S_4 = (0,e1,e2,P_4,P_5): (0,e1,P_4,e2), (0,e1,P_4,P_5), (e1,e2,P_4,P_5) → (0,e2), (0,P_5), (e2,P_5)
-(0,e1,P_1,P_3,P_4): (0,e1,P_4,P_1), (0,e1,P_4,P_3), (e1,P_1,P_4,P_3) → (0,P_1), (0,P_3), (P_1,P_3)
-(0,e1,P_1,P_4,P_5): (0,e1,P_4,P_1), (0,e1,P_4,P_5), (e1,P_1,P_4,P_5) → (0,P_1), (0,P_5), (P_1,P_5)
-(e1,e2,P_1,P_3,P_4): (e1,e2,P_4,P_1), (e1,e2,P_4,P_3), (e2,P_1,P_4,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
-(e1,e2,P_1,P_4,P_5): (e1,e2,P_4,P_1), (e1,e2,P_4,P_5), (e2,P_1,P_4,P_5) → (e2,P_1), (e2,P_5), (P_1,P_5)
+S_4 = (0,e1,e2,P_4,P_5): (0,e1,P_4,e2), (0,e1,P_4,P_5), (e1,e2,P_4,P_5) → (0,e2), (0,P_5), (e2,P_5) (0,e1,P_1,P_3,P_4): (0,e1,P_4,P_1), (0,e1,P_4,P_3), (e1,P_1,P_4,P_3) → (0,P_1), (0,P_3), (P_1,P_3) (0,e1,P_1,P_4,P_5): (0,e1,P_4,P_1), (0,e1,P_4,P_5), (e1,P_1,P_4,P_5) → (0,P_1), (0,P_5), (P_1,P_5) (e1,e2,P_1,P_3,P_4): (e1,e2,P_4,P_1), (e1,e2,P_4,P_3), (e2,P_1,P_4,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3) (e1,e2,P_1,P_4,P_5): (e1,e2,P_4,P_1), (e1,e2,P_4,P_5), (e2,P_1,P_4,P_5) → (e2,P_1), (e2,P_5), (P_1,P_5)
 
 Union: (0,e2), (0,P_3), (e2,P_3), (0,P_5), (e2,P_5), (0,P_1), (P_1,P_3), (P_1,P_5), (e2,P_1)
 
 Wait, let me also check (e2,P_1) appears; (e1,e2,P_4,P_1) gives (e2,P_1). Yes.
 
-So 9 edges:
-(0,e2), (0,P_3), (0,P_5), (0,P_1), (e2,P_3), (e2,P_5), (e2,P_1), (P_1,P_3), (P_1,P_5)
+So 9 edges: (0,e2), (0,P_3), (0,P_5), (0,P_1), (e2,P_3), (e2,P_5), (e2,P_1), (P_1,P_3), (P_1,P_5)
 
 9 edges. χ = 5 - 9 + 6 = 2. ✓
 
 Link triangles (6):
 S_3 → (0, e2, P_3)
-S_4 → (0, e2, P_5)
-(0,e1,P_1,P_3,P_4) → (0, P_1, P_3)
-(0,e1,P_1,P_4,P_5) → (0, P_1, P_5)
-(e1,e2,P_1,P_3,P_4) → (e2, P_1, P_3)
-(e1,e2,P_1,P_4,P_5) → (e2, P_1, P_5)
+S_4 → (0, e2, P_5) (0,e1,P_1,P_3,P_4) → (0, P_1, P_3) (0,e1,P_1,P_4,P_5) → (0, P_1, P_5) (e1,e2,P_1,P_3,P_4) → (e2, P_1, P_3) (e1,e2,P_1,P_4,P_5) → (e2, P_1, P_5)
 
 Check manifold property:
 Vertex 0: triangles 1, 2, 3, 4. Neighbors: e2, P_3, P_5, P_1. Edges: e2-P_3 (1), e2-P_5 (2), P_1-P_3 (3), P_1-P_5 (4). Also e2-P_1? From (e1,e2,P_4,P_1): the link edge in the triangle (0,e2,P_3) doesn&#x27;t directly give e2-P_1... hmm wait, I need to think about edges among neighbors of vertex 0 in the link of edge (e1,P_4).
@@ -1381,8 +1346,7 @@ Edges among neighbors of 0: (e2,P_3), (e2,P_5), (P_1,P_3), (P_1,P_5).
 
 Wait, I previously said (e2,P_1) too, but that came from tetrahedra with (e1,P_4), not from triangles containing 0 in the link.
 
-Let me be careful. Two different things:
-(a) Edges in the link of (e1,P_4): come from tetrahedra containing (e1,P_4).
+Let me be careful. Two different things: (a) Edges in the link of (e1,P_4): come from tetrahedra containing (e1,P_4).
 (b) Edges among neighbors of 0 in the link: come from triangles in the link (i.e., 4-simplices containing (e1,P_4)) that contain 0.
 
 So (b) is: triangles in link containing 0, which is simplices 1-4 above. Each gives one edge among the neighbors of 0.
@@ -1501,31 +1465,16 @@ Total 8 simplices.
 
 Triangles containing (e1,P_1):
 S_1 = (0,e1,e2,P_1,P_2): (0,e1,P_1), (e2,e1,P_1), (P_2,e1,P_1)
-S_5 = (0,e1,e2,P_5,P_1): (0,e1,P_1), (e2,e1,P_1), (P_5,e1,P_1)
-(0,e1,P_1,P_2,P_3): (0,e1,P_1), (P_2,e1,P_1), (P_3,e1,P_1)
-(0,e1,P_1,P_3,P_4): (0,e1,P_1), (P_3,e1,P_1), (P_4,e1,P_1)
-(0,e1,P_1,P_4,P_5): (0,e1,P_1), (P_4,e1,P_1), (P_5,e1,P_1)
-(e1,e2,P_1,P_2,P_3): (e2,e1,P_1), (P_2,e1,P_1), (P_3,e1,P_1)
-(e1,e2,P_1,P_3,P_4): (e2,e1,P_1), (P_3,e1,P_1), (P_4,e1,P_1)
-(e1,e2,P_1,P_4,P_5): (e2,e1,P_1), (P_4,e1,P_1), (P_5,e1,P_1)
+S_5 = (0,e1,e2,P_5,P_1): (0,e1,P_1), (e2,e1,P_1), (P_5,e1,P_1) (0,e1,P_1,P_2,P_3): (0,e1,P_1), (P_2,e1,P_1), (P_3,e1,P_1) (0,e1,P_1,P_3,P_4): (0,e1,P_1), (P_3,e1,P_1), (P_4,e1,P_1) (0,e1,P_1,P_4,P_5): (0,e1,P_1), (P_4,e1,P_1), (P_5,e1,P_1) (e1,e2,P_1,P_2,P_3): (e2,e1,P_1), (P_2,e1,P_1), (P_3,e1,P_1) (e1,e2,P_1,P_3,P_4): (e2,e1,P_1), (P_3,e1,P_1), (P_4,e1,P_1) (e1,e2,P_1,P_4,P_5): (e2,e1,P_1), (P_4,e1,P_1), (P_5,e1,P_1)
 
 Distinct: (0,e1,P_1), (e2,e1,P_1), (P_2,e1,P_1), (P_3,e1,P_1), (P_4,e1,P_1), (P_5,e1,P_1). 6 vertices.
 
 Link edges (tetrahedra with (e1,P_1)): 8 × 3 = 24 tetrahedra (with duplicates).
 
 S_1 = (0,e1,e2,P_1,P_2): tetrahedra with (e1,P_1): (0,e1,e2,P_1), (0,e1,P_1,P_2), (e2,e1,P_1,P_2) → link edges (0,e2), (0,P_2), (e2,P_2)
-S_5 = (0,e1,e2,P_5,P_1): (0,e1,e2,P_1), (0,e1,P_1,P_5), (e2,e1,P_1,P_5) → (0,e2), (0,P_5), (e2,P_5)
-(0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2), (0,e1,P_1,P_3), (e1,P_1,P_2,P_3) → (0,P_2), (0,P_3), (P_2,P_3)
-(0,e1,P_1,P_3,P_4): (0,P_3), (0,P_4), (P_3,P_4)
-(0,e1,P_1,P_4,P_5): (0,P_4), (0,P_5), (P_4,P_5)
-(e1,e2,P_1,P_2,P_3): (e2,P_2), (e2,P_3), (P_2,P_3)
-(e1,e2,P_1,P_3,P_4): (e2,P_3), (e2,P_4), (P_3,P_4)
-(e1,e2,P_1,P_4,P_5): (e2,P_4), (e2,P_5), (P_4,P_5)
+S_5 = (0,e1,e2,P_5,P_1): (0,e1,e2,P_1), (0,e1,P_1,P_5), (e2,e1,P_1,P_5) → (0,e2), (0,P_5), (e2,P_5) (0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2), (0,e1,P_1,P_3), (e1,P_1,P_2,P_3) → (0,P_2), (0,P_3), (P_2,P_3) (0,e1,P_1,P_3,P_4): (0,P_3), (0,P_4), (P_3,P_4) (0,e1,P_1,P_4,P_5): (0,P_4), (0,P_5), (P_4,P_5) (e1,e2,P_1,P_2,P_3): (e2,P_2), (e2,P_3), (P_2,P_3) (e1,e2,P_1,P_3,P_4): (e2,P_3), (e2,P_4), (P_3,P_4) (e1,e2,P_1,P_4,P_5): (e2,P_4), (e2,P_5), (P_4,P_5)
 
-Union of link edges:
-(0,e2), (0,P_2), (0,P_3), (0,P_4), (0,P_5)
-(e2,P_2), (e2,P_3), (e2,P_4), (e2,P_5)
-(P_2,P_3), (P_3,P_4), (P_4,P_5)
+Union of link edges: (0,e2), (0,P_2), (0,P_3), (0,P_4), (0,P_5) (e2,P_2), (e2,P_3), (e2,P_4), (e2,P_5) (P_2,P_3), (P_3,P_4), (P_4,P_5)
 
 12 edges.
 
@@ -1533,13 +1482,7 @@ Union of link edges:
 
 Link triangles (8 simplices):
 S_1 → (0, e2, P_2)
-S_5 → (0, e2, P_5)
-(0,e1,P_1,P_2,P_3) → (0, P_2, P_3)
-(0,e1,P_1,P_3,P_4) → (0, P_3, P_4)
-(0,e1,P_1,P_4,P_5) → (0, P_4, P_5)
-(e1,e2,P_1,P_2,P_3) → (e2, P_2, P_3)
-(e1,e2,P_1,P_3,P_4) → (e2, P_3, P_4)
-(e1,e2,P_1,P_4,P_5) → (e2, P_4, P_5)
+S_5 → (0, e2, P_5) (0,e1,P_1,P_2,P_3) → (0, P_2, P_3) (0,e1,P_1,P_3,P_4) → (0, P_3, P_4) (0,e1,P_1,P_4,P_5) → (0, P_4, P_5) (e1,e2,P_1,P_2,P_3) → (e2, P_2, P_3) (e1,e2,P_1,P_3,P_4) → (e2, P_3, P_4) (e1,e2,P_1,P_4,P_5) → (e2, P_4, P_5)
 
 This looks like a &quot;book of triangles&quot; — 8 triangles with 6 vertices.
 
@@ -1609,8 +1552,7 @@ Let me think about this via counting. If the complex is a closed 4-manifold:
 
 Need to count V, E, F, T, S.
 
-V = 8 (0, e1, e2, P_1..P_5)
-S = 14
+V = 8 (0, e1, e2, P_1..P_5) S = 14
 
 For E, F, T: hard to count directly.
 
@@ -1658,8 +1600,7 @@ Hmm OK, this is very tedious. Let me try to think about what boundary tetrahedra
 
 Tetrahedra on the boundary = tetrahedra appearing in exactly 1 simplex.
 
-Example: in S_1 = (0,e1,e2,P_1,P_2), tetrahedra are:
-(0,e1,e2,P_1), (0,e1,e2,P_2), (0,e1,P_1,P_2), (0,e2,P_1,P_2), (e1,e2,P_1,P_2)
+Example: in S_1 = (0,e1,e2,P_1,P_2), tetrahedra are: (0,e1,e2,P_1), (0,e1,e2,P_2), (0,e1,P_1,P_2), (0,e2,P_1,P_2), (e1,e2,P_1,P_2)
 
 (0,e1,e2,P_1): appears in S_1 and S_5? S_5 = (0,e1,e2,P_5,P_1) — contains (0,e1,e2,P_1) ✓. So 2 simplices. Interior.
 
@@ -1673,21 +1614,11 @@ Example: in S_1 = (0,e1,e2,P_1,P_2), tetrahedra are:
 
 OK so S_1&#x27;s tetrahedra are all interior.
 
-In S_2 = (0,e1,e2,P_2,P_3):
-(0,e1,e2,P_2): S_1 and S_2 ✓
-(0,e1,e2,P_3): S_2 and S_3 ✓
-(0,e1,P_2,P_3): S_2 and (0,e1,P_1,P_2,P_3) ✓
-(0,e2,P_2,P_3): S_2 and (0,e2,P_1,P_2,P_3) ✓
-(e1,e2,P_2,P_3): S_2 and (e1,e2,P_1,P_2,P_3) ✓
+In S_2 = (0,e1,e2,P_2,P_3): (0,e1,e2,P_2): S_1 and S_2 ✓ (0,e1,e2,P_3): S_2 and S_3 ✓ (0,e1,P_2,P_3): S_2 and (0,e1,P_1,P_2,P_3) ✓ (0,e2,P_2,P_3): S_2 and (0,e2,P_1,P_2,P_3) ✓ (e1,e2,P_2,P_3): S_2 and (e1,e2,P_1,P_2,P_3) ✓
 
 All interior!
 
-In (0,e1,P_1,P_2,P_3):
-(0,e1,P_1,P_2): S_1 and this ✓
-(0,e1,P_1,P_3): this and (0,e1,P_1,P_3,P_4) ✓
-(0,e1,P_2,P_3): S_2 and this ✓
-(0,P_1,P_2,P_3): this and (0,e2,P_1,P_2,P_3) ✓
-(e1,P_1,P_2,P_3): this and (e1,e2,P_1,P_2,P_3) ✓
+In (0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2): S_1 and this ✓ (0,e1,P_1,P_3): this and (0,e1,P_1,P_3,P_4) ✓ (0,e1,P_2,P_3): S_2 and this ✓ (0,P_1,P_2,P_3): this and (0,e2,P_1,P_2,P_3) ✓ (e1,P_1,P_2,P_3): this and (e1,e2,P_1,P_2,P_3) ✓
 
 All interior!
 
@@ -1784,12 +1715,7 @@ Wait, link of triangle has vertices = 4-simplices containing the triangle, and e
 
 Actually, the link of triangle τ = (0,e1,P_1) is: vertices = simplices containing τ (5), edges = pairs of simplices sharing a tetrahedron with τ.
 
-Tetrahedra containing (0,e1,P_1):
-(0,e1,e2,P_1): shared by S_1, S_5 → edge (S_1,S_5)
-(0,e1,P_1,P_2): shared by S_1, (0,e1,P_1,P_2,P_3) → edge (S_1, corr1)
-(0,e1,P_1,P_3): shared by (0,e1,P_1,P_2,P_3), (0,e1,P_1,P_3,P_4) → edge (corr1, corr2)
-(0,e1,P_1,P_4): shared by (0,e1,P_1,P_3,P_4), (0,e1,P_1,P_4,P_5) → edge (corr2, corr3)
-(0,e1,P_1,P_5): shared by (0,e1,P_1,P_4,P_5), S_5 → edge (corr3, S_5)
+Tetrahedra containing (0,e1,P_1): (0,e1,e2,P_1): shared by S_1, S_5 → edge (S_1,S_5) (0,e1,P_1,P_2): shared by S_1, (0,e1,P_1,P_2,P_3) → edge (S_1, corr1) (0,e1,P_1,P_3): shared by (0,e1,P_1,P_2,P_3), (0,e1,P_1,P_3,P_4) → edge (corr1, corr2) (0,e1,P_1,P_4): shared by (0,e1,P_1,P_3,P_4), (0,e1,P_1,P_4,P_5) → edge (corr2, corr3) (0,e1,P_1,P_5): shared by (0,e1,P_1,P_4,P_5), S_5 → edge (corr3, S_5)
 
 5 edges forming a 5-cycle: S_1 - S_5 - corr3 - corr2 - corr1 - S_1. ✓ S¹.
 
@@ -1910,11 +1836,7 @@ Tetrahedra: 14 simplices × 5 = 70 / 2 = 35 (if all interior). Let me count dist
 
 Let me just compute χ = V - E + F - T + S.
 
-V = 8
-E = 25
-F = 40
-T = 35 (assuming all interior, so 70/2)
-S = 14
+V = 8 E = 25 F = 40 T = 35 (assuming all interior, so 70/2) S = 14
 
 χ = 8 - 25 + 40 - 35 + 14 = 2.
 
@@ -1998,14 +1920,11 @@ So 11 simplices contain vertex 0.
 
 The link of vertex 0 is a 3-complex (triangulated 3-sphere if manifold). Vertices of link = edges containing 0: (0,e1), (0,e2), (0,P_1), (0,P_2), (0,P_3), (0,P_4), (0,P_5). 7 vertices.
 
-Edges of link = triangles containing 0:
-(0,e1,e2), (0,e1,P_1), (0,e1,P_2), (0,e1,P_3), (0,e1,P_4), (0,e1,P_5), (0,e2,P_1), (0,e2,P_2), (0,e2,P_3), (0,e2,P_4), (0,e2,P_5), (0,P_1,P_2), (0,P_1,P_3), (0,P_1,P_4), (0,P_1,P_5), (0,P_2,P_3), (0,P_3,P_4), (0,P_4,P_5). Let me count: 1 (e1,e2) + 5 (e1,P_j) + 5 (e2,P_j) + 7 (P,P) = 18.
+Edges of link = triangles containing 0: (0,e1,e2), (0,e1,P_1), (0,e1,P_2), (0,e1,P_3), (0,e1,P_4), (0,e1,P_5), (0,e2,P_1), (0,e2,P_2), (0,e2,P_3), (0,e2,P_4), (0,e2,P_5), (0,P_1,P_2), (0,P_1,P_3), (0,P_1,P_4), (0,P_1,P_5), (0,P_2,P_3), (0,P_3,P_4), (0,P_4,P_5). Let me count: 1 (e1,e2) + 5 (e1,P_j) + 5 (e2,P_j) + 7 (P,P) = 18.
 
 Faces of link = tetrahedra containing 0:
 From book: (0,e1,e2,P_1), (0,e1,e2,P_2), (0,e1,e2,P_3), (0,e1,e2,P_4), (0,e1,e2,P_5) = 5
-From corrections:
-(0,e1,P_1,P_2), (0,e1,P_1,P_3), (0,e1,P_1,P_4), (0,e1,P_1,P_5), (0,e1,P_2,P_3), (0,e1,P_3,P_4), (0,e1,P_4,P_5) — 7 from (0,e1) corrections
-(0,e2,P_1,P_2), (0,e2,P_1,P_3), (0,e2,P_1,P_4), (0,e2,P_1,P_5), (0,e2,P_2,P_3), (0,e2,P_3,P_4), (0,e2,P_4,P_5) — 7 from (0,e2) corrections
+From corrections: (0,e1,P_1,P_2), (0,e1,P_1,P_3), (0,e1,P_1,P_4), (0,e1,P_1,P_5), (0,e1,P_2,P_3), (0,e1,P_3,P_4), (0,e1,P_4,P_5) — 7 from (0,e1) corrections (0,e2,P_1,P_2), (0,e2,P_1,P_3), (0,e2,P_1,P_4), (0,e2,P_1,P_5), (0,e2,P_2,P_3), (0,e2,P_3,P_4), (0,e2,P_4,P_5) — 7 from (0,e2) corrections
 
 Total: 5 + 7 + 7 = 19 tetrahedra containing 0.
 
@@ -2025,9 +1944,7 @@ Vertices of link(0) = edges (0,v) in complex: (0,e1), (0,e2), (0,P_1), (0,P_2), 
 
 Edges of link(0) = triangles containing 0 in complex.
 
-Triangles containing 0:
-(0,e1,e2) — 1
-(0,e1,P_j) for j=1..5 — 5. Present? S_1 has (0,e1,P_1), S_5 has (0,e1,P_1) same. S_1 has (0,e1,P_2). S_2 has (0,e1,P_2), (0,e1,P_3). S_3 has (0,e1,P_3), (0,e1,P_4). S_4 has (0,e1,P_4), (0,e1,P_5). S_5 has (0,e1,P_5), (0,e1,P_1). Corrections: (0,e1,P_1,P_2,P_3) has (0,e1,P_1), (0,e1,P_2), (0,e1,P_3). Etc.
+Triangles containing 0: (0,e1,e2) — 1 (0,e1,P_j) for j=1..5 — 5. Present? S_1 has (0,e1,P_1), S_5 has (0,e1,P_1) same. S_1 has (0,e1,P_2). S_2 has (0,e1,P_2), (0,e1,P_3). S_3 has (0,e1,P_3), (0,e1,P_4). S_4 has (0,e1,P_4), (0,e1,P_5). S_5 has (0,e1,P_5), (0,e1,P_1). Corrections: (0,e1,P_1,P_2,P_3) has (0,e1,P_1), (0,e1,P_2), (0,e1,P_3). Etc.
 So (0,e1,P_j) for all j=1..5. 5.
 Similarly (0,e2,P_j) for j=1..5. 5.
 
@@ -2084,27 +2001,13 @@ Corrections (6 containing 0):
 
 (0,e2,P_1,P_4,P_5) → (0,e2,P_1,P_4), (0,e2,P_1,P_5), (0,e2,P_4,P_5), (0,P_1,P_4,P_5)
 
-Distinct tetrahedra containing 0:
-(0,e1,e2,P_1), (0,e1,e2,P_2), (0,e1,e2,P_3), (0,e1,e2,P_4), (0,e1,e2,P_5) — 5 (from book)
-(0,e1,P_1,P_2), (0,e1,P_2,P_3), (0,e1,P_3,P_4), (0,e1,P_4,P_5), (0,e1,P_5,P_1) — 5 (book-ish)
-Also (0,e1,P_1,P_3) — from corrections
-(0,e1,P_1,P_4) — from corrections
-(0,e1,P_1,P_5) — from corrections (and (0,e1,P_5,P_1) is same as (0,e1,P_1,P_5))
+Distinct tetrahedra containing 0: (0,e1,e2,P_1), (0,e1,e2,P_2), (0,e1,e2,P_3), (0,e1,e2,P_4), (0,e1,e2,P_5) — 5 (from book) (0,e1,P_1,P_2), (0,e1,P_2,P_3), (0,e1,P_3,P_4), (0,e1,P_4,P_5), (0,e1,P_5,P_1) — 5 (book-ish)
+Also (0,e1,P_1,P_3) — from corrections (0,e1,P_1,P_4) — from corrections (0,e1,P_1,P_5) — from corrections (and (0,e1,P_5,P_1) is same as (0,e1,P_1,P_5))
 Hmm wait, (0,e1,P_5,P_1) = (0,e1,P_1,P_5). So it&#x27;s already counted. Let me be careful.
 
-(0,e1,P_1,P_2) ✓
-(0,e1,P_2,P_3) ✓
-(0,e1,P_3,P_4) ✓
-(0,e1,P_4,P_5) ✓
-(0,e1,P_5,P_1) = (0,e1,P_1,P_5) ✓
+(0,e1,P_1,P_2) ✓ (0,e1,P_2,P_3) ✓ (0,e1,P_3,P_4) ✓ (0,e1,P_4,P_5) ✓ (0,e1,P_5,P_1) = (0,e1,P_1,P_5) ✓
 
-Additional from corrections:
-(0,e1,P_1,P_3)
-(0,e1,P_1,P_4)
-(0,e1,P_2,P_3) — already have
-(0,e1,P_3,P_4) — already have
-(0,e1,P_4,P_5) — already have
-(0,e1,P_1,P_5) — already have
+Additional from corrections: (0,e1,P_1,P_3) (0,e1,P_1,P_4) (0,e1,P_2,P_3) — already have (0,e1,P_3,P_4) — already have (0,e1,P_4,P_5) — already have (0,e1,P_1,P_5) — already have
 
 So new: (0,e1,P_1,P_3), (0,e1,P_1,P_4).
 
@@ -2199,12 +2102,10 @@ Let me present this in a clean way.
 
 Actually, let me double check the counts for the whole complex to make sure χ = 2 is right.
 
-V = 8 (0, e1, e2, P_1..P_5)
-S = 14 (5 book + 9 corrections)
+V = 8 (0, e1, e2, P_1..P_5) S = 14 (5 book + 9 corrections)
 
 E: Let me recount edges.
-t-edges: (0,e1), (0,e2), (e1,e2) — 3
-t-P edges: for j=1..5: (0,P_j), (e1,P_j), (e2,P_j) — 15
+t-edges: (0,e1), (0,e2), (e1,e2) — 3 t-P edges: for j=1..5: (0,P_j), (e1,P_j), (e2,P_j) — 15
 P-P edges: (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1) from book — 5; (P_1,P_3), (P_1,P_4) from corrections — 2. Total 7.
 
 E = 3 + 15 + 7 = 25.
@@ -2279,18 +2180,12 @@ Edge (P_1, P_5): simplices containing P_1, P_5:
 S_5, (0,e1,P_1,P_4,P_5), (0,e2,P_1,P_4,P_5), (e1,e2,P_1,P_4,P_5). 4 simplices.
 
 Triangles containing (P_1,P_5):
-S_5: (0,P_5,P_1), (e1,P_5,P_1), (e2,P_5,P_1)
-(0,e1,P_1,P_4,P_5): (0,P_1,P_5), (e1,P_1,P_5), (P_4,P_1,P_5)
-(0,e2,P_1,P_4,P_5): (0,P_1,P_5), (e2,P_1,P_5), (P_4,P_1,P_5)
-(e1,e2,P_1,P_4,P_5): (e1,P_1,P_5), (e2,P_1,P_5), (P_4,P_1,P_5)
+S_5: (0,P_5,P_1), (e1,P_5,P_1), (e2,P_5,P_1) (0,e1,P_1,P_4,P_5): (0,P_1,P_5), (e1,P_1,P_5), (P_4,P_1,P_5) (0,e2,P_1,P_4,P_5): (0,P_1,P_5), (e2,P_1,P_5), (P_4,P_1,P_5) (e1,e2,P_1,P_4,P_5): (e1,P_1,P_5), (e2,P_1,P_5), (P_4,P_1,P_5)
 
 Distinct: (0,P_1,P_5), (e1,P_1,P_5), (e2,P_1,P_5), (P_4,P_1,P_5). 4 vertices.
 
 Link edges (tetrahedra with (P_1,P_5)):
-S_5: (0,e1,e2? no)... S_5 = (0,e1,e2,P_5,P_1), tetrahedra with (P_1,P_5): (0,e1,P_5,P_1), (0,e2,P_5,P_1), (e1,e2,P_5,P_1) → (0,e1), (0,e2), (e1,e2)
-(0,e1,P_1,P_4,P_5): (0,e1,P_1,P_5), (0,P_4,P_1,P_5), (e1,P_4,P_1,P_5) → (0,e1), (0,P_4), (e1,P_4)
-(0,e2,P_1,P_4,P_5): (0,e2), (0,P_4), (e2,P_4)
-(e1,e2,P_1,P_4,P_5): (e1,e2), (e1,P_4), (e2,P_4)
+S_5: (0,e1,e2? no)... S_5 = (0,e1,e2,P_5,P_1), tetrahedra with (P_1,P_5): (0,e1,P_5,P_1), (0,e2,P_5,P_1), (e1,e2,P_5,P_1) → (0,e1), (0,e2), (e1,e2) (0,e1,P_1,P_4,P_5): (0,e1,P_1,P_5), (0,P_4,P_1,P_5), (e1,P_4,P_1,P_5) → (0,e1), (0,P_4), (e1,P_4) (0,e2,P_1,P_4,P_5): (0,e2), (0,P_4), (e2,P_4) (e1,e2,P_1,P_4,P_5): (e1,e2), (e1,P_4), (e2,P_4)
 
 Union: (0,e1), (0,e2), (e1,e2), (0,P_4), (e1,P_4), (e2,P_4)
 
@@ -2299,10 +2194,7 @@ Union: (0,e1), (0,e2), (e1,e2), (0,P_4), (e1,P_4), (e2,P_4)
 χ = 4 - 6 + 4 = 2. ✓
 
 Link triangles (4 simplices):
-S_5 → (0, e1, e2)
-(0,e1,P_1,P_4,P_5) → (0, e1, P_4)
-(0,e2,P_1,P_4,P_5) → (0, e2, P_4)
-(e1,e2,P_1,P_4,P_5) → (e1, e2, P_4)
+S_5 → (0, e1, e2) (0,e1,P_1,P_4,P_5) → (0, e1, P_4) (0,e2,P_1,P_4,P_5) → (0, e2, P_4) (e1,e2,P_1,P_4,P_5) → (e1, e2, P_4)
 
 Check: 0 in triangles 1,2,3. Neighbors e1, e2, P_4. Edges among them: e1-e2 (1), e1-P_4 (2), e2-P_4 (3). 3-cycle ✓.
 
@@ -2322,17 +2214,13 @@ Simplices containing (e1, P_2): S_1, S_2, (0,e1,P_1,P_2,P_3), (e1,e2,P_1,P_2,P_3
 
 Triangles containing (e1,P_2):
 S_1: (0,e1,P_2), (e2,e1,P_2), (P_1,e1,P_2)
-S_2: (0,e1,P_2), (e2,e1,P_2), (P_3,e1,P_2)
-(0,e1,P_1,P_2,P_3): (0,e1,P_2), (P_1,e1,P_2), (P_3,e1,P_2)
-(e1,e2,P_1,P_2,P_3): (e2,e1,P_2), (P_1,e1,P_2), (P_3,e1,P_2)
+S_2: (0,e1,P_2), (e2,e1,P_2), (P_3,e1,P_2) (0,e1,P_1,P_2,P_3): (0,e1,P_2), (P_1,e1,P_2), (P_3,e1,P_2) (e1,e2,P_1,P_2,P_3): (e2,e1,P_2), (P_1,e1,P_2), (P_3,e1,P_2)
 
 Distinct: (0,e1,P_2), (e1,e2,P_2), (e1,P_1,P_2), (e1,P_2,P_3). 4 vertices.
 
 Link edges (tetrahedra with (e1,P_2)):
 S_1: (0,e1,e2,P_2), (0,e1,P_1,P_2), (e1,e2,P_1,P_2) → (0,e2), (0,P_1), (e2,P_1)
-S_2: (0,e2), (0,P_3), (e2,P_3)
-(0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2), (0,e1,P_2,P_3), (e1,P_1,P_2,P_3) → (0,P_1), (0,P_3), (P_1,P_3)
-(e1,e2,P_1,P_2,P_3): (e1,e2,P_1,P_2), (e1,e2,P_2,P_3), (e2,P_1,P_2,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
+S_2: (0,e2), (0,P_3), (e2,P_3) (0,e1,P_1,P_2,P_3): (0,e1,P_1,P_2), (0,e1,P_2,P_3), (e1,P_1,P_2,P_3) → (0,P_1), (0,P_3), (P_1,P_3) (e1,e2,P_1,P_2,P_3): (e1,e2,P_1,P_2), (e1,e2,P_2,P_3), (e2,P_1,P_2,P_3) → (e2,P_1), (e2,P_3), (P_1,P_3)
 
 Union: (0,e2), (0,P_1), (e2,P_1), (0,P_3), (e2,P_3), (P_1,P_3)
 
@@ -2342,9 +2230,7 @@ Union: (0,e2), (0,P_1), (e2,P_1), (0,P_3), (e2,P_3), (P_1,P_3)
 
 Link triangles (4 simplices):
 S_1 → (0, e2, P_1)
-S_2 → (0, e2, P_3)
-(0,e1,P_1,P_2,P_3) → (0, P_1, P_3)
-(e1,e2,P_1,P_2,P_3) → (e2, P_1, P_3)
+S_2 → (0, e2, P_3) (0,e1,P_1,P_2,P_3) → (0, P_1, P_3) (e1,e2,P_1,P_2,P_3) → (e2, P_1, P_3)
 
 Check manifold: 0 in triangles 1,2,3. Neighbors: e2, P_1, P_3. Edges: e2-P_1 (1), e2-P_3 (2), P_1-P_3 (3). 3-cycle ✓.
 
@@ -2502,8 +2388,7 @@ After 3 corrections: V=6, E=10+2=12, F=5+3=8, χ=6-12+8=2.
 So Δχ = (E+2, F+3) → Δχ = -2+3 = 1 (from one edge addition and one triangle addition per correction? No, 3 corrections gave 2 new edges and 3 new triangles).
 
 Actually each correction can give multiple edges/triangles. Let me count:
-Correction 1: (0,e1,P_1,P_2,P_3) → link triangle (P_1,P_2,P_3), link edges (P_1,P_2) [exists], (P_2,P_3) [exists], (P_1,P_3) [NEW]
-Δ: +1 triangle, +1 edge. Δχ = -1+1 = 0.
+Correction 1: (0,e1,P_1,P_2,P_3) → link triangle (P_1,P_2,P_3), link edges (P_1,P_2) [exists], (P_2,P_3) [exists], (P_1,P_3) [NEW] Δ: +1 triangle, +1 edge. Δχ = -1+1 = 0.
 
 Wait, that&#x27;s 0? Let me recheck. Adding a triangle with two edges already in the graph adds +1 triangle, +1 edge (the new one). Δχ = -1+1=0.
 

@@ -1,4 +1,4 @@
-# 028-yhteenveto — Yhteenveto I (001–028)
+# 028-yhteenveto(Deepseek) — Yhteenveto I (001–028)
 
 ## Prompt
 Kirjoitaisitko yhteenvedon miten olemme lähestyneet kysymystä ja missä kohtaa ja miten ajattelemalla olemme onnistuneet löytämään edes jotain yleiseen tai ylipäätään suhteellisuusteoriaan liittyvää esittämissämme kysymyksissä?

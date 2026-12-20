@@ -15,78 +15,150 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="050-koodi_v2-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="051-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">051-koodi-konsolituloste-analyysi+052-koodi</span> Analyysi (F): S ∝ V₄ itsesimilaari perhe ja flat=8-lokaaliminimi + Koodi (G): Geometrian karakterisointi <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">051-koodi-konsolituloste-analyysi+052-koodi</span> Analyysi (F): S ∝ V₄ itsesimilaari perhe ja flat=8-lokaaliminimi + Koodi (G): Geometrian karakterisointi <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_009_(F)_volume-constrained_minimization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_009_(F)_volume-constrained_minimization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_009_(F)_volume-constrained_minimization.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_010_(G)_geometry_characterization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[051-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — S ∝ V on tärkein löydös, ja nyt on aika katsoa mitä optimoija löysi
-
-Tulokset ovat erittäin puhtaita. Käyn läpi kolme päähavaintoa ja ehdotan seuraavaa askelta.
-
-## 1. S ∝ V tarkasti — itsesimilaari perhe
-
-Taulukosta F laskettu S/V-suhde:
-
-| V₀/V_base | S_min | **S/V** |
-|---|---|---|
-| 0.25 | 176.21 | 40.42 |
-| 0.50 | 341.79 | 39.19 |
-| 1.00 | 676.78 | **38.80** |
-| 2.00 | 1348.66 | 38.66 |
-| 4.00 | 2693.34 | 38.61 |
-| 8.00 | 5383.19 | 38.59 |
-| 16.00 | 10763.70 | 38.57 |
-| 32.00 | 21624.97 | 38.75 |
-
-Suhde konvergoi **38.57**:ään suurilla V₀:illa. Tämä tarkoittaa:
-
-- **Optimoitu muoto on geometrisesti sama kaikilla V₀:illa** — itsesimilaari perhe
-- **Λ_eff = (1/2)(dS/dV) ≈ 19.3** on hyvin määritelty
-- **S⁴:n Λ_round = 3.69** (aiempi kaava) → **Λ_eff on 5.25 × suurempi**
-
-Fysikaalisesti: 14-simplikaation kompleksi on **olennaisesti &quot;piikikäs&quot;** — se ei ole lähellä pyöreää S⁴:tä. Tämä on odotettua: 14 simplikaatiota on liian vähän muodostamaan sileää 4-palloa. Kvantitatiivinen ero Λ_eff/Λ_round ≈ 5 on kuitenkin suuri ja ansaitsee selityksen.
-
-## 2. Baseline on kaukana optimista — ja flat=8 on erillinen lokaali minimi
-
-- **Baseline: S = 3214.8** (8 flat)
-- **Globaali minimi: S = 676.8** (2 flat) — **79 % pudotus**
-- **Flat=8 lokaali minimi: S = 846** (8 flat) — säilyttää flat-rakenteen!
-
-Tämä on tärkein yksittäinen löydös: **on olemassa lokaali minimi, joka säilyttää 8 flat-kolmiota**. Se on 4× matalampi kuin baseline, mutta 25 % korkeampi kuin globaali minimi. Tämä kertoo, että flat-rakenne ei ole sattumaa — se on aidosti &quot;paikallinen rakenne&quot;, joka kestää optimoinnin.
-
-## 3. Monimutkainen maisema — 6 eri lokaalia minimiä
-
-Multi-start paljasti useita erillisiä minimejä samalla tilavuudella:
-
-| S | flat | min4V | Huomio |
-|---|---|---|---|
-| 676.78 | 2 | 3.80e-2 | globaali, 5/10 start |
-| 713.64 | 4 | 3.77e-2 | lokaali |
-| 718.48 | 4 | 3.34e-2 | lokaali |
-| **845.99** | **8** | 5.62e-4 | **flat-rikas** |
-| 939.72 | 9 | 2.83e-10 | lähes-degeneroitu |
-| 1252.92 | 6 | 4.38e-16 | degeneroitu |
-
-Huomaa: flat=8-minimillä `min4V = 5.6e-4` — yksi simplikaatti on kutistunut 60× pienemmäksi kuin baseline. Se on lähellä degeneraatiota, mutta ei kuitenkaan.
-
-## Mitä seuraavaksi
-
-Kaikki kvantitatiivinen data on nyt kasassa. Seuraava looginen askel on **katsoa, mitä optimoija oikeasti löysi** — eli kuvata globaalin minimin ja flat=8-minimin geometria yksityiskohtaisesti. Tämä vastaa kysymyksiin:
-
-1. **Onko globaali minimi symmetrinen?** Onko P₁..P₅:llä jokin permutaatiosymmetria, vai onko rakenne asymmetrinen?
-2. **Kuinka &quot;säännöllinen&quot; kukin konfiguraatio on?** Särmänpituuksien ja 4-tilavuuksien jakauma kertoo, onko kyseessä &quot;sileä&quot; kompleksi vai hyvin epätasainen.
-3. **Mikä erottaa flat=8-minimin globaalista minimistä?** Mitkä parametrit liikkuivat, mitkä pysyivät?
-4. **Missä 2 flat-kolmiota ovat globaalissa minimissä?** Ovatko ne samat kuin baselinen 8:n osajoukko, vai täysin eri kolmioita?
-
-# Colab-koodi: (G) Geometrian karakterisointi
-
-```python
-# =============================================================
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="051-koodi-konsolituloste.html">📎 051-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-s-v-tarkasti-itsesimilaari-perhe">1. S ∝ V tarkasti — itsesimilaari perhe</a></li>
+<li><a href="#2-baseline-on-kaukana-optimista-ja-flat8-on-erillinen-lokaali-minimi">2. Baseline on kaukana optimista — ja flat=8 on erillinen lokaali minimi</a></li>
+<li><a href="#3-monimutkainen-maisema-6-eri-lokaalia-minimia">3. Monimutkainen maisema — 6 eri lokaalia minimiä</a></li>
+<li><a href="#mita-seuraavaksi">Mitä seuraavaksi</a></li>
+<li><a href="#mita-tuloksista-kannattaa-erityisesti-katsoa">Mitä tuloksista kannattaa erityisesti katsoa</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-s-v-on-tarkein-loydos-ja-nyt-on-aika-katsoa-mita-optimoija-loysi">Konsolitulosteen analyysi — S ∝ V on tärkein löydös, ja nyt on aika katsoa mitä optimoija löysi</h1>
+<p>Tulokset ovat erittäin puhtaita. Käyn läpi kolme päähavaintoa ja ehdotan seuraavaa askelta.</p>
+<h2 id="1-s-v-tarkasti-itsesimilaari-perhe">1. S ∝ V tarkasti — itsesimilaari perhe</h2>
+<p>Taulukosta F laskettu S/V-suhde:</p>
+<table>
+<thead>
+<tr>
+<th>V₀/V_base</th>
+<th>S_min</th>
+<th><strong>S/V</strong></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.25</td>
+<td>176.21</td>
+<td>40.42</td>
+</tr>
+<tr>
+<td>0.50</td>
+<td>341.79</td>
+<td>39.19</td>
+</tr>
+<tr>
+<td>1.00</td>
+<td>676.78</td>
+<td><strong>38.80</strong></td>
+</tr>
+<tr>
+<td>2.00</td>
+<td>1348.66</td>
+<td>38.66</td>
+</tr>
+<tr>
+<td>4.00</td>
+<td>2693.34</td>
+<td>38.61</td>
+</tr>
+<tr>
+<td>8.00</td>
+<td>5383.19</td>
+<td>38.59</td>
+</tr>
+<tr>
+<td>16.00</td>
+<td>10763.70</td>
+<td>38.57</td>
+</tr>
+<tr>
+<td>32.00</td>
+<td>21624.97</td>
+<td>38.75</td>
+</tr>
+</tbody>
+</table>
+<p>Suhde konvergoi <strong>38.57</strong>:ään suurilla V₀:illa. Tämä tarkoittaa:</p>
+<ul>
+<li><strong>Optimoitu muoto on geometrisesti sama kaikilla V₀:illa</strong> — itsesimilaari perhe</li>
+<li><strong>Λ_eff = (1/2)(dS/dV) ≈ 19.3</strong> on hyvin määritelty</li>
+<li><strong>S⁴:n Λ_round = 3.69</strong> (aiempi kaava) → <strong>Λ_eff on 5.25 × suurempi</strong></li>
+</ul>
+<p>Fysikaalisesti: 14-simplikaation kompleksi on <strong>olennaisesti "piikikäs"</strong> — se ei ole lähellä pyöreää S⁴:tä. Tämä on odotettua: 14 simplikaatiota on liian vähän muodostamaan sileää 4-palloa. Kvantitatiivinen ero Λ_eff/Λ_round ≈ 5 on kuitenkin suuri ja ansaitsee selityksen.</p>
+<h2 id="2-baseline-on-kaukana-optimista-ja-flat8-on-erillinen-lokaali-minimi">2. Baseline on kaukana optimista — ja flat=8 on erillinen lokaali minimi</h2>
+<ul>
+<li><strong>Baseline: S = 3214.8</strong> (8 flat)</li>
+<li><strong>Globaali minimi: S = 676.8</strong> (2 flat) — <strong>79 % pudotus</strong></li>
+<li><strong>Flat=8 lokaali minimi: S = 846</strong> (8 flat) — säilyttää flat-rakenteen!</li>
+</ul>
+<p>Tämä on tärkein yksittäinen löydös: <strong>on olemassa lokaali minimi, joka säilyttää 8 flat-kolmiota</strong>. Se on 4× matalampi kuin baseline, mutta 25 % korkeampi kuin globaali minimi. Tämä kertoo, että flat-rakenne ei ole sattumaa — se on aidosti "paikallinen rakenne", joka kestää optimoinnin.</p>
+<h2 id="3-monimutkainen-maisema-6-eri-lokaalia-minimia">3. Monimutkainen maisema — 6 eri lokaalia minimiä</h2>
+<p>Multi-start paljasti useita erillisiä minimejä samalla tilavuudella:</p>
+<table>
+<thead>
+<tr>
+<th>S</th>
+<th>flat</th>
+<th>min4V</th>
+<th>Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>676.78</td>
+<td>2</td>
+<td>3.80e-2</td>
+<td>globaali, 5/10 start</td>
+</tr>
+<tr>
+<td>713.64</td>
+<td>4</td>
+<td>3.77e-2</td>
+<td>lokaali</td>
+</tr>
+<tr>
+<td>718.48</td>
+<td>4</td>
+<td>3.34e-2</td>
+<td>lokaali</td>
+</tr>
+<tr>
+<td><strong>845.99</strong></td>
+<td><strong>8</strong></td>
+<td>5.62e-4</td>
+<td><strong>flat-rikas</strong></td>
+</tr>
+<tr>
+<td>939.72</td>
+<td>9</td>
+<td>2.83e-10</td>
+<td>lähes-degeneroitu</td>
+</tr>
+<tr>
+<td>1252.92</td>
+<td>6</td>
+<td>4.38e-16</td>
+<td>degeneroitu</td>
+</tr>
+</tbody>
+</table>
+<p>Huomaa: flat=8-minimillä <code>min4V = 5.6e-4</code> — yksi simplikaatti on kutistunut 60× pienemmäksi kuin baseline. Se on lähellä degeneraatiota, mutta ei kuitenkaan.</p>
+<h2 id="mita-seuraavaksi">Mitä seuraavaksi</h2>
+<p>Kaikki kvantitatiivinen data on nyt kasassa. Seuraava looginen askel on <strong>katsoa, mitä optimoija oikeasti löysi</strong> — eli kuvata globaalin minimin ja flat=8-minimin geometria yksityiskohtaisesti. Tämä vastaa kysymyksiin:</p>
+<ol>
+<li><strong>Onko globaali minimi symmetrinen?</strong> Onko P₁..P₅:llä jokin permutaatiosymmetria, vai onko rakenne asymmetrinen?</li>
+<li><strong>Kuinka "säännöllinen" kukin konfiguraatio on?</strong> Särmänpituuksien ja 4-tilavuuksien jakauma kertoo, onko kyseessä "sileä" kompleksi vai hyvin epätasainen.</li>
+<li><strong>Mikä erottaa flat=8-minimin globaalista minimistä?</strong> Mitkä parametrit liikkuivat, mitkä pysyivät?</li>
+<li><strong>Missä 2 flat-kolmiota ovat globaalissa minimissä?</strong> Ovatko ne samat kuin baselinen 8:n osajoukko, vai täysin eri kolmioita?</li>
+</ol>
+<h1 id="colab-koodi-g-geometrian-karakterisointi">Colab-koodi: (G) Geometrian karakterisointi</h1>
+<pre><code class="language-python"># =============================================================
 # (G) GEOMETRY CHARACTERIZATION of optimal configurations
 # =============================================================
 import numpy as np
@@ -99,20 +171,20 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -173,7 +245,7 @@ def V_4_only(phi, a, b):
 
 def diagnostics(a, b, phi):
     V = make_vertices(a, b, phi); V4s = simplex_4volumes(V)
-    keys = [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]
+    keys = ['O','A','B','P1','P2','P3','P4','P5']
     vlist = [V[k] for k in keys]
     md = min(np.linalg.norm(vlist[i]-vlist[j])
              for i in range(8) for j in range(i+1, 8))
@@ -212,7 +284,7 @@ print(f&quot;\n[1] Multi-start at V_target = V_base = {V4_base:.4f}&quot;)
 print(f&quot;    n_starts = 15, seed = 2024&quot;)
 
 V_target = V4_base
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+cons = {'type': 'eq', 'fun': V_constraint(V_target)}
 rng = np.random.default_rng(2024)
 
 results = []
@@ -232,17 +304,17 @@ for k in range(15):
             x0[5:10] *= scale; x0[10:15] *= scale
         except: pass
     try:
-        res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+        res = minimize(S_wrap, x0, method='SLSQP', bounds=bounds,
                        constraints=cons,
-                       options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-9})
+                       options={'maxiter': 300, 'ftol': 1e-9})
         phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
         Sr, fc = S_regge_only(phi, a, b)
         V4s, md = diagnostics(a, b, phi)
         results.append({
-            &#x27;start&#x27;: k, &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc,
-            &#x27;phi&#x27;: phi.copy(), &#x27;a&#x27;: a.copy(), &#x27;b&#x27;: b.copy(),
-            &#x27;V4s&#x27;: V4s.copy(), &#x27;min4V&#x27;: V4s.min(), &#x27;minDist&#x27;: md,
-            &#x27;V&#x27;: V4s.sum()
+            'start': k, 'S': Sr, 'flat': fc,
+            'phi': phi.copy(), 'a': a.copy(), 'b': b.copy(),
+            'V4s': V4s.copy(), 'min4V': V4s.min(), 'minDist': md,
+            'V': V4s.sum()
         })
         print(f&quot;  start {k:2d}: S={Sr:10.4f}, flat={fc:2d}, &quot;
               f&quot;min4V={V4s.min():.3e}, minDist={md:.3e}&quot;)
@@ -252,15 +324,15 @@ for k in range(15):
 if not results:
     print(&quot;NO RESULTS — exit&quot;)
 else:
-    global_min = min(results, key=lambda r: r[&#x27;S&#x27;])
-    flat_rich = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7]
-    flat8_min = min(flat_rich, key=lambda r: r[&#x27;S&#x27;]) if flat_rich else None
+    global_min = min(results, key=lambda r: r['S'])
+    flat_rich = [r for r in results if r['flat'] &gt;= 7]
+    flat8_min = min(flat_rich, key=lambda r: r['S']) if flat_rich else None
 
-    print(f&quot;\n    Global min:  S={global_min[&#x27;S&#x27;]:.4f}, &quot;
-          f&quot;flat={global_min[&#x27;flat&#x27;]}, start={global_min[&#x27;start&#x27;]}&quot;)
+    print(f&quot;\n    Global min:  S={global_min['S']:.4f}, &quot;
+          f&quot;flat={global_min['flat']}, start={global_min['start']}&quot;)
     if flat8_min:
-        print(f&quot;    Flat&gt;=7 min: S={flat8_min[&#x27;S&#x27;]:.4f}, &quot;
-              f&quot;flat={flat8_min[&#x27;flat&#x27;]}, start={flat8_min[&#x27;start&#x27;]}&quot;)
+        print(f&quot;    Flat&gt;=7 min: S={flat8_min['S']:.4f}, &quot;
+              f&quot;flat={flat8_min['flat']}, start={flat8_min['start']}&quot;)
     else:
         print(f&quot;    Flat&gt;=7: NOT FOUND in 15 starts (try different seed)&quot;)
 
@@ -268,21 +340,21 @@ else:
     # [2] Geometry dump
     # =============================================================
     def dump_geometry(name, config):
-        print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+        print(f&quot;\n{'='*78}&quot;)
         print(f&quot;[GEOMETRY] {name}&quot;)
-        print(f&quot;{&#x27;=&#x27;*78}&quot;)
-        print(f&quot;  S_Regge  = {config[&#x27;S&#x27;]:.6f}&quot;)
-        print(f&quot;  V_4_tot  = {config[&#x27;V&#x27;]:.6f}&quot;)
-        print(f&quot;  flat     = {config[&#x27;flat&#x27;]}/40&quot;)
-        print(f&quot;  min4V    = {config[&#x27;min4V&#x27;]:.4e}&quot;)
-        print(f&quot;  minDist  = {config[&#x27;minDist&#x27;]:.4e}&quot;)
-        phi, a, b = config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]
+        print(f&quot;{'='*78}&quot;)
+        print(f&quot;  S_Regge  = {config['S']:.6f}&quot;)
+        print(f&quot;  V_4_tot  = {config['V']:.6f}&quot;)
+        print(f&quot;  flat     = {config['flat']}/40&quot;)
+        print(f&quot;  min4V    = {config['min4V']:.4e}&quot;)
+        print(f&quot;  minDist  = {config['minDist']:.4e}&quot;)
+        phi, a, b = config['phi'], config['a'], config['b']
         print(f&quot;\n  Parameters:&quot;)
         for i in range(5):
             print(f&quot;    P{i+1}: φ={phi[i]:+10.5f}  a={a[i]:10.5f}  b={b[i]:10.5f}&quot;)
         V = make_vertices(a, b, phi)
         print(f&quot;\n  Vertices (4D coords):&quot;)
-        for k in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]:
+        for k in ['O','A','B','P1','P2','P3','P4','P5']:
             print(f&quot;    {k:2s} = [{V[k][0]:+10.4f} {V[k][1]:+10.4f} &quot;
                   f&quot;{V[k][2]:+10.4f} {V[k][3]:+10.4f}]&quot;)
         edge_set = set()
@@ -296,7 +368,7 @@ else:
               f&quot;std={ls.std():.4f}&quot;)
         print(f&quot;    max/min = {ls[-1]/ls[0]:.2f}&quot;)
         print(f&quot;    all sorted: {[round(float(x), 3) for x in ls]}&quot;)
-        V4s = config[&#x27;V4s&#x27;]
+        V4s = config['V4s']
         print(f&quot;\n  Simplex 4-volumes (14):&quot;)
         print(f&quot;    min={V4s.min():.5f}  max={V4s.max():.5f}  &quot;
               f&quot;mean={V4s.mean():.5f}  std={V4s.std():.5f}&quot;)
@@ -319,9 +391,9 @@ else:
             print(f&quot;      {ft}&quot;)
 
     baseline_config = {
-        &#x27;phi&#x27;: phi_base.copy(), &#x27;a&#x27;: a_base.copy(), &#x27;b&#x27;: b_base.copy(),
-        &#x27;S&#x27;: Sr0, &#x27;flat&#x27;: fc0, &#x27;V4s&#x27;: V4s0.copy(),
-        &#x27;min4V&#x27;: V4s0.min(), &#x27;minDist&#x27;: md0, &#x27;V&#x27;: V4_base
+        'phi': phi_base.copy(), 'a': a_base.copy(), 'b': b_base.copy(),
+        'S': Sr0, 'flat': fc0, 'V4s': V4s0.copy(),
+        'min4V': V4s0.min(), 'minDist': md0, 'V': V4_base
     }
     dump_geometry(&quot;BASELINE&quot;, baseline_config)
     dump_geometry(&quot;GLOBAL MINIMUM&quot;, global_min)
@@ -331,12 +403,12 @@ else:
     # =============================================================
     # [3] Symmetry check (P_j permutation preserving edge lengths)
     # =============================================================
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;\n{'='*78}&quot;)
     print(&quot;[3] P_j-permutation symmetry check (tolerance: 5% of edge length)&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;{'='*78}&quot;)
 
     def check_perm_sym(config, tol_rel=0.05):
-        V = make_vertices(config[&#x27;a&#x27;], config[&#x27;b&#x27;], config[&#x27;phi&#x27;])
+        V = make_vertices(config['a'], config['b'], config['phi'])
         edge_set = set()
         for s in simplices:
             for e in combinations(s, 2):
@@ -348,21 +420,21 @@ else:
         for perm in permutations([1,2,3,4,5]):
             if perm == (1,2,3,4,5): continue
             def remap(v):
-                if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-                return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+                if v in ['O','A','B']: return v
+                return f'P{perm[int(v[1:])-1]}'
             max_diff = 0
             for e in edge_set:
                 ep = tuple(sorted([remap(e[0]), remap(e[1])]))
                 if ep not in base_len:
-                    max_diff = float(&#x27;inf&#x27;); break
+                    max_diff = float('inf'); break
                 max_diff = max(max_diff, abs(base_len[e] - base_len[ep]))
             if max_diff &lt; tol:
                 syms.append((perm, max_diff))
         return syms
 
-    for label, cfg in [(&#x27;baseline&#x27;, baseline_config),
-                       (&#x27;global_min&#x27;, global_min)] + \
-                      ([(&#x27;flat_rich&#x27;, flat8_min)] if flat8_min else []):
+    for label, cfg in [('baseline', baseline_config),
+                       ('global_min', global_min)] + \
+                      ([('flat_rich', flat8_min)] if flat8_min else []):
         syms = check_perm_sym(cfg)
         if syms:
             print(f&quot;    {label}: {len(syms)} symmetries&quot;)
@@ -374,12 +446,12 @@ else:
     # =============================================================
     # [4] Which flats survive? Cross-compare flat triangle sets
     # =============================================================
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;\n{'='*78}&quot;)
     print(&quot;[4] Flat-triangle comparison between configurations&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;{'='*78}&quot;)
 
     def get_flat_set(config):
-        V = make_vertices(config[&#x27;a&#x27;], config[&#x27;b&#x27;], config[&#x27;phi&#x27;])
+        V = make_vertices(config['a'], config['b'], config['phi'])
         return sorted([tri for tri in triangles
                        if (d := delta_for_triangle(V, tri)) is not None
                        and abs(d) &lt; 1e-6])
@@ -399,32 +471,23 @@ else:
         if base_flats &amp; fr_flats:
             print(f&quot;      shared: {sorted(base_flats &amp; fr_flats)}&quot;)
 
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+print(f&quot;\n{'='*78}&quot;)
 print(&quot;DONE — copy the full console output for analysis&quot;)
-print(f&quot;{&#x27;=&#x27;*78}&quot;)
-```
-
-## Mitä tuloksista kannattaa erityisesti katsoa
-
-**Kohdassa [2]** (geometry dump):
-- **Särmänpituuksien jakauma**: onko `max/min` lähellä 1:tä (säännöllinen) vai suuri (epätasainen)? Tämä kertoo, kuinka &quot;sileä&quot; kompleksi on
-- **4-tilavuuksien jakauma**: erityisesti `min/max`-suhde. Baseline oli `0.036 / 4.37` (suhde 120), mikä on hyvin epätasainen
-- **Flat-kolmioiden lista**: ovatko globaalin minimin 2 flat-kolmiota sama kolmio kuin jokin baselinen 8:sta, vai täysin eri?
-
-**Kohdassa [3]** (symmetria):
-- Jos `global_min` tai `flat_rich` antaa symmetrioita (esim. P₁↔P₃ ja P₂↔P₄), se paljastaa piilotetun rakenteen — optimoija löysi symmetrisen konfiguraation
-- Jos ei symmetrioita → optimoitu muoto on aidosti asymmetrinen, ja &quot;kanoninen muoto&quot; on epäsäännöllinen
-
-**Kohdassa [4]** (flat-vertailu):
-- Jos globaalin minimin 2 flat-kolmiota ovat osa baselinen 8:aa → flatness on &quot;osittain säilyvää&quot;
-- Jos täysin eri kolmioita → flatness on &quot;liikkuva&quot; rakenne, joka määräytyy paikallisesta geometriasta
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja voimme päättää, onko seuraava askel (H) 25D edge-length -formalismi, Hessian-analyysi, vai jotain muuta.
-
----
-
-Deepseek-ajattelu:
-The user has been running a series of computational experiments on a 4D Regge calculus complex. Let me analyze the results from the fixed-volume minimization.
+print(f&quot;{'='*78}&quot;)
+</code></pre>
+<h2 id="mita-tuloksista-kannattaa-erityisesti-katsoa">Mitä tuloksista kannattaa erityisesti katsoa</h2>
+<p><strong>Kohdassa [2]</strong> (geometry dump):
+- <strong>Särmänpituuksien jakauma</strong>: onko <code>max/min</code> lähellä 1:tä (säännöllinen) vai suuri (epätasainen)? Tämä kertoo, kuinka "sileä" kompleksi on
+- <strong>4-tilavuuksien jakauma</strong>: erityisesti <code>min/max</code>-suhde. Baseline oli <code>0.036 / 4.37</code> (suhde 120), mikä on hyvin epätasainen
+- <strong>Flat-kolmioiden lista</strong>: ovatko globaalin minimin 2 flat-kolmiota sama kolmio kuin jokin baselinen 8:sta, vai täysin eri?</p>
+<p><strong>Kohdassa [3]</strong> (symmetria):
+- Jos <code>global_min</code> tai <code>flat_rich</code> antaa symmetrioita (esim. P₁↔P₃ ja P₂↔P₄), se paljastaa piilotetun rakenteen — optimoija löysi symmetrisen konfiguraation
+- Jos ei symmetrioita → optimoitu muoto on aidosti asymmetrinen, ja "kanoninen muoto" on epäsäännöllinen</p>
+<p><strong>Kohdassa [4]</strong> (flat-vertailu):
+- Jos globaalin minimin 2 flat-kolmiota ovat osa baselinen 8:aa → flatness on "osittain säilyvää"
+- Jos täysin eri kolmioita → flatness on "liikkuva" rakenne, joka määräytyy paikallisesta geometriasta</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja voimme päättää, onko seuraava askel (H) 25D edge-length -formalismi, Hessian-analyysi, vai jotain muuta.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (71.9 kt)</summary><div class="thinking-body">The user has been running a series of computational experiments on a 4D Regge calculus complex. Let me analyze the results from the fixed-volume minimization.
 
 Key findings:
 
@@ -545,8 +608,7 @@ Wait, for S⁴ with radius R: R_μν = (n-1)/R² g_μν = 3/R² g_μν
 So Λ = 3/R² (Einstein: R_μν - ½R g_μν + Λ g_μν = 0 → with R = 4Λ on de Sitter, R_μν = Λ g_μν; for round S⁴, R_μν = 3/R² g_μν, so Λ = 3/R²)
 
 Let me check: V₄ = 8π²/3 R⁴ → R = (3V₄/(8π²))^1/4
-For V₄ = 17.44: R⁴ = 3*17.44/(8π²) = 52.32/78.96 = 0.6627, R = 0.902
-Λ = 3/R² = 3/0.813 = 3.69 ✓ matches Λ_round = 3.685!
+For V₄ = 17.44: R⁴ = 3*17.44/(8π²) = 52.32/78.96 = 0.6627, R = 0.902 Λ = 3/R² = 3/0.813 = 3.69 ✓ matches Λ_round = 3.685!
 
 So Λ_round = 3.685 is the right formula for a round S⁴ of volume 17.44.
 
@@ -638,11 +700,7 @@ Actually, let me reconsider. φ₃ ≈ 12.14, φ₄ ≈ 10.49 — these are wrap
 
 φ₄ ≈ 10.49 mod 2π = 10.49 − 6.283 = 4.207. So φ₄ ≈ 4.21 mod 2π.
 
-φ₁ ≈ 1.89
-φ₂ ≈ −2.40
-φ₃ ≈ −0.426 mod 2π
-φ₄ ≈ 4.21 mod 2π
-φ₅ ≈ −0.10
+φ₁ ≈ 1.89 φ₂ ≈ −2.40 φ₃ ≈ −0.426 mod 2π φ₄ ≈ 4.21 mod 2π φ₅ ≈ −0.10
 
 These are spread values, not symmetric. So the global minimum has no obvious φ symmetry.
 
@@ -771,8 +829,7 @@ S_Regge ≈ 38.7 V for the minimum configurations across all volumes.
 
 This means S_Regge/V = 38.7 ℓ_P⁻² (in Planck units).
 
-If we interpret this via the on-shell relation S_Regge = (Λ/8πG) V, then:
-Λ_observed = 8πG × 38.7 = 8π × 38.7 (in Planck units, G=1) = 972
+If we interpret this via the on-shell relation S_Regge = (Λ/8πG) V, then: Λ_observed = 8πG × 38.7 = 8π × 38.7 (in Planck units, G=1) = 972
 
 Hmm, that doesn&#x27;t match Λ_eff = 19.35. Let me reconsider.
 
@@ -1243,7 +1300,7 @@ python
 # - vertex coordinates
 # - edge lengths
 # - simplex volumes
-# - triangle areas  
+# - triangle areas
 # - &quot;regularity&quot; metrics
 Let me write this now. Also, I want to add one more thing: compare to a &quot;spread&quot; metric. Specifically:
 
@@ -1399,7 +1456,7 @@ python
 # (G) GEOMETRY CHARACTERIZATION of optimal configurations
 # =============================================================
 # 1. Reproduce baseline, global min, flat=8 min
-# 2. For each, dump: vertex coords, edge lengths, simplex volumes, 
+# 2. For each, dump: vertex coords, edge lengths, simplex volumes,
 #    flat triangles, symmetry analysis
 # 3. Compare
 Let me draft:
@@ -1429,12 +1486,10 @@ def run_multistart(n_starts=20, V_target=None, seed=42):
 results = run_multistart(20)
 
 # 2. Classify
-global_min = min(results, key=lambda r: r[&#x27;S&#x27;])
-flat8_candidates = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7]
-flat8_min = min(flat8_candidates, key=lambda r: r[&#x27;S&#x27;]) if flat8_candidates else None
+global_min = min(results, key=lambda r: r[&#x27;S&#x27;]) flat8_candidates = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7] flat8_min = min(flat8_candidates, key=lambda r: r[&#x27;S&#x27;]) if flat8_candidates else None
 
 # 3. Dump
-for name, config in [(&#x27;baseline&#x27;, baseline_data), 
+for name, config in [(&#x27;baseline&#x27;, baseline_data),
                       (&#x27;global_min&#x27;, global_min),
                       (&#x27;flat8_min&#x27;, flat8_min)]:
     print_geometry(config)
@@ -1486,9 +1541,7 @@ From 051: the &quot;at bounds&quot; was 0 for all runs in the table, meaning all
 
 But wait — the multi-start with random perturbations: could some have hit bounds? Looking at 051:
 
-text
-start  0: ... n_bound= 0
-start  6: ... n_bound= 2  (this one hits bounds)
+text start 0: ... n_bound= 0 start 6: ... n_bound= 2 (this one hits bounds)
 So start 6 hit 2 bounds. But those are near-degenerate configurations (min4V=4e-16).
 
 For the main optimizer results (table F), all have n_bound=0.
@@ -1515,8 +1568,7 @@ Also add &quot;what does the optimal configuration look like conceptually?&quot;
 
 Let me structure output:
 
-text
-=== BASELINE ===
+text === BASELINE ===
 Parameters: phi=(...), a=(...), b=(...)
 Vertices:
   O = (0, 0, 0, 0)
@@ -1580,8 +1632,7 @@ from scipy.optimize import minimize
 # =============================================================
 print(&quot;Step 1: Multi-start to find both optima...&quot;)
 
-V_target = V4_base
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+V_target = V4_base cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
 
 def objective_full(x):
     return S_wrap(x)  # S_Regge only
@@ -1616,7 +1667,7 @@ for k in range(20):
             x0[5:10] *= scale
             x0[10:15] *= scale
         except: pass
-    
+
     try:
         res = minimize(objective_full, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
                        constraints=cons,
@@ -1640,9 +1691,7 @@ if not results:
     print(&quot;No successful runs!&quot;)
     exit()
 
-global_min = min(results, key=lambda r: r[&#x27;S&#x27;])
-flat8_candidates = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7]
-flat8_min = min(flat8_candidates, key=lambda r: r[&#x27;S&#x27;]) if flat8_candidates else None
+global_min = min(results, key=lambda r: r[&#x27;S&#x27;]) flat8_candidates = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7] flat8_min = min(flat8_candidates, key=lambda r: r[&#x27;S&#x27;]) if flat8_candidates else None
 
 # =============================================================
 # Step 2: Dump geometry
@@ -1657,20 +1706,20 @@ def dump_geometry(name, config):
     print(f&quot;  flat      = {config[&#x27;flat&#x27;]}/40&quot;)
     print(f&quot;  min4V     = {config[&#x27;min4V&#x27;]:.4e}&quot;)
     print(f&quot;  minDist   = {config[&#x27;minDist&#x27;]:.4e}&quot;)
-    
+
     phi, a, b = config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]
-    
+
     print(f&quot;\n  Parameters:&quot;)
     for i in range(5):
         print(f&quot;    j={i+1}: phi={phi[i]:+10.5f}, a={a[i]:10.5f}, b={b[i]:10.5f}&quot;)
-    
+
     # vertex coords
     V = make_vertices(a, b, phi)
     print(f&quot;\n  Vertices:&quot;)
     for k in [&#x27;O&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]:
         print(f&quot;    {k:2s} = ({V[k][0]:+10.4f}, {V[k][1]:+10.4f}, &quot;
               f&quot;{V[k][2]:+10.4f}, {V[k][3]:+10.4f})&quot;)
-    
+
     # edge lengths
     edges = list(faces[1]) if &#x27;faces&#x27; in dir() else None
     # Compute all edge lengths from vertex pairs
@@ -1679,13 +1728,13 @@ def dump_geometry(name, config):
         for vj in [&#x27;O&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;][i+1:]:
             length = np.linalg.norm(V[vi] - V[vj])
             all_edges[(vi, vj)] = length
-    
+
     # Only print edges that are in the complex
     edge_set = set()
     for s in simplices:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
-    
+
     edge_lengths = [all_edges[tuple(sorted(e))] for e in edge_set]
     edge_lengths_sorted = sorted(edge_lengths)
     print(f&quot;\n  Edge lengths ({len(edge_lengths)} edges):&quot;)
@@ -1693,7 +1742,7 @@ def dump_geometry(name, config):
           f&quot;mean={np.mean(edge_lengths):.4f}, std={np.std(edge_lengths):.4f}&quot;)
     print(f&quot;    max/min ratio = {max(edge_lengths)/min(edge_lengths):.2f}&quot;)
     print(f&quot;    sorted: {[round(x, 3) for x in edge_lengths_sorted]}&quot;)
-    
+
     # simplex volumes
     V4s = config[&#x27;V4s&#x27;]
     V4s_sorted = np.sort(V4s)
@@ -1702,7 +1751,7 @@ def dump_geometry(name, config):
           f&quot;mean={V4s.mean():.5f}, std={V4s.std():.5f}&quot;)
     print(f&quot;    max/min ratio = {V4s.max()/V4s.min():.2e}&quot;)
     print(f&quot;    sorted: {[round(float(x), 4) for x in V4s_sorted]}&quot;)
-    
+
     # triangle areas and deltas
     tri_deltas = []
     tri_areas = []
@@ -1715,7 +1764,7 @@ def dump_geometry(name, config):
             tri_areas.append(ar)
             if abs(d) &lt; 1e-6:
                 flat_list.append(tri)
-    
+
     print(f&quot;\n  Triangle data (40 triangles):&quot;)
     print(f&quot;    area: min={min(tri_areas):.4f}, max={max(tri_areas):.4f}, &quot;
           f&quot;mean={np.mean(tri_areas):.4f}&quot;)
@@ -1723,7 +1772,7 @@ def dump_geometry(name, config):
           f&quot;max={max(abs(np.array(tri_deltas))):.4f}, &quot;
           f&quot;mean={np.mean(abs(np.array(tri_deltas))):.4f}&quot;)
     print(f&quot;    flat triangles ({len(flat_list)}): {sorted(flat_list)}&quot;)
-    
+
     # (a,b) clustering
     print(f&quot;\n  (a,b) clustering analysis:&quot;)
     p_ab = np.array([[a[i], b[i]] for i in range(5)])
@@ -1732,7 +1781,7 @@ def dump_geometry(name, config):
             dist = np.linalg.norm(p_ab[i] - p_ab[j])
             if dist &lt; 5:
                 print(f&quot;    P{i+1}-P{j+1} close in (a,b): dist={dist:.4f}&quot;)
-    
+
     # phi clustering (mod 2π)
     print(f&quot;\n  phi clustering (mod 2π):&quot;)
     phi_mod = np.array([phi[i] % (2*np.pi) for i in range(5)])
@@ -1751,8 +1800,7 @@ baseline_config = {
     &#x27;min4V&#x27;: V4s0.min(), &#x27;minDist&#x27;: md0, &#x27;V4s&#x27;: V4s0
 }
 
-dump_geometry(&quot;BASELINE&quot;, baseline_config)
-dump_geometry(&quot;GLOBAL MIN&quot;, global_min)
+dump_geometry(&quot;BASELINE&quot;, baseline_config) dump_geometry(&quot;GLOBAL MIN&quot;, global_min)
 if flat8_min:
     dump_geometry(&quot;FLAT=8 LOCAL MIN&quot;, flat8_min)
 
@@ -1775,8 +1823,7 @@ def S_Lagrange(x, Lambda, V_target):
 x_star = np.concatenate([global_min[&#x27;phi&#x27;], global_min[&#x27;a&#x27;], global_min[&#x27;b&#x27;]])
 
 # Numerical Hessian (15x15)
-n = 15
-eps_h = 1e-4
+n = 15 eps_h = 1e-4
 H = np.zeros((n, n))
 for i in range(n):
     for j in range(i, n):
@@ -1784,14 +1831,14 @@ for i in range(n):
         xpm = x_star.copy(); xpm[i] += eps_h; xpm[j] -= eps_h
         xmp = x_star.copy(); xmp[i] -= eps_h; xmp[j] += eps_h
         xmm = x_star.copy(); xmm[i] -= eps_h; xmm[j] -= eps_h
-        
+
         # Penalty-based Lagrangian
         Lam = 1e3
         fpp = S_Lagrange(xpp, Lam, V_target)
         fpm = S_Lagrange(xpm, Lam, V_target)
         fmp = S_Lagrange(xmp, Lam, V_target)
         fmm = S_Lagrange(xmm, Lam, V_target)
-        
+
         H[i, j] = (fpp - fpm - fmp + fmm) / (4*eps_h*eps_h)
         H[j, i] = H[i, j]
 
@@ -1803,9 +1850,7 @@ for i, ev in enumerate(eigenvalues_sorted):
     sign = &#x27;+&#x27; if ev &gt; 0 else (&#x27;-&#x27; if ev &lt; 0 else &#x27;0&#x27;)
     print(f&quot;    λ_{i+1:2d} = {ev:+12.4e}   [{sign}]&quot;)
 
-positive = sum(1 for ev in eigenvalues if ev &gt; 1e-4)
-negative = sum(1 for ev in eigenvalues if ev &lt; -1e-4)
-zero = sum(1 for ev in eigenvalues if abs(ev) &lt;= 1e-4)
+positive = sum(1 for ev in eigenvalues if ev &gt; 1e-4) negative = sum(1 for ev in eigenvalues if ev &lt; -1e-4) zero = sum(1 for ev in eigenvalues if abs(ev) &lt;= 1e-4)
 
 print(f&quot;\n  Morse index (negative eigenvalues): {negative}&quot;)
 print(f&quot;  Positive eigenvalues: {positive}&quot;)
@@ -1866,7 +1911,7 @@ from scipy.optimize import minimize
 # ... setup ...
 
 # Step 1: Multi-start to find both optima
-# Step 2: Dump detailed geometry  
+# Step 2: Dump detailed geometry
 # Step 3: Basic symmetry check
 Let me finalize.
 
@@ -1924,7 +1969,7 @@ def multistart(n=15, seed=42):
             V4s, md = diagnostics(a, b, phi)
             results.append({&#x27;start&#x27;: k, &#x27;S&#x27;: S, &#x27;flat&#x27;: fc, &#x27;phi&#x27;: phi.copy(),
                            &#x27;a&#x27;: a.copy(), &#x27;b&#x27;: b.copy(),
-                           &#x27;V4s&#x27;: V4s.copy(), &#x27;min4V&#x27;: V4s.min(), 
+                           &#x27;V4s&#x27;: V4s.copy(), &#x27;min4V&#x27;: V4s.min(),
                            &#x27;minDist&#x27;: md, &#x27;V&#x27;: V4s.sum()})
             print(f&quot;  start {k:2d}: S={S:10.4f}, flat={fc:2d}, &quot;
                   f&quot;min4V={V4s.min():.3e}&quot;)
@@ -1935,9 +1980,7 @@ def multistart(n=15, seed=42):
 results = multistart(15)
 
 if not results: exit()
-global_min = min(results, key=lambda r: r[&#x27;S&#x27;])
-flat8 = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7]
-flat8_min = min(flat8, key=lambda r: r[&#x27;S&#x27;]) if flat8 else None
+global_min = min(results, key=lambda r: r[&#x27;S&#x27;]) flat8 = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7] flat8_min = min(flat8, key=lambda r: r[&#x27;S&#x27;]) if flat8 else None
 
 # Step 2: Dump
 def dump_geometry(name, config):
@@ -1952,15 +1995,15 @@ def check_symmetry(config):
     for s in simplices:
         for e in combinations(s, 2):
             edges_in_complex.add(tuple(sorted(e)))
-    
+
     base_lengths = {}
     for e in edges_in_complex:
         base_lengths[e] = np.linalg.norm(V[e[0]] - V[e[1]])
-    
+
     # Check if any permutation of P_j&#x27;s preserves structure
     # For each permutation, check if all edge lengths match
     from itertools import permutations
-    
+
     sym_found = []
     for perm in permutations([1, 2, 3, 4, 5]):
         if perm == (1, 2, 3, 4, 5): continue
@@ -1974,22 +2017,21 @@ def check_symmetry(config):
             e2p = e2 if e2 in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;] else f&#x27;P{perm[int(e2[1:])-1]}&#x27;
             ep = tuple(sorted([e1p, e2p]))
             permuted_lengths[e] = base_lengths.get(ep, None)
-        
+
         # Compare
         max_diff = 0
         for e in edges_in_complex:
-            if permuted_lengths[e] is None: 
+            if permuted_lengths[e] is None:
                 max_diff = float(&#x27;inf&#x27;); break
             max_diff = max(max_diff, abs(base_lengths[e] - permuted_lengths[e]))
-        
+
         if max_diff &lt; 0.01:
             sym_found.append((perm, max_diff))
-    
+
     return sym_found
 
 # Run analysis
-dump_geometry(&quot;BASELINE&quot;, baseline_config)
-dump_geometry(&quot;GLOBAL MIN&quot;, global_min)
+dump_geometry(&quot;BASELINE&quot;, baseline_config) dump_geometry(&quot;GLOBAL MIN&quot;, global_min)
 if flat8_min:
     dump_geometry(&quot;FLAT=8 LOCAL MIN&quot;, flat8_min)
 OK this is getting complex. Let me just write the code more directly and print less verbose output.
@@ -2032,7 +2074,7 @@ OK, let me write:
 
 python
 # =============================================================
-# (G) GEOMETRY CHARACTERIZATION of optimal configurations  
+# (G) GEOMETRY CHARACTERIZATION of optimal configurations
 # =============================================================
 # 1. Reproduce global min and flat=8 min from 051
 # 2. Dump full geometry
@@ -2111,12 +2153,10 @@ print(&quot;=&quot;*78)
 print(&quot;\n[1] Multi-start to find both optima&quot;)
 print(&quot;    (target V_4 = V_4_baseline, constraint-active SLSQP)&quot;)
 
-V_target = V4_base
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+V_target = V4_base cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
 
 rng = np.random.default_rng(2024)  # new seed to explore different basin
-n_starts = 15
-results = []
+n_starts = 15 results = []
 
 for k in range(n_starts):
     if k == 0:
@@ -2154,9 +2194,7 @@ for k in range(n_starts):
 # Step 2: Identify the three configurations
 print(f&quot;\n[2] Configuration identification&quot;)
 
-global_min = min(results, key=lambda r: r[&#x27;S&#x27;])
-flat_rich = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7]
-flat8_min = min(flat_rich, key=lambda r: r[&#x27;S&#x27;]) if flat_rich else None
+global_min = min(results, key=lambda r: r[&#x27;S&#x27;]) flat_rich = [r for r in results if r[&#x27;flat&#x27;] &gt;= 7] flat8_min = min(flat_rich, key=lambda r: r[&#x27;S&#x27;]) if flat_rich else None
 print(f&quot;    Global min: S={global_min[&#x27;S&#x27;]:.4f}, flat={global_min[&#x27;flat&#x27;]}, &quot;
       f&quot;from start {global_min[&#x27;start&#x27;]}&quot;)
 if flat8_min:
@@ -2181,18 +2219,18 @@ def dump_geometry(name, config):
     print(f&quot;  flat     = {config[&#x27;flat&#x27;]}/40&quot;)
     print(f&quot;  min4V    = {config[&#x27;min4V&#x27;]:.4e}&quot;)
     print(f&quot;  minDist  = {config[&#x27;minDist&#x27;]:.4e}&quot;)
-    
+
     phi, a, b = config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]
     print(f&quot;\n  Parameters:&quot;)
     for i in range(5):
         print(f&quot;    P{i+1}: phi={phi[i]:+10.5f}  a={a[i]:10.5f}  b={b[i]:10.5f}&quot;)
-    
+
     V = make_vertices(a, b, phi)
     print(f&quot;\n  Vertices (4D coords):&quot;)
     for k in [&#x27;O&#x27;, &#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]:
         print(f&quot;    {k:2s} = [{V[k][0]:+10.4f} {V[k][1]:+10.4f} &quot;
               f&quot;{V[k][2]:+10.4f} {V[k][3]:+10.4f}]&quot;)
-    
+
     # Edge lengths
     edge_set = set()
     for s in simplices:
@@ -2206,14 +2244,14 @@ def dump_geometry(name, config):
     print(f&quot;    max/min ratio = {lengths.max()/lengths.min():.2f}&quot;)
     print(f&quot;    sorted[0:10] = {[round(float(x), 3) for x in np.sort(lengths)[:10]]}&quot;)
     print(f&quot;    sorted[-5:] = {[round(float(x), 3) for x in np.sort(lengths)[-5:]]}&quot;)
-    
+
     # Simplex volumes
     V4s = config[&#x27;V4s&#x27;]
     print(f&quot;\n  Simplex 4-volumes (14):&quot;)
     print(f&quot;    min={V4s.min():.5f}, max={V4s.max():.5f}, &quot;
           f&quot;mean={V4s.mean():.5f}, std={V4s.std():.5f}&quot;)
     print(f&quot;    sorted = {[round(float(x), 4) for x in np.sort(V4s)]}&quot;)
-    
+
     # Triangle data
     deltas = []
     areas = []
@@ -2236,8 +2274,7 @@ def dump_geometry(name, config):
     for ft in sorted(flat_list):
         print(f&quot;      {ft}&quot;)
 
-dump_geometry(&quot;BASELINE&quot;, baseline_config)
-dump_geometry(&quot;GLOBAL MINIMUM&quot;, global_min)
+dump_geometry(&quot;BASELINE&quot;, baseline_config) dump_geometry(&quot;GLOBAL MINIMUM&quot;, global_min)
 if flat8_min:
     dump_geometry(&quot;FLAT-RICH LOCAL MIN&quot;, flat8_min)
 
@@ -2253,27 +2290,27 @@ def check_permutation_symmetry(config, tol=0.05):
     for s in simplices:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
-    
+
     base_len = {e: np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set}
     symmetries = []
-    
+
     for perm in permutations([1, 2, 3, 4, 5]):
         if perm == (1, 2, 3, 4, 5): continue
-        
+
         def remap(v):
             if v in [&#x27;O&#x27;, &#x27;A&#x27;, &#x27;B&#x27;]: return v
             return f&#x27;P{perm[int(v[1:])-1]}&#x27;
-        
+
         max_diff = 0
         for e in edge_set:
             ep = tuple(sorted([remap(e[0]), remap(e[1])]))
             if ep not in base_len:
                 max_diff = float(&#x27;inf&#x27;); break
             max_diff = max(max_diff, abs(base_len[e] - base_len[ep]))
-        
+
         if max_diff &lt; tol:
             symmetries.append((perm, max_diff))
-    
+
     return symmetries
 
 sym = check_permutation_symmetry(global_min)
@@ -2308,7 +2345,7 @@ Code
 
 What to look for
 
-Let me write it.</div></main>
+Let me write it.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

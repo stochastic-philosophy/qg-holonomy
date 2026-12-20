@@ -15,28 +15,26 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="049-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="050-koodi-virhekonsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">050-koodi-virhekonsolituloste-analyysi+050-koodi_v2</span> Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">050-koodi-virhekonsolituloste-analyysi+050-koodi_v2</span> Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[050-koodi-virhekonsolituloste.md]
-Tulee liitteessä olevia virheitä:
-
----
-
-Deepseek:
-# Korjaus: 15D-optimointi karkasi äärettömyyteen — rajattu versio
-
-Virhe on selvä: **Powell-optimoija päästi (a, b)-parametrit karkaamaan** arvoon `a₂ = 4.96e+152`. Syy on fysikaalinen: positiivisella Λ:lla termi `−2ΛV₄` on **alhaalta rajoittamaton** parametriavaruudessa, jos kärjet saavat liikkua vapaasti — optimoija &quot;pakenee&quot; työntämällä kärjet äärettömyyteen ja kasvattamalla V₄:n mielivaltaisen suureksi. Tämä on tunnettu ongelma: S⁴:llä ei ole Λ=0 -Ricci-flat-metriikkaa, ja positiivisella Λ:lla varioimaton toiminto ilman tilavuusrajoitetta ei ole alhaalta rajoitettu.
-
-**Korjaukset koodiin:**
-
-1. **Eksplisiittiset rajat** (`bounds=`) — φ ∈ [−2π, 4π], a, b ∈ [0.1, 500]
-2. **Sentinel-vahti** — jos |S| &gt; 1e12 tai a/b ≤ 0, palautetaan 1e20 jotta Powell ei mene sinne
-3. **Tarkemmat hylkäyskriteerit 15D:lle** — ||a||,||b|| suhde baselineen, V₄-minimi, kärkien etäisyys, at-bounds-varoitus
-4. **Korkeintaan 4 15D-ajoa** ja aikakatkaisu (`maxfev=15000`) — ei jumita
-
-```python
-# =============================================================
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="050-koodi-virhekonsolituloste.html">📎 050-koodi-virhekonsolituloste.md</a>
+Tulee liitteessä olevia virheitä:</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#mita-korjaukset-tekevat-ja-mita-tuloksista-katsoa">Mitä korjaukset tekevät ja mitä tuloksista katsoa</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="korjaus-15d-optimointi-karkasi-aarettomyyteen-rajattu-versio">Korjaus: 15D-optimointi karkasi äärettömyyteen — rajattu versio</h1>
+<p>Virhe on selvä: <strong>Powell-optimoija päästi (a, b)-parametrit karkaamaan</strong> arvoon <code>a₂ = 4.96e+152</code>. Syy on fysikaalinen: positiivisella Λ:lla termi <code>−2ΛV₄</code> on <strong>alhaalta rajoittamaton</strong> parametriavaruudessa, jos kärjet saavat liikkua vapaasti — optimoija "pakenee" työntämällä kärjet äärettömyyteen ja kasvattamalla V₄:n mielivaltaisen suureksi. Tämä on tunnettu ongelma: S⁴:llä ei ole Λ=0 -Ricci-flat-metriikkaa, ja positiivisella Λ:lla varioimaton toiminto ilman tilavuusrajoitetta ei ole alhaalta rajoitettu.</p>
+<p><strong>Korjaukset koodiin:</strong></p>
+<ol>
+<li><strong>Eksplisiittiset rajat</strong> (<code>bounds=</code>) — φ ∈ [−2π, 4π], a, b ∈ [0.1, 500]</li>
+<li><strong>Sentinel-vahti</strong> — jos |S| &gt; 1e12 tai a/b ≤ 0, palautetaan 1e20 jotta Powell ei mene sinne</li>
+<li><strong>Tarkemmat hylkäyskriteerit 15D:lle</strong> — ||a||,||b|| suhde baselineen, V₄-minimi, kärkien etäisyys, at-bounds-varoitus</li>
+<li><strong>Korkeintaan 4 15D-ajoa</strong> ja aikakatkaisu (<code>maxfev=15000</code>) — ei jumita</li>
+</ol>
+<pre><code class="language-python"># =============================================================
 # (E-fix) Λ-EXTENDED REGGE ACTION — BOUNDED VERSION
 # =============================================================
 import numpy as np
@@ -48,20 +46,20 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -122,7 +120,7 @@ def S_regge_vol_flat(a, b, phi):
 def diagnostics(a, b, phi):
     V = make_vertices(a, b, phi)
     V4s = simplex_4volumes(V)
-    keys = [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]
+    keys = ['O','A','B','P1','P2','P3','P4','P5']
     vlist = [V[k] for k in keys]
     md = min(np.linalg.norm(vlist[i]-vlist[j])
              for i in range(8) for j in range(i+1, 8))
@@ -175,8 +173,8 @@ print(f&quot;    bounds: φ∈[-2π,4π], a,b∈[0.1,500]&quot;)
 
 # [2] 5D scan
 print(f&quot;\n[2] 5D φ-scan  (a, b fixed, φ bounded)&quot;)
-print(f&quot;{&#x27;r&#x27;:&gt;8s} {&#x27;Λ&#x27;:&gt;12s} {&#x27;S_regge&#x27;:&gt;12s} {&#x27;S_Λ&#x27;:&gt;12s} {&#x27;2ΛV/Sr&#x27;:&gt;9s} &quot;
-      f&quot;{&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
+print(f&quot;{'r':&gt;8s} {'Λ':&gt;12s} {'S_regge':&gt;12s} {'S_Λ':&gt;12s} {'2ΛV/Sr':&gt;9s} &quot;
+      f&quot;{'flat':&gt;5s} {'min4V':&gt;11s} {'minDist':&gt;10s}&quot;)
 print(&quot;-&quot;*95)
 r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
 results_5d = []
@@ -184,9 +182,9 @@ for r in r_values:
     Lam = r * lam_scale
     try:
         res = minimize(S_Lambda_phi_safe, phi_base, args=(Lam, a_base, b_base),
-                       method=&#x27;Powell&#x27;, bounds=bounds_5d,
-                       options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8,
-                                &#x27;maxiter&#x27;: 3000, &#x27;maxfev&#x27;: 8000})
+                       method='Powell', bounds=bounds_5d,
+                       options={'xtol': 1e-6, 'ftol': 1e-8,
+                                'maxiter': 3000, 'maxfev': 8000})
         phi_opt = res.x
         Sr, V4s, fc = S_regge_vol_flat(a_base, b_base, phi_opt)
         V4t = V4s.sum()
@@ -195,35 +193,35 @@ for r in r_values:
         ratio = 2*Lam*V4t/Sr if Sr != 0 else 0.0
         print(f&quot;{r:8.3f} {Lam:12.4e} {Sr:12.4f} {St:12.4f} {ratio:9.4f} &quot;
               f&quot;{fc:5d} {V4s.min():11.3e} {md:10.3e}&quot;)
-        results_5d.append({&#x27;r&#x27;: r, &#x27;Lambda&#x27;: Lam, &#x27;phi_opt&#x27;: phi_opt.copy(),
-                           &#x27;S_regge&#x27;: Sr, &#x27;S_total&#x27;: St, &#x27;flat&#x27;: fc,
-                           &#x27;min_4vol&#x27;: float(V4s.min()), &#x27;min_dist&#x27;: float(md)})
+        results_5d.append({'r': r, 'Lambda': Lam, 'phi_opt': phi_opt.copy(),
+                           'S_regge': Sr, 'S_total': St, 'flat': fc,
+                           'min_4vol': float(V4s.min()), 'min_dist': float(md)})
     except Exception as e:
         print(f&quot;{r:8.3f} {Lam:12.4e}  FAILED ({type(e).__name__}: {str(e)[:50]})&quot;)
 
 # [3] candidates
 threshold_4vol = 0.01 * V4s0.min()
 candidates = [rr for rr in results_5d
-              if rr[&#x27;min_4vol&#x27;] &gt; threshold_4vol and rr[&#x27;Lambda&#x27;] &gt; 0
-              and rr[&#x27;min_dist&#x27;] &gt; 0.1]
+              if rr['min_4vol'] &gt; threshold_4vol and rr['Lambda'] &gt; 0
+              and rr['min_dist'] &gt; 0.1]
 print(f&quot;\n[3] 15D candidates: {len(candidates)}&quot;)
 print(f&quot;    threshold: min_4vol &gt; {threshold_4vol:.3e}, min_dist &gt; 0.1&quot;)
-print(f&quot;    candidate r-values: {[rr[&#x27;r&#x27;] for rr in candidates]}&quot;)
+print(f&quot;    candidate r-values: {[rr['r'] for rr in candidates]}&quot;)
 
 # [4] 15D (bounded, largest r first)
 print(f&quot;\n[4] 15D full optimization  (bounded)&quot;)
-candidates_sorted = sorted(candidates, key=lambda rr: -rr[&#x27;r&#x27;])
+candidates_sorted = sorted(candidates, key=lambda rr: -rr['r'])
 tested = 0
 for rr in candidates_sorted:
     if tested &gt;= 4: break
-    Lam = rr[&#x27;Lambda&#x27;]
-    print(f&quot;\n    --- r = {rr[&#x27;r&#x27;]:.3f}, Λ = {Lam:.4e} ---&quot;)
+    Lam = rr['Lambda']
+    print(f&quot;\n    --- r = {rr['r']:.3f}, Λ = {Lam:.4e} ---&quot;)
     p0 = np.concatenate([phi_base, a_base, b_base])
     try:
         res = minimize(S_Lambda_total_safe, p0, args=(Lam,),
-                       method=&#x27;Powell&#x27;, bounds=bounds_15d,
-                       options={&#x27;xtol&#x27;: 1e-6, &#x27;ftol&#x27;: 1e-8,
-                                &#x27;maxiter&#x27;: 3000, &#x27;maxfev&#x27;: 15000})
+                       method='Powell', bounds=bounds_15d,
+                       options={'xtol': 1e-6, 'ftol': 1e-8,
+                                'maxiter': 3000, 'maxfev': 15000})
     except Exception as e:
         print(f&quot;      FAILED: {type(e).__name__}: {str(e)[:80]}&quot;)
         continue
@@ -250,10 +248,10 @@ for rr in candidates_sorted:
 
     at_b = []
     for i in range(5):
-        if a_opt[i] &lt;= 0.11 or a_opt[i] &gt;= 499: at_b.append(f&#x27;a{i+1}={a_opt[i]:.1f}&#x27;)
-        if b_opt[i] &lt;= 0.11 or b_opt[i] &gt;= 499: at_b.append(f&#x27;b{i+1}={b_opt[i]:.1f}&#x27;)
+        if a_opt[i] &lt;= 0.11 or a_opt[i] &gt;= 499: at_b.append(f'a{i+1}={a_opt[i]:.1f}')
+        if b_opt[i] &lt;= 0.11 or b_opt[i] &gt;= 499: at_b.append(f'b{i+1}={b_opt[i]:.1f}')
     if at_b:
-        print(f&quot;      ⚠ at bounds: {&#x27;, &#x27;.join(at_b[:6])}&quot;
+        print(f&quot;      ⚠ at bounds: {', '.join(at_b[:6])}&quot;
               + (f&quot; (+{len(at_b)-6} more)&quot; if len(at_b) &gt; 6 else &quot;&quot;))
 
     # reject checks
@@ -270,34 +268,25 @@ for rr in candidates_sorted:
     tested += 1
     print(&quot;      ✓ VALID non-degenerate 15D result&quot;)
 
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+print(f&quot;\n{'='*78}&quot;)
 print(f&quot;DONE — {tested} valid 15D results&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä korjaukset tekevät ja mitä tuloksista katsoa
-
-**Bounded 5D-skannaus [2]**: 5D:ssä (a, b kiinnitetty) ei ollut ongelmaa — mutta nyt φ on rajattu [−2π, 4π], joten tulos on identtinen aiemman kanssa. Kriittinen sarake on **`2ΛV/Sr`**:
-- `r = 0` → 0 (puhdas Regge)
-- `r` kasvaa → suhde kasvaa
-- Kun suhde ~ 1, Λ-termi ja Regge-termi ovat tasapainossa (kiinnostava alue)
-
-**Bounded 15D [4]**: Kolme mahdollista lopputulosta:
-1. **Sisäpisteminimi** (kaikki parametrit tiukasti rajojen sisällä) → löysimme ei-degeneraatin stationaaripisteen — merkittävä tulos
-2. **&quot;At bounds&quot; -varoitus** → optimoija haluaa paeta, mutta rajat estävät. Tämä on itsessään tulos: Λ &gt; 0 ei anna sisäistä minimiä tällä kompleksilla, kuten teoria ennustaa
-3. **Hylkäys** (ratio_a/b &gt; 10 tai V₄ degeneroitu) → 15D epäonnistuu turvallisesti, ei karkaa
-
-**Erityisesti katso**:
-- Onko `a_opt/a_base` tai `b_opt/b_base` kaikki lähellä 1:tä (parametrit eivät liikkuneet paljon) → perustaso on lähellä stationaarisuutta Λ:n ollessa oikea
-- Onko jokin parametri **täsmälleen** 0.1 tai 500 → optimoija olisi halunnut mennä pidemmälle
-- `phi_opt`: jos kaikki φ:t konvergoivat symmetriseen arvoon (kuten π + arccos(1/4) tai jokin muu), se on geometrinen identiteetti
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta. Jos 15D edelleen haluaa paeta rajoille, seuraava korjaus on **tilavuuden kiinnittäminen** (Lagrangen kerroin tai eksplisiittinen `ΣV₄ = V₄_baseline` -rajoite), mikä on fysikaalisesti oikea tapa ratkaista Λ-Regge-yhtälöt.
-
----
-
-Deepseek-ajattelu:
-The user&#x27;s 15D optimization is blowing up. The Powell optimizer is running away to infinity because with positive Λ and unbounded (a, b), the Λ term −2ΛV₄ can be made arbitrarily negative by pushing P_j to infinity. This is the core issue — the parameter space is unbounded.
+</code></pre>
+<h2 id="mita-korjaukset-tekevat-ja-mita-tuloksista-katsoa">Mitä korjaukset tekevät ja mitä tuloksista katsoa</h2>
+<p><strong>Bounded 5D-skannaus [2]</strong>: 5D:ssä (a, b kiinnitetty) ei ollut ongelmaa — mutta nyt φ on rajattu [−2π, 4π], joten tulos on identtinen aiemman kanssa. Kriittinen sarake on <strong><code>2ΛV/Sr</code></strong>:
+- <code>r = 0</code> → 0 (puhdas Regge)
+- <code>r</code> kasvaa → suhde kasvaa
+- Kun suhde ~ 1, Λ-termi ja Regge-termi ovat tasapainossa (kiinnostava alue)</p>
+<p><strong>Bounded 15D [4]</strong>: Kolme mahdollista lopputulosta:
+1. <strong>Sisäpisteminimi</strong> (kaikki parametrit tiukasti rajojen sisällä) → löysimme ei-degeneraatin stationaaripisteen — merkittävä tulos
+2. <strong>"At bounds" -varoitus</strong> → optimoija haluaa paeta, mutta rajat estävät. Tämä on itsessään tulos: Λ &gt; 0 ei anna sisäistä minimiä tällä kompleksilla, kuten teoria ennustaa
+3. <strong>Hylkäys</strong> (ratio_a/b &gt; 10 tai V₄ degeneroitu) → 15D epäonnistuu turvallisesti, ei karkaa</p>
+<p><strong>Erityisesti katso</strong>:
+- Onko <code>a_opt/a_base</code> tai <code>b_opt/b_base</code> kaikki lähellä 1:tä (parametrit eivät liikkuneet paljon) → perustaso on lähellä stationaarisuutta Λ:n ollessa oikea
+- Onko jokin parametri <strong>täsmälleen</strong> 0.1 tai 500 → optimoija olisi halunnut mennä pidemmälle
+- <code>phi_opt</code>: jos kaikki φ:t konvergoivat symmetriseen arvoon (kuten π + arccos(1/4) tai jokin muu), se on geometrinen identiteetti</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta. Jos 15D edelleen haluaa paeta rajoille, seuraava korjaus on <strong>tilavuuden kiinnittäminen</strong> (Lagrangen kerroin tai eksplisiittinen <code>ΣV₄ = V₄_baseline</code> -rajoite), mikä on fysikaalisesti oikea tapa ratkaista Λ-Regge-yhtälöt.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (52.2 kt)</summary><div class="thinking-body">The user&#x27;s 15D optimization is blowing up. The Powell optimizer is running away to infinity because with positive Λ and unbounded (a, b), the Λ term −2ΛV₄ can be made arbitrarily negative by pushing P_j to infinity. This is the core issue — the parameter space is unbounded.
 
 We need to constrain the optimization. Options:
 
@@ -411,9 +400,7 @@ Simplest fix: bounds. Let me go with that.
 
 python
 phi_bounds = [(0.0, 2*np.pi)] * 5
-a_bounds = [(0.1*x, 10*x) for x in a_base]
-b_bounds = [(0.1*x, 10*x) for x in b_base]
-bounds = phi_bounds + a_bounds + b_bounds
+a_bounds = [(0.1*x, 10*x) for x in a_base] b_bounds = [(0.1*x, 10*x) for x in b_base] bounds = phi_bounds + a_bounds + b_bounds
 For φ bounds: hmm, φ can go beyond 2π and wrap around. But since cos/sin are periodic, any φ gives same point. Actually if we allow φ beyond 2π, we get same geometry, so no loss from bounding at 2π. But if optimizer tries to cross 2π boundary... let&#x27;s allow [-2π, 4π] to give flexibility.
 
 Actually let me use [-π, 3π] for safety.
@@ -533,10 +520,7 @@ from scipy.optimize import minimize
 
 # Bounds
 phi_bounds = [(0.0, 2*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds_15d = phi_bounds + a_bounds + b_bounds
-bounds_5d = phi_bounds
+a_bounds = [(0.1, 500.0)] * 5 b_bounds = [(0.1, 500.0)] * 5 bounds_15d = phi_bounds + a_bounds + b_bounds bounds_5d = phi_bounds
 
 # Guard function
 def guard(a, b):
@@ -604,9 +588,7 @@ Hmm, so with (a, b) fixed and varying φ, V_4 can still vary. Let me check — a
 
 Actually, I don&#x27;t have the [1] and [2] output from 050. The user only pasted from [3] onwards. So I don&#x27;t know what the 5D results were.
 
-Oh wait — maybe I can reconstruct. Let me re-read the user&#x27;s message. The attachment starts with &quot;[3] 15D full optimization&quot;. So either:
-(a) [1] and [2] results were displayed but user didn&#x27;t include them in the paste, OR
-(b) the run crashed during [3] and only [3] was partially displayed
+Oh wait — maybe I can reconstruct. Let me re-read the user&#x27;s message. The attachment starts with &quot;[3] 15D full optimization&quot;. So either: (a) [1] and [2] results were displayed but user didn&#x27;t include them in the paste, OR (b) the run crashed during [3] and only [3] was partially displayed
 
 Given the crash (overflow in Powell), likely (b) — [1] and [2] succeeded, then [3] crashed. User pasted from the point of failure onwards. Or maybe user pasted the whole thing but truncated.
 
@@ -702,8 +684,7 @@ Let me restructure:
 
 python
 # Sort candidates by r (ascending) — small r first (more physically interesting)
-candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;])
-tested = 0
+candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;]) tested = 0
 for rr in candidates_sorted:
     if tested &gt;= 3: break
     ...
@@ -715,10 +696,7 @@ OK let me just write the code:
 python
 # Bounds
 phi_bounds = [(0.0, 2*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds_5d = phi_bounds
-bounds_15d = phi_bounds + a_bounds + b_bounds
+a_bounds = [(0.1, 500.0)] * 5 b_bounds = [(0.1, 500.0)] * 5 bounds_5d = phi_bounds bounds_15d = phi_bounds + a_bounds + b_bounds
 
 # Add guard in S_Lambda functions
 def S_Lambda_total_safe(params, Lambda):
@@ -787,10 +765,7 @@ from scipy.optimize import minimize
 
 # ---------- bounds ----------
 phi_bounds = [(0.0, 2*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds_5d = phi_bounds
-bounds_15d = phi_bounds + a_bounds + b_bounds
+a_bounds = [(0.1, 500.0)] * 5 b_bounds = [(0.1, 500.0)] * 5 bounds_5d = phi_bounds bounds_15d = phi_bounds + a_bounds + b_bounds
 
 # Guard in S_Lambda functions
 def S_Lambda_total_safe(params, Lambda):
@@ -825,8 +800,7 @@ for r in r_values:
 candidates = [rr for rr in results_5d
               if rr[&#x27;min_4vol&#x27;] &gt; threshold_4vol and rr[&#x27;Lambda&#x27;] &gt; 0
               and rr[&#x27;min_dist&#x27;] &gt; 0.1]
-candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;])
-tested = 0
+candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;]) tested = 0
 for rr in candidates_sorted:
     if tested &gt;= 3: break
     Lam = rr[&#x27;Lambda&#x27;]
@@ -943,10 +917,7 @@ from scipy.optimize import minimize
 
 # ---------- bounds ----------
 phi_bounds = [(0.0, 2*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds_5d = phi_bounds
-bounds_15d = phi_bounds + a_bounds + b_bounds
+a_bounds = [(0.1, 500.0)] * 5 b_bounds = [(0.1, 500.0)] * 5 bounds_5d = phi_bounds bounds_15d = phi_bounds + a_bounds + b_bounds
 
 # ---------- sentinel-guarded objectives ----------
 S_SENTINEL = 1e20
@@ -979,8 +950,7 @@ print(&quot;=&quot;*78)
 print(&quot;(E-fix) Λ-EXTENDED REGGE ACTION — bounded version&quot;)
 print(&quot;=&quot;*78)
 Sr0, V4s0, fc0 = S_regge_vol_flat(a_base, b_base, phi_base)
-V4tot0 = V4s0.sum()
-lam_scale = Sr0 / (2 * V4tot0)
+V4tot0 = V4s0.sum() lam_scale = Sr0 / (2 * V4tot0)
 lam_round = np.sqrt(24) * np.pi / np.sqrt(V4tot0)
 
 print(f&quot;\n[1] Baseline&quot;)
@@ -1000,8 +970,7 @@ print(f&quot;{&#x27;r&#x27;:&gt;8s} {&#x27;Λ&#x27;:&gt;12s} {&#x27;S_regge&#x27
       f&quot;{&#x27;2ΛV/Sr&#x27;:&gt;9s} {&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 print(&quot;-&quot;*95)
 
-r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
-results_5d = []
+r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0] results_5d = []
 for r in r_values:
     Lam = r * lam_scale
     try:
@@ -1023,8 +992,7 @@ for r in r_values:
         print(f&quot;{r:8.3f} {Lam:12.4e}  FAILED ({e})&quot;)
 
 # ---------- candidate selection ----------
-threshold_4vol = 0.01 * V4s0.min()
-candidates = [rr for rr in results_5d
+threshold_4vol = 0.01 * V4s0.min() candidates = [rr for rr in results_5d
               if rr[&#x27;min_4vol&#x27;] &gt; threshold_4vol and rr[&#x27;Lambda&#x27;] &gt; 0]
 
 print(f&quot;\n[3] 15D candidates: {len(candidates)} non-degenerate r-values&quot;)
@@ -1034,8 +1002,7 @@ print(f&quot;    candidate r-values: {[rr[&#x27;r&#x27;] for rr in candidates]}&
 # ---------- 15D ----------
 print(f&quot;\n[4] 15D full optimization  (bounded, guard S&gt;1e12 or a,b≤0)&quot;)
 # Sort by ascending r (smallest Λ first — most physically interesting)
-candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;])
-tested = 0
+candidates_sorted = sorted(candidates, key=lambda rr: rr[&#x27;r&#x27;]) tested = 0
 for rr in candidates_sorted:
     if tested &gt;= 3: break
     Lam = rr[&#x27;Lambda&#x27;]
@@ -1222,8 +1189,7 @@ simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
-triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
     V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
@@ -1298,10 +1264,7 @@ def diagnostics(a, b, phi):
 
 # ---------- bounds &amp; sentinel ----------
 phi_bounds = [(-2*np.pi, 4*np.pi)] * 5
-a_bounds = [(0.1, 500.0)] * 5
-b_bounds = [(0.1, 500.0)] * 5
-bounds_5d = phi_bounds
-bounds_15d = phi_bounds + a_bounds + b_bounds
+a_bounds = [(0.1, 500.0)] * 5 b_bounds = [(0.1, 500.0)] * 5 bounds_5d = phi_bounds bounds_15d = phi_bounds + a_bounds + b_bounds
 S_SENTINEL = 1e20
 
 def S_Lambda_phi_safe(phi, Lambda, a, b):
@@ -1329,8 +1292,7 @@ print(&quot;=&quot;*78)
 
 # [1] Baseline
 Sr0, V4s0, fc0 = S_regge_vol_flat(a_base, b_base, phi_base)
-V4tot0 = V4s0.sum()
-lam_scale = Sr0 / (2*V4tot0)
+V4tot0 = V4s0.sum() lam_scale = Sr0 / (2*V4tot0)
 lam_round = np.sqrt(24)*np.pi / np.sqrt(V4tot0)
 print(f&quot;\n[1] Baseline&quot;)
 print(f&quot;    S_Regge             = {Sr0:.6f}&quot;)
@@ -1346,8 +1308,7 @@ print(f&quot;\n[2] 5D φ-scan  (a, b fixed, φ bounded)&quot;)
 print(f&quot;{&#x27;r&#x27;:&gt;8s} {&#x27;Λ&#x27;:&gt;12s} {&#x27;S_regge&#x27;:&gt;12s} {&#x27;S_Λ&#x27;:&gt;12s} {&#x27;2ΛV/Sr&#x27;:&gt;9s} &quot;
       f&quot;{&#x27;flat&#x27;:&gt;5s} {&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s}&quot;)
 print(&quot;-&quot;*95)
-r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0]
-results_5d = []
+r_values = [-0.1, -0.01, 0.0, 0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0, 30.0, 100.0] results_5d = []
 for r in r_values:
     Lam = r * lam_scale
     try:
@@ -1369,8 +1330,7 @@ for r in r_values:
         print(f&quot;{r:8.3f} {Lam:12.4e}  FAILED ({type(e).__name__}: {str(e)[:50]})&quot;)
 
 # [3] candidate selection
-threshold_4vol = 0.01 * V4s0.min()
-candidates = [rr for rr in results_5d
+threshold_4vol = 0.01 * V4s0.min() candidates = [rr for rr in results_5d
               if rr[&#x27;min_4vol&#x27;] &gt; threshold_4vol and rr[&#x27;Lambda&#x27;] &gt; 0
               and rr[&#x27;min_dist&#x27;] &gt; 0.1]
 print(f&quot;\n[3] 15D candidates: {len(candidates)}&quot;)
@@ -1379,8 +1339,7 @@ print(f&quot;    candidate r-values: {[rr[&#x27;r&#x27;] for rr in candidates]}&
 
 # [4] 15D (bounded, largest r first)
 print(f&quot;\n[4] 15D full optimization  (bounded)&quot;)
-candidates_sorted = sorted(candidates, key=lambda rr: -rr[&#x27;r&#x27;])  # large r first
-tested = 0
+candidates_sorted = sorted(candidates, key=lambda rr: -rr[&#x27;r&#x27;]) # large r first tested = 0
 for rr in candidates_sorted:
     if tested &gt;= 4: break
     Lam = rr[&#x27;Lambda&#x27;]
@@ -1478,7 +1437,7 @@ Wait, actually the 5D scan should be identical to what was in the (broken) run. 
 
 Let me note: I&#x27;m providing the FULL corrected code, so user should rerun everything and paste the whole output. That way we see [1], [2], and [3].
 
-OK let me finalize the response.</div></main>
+OK let me finalize the response.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

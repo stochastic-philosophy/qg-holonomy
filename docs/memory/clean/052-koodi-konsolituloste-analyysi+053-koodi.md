@@ -1,16 +1,14 @@
 # 052-koodi-konsolituloste-analyysi+053-koodi — Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit
 
+Attachments: 052-koodi-konsolituloste.md
 Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb
 Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb
 
-## Content
-Lauri Arvilommi:
+## Prompt
 [052-koodi-konsolituloste.md]
 Liitteenä konsolituloste.
 
----
-
-Deepseek:
+## Content
 # Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂
 
 Tulos on merkittävä: **löysimme piilotetun symmetrian**, joka ei ollut lähtökonfiguraatiossa. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
@@ -407,8 +405,3 @@ print("="*78)
 Erityisesti: jos flat-rikas (S=761) osoittautuu satulaksi, se ei ole "aito" faasi — vain välivaihe globaaliin minimiin. Jos se on aito minimi, se on itsenäinen faasi, jolla on oma termodynaaminen merkitys.
 
 Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalism, tai Hessian-pohjainen hajoaminen).
-
----
-
-Deepseek-ajattelu:
-

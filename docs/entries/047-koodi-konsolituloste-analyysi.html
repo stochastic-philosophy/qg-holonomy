@@ -15,112 +15,119 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="046-koodi.html">&larr; Edellinen</a> &middot; <a href="047-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">047-koodi-konsolituloste-analyysi</span> Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">047-koodi-konsolituloste-analyysi</span> Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa <span class="badge">theory</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_005_(A)_exact_1D-transitions_+_symmetry_test_+_(B)_2D-scan.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_005_(A)_exact_1D-transitions_+_symmetry_test_+_(B)_2D-scan.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_005_(A)_exact_1D-transitions_+_symmetry_test_+_(B)_2D-scan.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[047-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — 2D-flatness-maisema paljastuu
-
-Tulokset ovat erittäin informatiivisia. Käyn läpi osioittain ja nostan esiin uudet löydökset.
-
-## 1. Part A — kaksi universaalia rajaa ja yksi uusi tangenssi
-
-**Universaalit raja-arvot**, jotka toistuvat useiden eri kolmioiden kohdalla 5+ merkitsevällä numerolla:
-
-| Raja | Arvo | Toistuu |
-|---|---|---|
-| Negatiivinen | **−0.44919** | (O,P1,P3), (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) |
-| Positiivinen | **+0.50174** | (O,P1,P4), (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5) |
-
-Nämä eivät ole sattumaa — ne ovat **geometrisia vakioita**, jotka määräävät koko kompleksin &quot;vaihesiirtymät&quot;. Se, että (A,B,P4) antaa +0.50799 ja (A,B,P1) antaa +0.50805, kun taas muut antavat +0.50174, kertoo että **AB-särmän perhe käyttäytyy eri tavalla** kuin muu kompleksi (sillä on oma raja ~+0.508).
-
-**Uusi löydös — aidon tangenssin piste:**
-
-- **(A,P1,P4)** ja **(B,P1,P4)**: `|δ| = 9.04e-10` pisteessä **φ₁ = +0.04446954**
-- Nämä eivät ole AB-särmän kolmioita, ja niiden raja on täysin eri kuin +0.508
-
-Tämä on **uusi flatness-piste**, jota ei ollut 1D-skannauksessa (koska hila 0.005 ei osunut siihen). Se ei liity kumpaankaan universaaliin rajaan.
-
-**Huomio (P1,P3,P4):** raja −0.44919 on identtinen (O,P1,P3):n ja (A,O,P4):n rajan kanssa — mutta KISS −0.44822 on hieman eri. Tämä viittaa siihen, että (P1,P3,P4):n flatness-intervalli on kapea **[−0.44919, −0.43626]**, ei yksittäinen piste.
-
-## 2. Part A2 — siirtosymmetria on *osittaista*, ei globaalia
-
-Tämä on tärkein varoitusmerkki:
-
-- **(O,P1,P3) pisteessä (−0.8, 0)**: `|d−d0| = 0` kaikilla siirroilla → **täysi φ₁−φ₃-siirtosymmetria pätee tässä pisteessä**
-- **(O,P1,P3) pisteessä (+0.3, +0.7)**: siirrot `c&lt;0` antavat δ=0 (flat!), siirrot `c&gt;0` antavat δ=0.0394 → **symmetria rikkoutuu**
-
-Selitys löytyy 2D-kartasta: pisteen (+0.3, +0.7) lähistöllä flatness-raja on vinossa, ja siirto c=−0.5 vie pisteen (−0.2, +0.2) **flat-alueen sisään**, kun taas alkupiste on sen ulkopuolella. Symmetria ei siis ole &quot;δ = f(φ₁−φ₃)&quot; vaan **&quot;flatness-alue on vino&quot;** — kahden eri asian sekoittuminen.
-
-Kontrollit vahvistavat: **(A,B,P3)** ei ole lainkaan siirtosymmetrinen (|d−d0| ~ 0.2–0.8), joten symmetria ei ole universaali vaan kolmiokohtainen.
-
-## 3. Part B — flatness-maisemassa on **kolme hierarkiatasoa**
-
-2D-skannaus paljastaa rakenteen, joka menee selvästi yhden tason yli:
-
-### Taso 0 — aina flat (2 kolmiota)
-- (A,B,O), (A,B,P2): 100 % flat koko (φ₁, φ₃)-avaruudessa. Nämä ovat **topologisesti suojattuja** (kuten 1D-analyysi jo ennusti).
-
-### Taso 1 — 2D-flatness-alueet (15 kolmiota)
-Nämä ovat alueita, joiden muoto vaihtelee:
-- **Rajoittamattomat puolitasot** (esim. A,B,P3: 65.2 % flat) — yksi raja, muuten vapaa
-- **Rajoitetut alueet** (esim. A,B,P1: 23.7 % flat) — kaksi rajaa
-- **&quot;Kanava&quot;-rakenteet** (esim. O,P1,P4: 56.2 %, kaksi erillistä aluetta vinon kanavan erottamana)
-
-### Taso 2 — 1D-viiva (1 kolmio)
-- **(P1,P3,P4)**: 17/2601 pistettä, PCA-analyysi antaa **suoran slope = +0.845, resid = 0.075**
-- Kaltevuus **ei ole 1.0** → ei ole φ₁−φ₃-siirtosymmetrian suuntainen
-- Tämä on **aidosti 1-ulotteinen flatness-lokus**, joka leikkaa φ₃−π = 0 -viivan kohdassa φ₁ ≈ −0.445 (mikä täsmää 1D-skannauksen kanssa)
-
-### Taso 3 — 0D-tangenssi (3 kolmiota, alustava)
-- **(P1,P4,P5)**, **(A,P1,P4)**, **(B,P1,P4)**: 0 flat-pistettä 51×51-hilalla, mutta 1D-tarkennus löysi ne (φ₁ ≈ +0.504, +0.0445, +0.0445)
-- **Varoitus:** nämä saattavat olla ohuita 1D-viivoja, jotka karkea hila vain missasi (kuten (P1,P3,P4):n 17 pistettä — jos viiva on kapea tai kulkee hilapisteiden välissä). **Tämä vaatii tarkennuksen.**
-
-## 4. Kriittinen huomio: 2D-luokittelu &quot;2D REGION&quot; on osin harhaanjohtavaa
-
-PCA-ratio (pienin/iso Eigenvalue) ei erota puolitasoa ja viivaa hyvin, jos viiva on ohut ja puolitaso on leveä. Esim. (A,B,P1):n 23.7 % flat näyttää &quot;2D REGION&quot;:lta, mutta 1D-skannauksessa se oli puolisuora φ₁ ≥ +0.505. 2D:ssä se todennäköisesti on puolitaso, jonka raja riippuu φ₃:sta — ei aidosti 2-ulotteinen.
-
-Siksi tason 1 jaottelu tarkempiin tyyppeihin vaatisi **rajakäyrän analyysin** (esim. jokaisen rivin threshold-arvon estimointi). Tämä on kuitenkin toissijaista nyt.
-
-## 5. Suositukset seuraavaksi
-
-### Ensisijainen: **(C) topologiaverifiointi**
-
-Flatness-maisema on nyt kartoitettu riittävän hyvin. Seuraava kriittinen askel on varmistaa, että kompleksi on aidosti S⁴. Tämä vaaditaan ennen kuin Regge-toiminnon stationaarisuutta (D) voidaan tulkita oikein.
-
-Konkreettinen koodi:
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="047-koodi-konsolituloste.html">📎 047-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-part-a-kaksi-universaalia-rajaa-ja-yksi-uusi-tangenssi">1. Part A — kaksi universaalia rajaa ja yksi uusi tangenssi</a></li>
+<li><a href="#2-part-a2-siirtosymmetria-on-osittaista-ei-globaalia">2. Part A2 — siirtosymmetria on osittaista, ei globaalia</a></li>
+<li><a href="#3-part-b-flatness-maisemassa-on-kolme-hierarkiatasoa">3. Part B — flatness-maisemassa on kolme hierarkiatasoa</a><ul>
+<li><a href="#taso-0-aina-flat-2-kolmiota">Taso 0 — aina flat (2 kolmiota)</a></li>
+<li><a href="#taso-1-2d-flatness-alueet-15-kolmiota">Taso 1 — 2D-flatness-alueet (15 kolmiota)</a></li>
+<li><a href="#taso-2-1d-viiva-1-kolmio">Taso 2 — 1D-viiva (1 kolmio)</a></li>
+<li><a href="#taso-3-0d-tangenssi-3-kolmiota-alustava">Taso 3 — 0D-tangenssi (3 kolmiota, alustava)</a></li>
+</ul>
+</li>
+<li><a href="#4-kriittinen-huomio-2d-luokittelu-2d-region-on-osin-harhaanjohtavaa">4. Kriittinen huomio: 2D-luokittelu "2D REGION" on osin harhaanjohtavaa</a></li>
+<li><a href="#5-suositukset-seuraavaksi">5. Suositukset seuraavaksi</a><ul>
+<li><a href="#ensisijainen-c-topologiaverifiointi">Ensisijainen: (C) topologiaverifiointi</a></li>
+<li><a href="#toissijainen-tarkenna-tangenssipisteet">Toissijainen: tarkenna tangenssipisteet</a></li>
+<li><a href="#kolmas-tunnista-universaalien-rajojen-geometrinen-merkitys">Kolmas: tunnista universaalien rajojen geometrinen merkitys</a></li>
+</ul>
+</li>
+<li><a href="#yhteenveto">Yhteenveto</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-2d-flatness-maisema-paljastuu">Konsolitulosteen analyysi — 2D-flatness-maisema paljastuu</h1>
+<p>Tulokset ovat erittäin informatiivisia. Käyn läpi osioittain ja nostan esiin uudet löydökset.</p>
+<h2 id="1-part-a-kaksi-universaalia-rajaa-ja-yksi-uusi-tangenssi">1. Part A — kaksi universaalia rajaa ja yksi uusi tangenssi</h2>
+<p><strong>Universaalit raja-arvot</strong>, jotka toistuvat useiden eri kolmioiden kohdalla 5+ merkitsevällä numerolla:</p>
+<table>
+<thead>
+<tr>
+<th>Raja</th>
+<th>Arvo</th>
+<th>Toistuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Negatiivinen</td>
+<td><strong>−0.44919</strong></td>
+<td>(O,P1,P3), (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4)</td>
+</tr>
+<tr>
+<td>Positiivinen</td>
+<td><strong>+0.50174</strong></td>
+<td>(O,P1,P4), (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5)</td>
+</tr>
+</tbody>
+</table>
+<p>Nämä eivät ole sattumaa — ne ovat <strong>geometrisia vakioita</strong>, jotka määräävät koko kompleksin "vaihesiirtymät". Se, että (A,B,P4) antaa +0.50799 ja (A,B,P1) antaa +0.50805, kun taas muut antavat +0.50174, kertoo että <strong>AB-särmän perhe käyttäytyy eri tavalla</strong> kuin muu kompleksi (sillä on oma raja ~+0.508).</p>
+<p><strong>Uusi löydös — aidon tangenssin piste:</strong></p>
+<ul>
+<li><strong>(A,P1,P4)</strong> ja <strong>(B,P1,P4)</strong>: <code>|δ| = 9.04e-10</code> pisteessä <strong>φ₁ = +0.04446954</strong></li>
+<li>Nämä eivät ole AB-särmän kolmioita, ja niiden raja on täysin eri kuin +0.508</li>
+</ul>
+<p>Tämä on <strong>uusi flatness-piste</strong>, jota ei ollut 1D-skannauksessa (koska hila 0.005 ei osunut siihen). Se ei liity kumpaankaan universaaliin rajaan.</p>
+<p><strong>Huomio (P1,P3,P4):</strong> raja −0.44919 on identtinen (O,P1,P3):n ja (A,O,P4):n rajan kanssa — mutta KISS −0.44822 on hieman eri. Tämä viittaa siihen, että (P1,P3,P4):n flatness-intervalli on kapea <strong>[−0.44919, −0.43626]</strong>, ei yksittäinen piste.</p>
+<h2 id="2-part-a2-siirtosymmetria-on-osittaista-ei-globaalia">2. Part A2 — siirtosymmetria on <em>osittaista</em>, ei globaalia</h2>
+<p>Tämä on tärkein varoitusmerkki:</p>
+<ul>
+<li><strong>(O,P1,P3) pisteessä (−0.8, 0)</strong>: <code>|d−d0| = 0</code> kaikilla siirroilla → <strong>täysi φ₁−φ₃-siirtosymmetria pätee tässä pisteessä</strong></li>
+<li><strong>(O,P1,P3) pisteessä (+0.3, +0.7)</strong>: siirrot <code>c&lt;0</code> antavat δ=0 (flat!), siirrot <code>c&gt;0</code> antavat δ=0.0394 → <strong>symmetria rikkoutuu</strong></li>
+</ul>
+<p>Selitys löytyy 2D-kartasta: pisteen (+0.3, +0.7) lähistöllä flatness-raja on vinossa, ja siirto c=−0.5 vie pisteen (−0.2, +0.2) <strong>flat-alueen sisään</strong>, kun taas alkupiste on sen ulkopuolella. Symmetria ei siis ole "δ = f(φ₁−φ₃)" vaan <strong>"flatness-alue on vino"</strong> — kahden eri asian sekoittuminen.</p>
+<p>Kontrollit vahvistavat: <strong>(A,B,P3)</strong> ei ole lainkaan siirtosymmetrinen (|d−d0| ~ 0.2–0.8), joten symmetria ei ole universaali vaan kolmiokohtainen.</p>
+<h2 id="3-part-b-flatness-maisemassa-on-kolme-hierarkiatasoa">3. Part B — flatness-maisemassa on <strong>kolme hierarkiatasoa</strong></h2>
+<p>2D-skannaus paljastaa rakenteen, joka menee selvästi yhden tason yli:</p>
+<h3 id="taso-0-aina-flat-2-kolmiota">Taso 0 — aina flat (2 kolmiota)</h3>
+<ul>
+<li>(A,B,O), (A,B,P2): 100 % flat koko (φ₁, φ₃)-avaruudessa. Nämä ovat <strong>topologisesti suojattuja</strong> (kuten 1D-analyysi jo ennusti).</li>
+</ul>
+<h3 id="taso-1-2d-flatness-alueet-15-kolmiota">Taso 1 — 2D-flatness-alueet (15 kolmiota)</h3>
+<p>Nämä ovat alueita, joiden muoto vaihtelee:
+- <strong>Rajoittamattomat puolitasot</strong> (esim. A,B,P3: 65.2 % flat) — yksi raja, muuten vapaa
+- <strong>Rajoitetut alueet</strong> (esim. A,B,P1: 23.7 % flat) — kaksi rajaa
+- <strong>"Kanava"-rakenteet</strong> (esim. O,P1,P4: 56.2 %, kaksi erillistä aluetta vinon kanavan erottamana)</p>
+<h3 id="taso-2-1d-viiva-1-kolmio">Taso 2 — 1D-viiva (1 kolmio)</h3>
+<ul>
+<li><strong>(P1,P3,P4)</strong>: 17/2601 pistettä, PCA-analyysi antaa <strong>suoran slope = +0.845, resid = 0.075</strong></li>
+<li>Kaltevuus <strong>ei ole 1.0</strong> → ei ole φ₁−φ₃-siirtosymmetrian suuntainen</li>
+<li>Tämä on <strong>aidosti 1-ulotteinen flatness-lokus</strong>, joka leikkaa φ₃−π = 0 -viivan kohdassa φ₁ ≈ −0.445 (mikä täsmää 1D-skannauksen kanssa)</li>
+</ul>
+<h3 id="taso-3-0d-tangenssi-3-kolmiota-alustava">Taso 3 — 0D-tangenssi (3 kolmiota, alustava)</h3>
+<ul>
+<li><strong>(P1,P4,P5)</strong>, <strong>(A,P1,P4)</strong>, <strong>(B,P1,P4)</strong>: 0 flat-pistettä 51×51-hilalla, mutta 1D-tarkennus löysi ne (φ₁ ≈ +0.504, +0.0445, +0.0445)</li>
+<li><strong>Varoitus:</strong> nämä saattavat olla ohuita 1D-viivoja, jotka karkea hila vain missasi (kuten (P1,P3,P4):n 17 pistettä — jos viiva on kapea tai kulkee hilapisteiden välissä). <strong>Tämä vaatii tarkennuksen.</strong></li>
+</ul>
+<h2 id="4-kriittinen-huomio-2d-luokittelu-2d-region-on-osin-harhaanjohtavaa">4. Kriittinen huomio: 2D-luokittelu "2D REGION" on osin harhaanjohtavaa</h2>
+<p>PCA-ratio (pienin/iso Eigenvalue) ei erota puolitasoa ja viivaa hyvin, jos viiva on ohut ja puolitaso on leveä. Esim. (A,B,P1):n 23.7 % flat näyttää "2D REGION":lta, mutta 1D-skannauksessa se oli puolisuora φ₁ ≥ +0.505. 2D:ssä se todennäköisesti on puolitaso, jonka raja riippuu φ₃:sta — ei aidosti 2-ulotteinen.</p>
+<p>Siksi tason 1 jaottelu tarkempiin tyyppeihin vaatisi <strong>rajakäyrän analyysin</strong> (esim. jokaisen rivin threshold-arvon estimointi). Tämä on kuitenkin toissijaista nyt.</p>
+<h2 id="5-suositukset-seuraavaksi">5. Suositukset seuraavaksi</h2>
+<h3 id="ensisijainen-c-topologiaverifiointi">Ensisijainen: <strong>(C) topologiaverifiointi</strong></h3>
+<p>Flatness-maisema on nyt kartoitettu riittävän hyvin. Seuraava kriittinen askel on varmistaa, että kompleksi on aidosti S⁴. Tämä vaaditaan ennen kuin Regge-toiminnon stationaarisuutta (D) voidaan tulkita oikein.</p>
+<p>Konkreettinen koodi:
 - Laske jokaisen 8 kärjen linkin homologia (onko S³?)
 - Laske kompleksin Betti-luvut b₁, b₂, b₃
-- Tarkista χ = 2 (vahvistettu) **ja** b₁ = b₂ = b₃ = 0
-
-### Toissijainen: **tarkenna tangenssipisteet**
-
-Aja tiheä 2D-skannaus (esim. 201×201) vain alueella `(φ₁, φ₃−π) ∈ [+0.03, +0.06] × [−0.5, +0.5]` ja vastaavasti `(P1,P4,P5)`:n ympärillä. Tavoite: ratkaista, ovatko nämä 0D-tangensseja vai ohuita 1D-viivoja. Tämä on nopea ajo ja ratkaisee tason 3 luokittelun.
-
-### Kolmas: **tunnista universaalien rajojen geometrinen merkitys**
-
-Arvot **−0.44919** ja **+0.50174** ovat geometrisia vakioita. Yritä löytää niille analyyttinen muoto vertaamalla dihedral-kulmiin: esim. onko −0.44919 = −arctan(x) jollekin yksinkertaiselle x:lle? Tai liittyykö se kulmaan θ = arccos(1/4) ≈ 1.318 (joka esiintyi aiemmin `026`-`028`-vaiheissa)? Jos löydät kaavan, se avaa tien analyyttiseen hallintaan.
-
-## Yhteenveto
-
-Olemme nyt tilanteessa, jossa:
-
-1. **Flatness-maisema on kartoitettu**: kaksi universaalia rajaa, yksi uusi tangenssi, kolme hierarkiatasoa
-2. **Siirtosymmetria ei ole globaali** — sekoittuu vinon flatness-rajan kanssa
-3. **(P1,P3,P4):n 1D-viiva kaltevuudella 0.845** on uusi, ei-triviaali rakenne
-4. **Topologiaverifiointi (C) on nyt akuutein puuttuva palanen**
-
-Kirjoitanko **(C) topologiaverifiointi -koodin** seuraavaksi? Se on itsenäinen, nopea ajaa, ja antaa vastauksen siihen, onko kompleksi aidosti S⁴ — mikä on metodologinen edellytys kaikelle jatkolle.
-
----
-
-Deepseek-ajattelu:
-The user has given me the console output from the 2D scan and refined 1D analysis. Let me analyze what happened.
+- Tarkista χ = 2 (vahvistettu) <strong>ja</strong> b₁ = b₂ = b₃ = 0</p>
+<h3 id="toissijainen-tarkenna-tangenssipisteet">Toissijainen: <strong>tarkenna tangenssipisteet</strong></h3>
+<p>Aja tiheä 2D-skannaus (esim. 201×201) vain alueella <code>(φ₁, φ₃−π) ∈ [+0.03, +0.06] × [−0.5, +0.5]</code> ja vastaavasti <code>(P1,P4,P5)</code>:n ympärillä. Tavoite: ratkaista, ovatko nämä 0D-tangensseja vai ohuita 1D-viivoja. Tämä on nopea ajo ja ratkaisee tason 3 luokittelun.</p>
+<h3 id="kolmas-tunnista-universaalien-rajojen-geometrinen-merkitys">Kolmas: <strong>tunnista universaalien rajojen geometrinen merkitys</strong></h3>
+<p>Arvot <strong>−0.44919</strong> ja <strong>+0.50174</strong> ovat geometrisia vakioita. Yritä löytää niille analyyttinen muoto vertaamalla dihedral-kulmiin: esim. onko −0.44919 = −arctan(x) jollekin yksinkertaiselle x:lle? Tai liittyykö se kulmaan θ = arccos(1/4) ≈ 1.318 (joka esiintyi aiemmin <code>026</code>-<code>028</code>-vaiheissa)? Jos löydät kaavan, se avaa tien analyyttiseen hallintaan.</p>
+<h2 id="yhteenveto">Yhteenveto</h2>
+<p>Olemme nyt tilanteessa, jossa:</p>
+<ol>
+<li><strong>Flatness-maisema on kartoitettu</strong>: kaksi universaalia rajaa, yksi uusi tangenssi, kolme hierarkiatasoa</li>
+<li><strong>Siirtosymmetria ei ole globaali</strong> — sekoittuu vinon flatness-rajan kanssa</li>
+<li><strong>(P1,P3,P4):n 1D-viiva kaltevuudella 0.845</strong> on uusi, ei-triviaali rakenne</li>
+<li><strong>Topologiaverifiointi (C) on nyt akuutein puuttuva palanen</strong></li>
+</ol>
+<p>Kirjoitanko <strong>(C) topologiaverifiointi -koodin</strong> seuraavaksi? Se on itsenäinen, nopea ajaa, ja antaa vastauksen siihen, onko kompleksi aidosti S⁴ — mikä on metodologinen edellytys kaikelle jatkolle.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (42.6 kt)</summary><div class="thinking-body">The user has given me the console output from the 2D scan and refined 1D analysis. Let me analyze what happened.
 
 Part A refined 1D transitions:
 
@@ -198,8 +205,7 @@ But wait, at (-0.8, 0) the delta was 7.32e-2! Yet the ASCII shows (row phi3-pi=0
 
 Oh wait, let me re-check. Looking at the ASCII:
 
-text
--0.08 ............#######################################
+text -0.08 ............#######################################
 So at phi3-pi=-0.08, phi1 from -1 to about -0.55 is NOT flat (dots), phi1 from -0.5 to +1 IS flat. Wait let me count: 12 dots then #&#x27;s. 51 columns total. 12 dots means phi1 from -1 to -1 + 12*0.04 = -0.52 to be flat. No wait, phi1 in [-1,1], so 51 points means spacing 0.04. 12 dots = phi1 in [-1, -0.52], so flat from -0.52 upward.
 
 Actually wait, the line at -0.08 has 12 dots then #. So flat starts around phi1 = -1 + 12*0.04 = -0.52. So the point (-0.8, 0) — hmm, phi3-pi=0 is between -0.08 and +0.04 rows. At -0.08, flat starts at phi1=-0.52. At +0.04, let me count: &quot;...............&quot; 15 dots then #. So flat starts at -1+15*0.04 = -0.4.
@@ -290,25 +296,19 @@ Wait — delta = 0.0732 at (-0.8, 0) means it&#x27;s NOT flat (flat means |δ| &
 
 Hmm let me re-check the ASCII more carefully.
 
-Row phi3-pi = -0.08: &quot;............#######################################&quot;
-12 dots + 39 #&#x27;s. So phi1 from -1 to -1+12*0.04 = -0.52 are non-flat, and from -0.52 to +1 are flat. Wait, that doesn&#x27;t match delta = 0.0732 at (-0.8, 0).
+Row phi3-pi = -0.08: &quot;............#######################################&quot; 12 dots + 39 #&#x27;s. So phi1 from -1 to -1+12*0.04 = -0.52 are non-flat, and from -0.52 to +1 are flat. Wait, that doesn&#x27;t match delta = 0.0732 at (-0.8, 0).
 
-Row phi3-pi = +0.04: &quot;...............####################################&quot;
-15 dots + 36 #&#x27;s. Non-flat phi1 in [-1, -0.4].
+Row phi3-pi = +0.04: &quot;...............####################################&quot; 15 dots + 36 #&#x27;s. Non-flat phi1 in [-1, -0.4].
 
 Row phi3-pi = +0.16: 19 dots. Non-flat phi1 in [-1, -0.24].
 
-Row phi3-pi = -0.20: &quot;.........##########################################&quot;
-9 dots. Non-flat phi1 in [-1, -0.64].
+Row phi3-pi = -0.20: &quot;.........##########################################&quot; 9 dots. Non-flat phi1 in [-1, -0.64].
 
-Row phi3-pi = -0.32: &quot;.......############################################&quot;
-7 dots. Non-flat phi1 in [-1, -0.72].
+Row phi3-pi = -0.32: &quot;.......############################################&quot; 7 dots. Non-flat phi1 in [-1, -0.72].
 
-Row phi3-pi = -0.44: &quot;....###############################################&quot;
-4 dots. Non-flat phi1 in [-1, -0.84].
+Row phi3-pi = -0.44: &quot;....###############################################&quot; 4 dots. Non-flat phi1 in [-1, -0.84].
 
-Row phi3-pi = -0.56: &quot;.##################################################&quot;
-1 dot. Non-flat phi1 = -1.
+Row phi3-pi = -0.56: &quot;.##################################################&quot; 1 dot. Non-flat phi1 = -1.
 
 So boundary: as phi3-pi decreases, the flat threshold decreases. At phi3-pi=0 (interpolating between -0.08 and +0.04), flat threshold is between -0.52 and -0.4, say -0.46. So (-0.8, 0) has phi1=-0.8 &lt; -0.46, so NOT flat. Consistent with delta=0.0732.
 
@@ -544,8 +544,7 @@ The 2D line with slope 0.845: if it passes through (-0.445, 0), then at φ₃-π
 
 ASCII for (P1,P3,P4):
 
-text
-+0.88 ............................................#......
+text +0.88 ............................................#......
 +0.76 .......................................#...........
 +0.28 ......................#............................
 +0.04 ...............#...................................
@@ -674,9 +673,7 @@ Actually (A,P1,P4) and (B,P1,P4) — are they &quot;flat region&quot; or &quot;t
 
 Hmm the 1D scan didn&#x27;t show them in &quot;flat_pts&quot; list — actually they did show in classification:
 
-text
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
-and (A,P1,P4) is not in the 1D classification list. Let me check — actually the 1D classification list only had 19 entries with flat points. Let me count them:
+text (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;) 0.000e+00 -0.9950 401 ALWAYS_FLAT and (A,P1,P4) is not in the 1D classification list. Let me check — actually the 1D classification list only had 19 entries with flat points. Let me count them:
 
 A,B,O (always)
 
@@ -740,24 +737,7 @@ Let me look at (A,B,P1) — its ASCII wasn&#x27;t shown but classification shows
 
 Actually (O,P1,P4) ASCII is interesting:
 
-text
-+1.00 ######################################............#  → flat on left, dip, then right
-+0.88 ######################################......#######  → flat left, gap, flat right
-+0.76 ######################################.############  → similar
-+0.64 ###################################...#############  → gap widens
-+0.52 ##############################........#############
-+0.40 ##########################............#############
-+0.28 ######################................#############
-+0.16 ###################...................#############
-+0.04 ###############.......................#############
--0.08 ############..........................#############
--0.20 #########.............................#############
--0.32 #######...............................#############
--0.44 ####..................................#############
--0.56 #.....................................#############
--0.68 ......................................#############
--0.80 ......................................#############
--0.92 ......................................#############
+text +1.00 ######################################............# → flat on left, dip, then right +0.88 ######################################......####### → flat left, gap, flat right +0.76 ######################################.############ → similar +0.64 ###################################...############# → gap widens +0.52 ##############################........############# +0.40 ##########################............############# +0.28 ######################................############# +0.16 ###################...................############# +0.04 ###############.......................############# -0.08 ############..........................############# -0.20 #########.............................############# -0.32 #######...............................############# -0.44 ####..................................############# -0.56 #.....................................############# -0.68 ......................................############# -0.80 ......................................############# -0.92 ......................................#############
 At phi3-pi = +1.00, flat on left (~0 to 38) and right (~50-51). At lower phi3-pi, flat on left shrinks, then flat region on right grows.
 
 Wait actually looking at (-0.92, ...) — flat for phi1 from -0.16 (38 dots) to +1 (50-51). So the flat region on the right is phi1 &gt; -0.16 approx.
@@ -880,7 +860,7 @@ Special points at +0.0445
 
 Curved/curved boundaries
 
-Let me write the response.</div></main>
+Let me write the response.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -15,96 +15,70 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="042-konsolituloste_01.html">&larr; Edellinen</a> &middot; <a href="043-yhteenveto(Gemini_Neon_4).html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">043-(042-konsolituloste_01-analyysi)</span> Analyysi 3: Topologinen flatness ja 2 uutta flat-kolmiota <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">043-(042-konsolituloste_01-analyysi)</span> Analyysi 3: Topologinen flatness ja 2 uutta flat-kolmiota <span class="badge">theory</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_003_phi_angle_perturbations.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[041-konsolituloste_01.md]
-Liitteenä koodin konsolituloste.
-
----
-
-Deepseek:
-Tulos on paljon vahvempi kuin odotin, ja se paljastaa rakenteen: **flatness on pääosin topologinen ominaisuus, ei numeerinen sattuma.** Kaikki 8 flat-kolmiota säilyvät 100 % kaikissa 72 perturbaatiossa, ja kaksi uutta flat-kolmiota ilmestyy suurissa perturbaatioissa (φ₁−0.5 ja φ₃+0.5).
-
----
-
-## 1. Miksi flatness on niin robusti: (A,B,O)=t
-
-Tämä on suoraan topologinen. Kirjan 5 sivua antavat dihedral-kulmat, jotka ovat **täsmälleen** \(P_j\):den ja \(P_{j+1}\):n väliset \(\varphi\)-erot:
-
-\[
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="041-konsolituloste_01.html">📎 041-konsolituloste_01.md</a>
+Liitteenä koodin konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-miksi-flatness-on-niin-robusti-abot">1. Miksi flatness on niin robusti: (A,B,O)=t</a></li>
+<li><a href="#2-miksi-muut-7-ovat-robusteja-ja-miksi-2-niista-kuitenkin-pettavat-suuressa-perturbaatiossa">2. Miksi muut 7 ovat robusteja — ja miksi 2 niistä kuitenkin pettävät suuressa perturbaatiossa</a></li>
+<li><a href="#3-miksi-xmathblock21x-ja-xmathblock22x-pettavat-1-05ssa">3. Miksi \((A,B,P_3)\) ja \((O,P_1,P_3)\) pettävät φ₁ − 0.5:ssä</a></li>
+<li><a href="#4-kaksi-uutta-flat-kolmiota-1-05ssa-ja-3-05ssa">4. Kaksi uutta flat-kolmiota φ₁ − 0.5:ssä ja φ₃ + 0.5:ssä</a></li>
+<li><a href="#5-yhteenveto-mita-tulos-kertoo">5. Yhteenveto: mitä tulos kertoo</a></li>
+<li><a href="#6-seuraava-askel">6. Seuraava askel</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tulos on paljon vahvempi kuin odotin, ja se paljastaa rakenteen: <strong>flatness on pääosin topologinen ominaisuus, ei numeerinen sattuma.</strong> Kaikki 8 flat-kolmiota säilyvät 100 % kaikissa 72 perturbaatiossa, ja kaksi uutta flat-kolmiota ilmestyy suurissa perturbaatioissa (φ₁−0.5 ja φ₃+0.5).</p>
+<hr />
+<h2 id="1-miksi-flatness-on-niin-robusti-abot">1. Miksi flatness on niin robusti: (A,B,O)=t</h2>
+<p>Tämä on suoraan topologinen. Kirjan 5 sivua antavat dihedral-kulmat, jotka ovat <strong>täsmälleen</strong> \(P_j\):den ja \(P_{j+1}\):n väliset \(\varphi\)-erot:</p>
+<p>\[
 \theta_i = \varphi_{i+1} - \varphi_i.
-\]
-
-Summa suljetun kierroksen ympäri on aina
-
-\[
+\]</p>
+<p>Summa suljetun kierroksen ympäri on aina</p>
+<p>\[
 \sum_{i=1}^5 \theta_i = 2\pi
-\]
-
-riippumatta siitä, missä \(\varphi_j\):t ovat. Siis **t on aina flat**, kaikilla \(\varphi\)-arvoilla. Tämä ei ole approksimaatio.
-
-Siksi \((A,B,O)\) säilyi 72/72 — se ei ole &quot;löydetty&quot; flat, vaan **identtisesti flat**.
-
-## 2. Miksi muut 7 ovat robusteja — ja miksi 2 niistä kuitenkin pettävät suuressa perturbaatiossa
-
-Otetaan esimerkki \((A,B,P_2)\):n kolmesta kulmasta \(\theta(O,P_1)\), \(\theta(O,P_3)\), \(\theta(P_1,P_3)\). Normaali 2-tasossa nämä ovat kolmen projektioidun vektorin (O, P₁, P₃) välisiä kulmia. Perusgeometrinen fakta:
-
-&gt; Kolmen 2D-vektorin pareittaiset kulmat summautuvat \(2\pi\):hen **jos ja vain jos** vektorit &quot;ympäröivät origon&quot; (eivät mahdu samaan puolitasoon).
-
-Kun \(\varphi_1\) muuttuu, P₁_proj kiertyy, mutta **niin kauan kuin se pysyy sektorissa, jossa O_proj ja P₃_proj yhdessä sen kanssa ympäröivät origon**, summa pysyy \(2\pi\):ssä. Tämä on topologinen ehto (kiertojärjestys), ei numeerinen.
-
-Konkreettinen lasku: \(\varphi_1 = -0.5\) rad:
+\]</p>
+<p>riippumatta siitä, missä \(\varphi_j\):t ovat. Siis <strong>t on aina flat</strong>, kaikilla \(\varphi\)-arvoilla. Tämä ei ole approksimaatio.</p>
+<p>Siksi \((A,B,O)\) säilyi 72/72 — se ei ole "löydetty" flat, vaan <strong>identtisesti flat</strong>.</p>
+<h2 id="2-miksi-muut-7-ovat-robusteja-ja-miksi-2-niista-kuitenkin-pettavat-suuressa-perturbaatiossa">2. Miksi muut 7 ovat robusteja — ja miksi 2 niistä kuitenkin pettävät suuressa perturbaatiossa</h2>
+<p>Otetaan esimerkki \((A,B,P_2)\):n kolmesta kulmasta \(\theta(O,P_1)\), \(\theta(O,P_3)\), \(\theta(P_1,P_3)\). Normaali 2-tasossa nämä ovat kolmen projektioidun vektorin (O, P₁, P₃) välisiä kulmia. Perusgeometrinen fakta:</p>
+<blockquote>
+<p>Kolmen 2D-vektorin pareittaiset kulmat summautuvat \(2\pi\):hen <strong>jos ja vain jos</strong> vektorit "ympäröivät origon" (eivät mahdu samaan puolitasoon).</p>
+</blockquote>
+<p>Kun \(\varphi_1\) muuttuu, P₁_proj kiertyy, mutta <strong>niin kauan kuin se pysyy sektorissa, jossa O_proj ja P₃_proj yhdessä sen kanssa ympäröivät origon</strong>, summa pysyy \(2\pi\):ssä. Tämä on topologinen ehto (kiertojärjestys), ei numeerinen.</p>
+<p>Konkreettinen lasku: \(\varphi_1 = -0.5\) rad:
 - \(\theta(O,P_1)\) kasvaa 90° → 117.9°
 - \(\theta(P_1,P_3)\) pienenee 102.1° → 74.2°
 - \(\theta(O,P_3)\) pysyy 167.9°:ssä
-- Summa: 117.9 + 167.9 + 74.2 = 360° ✓
-
-Muutokset **kumoavat toisensa**, koska \(\theta(O,P_3)\) on kiinteä ja \(\theta(O,P_1) + \theta(P_1,P_3) = 2\pi - \theta(O,P_3) =\) vakio topologisessa alueessa.
-
-## 3. Miksi \((A,B,P_3)\) ja \((O,P_1,P_3)\) pettävät φ₁ − 0.5:ssä
-
-Näissä **vain yksi** kolmesta kulmasta muuttuu φ₁:n mukana:
-
-- \((A,B,P_3)\): kulmat \(\theta(O,P_2)\), \(\theta(O,P_4)\), \(\theta(P_1,P_4)\). Vain \(\theta(P_1,P_4)\) riippuu φ₁:stä.
-- \((O,P_1,P_3)\): vastaava rakenne.
-
-Kun vain yksi kulma muuttuu, ei ole topologista syytä summalle pysyä \(2\pi\):ssä. Flatness perustuu **täsmälliseen numeeriseen identiteettiin** perus-φ:llä — identiteetti, joka ei ole topologinen vaan geometrinen sattuma.
-
-Tämä on tärkeä ero: **jotkin flatit ovat topologisesti suojattuja, toiset numeerisia.**
-
-## 4. Kaksi uutta flat-kolmiota φ₁ − 0.5:ssä ja φ₃ + 0.5:ssä
-
-Koodi ei tulostanut, mitkä 2 uutta flat-kolmiota ilmestyivät. Tämä on kiinnostavaa, koska se viittaa siihen, että **flatness-lokus φ-avaruudessa ei ole eristetty piste vaan monisto**, jolla on useita leikkauspisteitä perus-φ:n kanssa.
-
-Mahdollisia selityksiä:
-- Symmetria \(P_1 \leftrightarrow P_3\) tai vastaava tuottaa &quot;peilikuvia&quot; flat-konfiguraatioista.
-- Flatness-ehdot ovat epälineaarisia, ja niillä on useita juuria.
-
-## 5. Yhteenveto: mitä tulos kertoo
-
-**(a) Flatness on pääosin topologinen.** (A,B,O) on aina flat, ja muiden flat-kolmioiden &quot;ytimessä&quot; on topologinen ehto (kolme projektioitua vektoria ympäröivät origon normaali-2-tasossa). Tämä selittää 100 %:n säilymisen pienissä perturbaatioissa.
-
-**(b) Osa flateista on numeerisia sattumia.** (A,B,P₃) ja (O,P₁,P₃) pettävät suurissa perturbaatioissa, koska niissä vain yksi kulma muuttuu — ei ole topologista syytä summan säilymiselle.
-
-**(c) Flatness-lokus φ-avaruudessa on monisto, ei piste.** Uusien flat-kolmioiden ilmestyminen viittaa siihen, että flatness-ehdot ovat epälineaarisia ja niillä on useita ratkaisuja.
-
-**(d) Tämä on Brewin–Gentlen hengessä:** paikallinen flatness on mahdollista mutta vaatii sekä kombinatorista (topologista) että geometrista (numeerista) rakennetta. Kumpikaan yksin ei riitä.
-
-## 6. Seuraava askel
-
-Suosittelen kahta konkreettista askelta:
-
-**(A) Tunnista 2 uutta flat-kolmiota φ₁ − 0.5:ssä.** Muokkaa koodia tulostamaan `flats.keys()` ja vertaa `ORIG_FLATS`-listaan. Tämä kertoisi, mitkä kolmiot &quot;korvaavat&quot; pettäneet \((A,B,P_3)\) ja \((O,P_1,P_3)\).
-
-**(B) Etsi flatness-lokuksen raja φ₁-avaruudessa.** Skannaa \(\varphi_1\) välillä \([-1, +1]\) ja kirjaa jokaiselle arvolle, kuinka monta flat-kolmiota on ja mitkä ne ovat. Tämä kertoisi, onko flatness-lokus jatkuva käyrä vai erillisiä pisteitä — ja missä kohdassa \((A,B,P_3)\) pettää.
-
-Kumpi — (A) uusien flat-kolmioiden tunnistus vai (B) φ₁-skannaus?
-
----
-
-Deepseek-ajattelu:
-The user ran the phi perturbation code. The results are surprising: the 8 flat triangles survive almost all φ perturbations. Even random φ perturbations (with ±0.1 rad changes) keep all 8 flats at ~0. Even gap redistributions that break the &quot;2π sum&quot; for t keep t flat!
+- Summa: 117.9 + 167.9 + 74.2 = 360° ✓</p>
+<p>Muutokset <strong>kumoavat toisensa</strong>, koska \(\theta(O,P_3)\) on kiinteä ja \(\theta(O,P_1) + \theta(P_1,P_3) = 2\pi - \theta(O,P_3) =\) vakio topologisessa alueessa.</p>
+<h2 id="3-miksi-xmathblock21x-ja-xmathblock22x-pettavat-1-05ssa">3. Miksi \((A,B,P_3)\) ja \((O,P_1,P_3)\) pettävät φ₁ − 0.5:ssä</h2>
+<p>Näissä <strong>vain yksi</strong> kolmesta kulmasta muuttuu φ₁:n mukana:</p>
+<ul>
+<li>\((A,B,P_3)\): kulmat \(\theta(O,P_2)\), \(\theta(O,P_4)\), \(\theta(P_1,P_4)\). Vain \(\theta(P_1,P_4)\) riippuu φ₁:stä.</li>
+<li>\((O,P_1,P_3)\): vastaava rakenne.</li>
+</ul>
+<p>Kun vain yksi kulma muuttuu, ei ole topologista syytä summalle pysyä \(2\pi\):ssä. Flatness perustuu <strong>täsmälliseen numeeriseen identiteettiin</strong> perus-φ:llä — identiteetti, joka ei ole topologinen vaan geometrinen sattuma.</p>
+<p>Tämä on tärkeä ero: <strong>jotkin flatit ovat topologisesti suojattuja, toiset numeerisia.</strong></p>
+<h2 id="4-kaksi-uutta-flat-kolmiota-1-05ssa-ja-3-05ssa">4. Kaksi uutta flat-kolmiota φ₁ − 0.5:ssä ja φ₃ + 0.5:ssä</h2>
+<p>Koodi ei tulostanut, mitkä 2 uutta flat-kolmiota ilmestyivät. Tämä on kiinnostavaa, koska se viittaa siihen, että <strong>flatness-lokus φ-avaruudessa ei ole eristetty piste vaan monisto</strong>, jolla on useita leikkauspisteitä perus-φ:n kanssa.</p>
+<p>Mahdollisia selityksiä:
+- Symmetria \(P_1 \leftrightarrow P_3\) tai vastaava tuottaa "peilikuvia" flat-konfiguraatioista.
+- Flatness-ehdot ovat epälineaarisia, ja niillä on useita juuria.</p>
+<h2 id="5-yhteenveto-mita-tulos-kertoo">5. Yhteenveto: mitä tulos kertoo</h2>
+<p><strong>(a) Flatness on pääosin topologinen.</strong> (A,B,O) on aina flat, ja muiden flat-kolmioiden "ytimessä" on topologinen ehto (kolme projektioitua vektoria ympäröivät origon normaali-2-tasossa). Tämä selittää 100 %:n säilymisen pienissä perturbaatioissa.</p>
+<p><strong>(b) Osa flateista on numeerisia sattumia.</strong> (A,B,P₃) ja (O,P₁,P₃) pettävät suurissa perturbaatioissa, koska niissä vain yksi kulma muuttuu — ei ole topologista syytä summan säilymiselle.</p>
+<p><strong>(c) Flatness-lokus φ-avaruudessa on monisto, ei piste.</strong> Uusien flat-kolmioiden ilmestyminen viittaa siihen, että flatness-ehdot ovat epälineaarisia ja niillä on useita ratkaisuja.</p>
+<p><strong>(d) Tämä on Brewin–Gentlen hengessä:</strong> paikallinen flatness on mahdollista mutta vaatii sekä kombinatorista (topologista) että geometrista (numeerista) rakennetta. Kumpikaan yksin ei riitä.</p>
+<h2 id="6-seuraava-askel">6. Seuraava askel</h2>
+<p>Suosittelen kahta konkreettista askelta:</p>
+<p><strong>(A) Tunnista 2 uutta flat-kolmiota φ₁ − 0.5:ssä.</strong> Muokkaa koodia tulostamaan <code>flats.keys()</code> ja vertaa <code>ORIG_FLATS</code>-listaan. Tämä kertoisi, mitkä kolmiot "korvaavat" pettäneet \((A,B,P_3)\) ja \((O,P_1,P_3)\).</p>
+<p><strong>(B) Etsi flatness-lokuksen raja φ₁-avaruudessa.</strong> Skannaa \(\varphi_1\) välillä \([-1, +1]\) ja kirjaa jokaiselle arvolle, kuinka monta flat-kolmiota on ja mitkä ne ovat. Tämä kertoisi, onko flatness-lokus jatkuva käyrä vai erillisiä pisteitä — ja missä kohdassa \((A,B,P_3)\) pettää.</p>
+<p>Kumpi — (A) uusien flat-kolmioiden tunnistus vai (B) φ₁-skannaus?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (46.1 kt)</summary><div class="thinking-body">The user ran the phi perturbation code. The results are surprising: the 8 flat triangles survive almost all φ perturbations. Even random φ perturbations (with ±0.1 rad changes) keep all 8 flats at ~0. Even gap redistributions that break the &quot;2π sum&quot; for t keep t flat!
 
 Wait, that&#x27;s very suspicious. Let me think carefully.
 
@@ -280,8 +254,7 @@ Normalize: e₁_unit = (-1/√2, 1/√2, 0, 0)
 
 t = P_2 - A = (7, 8, 0, 1)
 
-t - (t·e₁_unit)e₁_unit = (7, 8, 0, 1) - ((7·(-1/√2) + 8·(1/√2)))((-1/√2, 1/√2, 0, 0))
-= (7, 8, 0, 1) - (1/√2)(-1/√2·(-1) + 1/√2·1 + 0 + 0)...
+t - (t·e₁_unit)e₁_unit = (7, 8, 0, 1) - ((7·(-1/√2) + 8·(1/√2)))((-1/√2, 1/√2, 0, 0)) = (7, 8, 0, 1) - (1/√2)(-1/√2·(-1) + 1/√2·1 + 0 + 0)...
 
 Let me redo. t·e₁_unit = 7·(-1/√2) + 8·(1/√2) + 0 + 0 = 1/√2.
 
@@ -392,8 +365,7 @@ Wait, in phi1-0.5, φ_1 = -0.5 rad. That&#x27;s a 0.5 rad change (28.6°). And A
 
 Let me look again... In the table:
 
-text
-phi1-0.5: -0.13 for ABP3, and 0.0486 for OP1P3
+text phi1-0.5: -0.13 for ABP3, and 0.0486 for OP1P3
 So for large φ_1 perturbation, ABP3 and OP1P3 became non-flat, while ABP2, ABO, AOP5, BOP5, OP1P5, OP4P5 stayed flat.
 
 Interesting. So some flats are more robust than others.
@@ -428,8 +400,7 @@ Then why is ABP2 flat even when φ_1 changes by 0.5?
 
 Wait, in the output, phi1-0.5 gives ~0 for ABP2 in the table. Let me look carefully:
 
-text
-phi1-0.5         ~0        ~0        -0.13     ~0        ~0        +4.86e-02 ~0        ~0        
+text phi1-0.5 ~0 ~0 -0.13 ~0 ~0 +4.86e-02 ~0 ~0
 The columns are: ABO, ABP2, ABP3, AOP5, BOP5, OP1P3, OP1P5, OP4P5.
 
 So:
@@ -745,10 +716,8 @@ For P_2 = (8,8,0,1) and A=(1,0,0,0), B=(0,1,0,0):
 
 (P_2-A) = (7,8,0,1), |(P_2-A)|=√(49+64+1)=√114
 
-Project (P_2-A) perpendicular to (B-A):
-(P_2-A)·(B-A) = -7+8 = 1
-Component: 1/2·(-1,1,0,0) = (-1/2, 1/2, 0, 0)
-(P_2-A) - component = (7+1/2, 8-1/2, 0, 1) = (15/2, 15/2, 0, 1)
+Project (P_2-A) perpendicular to (B-A): (P_2-A)·(B-A) = -7+8 = 1
+Component: 1/2·(-1,1,0,0) = (-1/2, 1/2, 0, 0) (P_2-A) - component = (7+1/2, 8-1/2, 0, 1) = (15/2, 15/2, 0, 1)
 Magnitude: √(225/4+225/4+1) = √(112.5+1) = √113.5
 
 So e₂_unit = (15/2, 15/2, 0, 1)/√113.5.
@@ -1022,7 +991,7 @@ Give the explanation for the robustness.
 
 Suggest next steps.
 
-Let me be efficient.</div></main>
+Let me be efficient.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -15,89 +15,117 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="041.html">&larr; Edellinen</a> &middot; <a href="042-konsolituloste_01.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">042-(041-konsolituloste_01-analyysi)</span> Analyysi 2: (a_j, b_j)-invarianssi 88/88 + φ-koodi <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">042-(041-konsolituloste_01-analyysi)</span> Analyysi 2: (a_j, b_j)-invarianssi 88/88 + φ-koodi <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_002_ab_coordinate_sensitivity.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_002_ab_coordinate_sensitivity.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_002_ab_coordinate_sensitivity.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_003_phi_angle_perturbations.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_003_phi_angle_perturbations.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[040-konsolituloste_01.md]
-Liiteenä koodiajon konsolituloste.
-
----
-
-Deepseek:
-Tulos on **vahva ja rakenteellisesti selkeä**: kaikki 8 flat-kolmiota säilyvät 100 % kaikissa 88 ajossa — yksittäisissä koordinaattimuutoksissa, potenssilaeissa, symmetrisissä ja epäsymmetrisissä satunnaismuutoksissa. **Uusia flatteja ei ilmesty.**
-
----
-
-## 1. Mitä tulos tarkoittaa
-
-**Flatness ei riipu lainkaan (a_j, b_j) -koordinaateista.** Se riippuu vain kahdesta asiasta:
-
-1. **Kombinatoriikasta:** mitkä kärjet muodostavat kolmion ja mitkä 4-simplikaatiot sen sisältävät.
-2. **Kulmista φ_j:** P_j:den suunnat t:n normaali 2-tasossa.
-
-Tämä on geometrinen rakennetulos: **flatness on &quot;topologinen/angulaarinen&quot; ominaisuus**, ei riipu särmäpituuksista tai radiaalisista etäisyyksistä.
-
-## 2. Miksi tämä on tärkeää
-
-Aiemmat epäilyt — &quot;ehkä flatness on (j³, j³) -valinnan sattumaa&quot; — on nyt suljettu pois. Flatness on **aidosti rakenteellista**, ja se johtuu φ-jonon erityisrakenteesta:
-
-\[
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="040-konsolituloste_01.html">📎 040-konsolituloste_01.md</a>
+Liiteenä koodiajon konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-mita-tulos-tarkoittaa">1. Mitä tulos tarkoittaa</a></li>
+<li><a href="#2-miksi-tama-on-tarkeaa">2. Miksi tämä on tärkeää</a></li>
+<li><a href="#3-8-flat-kolmion-rakenne">3. 8 flat-kolmion rakenne</a></li>
+<li><a href="#4-mita-tama-jattaa-auki-ovatko-_jt-erityisia">4. Mitä tämä jättää auki: ovatko φ_j:t erityisiä?</a></li>
+<li><a href="#5-koodi-perturbaatioon">5. Koodi φ-perturbaatioon</a></li>
+<li><a href="#6-mita-tuloksista-kannattaa-katsoa">6. Mitä tuloksista kannattaa katsoa</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><p>Tulos on <strong>vahva ja rakenteellisesti selkeä</strong>: kaikki 8 flat-kolmiota säilyvät 100 % kaikissa 88 ajossa — yksittäisissä koordinaattimuutoksissa, potenssilaeissa, symmetrisissä ja epäsymmetrisissä satunnaismuutoksissa. <strong>Uusia flatteja ei ilmesty.</strong></p>
+<hr />
+<h2 id="1-mita-tulos-tarkoittaa">1. Mitä tulos tarkoittaa</h2>
+<p><strong>Flatness ei riipu lainkaan (a_j, b_j) -koordinaateista.</strong> Se riippuu vain kahdesta asiasta:</p>
+<ol>
+<li><strong>Kombinatoriikasta:</strong> mitkä kärjet muodostavat kolmion ja mitkä 4-simplikaatiot sen sisältävät.</li>
+<li><strong>Kulmista φ_j:</strong> P_j:den suunnat t:n normaali 2-tasossa.</li>
+</ol>
+<p>Tämä on geometrinen rakennetulos: <strong>flatness on "topologinen/angulaarinen" ominaisuus</strong>, ei riipu särmäpituuksista tai radiaalisista etäisyyksistä.</p>
+<h2 id="2-miksi-tama-on-tarkeaa">2. Miksi tämä on tärkeää</h2>
+<p>Aiemmat epäilyt — "ehkä flatness on (j³, j³) -valinnan sattumaa" — on nyt suljettu pois. Flatness on <strong>aidosti rakenteellista</strong>, ja se johtuu φ-jonon erityisrakenteesta:</p>
+<p>\[
 \varphi = (0,\ \pi/2,\ \pi,\ 4\pi/3,\ 5\pi/3)
-\]
-
-Kulmaerot: \(\pi/2, \pi/2, \pi/3, \pi/3, \pi/3\). Nämä ovat täsmälleen (2,3)-kirjan dihedral-kulmat, ja summa on \(2\pi\).
-
-## 3. 8 flat-kolmion rakenne
-
-| kolmio | n (simplikaatioita) | rooli |
-|---|---|---|
-| \((A,B,O) = t\) | 5 | (2,3)-kirjan keskus |
-| \((A,B,P_2)\) | 3 | \(AB\)-särmän sisar |
-| \((A,B,P_3)\) | 4 | \(AB\)-särmän sisar |
-| \((A,O,P_5)\) | 3 | \(P_5\)-perhe |
-| \((B,O,P_5)\) | 3 | \(P_5\)-perhe |
-| \((O,P_1,P_3)\) | 4 | \(P_1\)-\(P_3\) pari |
-| \((O,P_1,P_5)\) | 3 | \(P_1\)-\(P_5\) pari |
-| \((O,P_4,P_5)\) | 3 | \(P_4\)-\(P_5\) pari |
-
-**Kolme rakennetta:**
-
-- **\(AB\)-perhe** (3 kpl): \(t\) ja kaksi sen &quot;sisarta&quot; \(P_2\):n ja \(P_3\):n kohdalla.
-- **\(P_5\)-perhe** (3 kpl): \((A,O,P_5)\), \((B,O,P_5)\), \((O,P_4,P_5)\).
-- **\(P_1\)-parit** (2 kpl): \((O,P_1,P_3)\), \((O,P_1,P_5)\).
-
-**Huomattavaa:** \(P_5\) esiintyy 4/8 flatissa. \(P_1\) esiintyy 2/8. \(P_2, P_4\) vain 1/8. Tämä heijastaa \(\varphi\)-jonon epäsymmetriaa: \(P_5\) on &quot;viimeinen&quot; ennen paluuta \(P_1\):een (60° väli), ja \(P_1\) on &quot;ensimmäinen&quot; (0°).
-
-## 4. Mitä tämä jättää auki: ovatko φ_j:t erityisiä?
-
-Nyt kun tiedämme, että flatness riippuu φ:stä eikä (a_j, b_j):stä, luonnollinen kysymys on: **ovatko φ_j:n arvot itse erityisiä?**
-
-Kaksi mahdollisuutta:
-
-**(a) φ_j:t ovat erityisiä.** Jos perturboimme φ_j:tä, flat-kolmiot katoavat. Silloin flatness vaatii täsmälleen (2,3)-kirjan kulmat — ja \(\delta_t=0\) on &quot;kirjan sulkeutumisen&quot; suora seuraus, mutta muut 7 flat-kolmiota vaativat lisää ehtoja.
-
-**(b) φ_j:t eivät ole erityisiä.** Jos perturboimme φ_j:tä ja flat-kolmiot säilyvät, flatness on vieläkin rakenteellisempaa — se ei riipu edes φ:stä, vaan pelkästä kombinatoriikasta. Tämä olisi yllättävää, koska \((A,B,O)\):n flatness selvästi riippuu φ:stä (summa \(\sum\Delta\varphi_j = 2\pi\)).
-
-Odotus: **(a)** on todennäköisempi. Mutta on kiinnostavaa nähdä, **mitkä 8 flatista säilyvät, jos φ_j:tä perturboidaan eri tavoin** — erityisesti, jos &quot;kirjan sulkeutuminen&quot; säilytetään (summa = 2π) mutta kulmien jakauma muuttuu.
-
-## 5. Koodi φ-perturbaatioon
-
-```python
-import numpy as np
+\]</p>
+<p>Kulmaerot: \(\pi/2, \pi/2, \pi/3, \pi/3, \pi/3\). Nämä ovat täsmälleen (2,3)-kirjan dihedral-kulmat, ja summa on \(2\pi\).</p>
+<h2 id="3-8-flat-kolmion-rakenne">3. 8 flat-kolmion rakenne</h2>
+<table>
+<thead>
+<tr>
+<th>kolmio</th>
+<th>n (simplikaatioita)</th>
+<th>rooli</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>\((A,B,O) = t\)</td>
+<td>5</td>
+<td>(2,3)-kirjan keskus</td>
+</tr>
+<tr>
+<td>\((A,B,P_2)\)</td>
+<td>3</td>
+<td>\(AB\)-särmän sisar</td>
+</tr>
+<tr>
+<td>\((A,B,P_3)\)</td>
+<td>4</td>
+<td>\(AB\)-särmän sisar</td>
+</tr>
+<tr>
+<td>\((A,O,P_5)\)</td>
+<td>3</td>
+<td>\(P_5\)-perhe</td>
+</tr>
+<tr>
+<td>\((B,O,P_5)\)</td>
+<td>3</td>
+<td>\(P_5\)-perhe</td>
+</tr>
+<tr>
+<td>\((O,P_1,P_3)\)</td>
+<td>4</td>
+<td>\(P_1\)-\(P_3\) pari</td>
+</tr>
+<tr>
+<td>\((O,P_1,P_5)\)</td>
+<td>3</td>
+<td>\(P_1\)-\(P_5\) pari</td>
+</tr>
+<tr>
+<td>\((O,P_4,P_5)\)</td>
+<td>3</td>
+<td>\(P_4\)-\(P_5\) pari</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Kolme rakennetta:</strong></p>
+<ul>
+<li><strong>\(AB\)-perhe</strong> (3 kpl): \(t\) ja kaksi sen "sisarta" \(P_2\):n ja \(P_3\):n kohdalla.</li>
+<li><strong>\(P_5\)-perhe</strong> (3 kpl): \((A,O,P_5)\), \((B,O,P_5)\), \((O,P_4,P_5)\).</li>
+<li><strong>\(P_1\)-parit</strong> (2 kpl): \((O,P_1,P_3)\), \((O,P_1,P_5)\).</li>
+</ul>
+<p><strong>Huomattavaa:</strong> \(P_5\) esiintyy 4/8 flatissa. \(P_1\) esiintyy 2/8. \(P_2, P_4\) vain 1/8. Tämä heijastaa \(\varphi\)-jonon epäsymmetriaa: \(P_5\) on "viimeinen" ennen paluuta \(P_1\):een (60° väli), ja \(P_1\) on "ensimmäinen" (0°).</p>
+<h2 id="4-mita-tama-jattaa-auki-ovatko-_jt-erityisia">4. Mitä tämä jättää auki: ovatko φ_j:t erityisiä?</h2>
+<p>Nyt kun tiedämme, että flatness riippuu φ:stä eikä (a_j, b_j):stä, luonnollinen kysymys on: <strong>ovatko φ_j:n arvot itse erityisiä?</strong></p>
+<p>Kaksi mahdollisuutta:</p>
+<p><strong>(a) φ_j:t ovat erityisiä.</strong> Jos perturboimme φ_j:tä, flat-kolmiot katoavat. Silloin flatness vaatii täsmälleen (2,3)-kirjan kulmat — ja \(\delta_t=0\) on "kirjan sulkeutumisen" suora seuraus, mutta muut 7 flat-kolmiota vaativat lisää ehtoja.</p>
+<p><strong>(b) φ_j:t eivät ole erityisiä.</strong> Jos perturboimme φ_j:tä ja flat-kolmiot säilyvät, flatness on vieläkin rakenteellisempaa — se ei riipu edes φ:stä, vaan pelkästä kombinatoriikasta. Tämä olisi yllättävää, koska \((A,B,O)\):n flatness selvästi riippuu φ:stä (summa \(\sum\Delta\varphi_j = 2\pi\)).</p>
+<p>Odotus: <strong>(a)</strong> on todennäköisempi. Mutta on kiinnostavaa nähdä, <strong>mitkä 8 flatista säilyvät, jos φ_j:tä perturboidaan eri tavoin</strong> — erityisesti, jos "kirjan sulkeutuminen" säilytetään (summa = 2π) mutta kulmien jakauma muuttuu.</p>
+<h2 id="5-koodi-perturbaatioon">5. Koodi φ-perturbaatioon</h2>
+<pre><code class="language-python">import numpy as np
 from itertools import combinations
 from collections import Counter
 
 # === Simplexes (unchanged) ===
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'),
+    ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'),
+    ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'),
+    ('A','B','P1','P4','P5'),
 ]
 
 # Base (a_j, b_j) - fixed
@@ -108,17 +136,17 @@ base_b = np.array([1., 8., 27., 64., 125.])
 base_phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 ORIG_FLATS = sorted(tuple(sorted(t)) for t in [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('A','B','O'), ('A','B','P2'), ('A','B','P3'),
+    ('A','O','P5'), ('B','O','P5'), ('O','P1','P3'),
+    ('O','P1','P5'), ('O','P4','P5'),
 ])
 
 def build_V(a_vals, b_vals, phi_vals):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]),
+         'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j],
+        V[f'P{j+1}'] = np.array([a_vals[j], b_vals[j],
                                   np.cos(phi_vals[j]), np.sin(phi_vals[j])])
     return V
 
@@ -184,7 +212,7 @@ print(&quot;\n=== Gap redistributions (2,3)-structure preserved ===&quot;)
 # gap1 = φ2-φ1, gap2 = φ3-φ2. If φ2 → φ2+ε and φ1 → φ1-ε, then gap1 → gap1+2ε (too much).
 # Simpler: redistribute within same total.
 # Move φ2 up by ε and φ3 down by ε: gap1 = φ2-φ1 → +ε, gap2 = φ3-φ2 → -2ε? No, φ3 is fixed as π.
-# Let me use explicit &quot;gap redistribution&quot;: new gaps g1&#x27; = g1+ε, g2&#x27; = g2-ε, rest unchanged.
+# Let me use explicit &quot;gap redistribution&quot;: new gaps g1' = g1+ε, g2' = g2-ε, rest unchanged.
 for eps in [0.001, 0.01, 0.05, 0.1]:
     # Redistribute gap1 (P1→P2, base π/2) with gap2 (P2→P3, base π/2)
     gaps = np.diff(np.append(base_phi, 2*np.pi))
@@ -192,13 +220,13 @@ for eps in [0.001, 0.01, 0.05, 0.1]:
     gaps_mod[0] += eps; gaps_mod[1] -= eps
     phi_mod = np.cumsum(np.concatenate([[0], gaps_mod[:-1]]))
     trial_phi(f&quot;gap_12+{eps}&quot;, phi_mod)
-    
+
     # Redistribute gaps 3 and 4 (both π/3)
     gaps_mod = gaps.copy()
     gaps_mod[2] += eps; gaps_mod[3] -= eps
     phi_mod = np.cumsum(np.concatenate([[0], gaps_mod[:-1]]))
     trial_phi(f&quot;gap_34+{eps}&quot;, phi_mod)
-    
+
     # Redistribute gap1 (π/2) with gap3 (π/3)
     gaps_mod = gaps.copy()
     gaps_mod[0] += eps; gaps_mod[2] -= eps
@@ -214,9 +242,9 @@ for k in range(10):
 
 # === REPORT ===
 print(&quot;\n=== SURVIVAL OF ORIGINAL 8 FLATS ===&quot;)
-print(f&quot;{&#x27;trial&#x27;:&lt;18}&quot;, end=&quot;&quot;)
+print(f&quot;{'trial':&lt;18}&quot;, end=&quot;&quot;)
 for tl in ORIG_FLATS:
-    print(f&quot;{&#x27;&#x27;.join(tl):&lt;10}&quot;, end=&quot;&quot;)
+    print(f&quot;{''.join(tl):&lt;10}&quot;, end=&quot;&quot;)
 print()
 
 for label, flats, deltas in log:
@@ -225,11 +253,11 @@ for label, flats, deltas in log:
     for tl in ORIG_FLATS:
         d = deltas[tl]
         if d is None:
-            print(f&quot;{&#x27;None&#x27;:&lt;10}&quot;, end=&quot;&quot;)
+            print(f&quot;{'None':&lt;10}&quot;, end=&quot;&quot;)
         elif abs(d) &lt; 1e-10:
-            print(f&quot;{&#x27;~0&#x27;:&lt;10}&quot;, end=&quot;&quot;)
+            print(f&quot;{'~0':&lt;10}&quot;, end=&quot;&quot;)
         elif abs(d) &lt; 1e-6:
-            print(f&quot;{&#x27;&lt;1e-6&#x27;:&lt;10}&quot;, end=&quot;&quot;)
+            print(f&quot;{'&lt;1e-6':&lt;10}&quot;, end=&quot;&quot;)
         elif abs(d) &lt; 0.1:
             print(f&quot;{d:+.2e} &quot;, end=&quot;&quot;)
         else:
@@ -247,24 +275,14 @@ for tl in ORIG_FLATS:
 print(&quot;\n=== Count of flats per trial ===&quot;)
 for label, flats, deltas in log:
     print(f&quot;  {label}: {len(flats)} flats&quot;)
-```
-
-## 6. Mitä tuloksista kannattaa katsoa
-
-**1. Yksittäiset φ-perturbaatiot:** jos \(\varphi_1\):tä siirretään pienellä \(\epsilon\), \((A,B,O)=t\) ei ole enää flat (koska \(\sum\Delta\varphi_j \ne 2\pi\)). Mutta mitä muille 7 flatille käy? Jos ne säilyvät, ne ovat &quot;kombinatorisesti suojattuja&quot;. Jos nekin katoavat, flatness vaatii φ:n tarkkaa arvoa.
-
-**2. Gap-redistribuutiot (summa = 2π):** t pysyy flatina (koska summa on 2π), mutta muut 7 — säilyvätkö ne? Jos ei, niiden flatness vaatii **täsmälleen (2,3)-jakauman**, ei pelkkää summaa.
-
-**3. Random φ:** jos random-perturbaatiot tuhoavat kaikki flatit, se vahvistaa, että φ-jono on aidosti erityinen.
-
-**4. Uusien flat-kolmioiden ilmaantuminen:** jos random-φ tuottaa uusia flatteja, flatness on &quot;tiheämpää&quot; kuin luulimme.
-
-Koodi on valmis ajettavaksi.
-
----
-
-Deepseek-ajattelu:
-The result is striking: all 8 flats survive 100% across ALL perturbations, all power laws, all random symmetric and asymmetric perturbations. No new flats appear. This is a strong structural result.
+</code></pre>
+<h2 id="6-mita-tuloksista-kannattaa-katsoa">6. Mitä tuloksista kannattaa katsoa</h2>
+<p><strong>1. Yksittäiset φ-perturbaatiot:</strong> jos \(\varphi_1\):tä siirretään pienellä \(\epsilon\), \((A,B,O)=t\) ei ole enää flat (koska \(\sum\Delta\varphi_j \ne 2\pi\)). Mutta mitä muille 7 flatille käy? Jos ne säilyvät, ne ovat "kombinatorisesti suojattuja". Jos nekin katoavat, flatness vaatii φ:n tarkkaa arvoa.</p>
+<p><strong>2. Gap-redistribuutiot (summa = 2π):</strong> t pysyy flatina (koska summa on 2π), mutta muut 7 — säilyvätkö ne? Jos ei, niiden flatness vaatii <strong>täsmälleen (2,3)-jakauman</strong>, ei pelkkää summaa.</p>
+<p><strong>3. Random φ:</strong> jos random-perturbaatiot tuhoavat kaikki flatit, se vahvistaa, että φ-jono on aidosti erityinen.</p>
+<p><strong>4. Uusien flat-kolmioiden ilmaantuminen:</strong> jos random-φ tuottaa uusia flatteja, flatness on "tiheämpää" kuin luulimme.</p>
+<p>Koodi on valmis ajettavaksi.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (20.5 kt)</summary><div class="thinking-body">The result is striking: all 8 flats survive 100% across ALL perturbations, all power laws, all random symmetric and asymmetric perturbations. No new flats appear. This is a strong structural result.
 
 The 8 flats are:
 
@@ -379,8 +397,7 @@ So flatness is determined by the combinatorial structure of the triangulation + 
 
 Wait — actually we should test that too. What if we change φ_j? Then flatness would change. So the question is whether the φ_j are &quot;special&quot; in some way.
 
-Let me think about the φ values:
-φ = [0, π/2, π, 4π/3, 5π/3]
+Let me think about the φ values: φ = [0, π/2, π, 4π/3, 5π/3]
 
 Sum of differences around the circle: 0→π/2 (π/2), π/2→π (π/2), π→4π/3 (π/3), 4π/3→5π/3 (π/3), 5π/3→0 (π/3).
 
@@ -713,14 +730,14 @@ def perturb_phi_test():
     base_a = np.array([1., 8., 27., 64., 125.])
     base_b = np.array([1., 8., 27., 64., 125.])
     base_phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
-    
+
     # Trial types:
     # (a) single-phi perturbation
     # (b) redistribute gaps (keep sum = 2π)
     # (c) random φ perturbation
-    
+
     results = []
-    
+
     for i in range(5):
         for eps in [0.01, 0.05, 0.1]:
             phi_mod = base_phi.copy()
@@ -729,22 +746,22 @@ def perturb_phi_test():
             phi_mod = base_phi.copy()
             phi_mod[i] -= eps
             trial_phi(f&quot;phi{i+1}-{eps}&quot;, base_a, base_b, phi_mod)
-    
+
     # Redistribute gaps
     for eps in [0.01, 0.05, 0.1]:
         phi_mod = base_phi.copy()
         phi_mod[1] += eps   # move P2
-        phi_mod[3] -= eps   # move P4 to compensate? 
+        phi_mod[3] -= eps   # move P4 to compensate?
         # Actually just try to keep sum of gaps = 2π
         # gap1 = phi2 - phi1, gap2 = phi3 - phi2, etc.
-        # Move phi2 up by eps, move phi1 down by eps? 
+        # Move phi2 up by eps, move phi1 down by eps?
         # Simpler: shift phi2 by +eps, phi3 by -eps → gap(1,2) increases, gap(2,3) decreases
         # sum unchanged
         phi_mod = base_phi.copy()
         phi_mod[1] += eps
         phi_mod[2] -= eps
         trial_phi(f&quot;redistrib1+{eps}&quot;, base_a, base_b, phi_mod)
-    
+
     ...
 Let me just write the full code and let the user run it.
 
@@ -788,7 +805,7 @@ Suggest φ perturbation as next step
 
 Write the code
 
-Let me be concise but thorough.</div></main>
+Let me be concise but thorough.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

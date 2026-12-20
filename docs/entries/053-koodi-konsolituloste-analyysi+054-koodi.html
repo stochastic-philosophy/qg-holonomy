@@ -15,86 +15,103 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="052-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="053-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">053-koodi-konsolituloste-analyysi+054-koodi</span> Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">053-koodi-konsolituloste-analyysi+054-koodi</span> Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_012_(I)_proper_Lagrangian_Hessian_+_20D_generalization.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[053-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — molemmat &quot;minimit&quot; ovat satuloita
-
-Tämä on käännekohta. Käyn läpi löydökset ja kerron, mitä ne tarkoittavat ja mitä seuraavaksi pitää tehdä.
-
-## 1. Päälöydös: kumpikaan piste ei ole aito minimi
-
-| Konfiguraatio | S | **Index** | Negatiivisia eigenarvoja |
-|---|---|---|---|
-| GLOBAL_MIN | 676.78 | **4** | 4 (mm. −94, −51, −49, −1.66) |
-| FLAT_RICH | 761.12 | **6** | 6 (mm. −95.8, −30.4, −3.3) |
-
-Molemmat ovat **korkeamman kertaluvun satuloita** rajoitetussa ongelmassa. Tämä tarkoittaa:
-
-- **SLSQP löysi KKT-pisteitä, ei minimejä** — optimointi pysähtyi pisteeseen, joka on vakaa &quot;joissakin suunnissa&quot; mutta epävakaa useissa
-- **Kumpikaan ei ole paikallinen minimi** edes 14D tangenttiavaruudessa
-- **Multi-startin &quot;dominoiva allas&quot; (8/15) ei ole allas** vaan satulan vetovoima-alue, johon SLSQP konvergoi
-
-Tämä ei ole bugi — se on tunnettu piirre SLSQP:ssa: se ratkaisee KKT-ehdot eikä takaa, että tulos on minimi.
-
-## 2. Mahdollinen tekninen selitys: λH_V puuttuu
-
-Käytin projisoitua Hessiania `P H_S P`, mutta **oikea Lagrangen Hessian** on
-
-$$H_L = H_S - \lambda H_V, \quad \lambda = \frac{\nabla S \cdot \nabla V}{\|\nabla V\|^2}$$
-
-λH_V-termi voi muuttaa eigenarvojen etumerkkejä. Jos λ on positiivinen ja H_V:llä on negatiivisia eigenarvoja, `−λH_V` lisää positiivisia. Jos taas H_V on positiivisesti definiitti ja λ &gt; 0, se tekee Hessianista entistä negatiivisemman.
-
-**Tämä on tarkistettava ennen kuin satuladiagnoosi on lopullinen.** On mahdollista, että oikea H_L antaa positiivisia eigenarvoja ja pisteet ovatkin minimejä.
-
-## 3. Z₂-symmetria vahvistettu — ja se on ainoa
-
-Kombinatorinen automaattiryhmä on **täsmälleen Z₂**:
-
-- Triviaali: (1,2,3,4,5)
-- Ei-triviaali: **(2 5)(3 4)** — eli P₁ kiinnitetty, P₂↔P₅, P₃↔P₄
-
-Molemmat löydetyt pisteet kunnioittavat tätä symmetriaa geometrisesti:
-
-| | max edge diff | rel. diff |
-|---|---|---|
-| GLOBAL_MIN | 4.23e-5 | 3.5e-6 |
-| FLAT_RICH | 2.48e-6 | 1.9e-7 |
-
-**Symmetria on emergentti** — se ei ole lähtökonfiguraatiossa (a = j³), mutta optimoija löysi sen.
-
-## 4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut
-
-Tämä on tärkein tekninen havainto: nykyinen parametrisaatio
-
-$$P_j = (a_j, b_j, \cos\varphi_j, \sin\varphi_j)$$
-
-**pakottaa** jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: `x₃² + x₄² = 1`. Tämä ei ole fysikaalinen rajoite — se on parametrisaation artefakti.
-
-Yleisessä 4D-konfiguraatiossa (O, A, B kiinnitettyinä) on **20 vapausastetta** (5 P_j × 4 koordinaattia), ei 15. Nykyinen 15D-avaruus on **20D:n osajoukko**.
-
-**Seuraus:** on täysin mahdollista, että aidot minimit ovat 20D-avaruudessa mutta 15D-osajoukon ulkopuolella. Satulat, jotka löysimme, saattavat olla 15D:n &quot;leikkauspisteitä&quot; 20D:n satuloiden tai minien kanssa.
-
-## 5. Mitä seuraavaksi
-
-Kaksi askelta, tässä järjestyksessä:
-
-**(I-a) Oikea Lagrangen Hessian** — lisää λH_V-termi ja tarkista, muuttuuko satuladiagnoosi. Nopea tarkistus.
-
-**(I-b) 20D-yleistys** — vapauta (x₃,x₄)-rajoite, aja multi-start trust-constr -menetelmällä, etsi aidot minimit.
-
-Kirjoitan koodin, joka tekee molemmat.
-
-# Colab-koodi: (I) Oikea Lagrangen Hessian + 20D-yleistys
-
-```python
-# =============================================================
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="053-koodi-konsolituloste.html">📎 053-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-paaloydos-kumpikaan-piste-ei-ole-aito-minimi">1. Päälöydös: kumpikaan piste ei ole aito minimi</a></li>
+<li><a href="#2-mahdollinen-tekninen-selitys-h_v-puuttuu">2. Mahdollinen tekninen selitys: λH_V puuttuu</a></li>
+<li><a href="#3-z2-symmetria-vahvistettu-ja-se-on-ainoa">3. Z₂-symmetria vahvistettu — ja se on ainoa</a></li>
+<li><a href="#4-kriittinen-havainto-15d-parametrisaatio-on-rajoittunut">4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut</a></li>
+<li><a href="#5-mita-seuraavaksi">5. Mitä seuraavaksi</a></li>
+<li><a href="#mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</a></li>
+<li><a href="#mita-tama-tarkoittaa-tutkimusohjelmalle">Mitä tämä tarkoittaa tutkimusohjelmalle</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-molemmat-minimit-ovat-satuloita">Konsolitulosteen analyysi — molemmat "minimit" ovat satuloita</h1>
+<p>Tämä on käännekohta. Käyn läpi löydökset ja kerron, mitä ne tarkoittavat ja mitä seuraavaksi pitää tehdä.</p>
+<h2 id="1-paaloydos-kumpikaan-piste-ei-ole-aito-minimi">1. Päälöydös: kumpikaan piste ei ole aito minimi</h2>
+<table>
+<thead>
+<tr>
+<th>Konfiguraatio</th>
+<th>S</th>
+<th><strong>Index</strong></th>
+<th>Negatiivisia eigenarvoja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLOBAL_MIN</td>
+<td>676.78</td>
+<td><strong>4</strong></td>
+<td>4 (mm. −94, −51, −49, −1.66)</td>
+</tr>
+<tr>
+<td>FLAT_RICH</td>
+<td>761.12</td>
+<td><strong>6</strong></td>
+<td>6 (mm. −95.8, −30.4, −3.3)</td>
+</tr>
+</tbody>
+</table>
+<p>Molemmat ovat <strong>korkeamman kertaluvun satuloita</strong> rajoitetussa ongelmassa. Tämä tarkoittaa:</p>
+<ul>
+<li><strong>SLSQP löysi KKT-pisteitä, ei minimejä</strong> — optimointi pysähtyi pisteeseen, joka on vakaa "joissakin suunnissa" mutta epävakaa useissa</li>
+<li><strong>Kumpikaan ei ole paikallinen minimi</strong> edes 14D tangenttiavaruudessa</li>
+<li><strong>Multi-startin "dominoiva allas" (8/15) ei ole allas</strong> vaan satulan vetovoima-alue, johon SLSQP konvergoi</li>
+</ul>
+<p>Tämä ei ole bugi — se on tunnettu piirre SLSQP:ssa: se ratkaisee KKT-ehdot eikä takaa, että tulos on minimi.</p>
+<h2 id="2-mahdollinen-tekninen-selitys-h_v-puuttuu">2. Mahdollinen tekninen selitys: λH_V puuttuu</h2>
+<p>Käytin projisoitua Hessiania <code>P H_S P</code>, mutta <strong>oikea Lagrangen Hessian</strong> on</p>
+<p>$$H_L = H_S - \lambda H_V, \quad \lambda = \frac{\nabla S \cdot \nabla V}{\|\nabla V\|^2}$$</p>
+<p>λH_V-termi voi muuttaa eigenarvojen etumerkkejä. Jos λ on positiivinen ja H_V:llä on negatiivisia eigenarvoja, <code>−λH_V</code> lisää positiivisia. Jos taas H_V on positiivisesti definiitti ja λ &gt; 0, se tekee Hessianista entistä negatiivisemman.</p>
+<p><strong>Tämä on tarkistettava ennen kuin satuladiagnoosi on lopullinen.</strong> On mahdollista, että oikea H_L antaa positiivisia eigenarvoja ja pisteet ovatkin minimejä.</p>
+<h2 id="3-z2-symmetria-vahvistettu-ja-se-on-ainoa">3. Z₂-symmetria vahvistettu — ja se on ainoa</h2>
+<p>Kombinatorinen automaattiryhmä on <strong>täsmälleen Z₂</strong>:</p>
+<ul>
+<li>Triviaali: (1,2,3,4,5)</li>
+<li>Ei-triviaali: <strong>(2 5)(3 4)</strong> — eli P₁ kiinnitetty, P₂↔P₅, P₃↔P₄</li>
+</ul>
+<p>Molemmat löydetyt pisteet kunnioittavat tätä symmetriaa geometrisesti:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>max edge diff</th>
+<th>rel. diff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GLOBAL_MIN</td>
+<td>4.23e-5</td>
+<td>3.5e-6</td>
+</tr>
+<tr>
+<td>FLAT_RICH</td>
+<td>2.48e-6</td>
+<td>1.9e-7</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Symmetria on emergentti</strong> — se ei ole lähtökonfiguraatiossa (a = j³), mutta optimoija löysi sen.</p>
+<h2 id="4-kriittinen-havainto-15d-parametrisaatio-on-rajoittunut">4. Kriittinen havainto: 15D-parametrisaatio on rajoittunut</h2>
+<p>Tämä on tärkein tekninen havainto: nykyinen parametrisaatio</p>
+<p>$$P_j = (a_j, b_j, \cos\varphi_j, \sin\varphi_j)$$</p>
+<p><strong>pakottaa</strong> jokaisen P_j:n (x₃,x₄)-koordinaatit yksikköympyrälle: <code>x₃² + x₄² = 1</code>. Tämä ei ole fysikaalinen rajoite — se on parametrisaation artefakti.</p>
+<p>Yleisessä 4D-konfiguraatiossa (O, A, B kiinnitettyinä) on <strong>20 vapausastetta</strong> (5 P_j × 4 koordinaattia), ei 15. Nykyinen 15D-avaruus on <strong>20D:n osajoukko</strong>.</p>
+<p><strong>Seuraus:</strong> on täysin mahdollista, että aidot minimit ovat 20D-avaruudessa mutta 15D-osajoukon ulkopuolella. Satulat, jotka löysimme, saattavat olla 15D:n "leikkauspisteitä" 20D:n satuloiden tai minien kanssa.</p>
+<h2 id="5-mita-seuraavaksi">5. Mitä seuraavaksi</h2>
+<p>Kaksi askelta, tässä järjestyksessä:</p>
+<p><strong>(I-a) Oikea Lagrangen Hessian</strong> — lisää λH_V-termi ja tarkista, muuttuuko satuladiagnoosi. Nopea tarkistus.</p>
+<p><strong>(I-b) 20D-yleistys</strong> — vapauta (x₃,x₄)-rajoite, aja multi-start trust-constr -menetelmällä, etsi aidot minimit.</p>
+<p>Kirjoitan koodin, joka tekee molemmat.</p>
+<h1 id="colab-koodi-i-oikea-lagrangen-hessian-20d-yleistys">Colab-koodi: (I) Oikea Lagrangen Hessian + 20D-yleistys</h1>
+<pre><code class="language-python"># =============================================================
 # (I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION
 # =============================================================
 import numpy as np
@@ -107,12 +124,12 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
@@ -163,18 +180,18 @@ def simplex_4volumes(V):
 # ---------- 15D (original) parameterization ----------
 def vertices_15d(p):
     phi = p[:5]; a = p[5:10]; b = p[10:15]
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 # ---------- 20D (generalized) parameterization ----------
 def vertices_20d(p):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
+        V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
     return V
 
 def S_regge_V(V):
@@ -296,8 +313,8 @@ def analyze_lagrangian_hessian(name, p, V_of_p, S_of_p, dim):
     nneg = sum(1 for e in nz if e &lt; 0)
 
     print(f&quot;  Tangent eigs ({len(nz)}):  pos={npos}, neg={nneg}, index={nneg}&quot;)
-    print(f&quot;  Smallest 5 eigs: {[f&#x27;{e:+.2e}&#x27; for e in nz[:5]]}&quot;)
-    print(f&quot;  Largest 3 eigs:  {[f&#x27;{e:+.2e}&#x27; for e in nz[-3:]]}&quot;)
+    print(f&quot;  Smallest 5 eigs: {[f'{e:+.2e}' for e in nz[:5]]}&quot;)
+    print(f&quot;  Largest 3 eigs:  {[f'{e:+.2e}' for e in nz[-3:]]}&quot;)
 
     if nneg == 0:
         print(f&quot;  → TRUE LOCAL MINIMUM (constrained)&quot;)
@@ -306,9 +323,9 @@ def analyze_lagrangian_hessian(name, p, V_of_p, S_of_p, dim):
     else:
         print(f&quot;  → HIGH-ORDER SADDLE (index {nneg})&quot;)
 
-    return {&#x27;lam&#x27;: lam, &#x27;kkt&#x27;: kkt_res, &#x27;index&#x27;: nneg, &#x27;eigs&#x27;: nz}
+    return {'lam': lam, 'kkt': kkt_res, 'index': nneg, 'eigs': nz}
 
-for name, p15 in [(&#x27;GLOBAL_MIN&#x27;, p15_global), (&#x27;FLAT_RICH&#x27;, p15_flat)]:
+for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
     analyze_lagrangian_hessian(name, p15, V_15d, S_15d, 15)
 
 # =============================================================
@@ -320,7 +337,7 @@ print(&quot;=&quot;*78)
 
 # Verify the 15D minima are also 20D critical points?
 print(&quot;\n[2a] Check: is 15D critical point also 20D critical?&quot;)
-for name, p15 in [(&#x27;GLOBAL_MIN&#x27;, p15_global), (&#x27;FLAT_RICH&#x27;, p15_flat)]:
+for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
     p20 = convert_15d_to_20d(p15)
     gS20 = numerical_grad(S_20d, p20)
     gV20 = numerical_grad(V_20d, p20)
@@ -332,9 +349,9 @@ for name, p15 in [(&#x27;GLOBAL_MIN&#x27;, p15_global), (&#x27;FLAT_RICH&#x27;, 
 
 # [2b] 20D Hessian at these points
 print(&quot;\n[2b] 20D Lagrangian Hessian at 15D-converted points&quot;)
-for name, p15 in [(&#x27;GLOBAL_MIN&#x27;, p15_global), (&#x27;FLAT_RICH&#x27;, p15_flat)]:
+for name, p15 in [('GLOBAL_MIN', p15_global), ('FLAT_RICH', p15_flat)]:
     p20 = convert_15d_to_20d(p15)
-    analyze_lagrangian_hessian(name + &#x27;_20D&#x27;, p20, V_20d, S_20d, 20)
+    analyze_lagrangian_hessian(name + '_20D', p20, V_20d, S_20d, 20)
 
 # =============================================================
 # [3] 20D multi-start trust-constr
@@ -377,20 +394,20 @@ for k in range(n_starts):
                 x0 *= scale
         except: pass
 
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint_20d(V4_base)}
+    cons = {'type': 'eq', 'fun': V_constraint_20d(V4_base)}
     try:
-        res = minimize(S_20d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_20d,
+        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
                        constraints=cons,
-                       options={&#x27;maxiter&#x27;: 300, &#x27;gtol&#x27;: 1e-8, &#x27;xtol&#x27;: 1e-8,
-                                &#x27;verbose&#x27;: 0})
+                       options={'maxiter': 300, 'gtol': 1e-8, 'xtol': 1e-8,
+                                'verbose': 0})
         S_val = res.fun
         V_val = V_20d(res.x)
         V4s = simplex_4volumes(vertices_20d(res.x))
         fc = S_regge_V(vertices_20d(res.x))[1]
         results_20d.append({
-            &#x27;start&#x27;: k, &#x27;S&#x27;: S_val, &#x27;V&#x27;: V_val, &#x27;flat&#x27;: fc,
-            &#x27;min4V&#x27;: V4s.min(), &#x27;x&#x27;: res.x.copy(),
-            &#x27;success&#x27;: res.success
+            'start': k, 'S': S_val, 'V': V_val, 'flat': fc,
+            'min4V': V4s.min(), 'x': res.x.copy(),
+            'success': res.success
         })
         print(f&quot;  start {k:2d}: S={S_val:10.4f}, flat={fc:2d}, &quot;
               f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
@@ -398,23 +415,23 @@ for k in range(n_starts):
         print(f&quot;  start {k:2d}: FAILED ({type(e).__name__}: {str(e)[:60]})&quot;)
 
 if results_20d:
-    best = min(results_20d, key=lambda r: r[&#x27;S&#x27;])
-    print(f&quot;\n  Best 20D: S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}&quot;)
+    best = min(results_20d, key=lambda r: r['S'])
+    print(f&quot;\n  Best 20D: S={best['S']:.4f}, flat={best['flat']}&quot;)
 
     # Analyze the best
     print(f&quot;\n  [3b] Lagrangian Hessian at best 20D result&quot;)
-    analyze_lagrangian_hessian(&#x27;BEST_20D&#x27;, best[&#x27;x&#x27;], V_20d, S_20d, 20)
+    analyze_lagrangian_hessian('BEST_20D', best['x'], V_20d, S_20d, 20)
 
-    # Check if it&#x27;s still symmetric under Z2
-    V = vertices_20d(best[&#x27;x&#x27;])
+    # Check if it's still symmetric under Z2
+    V = vertices_20d(best['x'])
     edge_set = set()
     for s in simplices:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
+        if v in ['O','A','B']: return v
         perm = {1:1, 2:5, 3:4, 4:3, 5:2}
-        return f&#x27;P{perm[int(v[1:])]}&#x27;
+        return f'P{perm[int(v[1:])]}'
     max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
                        np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
                    for e in edge_set)
@@ -423,38 +440,28 @@ if results_20d:
 print(&quot;\n&quot; + &quot;=&quot;*78)
 print(&quot;DONE -- copy the full console output for analysis&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä tuloksista kannattaa katsoa
-
-**Osio [1]** — Oikea Lagrangen Hessian:
-- `||∇S - λ∇V||`: jos pieni (&lt; 1e-2), KKT-ehdot toteutuvat → piste on todella kriittinen piste
-- Eigenarvojen etumerkit: jos nyt positiivisia → pisteet **ovat** minimejä (aiempi diagnoosi oli artefakti λH_V:n puutteesta). Jos edelleen negatiivisia → satulat vahvistuvat
-- **Tämä on kriittinen tarkistus** — se ratkaisee, oliko 053:n johtopäätös oikea
-
-**Osio [2]** — 20D-yleistys:
-- `[2a]`: jos 15D-kriittinen piste EI ole 20D-kriittinen (KKT-residuaali suuri), se tarkoittaa, että optimoija olisi halunnut liikkua (x₃,x₄)-suunnassa mutta 15D-rajoite esti sen. Tämä vahvistaa, että 15D on rajoittunut
-- `[2b]`: 20D-Hessian eigenarvojen etumerkit kertovat, ovatko pisteet satuloita myös 20D:ssä vai muuttuvatko ne minimeiksi
-
-**Osio [3]** — 20D multi-start:
-- Löytyykö **aitoja minimejä** (index 0) 20D:ssä?
+</code></pre>
+<h2 id="mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</h2>
+<p><strong>Osio [1]</strong> — Oikea Lagrangen Hessian:
+- <code>||∇S - λ∇V||</code>: jos pieni (&lt; 1e-2), KKT-ehdot toteutuvat → piste on todella kriittinen piste
+- Eigenarvojen etumerkit: jos nyt positiivisia → pisteet <strong>ovat</strong> minimejä (aiempi diagnoosi oli artefakti λH_V:n puutteesta). Jos edelleen negatiivisia → satulat vahvistuvat
+- <strong>Tämä on kriittinen tarkistus</strong> — se ratkaisee, oliko 053:n johtopäätös oikea</p>
+<p><strong>Osio [2]</strong> — 20D-yleistys:
+- <code>[2a]</code>: jos 15D-kriittinen piste EI ole 20D-kriittinen (KKT-residuaali suuri), se tarkoittaa, että optimoija olisi halunnut liikkua (x₃,x₄)-suunnassa mutta 15D-rajoite esti sen. Tämä vahvistaa, että 15D on rajoittunut
+- <code>[2b]</code>: 20D-Hessian eigenarvojen etumerkit kertovat, ovatko pisteet satuloita myös 20D:ssä vai muuttuvatko ne minimeiksi</p>
+<p><strong>Osio [3]</strong> — 20D multi-start:
+- Löytyykö <strong>aitoja minimejä</strong> (index 0) 20D:ssä?
 - Jos löytyy: karakterisoi ne (S, flat-määrä, symmetria)
-- Jos ei: 15D:n satulat ovat 20D:n satuloita, ja ongelma on fundamentaalimpi
-
-## Mitä tämä tarkoittaa tutkimusohjelmalle
-
-Jos 20D:ssä löytyy aitoja minimejä, voimme siirtyä eteenpäin niiden karakterisointiin. Jos ei — jos kaikki kriittiset pisteet ovat satuloita myös 20D:ssä — se on itsessään tärkeä tulos: **14-simplikaation kompleksilla ei ole sisäistä minimiä S⁴-topologialla, mikä on linjassa Λ = 0 -Reggen teorian kanssa**. Silloin seuraava askel on joko:
-
-- **25D edge-length formalismi** (vielä yleisempi)
-- **Regge-yhtälöt suoraan** (∂S/∂ℓ_e = 0 kaikille 25 särmälle)
-- **Erilainen toiminto** (esim. Holst-toiminto, jossa on Barbero-Immirzi-parametri γ)
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.
-
----
-
-Deepseek-ajattelu:
-The user shared console output from the Hessian analysis. Key findings:
+- Jos ei: 15D:n satulat ovat 20D:n satuloita, ja ongelma on fundamentaalimpi</p>
+<h2 id="mita-tama-tarkoittaa-tutkimusohjelmalle">Mitä tämä tarkoittaa tutkimusohjelmalle</h2>
+<p>Jos 20D:ssä löytyy aitoja minimejä, voimme siirtyä eteenpäin niiden karakterisointiin. Jos ei — jos kaikki kriittiset pisteet ovat satuloita myös 20D:ssä — se on itsessään tärkeä tulos: <strong>14-simplikaation kompleksilla ei ole sisäistä minimiä S⁴-topologialla, mikä on linjassa Λ = 0 -Reggen teorian kanssa</strong>. Silloin seuraava askel on joko:</p>
+<ul>
+<li><strong>25D edge-length formalismi</strong> (vielä yleisempi)</li>
+<li><strong>Regge-yhtälöt suoraan</strong> (∂S/∂ℓ_e = 0 kaikille 25 särmälle)</li>
+<li><strong>Erilainen toiminto</strong> (esim. Holst-toiminto, jossa on Barbero-Immirzi-parametri γ)</li>
+</ul>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (21.6 kt)</summary><div class="thinking-body">The user shared console output from the Hessian analysis. Key findings:
 
 Both minima are saddles, not true minima — GLOBAL_MIN has index 4 (4 negative eigenvalues), FLAT_RICH has index 6 (6 negative eigenvalues) in the constrained problem.
 
@@ -664,8 +671,7 @@ It&#x27;s a local minimum in the reduced (2D-constraint) sense but not in tangen
 
 Numerical noise
 
-Actually — a key insight. SLSQP finds points where the KKT conditions are satisfied:
-∇S = λ∇V + μ∇(ineq)
+Actually — a key insight. SLSQP finds points where the KKT conditions are satisfied: ∇S = λ∇V + μ∇(ineq)
 For equality constraints only: ∇S = λ∇V
 
 This is the condition for a critical point of the constrained problem, not necessarily a minimum. SLSQP can converge to any critical point.
@@ -1071,7 +1077,7 @@ Recommendation: verify + expand
 
 Code
 
-Let me write compact, correct code.</div></main>
+Let me write compact, correct code.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

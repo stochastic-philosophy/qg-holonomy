@@ -15,75 +15,83 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="055-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="056-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">056-koodi-konsolituloste-analyysi+057-koodi</span> Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">056-koodi-konsolituloste-analyysi+057-koodi</span> Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_014_(K)_V_4-scaling_test.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_014_(K)_V_4-scaling_test.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_014_(K)_V_4-scaling_test.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_015_(L)_scale-invariant_21D_parametrization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_015_(L)_scale-invariant_21D_parametrization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_015_(L)_scale-invariant_21D_parametrization.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[056-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — α ≠ 0.5 paljastaa piilotetun ankkuroinnin
-
-Tämä on metodologisesti tärkeä löydös. Käyn läpi miksi α ei ole 0.5 ja miten se korjataan.
-
-## 1. Löydökset
-
-| | Tulos | Odotus (4D-skaalainvarianssi) |
-|---|---|---|
-| α (S ~ V^α) | **0.6471** | 0.5 |
-| Λ_eff × √V₄ | vaihtelee (20.7 → 32.3, +56 %) | vakio |
-| Flat=8 -rakenne | **säilyy eksaktisti kaikilla V₄** | – |
-
-Kaksi eri ilmiötä:
-
-- **Flat=8 on kova rakenne** — se ei riipu V₄:stä lainkaan
-- **Geometria ei ole itsesimilaari** — muoto muuttuu V₄:n mukana
-
-## 2. Miksi α ≠ 0.5 — ankkurointi
-
-Tämä ei ole fysikaalinen tulos vaan **parametrisaation artefakti**. Katsotaan parametrisaatiota:
-
-```
-O = (0, 0, 0, 0)       ← kiinnitetty
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="056-koodi-konsolituloste.html">📎 056-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-loydokset">1. Löydökset</a></li>
+<li><a href="#2-miksi-05-ankkurointi">2. Miksi α ≠ 0.5 — ankkurointi</a></li>
+<li><a href="#3-testi-anna-an-ja-bn-skaalata-mukana">3. Testi: anna A:n ja B:n skaalata mukana</a></li>
+<li><a href="#mita-tuloksista-katsoa">Mitä tuloksista katsoa</a></li>
+<li><a href="#mita-taman-jalkeen">Mitä tämän jälkeen</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-05-paljastaa-piilotetun-ankkuroinnin">Konsolitulosteen analyysi — α ≠ 0.5 paljastaa piilotetun ankkuroinnin</h1>
+<p>Tämä on metodologisesti tärkeä löydös. Käyn läpi miksi α ei ole 0.5 ja miten se korjataan.</p>
+<h2 id="1-loydokset">1. Löydökset</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Tulos</th>
+<th>Odotus (4D-skaalainvarianssi)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>α (S ~ V^α)</td>
+<td><strong>0.6471</strong></td>
+<td>0.5</td>
+</tr>
+<tr>
+<td>Λ_eff × √V₄</td>
+<td>vaihtelee (20.7 → 32.3, +56 %)</td>
+<td>vakio</td>
+</tr>
+<tr>
+<td>Flat=8 -rakenne</td>
+<td><strong>säilyy eksaktisti kaikilla V₄</strong></td>
+<td>–</td>
+</tr>
+</tbody>
+</table>
+<p>Kaksi eri ilmiötä:</p>
+<ul>
+<li><strong>Flat=8 on kova rakenne</strong> — se ei riipu V₄:stä lainkaan</li>
+<li><strong>Geometria ei ole itsesimilaari</strong> — muoto muuttuu V₄:n mukana</li>
+</ul>
+<h2 id="2-miksi-05-ankkurointi">2. Miksi α ≠ 0.5 — ankkurointi</h2>
+<p>Tämä ei ole fysikaalinen tulos vaan <strong>parametrisaation artefakti</strong>. Katsotaan parametrisaatiota:</p>
+<pre><code>O = (0, 0, 0, 0)       ← kiinnitetty
 A = (1, 0, 0, 0)       ← kiinnitetty, |OA| = 1
 B = (0, 1, 0, 0)       ← kiinnitetty, |OB| = 1, A·B = 0
 P₁..P₅ = vapaa (20 DOF)
-```
-
-**Kriittinen havainto:** jokainen 14:stä simplikaatiosta sisältää **vähintään yhden** kärjistä O, A, B. Koko kompleksi on &quot;OAB-kirja&quot; — kaikki 14 4-simplikaatiota rakentuvat kolmion (O,A,B) ympärille.
-
-Tämä tarkoittaa: **kun V₄ skaalataan kertoimella 16, kolmio (O,A,B) ei skaalaa** — sen pinta-ala on aina √2/2. Siksi:
-
-- **Pienellä V₄:llä** (0.25 × baseline): P_j:t on pakotettu hyvin lähelle OAB-tasoa → korkea efektiivinen kaarevuus (Λ_eff = 9.9)
-- **Suurella V₄:llä** (4 × baseline): P_j:t voivat levitä kauas → matalampi kaarevuus (Λ_eff = 3.87)
-
-Suhde Λ_eff(V₄) ~ V₄^(−0.34) ei ole dimensionaalinen laki — se on **kahden kilpailevan skaalan sekoitus**: kiinteä |OA| = 1 vs. V₄^(1/4).
-
-## 3. Testi: anna A:n ja B:n skaalata mukana
-
-Korjaus on yksinkertainen: lisää parametri **ℓ**, joka skaaltaa sekä A:n että B:n:
-
-```
-O = (0, 0, 0, 0)
+</code></pre>
+<p><strong>Kriittinen havainto:</strong> jokainen 14:stä simplikaatiosta sisältää <strong>vähintään yhden</strong> kärjistä O, A, B. Koko kompleksi on "OAB-kirja" — kaikki 14 4-simplikaatiota rakentuvat kolmion (O,A,B) ympärille.</p>
+<p>Tämä tarkoittaa: <strong>kun V₄ skaalataan kertoimella 16, kolmio (O,A,B) ei skaalaa</strong> — sen pinta-ala on aina √2/2. Siksi:</p>
+<ul>
+<li><strong>Pienellä V₄:llä</strong> (0.25 × baseline): P_j:t on pakotettu hyvin lähelle OAB-tasoa → korkea efektiivinen kaarevuus (Λ_eff = 9.9)</li>
+<li><strong>Suurella V₄:llä</strong> (4 × baseline): P_j:t voivat levitä kauas → matalampi kaarevuus (Λ_eff = 3.87)</li>
+</ul>
+<p>Suhde Λ_eff(V₄) ~ V₄^(−0.34) ei ole dimensionaalinen laki — se on <strong>kahden kilpailevan skaalan sekoitus</strong>: kiinteä |OA| = 1 vs. V₄^(1/4).</p>
+<h2 id="3-testi-anna-an-ja-bn-skaalata-mukana">3. Testi: anna A:n ja B:n skaalata mukana</h2>
+<p>Korjaus on yksinkertainen: lisää parametri <strong>ℓ</strong>, joka skaaltaa sekä A:n että B:n:</p>
+<pre><code>O = (0, 0, 0, 0)
 A = (ℓ, 0, 0, 0)
 B = (0, ℓ, 0, 0)
 P_j = vapaa (20 DOF)
-```
-
-Nyt parametrejä on **21**. Kun V₄ skaalataan, ℓ voi skaalata mukana → geometria voi olla aidosti itsesimilaari.
-
-**Odotus:** jos ankkurointi oli syy, uudessa 21D-parametrisaatiossa:
-- α → **0.5**
-- Λ_eff × √V₄ → **vakio**
+</code></pre>
+<p>Nyt parametrejä on <strong>21</strong>. Kun V₄ skaalataan, ℓ voi skaalata mukana → geometria voi olla aidosti itsesimilaari.</p>
+<p><strong>Odotus:</strong> jos ankkurointi oli syy, uudessa 21D-parametrisaatiossa:
+- α → <strong>0.5</strong>
+- Λ_eff × √V₄ → <strong>vakio</strong>
 - Optimaalinen ℓ ~ V₄^(1/4) (skaalautuu oikein)
-- Flat=8 säilyy (koska se on rakenteellinen)
-
-# Colab-koodi: (L) Skaalainvariantti 21D-formulaatio
-
-```python
-# =============================================================
+- Flat=8 säilyy (koska se on rakenteellinen)</p>
+<h1 id="colab-koodi-l-skaalainvariantti-21d-formulaatio">Colab-koodi: (L) Skaalainvariantti 21D-formulaatio</h1>
+<pre><code class="language-python"># =============================================================
 # (L) SCALE-INVARIANT 21D PARAMETERIZATION
 # A = (ell, 0, 0, 0), B = (0, ell, 0, 0), ell free
 # =============================================================
@@ -92,12 +100,12 @@ from itertools import combinations
 from scipy.optimize import minimize
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
@@ -148,11 +156,11 @@ def simplex_4volumes(V):
 def vertices_21d(p):
     &quot;&quot;&quot;p = [ell, x_P1(4), ..., x_P5(4)]&quot;&quot;&quot;
     ell = p[0]
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([ell,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,ell,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]),
+         'A': np.array([ell,0.,0.,0.]),
+         'B': np.array([0.,ell,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = p[1+4*i:5+4*i].copy()
+        V[f'P{i+1}'] = p[1+4*i:5+4*i].copy()
     return V
 
 def S_21d(p):
@@ -234,16 +242,16 @@ for k in range(8):
         for i in range(20):
             x0[1+i] += rng.uniform(-1, 1) * (2.0 if i%4&lt;2 else 0.3)
 
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_init)}
+    cons = {'type': 'eq', 'fun': V_constraint(V_init)}
     try:
-        res = minimize(S_21d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_21d,
+        res = minimize(S_21d, x0, method='trust-constr', bounds=bounds_21d,
                        constraints=cons,
-                       options={&#x27;maxiter&#x27;: 4000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10})
+                       options={'maxiter': 4000, 'gtol': 1e-10, 'xtol': 1e-10})
         Sr, fc, flats = S_and_flat_21d(res.x)
         V4s = simplex_4volumes(vertices_21d(res.x))
-        refined_21d.append({&#x27;x&#x27;: res.x.copy(), &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc,
-                            &#x27;flats&#x27;: set(flats), &#x27;V4s&#x27;: V4s,
-                            &#x27;ell&#x27;: res.x[0], &#x27;success&#x27;: res.success})
+        refined_21d.append({'x': res.x.copy(), 'S': Sr, 'flat': fc,
+                            'flats': set(flats), 'V4s': V4s,
+                            'ell': res.x[0], 'success': res.success})
         print(f&quot;    start {k}: S={Sr:10.4f}, flat={fc:2d}, ell={res.x[0]:8.4f}, &quot;
               f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
     except Exception as e:
@@ -252,9 +260,9 @@ for k in range(8):
 if not refined_21d:
     print(&quot;NO RESULTS — exit&quot;)
 else:
-    best_at_base = min(refined_21d, key=lambda r: r[&#x27;S&#x27;])
-    print(f&quot;\n    Best: S={best_at_base[&#x27;S&#x27;]:.4f}, flat={best_at_base[&#x27;flat&#x27;]}, &quot;
-          f&quot;ell={best_at_base[&#x27;ell&#x27;]:.4f}&quot;)
+    best_at_base = min(refined_21d, key=lambda r: r['S'])
+    print(f&quot;\n    Best: S={best_at_base['S']:.4f}, flat={best_at_base['flat']}, &quot;
+          f&quot;ell={best_at_base['ell']:.4f}&quot;)
 
     # ---------- [3] Scaling test with 21D ----------
     print(f&quot;\n[3] V_4 scaling test (21D)&quot;)
@@ -263,22 +271,22 @@ else:
     factors = [0.25, 0.5, 1.0, 2.0, 4.0]
     results = []
 
-    print(f&quot;\n{&#x27;factor&#x27;:&gt;7s} {&#x27;V_4&#x27;:&gt;11s} {&#x27;S_min&#x27;:&gt;11s} {&#x27;flat&#x27;:&gt;5s} &quot;
-          f&quot;{&#x27;ell&#x27;:&gt;10s} {&#x27;ell/V^.25&#x27;:&gt;11s} {&#x27;Λ_eff&#x27;:&gt;10s} {&#x27;S/V^.5&#x27;:&gt;10s}&quot;)
+    print(f&quot;\n{'factor':&gt;7s} {'V_4':&gt;11s} {'S_min':&gt;11s} {'flat':&gt;5s} &quot;
+          f&quot;{'ell':&gt;10s} {'ell/V^.25':&gt;11s} {'Λ_eff':&gt;10s} {'S/V^.5':&gt;10s}&quot;)
     print(&quot;-&quot;*92)
 
     for factor in factors:
         V_target = factor * V_init
         # Scale initial guess: ell ~ V^0.25
-        x0 = best_at_base[&#x27;x&#x27;].copy()
+        x0 = best_at_base['x'].copy()
         scale = factor ** 0.25
         x0[0] *= scale
         x0[1:] *= scale   # scale P_j too
-        cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+        cons = {'type': 'eq', 'fun': V_constraint(V_target)}
         try:
-            res = minimize(S_21d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_21d,
+            res = minimize(S_21d, x0, method='trust-constr', bounds=bounds_21d,
                            constraints=cons,
-                           options={&#x27;maxiter&#x27;: 4000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10})
+                           options={'maxiter': 4000, 'gtol': 1e-10, 'xtol': 1e-10})
             Sr, fc, flats = S_and_flat_21d(res.x)
             V4s = simplex_4volumes(vertices_21d(res.x))
             V_ach = V4s.sum()
@@ -296,24 +304,24 @@ else:
                   f&quot;{S_ratio:10.4f}&quot;)
 
             results.append({
-                &#x27;factor&#x27;: factor, &#x27;V&#x27;: V_ach, &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc,
-                &#x27;ell&#x27;: ell_opt, &#x27;Lam_eff&#x27;: Lam_eff,
-                &#x27;S_over_sqrtV&#x27;: S_ratio, &#x27;ell_over_V025&#x27;: ell_ratio,
-                &#x27;flats&#x27;: set(flats)
+                'factor': factor, 'V': V_ach, 'S': Sr, 'flat': fc,
+                'ell': ell_opt, 'Lam_eff': Lam_eff,
+                'S_over_sqrtV': S_ratio, 'ell_over_V025': ell_ratio,
+                'flats': set(flats)
             })
         except Exception as e:
             print(f&quot;{factor:7.2f}  FAILED: {type(e).__name__}&quot;)
 
     # ---------- [4] Scaling analysis ----------
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;\n{'='*78}&quot;)
     print(&quot;[4] SCALING ANALYSIS (21D)&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;{'='*78}&quot;)
 
     if len(results) &gt;= 3:
-        V_arr = np.array([r[&#x27;V&#x27;] for r in results])
-        S_arr = np.array([r[&#x27;S&#x27;] for r in results])
-        Lam_arr = np.array([r[&#x27;Lam_eff&#x27;] for r in results])
-        ell_arr = np.array([r[&#x27;ell&#x27;] for r in results])
+        V_arr = np.array([r['V'] for r in results])
+        S_arr = np.array([r['S'] for r in results])
+        Lam_arr = np.array([r['Lam_eff'] for r in results])
+        ell_arr = np.array([r['ell'] for r in results])
 
         # S ~ V^α
         log_V = np.log(V_arr); log_S = np.log(S_arr)
@@ -342,7 +350,7 @@ else:
         product = Lam_arr * np.sqrt(V_arr)
         print(f&quot;\n  Λ_eff × √V_4:&quot;)
         for r, p in zip(results, product):
-            print(f&quot;    factor={r[&#x27;factor&#x27;]:.2f}: Λ_eff × √V = {p:.4f}&quot;)
+            print(f&quot;    factor={r['factor']:.2f}: Λ_eff × √V = {p:.4f}&quot;)
         rel_std = np.std(product) / np.mean(product)
         print(f&quot;    std/mean = {rel_std:.4f}&quot;)
         if rel_std &lt; 0.02:
@@ -356,56 +364,42 @@ else:
         print(f&quot;\n  Flat structure consistency:&quot;)
         ref_flats = None
         for r in results:
-            if r[&#x27;factor&#x27;] == 1.0: ref_flats = r[&#x27;flats&#x27;]
+            if r['factor'] == 1.0: ref_flats = r['flats']
         for r in results:
-            same = (r[&#x27;flats&#x27;] == ref_flats) if ref_flats else False
-            print(f&quot;    factor={r[&#x27;factor&#x27;]:.2f}: {r[&#x27;flat&#x27;]} flats, &quot;
-                  f&quot;same as factor=1? {&#x27;YES&#x27; if same else &#x27;NO&#x27;}&quot;)
+            same = (r['flats'] == ref_flats) if ref_flats else False
+            print(f&quot;    factor={r['factor']:.2f}: {r['flat']} flats, &quot;
+                  f&quot;same as factor=1? {'YES' if same else 'NO'}&quot;)
 
     # ---------- [5] Compare 20D vs 21D at V_base ----------
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;\n{'='*78}&quot;)
     print(&quot;[5] 20D vs 21D at V_base&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
+    print(f&quot;{'='*78}&quot;)
     S_20d_at_base = 332.8538
     print(f&quot;  20D (ell fixed=1): S = {S_20d_at_base:.4f}&quot;)
-    print(f&quot;  21D (ell free):    S = {best_at_base[&#x27;S&#x27;]:.4f}, ell = {best_at_base[&#x27;ell&#x27;]:.4f}&quot;)
-    print(f&quot;  ΔS = {best_at_base[&#x27;S&#x27;] - S_20d_at_base:+.4f}&quot;)
-    if best_at_base[&#x27;ell&#x27;] &gt; 0.99 and best_at_base[&#x27;ell&#x27;] &lt; 1.01:
+    print(f&quot;  21D (ell free):    S = {best_at_base['S']:.4f}, ell = {best_at_base['ell']:.4f}&quot;)
+    print(f&quot;  ΔS = {best_at_base['S'] - S_20d_at_base:+.4f}&quot;)
+    if best_at_base['ell'] &gt; 0.99 and best_at_base['ell'] &lt; 1.01:
         print(f&quot;  → ell ≈ 1 → 21D reproduces 20D (as expected)&quot;)
     else:
-        print(f&quot;  → ell = {best_at_base[&#x27;ell&#x27;]:.4f} ≠ 1 — different solution&quot;)
+        print(f&quot;  → ell = {best_at_base['ell']:.4f} ≠ 1 — different solution&quot;)
 
 print(&quot;\n&quot; + &quot;=&quot;*78)
 print(&quot;DONE -- copy the console output for analysis&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä tuloksista katsoa
-
-**Taulukon `ell`-sarake ja `ell/V^0.25`**: jos `ell` skaalautuu V₄^(1/4):n kanssa, niin ℓ × V₄^(−1/4) on vakio. Tämä kertoo, että **ℓ on &quot;oikea&quot; skaala** — koko kompleksi skaalautuu itsesimilaaristi.
-
-**`S/V^0.5`-sarake**: jos pysyy ~vakiona (~79.7 → kaikki rivit samat), niin α = 0.5 ja olemme löytäneet aidon itsesimilaarin ratkaisun.
-
-**`Λ_eff`-sarake**: jos `Λ_eff × √V` on vakio (&lt; 2 % poikkeama), niin Λ_eff skaalautuu oikein.
-
-**Flat-rakenne**: pitäisi säilyä identtisenä (sama 8 flat-kolmiota) — flatness on rakenteellinen.
-
-**Osio [5]**: jos 21D:n optimi antaa ℓ ≈ 1, se reproduoi 20D:n. Jos ℓ poikkeaa selvästi, 21D löysi aidon uuden ratkaisun.
-
-## Mitä tämän jälkeen
-
-Jos α = 0.5 toteutuu → vihreä valo: meillä on **itsesimilaari 14-simplikaation S⁴-ratkaisu**, jolla on hyvin määritelty Λ_eff. Seuraava askel olisi karakterisoida tämä ratkaisu (muoto, särmänpituudet, vertailu tunnettuihin).
-
-Jos α edelleen ≠ 0.5 → ankkurointi ei ollut ainoa syy. Silloin todennäköisesti:
-- **14-simplikaation kompleksi on liian pieni** itsesimilaarille ratkaisulle — tarvitaan suurempi triangulaatio
-- Tai kyse on aidosta 4D-gravitaation diskreetin mallin fysiikasta (ei odoteta itsesimilaarisuutta)
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.
-
----
-
-Deepseek-ajattelu:
-The user has provided the console output for test (K). Let me analyze the results.
+</code></pre>
+<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
+<p><strong>Taulukon <code>ell</code>-sarake ja <code>ell/V^0.25</code></strong>: jos <code>ell</code> skaalautuu V₄^(1/4):n kanssa, niin ℓ × V₄^(−1/4) on vakio. Tämä kertoo, että <strong>ℓ on "oikea" skaala</strong> — koko kompleksi skaalautuu itsesimilaaristi.</p>
+<p><strong><code>S/V^0.5</code>-sarake</strong>: jos pysyy ~vakiona (~79.7 → kaikki rivit samat), niin α = 0.5 ja olemme löytäneet aidon itsesimilaarin ratkaisun.</p>
+<p><strong><code>Λ_eff</code>-sarake</strong>: jos <code>Λ_eff × √V</code> on vakio (&lt; 2 % poikkeama), niin Λ_eff skaalautuu oikein.</p>
+<p><strong>Flat-rakenne</strong>: pitäisi säilyä identtisenä (sama 8 flat-kolmiota) — flatness on rakenteellinen.</p>
+<p><strong>Osio [5]</strong>: jos 21D:n optimi antaa ℓ ≈ 1, se reproduoi 20D:n. Jos ℓ poikkeaa selvästi, 21D löysi aidon uuden ratkaisun.</p>
+<h2 id="mita-taman-jalkeen">Mitä tämän jälkeen</h2>
+<p>Jos α = 0.5 toteutuu → vihreä valo: meillä on <strong>itsesimilaari 14-simplikaation S⁴-ratkaisu</strong>, jolla on hyvin määritelty Λ_eff. Seuraava askel olisi karakterisoida tämä ratkaisu (muoto, särmänpituudet, vertailu tunnettuihin).</p>
+<p>Jos α edelleen ≠ 0.5 → ankkurointi ei ollut ainoa syy. Silloin todennäköisesti:
+- <strong>14-simplikaation kompleksi on liian pieni</strong> itsesimilaarille ratkaisulle — tarvitaan suurempi triangulaatio
+- Tai kyse on aidosta 4D-gravitaation diskreetin mallin fysiikasta (ei odoteta itsesimilaarisuutta)</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (29.6 kt)</summary><div class="thinking-body">The user has provided the console output for test (K). Let me analyze the results.
 
 Key findings:
 
@@ -457,8 +451,7 @@ Alternatively, let&#x27;s look at Λ × V^α where α is the S exponent (0.65):
 
 9.904 × 4.36^(0.65/2)... no that doesn&#x27;t work dimensionally
 
-Actually let&#x27;s think about what determines Λ_eff. In Einstein-Hilbert + Λ:
-S = ∫ (R - 2Λ) √g d⁴x = R·V - 2ΛV
+Actually let&#x27;s think about what determines Λ_eff. In Einstein-Hilbert + Λ: S = ∫ (R - 2Λ) √g d⁴x = R·V - 2ΛV
 
 So dS/dV = R - 2Λ (at fixed R and Λ... but really R varies with shape)
 
@@ -495,8 +488,7 @@ We got α = 0.6471. That&#x27;s a significant deviation.
 But wait — the Λ_eff varies. If we had truly scale-invariant solutions, Λ_eff × V^(-1/2) would be constant (since Λ has dimension 1/ℓ², and V^(1/4) ~ ℓ, so Λ × V^(1/2) ~ (1/ℓ²) × ℓ² = dimensionless constant).
 
 Hmm let me think about this. In 4D with Λ:
-Einstein: R - 2Λ = 0 (vacuum Einstein with cosmological constant)
-R is scalar curvature ~ 1/ℓ²
+Einstein: R - 2Λ = 0 (vacuum Einstein with cosmological constant) R is scalar curvature ~ 1/ℓ²
 So Λ ~ 1/ℓ²
 
 If we have a solution at scale ℓ with Λ_ℓ, then at scale sℓ we&#x27;d need Λ_sℓ = Λ_ℓ/s²
@@ -523,18 +515,15 @@ Hmm, but the real physical question is: does this model have a preferred volume 
 
 Let me look again. Actually the results show:
 
-Λ_eff = 9.90 at V=4.36 (V^0.5 = 2.09)
-Λ_eff = 3.87 at V=69.76 (V^0.5 = 8.35)
+Λ_eff = 9.90 at V=4.36 (V^0.5 = 2.09) Λ_eff = 3.87 at V=69.76 (V^0.5 = 8.35)
 
-If Λ_eff ~ V^(-α) with α = ?:
-log(9.90/3.87) / log(69.76/4.36) = log(2.56) / log(16) = 0.94/2.77 = 0.34
+If Λ_eff ~ V^(-α) with α = ?: log(9.90/3.87) / log(69.76/4.36) = log(2.56) / log(16) = 0.94/2.77 = 0.34
 
 So Λ_eff ~ V^(-0.34) roughly. Hmm, that&#x27;s neither 0.5 nor 0.
 
 Actually let&#x27;s think. If Λ_eff ~ V^β with β = -0.34, then Λ_eff × V^0.34 = const.
 
-Or, if we think of Λ_eff as effective curvature, and curvature ~ 1/R² where R is characteristic radius ~ V^(1/4):
-Λ_eff ~ V^(-1/2)
+Or, if we think of Λ_eff as effective curvature, and curvature ~ 1/R² where R is characteristic radius ~ V^(1/4): Λ_eff ~ V^(-1/2)
 
 But we get ~V^(-0.34) which is weaker scaling.
 
@@ -566,8 +555,7 @@ Large V: Λ_eff × √V is larger (32.31)
 
 Or equivalently, Λ_eff/V^(-0.5) increases with V. Hmm.
 
-Let me try: Λ_eff × V^α with α such that product is constant:
-log(9.90/3.87) = α × log(69.76/4.36) → 0.94 = α × 2.77 → α = 0.34
+Let me try: Λ_eff × V^α with α such that product is constant: log(9.90/3.87) = α × log(69.76/4.36) → 0.94 = α × 2.77 → α = 0.34
 
 So Λ_eff ~ V^(-0.34). That&#x27;s consistent with roughly V^(-1/3).
 
@@ -635,8 +623,7 @@ Another: the volume where flat=8 is preserved (all V here).
 
 Hmm, another thought — let me look at this more carefully. Maybe the solution is &quot;asymptotic to scale invariance&quot; at large V?
 
-Λ_eff × √V at V=4.36 → 20.68
-at V=69.76 → 32.31
+Λ_eff × √V at V=4.36 → 20.68 at V=69.76 → 32.31
 
 Is this tending to some limit? Let&#x27;s see differences:
 
@@ -1068,7 +1055,7 @@ To test this: let A, B scale with ℓ. Then at small V_4, the AB plane is also s
 
 Great, this is a testable hypothesis. Let me code it.
 
-Alright, writing the response.</div></main>
+Alright, writing the response.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -15,134 +15,169 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="045.html">&larr; Edellinen</a> &middot; <a href="046-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">046-koodi-konsolituloste-analyysi</span> Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">046-koodi-konsolituloste-analyysi</span> Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio <span class="badge">theory</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_004_(A)_two_perturbations_+_(B)_phi_1-scan.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_004_(A)_two_perturbations_+_(B)_phi_1-scan.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_004_(A)_two_perturbations_+_(B)_phi_1-scan.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[046-koodi-konsolituloste.md]
-Liiteenä tulokset.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — (A) ja (B) valmiit
-
-Tulokset ovat erinomaisia ja paljastavat rakenteen, joka menee selvästi pidemmälle kuin `CURRENT_STATE`:n karkea kuva. Käyn läpi osioittain ja ehdotan konkreettisia jatkoaskelia.
-
-## 1. Baseline vahvistettu
-
-8/8 flat-kolmiota, täsmälleen `CURRENT_STATE`:n lista, kaikki δ ≈ 0 (suurin poikkeama 1.87e-14). Tämä vahvistaa, että geometria ja koodi on rekonstruoitu oikein.
-
-## 2. (A) Perturbaatiot — molemmat antavat *saman* 4 uutta ja 2 kadonnutta
-
-Tämä on tärkein uusi löydös:
-
-| | `φ₁ − 0.5` | `φ₃ + 0.5` |
-|---|---|---|
-| Uudet flatit | (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) | **samat 4** |
-| Kadonneet | (A,B,P3), (O,P1,P3) | **samat 2** |
-| δ(O,P1,P3) | **+0.0486** | **+0.0486** (identtinen!) |
-| δ(A,B,P3) | −0.125 | −0.332 (eri) |
-
-**Tulkinta:** Kahden eri perturbaation (eri kulma, eri suunta) päätyminen *samaan* flat-kolmiojoukkoon ei ole sattumaa. Se viittaa siihen, että flatness riippuu jostakin **kombinaatiosta** `φ₁ − φ₃` (tai sen kaltaisesta), ei yksittäisistä kulmista.
-
-Tämä näkyy suoraan δ(O,P1,P3):n identtisyydestä:
-- Perturbaatio 1: `φ₁ − φ₃ = −0.5 − π`
-- Perturbaatio 2: `φ₁ − φ₃ = 0 − (π + 0.5) = −π − 0.5`
-
-**Sama arvo → sama δ.** Lineaarinen approksimaatio: ∂δ/∂φ₁ = −∂δ/∂φ₃, joten δ riippuu φ₁ − φ₃:stä.
-
-δ(A,B,P3):lle sen sijaan ∂δ/∂φ₁ = +0.25 ja ∂δ/∂φ₃ = −0.664 — eri suuruusluokkaa, joten (A,B,P3):n flatness riippuu eri kombinaatiosta (todennäköisesti sekä φ₁ että φ₃ vaikuttavat erikseen 4-simplikaatioiden kautta).
-
-## 3. (B) φ₁-skannaus — flatness-lokus on **joukko puolisuoria**, ei pisteitä
-
-Skannaus paljastaa selkeän &quot;vaihekaavion&quot;. 19/40 kolmiota on flat jossakin φ₁ ∈ [−1, +1]:ssä. Luokittelu:
-
-**Aina flat (2 kpl):** (A,B,O), (A,B,P2) — riippumattomia φ₁:stä.
-
-**Puolisuora φ₁ ≥ c (5 kpl):**
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="046-koodi-konsolituloste.html">📎 046-koodi-konsolituloste.md</a>
+Liiteenä tulokset.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-baseline-vahvistettu">1. Baseline vahvistettu</a></li>
+<li><a href="#2-a-perturbaatiot-molemmat-antavat-saman-4-uutta-ja-2-kadonnutta">2. (A) Perturbaatiot — molemmat antavat saman 4 uutta ja 2 kadonnutta</a></li>
+<li><a href="#3-b-1-skannaus-flatness-lokus-on-joukko-puolisuoria-ei-pisteita">3. (B) φ₁-skannaus — flatness-lokus on joukko puolisuoria, ei pisteitä</a></li>
+<li><a href="#4-kriittiset-raja-arvot-ne-pariutuvat">4. Kriittiset raja-arvot — ne pariutuvat</a></li>
+<li><a href="#5-konfiguraatioiden-vaihekaavio">5. Konfiguraatioiden "vaihekaavio"</a></li>
+<li><a href="#6-suositukset-jatkosta">6. Suositukset jatkosta</a><ul>
+<li><a href="#valiton-seuraava-colab-ajo-kriittisten-pisteiden-tarkka-root-finding">Välitön (seuraava Colab-ajo): kriittisten pisteiden tarkka root-finding</a></li>
+<li><a href="#toinen-prioriteetti-2d-skannaus-1-3">Toinen prioriteetti: 2D-skannaus (φ₁, φ₃)</a></li>
+<li><a href="#kolmas-prioriteetti-c-topologiaverifiointi">Kolmas prioriteetti: (C) topologiaverifiointi</a></li>
+<li><a href="#neljas-vahvista-kissing-tapaus-1-00445">Neljäs: vahvista "kissing"-tapaus φ₁ ≈ 0.0445</a></li>
+</ul>
+</li>
+<li><a href="#yhteenveto">Yhteenveto</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-a-ja-b-valmiit">Konsolitulosteen analyysi — (A) ja (B) valmiit</h1>
+<p>Tulokset ovat erinomaisia ja paljastavat rakenteen, joka menee selvästi pidemmälle kuin <code>CURRENT_STATE</code>:n karkea kuva. Käyn läpi osioittain ja ehdotan konkreettisia jatkoaskelia.</p>
+<h2 id="1-baseline-vahvistettu">1. Baseline vahvistettu</h2>
+<p>8/8 flat-kolmiota, täsmälleen <code>CURRENT_STATE</code>:n lista, kaikki δ ≈ 0 (suurin poikkeama 1.87e-14). Tämä vahvistaa, että geometria ja koodi on rekonstruoitu oikein.</p>
+<h2 id="2-a-perturbaatiot-molemmat-antavat-saman-4-uutta-ja-2-kadonnutta">2. (A) Perturbaatiot — molemmat antavat <em>saman</em> 4 uutta ja 2 kadonnutta</h2>
+<p>Tämä on tärkein uusi löydös:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th><code>φ₁ − 0.5</code></th>
+<th><code>φ₃ + 0.5</code></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Uudet flatit</td>
+<td>(A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4)</td>
+<td><strong>samat 4</strong></td>
+</tr>
+<tr>
+<td>Kadonneet</td>
+<td>(A,B,P3), (O,P1,P3)</td>
+<td><strong>samat 2</strong></td>
+</tr>
+<tr>
+<td>δ(O,P1,P3)</td>
+<td><strong>+0.0486</strong></td>
+<td><strong>+0.0486</strong> (identtinen!)</td>
+</tr>
+<tr>
+<td>δ(A,B,P3)</td>
+<td>−0.125</td>
+<td>−0.332 (eri)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tulkinta:</strong> Kahden eri perturbaation (eri kulma, eri suunta) päätyminen <em>samaan</em> flat-kolmiojoukkoon ei ole sattumaa. Se viittaa siihen, että flatness riippuu jostakin <strong>kombinaatiosta</strong> <code>φ₁ − φ₃</code> (tai sen kaltaisesta), ei yksittäisistä kulmista.</p>
+<p>Tämä näkyy suoraan δ(O,P1,P3):n identtisyydestä:
+- Perturbaatio 1: <code>φ₁ − φ₃ = −0.5 − π</code>
+- Perturbaatio 2: <code>φ₁ − φ₃ = 0 − (π + 0.5) = −π − 0.5</code></p>
+<p><strong>Sama arvo → sama δ.</strong> Lineaarinen approksimaatio: ∂δ/∂φ₁ = −∂δ/∂φ₃, joten δ riippuu φ₁ − φ₃:stä.</p>
+<p>δ(A,B,P3):lle sen sijaan ∂δ/∂φ₁ = +0.25 ja ∂δ/∂φ₃ = −0.664 — eri suuruusluokkaa, joten (A,B,P3):n flatness riippuu eri kombinaatiosta (todennäköisesti sekä φ₁ että φ₃ vaikuttavat erikseen 4-simplikaatioiden kautta).</p>
+<h2 id="3-b-1-skannaus-flatness-lokus-on-joukko-puolisuoria-ei-pisteita">3. (B) φ₁-skannaus — flatness-lokus on <strong>joukko puolisuoria</strong>, ei pisteitä</h2>
+<p>Skannaus paljastaa selkeän "vaihekaavion". 19/40 kolmiota on flat jossakin φ₁ ∈ [−1, +1]:ssä. Luokittelu:</p>
+<p><strong>Aina flat (2 kpl):</strong> (A,B,O), (A,B,P2) — riippumattomia φ₁:stä.</p>
+<p><strong>Puolisuora φ₁ ≥ c (5 kpl):</strong>
 - (A,B,P3): φ₁ ≥ −0.44
 - (O,P1,P3): φ₁ ≥ −0.45
-- (A,B,P1), (A,B,P4), (A,B,P5): φ₁ ≥ +0.505
-
-**Puolisuora φ₁ ≤ c (7 kpl):**
+- (A,B,P1), (A,B,P4), (A,B,P5): φ₁ ≥ +0.505</p>
+<p><strong>Puolisuora φ₁ ≤ c (7 kpl):</strong>
 - (A,O,P4), (B,O,P4), (O,P3,P4): φ₁ ≤ −0.45
-- (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5): φ₁ ≤ +0.50
-
-**Kaksi puolisuoraa (1 kpl):**
-- (O,P1,P4): φ₁ ≤ −0.45 **tai** φ₁ ≥ +0.50
-
-**Eristetyt kosketukset (2 kpl skannauksessa):**
-- (P1,P3,P4): φ₁ ∈ [−0.45, −0.44] (2 hilapistettä), tarkennettu min |δ| = 0 pisteessä φ₁ ≈ **−0.4450**
-- (P1,P4,P5): φ₁ ∈ [+0.50, +0.505], tarkennettu min |δ| = 1.78e-15 pisteessä φ₁ ≈ **+0.5044**
-
-**&quot;Kissing&quot;-tapaukset (2 kpl, eivät ylitä 1e-6 kynnyksen hilalla mutta tarkennettu min paljastaa):**
-- (A,P1,P4), (B,P1,P4): tarkennettu min |δ| = **5.79e-10** pisteessä φ₁ ≈ **+0.0445**
-
-Tämä 5.79e-10 on hyvin lähellä nollaa, mutta ei aivan (muut flat-pisteet antavat 0 tai ~1e-15). Se on **todennäköisesti aito kosketus** — mutta ansaitsee vahvistuksen tiheämmällä hilalla.
-
-## 4. Kriittiset raja-arvot — ne **pariutuvat**
-
-Katso rajoja:
-
-| Raja | Mitä tapahtuu |
-|---|---|
-| **φ₁ ≈ −0.45** | (O,P1,P3) tulee flatiksi; (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) lakkaavat olemasta flat |
-| **φ₁ ≈ −0.44** | (A,B,P3) tulee flatiksi; (P1,P3,P4) koskettaa flatnessia |
-| **φ₁ ≈ +0.50** | (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5) lakkaavat; (O,P1,P4) alkaa toisen puolisuoran |
-| **φ₁ ≈ +0.505** | (A,B,P1), (A,B,P4), (A,B,P5) tulevat; (P1,P4,P5) koskettaa flatnessia |
-
-**Tärkein havainto:** rajapisteillä **flat-kolmioiden määrä ei ole konservoitunut**. Esim. φ₁ = −0.5 → 10 flat, φ₁ = −0.4 → 8 flat. Siirtymä −0.45:n yli pudottaa 4 ja nostaa 1 (net −3); siirtymä −0.44:n yli nostaa 1.
-
-Tämä on **vahva evidenssi sille, että flatness-lokus on aidosti 1-ulotteinen monisto φ-avaruudessa** — useat kolmiot jakavat samat kriittiset arvot geometrisen rakenteen kautta, eikä kyse ole eristetyistä pisteistä.
-
-## 5. Konfiguraatioiden &quot;vaihekaavio&quot;
-
-Laskemalla yhteen saadaan kolme selkeää vaihetta:
-
-| φ₁-alue | Flat-kolmioiden määrä | Huomio |
-|---|---|---|
-| [−1.0, −0.45) | **10** | &quot;P4/P5-rikas&quot; tila |
-| (−0.45, +0.50) | **8** | **baseline** (identtinen alkuperäisen kanssa) |
-| (+0.505, +1.0] | **8** | &quot;AB-rikas&quot; tila — **kaikki 5 (A,B,Pⱼ) flat!** |
-
-Korkealla φ₁:llä kaikki särmän AB sisältävät kolmiot ovat flat — selvästi erityinen geometrinen konfiguraatio. Matalalla φ₁:llä P4/P5-kolmiot dominoivat. Nämä kaksi &quot;maksimaalista&quot; tilaa ovat eri kolmiojoukoilla, mutta sama määrä (paitsi matalalla on 10).
-
-## 6. Suositukset jatkosta
-
-### Välitön (seuraava Colab-ajo): **kriittisten pisteiden tarkka root-finding**
-
-Hilan resoluutio (0.005) ei riitä. Kirjoita funktio, joka `scipy.optimize.brentq`:llä löytää jokaisen transition tarkan φ₁*-arvon käyttämällä |δ(φ₁*)| = 0 -ehtoa. Tavoite: löytää, ovatko rajat −0.45 ja −0.44 **sama** luku (esim. −π/7 ≈ −0.449) vai aidosti eri, ja samoin +0.50/+0.505. Jos ne ovat sama luku, se paljastaa geometrisen symmetrian.
-
-### Toinen prioriteetti: **2D-skannaus (φ₁, φ₃)**
-
-Koska (A)-osiossa näkyi vahva viittaus φ₁ − φ₃ -symmetriaan, 2D-skannaus paljastaisi:
-- Onko (O,P1,P3):n flatness-lokus aidosti suora `φ₁ − φ₃ = c` tasossa?
-- Ovatko muut &quot;puolisuorat&quot; itse asiassa **vinot viivat** 2D-avaruudessa (jotka φ₃ = π -leikkauksella näyttävät vaakasuorilta)?
-
-Tämä on **ratkaiseva testi monistohypoteesille**: jos 2D-skannaus näyttää suoria tai käyriä, flatness-lokus on aidosti monisto. Jos se näyttää hajanaisilta pisteiltä, monisto-hypoteesi kumoutuu.
-
-### Kolmas prioriteetti: **(C) topologiaverifiointi**
-
-`CURRENT_STATE`:n kohta (C) — Betti-luvut ja kärkien linkit — on edelleen tekemättä. Se on **metodologisesti välttämätön**, ennen kuin siirrytään (D):hen eli Regge-toiminnon stationaarisuuteen. Muuten stationaaripiste voi olla artefakti väärästä topologiasta.
-
-### Neljäs: **vahvista &quot;kissing&quot;-tapaus φ₁ ≈ 0.0445**
-
-Aja tiheä skannaus (esim. 10 001 pistettä) φ₁ ∈ [0.04, 0.05] ja katso, onko |δ(A,P1,P4)| aidosti nolla jossakin pisteessä vai saavuttaako se minimin 5.79e-10 (joka olisi &quot;melkein-nolla&quot; mutta ei aivan). Tämä ratkaisee, onko kyseessä aito kosketus vai numeerinen artefakti.
-
-## Yhteenveto
-
-Olemme nyt tilanteessa, jossa:
-
-1. **Flatness ei ole satunnaista** — se on geometrisesti strukturoitua (puolisuorat, symmetriat, jaetut kriittiset pisteet)
-2. **φ₁ − φ₃ -symmetria** on vahva kandidaatti yhdeksi mekanismiksi (O,P1,P3):lle, mutta ei kaikille kolmioille
-3. **&quot;Vaihekaavio&quot;** on selkeä: 10 → 8 → 8 flat-kolmiota φ₁:n funktiona
-
-Seuraavaksi ehdotan **kriittisten pisteiden tarkkaa root-finding -ajoa** (nopea, suoraan jatkoa tälle) ja sen jälkeen **2D-skannausta (φ₁, φ₃)** — se ratkaisee monisto-hypoteesin kertaheitolla. Kirjoitanko nämä kaksi Colab-koodia?
-
----
-
-Deepseek-ajattelu:
-The user ran the code and got results. Let me analyze carefully.
+- (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5): φ₁ ≤ +0.50</p>
+<p><strong>Kaksi puolisuoraa (1 kpl):</strong>
+- (O,P1,P4): φ₁ ≤ −0.45 <strong>tai</strong> φ₁ ≥ +0.50</p>
+<p><strong>Eristetyt kosketukset (2 kpl skannauksessa):</strong>
+- (P1,P3,P4): φ₁ ∈ [−0.45, −0.44] (2 hilapistettä), tarkennettu min |δ| = 0 pisteessä φ₁ ≈ <strong>−0.4450</strong>
+- (P1,P4,P5): φ₁ ∈ [+0.50, +0.505], tarkennettu min |δ| = 1.78e-15 pisteessä φ₁ ≈ <strong>+0.5044</strong></p>
+<p><strong>"Kissing"-tapaukset (2 kpl, eivät ylitä 1e-6 kynnyksen hilalla mutta tarkennettu min paljastaa):</strong>
+- (A,P1,P4), (B,P1,P4): tarkennettu min |δ| = <strong>5.79e-10</strong> pisteessä φ₁ ≈ <strong>+0.0445</strong></p>
+<p>Tämä 5.79e-10 on hyvin lähellä nollaa, mutta ei aivan (muut flat-pisteet antavat 0 tai ~1e-15). Se on <strong>todennäköisesti aito kosketus</strong> — mutta ansaitsee vahvistuksen tiheämmällä hilalla.</p>
+<h2 id="4-kriittiset-raja-arvot-ne-pariutuvat">4. Kriittiset raja-arvot — ne <strong>pariutuvat</strong></h2>
+<p>Katso rajoja:</p>
+<table>
+<thead>
+<tr>
+<th>Raja</th>
+<th>Mitä tapahtuu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>φ₁ ≈ −0.45</strong></td>
+<td>(O,P1,P3) tulee flatiksi; (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) lakkaavat olemasta flat</td>
+</tr>
+<tr>
+<td><strong>φ₁ ≈ −0.44</strong></td>
+<td>(A,B,P3) tulee flatiksi; (P1,P3,P4) koskettaa flatnessia</td>
+</tr>
+<tr>
+<td><strong>φ₁ ≈ +0.50</strong></td>
+<td>(A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5) lakkaavat; (O,P1,P4) alkaa toisen puolisuoran</td>
+</tr>
+<tr>
+<td><strong>φ₁ ≈ +0.505</strong></td>
+<td>(A,B,P1), (A,B,P4), (A,B,P5) tulevat; (P1,P4,P5) koskettaa flatnessia</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Tärkein havainto:</strong> rajapisteillä <strong>flat-kolmioiden määrä ei ole konservoitunut</strong>. Esim. φ₁ = −0.5 → 10 flat, φ₁ = −0.4 → 8 flat. Siirtymä −0.45:n yli pudottaa 4 ja nostaa 1 (net −3); siirtymä −0.44:n yli nostaa 1.</p>
+<p>Tämä on <strong>vahva evidenssi sille, että flatness-lokus on aidosti 1-ulotteinen monisto φ-avaruudessa</strong> — useat kolmiot jakavat samat kriittiset arvot geometrisen rakenteen kautta, eikä kyse ole eristetyistä pisteistä.</p>
+<h2 id="5-konfiguraatioiden-vaihekaavio">5. Konfiguraatioiden "vaihekaavio"</h2>
+<p>Laskemalla yhteen saadaan kolme selkeää vaihetta:</p>
+<table>
+<thead>
+<tr>
+<th>φ₁-alue</th>
+<th>Flat-kolmioiden määrä</th>
+<th>Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>[−1.0, −0.45)</td>
+<td><strong>10</strong></td>
+<td>"P4/P5-rikas" tila</td>
+</tr>
+<tr>
+<td>(−0.45, +0.50)</td>
+<td><strong>8</strong></td>
+<td><strong>baseline</strong> (identtinen alkuperäisen kanssa)</td>
+</tr>
+<tr>
+<td>(+0.505, +1.0]</td>
+<td><strong>8</strong></td>
+<td>"AB-rikas" tila — <strong>kaikki 5 (A,B,Pⱼ) flat!</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Korkealla φ₁:llä kaikki särmän AB sisältävät kolmiot ovat flat — selvästi erityinen geometrinen konfiguraatio. Matalalla φ₁:llä P4/P5-kolmiot dominoivat. Nämä kaksi "maksimaalista" tilaa ovat eri kolmiojoukoilla, mutta sama määrä (paitsi matalalla on 10).</p>
+<h2 id="6-suositukset-jatkosta">6. Suositukset jatkosta</h2>
+<h3 id="valiton-seuraava-colab-ajo-kriittisten-pisteiden-tarkka-root-finding">Välitön (seuraava Colab-ajo): <strong>kriittisten pisteiden tarkka root-finding</strong></h3>
+<p>Hilan resoluutio (0.005) ei riitä. Kirjoita funktio, joka <code>scipy.optimize.brentq</code>:llä löytää jokaisen transition tarkan φ₁<em>-arvon käyttämällä |δ(φ₁</em>)| = 0 -ehtoa. Tavoite: löytää, ovatko rajat −0.45 ja −0.44 <strong>sama</strong> luku (esim. −π/7 ≈ −0.449) vai aidosti eri, ja samoin +0.50/+0.505. Jos ne ovat sama luku, se paljastaa geometrisen symmetrian.</p>
+<h3 id="toinen-prioriteetti-2d-skannaus-1-3">Toinen prioriteetti: <strong>2D-skannaus (φ₁, φ₃)</strong></h3>
+<p>Koska (A)-osiossa näkyi vahva viittaus φ₁ − φ₃ -symmetriaan, 2D-skannaus paljastaisi:
+- Onko (O,P1,P3):n flatness-lokus aidosti suora <code>φ₁ − φ₃ = c</code> tasossa?
+- Ovatko muut "puolisuorat" itse asiassa <strong>vinot viivat</strong> 2D-avaruudessa (jotka φ₃ = π -leikkauksella näyttävät vaakasuorilta)?</p>
+<p>Tämä on <strong>ratkaiseva testi monistohypoteesille</strong>: jos 2D-skannaus näyttää suoria tai käyriä, flatness-lokus on aidosti monisto. Jos se näyttää hajanaisilta pisteiltä, monisto-hypoteesi kumoutuu.</p>
+<h3 id="kolmas-prioriteetti-c-topologiaverifiointi">Kolmas prioriteetti: <strong>(C) topologiaverifiointi</strong></h3>
+<p><code>CURRENT_STATE</code>:n kohta (C) — Betti-luvut ja kärkien linkit — on edelleen tekemättä. Se on <strong>metodologisesti välttämätön</strong>, ennen kuin siirrytään (D):hen eli Regge-toiminnon stationaarisuuteen. Muuten stationaaripiste voi olla artefakti väärästä topologiasta.</p>
+<h3 id="neljas-vahvista-kissing-tapaus-1-00445">Neljäs: <strong>vahvista "kissing"-tapaus φ₁ ≈ 0.0445</strong></h3>
+<p>Aja tiheä skannaus (esim. 10 001 pistettä) φ₁ ∈ [0.04, 0.05] ja katso, onko |δ(A,P1,P4)| aidosti nolla jossakin pisteessä vai saavuttaako se minimin 5.79e-10 (joka olisi "melkein-nolla" mutta ei aivan). Tämä ratkaisee, onko kyseessä aito kosketus vai numeerinen artefakti.</p>
+<h2 id="yhteenveto">Yhteenveto</h2>
+<p>Olemme nyt tilanteessa, jossa:</p>
+<ol>
+<li><strong>Flatness ei ole satunnaista</strong> — se on geometrisesti strukturoitua (puolisuorat, symmetriat, jaetut kriittiset pisteet)</li>
+<li><strong>φ₁ − φ₃ -symmetria</strong> on vahva kandidaatti yhdeksi mekanismiksi (O,P1,P3):lle, mutta ei kaikille kolmioille</li>
+<li><strong>"Vaihekaavio"</strong> on selkeä: 10 → 8 → 8 flat-kolmiota φ₁:n funktiona</li>
+</ol>
+<p>Seuraavaksi ehdotan <strong>kriittisten pisteiden tarkkaa root-finding -ajoa</strong> (nopea, suoraan jatkoa tälle) ja sen jälkeen <strong>2D-skannausta (φ₁, φ₃)</strong> — se ratkaisee monisto-hypoteesin kertaheitolla. Kirjoitanko nämä kaksi Colab-koodia?</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (65.0 kt)</summary><div class="thinking-body">The user ran the code and got results. Let me analyze carefully.
 
 Baseline confirmed 8 flats. Good.
 
@@ -290,8 +325,7 @@ So the total picture for φ₁ scan:
 ALWAYS flat (all 401 pts): 3 triangles - (A,B,O), (A,B,P2), and... wait, only 2!
 Looking again: (A,B,O) ALWAYS_FLAT, (A,B,P2) ALWAYS_FLAT. What about... let me count.
 
-Actually wait, I need to recount. Baseline has 8 flats:
-(A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)
+Actually wait, I need to recount. Baseline has 8 flats: (A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)
 
 In scan:
 
@@ -415,8 +449,7 @@ For (A,B,P3), the flat locus is φ₁ ∈ [-0.44, ∞). That&#x27;s a HALF-LINE.
 
 Actually, at the boundary -0.44, δ crosses zero. If δ goes negative on one side and positive on the other, or if it&#x27;s tangent... looking at the output:
 
-text
-around -0.4400: δ = -1.719e-02 → +7.017e-14
+text around -0.4400: δ = -1.719e-02 → +7.017e-14
 So at φ₁ = -0.44 grid point, δ = 7.017e-14 ≈ 0 (flat). One grid step below (φ₁ = -0.445), δ = -1.719e-02. So δ goes from -0.017 to 0 in one step. So δ crosses through zero at exactly -0.44 (or very close). Actually it seems δ is exactly zero AT -0.44 and negative just below. So the flatness is &quot;closed&quot; at -0.44 on the low side.
 
 For (O,P1,P3): similar. At -0.45: δ = 0, at -0.455: δ = +0.0445. So crossing at -0.45.
@@ -1005,8 +1038,7 @@ Or: |δ| is V-shaped and crosses zero at 0.0445. In that case, small deviations 
 
 Hmm, but 5.79e-10 at the minimum suggests it&#x27;s very close to zero. If it&#x27;s a V-shape crossing, the minimum should be exactly 0 (or close to machine precision). 5.79e-10 is small but not machine precision.
 
-Possible interpretations:
-(a) Tangential touch: |δ| reaches minimum 5.79e-10 but doesn&#x27;t cross zero. This would be unusual - such a small non-zero minimum usually indicates a crossing with slight numeric error.
+Possible interpretations: (a) Tangential touch: |δ| reaches minimum 5.79e-10 but doesn&#x27;t cross zero. This would be unusual - such a small non-zero minimum usually indicates a crossing with slight numeric error.
 (b) V-crossing with slight numeric error: the true root is at φ₁ ≈ 0.0445 but the minimizer had error ~1e-5 which gives |δ| ~ 5.79e-10 * slope. Hmm, if slope is ~1, then 5.79e-10 * slope = |δ| at minimizer, and this is 5.79e-10, so slope ~ 1. And the true root is at φ₁_true = 0.0445 ± 5.79e-10.
 
 So (b) is plausible: exact flat at φ₁ ≈ 0.0445, but minimizer didn&#x27;t converge perfectly.
@@ -1435,8 +1467,7 @@ At φ₁ = 0.6: AB-flats are (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A
 
 So there&#x27;s a &quot;maximal flatness along AB&quot; configuration. Similarly at the lower end (φ₁ ≤ -0.45), maybe there&#x27;s a &quot;maximal flatness along OP4 or something&quot;?
 
-At φ₁ = -0.5, flats are 10. Let me see which ones:
-(A,B,O), (A,B,P2), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5)
+At φ₁ = -0.5, flats are 10. Let me see which ones: (A,B,O), (A,B,P2), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5)
 
 Let me group by &quot;main edge&quot;:
 
@@ -1535,20 +1566,15 @@ Format: Finnish (user&#x27;s language). Use markdown. Substantial analysis.
 Let me draft:
 
 Konsolitulosteen analyysi
-1. Baseline vahvistettu
-8 flat-kolmiota, täsmää CURRENT_STATE:n listaan. ✓
+1. Baseline vahvistettu 8 flat-kolmiota, täsmää CURRENT_STATE:n listaan. ✓
 
-2. (A) Perturbaatiot - molemmat antavat saman 4 uutta + 2 kadonnutta
-...
+2. (A) Perturbaatiot - molemmat antavat saman 4 uutta + 2 kadonnutta...
 
-3. (B) φ₁-skannaus paljastaa moniston rakenteen
-...
+3. (B) φ₁-skannaus paljastaa moniston rakenteen...
 
-4. Kriittiset raja-arvot
-...
+4. Kriittiset raja-arvot...
 
-5. Suositukset
-...
+5. Suositukset...
 
 Let me write it out now.
 
@@ -1709,12 +1735,10 @@ Alright, I think this is a good analysis. Let me write it up in Finnish.
 Let me structure:
 
 Yhteenveto tuloksista
-1. Baseline: 8/8 vahvistettu
-2. (A) Perturbaatiot: hämmästyttävä symmetria
-3. (B) Skannaus: moniston rakenne paljastuu
+1. Baseline: 8/8 vahvistettu 2. (A) Perturbaatiot: hämmästyttävä symmetria 3. (B) Skannaus: moniston rakenne paljastuu
 4. Kriittiset pisteet ja symmetriat
 5. Suositukset jatkosta
-Let me write.</div></main>
+Let me write.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -15,91 +15,147 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="051-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="052-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">052-koodi-konsolituloste-analyysi+053-koodi</span> Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">052-koodi-konsolituloste-analyysi+053-koodi</span> Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_010_(G)_geometry_characterization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_010_(G)_geometry_characterization.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_011_(H)_Hessian-analysis_+_complete_symmetry_group.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[052-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂
-
-Tulos on merkittävä: **löysimme piilotetun symmetrian**, joka ei ollut lähtökonfiguraatiossa. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
-
-## 1. Multi-start paljastaa selkeän maiseman
-
-Nyt näemme selvästi **neljä eri lokaalia minimiä**:
-
-| S | flat | starttien määrä | Huomio |
-|---|---|---|---|
-| 676.78 | 2 | 2/15 | **globaali** |
-| 713.64 | 4 | **8/15** | **dominoiva lokaali** |
-| 761.12 | 8 | 3/15 | **flat-rikas** |
-| 841.17 | 4 | 1/15 | marginaali |
-
-Huomaa: **4-flat-lokaali (S=713) on kaikkein laajin altaan** — 8/15 starteista päätyy sinne. Globaali minimi on &quot;kapeampi&quot; (vain 2/15). Tämä on tärkeä havainto: 4-flat-minimi saattaa olla **termodynaamisesti dominoiva**, vaikka se ei ole absoluuttinen minimi.
-
-## 2. **Piilotettu symmetria: Z₂ permutaatio (2 5)(3 4)**
-
-Molemmat minimit kunnioittavat permutaatiota `perm = (1, 5, 4, 3, 2)`, joka on involution:
-
-- **P1 pysyy paikallaan**
-- **P2 ↔ P5** (a_2 ≈ a_5, b_2 ≈ b_5)
-- **P3 ↔ P4** (a_3 ≈ a_4, b_3 ≈ b_4)
-
-Tarkistetaan globaalin minimin arvot:
-
-| | a | b |
-|---|---|---|
-| P2 | 12.78668 | 12.78670 |
-| P5 | 12.78678 | 12.78681 |
-| **ero** | **1e-4** | **1e-4** |
-
-| | a | b |
-|---|---|---|
-| P3 | 13.98102 | 13.98105 |
-| P4 | 13.98103 | 13.98105 |
-| **ero** | **1e-5** | **0** |
-
-**Erot ovat 4-5 suuruusluokkaa pienempiä kuin tyypillinen särmänpituus.** Symmetria on siis käytännössä eksakti.
-
-**Tämä on emergentti symmetria:** lähtökonfiguraatiossa a_j = j³ = (1,8,27,64,125) ei ole symmetrinen (a₂=8 ≠ a₅=125). Optimoija kuitenkin löysi konfiguraation, jossa tämä Z₂-symmetria on palautettu. Tämä kertoo, että **klassinen ratkaisu (stationaaripiste) kunnioittaa kompleksin automaattista symmetriaa**, vaikka lähtökohta ei.
-
-## 3. Flat-rikas minimi on rakenteellisesti erityinen
-
-Flat-rikkaan minimin 8 flat-kolmiota:
-
-```
-(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)  ← 6/6 AB-kolmiota!
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="052-koodi-konsolituloste.html">📎 052-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-multi-start-paljastaa-selkean-maiseman">1. Multi-start paljastaa selkeän maiseman</a></li>
+<li><a href="#2-piilotettu-symmetria-z2-permutaatio-2-53-4">2. Piilotettu symmetria: Z₂ permutaatio (2 5)(3 4)</a></li>
+<li><a href="#3-flat-rikas-minimi-on-rakenteellisesti-erityinen">3. Flat-rikas minimi on rakenteellisesti erityinen</a></li>
+<li><a href="#4-mita-tama-tarkoittaa">4. Mitä tämä tarkoittaa</a></li>
+<li><a href="#mika-on-seuraava-askel">Mikä on seuraava askel</a></li>
+<li><a href="#mita-tuloksista-katsoa">Mitä tuloksista katsoa</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-symmetria-paljastui-ja-se-on-z2">Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂</h1>
+<p>Tulos on merkittävä: <strong>löysimme piilotetun symmetrian</strong>, joka ei ollut lähtökonfiguraatiossa. Käyn läpi löydökset ja ehdotan seuraavaa askelta.</p>
+<h2 id="1-multi-start-paljastaa-selkean-maiseman">1. Multi-start paljastaa selkeän maiseman</h2>
+<p>Nyt näemme selvästi <strong>neljä eri lokaalia minimiä</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>S</th>
+<th>flat</th>
+<th>starttien määrä</th>
+<th>Huomio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>676.78</td>
+<td>2</td>
+<td>2/15</td>
+<td><strong>globaali</strong></td>
+</tr>
+<tr>
+<td>713.64</td>
+<td>4</td>
+<td><strong>8/15</strong></td>
+<td><strong>dominoiva lokaali</strong></td>
+</tr>
+<tr>
+<td>761.12</td>
+<td>8</td>
+<td>3/15</td>
+<td><strong>flat-rikas</strong></td>
+</tr>
+<tr>
+<td>841.17</td>
+<td>4</td>
+<td>1/15</td>
+<td>marginaali</td>
+</tr>
+</tbody>
+</table>
+<p>Huomaa: <strong>4-flat-lokaali (S=713) on kaikkein laajin altaan</strong> — 8/15 starteista päätyy sinne. Globaali minimi on "kapeampi" (vain 2/15). Tämä on tärkeä havainto: 4-flat-minimi saattaa olla <strong>termodynaamisesti dominoiva</strong>, vaikka se ei ole absoluuttinen minimi.</p>
+<h2 id="2-piilotettu-symmetria-z2-permutaatio-2-53-4">2. <strong>Piilotettu symmetria: Z₂ permutaatio (2 5)(3 4)</strong></h2>
+<p>Molemmat minimit kunnioittavat permutaatiota <code>perm = (1, 5, 4, 3, 2)</code>, joka on involution:</p>
+<ul>
+<li><strong>P1 pysyy paikallaan</strong></li>
+<li><strong>P2 ↔ P5</strong> (a_2 ≈ a_5, b_2 ≈ b_5)</li>
+<li><strong>P3 ↔ P4</strong> (a_3 ≈ a_4, b_3 ≈ b_4)</li>
+</ul>
+<p>Tarkistetaan globaalin minimin arvot:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P2</td>
+<td>12.78668</td>
+<td>12.78670</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>12.78678</td>
+<td>12.78681</td>
+</tr>
+<tr>
+<td><strong>ero</strong></td>
+<td><strong>1e-4</strong></td>
+<td><strong>1e-4</strong></td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>a</th>
+<th>b</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P3</td>
+<td>13.98102</td>
+<td>13.98105</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>13.98103</td>
+<td>13.98105</td>
+</tr>
+<tr>
+<td><strong>ero</strong></td>
+<td><strong>1e-5</strong></td>
+<td><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Erot ovat 4-5 suuruusluokkaa pienempiä kuin tyypillinen särmänpituus.</strong> Symmetria on siis käytännössä eksakti.</p>
+<p><strong>Tämä on emergentti symmetria:</strong> lähtökonfiguraatiossa a_j = j³ = (1,8,27,64,125) ei ole symmetrinen (a₂=8 ≠ a₅=125). Optimoija kuitenkin löysi konfiguraation, jossa tämä Z₂-symmetria on palautettu. Tämä kertoo, että <strong>klassinen ratkaisu (stationaaripiste) kunnioittaa kompleksin automaattista symmetriaa</strong>, vaikka lähtökohta ei.</p>
+<h2 id="3-flat-rikas-minimi-on-rakenteellisesti-erityinen">3. Flat-rikas minimi on rakenteellisesti erityinen</h2>
+<p>Flat-rikkaan minimin 8 flat-kolmiota:</p>
+<pre><code>(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)  ← 6/6 AB-kolmiota!
 (O,P1,P3), (O,P1,P4)                                        ← 2 lisää
-```
-
-**Kaikki särmän AB sisältämät kolmiot ovat flat!** Tämä on vahva rakenteellinen ominaisuus: särmän AB &quot;ympäristö&quot; on paikallisesti tasainen. Tämä vastaa AB-Rich -vaihetta, jonka näimme aiemmin 2D-skannauksessa (`φ₁ ≥ 0.5`).
-
-Globaali minimi puolestaan säilyttää vain 2 flat-kolmiota: `(A,B,P2)` ja `(A,B,P5)` — jotka ovat **symmetriset pariensa** (perm vaihtaa P2↔P5)!
-
-## 4. Mitä tämä tarkoittaa
-
-- **Z₂-symmetria on aidosti olemassa** ja se on emergentti klassisella tasolla
-- **Flat-rikas minimi on erityinen** — se säilyttää 6/6 AB-kolmioista flat
-- **S⁴ ei ole Ricci-flat** — kuten teoriakin ennustaa
-- **Eri minimien välillä on selkeä hierarkia**, joka ei ole pelkästään &quot;S pienin = paras&quot;
-
-## Mikä on seuraava askel
-
-Ennen kuin katsomme eteenpäin (esim. 25D edge-length formalism tai Regge-yhtälöt suoraan), tarvitsemme kaksi asiaa:
-
-1. **Hessian-analyysi** — ovatko löydetyt pisteet *aitoja* lokaaleja minimejä (kaikki eigenarvot positiivisia) vai satuloita?
-2. **Täydellinen automaattinen symmetriaryhmä** — onko (2 5)(3 4) ainoa symmetria, vai onko kompleksilla suurempi symmetriaryhmä (jota optimoija ei ole realisoinut)?
-
-Kirjoitetaan koodi näihin.
-
-# Colab-koodi: (H) Hessian-analyysi + täydellinen symmetriaryhmä
-
-```python
-# =============================================================
+</code></pre>
+<p><strong>Kaikki särmän AB sisältämät kolmiot ovat flat!</strong> Tämä on vahva rakenteellinen ominaisuus: särmän AB "ympäristö" on paikallisesti tasainen. Tämä vastaa AB-Rich -vaihetta, jonka näimme aiemmin 2D-skannauksessa (<code>φ₁ ≥ 0.5</code>).</p>
+<p>Globaali minimi puolestaan säilyttää vain 2 flat-kolmiota: <code>(A,B,P2)</code> ja <code>(A,B,P5)</code> — jotka ovat <strong>symmetriset pariensa</strong> (perm vaihtaa P2↔P5)!</p>
+<h2 id="4-mita-tama-tarkoittaa">4. Mitä tämä tarkoittaa</h2>
+<ul>
+<li><strong>Z₂-symmetria on aidosti olemassa</strong> ja se on emergentti klassisella tasolla</li>
+<li><strong>Flat-rikas minimi on erityinen</strong> — se säilyttää 6/6 AB-kolmioista flat</li>
+<li><strong>S⁴ ei ole Ricci-flat</strong> — kuten teoriakin ennustaa</li>
+<li><strong>Eri minimien välillä on selkeä hierarkia</strong>, joka ei ole pelkästään "S pienin = paras"</li>
+</ul>
+<h2 id="mika-on-seuraava-askel">Mikä on seuraava askel</h2>
+<p>Ennen kuin katsomme eteenpäin (esim. 25D edge-length formalism tai Regge-yhtälöt suoraan), tarvitsemme kaksi asiaa:</p>
+<ol>
+<li><strong>Hessian-analyysi</strong> — ovatko löydetyt pisteet <em>aitoja</em> lokaaleja minimejä (kaikki eigenarvot positiivisia) vai satuloita?</li>
+<li><strong>Täydellinen automaattinen symmetriaryhmä</strong> — onko (2 5)(3 4) ainoa symmetria, vai onko kompleksilla suurempi symmetriaryhmä (jota optimoija ei ole realisoinut)?</li>
+</ol>
+<p>Kirjoitetaan koodi näihin.</p>
+<h1 id="colab-koodi-h-hessian-analyysi-taydellinen-symmetriaryhma">Colab-koodi: (H) Hessian-analyysi + täydellinen symmetriaryhmä</h1>
+<pre><code class="language-python"># =============================================================
 # (H) HESSIAN ANALYSIS + FULL AUTOMORPHISM GROUP
 # =============================================================
 import numpy as np
@@ -112,20 +168,20 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -212,30 +268,30 @@ print(&quot;=&quot;*78)
 # [1] Refine known minima from 052
 # =============================================================
 initial_minima = {
-    &#x27;GLOBAL_MIN&#x27;: {
-        &#x27;phi&#x27;: np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
-        &#x27;a&#x27;:   np.array([14.30600, 12.78668, 13.98102, 13.98103, 12.78678]),
-        &#x27;b&#x27;:   np.array([14.30602, 12.78670, 13.98105, 13.98105, 12.78681]),
+    'GLOBAL_MIN': {
+        'phi': np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
+        'a':   np.array([14.30600, 12.78668, 13.98102, 13.98103, 12.78678]),
+        'b':   np.array([14.30602, 12.78670, 13.98105, 13.98105, 12.78681]),
     },
-    &#x27;FLAT_RICH&#x27;: {
-        &#x27;phi&#x27;: np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
-        &#x27;a&#x27;:   np.array([17.98184, 2.28006, 17.32602, 17.32602, 2.28007]),
-        &#x27;b&#x27;:   np.array([17.98180, 2.28005, 17.32598, 17.32598, 2.28006]),
+    'FLAT_RICH': {
+        'phi': np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
+        'a':   np.array([17.98184, 2.28006, 17.32602, 17.32602, 2.28007]),
+        'b':   np.array([17.98180, 2.28005, 17.32598, 17.32598, 2.28006]),
     },
 }
 
 print(&quot;\n[1] Refine known minima&quot;)
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V4_base)}
+cons = {'type': 'eq', 'fun': V_constraint(V4_base)}
 refined = {}
 for name, vals in initial_minima.items():
-    x0 = np.concatenate([vals[&#x27;phi&#x27;], vals[&#x27;a&#x27;], vals[&#x27;b&#x27;]])
-    res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+    x0 = np.concatenate([vals['phi'], vals['a'], vals['b']])
+    res = minimize(S_wrap, x0, method='SLSQP', bounds=bounds,
                    constraints=cons,
-                   options={&#x27;maxiter&#x27;: 400, &#x27;ftol&#x27;: 1e-10})
+                   options={'maxiter': 400, 'ftol': 1e-10})
     phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
     Sr, fc = S_regge_only(phi, a, b)
-    refined[name] = {&#x27;phi&#x27;: phi.copy(), &#x27;a&#x27;: a.copy(), &#x27;b&#x27;: b.copy(),
-                     &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc}
+    refined[name] = {'phi': phi.copy(), 'a': a.copy(), 'b': b.copy(),
+                     'S': Sr, 'flat': fc}
     print(f&quot;  {name}: S={Sr:.6f}, flat={fc}, success={res.success}&quot;)
 
 # =============================================================
@@ -262,17 +318,17 @@ def compute_hessian(p, eps=1e-6):
 
 print(&quot;\n[2] HESSIAN (15x15, unconstrained)&quot;)
 for name, cfg in refined.items():
-    p = np.concatenate([cfg[&#x27;phi&#x27;], cfg[&#x27;a&#x27;], cfg[&#x27;b&#x27;]])
+    p = np.concatenate([cfg['phi'], cfg['a'], cfg['b']])
     H = compute_hessian(p)
     eigs = np.sort(np.linalg.eigvalsh(H))
     n_pos = sum(1 for e in eigs if e &gt; 1e-3)
     n_neg = sum(1 for e in eigs if e &lt; -1e-3)
     n_zero = 15 - n_pos - n_neg
-    print(f&quot;\n  {name}:  S={cfg[&#x27;S&#x27;]:.4f}&quot;)
+    print(f&quot;\n  {name}:  S={cfg['S']:.4f}&quot;)
     print(f&quot;    Positive: {n_pos}   Negative: {n_neg}   Zero/near-zero: {n_zero}&quot;)
     print(f&quot;    Eigenvalues (sorted):&quot;)
     for i, e in enumerate(eigs):
-        tag = &#x27;+&#x27; if e &gt; 1e-3 else (&#x27;-&#x27; if e &lt; -1e-3 else &#x27;~0&#x27;)
+        tag = '+' if e &gt; 1e-3 else ('-' if e &lt; -1e-3 else '~0')
         print(f&quot;      λ{i+1:2d} = {e:+12.4e}  [{tag}]&quot;)
 
 # =============================================================
@@ -280,8 +336,8 @@ for name, cfg in refined.items():
 # =============================================================
 def is_comb_sym(perm):
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in ['O','A','B']: return v
+        return f'P{perm[int(v[1:])-1]}'
     simplex_set = {tuple(sorted(s)) for s in simplices}
     for s in simplices:
         if tuple(sorted(remap(v) for v in s)) not in simplex_set:
@@ -322,8 +378,8 @@ def edge_length_diff(perm, V):
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in ['O','A','B']: return v
+        return f'P{perm[int(v[1:])-1]}'
     max_diff = 0.0
     for e in edge_set:
         ep = tuple(sorted([remap(e[0]), remap(e[1])]))
@@ -336,7 +392,7 @@ print(&quot;\n[4] GEOMETRIC SYMMETRY (edge lengths preserved)&quot;)
 print(&quot;    tolerance: max edge diff &lt; 0.01&quot;)
 
 for name, cfg in refined.items():
-    V = make_vertices(cfg[&#x27;a&#x27;], cfg[&#x27;b&#x27;], cfg[&#x27;phi&#x27;])
+    V = make_vertices(cfg['a'], cfg['b'], cfg['phi'])
     edge_set = set()
     for s in simplices:
         for e in combinations(s, 2):
@@ -361,7 +417,7 @@ for name, cfg in refined.items():
 print(&quot;\n[5] CONSTRAINED HESSIAN  (project onto tangent of ΣV_4 = V_base)&quot;)
 
 for name, cfg in refined.items():
-    p = np.concatenate([cfg[&#x27;phi&#x27;], cfg[&#x27;a&#x27;], cfg[&#x27;b&#x27;]])
+    p = np.concatenate([cfg['phi'], cfg['a'], cfg['b']])
     # ∇V
     eps = 1e-5
     gV = np.zeros(15)
@@ -387,7 +443,7 @@ for name, cfg in refined.items():
     print(f&quot;    Tangent eigenvalues ({len(nz_eigs)}):&quot;)
     print(f&quot;    Positive: {n_pos}, Negative: {n_neg}&quot;)
     for i, e in enumerate(nz_eigs):
-        tag = &#x27;+&#x27; if e &gt; 0 else &#x27;-&#x27;
+        tag = '+' if e &gt; 0 else '-'
         print(f&quot;      μ{i+1:2d} = {e:+12.4e}  [{tag}]&quot;)
 
     if n_neg == 0:
@@ -402,29 +458,17 @@ for name, cfg in refined.items():
 print(&quot;\n&quot; + &quot;=&quot;*78)
 print(&quot;DONE -- copy the full console output for analysis&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä tuloksista katsoa
-
-**Hessian [2]:** Unconstrained 15×15 -eigenarvot. Odotettavissa:
+</code></pre>
+<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
+<p><strong>Hessian [2]:</strong> Unconstrained 15×15 -eigenarvot. Odotettavissa:
 - Useita negatiivisia (koska piste ei ole stationaarinen vapaassa avaruudessa — vain rajoitetussa)
 - Muutama nolla (constraint-suunta ∇V)
-- Positiivisia (aidot min-suunnat)
-
-**Combinatorial symmetries [3]:** Koko kompleksin symmetriaryhmä. Tähän mennessä olemme nähneet vain yhden: (2 5)(3 4) P1:n kiinnittävän involution. Jos löytyy useampia, kompleksilla on suurempi symmetriaryhmä kuin luulimme.
-
-**Geometric symmetry [4]:** Realisoituvatko löydetyt symmetriat kussakin minimissä? (2 5)(3 4) pitäisi näkyä molemmissa. Muut symmetriat saattavat realisoitua tai olla realisoitumatta.
-
-**Constrained Hessian [5]:** Tämä on **ratkaiseva testi**. Jos kaikki 14 tangentin eigenarvoa ovat positiivisia → kyseessä on **aito lokaali minimi** rajoitetussa ongelmassa. Jos jokin on negatiivinen → kyseessä on **satula** ja minimi on muualla.
-
-Erityisesti: jos flat-rikas (S=761) osoittautuu satulaksi, se ei ole &quot;aito&quot; faasi — vain välivaihe globaaliin minimiin. Jos se on aito minimi, se on itsenäinen faasi, jolla on oma termodynaaminen merkitys.
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalism, tai Hessian-pohjainen hajoaminen).
-
----
-
-Deepseek-ajattelu:
-</div></main>
+- Positiivisia (aidot min-suunnat)</p>
+<p><strong>Combinatorial symmetries [3]:</strong> Koko kompleksin symmetriaryhmä. Tähän mennessä olemme nähneet vain yhden: (2 5)(3 4) P1:n kiinnittävän involution. Jos löytyy useampia, kompleksilla on suurempi symmetriaryhmä kuin luulimme.</p>
+<p><strong>Geometric symmetry [4]:</strong> Realisoituvatko löydetyt symmetriat kussakin minimissä? (2 5)(3 4) pitäisi näkyä molemmissa. Muut symmetriat saattavat realisoitua tai olla realisoitumatta.</p>
+<p><strong>Constrained Hessian [5]:</strong> Tämä on <strong>ratkaiseva testi</strong>. Jos kaikki 14 tangentin eigenarvoa ovat positiivisia → kyseessä on <strong>aito lokaali minimi</strong> rajoitetussa ongelmassa. Jos jokin on negatiivinen → kyseessä on <strong>satula</strong> ja minimi on muualla.</p>
+<p>Erityisesti: jos flat-rikas (S=761) osoittautuu satulaksi, se ei ole "aito" faasi — vain välivaihe globaaliin minimiin. Jos se on aito minimi, se on itsenäinen faasi, jolla on oma termodynaaminen merkitys.</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalism, tai Hessian-pohjainen hajoaminen).</p></div></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

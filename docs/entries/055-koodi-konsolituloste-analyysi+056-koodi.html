@@ -15,93 +15,145 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="054-koodi-konsolituloste.html">&larr; Edellinen</a> &middot; <a href="055-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">055-koodi-konsolituloste-analyysi+056-koodi</span> Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">055-koodi-konsolituloste-analyysi+056-koodi</span> Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_013_(J)_20D_minimum_verification_+_characterization.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_014_(K)_V_4-scaling_test.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_014_(K)_V_4-scaling_test.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_014_(K)_V_4-scaling_test.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[055-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — 20D-minimi on aito, symmetria paljastui täydelliseksi
-
-Tämä on tutkimusohjelman kannalta ratkaiseva tulos. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
-
-## 1. 20D-minimi on aito kriittinen piste
-
-| Mittari | Arvo | Tulkinta |
-|---|---|---|
-| KKT `‖∇S − λ∇V‖` | **9.5e-6** | Erittäin pieni → aito kriittinen piste |
-| Tangentti-Hessian | 19 pos / 0 neg | Positiivisesti definiitti |
-| Pienin eigenarvo | **5.34e-15** | Numeerisesti nolla = SO(2)-gauge-moodi |
-| `λ = 2Λ_eff` | 12.3748 | → **Λ_eff = 6.19** |
-
-Viimeinen eigenarvo on SO(2)-gauge (kierto (x₃,x₄)-tasossa, joka kiinnittää O, A, B:n), joten 18 fyysistä suuntaa ovat kaikki positiivisia. **20D-minimi on todellinen lokaaliminimi rajoitetussa ongelmassa.**
-
-## 2. Piilotettu symmetria: Z₂ × Z₂
-
-Kombinatorinen automaattiryhmä on Z₂ (P₂↔P₅, P₃↔P₄), mutta 20D-minimi realisoi **suuremman ryhmän** geometrisesti:
-
-**Havainto 1:** Jokaisella P_j:llä on `x₁ = x₂` tarkalleen:
-
-| | x₁ | x₂ |
-|---|---|---|
-| P₁ | 3.4512 | 3.4512 |
-| P₂ | 1.6331 | 1.6331 |
-| P₃ | 2.7158 | 2.7158 |
-| P₄ | 2.7158 | 2.7158 |
-| P₅ | 1.6331 | 1.6331 |
-
-Tämä tarkoittaa, että **kaikki viisi P_j:tä ovat diagonaalitasolla x₁ = x₂**. Tämä taso on invariantti isometrian `x₁↔x₂` alla, joka puolestaan vaihtaa A↔B (A=(1,0,0,0) → (0,1,0,0)=B). Ja (A↔B) **on** kompleksin kombinatorinen automaatti (tarkistin: jokainen (O,A,P,...) -simplex vastaa (O,B,P,...) -simplexia).
-
-**Seuraus:** 20D-minimi realisoi **koko kombinatorisen automaattiryhmän Z₂ × Z₂** (P₂↔P₅, P₃↔P₄ JA A↔B). Tämä on &quot;maksimaalisesti symmetrinen&quot; konfiguraatio tälle kompleksille.
-
-Huomaa ero 15D:hen: 15D-parametrisaatiossa `P_j = (a_j, b_j, cos φ_j, sin φ_j)` oli a_j ≈ b_j mutta ei tarkalleen (ero ~1e-4). 20D:ssä rajoite poistui, ja `a_j = b_j` tarkentui ~1e-6:een. **A↔B-symmetria on emergentti 20D:ssä.**
-
-## 3. Flat-rakenne on pysyvä ja rakenteellinen
-
-20D-minimin flat-kolmiot:
-
-```
-(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)   ← kaikki 6 AB-kolmiota!
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="055-koodi-konsolituloste.html">📎 055-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-20d-minimi-on-aito-kriittinen-piste">1. 20D-minimi on aito kriittinen piste</a></li>
+<li><a href="#2-piilotettu-symmetria-z2-z2">2. Piilotettu symmetria: Z₂ × Z₂</a></li>
+<li><a href="#3-flat-rakenne-on-pysyva-ja-rakenteellinen">3. Flat-rakenne on pysyvä ja rakenteellinen</a></li>
+<li><a href="#4-_eff-vs-_round">4. Λ_eff vs. Λ_round</a></li>
+<li><a href="#5-mita-tama-tarkoittaa-tutkimusohjelmalle">5. Mitä tämä tarkoittaa tutkimusohjelmalle</a></li>
+<li><a href="#seuraava-askel-k-v4-skaalaustesti">Seuraava askel: (K) V₄-skaalaustesti</a></li>
+<li><a href="#mita-tuloksista-katsoa">Mitä tuloksista katsoa</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-20d-minimi-on-aito-symmetria-paljastui-taydelliseksi">Konsolitulosteen analyysi — 20D-minimi on aito, symmetria paljastui täydelliseksi</h1>
+<p>Tämä on tutkimusohjelman kannalta ratkaiseva tulos. Käyn läpi löydökset ja ehdotan seuraavaa askelta.</p>
+<h2 id="1-20d-minimi-on-aito-kriittinen-piste">1. 20D-minimi on aito kriittinen piste</h2>
+<table>
+<thead>
+<tr>
+<th>Mittari</th>
+<th>Arvo</th>
+<th>Tulkinta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>KKT <code>‖∇S − λ∇V‖</code></td>
+<td><strong>9.5e-6</strong></td>
+<td>Erittäin pieni → aito kriittinen piste</td>
+</tr>
+<tr>
+<td>Tangentti-Hessian</td>
+<td>19 pos / 0 neg</td>
+<td>Positiivisesti definiitti</td>
+</tr>
+<tr>
+<td>Pienin eigenarvo</td>
+<td><strong>5.34e-15</strong></td>
+<td>Numeerisesti nolla = SO(2)-gauge-moodi</td>
+</tr>
+<tr>
+<td><code>λ = 2Λ_eff</code></td>
+<td>12.3748</td>
+<td>→ <strong>Λ_eff = 6.19</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Viimeinen eigenarvo on SO(2)-gauge (kierto (x₃,x₄)-tasossa, joka kiinnittää O, A, B:n), joten 18 fyysistä suuntaa ovat kaikki positiivisia. <strong>20D-minimi on todellinen lokaaliminimi rajoitetussa ongelmassa.</strong></p>
+<h2 id="2-piilotettu-symmetria-z2-z2">2. Piilotettu symmetria: Z₂ × Z₂</h2>
+<p>Kombinatorinen automaattiryhmä on Z₂ (P₂↔P₅, P₃↔P₄), mutta 20D-minimi realisoi <strong>suuremman ryhmän</strong> geometrisesti:</p>
+<p><strong>Havainto 1:</strong> Jokaisella P_j:llä on <code>x₁ = x₂</code> tarkalleen:</p>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>x₁</th>
+<th>x₂</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P₁</td>
+<td>3.4512</td>
+<td>3.4512</td>
+</tr>
+<tr>
+<td>P₂</td>
+<td>1.6331</td>
+<td>1.6331</td>
+</tr>
+<tr>
+<td>P₃</td>
+<td>2.7158</td>
+<td>2.7158</td>
+</tr>
+<tr>
+<td>P₄</td>
+<td>2.7158</td>
+<td>2.7158</td>
+</tr>
+<tr>
+<td>P₅</td>
+<td>1.6331</td>
+<td>1.6331</td>
+</tr>
+</tbody>
+</table>
+<p>Tämä tarkoittaa, että <strong>kaikki viisi P_j:tä ovat diagonaalitasolla x₁ = x₂</strong>. Tämä taso on invariantti isometrian <code>x₁↔x₂</code> alla, joka puolestaan vaihtaa A↔B (A=(1,0,0,0) → (0,1,0,0)=B). Ja (A↔B) <strong>on</strong> kompleksin kombinatorinen automaatti (tarkistin: jokainen (O,A,P,...) -simplex vastaa (O,B,P,...) -simplexia).</p>
+<p><strong>Seuraus:</strong> 20D-minimi realisoi <strong>koko kombinatorisen automaattiryhmän Z₂ × Z₂</strong> (P₂↔P₅, P₃↔P₄ JA A↔B). Tämä on "maksimaalisesti symmetrinen" konfiguraatio tälle kompleksille.</p>
+<p>Huomaa ero 15D:hen: 15D-parametrisaatiossa <code>P_j = (a_j, b_j, cos φ_j, sin φ_j)</code> oli a_j ≈ b_j mutta ei tarkalleen (ero ~1e-4). 20D:ssä rajoite poistui, ja <code>a_j = b_j</code> tarkentui ~1e-6:een. <strong>A↔B-symmetria on emergentti 20D:ssä.</strong></p>
+<h2 id="3-flat-rakenne-on-pysyva-ja-rakenteellinen">3. Flat-rakenne on pysyvä ja rakenteellinen</h2>
+<p>20D-minimin flat-kolmiot:</p>
+<pre><code>(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)   ← kaikki 6 AB-kolmiota!
 (O,P1,P3), (O,P1,P4)                                         ← 2 lisää
-```
-
-**Sama 8:n joukko kuin 15D flat-rich -ratkaisussa (052/053).** Tämä on vahva todiste siitä, että flatness on geometrinen rakenne eikä sattuma — se säilyi 51 %:n pudotuksessa S:ssä ja parametrisaation vaihdoksessa.
-
-Erityisen kiinnostavaa: **kaikki kuusi AB-särmän kolmiota ovat flat.** Tämä tarkoittaa, että AB-särmän &quot;kupu&quot; on paikallisesti tasainen — jokaisessa (A,B,P_j)-kolmiossa dihedral-kulmien summa on täsmälleen 2π.
-
-## 4. Λ_eff vs. Λ_round
-
-| | Λ |
-|---|---|
-| 20D-minimi | **6.19** |
-| Pyöreä S⁴ samalla V₄:llä | **3.69** |
-| Suhde | **1.68×** |
-
-14-simplikaation kompleksi on **olennaisesti &quot;piikikkäämpi&quot;** kuin pyöreä S⁴ — sen efektiivinen kosmologinen vakio on 68 % korkeampi. Tämä on linjassa sen kanssa, että flat-rakenteen &quot;kupolit&quot; keräävät kaarevuutta reunoille.
-
-## 5. Mitä tämä tarkoittaa tutkimusohjelmalle
-
-Olemme nyt vahvistaneet, että:
-
-1. **14-simplikaation kompleksilla on aito 20D-lokaaliminimi** S⁴-topologialla, kiinteällä V₄:llä, Lagrangen kertoimella Λ_eff = 6.19
-2. **Ratkaisu kunnioittaa koko Z₂ × Z₂-symmetriaryhmää** — se on symmetrisin mahdollinen konfiguraatio
-3. **Flat=8 on rakenteellinen ominaisuus**, ei artefakti
-4. **Ratkaisu ei ole lähellä pyöreää S⁴:tä** — Λ_eff/Λ_round = 1.68
-
-## Seuraava askel: (K) V₄-skaalaustesti
-
-Ennen kuin siirrymme eteenpäin (esim. Regge-yhtälöt suoraan tai 25D formalismi), tarvitsemme vastauksen yhteen kysymykseen: **onko flat=8-minimi universaali rakenne, joka skaalautuu V₄:n mukana, vai faasi, joka valitaan tietyllä V₄:llä?**
-
-Testi: optimoi uudelleen V₄ = {0.25, 0.5, 1, 2, 4} × V_base ja tarkista:
+</code></pre>
+<p><strong>Sama 8:n joukko kuin 15D flat-rich -ratkaisussa (052/053).</strong> Tämä on vahva todiste siitä, että flatness on geometrinen rakenne eikä sattuma — se säilyi 51 %:n pudotuksessa S:ssä ja parametrisaation vaihdoksessa.</p>
+<p>Erityisen kiinnostavaa: <strong>kaikki kuusi AB-särmän kolmiota ovat flat.</strong> Tämä tarkoittaa, että AB-särmän "kupu" on paikallisesti tasainen — jokaisessa (A,B,P_j)-kolmiossa dihedral-kulmien summa on täsmälleen 2π.</p>
+<h2 id="4-_eff-vs-_round">4. Λ_eff vs. Λ_round</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Λ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>20D-minimi</td>
+<td><strong>6.19</strong></td>
+</tr>
+<tr>
+<td>Pyöreä S⁴ samalla V₄:llä</td>
+<td><strong>3.69</strong></td>
+</tr>
+<tr>
+<td>Suhde</td>
+<td><strong>1.68×</strong></td>
+</tr>
+</tbody>
+</table>
+<p>14-simplikaation kompleksi on <strong>olennaisesti "piikikkäämpi"</strong> kuin pyöreä S⁴ — sen efektiivinen kosmologinen vakio on 68 % korkeampi. Tämä on linjassa sen kanssa, että flat-rakenteen "kupolit" keräävät kaarevuutta reunoille.</p>
+<h2 id="5-mita-tama-tarkoittaa-tutkimusohjelmalle">5. Mitä tämä tarkoittaa tutkimusohjelmalle</h2>
+<p>Olemme nyt vahvistaneet, että:</p>
+<ol>
+<li><strong>14-simplikaation kompleksilla on aito 20D-lokaaliminimi</strong> S⁴-topologialla, kiinteällä V₄:llä, Lagrangen kertoimella Λ_eff = 6.19</li>
+<li><strong>Ratkaisu kunnioittaa koko Z₂ × Z₂-symmetriaryhmää</strong> — se on symmetrisin mahdollinen konfiguraatio</li>
+<li><strong>Flat=8 on rakenteellinen ominaisuus</strong>, ei artefakti</li>
+<li><strong>Ratkaisu ei ole lähellä pyöreää S⁴:tä</strong> — Λ_eff/Λ_round = 1.68</li>
+</ol>
+<h2 id="seuraava-askel-k-v4-skaalaustesti">Seuraava askel: (K) V₄-skaalaustesti</h2>
+<p>Ennen kuin siirrymme eteenpäin (esim. Regge-yhtälöt suoraan tai 25D formalismi), tarvitsemme vastauksen yhteen kysymykseen: <strong>onko flat=8-minimi universaali rakenne, joka skaalautuu V₄:n mukana, vai faasi, joka valitaan tietyllä V₄:llä?</strong></p>
+<p>Testi: optimoi uudelleen V₄ = {0.25, 0.5, 1, 2, 4} × V_base ja tarkista:
 - Säilyykö flat=8-rakenne?
 - Skaalautuuko S ∝ V₄^α? Dimensionaalisesti odotetaan α = 1/2
-- Onko Λ_eff × √V₄ vakio (kuten teoriassa pitäisi)?
-
-```python
-# =============================================================
+- Onko Λ_eff × √V₄ vakio (kuten teoriassa pitäisi)?</p>
+<pre><code class="language-python"># =============================================================
 # (K) V_4 SCALING TEST
 # =============================================================
 import numpy as np
@@ -113,12 +165,12 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
@@ -167,10 +219,10 @@ def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
 def vertices_20d(p):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
+        V[f'P{i+1}'] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
     return V
 
 def S_20d(p):
@@ -227,19 +279,19 @@ print(f&quot;Start: S={Sr_check:.4f}, flat={fc_check}&quot;)
 factors = [0.25, 0.5, 1.0, 2.0, 4.0]
 results = []
 
-print(f&quot;\n{&#x27;factor&#x27;:&gt;8s} {&#x27;V_4&#x27;:&gt;12s} {&#x27;S_min&#x27;:&gt;12s} {&#x27;flat&#x27;:&gt;5s} &quot;
-      f&quot;{&#x27;min4V&#x27;:&gt;11s} {&#x27;Λ_eff&#x27;:&gt;10s} {&#x27;Z2 rel&#x27;:&gt;10s} {&#x27;S/V^0.5&#x27;:&gt;10s}&quot;)
+print(f&quot;\n{'factor':&gt;8s} {'V_4':&gt;12s} {'S_min':&gt;12s} {'flat':&gt;5s} &quot;
+      f&quot;{'min4V':&gt;11s} {'Λ_eff':&gt;10s} {'Z2 rel':&gt;10s} {'S/V^0.5':&gt;10s}&quot;)
 print(&quot;-&quot;*90)
 
 for factor in factors:
     V_target = factor * V_base
     # Scale start to preserve shape
     x0 = x_flat8 * (factor ** 0.25)
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda x, Vt=V_target: V_20d(x) - Vt}
+    cons = {'type': 'eq', 'fun': lambda x, Vt=V_target: V_20d(x) - Vt}
     try:
-        res = minimize(S_20d, x0, method=&#x27;trust-constr&#x27;, bounds=bounds_20d,
+        res = minimize(S_20d, x0, method='trust-constr', bounds=bounds_20d,
                        constraints=cons,
-                       options={&#x27;maxiter&#x27;: 3000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10})
+                       options={'maxiter': 3000, 'gtol': 1e-10, 'xtol': 1e-10})
         Sr, fc, flats = S_and_flat_20d(res.x)
         V4s = simplex_4volumes(vertices_20d(res.x))
         V_ach = V4s.sum()
@@ -258,8 +310,8 @@ for factor in factors:
                 edge_set.add(tuple(sorted(e)))
         perm = {1:1, 2:5, 3:4, 4:3, 5:2}
         def remap(v):
-            if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-            return f&#x27;P{perm[int(v[1:])]}&#x27;
+            if v in ['O','A','B']: return v
+            return f'P{perm[int(v[1:])]}'
         max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
                            np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
                        for e in edge_set)
@@ -272,9 +324,9 @@ for factor in factors:
               f&quot;{V4s.min():11.3e} {Lam_eff:10.4f} {z2_rel:10.3e} {ratio:10.4f}&quot;)
 
         results.append({
-            &#x27;factor&#x27;: factor, &#x27;V_4&#x27;: V_ach, &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc,
-            &#x27;min4V&#x27;: V4s.min(), &#x27;Lam_eff&#x27;: Lam_eff, &#x27;z2_rel&#x27;: z2_rel,
-            &#x27;flats&#x27;: set(flats), &#x27;success&#x27;: res.success
+            'factor': factor, 'V_4': V_ach, 'S': Sr, 'flat': fc,
+            'min4V': V4s.min(), 'Lam_eff': Lam_eff, 'z2_rel': z2_rel,
+            'flats': set(flats), 'success': res.success
         })
     except Exception as e:
         print(f&quot;{factor:8.2f}  FAILED: {type(e).__name__}: {str(e)[:50]}&quot;)
@@ -285,9 +337,9 @@ print(&quot;SCALING ANALYSIS&quot;)
 print(&quot;=&quot;*78)
 
 if len(results) &gt;= 3:
-    V_arr = np.array([r[&#x27;V_4&#x27;] for r in results])
-    S_arr = np.array([r[&#x27;S&#x27;] for r in results])
-    Lam_arr = np.array([r[&#x27;Lam_eff&#x27;] for r in results])
+    V_arr = np.array([r['V_4'] for r in results])
+    S_arr = np.array([r['S'] for r in results])
+    Lam_arr = np.array([r['Lam_eff'] for r in results])
 
     # Log-log fit S ~ V^α
     log_V = np.log(V_arr)
@@ -306,7 +358,7 @@ if len(results) &gt;= 3:
     product = Lam_arr * np.sqrt(V_arr)
     print(f&quot;\n  Λ_eff × √V_4:&quot;)
     for r, p in zip(results, product):
-        print(f&quot;    factor={r[&#x27;factor&#x27;]:.2f}: Λ_eff×√V = {p:.4f}&quot;)
+        print(f&quot;    factor={r['factor']:.2f}: Λ_eff×√V = {p:.4f}&quot;)
     if np.std(product) / np.mean(product) &lt; 0.05:
         print(f&quot;    → CONSTANT (std/mean = {np.std(product)/np.mean(product):.3f})&quot;)
         print(f&quot;    → Consistent with scale-invariant solution&quot;)
@@ -318,17 +370,17 @@ if len(results) &gt;= 3:
 print(&quot;\n  Flat structure across V_4:&quot;)
 ref_flats = None
 for r in results:
-    if r[&#x27;factor&#x27;] == 1.0:
-        ref_flats = r[&#x27;flats&#x27;]; break
+    if r['factor'] == 1.0:
+        ref_flats = r['flats']; break
 
 if ref_flats is not None:
     for r in results:
-        if r[&#x27;flats&#x27;] == ref_flats:
-            print(f&quot;    factor={r[&#x27;factor&#x27;]:.2f}: SAME 8 flats ✓&quot;)
+        if r['flats'] == ref_flats:
+            print(f&quot;    factor={r['factor']:.2f}: SAME 8 flats ✓&quot;)
         else:
-            added = r[&#x27;flats&#x27;] - ref_flats
-            removed = ref_flats - r[&#x27;flats&#x27;]
-            print(f&quot;    factor={r[&#x27;factor&#x27;]:.2f}: DIFFERENT &quot;
+            added = r['flats'] - ref_flats
+            removed = ref_flats - r['flats']
+            print(f&quot;    factor={r['factor']:.2f}: DIFFERENT &quot;
                   f&quot;(+{len(added)} / -{len(removed)})&quot;)
             for f in sorted(added)[:3]:
                 print(f&quot;      + {f}&quot;)
@@ -340,24 +392,14 @@ else:
 print(&quot;\n&quot; + &quot;=&quot;*78)
 print(&quot;DONE -- copy the console output for analysis&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä tuloksista katsoa
-
-**Taulukon `S/V^0.5`-sarake**: jos pysyy vakiona (~79.7 kaikilla V₄-arvoilla), se on vahva todiste **itsesimilaarista** ratkaisusta (S⁴:n skaalainvarianssi 4D:ssä).
-
-**`Λ_eff`-sarake**: jos `Λ_eff × √V₄` on vakio, ratkaisu on aidosti itsesimilaari. Jos se vaihtelee, geometria muuttuu V₄:n mukana.
-
-**`flat`-sarake**: jos pysyy 8:ssa kaikilla V₄-arvoilla, flat=8-rakenne on universaali. Jos jokin V₄ antaa eri määrän, löysimme **vaihesiirtymän**.
-
-**`Z2 rel`-sarake**: jos pysyy ~1e-7, symmetria on eksakti kaikilla V₄-arvoilla. Jos kasvaa, symmetria rikkoutuu jossakin pisteessä.
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalismi tai vertailu tunnettuihin S⁴-triangulaatioihin).
-
----
-
-Deepseek-ajattelu:
-The user wants me to analyze the console output from 055 and continue the research program. Let me look carefully at what&#x27;s happening.
+</code></pre>
+<h2 id="mita-tuloksista-katsoa">Mitä tuloksista katsoa</h2>
+<p><strong>Taulukon <code>S/V^0.5</code>-sarake</strong>: jos pysyy vakiona (~79.7 kaikilla V₄-arvoilla), se on vahva todiste <strong>itsesimilaarista</strong> ratkaisusta (S⁴:n skaalainvarianssi 4D:ssä).</p>
+<p><strong><code>Λ_eff</code>-sarake</strong>: jos <code>Λ_eff × √V₄</code> on vakio, ratkaisu on aidosti itsesimilaari. Jos se vaihtelee, geometria muuttuu V₄:n mukana.</p>
+<p><strong><code>flat</code>-sarake</strong>: jos pysyy 8:ssa kaikilla V₄-arvoilla, flat=8-rakenne on universaali. Jos jokin V₄ antaa eri määrän, löysimme <strong>vaihesiirtymän</strong>.</p>
+<p><strong><code>Z2 rel</code>-sarake</strong>: jos pysyy ~1e-7, symmetria on eksakti kaikilla V₄-arvoilla. Jos kasvaa, symmetria rikkoutuu jossakin pisteessä.</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalismi tai vertailu tunnettuihin S⁴-triangulaatioihin).</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (92.6 kt)</summary><div class="thinking-body">The user wants me to analyze the console output from 055 and continue the research program. Let me look carefully at what&#x27;s happening.
 
 Key findings from 055:
 
@@ -507,8 +549,7 @@ Let me look at the flat=8 structure. The flat triangles are:
 
 So this is very similar to the &quot;flat-rich&quot; 15D result which had the same structure. All AB-based triangles + 2 OP1P-related.
 
-Actually comparing to 052 FLAT_RICH (15D), the flat set was:
-(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
+Actually comparing to 052 FLAT_RICH (15D), the flat set was: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
 
 Same 8 flats! So the 20D optimization preserved the SAME flat triangle structure as the 15D flat-rich solution, but with much lower S (332 vs 761). Interesting!
 
@@ -585,10 +626,7 @@ Only 2 additional flats
 
 The &quot;diagonal&quot; structure x1=x2 for all vertices is very striking. Let me think about what this means geometrically.
 
-Actually, the vertices are:
-O = (0,0,0,0)
-A = (1,0,0,0)
-B = (0,1,0,0)
+Actually, the vertices are: O = (0,0,0,0) A = (1,0,0,0) B = (0,1,0,0)
 P_j = (a_j, a_j, x3_j, x4_j)
 
 So all P_j lie in the plane x1 = x2. That&#x27;s a 3D hyperplane in 4D. This plane contains O and the midpoint of AB.
@@ -922,8 +960,7 @@ Let me trace which simplices contain (A,B,P_j):
 
 (A,B,P5): simplices (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) and (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → 2
 
-So each AB-based triangle is in 2 simplices. The dihedral angle sum:
-δ = 2π - θ₁ - θ₂ = 0 means θ₁ + θ₂ = 2π.
+So each AB-based triangle is in 2 simplices. The dihedral angle sum: δ = 2π - θ₁ - θ₂ = 0 means θ₁ + θ₂ = 2π.
 
 For flat, the sum of the two dihedral angles from the two simplices must equal 2π. This is a strong constraint.
 
@@ -1574,7 +1611,7 @@ Let me write the code:
 python
 # Verify Regge equations at 20D minimum
 # 1. Compute edge length gradients ∂S/∂ℓ_e
-# 2. Compute ∂V/∂ℓ_e  
+# 2. Compute ∂V/∂ℓ_e
 # 3. Check ∂S/∂ℓ_e = λ ∂V/∂ℓ_e
 # 4. Scaling test: V_4 × {0.5, 2, 4, 8} - does flat=8 persist?
 Actually, I realize there&#x27;s a subtlety with edge-length formulation. In our 20D parametrization, we have 20 vertex coords p. Edge lengths are functions ℓ_e(p). If p is at a critical point (∇_p S = λ∇_p V), does that imply ∂S/∂ℓ_e = λ ∂V/∂ℓ_e?
@@ -1607,9 +1644,7 @@ The proper Regge equations are ∂S/∂ℓ_e = 0 WITHOUT any constraint on ℓ_e
 
 Hmm, this is a known subtlety. In practice, for a complex with 8 vertices in 4D, 25 edge lengths have 5 constraints (25 - 20 = 5). These constraints are global - not all edge-length configurations are realizable in R⁴.
 
-For the actual physics, we should either:
-(a) Treat edge lengths as independent (25D), find ∂S/∂ℓ_e = 0, check if realized by valid vertex positions
-(b) Treat vertex coords as independent (20D), find ∂S/∂p = λ∂V/∂p
+For the actual physics, we should either: (a) Treat edge lengths as independent (25D), find ∂S/∂ℓ_e = 0, check if realized by valid vertex positions (b) Treat vertex coords as independent (20D), find ∂S/∂p = λ∂V/∂p
 
 Option (a) is the &quot;canonical&quot; Regge. Option (b) is more restrictive (20D subspace of 25D).
 
@@ -2112,12 +2147,11 @@ x_flat8 = np.array([
     1.6331, 1.6331, 2.0632, -0.3963,
 ])
 
-V_base = V_20d(x_flat8)  # should be 17.44
+V_base = V_20d(x_flat8) # should be 17.44
 print(f&quot;  Start flat=8: S={S_20d(x_flat8):.4f}, V={V_base:.4f}&quot;)
 
 # Try different V_4 targets
-V_scale_factors = [0.25, 0.5, 1.0, 2.0, 4.0]
-scaling_results = []
+V_scale_factors = [0.25, 0.5, 1.0, 2.0, 4.0] scaling_results = []
 
 for factor in V_scale_factors:
     V_target = factor * V_base
@@ -2135,12 +2169,12 @@ for factor in V_scale_factors:
     gS = num_grad(S_20d, res.x); gV = num_grad(V_20d, res.x)
     lam = np.dot(gS, gV) / np.dot(gV, gV) if np.dot(gV,gV) &gt; 0 else np.nan
     Lam_eff = lam / 2 if np.isfinite(lam) else np.nan
-    
+
     print(f&quot;\n  V_4 = {factor:.2f} × V_base = {V_target:.4f}&quot;)
     print(f&quot;    S_min = {Sr:.4f}, flat = {fc}&quot;)
     print(f&quot;    min4V = {V4s.min():.3e}, Λ_eff = {Lam_eff:.4f}&quot;)
     print(f&quot;    success = {res.success}&quot;)
-    
+
     # Z2 symmetry check
     V = vertices_20d(res.x)
     edge_set = set()
@@ -2156,7 +2190,7 @@ for factor in V_scale_factors:
                    for e in edge_set)
     mean_len = np.mean([np.linalg.norm(V[e[0]]-V[e[1]]) for e in edge_set])
     print(f&quot;    Z2 diff/mean = {max_diff/mean_len:.4e}&quot;)
-    
+
     # Check flat structure match
     base_flats = set(flats)  # current
     if factor == 1.0:
@@ -2189,7 +2223,7 @@ if all(s &gt; 0 for s in S_vals):
 
 # [3] Check flat structure at each V_4
 print(&quot;\n[3] Does flat=8 structure persist across V_4?&quot;)
-ref_flats = scaling_results[2][&#x27;flats&#x27;]  # factor=1.0
+ref_flats = scaling_results[2][&#x27;flats&#x27;] # factor=1.0
 for r in scaling_results:
     if r[&#x27;flats&#x27;] == ref_flats:
         print(f&quot;  V_4 × {r[&#x27;factor&#x27;]:.2f}: SAME 8 flats ✓&quot;)
@@ -2526,7 +2560,7 @@ Next step: V_4 scaling test + flat=10/12 convergence
 
 Code
 
-Length: aim for concise but complete.</div></main>
+Length: aim for concise but complete.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

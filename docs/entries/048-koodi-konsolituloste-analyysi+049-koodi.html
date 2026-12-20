@@ -15,27 +15,26 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="047-koodi.html">&larr; Edellinen</a> &middot; <a href="048-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">048-koodi-konsolituloste-analyysi+049-koodi</span> Analyysi (C): Kompleksi verifioitu S⁴:ksi + Koodi (D): Regge-stationaarisuus <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">048-koodi-konsolituloste-analyysi+049-koodi</span> Analyysi (C): Kompleksi verifioitu S⁴:ksi + Koodi (D): Regge-stationaarisuus <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_006_(C)_topology_verification.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_006_(C)_topology_verification.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_006_(C)_topology_verification.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[048-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Colab-koodi: (D) Regge-yhtälöt / stationaarisuus
-
-Alla oleva koodi on **yksi solu**. Se suorittaa viisi osiota:
-
-1. **Perustaso** — S_Regge ja top-10 kontribuutiot (vahvistaa aiemman ~3214.83)
-2. **Numeerinen gradientti** — ∂S/∂p kaikille 15 parametrille (φ₁..φ₅, a₁..a₅, b₁..b₅)
-3. **5D φ-optimointi** — etsii minimin φ-avaruudessa (a, b kiinnitetty)
-4. **15D optimointi** — etsii minimin kaikkien parametrien suhteen
-5. **Yhteenveto** — onko perustaso stationaarinen, paljonko S pienenee, muuttuuko flat-kolmioiden määrä
-
-```python
-# =============================================================
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="048-koodi-konsolituloste.html">📎 048-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#fysikaalinen-huomautus">Fysikaalinen huomautus</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="colab-koodi-d-regge-yhtalot-stationaarisuus">Colab-koodi: (D) Regge-yhtälöt / stationaarisuus</h1>
+<p>Alla oleva koodi on <strong>yksi solu</strong>. Se suorittaa viisi osiota:</p>
+<ol>
+<li><strong>Perustaso</strong> — S_Regge ja top-10 kontribuutiot (vahvistaa aiemman ~3214.83)</li>
+<li><strong>Numeerinen gradientti</strong> — ∂S/∂p kaikille 15 parametrille (φ₁..φ₅, a₁..a₅, b₁..b₅)</li>
+<li><strong>5D φ-optimointi</strong> — etsii minimin φ-avaruudessa (a, b kiinnitetty)</li>
+<li><strong>15D optimointi</strong> — etsii minimin kaikkien parametrien suhteen</li>
+<li><strong>Yhteenveto</strong> — onko perustaso stationaarinen, paljonko S pienenee, muuttuuko flat-kolmioiden määrä</li>
+</ol>
+<pre><code class="language-python"># =============================================================
 # (D) REGGE EQUATIONS / STATIONARITY
 # 14-simplex 4-complex, verified S^4  (048)
 # =============================================================
@@ -49,20 +48,20 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -137,7 +136,7 @@ print(f&quot;    flat triangles: {fc0}/40&quot;)
 
 bd_sorted = sorted(bd0, key=lambda x: -abs(x[3]))
 print(f&quot;\n    Top 10 contributions:&quot;)
-print(f&quot;    {&#x27;triangle&#x27;:26s} {&#x27;delta&#x27;:&gt;12s} {&#x27;area&#x27;:&gt;12s} {&#x27;contrib&#x27;:&gt;14s}&quot;)
+print(f&quot;    {'triangle':26s} {'delta':&gt;12s} {'area':&gt;12s} {'contrib':&gt;14s}&quot;)
 for tri, delta, area, contrib in bd_sorted[:10]:
     print(f&quot;    {str(tri):26s} {delta:+12.4f} {area:12.4f} {contrib:+14.4f}&quot;)
 
@@ -153,8 +152,8 @@ for i in range(15):
     p_minus = p0.copy(); p_minus[i] -= eps
     grad[i] = (S_wrap(p_plus) - S_wrap(p_minus)) / (2*eps)
 
-names = [f&#x27;phi{i+1}&#x27; for i in range(5)] + [f&#x27;a{i+1}&#x27; for i in range(5)] + [f&#x27;b{i+1}&#x27; for i in range(5)]
-print(f&quot;\n    {&#x27;param&#x27;:&gt;8s} {&#x27;dS/dp&#x27;:&gt;15s}&quot;)
+names = [f'phi{i+1}' for i in range(5)] + [f'a{i+1}' for i in range(5)] + [f'b{i+1}' for i in range(5)]
+print(f&quot;\n    {'param':&gt;8s} {'dS/dp':&gt;15s}&quot;)
 for name, g in zip(names, grad):
     print(f&quot;    {name:&gt;8s} {g:+15.4f}&quot;)
 
@@ -176,8 +175,8 @@ def S_phi_only(phi):
     except:
         return 1e10
 
-result_phi = minimize(S_phi_only, phi_base, method=&#x27;Powell&#x27;,
-                       options={&#x27;xtol&#x27;: 1e-8, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 5000})
+result_phi = minimize(S_phi_only, phi_base, method='Powell',
+                       options={'xtol': 1e-8, 'ftol': 1e-8, 'maxiter': 5000})
 S_opt_phi, bd_opt_phi, fc_opt_phi = S_regge_full(a_base, b_base, result_phi.x)
 
 print(f&quot;    S_initial = {S0:.6f}&quot;)
@@ -192,8 +191,8 @@ print(f&quot;    ||phi_opt - phi_base|| = {np.linalg.norm(result_phi.x - phi_bas
 # ---------- PART 4: 15D optimization ----------
 print(&quot;\n[4] 15D full optimization  (phi, a, b all free)&quot;)
 
-result_full = minimize(S_wrap, p0, method=&#x27;Powell&#x27;,
-                        options={&#x27;xtol&#x27;: 1e-8, &#x27;ftol&#x27;: 1e-8, &#x27;maxiter&#x27;: 10000})
+result_full = minimize(S_wrap, p0, method='Powell',
+                        options={'xtol': 1e-8, 'ftol': 1e-8, 'maxiter': 10000})
 S_opt_full, bd_opt_full, fc_opt_full = S_regge_full(
     result_full.x[5:10], result_full.x[10:15], result_full.x[:5])
 
@@ -226,28 +225,20 @@ print(f&quot;  S_min (15D full-opt)  = {result_full.fun:.6f}   (flat={fc_opt_ful
 print(f&quot;  ||grad_phi S||        = {gnorm_phi:.4f}&quot;)
 print(f&quot;  ||grad_(a,b) S||      = {gnorm_ab:.4f}&quot;)
 print(f&quot;  baseline stationary?  &quot;
-      f&quot;{&#x27;YES (grad ~ 0)&#x27; if gnorm_all &lt; 0.01 else &#x27;NO (|grad| = &#x27; + f&#x27;{gnorm_all:.3f})&#x27;}&quot;)
+      f&quot;{'YES (grad ~ 0)' if gnorm_all &lt; 0.01 else 'NO (|grad| = ' + f'{gnorm_all:.3f})'}&quot;)
 print(&quot;=&quot; * 78)
-```
-
-## Fysikaalinen huomautus
-
-Tässä on yksi tärkeä teoreettinen seikka, joka kannattaa pitää mielessä tuloksia tulkitessa:
-
-**Regge-yhtälöt ilman kosmologista vakiota (Λ = 0)** ovat muotoa ∂S/∂ℓ_e = 0, ja ne vastaavat Einsteinin yhtälöitä tyhjiössä (R_μν = 0). Tunnetusti **S⁴:llä ei ole Ricci-flat-metriikkaa** (ainoa täysin Ricci-flat, yksinkertaisesti yhtenäinen 4-monisto on R⁴). Siksi:
-
-- Jos optimointi löytää **S_min = 0** → se olisi &quot;flat-ratkaisu&quot;, mutta se ei ole mahdollista S⁴-topologialla → todennäköisesti (a, b) on romahtanut degeneraattiin
-- Jos optimointi löytää **S_min &gt; 0 mutta &lt;&lt; S_baseline** → löysimme ei-Einsteinin stationaaripisteen, mikä on edelleen kiinnostava rakennetulos
-- Jos optimointi **ei pienennä S:ää merkittävästi** → perustasomme on lähellä paikallista minimiä, ja tämä on itsessään tulos
-
-Tämä ei ole ongelma koodille — se on tulkintakehys, jota tarvitset kun luet tuloksia. Jos haluat myöhemmin etsiä &quot;oikeita&quot; Einsteinin yhtälöiden ratkaisuja, lisäämme kosmologisen vakion: S → S − 2Λ Σ_σ V_σ. Silloin pyöreä S⁴ on stationaaripiste, ja voimme verifioida, läheneekö optimointi sitä.
-
-Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja kerron, mitä ne kertovat Regge-stationaarisuudesta ja mitä seuraavaksi kannattaa tehdä.
-
----
-
-Deepseek-ajattelu:
-The user has run the topology verification and it passed all checks. The complex is verified as S^4. Now I should analyze the results and suggest the next step, which is (D) Regge equations / stationarity.
+</code></pre>
+<h2 id="fysikaalinen-huomautus">Fysikaalinen huomautus</h2>
+<p>Tässä on yksi tärkeä teoreettinen seikka, joka kannattaa pitää mielessä tuloksia tulkitessa:</p>
+<p><strong>Regge-yhtälöt ilman kosmologista vakiota (Λ = 0)</strong> ovat muotoa ∂S/∂ℓ_e = 0, ja ne vastaavat Einsteinin yhtälöitä tyhjiössä (R_μν = 0). Tunnetusti <strong>S⁴:llä ei ole Ricci-flat-metriikkaa</strong> (ainoa täysin Ricci-flat, yksinkertaisesti yhtenäinen 4-monisto on R⁴). Siksi:</p>
+<ul>
+<li>Jos optimointi löytää <strong>S_min = 0</strong> → se olisi "flat-ratkaisu", mutta se ei ole mahdollista S⁴-topologialla → todennäköisesti (a, b) on romahtanut degeneraattiin</li>
+<li>Jos optimointi löytää <strong>S_min &gt; 0 mutta &lt;&lt; S_baseline</strong> → löysimme ei-Einsteinin stationaaripisteen, mikä on edelleen kiinnostava rakennetulos</li>
+<li>Jos optimointi <strong>ei pienennä S:ää merkittävästi</strong> → perustasomme on lähellä paikallista minimiä, ja tämä on itsessään tulos</li>
+</ul>
+<p>Tämä ei ole ongelma koodille — se on tulkintakehys, jota tarvitset kun luet tuloksia. Jos haluat myöhemmin etsiä "oikeita" Einsteinin yhtälöiden ratkaisuja, lisäämme kosmologisen vakion: S → S − 2Λ Σ_σ V_σ. Silloin pyöreä S⁴ on stationaaripiste, ja voimme verifioida, läheneekö optimointi sitä.</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja kerron, mitä ne kertovat Regge-stationaarisuudesta ja mitä seuraavaksi kannattaa tehdä.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (44.2 kt)</summary><div class="thinking-body">The user has run the topology verification and it passed all checks. The complex is verified as S^4. Now I should analyze the results and suggest the next step, which is (D) Regge equations / stationarity.
 
 Let me think about what&#x27;s interesting here:
 
@@ -280,8 +271,7 @@ S_Regge = Σ_t δ_t A_t
 
 where the sum is over triangles t, A_t is the triangle area, and δ_t = 2π - Σ_σ θ(σ, t) is the deficit angle.
 
-The variations ∂S/∂ℓ_e give the Regge equations. For a stationary point, all edge variations should vanish:
-∂S/∂ℓ_e = 0 for all edges e
+The variations ∂S/∂ℓ_e give the Regge equations. For a stationary point, all edge variations should vanish: ∂S/∂ℓ_e = 0 for all edges e
 
 However, in 4D, we have constraints (Schläfli identity generalizes), so not all variations are independent.
 
@@ -310,11 +300,9 @@ So flatness is independent of (a_j, b_j), but S_Regge itself (through areas) wil
 
 Actually wait — for the Regge equations, we vary the actual edge lengths. But our parametrization via (a_j, b_j, φ_j) is one way to generate a family of geometries. The question is: are there stationary points of S_Regge in this family?
 
-But hold on — we should think about this more carefully. The Regge equations in 4D are:
-∂S/∂ℓ_e = 0
+But hold on — we should think about this more carefully. The Regge equations in 4D are: ∂S/∂ℓ_e = 0
 
-But S = Σ δ_t A_t, and δ_t depends on angles which depend on lengths. There&#x27;s a known identity (Schläfli):
-Σ_e ∂A_t/∂ℓ_e δℓ_e = 0 (for each triangle t, actually it&#x27;s more subtle)
+But S = Σ δ_t A_t, and δ_t depends on angles which depend on lengths. There&#x27;s a known identity (Schläfli): Σ_e ∂A_t/∂ℓ_e δℓ_e = 0 (for each triangle t, actually it&#x27;s more subtle)
 
 The key point: the Regge action is stationary for flat geometries (δ_t = 0). But with only 8/40 flat triangles, this isn&#x27;t a flat geometry, so S is not at a minimum in the usual sense.
 
@@ -365,8 +353,7 @@ So 15 parameters total
 
 But flatness is invariant under (a_j, b_j), so effectively 5 parameters φ_j.
 
-For the Regge action:
-S = Σ_t δ_t A_t
+For the Regge action: S = Σ_t δ_t A_t
 
 δ_t depends only on combinatorics and angles (through P_j directions), so on φ_j
 
@@ -376,8 +363,7 @@ So ∂S/∂(a_j, b_j) ≠ 0 in general (through A_t), while ∂δ_t/∂(a_j, b_j
 
 Hmm, this is getting complex. Let me think about what&#x27;s most useful to compute.
 
-Actually, the Regge equations are usually written as:
-∂S/∂ℓ_e = 0 for all edges e
+Actually, the Regge equations are usually written as: ∂S/∂ℓ_e = 0 for all edges e
 
 In our parametrization:
 
@@ -425,35 +411,28 @@ Also, we should compute the &quot;Regge equations&quot; in a proper sense. Actua
 
 ∂S/∂ℓ_e = -Σ_t ∂A_t/∂ℓ_e δ_t + Σ_t A_t ∂δ_t/∂ℓ_e
 
-Wait, but actually using Schläfli identity:
-Σ_e ∂A_t/∂ℓ_e δℓ_e = 0 for each triangle t (in the simplicial setting, this is the &quot;Regge calculus version&quot; of the Schläfli identity)
+Wait, but actually using Schläfli identity: Σ_e ∂A_t/∂ℓ_e δℓ_e = 0 for each triangle t (in the simplicial setting, this is the &quot;Regge calculus version&quot; of the Schläfli identity)
 
-So the Regge equation simplifies to:
-∂S/∂ℓ_e = Σ_t A_t ∂δ_t/∂ℓ_e
+So the Regge equation simplifies to: ∂S/∂ℓ_e = Σ_t A_t ∂δ_t/∂ℓ_e
 
 Hmm, actually there&#x27;s a more subtle version. Let me think.
 
 Standard Regge action in 4D:
 S_R = Σ_t A_t δ_t
 
-Variation w.r.t. edge length ℓ_e:
-∂S_R/∂ℓ_e = Σ_t (∂A_t/∂ℓ_e) δ_t + Σ_t A_t (∂δ_t/∂ℓ_e)
+Variation w.r.t. edge length ℓ_e: ∂S_R/∂ℓ_e = Σ_t (∂A_t/∂ℓ_e) δ_t + Σ_t A_t (∂δ_t/∂ℓ_e)
 
-By Schläfli identity (generalized to simplicial):
-Σ_e ∂A_t/∂ℓ_e δℓ_e = 0
+By Schläfli identity (generalized to simplicial): Σ_e ∂A_t/∂ℓ_e δℓ_e = 0
 
-For a single triangle t, this says the &quot;area derivative&quot; sum over edges vanishes in a certain sense. More precisely, in 3D:
-Σ_e (∂A_t/∂ℓ_e) δℓ_e = 0 for each tetrahedron
+For a single triangle t, this says the &quot;area derivative&quot; sum over edges vanishes in a certain sense. More precisely, in 3D: Σ_e (∂A_t/∂ℓ_e) δℓ_e = 0 for each tetrahedron
 
 And in 4D there&#x27;s an analogous identity.
 
-Actually, I recall that in 4D the Schläfli identity reads:
-∂/∂ℓ_e (Σ_t A_t δ_t) = Σ_t A_t ∂δ_t/∂ℓ_e (when using the identity, the first term vanishes due to a cancellation)
+Actually, I recall that in 4D the Schläfli identity reads: ∂/∂ℓ_e (Σ_t A_t δ_t) = Σ_t A_t ∂δ_t/∂ℓ_e (when using the identity, the first term vanishes due to a cancellation)
 
 Hmm, that&#x27;s not quite right either. Let me recall.
 
-The Schläfli identity in 3D: for a tetrahedron τ with edge lengths ℓ and dihedral angles θ,
-Σ_e ℓ_e dθ_e = 0 (for variations preserving... something)
+The Schläfli identity in 3D: for a tetrahedron τ with edge lengths ℓ and dihedral angles θ, Σ_e ℓ_e dθ_e = 0 (for variations preserving... something)
 
 Actually the classic Schläfli: Σ_t A_t dθ_t = 0 in 3D for a tetrahedron.
 
@@ -529,8 +508,7 @@ Actually let me check: our P_j = (a_j, b_j, cos φ_j, sin φ_j). So each is a 4D
 
 Actually, in Regge calculus, the triangle area is what appears in the action. In 4D triangulation, the triangle is a 2-simplex in 4D, and its &quot;area&quot; is the 2D volume measure.
 
-The formula: for points p1, p2, p3 in R^n, the area is:
-A = (1/2) sqrt(det([p2-p1, p3-p1]^T [p2-p1, p3-p1]))
+The formula: for points p1, p2, p3 in R^n, the area is: A = (1/2) sqrt(det([p2-p1, p3-p1]^T [p2-p1, p3-p1]))
 
 which is the Gram matrix formula. Let me verify: if the three points are in a 2D plane, this gives the standard area. If they&#x27;re in higher-dim space, it gives the 2D area of the triangle.
 
@@ -557,8 +535,7 @@ Do optimization
 
 Report
 
-Let me also think about whether we should look at the Regge equations explicitly. The Regge equation for edge e is:
-∂S/∂ℓ_e = 0
+Let me also think about whether we should look at the Regge equations explicitly. The Regge equation for edge e is: ∂S/∂ℓ_e = 0
 
 But in our parametrization, we can&#x27;t independently vary all 25 edges. So we can only check if the gradient in some parametrization vanishes.
 
@@ -669,8 +646,7 @@ python
 # Part 5: (a,b) optimization for fixed φ
 # Part 6: Full 15D optimization
 # Part 7: Compare S values, report findings
-Also, I want to include the &quot;Regge equation residual&quot;. For each edge e:
-∂S/∂ℓ_e — but ℓ_e is not a free parameter in our setup.
+Also, I want to include the &quot;Regge equation residual&quot;. For each edge e: ∂S/∂ℓ_e — but ℓ_e is not a free parameter in our setup.
 
 Alternative: compute ∂S/∂ℓ_e numerically by perturbing each edge length independently, if we can reconstruct vertices from edge lengths. This is complex.
 
@@ -689,8 +665,7 @@ That&#x27;s actually a much deeper question. Our 14-simplex triangulation of S^4
 For the round S^4, the Regge action should be approximately:
 S ≈ 8π²/3 × ... (some constant times)
 
-Actually, the Regge action for a round 4-sphere with cosmological constant Λ is:
-S = (something) × Λ V
+Actually, the Regge action for a round 4-sphere with cosmological constant Λ is: S = (something) × Λ V
 
 But we&#x27;re using S = Σ δ_t A_t without a cosmological constant, so it&#x27;s like Λ = 0. In that case, the &quot;on-shell&quot; action for a round S^4 would be... hmm, complex.
 
@@ -716,8 +691,7 @@ python
 # Part 3: Gradients in φ-space and (a,b)-space
 # Part 4: Optimization: 5D φ-opt, 15D full-opt
 # Part 5: Report
-For the gradient, I&#x27;ll use central differences:
-∇_i S = (S(p + εe_i) - S(p - εe_i)) / (2ε)
+For the gradient, I&#x27;ll use central differences: ∇_i S = (S(p + εe_i) - S(p - εe_i)) / (2ε)
 
 with ε = 1e-6.
 
@@ -1049,11 +1023,9 @@ This is a sum over triangles of δ_t × (area derivative).
 
 Since many δ_t are large (like +5.22), the gradient could be large. Let me think about what this means physically.
 
-Actually, in Regge calculus, the &quot;natural&quot; variables are edge lengths ℓ_e, and the Regge equation is:
-∂S/∂ℓ_e = 0 for all e
+Actually, in Regge calculus, the &quot;natural&quot; variables are edge lengths ℓ_e, and the Regge equation is: ∂S/∂ℓ_e = 0 for all e
 
-This is equivalent to:
-Σ_t (∂δ_t/∂ℓ_e) A_t + Σ_t δ_t (∂A_t/∂ℓ_e) = 0
+This is equivalent to: Σ_t (∂δ_t/∂ℓ_e) A_t + Σ_t δ_t (∂A_t/∂ℓ_e) = 0
 
 The first sum is related to the &quot;curvature flow&quot; and the second to the &quot;area variation&quot;. Using Schläfli identity, the first sum simplifies.
 
@@ -1083,8 +1055,7 @@ simplices = [
     (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
     (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-]
-triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+] triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
     V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
@@ -1280,7 +1251,7 @@ history = []
 def callback(x):
     history.append((S_wrap(x), x.copy()))
 
-result = minimize(S_wrap, p0, method=&#x27;Powell&#x27;, 
+result = minimize(S_wrap, p0, method=&#x27;Powell&#x27;,
                   callback=callback, ...)
 Actually, this might be overkill. Let me just report the final result.
 
@@ -1352,7 +1323,7 @@ def S_wrap_safe(params):
     return S
 This way Powell will avoid the degenerate region.
 
-Alright, let me write the final code.</div></main>
+Alright, let me write the final code.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

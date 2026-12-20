@@ -15,139 +15,109 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="048-koodi.html">&larr; Edellinen</a> &middot; <a href="049-koodi-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">049-koodi-konsolituloste-analyysi</span> Analyysi (D): Perustaso ei stationaarinen; Λ=0 pakenee degeneraatteihin <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">049-koodi-konsolituloste-analyysi</span> Analyysi (D): Perustaso ei stationaarinen; Λ=0 pakenee degeneraatteihin <span class="badge">theory</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_007_(D)_Regge-equations_and_stationarity.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[049-koodi-konsolituloste.md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — Regge-stationaarisuuden tulos
-
-Tulokset ovat hyvin informatiivisia. Käyn läpi kolme keskeistä löydöstä ja ehdotan seuraavia askelia.
-
-## 1. Perustaso ei ole stationaarinen
-
-```
-||grad_phi S||   = 635.4597
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="049-koodi-konsolituloste.html">📎 049-koodi-konsolituloste.md</a>
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-perustaso-ei-ole-stationaarinen">1. Perustaso ei ole stationaarinen</a></li>
+<li><a href="#2-5d-optimoinnin-loydos-_j-arccos14">2. 5D-optimoinnin löydös: φ_j → π + arccos(1/4)</a></li>
+<li><a href="#3-15d-optimoinnin-loydos-p4-ja-p5-sulautuvat-yhteen">3. 15D-optimoinnin löydös: P4 ja P5 sulautuvat yhteen</a></li>
+<li><a href="#4-fysikaalinen-tulkinta-miksi-optimointi-epaonnistuu">4. Fysikaalinen tulkinta — miksi optimointi epäonnistuu</a></li>
+<li><a href="#5-suositukset-mita-seuraavaksi">5. Suositukset — mitä seuraavaksi</a><ul>
+<li><a href="#ensisijainen-lisaa-kosmologinen-vakio-ja-optimoi-uudelleen">Ensisijainen: lisää kosmologinen vakio ja optimoi uudelleen</a></li>
+<li><a href="#toissijainen-tarkista-arccos14-kulma-korkealla-tarkkuudella">Toissijainen: tarkista π + arccos(1/4) -kulma korkealla tarkkuudella</a></li>
+<li><a href="#kolmas-hessian-analyysi-5d-optimumissa">Kolmas: Hessian-analyysi 5D-optimumissa</a></li>
+<li><a href="#neljas-pitkalla-aikavalilla-monialoitus-multi-start">Neljäs (pitkällä aikavälillä): monialoitus (multi-start)</a></li>
+</ul>
+</li>
+<li><a href="#yhteenveto">Yhteenveto</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-regge-stationaarisuuden-tulos">Konsolitulosteen analyysi — Regge-stationaarisuuden tulos</h1>
+<p>Tulokset ovat hyvin informatiivisia. Käyn läpi kolme keskeistä löydöstä ja ehdotan seuraavia askelia.</p>
+<h2 id="1-perustaso-ei-ole-stationaarinen">1. Perustaso ei ole stationaarinen</h2>
+<pre><code>||grad_phi S||   = 635.4597
 ||grad_(a,b) S|| =  16.9603
-```
-
-Perustaso (φ = {0, π/2, π, 4π/3, 5π/3}, a=b=(1,8,27,64,125)) **ei ole stationaarinen**. Gradientti on valtava ja dominoidaan selvästi φ-koordinaateista:
-
-- `dS/dφ₅ = +518.8` (suurin)
-- `dS/dφ₄ = −334.9`
-- `dS/dφ₃ = −146.9`
-
-Tämä on linjassa top-10-kontribuutioiden kanssa: **(A,P1,P5), (B,P1,P5), (A,P4,P5), (B,P4,P5)** — kaikki P5:een liittyvät kolmiot — dominoivat S_Reggeä arvoilla ~440–560 kukin. P5 on &quot;pääsyyllinen&quot;.
-
-**(a, b)-gradientti on paljon pienempi** (16.96). Tämä kertoo, että (a, b)-avaruudessa perustaso on lähellä stationaarisuutta; suurin &quot;työntö&quot; on φ-suunnassa.
-
-## 2. **5D-optimoinnin löydös: φ_j → π + arccos(1/4)**
-
-Tämä on tärkein tulos. 5D-optimoinnin φ_opt-vektori:
-
-```
-phi_opt = [4.4586, 4.4653, 4.4587, 4.4590, 4.4595]
-```
-
-Kaikki viisi φ_j:tä konvergoivat **samaan arvoon**, jonka keskiarvo on ≈ **4.4602**. Verrataan:
-
-- **π + arccos(1/4) = 3.141593 + 1.318116 = 4.459709**
-
-Ero on **0.0005 rad** — Powell-optimoijan toleranssin sisällä. Tämä on **sama kulma**, joka esiintyi aiemmin `026`–`028`-vaiheissa &quot;säännöllisen 4-simplikaation dihedral-kulmana, joka ei anna tasaista avaruutta&quot;.
-
-**Geometrinen tulkinta:** kun kaikki φ_j = π + arccos(1/4), niin:
-
-- cos(φ_j) = −1/4
-- sin(φ_j) = −√15/4
-
-Siis **kaikki P_j = (a_j, b_j, −1/4, −√15/4)** — kaikki 5 P_j:tä ovat samassa 2D-tasossa {x₃=−1/4, x₄=−√15/4}. Tämä taso on yhdensuuntainen O, A, B:n tason {x₃=0, x₄=0} kanssa, ja niiden välinen etäisyys on tasan **1** (koska √(1/16 + 15/16) = 1).
-
-**Seuraus:** kompleksi on **3D-prisma** 4D:ssä — kaikki 4-simplikaatiot ovat 4-tilavuudeltaan nollia. Tämä on **degeneraatti**, joka selittää miksi S pienenee 33%: dihedral-kulmat pienenevät, kun &quot;korkeus&quot; romahtaa 4D:ssä 3D:hen.
-
-**Mutta:** perustaso ei ole lähelläkään tätä — `||phi_opt − phi_base|| = 5.54`. Optimoija kulki kauas löytääkseen tämän symmetrisen mutta degeneraatin konfiguraation.
-
-## 3. 15D-optimoinnin löydös: **P4 ja P5 sulautuvat yhteen**
-
-15D-optimoinnin tulos:
-
-```
-a_opt = [2.5338, 9.0734, 23.5373, 77.3861, 77.3860]
+</code></pre>
+<p>Perustaso (φ = {0, π/2, π, 4π/3, 5π/3}, a=b=(1,8,27,64,125)) <strong>ei ole stationaarinen</strong>. Gradientti on valtava ja dominoidaan selvästi φ-koordinaateista:</p>
+<ul>
+<li><code>dS/dφ₅ = +518.8</code> (suurin)</li>
+<li><code>dS/dφ₄ = −334.9</code></li>
+<li><code>dS/dφ₃ = −146.9</code></li>
+</ul>
+<p>Tämä on linjassa top-10-kontribuutioiden kanssa: <strong>(A,P1,P5), (B,P1,P5), (A,P4,P5), (B,P4,P5)</strong> — kaikki P5:een liittyvät kolmiot — dominoivat S_Reggeä arvoilla ~440–560 kukin. P5 on "pääsyyllinen".</p>
+<p><strong>(a, b)-gradientti on paljon pienempi</strong> (16.96). Tämä kertoo, että (a, b)-avaruudessa perustaso on lähellä stationaarisuutta; suurin "työntö" on φ-suunnassa.</p>
+<h2 id="2-5d-optimoinnin-loydos-_j-arccos14">2. <strong>5D-optimoinnin löydös: φ_j → π + arccos(1/4)</strong></h2>
+<p>Tämä on tärkein tulos. 5D-optimoinnin φ_opt-vektori:</p>
+<pre><code>phi_opt = [4.4586, 4.4653, 4.4587, 4.4590, 4.4595]
+</code></pre>
+<p>Kaikki viisi φ_j:tä konvergoivat <strong>samaan arvoon</strong>, jonka keskiarvo on ≈ <strong>4.4602</strong>. Verrataan:</p>
+<ul>
+<li><strong>π + arccos(1/4) = 3.141593 + 1.318116 = 4.459709</strong></li>
+</ul>
+<p>Ero on <strong>0.0005 rad</strong> — Powell-optimoijan toleranssin sisällä. Tämä on <strong>sama kulma</strong>, joka esiintyi aiemmin <code>026</code>–<code>028</code>-vaiheissa "säännöllisen 4-simplikaation dihedral-kulmana, joka ei anna tasaista avaruutta".</p>
+<p><strong>Geometrinen tulkinta:</strong> kun kaikki φ_j = π + arccos(1/4), niin:</p>
+<ul>
+<li>cos(φ_j) = −1/4</li>
+<li>sin(φ_j) = −√15/4</li>
+</ul>
+<p>Siis <strong>kaikki P_j = (a_j, b_j, −1/4, −√15/4)</strong> — kaikki 5 P_j:tä ovat samassa 2D-tasossa {x₃=−1/4, x₄=−√15/4}. Tämä taso on yhdensuuntainen O, A, B:n tason {x₃=0, x₄=0} kanssa, ja niiden välinen etäisyys on tasan <strong>1</strong> (koska √(1/16 + 15/16) = 1).</p>
+<p><strong>Seuraus:</strong> kompleksi on <strong>3D-prisma</strong> 4D:ssä — kaikki 4-simplikaatiot ovat 4-tilavuudeltaan nollia. Tämä on <strong>degeneraatti</strong>, joka selittää miksi S pienenee 33%: dihedral-kulmat pienenevät, kun "korkeus" romahtaa 4D:ssä 3D:hen.</p>
+<p><strong>Mutta:</strong> perustaso ei ole lähelläkään tätä — <code>||phi_opt − phi_base|| = 5.54</code>. Optimoija kulki kauas löytääkseen tämän symmetrisen mutta degeneraatin konfiguraation.</p>
+<h2 id="3-15d-optimoinnin-loydos-p4-ja-p5-sulautuvat-yhteen">3. 15D-optimoinnin löydös: <strong>P4 ja P5 sulautuvat yhteen</strong></h2>
+<p>15D-optimoinnin tulos:</p>
+<pre><code>a_opt = [2.5338, 9.0734, 23.5373, 77.3861, 77.3860]
 b_opt = [2.4542, 8.7807, 22.7733, 74.8671, 74.8670]
 phi_opt = [7.7174, 7.7239, 7.7470, 7.8382, 7.8382]
-```
-
-Huomaa:
-
-- **a₄ ≈ a₅ = 77.386** (identtiset 6 numerolla)
-- **b₄ ≈ b₅ = 74.867** (identtiset)
-- **φ₄ = φ₅ = 7.8382** (identtiset)
-
-Siis **P4 = P5 täsmälleen** optimoinnissa — kaksi kärkeä sulautuivat yhdeksi. Tämä on **degeneraatti, joka ei ole sallittu** alkuperäisessä kompleksissa (P4 ja P5 ovat erillisiä kärkiä, ja monet simplikaatiot sisältävät molemmat).
-
-Optimoija käytti tätä degeneraattia hyväkseen: kun P4 = P5, monet 4-simplikaatiot muuttuvat ohuiksi ja niiden dihedral-kulmat yksinkertaistuvat. S = 1298 (60% pudotus) on artefakti, ei fysikaalinen minimi.
-
-**Johtopäätös:** 15D-tulos tulee **hylätä** degeneraattisena.
-
-## 4. Fysikaalinen tulkinta — miksi optimointi epäonnistuu
-
-Tämä on **tunnettu ongelma Regge-laskennassa**: ilman kosmologista vakiota (Λ = 0) S_Regge = Σ δ·A on **alhaalta rajoittamaton**, ja optimointi löytää degeneraatteja:
-
-1. **Kollapsi 3D:hen** (5D-tulos): kaikki P_j samaan 2D-tasoon → 4-tilavuudet nollia
-2. **Kärkien sulautuminen** (15D-tulos): P4 = P5 → 4-simplikaatiot ohuiksi
-
-Syy: S⁴:llä **ei ole Ricci-flat-metriikkaa** (ainoa Ricci-flat, yksinkertaisesti yhtenäinen 4-monisto on R⁴). Siksi Λ = 0 -Regge-toiminnolla ei ole fysikaalisesti mielekästä minimiä S⁴-topologialla — optimointi &quot;pakenee&quot; degeneraatteihin.
-
-**Tämä on tärkeä negatiivinen tulos:** se kertoo, että perustasomme (8 flat-kolmiota) **ei ole mikään erityinen piste** S_Reggen maisemassa. Flatness ja S_Reggen minimi ovat eri asioita tällä kompleksilla.
-
-Lisähuomio: 5D-optimumissa on **6 flat-kolmiota** (vähemmän kuin perustason 8), mutta S on 33% pienempi. Tämä vahvistaa, että **flatness ja S_Reggen minimi eivät korreloi** — flat-kolmiot ovat &quot;sattumanvaraisia&quot; nollakohtia, eivät optimaalisia rakenteita.
-
-## 5. Suositukset — mitä seuraavaksi
-
-### Ensisijainen: **lisää kosmologinen vakio ja optimoi uudelleen**
-
-Tämä on standardi korjaus. Uusi toiminto:
-
-$$S_\Lambda = \sum_T \delta_T A_T - 2\Lambda \sum_{\sigma^4} V_4(\sigma^4)$$
-
-Kun Λ &gt; 0, &quot;pyöreä S⁴&quot; (säännöllinen 4-simplikaatiokompleksi) on stationaaripiste. Testaamme:
-
-- Onko perustasomme lähellä jotain Λ:n arvoa, jolla gradientti häviää?
-- Löytyykö Λ:lle arvo, jolla S_Λ:n minimi on **ei-degeneraatti** (4-tilavuus &gt; 0)?
-
-Tarvitsemme koodin, joka laskee 4-tilavuudet kaikille 14 simplikaatiolle (5×5 Gram-determinantti) ja lisää termin S_Λ:an.
-
-### Toissijainen: **tarkista π + arccos(1/4) -kulma korkealla tarkkuudella**
-
-Aja 5D-optimointi uudelleen `scipy.optimize.minimize` -menetelmällä `Nelder-Mead` tai `BFGS` (Powellin sijaan), toleranssilla 1e-12, ja katso, konvergoivatko kaikki φ_j **täsmälleen** π + arccos(1/4):ään (ts. onko ero &lt; 1e-8). Jos kyllä, kyse on geometrisesta identiteetistä — ja se ansaitsee analyyttisen selityksen.
-
-### Kolmas: **Hessian-analyysi 5D-optimumissa**
-
-Onko φ_opt = (π + arccos(1/4))·(1,1,1,1,1) **paikallinen minimi vai satula** 5D φ-avaruudessa? Numeerinen Hessian (15×15 tai 5×5) kertoo tämän. Jos satula, kyse ei ole edes paikallisesta minimistä — vain &quot;laaksosta&quot;, joka jatkuu degeneraatioon.
-
-### Neljäs (pitkällä aikavälillä): **monialoitus (multi-start)**
-
-Aja 5D-optimointi 50–100 satunnaisesta φ-alkupisteestä ja kartota **kaikki** paikalliset minima. Tämä paljastaisi, onko π + arccos(1/4) -konfiguraatio **ainoa** symmetrinen piste vai yksi monesta.
-
-## Yhteenveto
-
-Olemme nyt tilanteessa, jossa:
-
-1. **Perustaso ei ole stationaarinen** — φ-gradientti 635.5
-2. **5D-optimointi löytää symmetrisen mutta degeneraatin konfiguraation**, jossa φ_j = π + arccos(1/4) (kaikki samat) → 3D-prisma 4D:ssä
-3. **15D-optimointi romahtaa** P4 = P5 -degeneraatioon — hylättävä
-4. **Flatness ja S_Reggen minimi eivät korreloi** — perustason 8 flat-kolmiota eivät ole optimaalisia
-5. **Λ = 0 -Regge-toiminto ei anna fysikaalista minimiä S⁴:llä** — tunnettu ongelma, vaatii kosmologisen vakion
-
-Kirjoitanko **Λ-koodin** seuraavaksi? Se lisää kosmologisen vakion ja 4-tilavuudet, ja tekee uuden 5D + 15D optimoinnin. Se on suora jatko tälle ja antaa fysikaalisesti mielekkäämmän kuvan.
-
----
-
-Deepseek-ajattelu:
-The user has run the (D) Regge stationarity code. Let me analyze the results carefully.
+</code></pre>
+<p>Huomaa:</p>
+<ul>
+<li><strong>a₄ ≈ a₅ = 77.386</strong> (identtiset 6 numerolla)</li>
+<li><strong>b₄ ≈ b₅ = 74.867</strong> (identtiset)</li>
+<li><strong>φ₄ = φ₅ = 7.8382</strong> (identtiset)</li>
+</ul>
+<p>Siis <strong>P4 = P5 täsmälleen</strong> optimoinnissa — kaksi kärkeä sulautuivat yhdeksi. Tämä on <strong>degeneraatti, joka ei ole sallittu</strong> alkuperäisessä kompleksissa (P4 ja P5 ovat erillisiä kärkiä, ja monet simplikaatiot sisältävät molemmat).</p>
+<p>Optimoija käytti tätä degeneraattia hyväkseen: kun P4 = P5, monet 4-simplikaatiot muuttuvat ohuiksi ja niiden dihedral-kulmat yksinkertaistuvat. S = 1298 (60% pudotus) on artefakti, ei fysikaalinen minimi.</p>
+<p><strong>Johtopäätös:</strong> 15D-tulos tulee <strong>hylätä</strong> degeneraattisena.</p>
+<h2 id="4-fysikaalinen-tulkinta-miksi-optimointi-epaonnistuu">4. Fysikaalinen tulkinta — miksi optimointi epäonnistuu</h2>
+<p>Tämä on <strong>tunnettu ongelma Regge-laskennassa</strong>: ilman kosmologista vakiota (Λ = 0) S_Regge = Σ δ·A on <strong>alhaalta rajoittamaton</strong>, ja optimointi löytää degeneraatteja:</p>
+<ol>
+<li><strong>Kollapsi 3D:hen</strong> (5D-tulos): kaikki P_j samaan 2D-tasoon → 4-tilavuudet nollia</li>
+<li><strong>Kärkien sulautuminen</strong> (15D-tulos): P4 = P5 → 4-simplikaatiot ohuiksi</li>
+</ol>
+<p>Syy: S⁴:llä <strong>ei ole Ricci-flat-metriikkaa</strong> (ainoa Ricci-flat, yksinkertaisesti yhtenäinen 4-monisto on R⁴). Siksi Λ = 0 -Regge-toiminnolla ei ole fysikaalisesti mielekästä minimiä S⁴-topologialla — optimointi "pakenee" degeneraatteihin.</p>
+<p><strong>Tämä on tärkeä negatiivinen tulos:</strong> se kertoo, että perustasomme (8 flat-kolmiota) <strong>ei ole mikään erityinen piste</strong> S_Reggen maisemassa. Flatness ja S_Reggen minimi ovat eri asioita tällä kompleksilla.</p>
+<p>Lisähuomio: 5D-optimumissa on <strong>6 flat-kolmiota</strong> (vähemmän kuin perustason 8), mutta S on 33% pienempi. Tämä vahvistaa, että <strong>flatness ja S_Reggen minimi eivät korreloi</strong> — flat-kolmiot ovat "sattumanvaraisia" nollakohtia, eivät optimaalisia rakenteita.</p>
+<h2 id="5-suositukset-mita-seuraavaksi">5. Suositukset — mitä seuraavaksi</h2>
+<h3 id="ensisijainen-lisaa-kosmologinen-vakio-ja-optimoi-uudelleen">Ensisijainen: <strong>lisää kosmologinen vakio ja optimoi uudelleen</strong></h3>
+<p>Tämä on standardi korjaus. Uusi toiminto:</p>
+<p>$$S_\Lambda = \sum_T \delta_T A_T - 2\Lambda \sum_{\sigma^4} V_4(\sigma^4)$$</p>
+<p>Kun Λ &gt; 0, "pyöreä S⁴" (säännöllinen 4-simplikaatiokompleksi) on stationaaripiste. Testaamme:</p>
+<ul>
+<li>Onko perustasomme lähellä jotain Λ:n arvoa, jolla gradientti häviää?</li>
+<li>Löytyykö Λ:lle arvo, jolla S_Λ:n minimi on <strong>ei-degeneraatti</strong> (4-tilavuus &gt; 0)?</li>
+</ul>
+<p>Tarvitsemme koodin, joka laskee 4-tilavuudet kaikille 14 simplikaatiolle (5×5 Gram-determinantti) ja lisää termin S_Λ:an.</p>
+<h3 id="toissijainen-tarkista-arccos14-kulma-korkealla-tarkkuudella">Toissijainen: <strong>tarkista π + arccos(1/4) -kulma korkealla tarkkuudella</strong></h3>
+<p>Aja 5D-optimointi uudelleen <code>scipy.optimize.minimize</code> -menetelmällä <code>Nelder-Mead</code> tai <code>BFGS</code> (Powellin sijaan), toleranssilla 1e-12, ja katso, konvergoivatko kaikki φ_j <strong>täsmälleen</strong> π + arccos(1/4):ään (ts. onko ero &lt; 1e-8). Jos kyllä, kyse on geometrisesta identiteetistä — ja se ansaitsee analyyttisen selityksen.</p>
+<h3 id="kolmas-hessian-analyysi-5d-optimumissa">Kolmas: <strong>Hessian-analyysi 5D-optimumissa</strong></h3>
+<p>Onko φ_opt = (π + arccos(1/4))·(1,1,1,1,1) <strong>paikallinen minimi vai satula</strong> 5D φ-avaruudessa? Numeerinen Hessian (15×15 tai 5×5) kertoo tämän. Jos satula, kyse ei ole edes paikallisesta minimistä — vain "laaksosta", joka jatkuu degeneraatioon.</p>
+<h3 id="neljas-pitkalla-aikavalilla-monialoitus-multi-start">Neljäs (pitkällä aikavälillä): <strong>monialoitus (multi-start)</strong></h3>
+<p>Aja 5D-optimointi 50–100 satunnaisesta φ-alkupisteestä ja kartota <strong>kaikki</strong> paikalliset minima. Tämä paljastaisi, onko π + arccos(1/4) -konfiguraatio <strong>ainoa</strong> symmetrinen piste vai yksi monesta.</p>
+<h2 id="yhteenveto">Yhteenveto</h2>
+<p>Olemme nyt tilanteessa, jossa:</p>
+<ol>
+<li><strong>Perustaso ei ole stationaarinen</strong> — φ-gradientti 635.5</li>
+<li><strong>5D-optimointi löytää symmetrisen mutta degeneraatin konfiguraation</strong>, jossa φ_j = π + arccos(1/4) (kaikki samat) → 3D-prisma 4D:ssä</li>
+<li><strong>15D-optimointi romahtaa</strong> P4 = P5 -degeneraatioon — hylättävä</li>
+<li><strong>Flatness ja S_Reggen minimi eivät korreloi</strong> — perustason 8 flat-kolmiota eivät ole optimaalisia</li>
+<li><strong>Λ = 0 -Regge-toiminto ei anna fysikaalista minimiä S⁴:llä</strong> — tunnettu ongelma, vaatii kosmologisen vakion</li>
+</ol>
+<p>Kirjoitanko <strong>Λ-koodin</strong> seuraavaksi? Se lisää kosmologisen vakion ja 4-tilavuudet, ja tekee uuden 5D + 15D optimoinnin. Se on suora jatko tälle ja antaa fysikaalisesti mielekkäämmän kuvan.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (29.0 kt)</summary><div class="thinking-body">The user has run the (D) Regge stationarity code. Let me analyze the results carefully.
 
 Key observations:
 
@@ -225,8 +195,7 @@ The most important finding:
 
 φ_opt = π + arccos(1/4) for all 5 φ_j. Let me verify this carefully.
 
-π = 3.14159265
-arccos(1/4) = 1.31811607
+π = 3.14159265 arccos(1/4) = 1.31811607
 Sum: 4.45970872
 Reported: [4.4586, 4.4653, 4.4587, 4.459, 4.4595]
 Mean: 4.4600
@@ -567,8 +536,7 @@ OK, let me write the analysis.
 
 Actually one more thought — the π + arccos(1/4) angle. Let me think about its geometric meaning more.
 
-arccos(1/4) ≈ 1.3181 rad ≈ 75.52°
-π + arccos(1/4) ≈ 4.4597 rad ≈ 255.52°
+arccos(1/4) ≈ 1.3181 rad ≈ 75.52° π + arccos(1/4) ≈ 4.4597 rad ≈ 255.52°
 
 The &quot;regular 4-simplex dihedral angle&quot; is indeed arccos(1/4) ≈ 75.52° (internal). The exterior angle is π - arccos(1/4) ≈ 104.48°.
 
@@ -612,7 +580,7 @@ Hessian analysis at 5D optimum — min or saddle
 
 Let me also note that the 5D optimum has all 5 φ equal, meaning the configuration is symmetric in a way that wasn&#x27;t assumed. This is a real finding, even if degenerate.
 
-OK let me write this now.</div></main>
+OK let me write this now.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

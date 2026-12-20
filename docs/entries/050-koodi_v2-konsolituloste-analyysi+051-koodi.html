@@ -15,63 +15,89 @@
     <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
     <div><a href="../index.html">Etusivu</a> &middot; <a href="050-koodi.html">&larr; Edellinen</a> &middot; <a href="050-koodi_v2-konsolituloste.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
   </nav>
-  <main><h1><span class="entry-id">050-koodi_v2-konsolituloste-analyysi+051-koodi</span> Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi <span class="badge">console</span></h1>
+  <main><h1><span class="entry-id">050-koodi_v2-konsolituloste-analyysi+051-koodi</span> Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi <span class="badge">theory,code</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb" target="_blank">GitHub</a></span> &middot; <span><code>ds_qg_009_(F)_volume-constrained_minimization.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_009_(F)_volume-constrained_minimization.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_009_(F)_volume-constrained_minimization.ipynb" target="_blank">GitHub</a></span></div>
-<div class="terminal">Lauri Arvilommi:
-[050-koodi_v2-konsolituloste-md]
-Liitteenä konsolituloste.
-
----
-
-Deepseek:
-# Konsolitulosteen analyysi — 15D-pako on fysikaalista, ei bugi
-
-Tämä tulos on itse asiassa **hyvä uutinen**: se vahvistaa teorian ennusteen. Käyn läpi löydökset ja ehdotan seuraavaa askelta.
-
-## 1. Mitä 15D-tuloksissa tapahtui
-
-Kaikki neljä testattua r-arvoa (3, 10, 30, 100) antoivat tuloksen, joka joko:
-
-- **osuu rajoihin**: r=100: `a₂=b₂=a₄=a₅=500`; r=30: `a₂=b₂=a₅=500`; r=3: `a₃=a₅=500`
-- **osittainen romahdus**: r=10: `P₂` kutistui ~3 %:iin (`a_opt/a_base = 0.029`), vaikka ei osukaan rajaan
-
-Kukaan ei siis anna &quot;puhdasta sisäpisteminimiä&quot;. Tämä on **odotettua**, ei virhe.
-
-## 2. Miksi tämä on fysikaalista
-
-Kirjoitin aiemmin (D)-analyysissäsi, että Λ = 0 -Regge-toiminnolla ei ole S⁴:llä minimiä. Nyt sama pätee Λ &gt; 0:lle ilman tilavuusrajoitetta:
-
-**Pyöreä S⁴ on S_Λ-toiminnon SATULA, ei minimi.** Voidaan osoittaa analyyttisesti: kirjoita S(r) = A·r^{n−2} − B·r^n (jossa A, B &gt; 0 ovat positiivisia kertoimia, jotka tulevat R:stä ja Λ:sta). Kriittinen piste r* = √((n−2)A/(nB)) on **maksimi**, koska d²S/dr² &lt; 0 siinä pisteessä.
-
-**Seuraus:** minimointialgoritmi ei voi löytää pyöreää S⁴:tä — se pakenee aina joko äärettömyyteen tai romahdukseen. Juuri tämä näkyy tuloksissa: Powell-optimoija etsii pienintä S_Λ:aa, ja se löytyy aina degeneraatin kautta.
-
-## 3. Mitä 5D-skannaus paljastaa
-
-Taulukko [2] on silti kiinnostava. **Vaihesiirtymä tapahtuu r ∈ [0.1, 1.0]** välillä:
-
-| r | S_regge | S_Λ | 2ΛV/Sr | min 4V |
-|---|---|---|---|---|
-| 0.03 | 2143.8 | 2143.8 | 0.000 | 1.3e-6 (degeneroitu) |
-| 0.1 | 2331.0 | 2126.1 | 0.088 | 9.1e-5 (osittain) |
-| 0.3 | 4032.0 | 1173.6 | **0.709** | 3.4e-3 (paras) |
-| 1.0 | 4076.2 | −5568.1 | **2.37** | 6.8e-4 (jälleen romahtaa) |
-
-**r ≈ 0.3 on &quot;kultainen piste&quot;**, jossa `min4V` on suurimmillaan (~10 % baseline-arvosta) ja `2ΛV/Sr ≈ 0.71` — siis Λ-termi ja Regge-termi ovat lähes tasapainossa. Tämä on se kohta, jossa Λ:n vaikutus alkaa hallita. Mutta sekään ei ole puhdas minimi — yksi simplikaatti on kutistunut 10× pienemmäksi.
-
-## 4. Oikea korjaus: **volyymirajoite**
-
-Standardi Regge-kaanoninen formulaatio ratkaisee tämän ongelman **kiinnittämällä V₄:n** ja minimoimalla S_Regge sen alaisuudessa. Silloin:
-
-- Λ:sta tulee **Lagrangen kerroin**, ei vapaa parametri
-- S⁴:n pyöreä konfiguraatio on aidosti minimi (tai satula, mutta löydettävissä)
-- Saadaan kartoitettua &quot;muoto vs. tilavuus&quot; -käyrä
-
-Fysikaalinen tulkinta: kiinnitämme tilavuuden V₀ (esim. baseline), etsimme muodon, joka minimoi S_Reggen kyseisellä tilavuudella, ja luemme efektiivisen Λ:n: `Λ_eff = (1/2) ∂S_Regge/∂V₄`.
-
-## 5. Seuraava koodi: (F) volyymirajoitettu minimointi
-
-```python
-# =============================================================
+<div class="prompt-card"><div class="prompt-label">Prompt</div><p>[050-koodi_v2-konsolituloste-md]
+Liitteenä konsolituloste.</p></div>
+<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+<ul>
+<li><a href="#1-mita-15d-tuloksissa-tapahtui">1. Mitä 15D-tuloksissa tapahtui</a></li>
+<li><a href="#2-miksi-tama-on-fysikaalista">2. Miksi tämä on fysikaalista</a></li>
+<li><a href="#3-mita-5d-skannaus-paljastaa">3. Mitä 5D-skannaus paljastaa</a></li>
+<li><a href="#4-oikea-korjaus-volyymirajoite">4. Oikea korjaus: volyymirajoite</a></li>
+<li><a href="#5-seuraava-koodi-f-volyymirajoitettu-minimointi">5. Seuraava koodi: (F) volyymirajoitettu minimointi</a></li>
+<li><a href="#mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</a></li>
+<li><a href="#mita-seuraavaksi-jos-tama-ei-tuota-puhdasta-minimia">Mitä seuraavaksi, jos tämä ei tuota puhdasta minimiä</a></li>
+</ul>
+</div>
+</nav>
+<div class="content-card"><h1 id="konsolitulosteen-analyysi-15d-pako-on-fysikaalista-ei-bugi">Konsolitulosteen analyysi — 15D-pako on fysikaalista, ei bugi</h1>
+<p>Tämä tulos on itse asiassa <strong>hyvä uutinen</strong>: se vahvistaa teorian ennusteen. Käyn läpi löydökset ja ehdotan seuraavaa askelta.</p>
+<h2 id="1-mita-15d-tuloksissa-tapahtui">1. Mitä 15D-tuloksissa tapahtui</h2>
+<p>Kaikki neljä testattua r-arvoa (3, 10, 30, 100) antoivat tuloksen, joka joko:</p>
+<ul>
+<li><strong>osuu rajoihin</strong>: r=100: <code>a₂=b₂=a₄=a₅=500</code>; r=30: <code>a₂=b₂=a₅=500</code>; r=3: <code>a₃=a₅=500</code></li>
+<li><strong>osittainen romahdus</strong>: r=10: <code>P₂</code> kutistui ~3 %:iin (<code>a_opt/a_base = 0.029</code>), vaikka ei osukaan rajaan</li>
+</ul>
+<p>Kukaan ei siis anna "puhdasta sisäpisteminimiä". Tämä on <strong>odotettua</strong>, ei virhe.</p>
+<h2 id="2-miksi-tama-on-fysikaalista">2. Miksi tämä on fysikaalista</h2>
+<p>Kirjoitin aiemmin (D)-analyysissäsi, että Λ = 0 -Regge-toiminnolla ei ole S⁴:llä minimiä. Nyt sama pätee Λ &gt; 0:lle ilman tilavuusrajoitetta:</p>
+<p><strong>Pyöreä S⁴ on S_Λ-toiminnon SATULA, ei minimi.</strong> Voidaan osoittaa analyyttisesti: kirjoita S(r) = A·r^{n−2} − B·r^n (jossa A, B &gt; 0 ovat positiivisia kertoimia, jotka tulevat R:stä ja Λ:sta). Kriittinen piste r* = √((n−2)A/(nB)) on <strong>maksimi</strong>, koska d²S/dr² &lt; 0 siinä pisteessä.</p>
+<p><strong>Seuraus:</strong> minimointialgoritmi ei voi löytää pyöreää S⁴:tä — se pakenee aina joko äärettömyyteen tai romahdukseen. Juuri tämä näkyy tuloksissa: Powell-optimoija etsii pienintä S_Λ:aa, ja se löytyy aina degeneraatin kautta.</p>
+<h2 id="3-mita-5d-skannaus-paljastaa">3. Mitä 5D-skannaus paljastaa</h2>
+<p>Taulukko [2] on silti kiinnostava. <strong>Vaihesiirtymä tapahtuu r ∈ [0.1, 1.0]</strong> välillä:</p>
+<table>
+<thead>
+<tr>
+<th>r</th>
+<th>S_regge</th>
+<th>S_Λ</th>
+<th>2ΛV/Sr</th>
+<th>min 4V</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.03</td>
+<td>2143.8</td>
+<td>2143.8</td>
+<td>0.000</td>
+<td>1.3e-6 (degeneroitu)</td>
+</tr>
+<tr>
+<td>0.1</td>
+<td>2331.0</td>
+<td>2126.1</td>
+<td>0.088</td>
+<td>9.1e-5 (osittain)</td>
+</tr>
+<tr>
+<td>0.3</td>
+<td>4032.0</td>
+<td>1173.6</td>
+<td><strong>0.709</strong></td>
+<td>3.4e-3 (paras)</td>
+</tr>
+<tr>
+<td>1.0</td>
+<td>4076.2</td>
+<td>−5568.1</td>
+<td><strong>2.37</strong></td>
+<td>6.8e-4 (jälleen romahtaa)</td>
+</tr>
+</tbody>
+</table>
+<p><strong>r ≈ 0.3 on "kultainen piste"</strong>, jossa <code>min4V</code> on suurimmillaan (~10 % baseline-arvosta) ja <code>2ΛV/Sr ≈ 0.71</code> — siis Λ-termi ja Regge-termi ovat lähes tasapainossa. Tämä on se kohta, jossa Λ:n vaikutus alkaa hallita. Mutta sekään ei ole puhdas minimi — yksi simplikaatti on kutistunut 10× pienemmäksi.</p>
+<h2 id="4-oikea-korjaus-volyymirajoite">4. Oikea korjaus: <strong>volyymirajoite</strong></h2>
+<p>Standardi Regge-kaanoninen formulaatio ratkaisee tämän ongelman <strong>kiinnittämällä V₄:n</strong> ja minimoimalla S_Regge sen alaisuudessa. Silloin:</p>
+<ul>
+<li>Λ:sta tulee <strong>Lagrangen kerroin</strong>, ei vapaa parametri</li>
+<li>S⁴:n pyöreä konfiguraatio on aidosti minimi (tai satula, mutta löydettävissä)</li>
+<li>Saadaan kartoitettua "muoto vs. tilavuus" -käyrä</li>
+</ul>
+<p>Fysikaalinen tulkinta: kiinnitämme tilavuuden V₀ (esim. baseline), etsimme muodon, joka minimoi S_Reggen kyseisellä tilavuudella, ja luemme efektiivisen Λ:n: <code>Λ_eff = (1/2) ∂S_Regge/∂V₄</code>.</p>
+<h2 id="5-seuraava-koodi-f-volyymirajoitettu-minimointi">5. Seuraava koodi: (F) volyymirajoitettu minimointi</h2>
+<pre><code class="language-python"># =============================================================
 # (F) FIXED-VOLUME MINIMIZATION (canonical Regge formulation)
 # Minimize S_Regge(p)  subject to  V_4(p) = V_target
 # =============================================================
@@ -84,20 +110,20 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {'O': np.array([0.,0.,0.,0.]), 'A': np.array([1.,0.,0.,0.]),
+         'B': np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f'P{i+1}'] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -161,7 +187,7 @@ def V_4_only(phi, a, b):
 def diagnostics(a, b, phi):
     V = make_vertices(a, b, phi)
     V4s = simplex_4volumes(V)
-    keys = [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;]
+    keys = ['O','A','B','P1','P2','P3','P4','P5']
     vlist = [V[k] for k in keys]
     md = min(np.linalg.norm(vlist[i]-vlist[j])
              for i in range(8) for j in range(i+1, 8))
@@ -200,8 +226,8 @@ print(f&quot;\nBaseline: S_Regge = {Sr0:.6f}, V_4 = {V4_base:.6e}, flat = {fc0}/
 # Volume targets (normalized to baseline)
 V_targets = [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0]
 
-print(f&quot;\n{&#x27;V0/V_base&#x27;:&gt;10s} {&#x27;V_target&#x27;:&gt;12s} {&#x27;S_min&#x27;:&gt;12s} {&#x27;flat&#x27;:&gt;5s} &quot;
-      f&quot;{&#x27;min4V&#x27;:&gt;11s} {&#x27;minDist&#x27;:&gt;10s} {&#x27;Λ_eff&#x27;:&gt;12s} {&#x27;#bt&#x27;:&gt;4s}&quot;)
+print(f&quot;\n{'V0/V_base':&gt;10s} {'V_target':&gt;12s} {'S_min':&gt;12s} {'flat':&gt;5s} &quot;
+      f&quot;{'min4V':&gt;11s} {'minDist':&gt;10s} {'Λ_eff':&gt;12s} {'#bt':&gt;4s}&quot;)
 print(&quot;-&quot;*98)
 
 p0_prev = np.concatenate([phi_base, a_base, b_base])
@@ -209,11 +235,11 @@ V_list = []  # for lambda_eff estimation
 
 for ratio in V_targets:
     V_target = ratio * V4_base
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+    cons = {'type': 'eq', 'fun': V_constraint(V_target)}
     try:
-        res = minimize(S_wrap, p0_prev, method=&#x27;SLSQP&#x27;, bounds=bounds,
+        res = minimize(S_wrap, p0_prev, method='SLSQP', bounds=bounds,
                        constraints=cons,
-                       options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-8, &#x27;disp&#x27;: False})
+                       options={'maxiter': 300, 'ftol': 1e-8, 'disp': False})
         phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
         Sr, fc = S_regge_only(phi_opt, a_opt, b_opt)
         V_ach = V_4_only(phi_opt, a_opt, b_opt)
@@ -228,13 +254,13 @@ for ratio in V_targets:
 
         V_list.append((V_ach, Sr))
         # Λ_eff estimate (from central differences if enough points)
-        lambda_eff = float(&#x27;nan&#x27;)
+        lambda_eff = float('nan')
         if len(V_list) &gt;= 3:
             V_prev, S_prev = V_list[-3]
             V_curr, S_curr = V_list[-2]
             V_next, S_next = V_list[-1]
             # ∂S/∂V ≈ (S_next - S_prev) / (V_next - V_prev)
-            dSdV = (S_next - S_prev) / (V_next - V_prev) if (V_next - V_prev) != 0 else float(&#x27;nan&#x27;)
+            dSdV = (S_next - S_prev) / (V_next - V_prev) if (V_next - V_prev) != 0 else float('nan')
             lambda_eff = 0.5 * dSdV
 
         print(f&quot;{ratio:10.2f} {V_target:12.4e} {Sr:12.4f} {fc:5d} &quot;
@@ -246,7 +272,7 @@ for ratio in V_targets:
         print(f&quot;{ratio:10.2f} {V_target:12.4e}  FAILED: {type(e).__name__}: {str(e)[:50]}&quot;)
 
 # ---------- Multi-start at V_target = baseline ----------
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
+print(f&quot;\n{'='*78}&quot;)
 print(&quot;MULTI-START at V_target = V_base  (10 random initializations)&quot;)
 print(&quot;=&quot;*78)
 
@@ -254,7 +280,7 @@ def S_constrained_multistart(n_starts=10, V_target=V4_base, seed=42):
     rng = np.random.default_rng(seed)
     best = None
     results = []
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+    cons = {'type': 'eq', 'fun': V_constraint(V_target)}
 
     for k in range(n_starts):
         if k == 0:
@@ -278,9 +304,9 @@ def S_constrained_multistart(n_starts=10, V_target=V4_base, seed=42):
             pass
 
         try:
-            res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+            res = minimize(S_wrap, x0, method='SLSQP', bounds=bounds,
                            constraints=cons,
-                           options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-8})
+                           options={'maxiter': 300, 'ftol': 1e-8})
             phi_opt = res.x[:5]; a_opt = res.x[5:10]; b_opt = res.x[10:15]
             Sr, fc = S_regge_only(phi_opt, a_opt, b_opt)
             V_ach = V_4_only(phi_opt, a_opt, b_opt)
@@ -293,11 +319,11 @@ def S_constrained_multistart(n_starts=10, V_target=V4_base, seed=42):
                        if abs(b_opt[i] - 0.1) &lt; 1e-3 or abs(b_opt[i] - 500) &lt; 1e-2)
 
             results.append({
-                &#x27;start&#x27;: k, &#x27;S&#x27;: Sr, &#x27;V&#x27;: V_ach, &#x27;flat&#x27;: fc,
-                &#x27;min4V&#x27;: V4s.min(), &#x27;minDist&#x27;: md, &#x27;n_bound&#x27;: n_b,
-                &#x27;phi_opt&#x27;: phi_opt.copy()
+                'start': k, 'S': Sr, 'V': V_ach, 'flat': fc,
+                'min4V': V4s.min(), 'minDist': md, 'n_bound': n_b,
+                'phi_opt': phi_opt.copy()
             })
-            if best is None or Sr &lt; best[&#x27;S&#x27;]:
+            if best is None or Sr &lt; best['S']:
                 best = results[-1]
             print(f&quot;  start {k:2d}: S={Sr:10.4f}, V={V_ach:.3e}, &quot;
                   f&quot;flat={fc:2d}, min4V={V4s.min():.3e}, &quot;
@@ -310,44 +336,37 @@ def S_constrained_multistart(n_starts=10, V_target=V4_base, seed=42):
 results, best = S_constrained_multistart(n_starts=10)
 
 if best is not None:
-    print(f&quot;\nBest: S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}/40, &quot;
-          f&quot;n_bound={best[&#x27;n_bound&#x27;]}&quot;)
-    print(f&quot;  phi_opt = {np.array2string(best[&#x27;phi_opt&#x27;], precision=4)}&quot;)
+    print(f&quot;\nBest: S={best['S']:.4f}, flat={best['flat']}/40, &quot;
+          f&quot;n_bound={best['n_bound']}&quot;)
+    print(f&quot;  phi_opt = {np.array2string(best['phi_opt'], precision=4)}&quot;)
 
 print(&quot;\n&quot; + &quot;=&quot;*78)
 print(&quot;DONE -- copy the console output for analysis&quot;)
 print(&quot;=&quot;*78)
-```
-
-## Mitä tuloksista kannattaa katsoa
-
-**Taulukko [F]**: Kullakin V₀:lla minimoitu S_Regge. Kiinnostavia asioita:
-
-- **Onko S_min monotoninen V₀:n suhteen?** Jos kyllä, saamme puhtaan &quot;shape vs volume&quot; -relaation, ja Λ_eff on hyvin määritelty
-- **Missä V₀:ssa `n_at_bound` on 0** (ei rajoja kiinni) — siellä on &quot;aito&quot; sisäpisteminimi
-- **`Λ_eff`-sarake**: kuinka efektiivinen kosmologinen vakio käyttäytyy V₀:n funktiona. Jos Λ_eff lähestyy jotain vakioarvoa suurilla V₀:illa, se on de Sitter -skenaario
-- **`min4V` ja `minDist`**: hylkää rivit, joissa `minDist` on pieni (kärjet törmäävät) tai `min4V` romahtaa (yksi simplikaatti kutistuu)
-
-**Multi-start [G]**: 10 satunnaisesta alkupisteestä V₀ = baseline. Tavoite:
-
-- Jos **kaikki 10 päätyvät samaan S-arvoon** → löysimme aidon globaalin minimin
-- Jos **eri tuloksia** → maisema on monimutkainen, ja parhaan valinta on kiinnostava
-- Jos **moni osuu rajoihin** → kertoo, ettei V₀ = baseline ole &quot;helppo&quot; tilavuus
-
-## Mitä seuraavaksi, jos tämä ei tuota puhdasta minimiä
-
-Jos tämäkin ajo osoittaa, ettei puhdasta sisäpisteminimiä löydy, vaihtoehdot ovat:
-
-1. **Edge-length -formulaatio (25 parametria)** — standardi Regge-kaanoninen muoto. Meidän (a, b, φ) on 15D osajoukko. Täysi 25D saattaa sisältää ratkaisuja, joita 15D ei tavoita.
-2. **Newton-menetelmä Hessianin kanssa** — minimointi löytää minimejä; S⁴:n pyöreä konfiguraatio on satula. Newton voi löytää sen.
-3. **Hylkää minimointi, käytä suoraan Regge-yhtälöitä** — ∂S/∂ℓ_e = 0 kaikille 25 särmälle, ratkaise 25 yhtälöä.
-
-Nämä ovat kuitenkin askelia, jotka kannattaa ottaa vasta kun F-ajo on analysoitu. Kopioi konsolituloste takaisin.
-
----
-
-Deepseek-ajattelu:
-The user has been running a research project on quantum gravity, specifically Regge calculus on a 4D triangulation. They&#x27;ve been following a research program from documents 001-043, and we&#x27;ve now added steps 044-050.
+</code></pre>
+<h2 id="mita-tuloksista-kannattaa-katsoa">Mitä tuloksista kannattaa katsoa</h2>
+<p><strong>Taulukko [F]</strong>: Kullakin V₀:lla minimoitu S_Regge. Kiinnostavia asioita:</p>
+<ul>
+<li><strong>Onko S_min monotoninen V₀:n suhteen?</strong> Jos kyllä, saamme puhtaan "shape vs volume" -relaation, ja Λ_eff on hyvin määritelty</li>
+<li><strong>Missä V₀:ssa <code>n_at_bound</code> on 0</strong> (ei rajoja kiinni) — siellä on "aito" sisäpisteminimi</li>
+<li><strong><code>Λ_eff</code>-sarake</strong>: kuinka efektiivinen kosmologinen vakio käyttäytyy V₀:n funktiona. Jos Λ_eff lähestyy jotain vakioarvoa suurilla V₀:illa, se on de Sitter -skenaario</li>
+<li><strong><code>min4V</code> ja <code>minDist</code></strong>: hylkää rivit, joissa <code>minDist</code> on pieni (kärjet törmäävät) tai <code>min4V</code> romahtaa (yksi simplikaatti kutistuu)</li>
+</ul>
+<p><strong>Multi-start [G]</strong>: 10 satunnaisesta alkupisteestä V₀ = baseline. Tavoite:</p>
+<ul>
+<li>Jos <strong>kaikki 10 päätyvät samaan S-arvoon</strong> → löysimme aidon globaalin minimin</li>
+<li>Jos <strong>eri tuloksia</strong> → maisema on monimutkainen, ja parhaan valinta on kiinnostava</li>
+<li>Jos <strong>moni osuu rajoihin</strong> → kertoo, ettei V₀ = baseline ole "helppo" tilavuus</li>
+</ul>
+<h2 id="mita-seuraavaksi-jos-tama-ei-tuota-puhdasta-minimia">Mitä seuraavaksi, jos tämä ei tuota puhdasta minimiä</h2>
+<p>Jos tämäkin ajo osoittaa, ettei puhdasta sisäpisteminimiä löydy, vaihtoehdot ovat:</p>
+<ol>
+<li><strong>Edge-length -formulaatio (25 parametria)</strong> — standardi Regge-kaanoninen muoto. Meidän (a, b, φ) on 15D osajoukko. Täysi 25D saattaa sisältää ratkaisuja, joita 15D ei tavoita.</li>
+<li><strong>Newton-menetelmä Hessianin kanssa</strong> — minimointi löytää minimejä; S⁴:n pyöreä konfiguraatio on satula. Newton voi löytää sen.</li>
+<li><strong>Hylkää minimointi, käytä suoraan Regge-yhtälöitä</strong> — ∂S/∂ℓ_e = 0 kaikille 25 särmälle, ratkaise 25 yhtälöä.</li>
+</ol>
+<p>Nämä ovat kuitenkin askelia, jotka kannattaa ottaa vasta kun F-ajo on analysoitu. Kopioi konsolituloste takaisin.</p></div>
+<details class="thinking"><summary>Deepseek-ajattelu (29.8 kt)</summary><div class="thinking-body">The user has been running a research project on quantum gravity, specifically Regge calculus on a 4D triangulation. They&#x27;ve been following a research program from documents 001-043, and we&#x27;ve now added steps 044-050.
 
 Let me analyze the results from step 050 (the bounded Λ-extended Regge action):
 
@@ -632,10 +651,7 @@ Hmm, so the optimization landscape is more complex than a simple &quot;escape to
 
 Actually wait — I should look at the 15D results more carefully:
 
-r=3: V_4 = 379.7 (22x baseline), ||a||/||a_base|| = 6.16, a1 = 107x, a3 = 500 (at bound)
-r=10: V_4 = 65.1 (3.7x baseline), ||a||/||a_base|| = 1.64, no at bounds
-r=30: V_4 = 153.6 (8.8x baseline), a2 = 500, b2 = 500
-r=100: V_4 = 294.3 (17x baseline), a2, b2, a4, a5 all at 500
+r=3: V_4 = 379.7 (22x baseline), ||a||/||a_base|| = 6.16, a1 = 107x, a3 = 500 (at bound) r=10: V_4 = 65.1 (3.7x baseline), ||a||/||a_base|| = 1.64, no at bounds r=30: V_4 = 153.6 (8.8x baseline), a2 = 500, b2 = 500 r=100: V_4 = 294.3 (17x baseline), a2, b2, a4, a5 all at 500
 
 So r=10 is the &quot;most moderate&quot; result — the parameters didn&#x27;t escape to bounds, and V_4 is 3.7x baseline (not unreasonable). But there&#x27;s still the P2 collapse to 0.03 (a2/b2 ≈ 0.03, so P2 is nearly at origin).
 
@@ -735,8 +751,7 @@ Hmm, actually the equation ∂S/∂ℓ = 0 should have solutions. Let me think..
 
 The equation ∂S/∂ℓ_e = 0 IS equivalent to Einstein equations (in the continuum limit). For Λ=0, empty S⁴ has no Ricci-flat metric, so no solutions. For Λ &gt; 0, S⁴ DOES have de Sitter metric (round sphere with R = 4Λ). So there should be solutions...
 
-Wait, the issue is that the action S = ∫(R - 2Λ)√g for a round S⁴ with R = 4Λ is:
-S = ∫(4Λ - 2Λ)√g = 2Λ ∫√g = 2Λ V_4
+Wait, the issue is that the action S = ∫(R - 2Λ)√g for a round S⁴ with R = 4Λ is: S = ∫(4Λ - 2Λ)√g = 2Λ ∫√g = 2Λ V_4
 
 And this is a MAXIMUM (varying V_4 in either direction increases/decreases S). The stationary point is a saddle, not a minimum!
 
@@ -754,22 +769,15 @@ Volume V_n(r) = c_n r^n
 
 Scalar curvature R = n(n-1)/r²
 
-For the Einstein action:
-S = ∫(R - 2Λ)√g dV = (R - 2Λ) V
+For the Einstein action: S = ∫(R - 2Λ)√g dV = (R - 2Λ) V
 
-Setting ∂S/∂r = 0:
-dS/dr = d/dr [((n(n-1)/r²) - 2Λ) c_n r^n]
-= c_n d/dr [n(n-1) r^{n-2} - 2Λ r^n]
-= c_n [n(n-1)(n-2) r^{n-3} - 2Λ n r^{n-1}]
-= c_n n r^{n-3} [(n-1)(n-2) - 2Λ r²]
+Setting ∂S/∂r = 0: dS/dr = d/dr [((n(n-1)/r²) - 2Λ) c_n r^n] = c_n d/dr [n(n-1) r^{n-2} - 2Λ r^n] = c_n [n(n-1)(n-2) r^{n-3} - 2Λ n r^{n-1}] = c_n n r^{n-3} [(n-1)(n-2) - 2Λ r²]
 
 Setting = 0: r² = (n-1)(n-2)/(2Λ)
 
 For n=4: r² = 3/(2Λ) → Λ = 3/(2r²)
 
-Wait that&#x27;s the standard de Sitter. But the action value at this point:
-R = 12/r² = 12 * 2Λ/3 = 8Λ
-S = (8Λ - 2Λ) V = 6Λ V
+Wait that&#x27;s the standard de Sitter. But the action value at this point: R = 12/r² = 12 * 2Λ/3 = 8Λ S = (8Λ - 2Λ) V = 6Λ V
 
 Hmm, but I need ∂²S/∂r² to see if it&#x27;s a min or max.
 
@@ -785,12 +793,7 @@ dS/dr = (n-2)A r^{n-3} - nB r^{n-1}
 
 Setting = 0: r² = (n-2)A/(nB)
 
-d²S/dr² at this point: (n-2)(n-3)A r^{n-4} - n(n-1)B r^{n-2}
-= r^{n-4}[(n-2)(n-3)A - n(n-1)B * (n-2)A/(nB)]
-= r^{n-4}[(n-2)(n-3)A - (n-1)(n-2)A]
-= r^{n-4}(n-2)A[(n-3) - (n-1)]
-= r^{n-4}(n-2)A * (-2)
-= -2(n-2)A r^{n-4} &lt; 0
+d²S/dr² at this point: (n-2)(n-3)A r^{n-4} - n(n-1)B r^{n-2} = r^{n-4}[(n-2)(n-3)A - n(n-1)B * (n-2)A/(nB)] = r^{n-4}[(n-2)(n-3)A - (n-1)(n-2)A] = r^{n-4}(n-2)A[(n-3) - (n-1)] = r^{n-4}(n-2)A * (-2) = -2(n-2)A r^{n-4} &lt; 0
 
 So the critical point is a maximum, not a minimum!
 
@@ -830,8 +833,7 @@ For the round S⁴ with R = 12/r², each triangle has a deficit angle proportion
 
 In any case, our minimization of S_regge = Σ δ A might not be the &quot;correct&quot; Regge action sign for Euclidean gravity.
 
-Actually, I think the standard Regge action in 4D (Euclidean) is:
-S = Σ_triangles δ_t A_t + 2Λ Σ_simplices V_4
+Actually, I think the standard Regge action in 4D (Euclidean) is: S = Σ_triangles δ_t A_t + 2Λ Σ_simplices V_4
 
 where the sign of δ is determined by which side of the triangle the manifold curves toward. For a convex manifold like S⁴, δ &lt; 0 (angles sum to more than 2π).
 
@@ -922,8 +924,7 @@ Increase μ until V_4(p_opt) ≈ V_0
 Or use scipy.optimize.minimize with constraints parameter for SLSQP:
 
 python
-constraints = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda p: V_4(p) - V_0}
-result = minimize(S_regge, p0, method=&#x27;SLSQP&#x27;, constraints=constraints, bounds=bounds)
+constraints = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda p: V_4(p) - V_0} result = minimize(S_regge, p0, method=&#x27;SLSQP&#x27;, constraints=constraints, bounds=bounds)
 Let me write this.
 
 Actually, I realize there&#x27;s another consideration: the user has been building up to this, and we should make it careful. Let me structure the response:
@@ -1067,8 +1068,7 @@ This is nice and clean. Let me also add a second approach: instead of SLSQP, use
 
 Also — should I consider starting from multiple initial points? Maybe for robustness.
 
-Let me also think about the &quot;canonical Λ&quot; — after fixing V_4 = V_target, the effective Λ is:
-Λ_eff = (1/2) dS_regge/dV_4 |_{optimum}
+Let me also think about the &quot;canonical Λ&quot; — after fixing V_4 = V_target, the effective Λ is: Λ_eff = (1/2) dS_regge/dV_4 |_{optimum}
 
 This can be estimated by running two nearby V_4 values and computing the difference.
 
@@ -1126,7 +1126,7 @@ Proposed next step: fixed-volume minimization
 
 Code
 
-For the code, I&#x27;ll use SLSQP with equality constraint.</div></main>
+For the code, I&#x27;ll use SLSQP with equality constraint.</div></details></main>
   <script>hljs.highlightAll();</script>
 </body>
 </html>

@@ -152,7 +152,7 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on ei-geomet
 <p><strong>(B) \(\gamma\to i\) -raja.</strong> Tutki, mitä tapahtuu, kun \(\gamma\to i\). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j), ja saattaa olla, että \(\delta_t\):stä tulee eksakti — tai että Regge-rakenne katoaa. Tämä vastaisi suoraan Q7b5′:een (yhteys 2+1D:hen).</p>
 <p>Suosittelen <strong>(B)</strong>:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa selittää, miksi \(\delta_t\) on 3+1D:ssä vain semiclassical-käsite: ehkä eksakti raja on olemassa mutta vaatii \(\gamma\to i\):n. (A) on teknisempi eikä tuota uutta käsitteellistä sisältöä.</p>
 <p>Kumpi — (A) prefaktori vai (B) \(\gamma\to i\)?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (46.5 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
+<details class="thinking"><summary>Deepseek-ajattelu (46.1 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
 
 EPRL (Engle-Pereira-Rovelli-Livine) vertex amplitude. The key results:
 
@@ -996,17 +996,14 @@ Here&#x27;s my draft:
 
 1. EPRL-amplitudi nelisimplikaatiolle
 4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Kullakin on spin jf
-​
-  ja koherentti tila ∣jf,nf⟩∣jf
-​
- ,n 
-f
-​
+
+  ja koherentti tila ∣jf,nf⟩∣jf,nf
+
  ⟩, missä 
 n
 f
 ∈ S2nf
-​
+
  ∈S 
 2
   on kolmion normaali.
@@ -1015,43 +1012,19 @@ EPRL-amplitudi on summa viidestä kärkien intertwineristä:
 
 Av(jf,nf)=∑i1,
 … ,i5∏v=15AvEPRL(jf,iv,nf)
-⋅ {15j}(jf,iv),Av
-​
- (j 
-f
-​
- ,n 
-f
-​ )=i1
-​
+⋅ {15j}(jf,iv),Av(jf,nf)=i1
+
  ,…,i 
 5
-​
+
  
 ∑
-​
+
   
-v=1∏5
-​ AvEPRL
-​
- (j 
-f
-​
- ,i 
-v
-​
- ,n 
-f
-​
- )⋅{15j}(j 
-f
-​
- ,i 
-v
-​
- ),
-missä AvEPRL
-​
+v=1∏5AvEPRL(jf,iv,nf
+
+ )⋅{15j}(j f,iv), missä AvEPRL
+
   on EPRL-vertex ja {15j}
 {15j} on 15j-symboli.
 
@@ -1062,59 +1035,32 @@ Barrett, Dowdall, Fairbairn, Hellmann, Pereira (2009) osoittivat: kun jf→
 ∞
 j 
 f
-​
+
  →∞ ja reunadata on &quot;geometrinen&quot; (closure-ehdot toteutuvat),
 
 A
 v
 ∼ ∑σNσexp
 ⁡ (iSσ),Av
-​
- ∼ 
-σ
-∑
-​
- N 
-σ
-​
- exp(iS 
-σ
-​
- ),
-missä
+
+ ∼ σ∑Nσexp(iSσ), missä
 
 σ
-σ käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: σ+
-​
-  ja 
-σ
+σ käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: σ+σ+jaσ
 −
 σ 
 −
-​
+
  , jotka liittyvät pariteetilla)
 
-Sσ=∑fγfjfδf(σ)Sσ
-​
- =∑ 
-f
-​
- γ 
-f
-​
- j 
-f
-​
- δ 
-f
-​ (σ)δf
-​
+Sσ=∑fγfjfδf(σ)Sσ=∑fγfjfδf(σ)δf(σ)δf
+
  (σ) on ratkaisun 
 σ
 σ määrittämä 4-simplikaation deficit angle
 
 γf
-​
+
   on EPRL-parametri (spacelike-tahoille 
 γ
 γ, timelike-tahoille 
@@ -1122,7 +1068,7 @@ f
 −1/γ tai vastaava)
 
 Nσ
-​
+
   on Hessian-determinantista tuleva prefaktori
 
 Tämä on keskeinen tulos: kvanttiamplitudin vaihe on Regge-toiminto.
@@ -1130,9 +1076,7 @@ Tämä on keskeinen tulos: kvanttiamplitudin vaihe on Regge-toiminto.
 3. Säännöllinen 4-simplikaatio: eksplisiittinen lasku
 Säännölliselle 4-simplikaatiolle:
 
-kaikkijf=jjf
-​
- =j
+kaikkijf=jjf=j
 
 kaikki koherenttitilat vastaavat säännöllisen 4-simplikaation tahonormaaleja
 
@@ -1143,12 +1087,8 @@ Dihedral-kulma: säännöllisen 4-simplikaation kahden tetraedritahon välinen d
 θdih=arccos
 ⁡
  ⁣ (14)≈1.318rad≈75.52
-∘ .θdih
-​
- =arccos( 
-4
-1
-​
+∘ .θdih=arccos(41
+
  )≈1.318 rad≈75.52 
 ∘
  .
@@ -1156,8 +1096,7 @@ Dihedral-kulma: säännöllisen 4-simplikaation kahden tetraedritahon välinen d
 n
 n-simplexin dihedral-kulma on 
 arccos
-⁡ (1/n)
-arccos(1/n).)
+⁡ (1/n)arccos(1/n).)
 
 Deficit angle: yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten
 
@@ -1168,37 +1107,27 @@ Deficit angle: yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedri
 arccos
 ⁡
  ⁣ (14)≈3.647rad.δf
-​
+
  =2π−2θ 
 dih
-​
+
  =2π−2arccos( 
 4
 1
-​
+
  )≈3.647 rad. Huom:δf
 &gt; πδf
-​
+
  &gt;π. Tämä on odotettua: yksittäinen 4-simplikaatio on &quot;terävä&quot; singulariteetti, ja deficit angle voi olla &gt; π. Se ei ole ongelma — se on vain geometriaa.
 
-Regge-toiminto:
-
-SRegge=∑f=110γjδf=10γj
+Regge-toiminto:SRegge=∑f=110γjδf=10γj
 ⋅ (2π
 −
 2
 arccos
-⁡ 14)≈36.47γj.SRegge
-​ =f=1∑10
-​
- γjδ 
-f
-​
- =10γj⋅(2π−2arccos 
-4
-1
-​
- )≈36.47γj.
+⁡ 14)≈36.47γj.SRegge=f=1∑10γjδf
+
+ =10γj⋅(2π−2arccos 41)≈36.47γj.
 Siis vaihe on lineaarinen 
 j
 j:ssä, kuten pitääkin: 
@@ -1207,7 +1136,7 @@ S
 S∼O(j).
 
 4. Mitä δf
-​
+
   on ja mitä se ei ole
 On:
 
@@ -1222,13 +1151,13 @@ semiclassical-rajassa hyvin määritelty
 Ei ole:
 
 operaattori, jolla olisi ominaisarvot δf
-​
+
  
 
 suoraan mitattavissa oleva suure kvanttiteoriassa
 
 sama asia kuin 2+1D:n δv
-​
+
   (siellä se oli eksakti holonomian kulma)
 
 Vertailu:
@@ -1263,27 +1192,26 @@ S∝γ
 γ
 γ on Immirzi-parametri, jonka fyysinen arvo on avoin
 
-Prefaktori Nσ
-​ :Nσ
+PrefaktoriNσNσ:Nσ
 ∼
 1
 det
 ⁡ HσNσ
-​
+
  ∼ 
 detH 
 σ
-​
+
  
-​
+
  
 1
-​
+
  
 missä Hσ
-​
+
   on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle Hσ
-​
+
   on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu 
 j
 −
@@ -1301,17 +1229,12 @@ v
 ∼ 2Ncos
 ⁡
  ⁣ (SRegge+ϕ)Av
-​
- ∼2Ncos(S 
-Regge
-​ +ϕ)koskaσ+σ+
-​
-  ja 
-σ
+
+ ∼2Ncos(S Regge+ϕ)koskaσ+σ+jaσ
 −
 σ 
 −
-​
+
   antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
 
 6. Mitä tämä antoi
@@ -1319,12 +1242,12 @@ Ratkaisi:
 
 ✓
 ✓ δt
-​
+
   esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
 
 ✓
 ✓ Säännölliselle 4-simplikaatiolle SRegge
-​
+
   on laskettu
 
 ✓
@@ -1346,7 +1269,7 @@ A∼2Ncos(S)
 Ei ratkaissut:
 
 ××δtδt
-​
+
   ei ole operaattori, jolla olisi ominaisarvot
 
 ×
@@ -1354,17 +1277,16 @@ Ei ratkaissut:
 
 ×
 × Prefaktori Nσ
-​
+
   ja sen 
 j
 j-skaalaus vaativat erillisen laskun
 
-××γ
-γ:n fyysinen arvo on avoin
+××γ γ:n fyysinen arvo on avoin
 
 7. Uudet avoimet kysymykset
 (Q7b2&#x27;) Onko olemassa eksakti kvanttiversio δt
-​
+
  :stä, joka ei ole pelkkä semiclassical-vaihe?
 Kandidaatteja:
 
@@ -1373,17 +1295,17 @@ Turaev–Viro 4D:ssä: on olemassa 4D-kvanttigravitaatiomalleja (Crane–Yetter,
 δ. Mutta ne eivät ole EPRL.
 
 Spin-verkon operaattori: yritä rakentaa operaattori, jonka ominaisarvot olisivat δt
-​
+
  . Ongelma: δt
-​
+
   ei ole paikallinen, ja se riippuu koko triangulaatiosta.
 
 EPRL:n laajennus: on ehdotettu malleja, joissa δt
-​
+
   on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
 
 (Q7b3&#x27;) Prefaktorin eksplisiittinen lasku. Nσ
-​
+
   ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
 
 (Q7b4&#x27;) 
@@ -1397,11 +1319,11 @@ Miksi
 
 (Q7b5&#x27;) Yhteys 2+1D:hen.
 2+1D:ssä δv
-​
+
   oli eksakti holonomian kulma; 3+1D:ssä δt
-​
+
   on vain vaihe. Onko olemassa rajalla (esim. γ→i), jossa δt
-​
+
  :stä tulee eksakti?
 
 (Q7b6&#x27;) &quot;Geometrisen&quot; reunadatan raja.
@@ -1411,13 +1333,13 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on &quot;ei-
 Kaksi luontevaa jatkoa:
 
 (A) Prefaktorin lasku. Laske Nσ
-​
+
   ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu 
 j
 j:n funktiona.
 
 (B)γ→iγ→i -raja. Tutki, mitä tapahtuu, kun γ→i (self-dual). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti, ja on mahdollista, että δt
-​
+
  :stä tulee eksakti (kuten 2+1D:ssä).
 
 Suosittelen (B):tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa vastata Q7b5&#x27;:een (yhteys 2+1D:hen). (A) on teknisempi.

@@ -201,7 +201,7 @@ Malli muistuttaa rakenteeltaan LQG:n spin-verkkoja (särmillä kytkennät, kärj
 </ul>
 <p>Vaihtoehtoisesti Q6 on kiinnostava teoreettinen kysymys, mutta vaatii yleisemmän analyysin kuin yhden kolmen kubitin mallin.</p>
 <p>Kumpi seuraavaksi – Q4 vai Q6?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (75.1 kt)</summary><div class="thinking-body">The user wants me to do the calculation: constraint formulation for the three-qubit triangle model, find the zero-eigenvalue subspace, define a candidate distance operator, compute holonomy on the constraint surface, and see if they satisfy a Regge-like relation.
+<details class="thinking"><summary>Deepseek-ajattelu (70.2 kt)</summary><div class="thinking-body">The user wants me to do the calculation: constraint formulation for the three-qubit triangle model, find the zero-eigenvalue subspace, define a candidate distance operator, compute holonomy on the constraint surface, and see if they satisfy a Regge-like relation.
 
 Let me work through this carefully.
 
@@ -213,14 +213,8 @@ j
 ⃗ (i)
 ⋅
 σ
-⃗ (j)H=2ω
-​ (σzA
-​ +σzB
-​ +σzC
-​
- )+J∑ 
-i&lt;j
-​
+⃗ (j)H=2ω(σzA+σzB+σzC)+J∑ i&lt;j
+
   
 σ
   
@@ -235,11 +229,8 @@ Wait, let me reconsider. The coupling I wrote was Vij=Jijσ
 ⃗ (i)
 ⋅
 σ
-⃗ (j)Vij
-​
- =J 
-ij
-​
+⃗ (j)Vij=Jij
+
   
 σ
   
@@ -249,10 +240,8 @@ ij
   
 (j)
  . Let me keep Jij
-​
-  possibly different, but for simplicity take Jij=JJij
-​
- =J.
+
+  possibly different, but for simplicity take Jij=J.
 
 Also, the Heisenberg coupling 
 σ
@@ -269,36 +258,23 @@ S
 ⃗ =12(σ
 ⃗ A+σ
 ⃗ B+σ
-⃗ C)S=21
-​ (σA+σB+σC). But σzA+σzB+σzC=2SzσzA
-​ +σzB
-​ +σzC
-​
- =2S 
-z
-​
+⃗ C)S=21(σA+σB+σC). But σzA+σzB+σzC=2Sz
+
  . So the whole 
 H
 H commutes with Sz
-​
+
   but not with 
 S
-⃗ 2S2
-  in general because... wait, ∑σzi=2Sz∑σzi
-​
- =2S 
-z
-​ andSzSz
-​
+⃗ 2S2 in general because... wait, ∑σzi=2Sz∑σzi=2SzandSzSz
+
   commutes with 
 S
-⃗ 2S2
- . So actually 
+⃗ 2S2 . So actually
 H
 H commutes with both 
 S
-⃗ 2S2andSzSz
-​ .SoH
+⃗ 2S2andSzSz.SoH
 H is diagonal in the ∣S,m⟩
 ∣S,m⟩ basis where 
 S
@@ -308,9 +284,8 @@ S∈{1/2,3/2} (for three spin-1/2).
 Let me use spin-1/2 operators: 
 s
 ⃗ i=12σ
-⃗ (i)si
-​ =21
-​
+⃗ (i)si=21
+
   
 σ
   
@@ -327,12 +302,8 @@ i
 s
 ⃗ jσ(i)
  ⋅ σ(j)=4si
-​
- ⋅ 
-s
-  
-j
-​ .∑i
+
+ ⋅ sj.∑i
 &lt;
 j
 s
@@ -345,70 +316,38 @@ s
 −
 3
 ⋅ 34)=12(S(S+1)
-− 94)∑
-i&lt;j
-​
+− 94)∑ i&lt;j
+
   
 s
   
 i
-​
- ⋅ 
-s
-  
-j
-​ =21
-​
- (S 
-2
- −∑s 
-i
-2
-​ )=21
-​
- (S(S+1)−3⋅ 
-4
-3
-​ )=21
-​
- (S(S+1)− 
-4
-9
-​ ).ForS=3/2S=3/2:12(154
+
+ ⋅ sj=21(S2
+ −∑s i2)=21
+
+ (S(S+1)−3⋅ 43)=21
+
+ (S(S+1)− 49).ForS=3/2S=3/2:12(154
 − 94)=12
-⋅ 64=3421
-​ (415
-​
- − 
-4
-9
-​ )=21
-​
- ⋅ 
-4
-6
-​ =43
-​ .ForS=1/2S=1/2:12(34
+⋅ 64=3421(415
+
+ − 49)=21
+
+ ⋅ 46=43.ForS=1/2S=1/2:12(34
 − 94)=12
 ⋅
 (
 − 64)=
-− 3421
-​ (43
-​
- − 
-4
-9
-​ )=21
-​
+− 3421(43
+
+ − 49)=21
+
  ⋅(− 
 4
 6
-​
- )=− 
-4
-3
-​ .So∑i
+
+ )=− 43.So∑i
 &lt;
 j
 σ
@@ -427,29 +366,21 @@ s
 j
 ∑ 
 i&lt;j
-​
+
   
 σ
   
 (i)
- ⋅ σ(j)=4∑
-i&lt;j
-​
+ ⋅ σ(j)=4∑ i&lt;j
+
   
 s
   
 i
-​
- ⋅ 
-s
-  
-j
-​ :S=3/2S=3/2:4
+
+ ⋅ sj:S=3/2S=3/2:4
 ⋅ 34=3
-4⋅ 
-4
-3
-​ =3S=1/2S=1/2:4
+4⋅ 43=3S=1/2S=1/2:4
 ⋅
 (
 − 34)=
@@ -458,28 +389,17 @@ j
 4⋅(− 
 4
 3
-​
+
  )=−3
 
-AndSz=12∑σziSz
-​ =21
-​ ∑σzi
-​
- , so ω2∑iσzi=ωSz2ω
-​
- ∑ 
-i
-​ σzi
-​
- =ωS 
-z
-​ .So:S=3/2S=3/2:H=ωm+3JH=ωm+3J, with
+AndSz=12∑σziSz=21∑σzi
+
+ , so ω2∑iσzi=ωSz2ω∑iσzi=ωSz.So:S=3/2S=3/2:H=ωm+3JH=ωm+3J, with
 m
 ∈
 {
 − 3/2,
-− 1/2,1/2,3/2}
-m∈{−3/2,−1/2,1/2,3/2}
+− 1/2,1/2,3/2} m∈{−3/2,−1/2,1/2,3/2}
 
 S=1/2S=1/2:H=ωm
 −
@@ -489,21 +409,18 @@ H=ωm−3J, with
 m
 ∈
 {
-− 1/2,1/2}
-m∈{−1/2,1/2}
+− 1/2,1/2} m∈{−1/2,1/2}
 
 Wait, but 
 H
 H needs to vanish on the physical states. So we need ωm+3J=0 or
 ω
 m
-− 3J=0
-ωm−3J=0.
+− 3J=0 ωm−3J=0.
 
 ForS=3/2S=3/2:m=
 − 3/2,
-− 1/2,1/2,3/2
-m=−3/2,−1/2,1/2,3/2. Zero requires ωm=
+− 1/2,1/2,3/2 m=−3/2,−1/2,1/2,3/2. Zero requires ωm=
 −
 3
 J
@@ -513,17 +430,8 @@ J/ω=−m/3:
 
 m
 =
-− 3/2
-m=−3/2: J/ω=1/2
-J/ω=1/2
-
-m
-=
-− 1/2
-m=−1/2: J/ω=1/6
-J/ω=1/6
-
-m=1/2m=1/2:J/ω=
+− 3/2 m=−3/2: J/ω=1/2m=
+− 1/2 m=−1/2: J/ω=1/6J/ω=1/6m=1/2m=1/2:J/ω=
 − 1/6
 J/ω=−1/6
 
@@ -532,19 +440,12 @@ m=3/2m=3/2:J/ω=
 J/ω=−1/2
 
 ForS=1/2S=1/2:m=
-− 1/2,1/2
-m=−1/2,1/2. Zero requires ωm=3J, so J/ω=m/3
-J/ω=m/3:
-
-m
-=
-− 1/2
-m=−1/2: J/ω=
+− 1/2,1/2 m=−1/2,1/2. Zero requires ωm=3J, so J/ω=m/3J/ω=m/3:m=
+− 1/2 m=−1/2: J/ω=
 − 1/6
 J/ω=−1/6
 
-m=1/2m=1/2:J/ω=1/6
-J/ω=1/6
+m=1/2m=1/2:J/ω=1/6J/ω=1/6
 
 So the zero-eigenvalue conditions are:
 
@@ -593,7 +494,7 @@ OK so that&#x27;s the constraint analysis. Let me now think about what to do nex
 Distance operator and holonomy on the constraint surface
 The user asked for:
 
-Constraint H∣Ψ⟩=0
+ConstraintH∣Ψ⟩=0H∣Ψ⟩=0
 
 Zero-eigenvalue subspace
 
@@ -627,7 +528,7 @@ ln
 ⟨
 σ
 ⃗ (j)⟩+3∣/4dij
-​
+
  =−ln∣⟨ 
 σ
   
@@ -655,41 +556,40 @@ i
 ⋅
 s
 ⃗ j⟩+3/4∣dij
-​
+
  =−ln∣⟨ 
 s
   
 i
-​
+
  ⋅ 
 s
   
 j
-​
+
  ⟩+3/4∣ or similar. Actually correlation length is typically 
 d
 ∼
 −
 ln
-⁡ ∣C∣
-d∼−ln∣C∣.
+⁡ ∣C∣ d∼−ln∣C∣.
 
 (b) Phase-based: dij
 ∝ ∣⟨σzi
 − σzj⟩∣dij
-​
+
  ∝∣⟨σ 
 z
 i
-​
+
  −σ 
 z
 j
-​
+
  ⟩∣ or the variance.
 
 (c) Constraint-induced: dij
-​
+
   = the phase difference in the Page-Wootters sense when one qubit is the clock.
 
 Hmm, this is a big calculation. Let me try to do something tractable.
@@ -727,29 +627,23 @@ i
 j
  ⟩=1. And ⟨σzi⟩=
 − 1⟨σzi
-​
+
  ⟩=−1 for all 
 i
 i.
 
 The holonomy would be: Uij=e
-− iHijτUij
-​
- =e 
+− iHijτUij=e
 −iH 
 ij
-​
+
  τ
  . Here Hij=ω2(σzi+σzj)+Jσ
 ⃗
 i
 ⋅
 σ
-⃗ jHij
-​ =2ω
-​ (σzi
-​ +σzj
-​ )+Jσi
+⃗ jHij=2ω(σzi+σzj)+Jσi
  ⋅ σjwithJ=ω/2J=ω/2.
 
 Let me compute. 
@@ -761,9 +655,9 @@ i
 ⃗ j=2Pij
 − 1σi
  ⋅ σj=2Pij
-​
+
  −1 where Pij
-​
+
   is the swap operator. Eigenvalues: 
 +
 1
@@ -772,9 +666,8 @@ i
 1
 −1 on singlet.
 
-σzi+σzjσzi
-​ +σzj
-​
+σzi+σzj
+
   on the 
 {
 ∣
@@ -799,28 +692,22 @@ On triplet states:
 ↑
 ⟩
 ∣↑↑⟩ ( Sz=+1Sz
-​
+
  =+1, energy from σz
-​
+
   terms = ωω),(∣
 ↑
 ↓ ⟩+∣
 ↓
 ↑ ⟩)/2
-(∣↑↓⟩+∣↓↑⟩)/ 
-2
-​ (Sz=0Sz
-​
- =0, 
-ω
-ω term = 0), 
+(∣↑↓⟩+∣↓↑⟩)/ 2(Sz=0Sz=0,ωω term = 0),
 ∣
 ↓
 ↓
 ⟩
 ∣↓↓⟩ ( Sz=
 − 1Sz
-​
+
  =−1, 
 ω
 ω term = 
@@ -838,76 +725,53 @@ i
   
 j
  =1. So Hij
-​
+
   eigenstates on triplet are just the Sz
-​
+
   eigenstates, eigenvalues ω,0,
 −
 ω
-ω,0,−ω, plus the triplet coupling +J=+ω/2
-+J=+ω/2.
+ω,0,−ω, plus the triplet coupling +J=+ω/2.
 
 Wait, I should be more careful. Let me redo. Hij=ω2(σzi+σzj)+Jσ
 ⃗
 i
 ⋅
 σ
-⃗ jHij
-​ =2ω
-​ (σzi
-​ +σzj
-​ )+Jσi
+⃗ jHij=2ω(σzi+σzj)+Jσi
  ⋅ σj.
 
 For the triplet states ∣t+⟩=∣
 ↑
 ↑ ⟩∣t+
-​
+
  ⟩=∣↑↑⟩, ∣t0⟩=(∣
 ↑
 ↓ ⟩+∣
 ↓
 ↑ ⟩)/2∣t0
-​
- ⟩=(∣↑↓⟩+∣↓↑⟩)/ 
-2
-​ ,∣t
+
+ ⟩=(∣↑↓⟩+∣↓↑⟩)/ 2,∣t
 − ⟩=∣
 ↓
 ↓
 ⟩
 ∣t 
 −
-​
+
  ⟩=∣↓↓⟩:
 
-(σzi+σzj)∣t+⟩=2∣t+⟩(σzi
-​ +σzj
-​
- )∣t 
-+
-​
- ⟩=2∣t 
-+
-​ ⟩(σzi+σzj)∣t0⟩=0(σzi
-​ +σzj
-​
- )∣t 
-0
-​ ⟩=0(σzi+σzj)∣t
+(σzi+σzj)∣t+⟩=2∣t+⟩(σzi+σzj)∣t+⟩=2∣t+⟩(σzi+σzj)∣t0⟩=0(σzi+σzj)∣t0⟩=0(σzi+σzj)∣t
 −
 ⟩
 =
 − 2∣t
-− ⟩(σzi
-​ +σzj
-​
- )∣t 
+− ⟩(σzi+σzj)∣t
 −
-​
+
  ⟩=−2∣t 
 −
-​
+
  ⟩
 
 σ
@@ -923,34 +787,16 @@ i
 j
  ∣t⟩=+1⋅∣t⟩ for all triplet states.
 
-SoHij∣t+⟩=(ω+J)∣t+⟩Hij
-​
- ∣t 
-+
-​
- ⟩=(ω+J)∣t 
-+
-​ ⟩,Hij∣t0⟩=J∣t0⟩Hij
-​
- ∣t 
-0
-​
- ⟩=J∣t 
-0
-​ ⟩,Hij∣t
+SoHij∣t+⟩=(ω+J)∣t+⟩Hij∣t+⟩=(ω+J)∣t+⟩,Hij∣t0⟩=J∣t0⟩Hij∣t0⟩=J∣t0⟩,Hij∣t
 − ⟩=(
 − ω+J)∣t
-− ⟩Hij
-​
- ∣t 
+− ⟩Hij∣t
 −
-​
+
  ⟩=(−ω+J)∣t 
 −
-​
- ⟩.
 
-Singlet ∣s⟩=(∣
+⟩.Singlet∣s⟩=(∣
 ↑
 ↓
 ⟩
@@ -958,14 +804,7 @@ Singlet ∣s⟩=(∣
 ∣
 ↓
 ↑ ⟩)/2
-∣s⟩=(∣↑↓⟩−∣↓↑⟩)/ 
-2
-​ :(σzi+σzj)∣s⟩=0(σzi
-​ +σzj
-​
- )∣s⟩=0
-
-σ
+∣s⟩=(∣↑↓⟩−∣↓↑⟩)/ 2:(σzi+σzj)∣s⟩=0(σzi+σzj)∣s⟩=0σ
 ⃗
 i
 ⋅
@@ -982,49 +821,24 @@ j
 
 Hij∣s⟩=
 − J∣s⟩Hij
-​
+
  ∣s⟩=−J∣s⟩
 
-WithJ=ω/2J=ω/2:Hij∣t+⟩=3ω2∣t+⟩Hij
-​
- ∣t 
-+
-​ ⟩=23ω
-​
- ∣t 
-+
-​ ⟩Hij∣t0⟩=ω2∣t0⟩Hij
-​
- ∣t 
-0
-​ ⟩=2ω
-​
- ∣t 
-0
-​ ⟩Hij∣t
+WithJ=ω/2J=ω/2:Hij∣t+⟩=3ω2∣t+⟩Hij∣t+⟩=23ω∣t+⟩Hij∣t0⟩=ω2∣t0⟩Hij∣t0⟩=2ω∣t0⟩Hij∣t
 −
 ⟩
 =
 − ω2∣t
-− ⟩Hij
-​
- ∣t 
+− ⟩Hij∣t
 −
-​
- ⟩=− 
-2
-ω
-​
- ∣t 
+
+ ⟩=− 2ω∣t
 −
-​ ⟩Hij∣s⟩=
+
+⟩Hij∣s⟩=
 − ω2∣s⟩Hij
-​
- ∣s⟩=− 
-2
-ω
-​
- ∣s⟩
+
+ ∣s⟩=− 2ω∣s⟩
 
 So there&#x27;s a 2-fold degeneracy at eigenvalue 
 − ω/2
@@ -1035,7 +849,7 @@ t
 ⟩
 ∣t 
 −
-​
+
  ⟩ and ∣s⟩).
 
 The state is 
@@ -1051,29 +865,22 @@ The state is
 C
 ∣↓↓↓⟩=∣t 
 −
-​
+
  ⟩ 
 AB
-​
+
  ⊗∣↓⟩ 
 C
-​
+
  .
 
 Now the holonomy 
 U
 △ =UCAUBCUABU
 △
-​
- =U 
-CA
-​
- U 
-BC
-​
- U 
-AB
-​
+
+=UCAUBCUAB
+
   acts on qubits ABC. Each 
 U
 U acts on two qubits.
@@ -1102,10 +909,7 @@ Step 1: Constraint
 
 We found eigenvalues. Let me restate:
 
-S=3/2S=3/2:H=ωm+3J
-H=ωm+3J
-
-S=1/2S=1/2:H=ωm
+S=3/2S=3/2:H=ωm+3JH=ωm+3JS=1/2S=1/2:H=ωm
 −
 3
 J
@@ -1126,10 +930,7 @@ j
  =3 in S=3/2 and
 −
 3
-−3 in S=1/2. And ωSz=ω2∑σziωSz
-​ =2ω
-​ ∑σzi
-​ .SoH=ωSz+J
+−3 in S=1/2. And ωSz=ω2∑σziωSz=2ω∑σzi.SoH=ωSz+J
 ⋅
 (
 sum of 
@@ -1138,13 +939,10 @@ sum of
 ⋅
 σ
 ⃗ )H=ωSz
-​
+
  +J⋅(sum of  
 σ
- ⋅ σ).S=3/2S=3/2:H=ωm+3J
-H=ωm+3J
-
-S=1/2S=1/2:H=ωm
+ ⋅ σ).S=3/2S=3/2:H=ωm+3JH=ωm+3JS=1/2S=1/2:H=ωm
 −
 3
 J
@@ -1156,17 +954,11 @@ S=3/2,m=
 − 3/2
 S=3/2,m=−3/2: J=ω/2J=ω/2S=3/2,m=
 − 1/2
-S=3/2,m=−1/2: J=ω/6J=ω/6S=3/2,m=1/2
-S=3/2,m=1/2: 
-J
-=
+S=3/2,m=−1/2: J=ω/6J=ω/6S=3/2,m=1/2S=3/2,m=1/2:J=
 − ω/6
 J=−ω/6
 
-S=3/2,m=3/2
-S=3/2,m=3/2: 
-J
-=
+S=3/2,m=3/2S=3/2,m=3/2:J=
 − ω/2
 J=−ω/2
 
@@ -1178,8 +970,7 @@ J
 − ω/6
 J=−ω/6
 
-S=1/2,m=1/2
-S=1/2,m=1/2: J=ω/6
+S=1/2,m=1/2S=1/2,m=1/2:J=ω/6J=ω/6
 
 So the special couplings are J/ω
 ∈ {±1/2,±1/6}
@@ -1227,14 +1018,12 @@ Unique state: ∣Ψ0⟩=∣
 ↓
 ↓
 ↓ ⟩∣Ψ0
-​
+
  ⟩=∣↓↓↓⟩.
 
-Observables:
-
-⟨σzi⟩=
+Observables:⟨σzi⟩=
 − 1⟨σzi
-​
+
  ⟩=−1 for all ii⟨σ
 ⃗
 i
@@ -1245,13 +1034,9 @@ i
 σ
   
 j
- ⟩=1 for all i,j
-i,j (all spins aligned)
+ ⟩=1 for all i,j i,j (all spins aligned)
 
-⟨σxi⟩=⟨σyi⟩=0⟨σxi
-​ ⟩=⟨σyi
-​
- ⟩=0
+⟨σxi⟩=⟨σyi⟩=0
 
 Step 3: Candidate distance operator
 
@@ -1264,7 +1049,7 @@ i
 ⋅
 σ
 ⃗ j⟩+1∣/2dij
-​
+
  =−ln∣⟨ 
 σ
   
@@ -1299,7 +1084,7 @@ i
 ⋅
 σ
 ⃗ j⟩∣dij
-​
+
  =−ln∣⟨ 
 σ
   
@@ -1318,40 +1103,30 @@ i
 ⋅
 σ
 ⃗ j⟩2∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​
+
+ =− κ1ln
+
   
 21+⟨σi
  ⋅ σj⟩
-​
+
   
-​
+
  ? Hmm at =1 gives 
 − 1κln
 ⁡ 1=0
 − 
 κ
 1
-​
+
  ln1=0. At 0 gives 
 − 1κln
 ⁡ (1/2)=ln
 ⁡
 2
 κ
-− 
-κ
-1
-​
- ln(1/2)= 
-κ
-ln2
-​
+− κ1ln(1/2)=κln2
+
  . Not infinite.
 
 Ordij=
@@ -1362,11 +1137,8 @@ i
 ⋅
 σ
 ⃗ j⟩+1∣dij
-​
- =− 
-κ
-1
-​ ln∣⟨σi
+
+ =− κ1ln∣⟨σi
  ⋅ 
 σ
   
@@ -1374,11 +1146,7 @@ j
  ⟩+1∣? At =1, gives 
 − 1κln
 ⁡ 2≠0
-− 
-κ
-1
-​
- ln2
+− κ1ln2
 
 =0.
 
@@ -1390,14 +1158,9 @@ i
 ⋅
 σ
 ⃗ j⟩2)dij
-​
- =− 
-κ
-1
-​ ln(21+⟨σi
- ⋅ σj⟩
-​
- ):
+
+ =− κ1ln(21+⟨σi
+ ⋅ σj⟩):
 
 At +1: 0
 
@@ -1413,16 +1176,9 @@ i
 ⋅
 σ
 ⃗ j⟩∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​ ⟨σi
- ⋅ σj⟩
-​
- :
+
+ =− κ1ln⟨σi
+ ⋅ σj⟩:
 
 At 1: 0
 
@@ -1431,15 +1187,14 @@ At 0: ∞
 I think the second is cleaner but has issue at 0. Let me use the shifted version.
 
 Actually, another candidate that&#x27;s more directly &quot;phase-like&quot;: consider ⟨σzi⟩⟨σzi
-​
+
  ⟩ as clock reading. Then dij=∣⟨σzi
-− σzj⟩∣dij
-​ =∣⟨σzi
-​
+− σzj⟩∣dij=∣⟨σzi
+
  −σ 
 z
 j
-​
+
  ⟩∣ or the variance.
 
 At the ground state 
@@ -1463,11 +1218,8 @@ i
 ⋅
 σ
 ⃗ j⟩+1∣/2dij
-​
- =− 
-κ
-1
-​ ln∣⟨σi
+
+ =− κ1ln∣⟨σi
  ⋅ 
 σ
   
@@ -1509,33 +1261,25 @@ Let me just present the calculation in the cleanest way possible and be honest a
 Step 4: Holonomy calculation
 
 For the two-qubit operator Uij(τ)=e
-− iHijτUij
-​
- (τ)=e 
-−iH 
-ij
-​ τwithHij=ω2(σzi+σzj)+Jσ
+− iHijτUij(τ)=e
+−iH ijτwithHij=ω2(σzi+σzj)+Jσ
 ⃗
 i
 ⋅
 σ
-⃗ jHij
-​ =2ω
-​ (σzi
-​ +σzj
-​ )+Jσi
+⃗ jHij=2ω(σzi+σzj)+Jσi
  ⋅ σj:
 
 Eigenbasis (for general JJ,ωω):∣t+⟩∣t+
-​
+
  ⟩: eigenvalue ω+Jω+J∣t0⟩∣t0
-​
+
  ⟩: eigenvalue JJ∣t
 −
 ⟩
 ∣t 
 −
-​
+
  ⟩: eigenvalue 
 − ω+J
 −ω+J
@@ -1545,14 +1289,12 @@ Eigenbasis (for general JJ,ωω):∣t+⟩∣t+
 J
 −J
 
-ForJ=ω/2J=ω/2:∣t+⟩∣t+
-​ ⟩:3ω223ω
-​
+ForJ=ω/2J=ω/2:∣t+⟩∣t+⟩:3ω223ω
+
  
 
-∣t0⟩∣t0
-​ ⟩:ω22ω
-​
+∣t0⟩∣t0⟩:ω22ω
+
  
 
 ∣
@@ -1561,7 +1303,7 @@ t
 ⟩
 ∣t 
 −
-​
+
  ⟩: 
 −
 ω
@@ -1569,7 +1311,7 @@ t
 − 
 2
 ω
-​
+
  
 
 ∣s⟩:
@@ -1579,23 +1321,16 @@ t
 − 
 2
 ω
-​
+
  
 
 Holonomy around triangle: 
 U
 △ =UCAUBCUABU
 △
-​
- =U 
-CA
-​
- U 
-BC
-​
- U 
-AB
-​
+
+=UCAUBCUAB
+
   on 3 qubits.
 
 Let me compute this on the constraint state 
@@ -1615,36 +1350,32 @@ UAB∣
 − iHABτ∣t
 − ⟩=eiωτ/2∣t
 − ⟩UAB
-​
+
  ∣↓↓⟩=e 
 −iH 
 AB
-​
+
  τ
  ∣↓↓⟩=e 
-−iH 
-AB
-​
- τ
- ∣t 
+−iH ABτ∣t
 −
-​ ⟩=eiωτ/2∣t
+
+⟩=eiωτ/2∣t
 −
-​ ⟩.SoUAB∣
+
+⟩.SoUAB∣
 ↓
 ↓
 ↓ ⟩=eiωτ/2∣
 ↓
 ↓
 ↓ ⟩UAB
-​
+
  ∣↓↓↓⟩=e 
 iωτ/2
  ∣↓↓↓⟩.
 
-Same for UBC
-​ andUCAUCA
-​ .SoU
+Same for UBCUBCandUCAUCA.SoU
 △
 ∣
 ↓
@@ -1656,7 +1387,7 @@ Same for UBC
 ⟩
 U 
 △
-​
+
  ∣↓↓↓⟩=e 
 3iωτ/2
  ∣↓↓↓⟩.
@@ -1670,7 +1401,7 @@ U
 △
 U 
 △
-​
+
   has a specific structure, and we&#x27;re evaluating it on a specific state.
 
 Interpretation:
@@ -1680,7 +1411,7 @@ U
 △
 U 
 △
-​
+
   is non-trivial in general (we showed commutators give non-zero contributions). But on the specific ground state 
 ∣
 ↓
@@ -1754,10 +1485,10 @@ Let me try to be explicit. In the computational basis
 )
 ∣S=3/2,m=−1/2⟩= 
 3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩).
 
 TheS=1/2S=1/2 states: there are 2. One is ∣S=1/2,m=1/2⟩1=12(∣
@@ -1769,18 +1500,11 @@ TheS=1/2S=1/2 states: there are 2. One is ∣S=1/2,m=1/2⟩1=12(∣
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣S=1/2,m=1/2⟩ 
-1
-​
- = 
-2
-​
+↑ ⟩)∣S=1/2,m=1/2⟩1=2
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩) (singlet in AB, up in C),
 the other is a symmetric combination.
 
@@ -1794,15 +1518,11 @@ S=1/2,m=1/2 states can be chosen as: ∣1/2,1/2,α⟩=12(∣
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣1/2,1/2,α⟩= 
-2
-​
+↑ ⟩)∣1/2,1/2,α⟩=2
+
  
 1
-​
+
  (∣↑↑↓⟩−∣↓↑↑⟩) (antisymmetric in AC, wait that&#x27;s not right either).
 
 Let me just use: standard CG says ∣1/2,1/2⟩
@@ -1818,8 +1538,7 @@ Let me just use: standard CG says ∣1/2,1/2⟩
 ↑
 ↑
 ⟩
-∣↑↑↓⟩,∣↑↓↑⟩,∣↓↑↑⟩ (each with m=1/2
-m=1/2).
+∣↑↑↓⟩,∣↑↓↑⟩,∣↓↑↑⟩ (each with m=1/2).
 
 Two orthogonal states exist. Let&#x27;s say: ∣1/2,1/2,I⟩=12(∣
 ↑
@@ -1830,15 +1549,11 @@ Two orthogonal states exist. Let&#x27;s say: ∣1/2,1/2,I⟩=12(∣
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣1/2,1/2,I⟩= 
-2
-​
+↑ ⟩)∣1/2,1/2,I⟩=2
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩) ∣1/2,1/2,II⟩=16(2∣
 ↑
 ↑
@@ -1854,23 +1569,15 @@ Two orthogonal states exist. Let&#x27;s say: ∣1/2,1/2,I⟩=12(∣
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣1/2,1/2,II⟩= 
-6
-​
+↑ ⟩)∣1/2,1/2,II⟩=6
+
  
 1
-​
+
  (2∣↑↑↓⟩−∣↑↓↑⟩−∣↓↑↑⟩)
 
-Wait I need to check. Let me verify these are in S=1/2 with m=1/2m=1/2.Sz=12∑σzSz
-​ =21
-​
- ∑σ 
-z
-​
+Wait I need to check. Let me verify these are in S=1/2 with m=1/2m=1/2.Sz=12∑σzSz=21∑σz
+
  , so m=1/2 means 2 ups and 1 down. Yes, all three basis states match.
 
 NowS2=∑si2+2∑i
@@ -1882,72 +1589,48 @@ NowS2=∑si2+2∑i
 i
 ⋅
 σ
-⃗ jS2=∑si2
-​
- +2∑ 
-i&lt;j
-​
+⃗ jS2=∑si2+2∑ i&lt;j
+
  s 
 i
-​
+
  ⋅s 
 j
-​
- =3⋅ 
-4
-3
-​ +21
-​
- ∑σ 
-i
- ⋅σ j=49
-​ +21
-​ ∑σi
+
+ =3⋅ 43+21∑σi
+ ⋅σ j=49+21∑σi
  ⋅ σj.
 
 Actually let me use S2=14∑σi
 ⋅
 σ
 j
-⋅ 2+94S2=41
-​
- ∑σ 
-i
+⋅ 2+94S2=41∑σi
  ⋅σ 
 j
  ⋅2+ 
 4
 9
-​
+
  ... hmm let me just directly check.
 
 S2=∑isi2+2∑i
 &lt; jsi
-⋅ sjS2=∑i
-​ si2
-​
- +2∑ 
-i&lt;j
-​
+⋅ sjS2=∑isi2+2∑ i&lt;j
+
  s 
 i
-​
+
  ⋅s 
 j
-​
- . With si=σi/2si
-​ =σi/2:S2=94+12∑i
+
+ . With si=σi/2si=σi/2:S2=94+12∑i
 &lt; jσi
-⋅ σjS2=49
-​ +21
-​
- ∑ 
-i&lt;j
-​
+⋅ σjS2=49+21∑ i&lt;j
+
  σ 
 i
- ⋅σ j.For∣S=1/2,m=1/2⟩
-∣S=1/2,m=1/2⟩: S2=3/4. So ∑σi
+ ⋅σ j.For∣S=1/2,m=1/2⟩∣S=1/2,m=1/2⟩:S2=3/4S2=3/4. So ∑σi
 ⋅ σj=2(3/4
 − 9/4)=
 − 3∑σi
@@ -1964,15 +1647,11 @@ j
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣1/2,1/2,I⟩= 
-2
-​
+↑ ⟩)∣1/2,1/2,I⟩=2
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩) — this looks like singlet in AB times up in C: 12(∣
 ↑
 ↓
@@ -1984,16 +1663,16 @@ j
 ⊗
 ∣
 ↑ ⟩C2
-​
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩) 
 AB
-​
+
  ⊗∣↑⟩ 
 C
-​
+
  .
 
 In this state, 
@@ -2001,33 +1680,26 @@ s
 A
 ⋅ sB=
 − 3/4sA
-​
+
  ⋅s 
 B
-​
+
  =−3/4 (singlet), and 
 s
 C
 ⋅ (sA+sB)=0sC
-​
- ⋅(s 
-A
-​
- +s 
-B
-​
- )=0 (since sA+sBsA
-​
- +s 
-B
-​
+
+ ⋅(s A+sB
+
+ )=0 (since sA+sB
+
   acts as 0 on singlet). So ∑si
 ⋅ sj=
 − 3/4∑si
-​
+
  ⋅s 
 j
-​
+
  =−3/4. So S2=9/4+2(
 − 3/4)=9/4
 − 3/2=3/4S2
@@ -2045,15 +1717,11 @@ For the second, I need a state orthogonal to ∣S=3/2,m=1/2⟩=13(∣
 ↑ ⟩+∣
 ↓
 ↑
-↑
-⟩
-)
-∣S=3/2,m=1/2⟩= 
-3
-​
+↑ ⟩)∣S=3/2,m=1/2⟩=3
+
  
 1
-​
+
  (∣↑↑↓⟩+∣↑↓↑⟩+∣↓↑↑⟩) and to ∣1/2,1/2,I⟩=12(∣
 ↑
 ↓
@@ -2063,15 +1731,11 @@ For the second, I need a state orthogonal to ∣S=3/2,m=1/2⟩=13(∣
 ∣
 ↓
 ↑
-↑
-⟩
-)
-∣1/2,1/2,I⟩= 
-2
-​
+↑ ⟩)∣1/2,1/2,I⟩=2
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩).
 
 Take16(2∣
@@ -2090,10 +1754,10 @@ Take16(2∣
 ↓
 ↑
 ↑ ⟩)6
-​
+
  
 1
-​
+
  (2∣↑↑↓⟩−∣↑↓↑⟩−∣↓↑↑⟩).
 
 Inner product with symmetric state: 
@@ -2104,7 +1768,7 @@ Inner product with symmetric state:
 − 1)/18=0
 (2−1−1)/ 
 18
-​
+
  =0. ✓
 Inner product with antisymmetric: 
 (
@@ -2120,9 +1784,8 @@ Inner product with antisymmetric:
 ⋅ 1)/12=0
 (−1⋅1−(−1)⋅1)/ 
 12
-​
- =0... wait let me compute: ⟨I∣
-candidate ⟩=12(
+
+ =0... wait let me compute: ⟨I∣candidate⟩=12(
 −
 1
 ⋅
@@ -2131,42 +1794,30 @@ candidate ⟩=12(
 −
 1
 )
-⋅ ...)
-⟨I∣candidate⟩= 
-2
-​
+⋅ ...)⟨I∣candidate⟩=2
+
  
 1
-​
+
  (−1⋅(−1/ 
 6
-​
+
  )+(−1)⋅...). Hmm let me just: ∣I⟩=12(0,
 − 1,1,0,0,...)∣I⟩=2
-​
+
  
 1
-​
+
  (0,−1,1,0,0,...) in the basis (↑↑↓, ↑↓↑, ↓↑↑) = positions 1, 2, 3. So ∣I⟩=(0,
 − 1/2,1/2)
-∣I⟩=(0,−1/ 
-2
-​
- ,1/ 
-2
-​
- ).
-
-Candidate =(2/6,
+∣I⟩=(0,−1/ 2,1/2).Candidate=(2/6,
 − 1/6,
 − 1/6)=(2/6
-​
+
  ,−1/ 
 6
-​
- ,−1/ 
-6
-​ ).⟨I∣cand⟩=0
+
+ ,−1/ 6).⟨I∣cand⟩=0
 ⋅ 26+
 −
 1
@@ -2178,46 +1829,43 @@ Candidate =(2/6,
 − 112=0
 ⟨I∣cand⟩=0⋅ 
 6
-​
+
  
-2
-​
- + 
-2
-​
+2+2
+
  
 −1
-​
+
  ⋅ 
 6
-​
+
  
 −1
-​
+
  + 
 2
-​
+
  
 1
-​
+
  ⋅ 
 6
-​
+
  
 −1
-​
+
  = 
 12
-​
+
  
 1
-​
+
  − 
 12
-​
+
  
 1
-​
+
  =0. ✓
 
 Good. So the 3D constraint subspace at J=ω/6 is spanned by:
@@ -2232,10 +1880,10 @@ Good. So the 3D constraint subspace at J=ω/6 is spanned by:
 ↓
 ↓
 ↑ ⟩)∣a⟩=3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩)
 
 ∣b⟩=12(∣
@@ -2248,10 +1896,10 @@ Good. So the 3D constraint subspace at J=ω/6 is spanned by:
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩) (singlet AB, up C)
 
 ∣c⟩=16(2∣
@@ -2270,10 +1918,10 @@ Good. So the 3D constraint subspace at J=ω/6 is spanned by:
 ↓
 ↑
 ↑ ⟩)∣c⟩=6
-​
+
  
 1
-​
+
  (2∣↑↑↓⟩−∣↑↓↑⟩−∣↓↑↑⟩)
 
 These states have different correlations. Let me compute 
@@ -2293,8 +1941,7 @@ j
 For∣a⟩∣a⟩ (symmetric, all
 m
 =
-− 1/2
-m=−1/2, 1 up 2 down): By symmetry, 
+− 1/2 m=−1/2, 1 up 2 down): By symmetry,
 ⟨
 σ
 ⃗
@@ -2329,7 +1976,8 @@ i
 3
 ∑ 
 i&lt;j
-​ ⟨σi
+
+⟨σi
  ⋅ 
 σ
   
@@ -2370,11 +2018,11 @@ i
 ⃗ j=2Pij
 − 1σi
  ⋅ σj=2Pij
-​
+
  −1 where Pij
-​
+
   is swap. For symmetric (triplet) states, Pij=+1Pij
-​
+
  =+1, so 
 σ
 ⃗
@@ -2419,23 +2067,16 @@ s
 ⋅ 3/4)=12(15/4
 − 9/4)=12
 ⋅ 6/4=3/4∑si
-​
- ⋅ 
-s
-  
-j
-​ =21
-​
- (S 
-2
+
+ ⋅ sj=21(S2
  −3⋅3/4)= 
 2
 1
-​
+
  (15/4−9/4)= 
 2
 1
-​
+
  ⋅6/4=3/4 for S=3/2S=3/2.Andσ
 ⃗
 i
@@ -2448,12 +2089,12 @@ i
 s
 ⃗ jσi
  ⋅ σj=4si
-​
+
  ⋅ 
 s
   
 j
-​
+
  , so ∑=4
 ⋅ 3/4=3
 ∑=4⋅3/4=3. ✓
@@ -2508,44 +2149,27 @@ In∣b⟩=12(∣
 ⊗
 ∣
 ↑ ⟩C∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩) 
 AB
-​
- ⊗∣↑⟩ 
-C
-​
- .
 
-σ
+ ⊗∣↑⟩ C.σ
 ⃗
 A
 ⋅
 σ
 ⃗ C=σxAσxC+σyAσyC+σzAσzCσA
- ⋅ σC=σxA
-​ σxC
-​ +σyA
-​ σyC
-​ +σzA
-​ σzC
-​
- .
+ ⋅ σC=σxAσxC+σyAσyC+σzAσzC.
 
-On singlet AB: ⟨σxA⟩=⟨σyA⟩=⟨σzA⟩=0⟨σxA
-​ ⟩=⟨σyA
-​ ⟩=⟨σzA
-​
- ⟩=0, similarly for B. But we want the correlated term ⟨σxAσxC⟩=⟨σxA⟩⟨σxC⟩=0⟨σxA
-​ σxC
-​ ⟩=⟨σxA
-​ ⟩⟨σxC
-​
+On singlet AB: ⟨σxA⟩=⟨σyA⟩=⟨σzA⟩=0⟨σxA⟩=⟨σyA⟩=⟨σzA
+
+ ⟩=0, similarly for B. But we want the correlated term ⟨σxAσxC⟩=⟨σxA⟩⟨σxC⟩=0⟨σxAσxC⟩=⟨σxA⟩⟨σxC
+
  ⟩=0 (since σxA
-​
+
   has zero expectation on singlet, and C is product). Similarly for y and z. So 
 ⟨
 σ
@@ -2556,22 +2180,17 @@ A
 ⃗ C⟩=0⟨σA
  ⋅ σC⟩=0.
 
-Wait but ⟨σzAσzC⟩=⟨σzA⟩⟨σzC⟩⟨σzA
-​ σzC
-​ ⟩=⟨σzA
-​ ⟩⟨σzC
-​
+Wait but ⟨σzAσzC⟩=⟨σzA⟩⟨σzC⟩⟨σzAσzC⟩=⟨σzA⟩⟨σzC
+
  ⟩. On singlet, ⟨σzA⟩=0⟨σzA
-​
+
  ⟩=0. On up C, ⟨σzC⟩=1⟨σzC
-​
+
  ⟩=1. So ⟨σzAσzC⟩=0
-⋅ 1=0⟨σzA
-​ σzC
-​
- ⟩=0⋅1=0. OK. And σxAσxCσxA
-​ σxC
-​
+⋅ 1=0⟨σzAσzC
+
+ ⟩=0⋅1=0. OK. And σxAσxC
+
   similarly = 0. So 
 ⟨
 σ
@@ -2595,8 +2214,7 @@ Sum =
 =
 −
 3
-∑=−3 for S=1/2
-S=1/2...
+∑=−3 for S=1/2S=1/2...
 
 Wait, let me recompute for ∣b⟩∣b⟩.∑si
 ⋅ sj=14∑σ
@@ -2607,13 +2225,10 @@ i
 ⃗ j=14(
 − 1+0+0)=
 − 1/4∑si
-​
- ⋅s 
-j
-​ =41
-​ ∑σi
+
+ ⋅s j=41∑σi
  ⋅ σj=41
-​
+
  (−1+0+0)=−1/4.
 
 S2=9/4+2
@@ -2636,21 +2251,14 @@ Hmm, error somewhere. Let me recompute.
 ⊗
 ∣
 ↑ ⟩C∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩) 
 AB
-​
- ⊗∣↑⟩ 
-C
-​ .Sz=12(σzA+σzB+σzC)Sz
-​ =21
-​ (σzA
-​ +σzB
-​ +σzC
-​ ).On∣
+
+ ⊗∣↑⟩ C.Sz=12(σzA+σzB+σzC)Sz=21(σzA+σzB+σzC).On∣
 ↑
 ↓ ⟩AB
 ⊗
@@ -2660,12 +2268,10 @@ C
 C
 ∣↑↓⟩ 
 AB
-​
- ⊗∣↑⟩ 
-C
-​ :12(1
+
+ ⊗∣↑⟩ C:12(1
 − 1+1)=1/221
-​
+
  (1−1+1)=1/2
 
 On 
@@ -2679,49 +2285,34 @@ On
 C
 ∣↓↑⟩ 
 AB
-​
- ⊗∣↑⟩ 
-C
-​ :12(
+
+ ⊗∣↑⟩ C:12(
 − 1+1+1)=1/221
-​
+
  (−1+1+1)=1/2
 
 OK, so Sz=1/2Sz
-​
+
  =1/2. Good.
 
 NowS2=Sz2+12(S+S
 −
 +
 S
-− S+)S2=Sz2
-​ +21
-​
- (S 
-+
-​
- S 
+− S+)S2=Sz2+21(S+S
 −
-​
+
  +S 
 −
-​
- S 
-+
-​ ).Sz2=1/4Sz2
-​ =1/4.S+S+
-​
+
+S+).Sz2=1/4Sz2=1/4.S+S+
+
   raises total spin. On a state with m=1/2, applying S+
-​
+
   can give m=3/2 component or 0.
 
-For∣b⟩∣b⟩:S+=∑isi+S+
-​
- =∑ 
-i
-​ si+
-​
+For∣b⟩∣b⟩:S+=∑isi+S+=∑isi+
+
  . Acting on 
 ∣
 ↑
@@ -2731,17 +2322,12 @@ i
 C
 ∣↑↓⟩ 
 AB
-​
- ∣↑⟩ 
-C
-​ gives:sA+sA+
-​
+
+ ∣↑⟩ Cgives:sA+sA+
+
  : 0 (A is up)
 
-sB+
-​
- : 
-∣
+sB+:∣
 ↑
 ↑
 ⟩
@@ -2757,7 +2343,7 @@ sB+
 ∣↑↑↑⟩
 
 sC+
-​
+
  : 0 (C is up)
 
 SoS+∣
@@ -2769,10 +2355,10 @@ SoS+∣
 ↑
 ↑
 ↑ ⟩S+
-​
+
  ∣↑↓⟩∣↑⟩=∣↑↑↑⟩.
 
-Similarly S+∣
+SimilarlyS+∣
 ↓
 ↑
 ⟩
@@ -2781,7 +2367,7 @@ Similarly S+∣
 ↑
 ↑
 ↑ ⟩S+
-​
+
  ∣↓↑⟩∣↑⟩=∣↑↑↑⟩.
 
 SoS+∣b⟩=12(∣
@@ -2793,41 +2379,37 @@ SoS+∣b⟩=12(∣
 ∣
 ↑
 ↑
-↑ ⟩)=0S+
-​
- ∣b⟩= 
-2
-​
+↑ ⟩)=0S+∣b⟩=2
+
  
 1
-​
+
  (∣↑↑↑⟩−∣↑↑↑⟩)=0.
 
 SoS+∣b⟩=0S+
-​
+
  ∣b⟩=0. Then S+S
-− ∣b⟩=0S+
-​
- S 
+− ∣b⟩=0S+S
 −
-​
+
  ∣b⟩=0.
 
 S
 − ∣b⟩S
 −
-​
+
  ∣b⟩: 
 S
 − =∑si
 −
 S 
 −
-​
+
  =∑s 
 i
 −
-​ .sA
+
+.sA
 −
 ∣
 ↑
@@ -2841,7 +2423,7 @@ i
 ∣
 ↑ ⟩sA
 −
-​
+
  ∣↑↓⟩∣↑⟩=∣↓↓⟩∣↑⟩
 
 s
@@ -2854,7 +2436,7 @@ B
 ∣
 ↑ ⟩=0sB
 −
-​
+
  ∣↑↓⟩∣↑⟩=0
 
 s
@@ -2872,7 +2454,7 @@ C
 ∣
 ↓ ⟩sC
 −
-​
+
  ∣↑↓⟩∣↑⟩=∣↑↓⟩∣↓⟩
 
 So 
@@ -2893,7 +2475,7 @@ S
 ⟩
 S 
 −
-​
+
  ∣↑↓⟩∣↑⟩=∣↓↓↑⟩+∣↑↓↓⟩.
 
 Similarly for 
@@ -2922,7 +2504,7 @@ S
 ⟩
 S 
 −
-​
+
  ∣↓↑⟩∣↑⟩=∣↓↓↑⟩+∣↓↑↓⟩.
 
 So 
@@ -2938,13 +2520,13 @@ S
 ↑
 ↓ ⟩)S
 −
-​
+
  ∣b⟩= 
 2
-​
+
  
 1
-​
+
  (∣↑↓↓⟩−∣↓↑↓⟩).
 
 ThenS+S
@@ -2956,42 +2538,31 @@ ThenS+S
 − S+∣
 ↓
 ↑
-↓ ⟩)S+
-​
- S 
+↓ ⟩)S+S
 −
-​
+
  ∣b⟩= 
 2
-​
+
  
-1
-​
- (S 
-+
-​
+1(S+
+
  ∣↑↓↓⟩−S 
 +
-​
+
  ∣↓↑↓⟩).
 
 S+∣
 ↑
 ↓
 ↓ ⟩S+
-​
- ∣↑↓↓⟩: sB+
-​
-  gives 
-∣
+
+ ∣↑↓↓⟩: sB+sB+gives∣
 ↑
 ↑
 ↓
 ⟩
-∣↑↑↓⟩; sC+
-​
-  gives 
-∣
+∣↑↑↓⟩; sC+sC+gives∣
 ↑
 ↓
 ↑
@@ -3011,19 +2582,13 @@ S+∣
 ↓
 ↑
 ↓ ⟩S+
-​
- ∣↓↑↓⟩: sA+
-​
-  gives 
-∣
+
+ ∣↓↑↓⟩: sA+sA+gives∣
 ↑
 ↑
 ↓
 ⟩
-∣↑↑↓⟩; sC+
-​
-  gives 
-∣
+∣↑↑↓⟩; sC+sC+gives∣
 ↓
 ↑
 ↑
@@ -3049,17 +2614,15 @@ SoS+S
 ∣
 ↓
 ↑
-↑ ⟩)S+
-​
- S 
+↑ ⟩)S+S
 −
-​
+
  ∣b⟩= 
 2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩).
 
 Wait:(∣
@@ -3102,17 +2665,15 @@ SoS+S
 ∣
 ↓
 ↑
-↑ ⟩)S+
-​
- S 
+↑ ⟩)S+S
 −
-​
+
  ∣b⟩= 
 2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩).
 
 But∣b⟩=12(∣
@@ -3125,21 +2686,19 @@ But∣b⟩=12(∣
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩).
 
 SoS+S
-− ∣b⟩=∣b⟩S+
-​
- S 
+− ∣b⟩=∣b⟩S+S
 −
-​
+
  ∣b⟩=∣b⟩!
 
-Therefore S2∣b⟩=(1/4+1/2
+ThereforeS2∣b⟩=(1/4+1/2
 ⋅ 1)∣b⟩=3/4∣b⟩S2
  ∣b⟩=(1/4+1/2⋅1)∣b⟩=3/4∣b⟩. ✓
 
@@ -3164,9 +2723,7 @@ Wait:S2=94+12∑σ
 i
 ⋅
 σ
-⃗ jS2=49
-​ +21
-​ ∑σi
+⃗ jS2=49+21∑σi
  ⋅ 
 σ
   
@@ -3229,10 +2786,10 @@ C
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩).
 
 σ
@@ -3241,45 +2798,15 @@ A
 ⋅
 σ
 ⃗ C=σzAσzC+σxAσxC+σyAσyCσA
- ⋅ σC=σzA
-​ σzC
-​ +σxA
-​ σxC
-​ +σyA
-​ σyC
-​
-  (times 2 for off-diagonal, but let me use σασα
-​
- σ 
-α
-​
-  sum):
+ ⋅ σC=σzAσzC+σxAσxC+σyAσyC
 
-Actually 
-σ
+  (times 2 for off-diagonal, but let me use σασασασαsum):Actuallyσ
 ⃗
 ⋅
 σ
 ⃗ =σxσx+σyσy+σzσzσ
- ⋅ σ=σx
-​
- σ 
-x
-​
- +σ 
-y
-​
- σ 
-y
-​
- +σ 
-z
-​
- σ 
-z
-​ .σzAσzCσzA
-​ σzC
-​
+ ⋅ σ=σxσx+σyσy+σzσz.σzAσzCσzAσzC
+
  : diagonal. On 
 ∣
 ↑
@@ -3307,10 +2834,8 @@ z
 ⟨b∣σzAσzC∣b⟩=12(1
 −
 (
-− 1))⟨b∣σzA
-​ σzC
-​ ∣b⟩=21
-​
+− 1))⟨b∣σzAσzC∣b⟩=21
+
  (1−(−1))... let me be careful:
 
 ⟨b∣O∣b⟩=12[(⟨
@@ -3331,16 +2856,11 @@ z
 ∣
 ↓
 ↑
-↑ ⟩)]
-⟨b∣O∣b⟩= 
-2
-1
-​
+↑ ⟩)]⟨b∣O∣b⟩=21
+
  [(⟨↑↓↑∣−⟨↓↑↑∣)O(∣↑↓↑⟩−∣↓↑↑⟩)].
 
-IfO=σzAσzCO=σzA
-​ σzC
-​ :O∣
+IfO=σzAσzCO=σzAσzC:O∣
 ↑
 ↓
 ↑ ⟩=∣
@@ -3369,17 +2889,14 @@ O∣↓↑↑⟩=−∣↓↑↑⟩. So O∣b⟩=12(∣
 ↓
 ↑
 ↑ ⟩)O∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩+∣↓↑↑⟩).
 
-⟨b∣O∣b⟩=12(1+1)=1
-⟨b∣O∣b⟩= 
-2
-1
-​
+⟨b∣O∣b⟩=12(1+1)=1⟨b∣O∣b⟩=21
+
  (1+1)=1? No: ⟨b∣=12(⟨
 ↑
 ↓
@@ -3390,19 +2907,16 @@ O∣↓↑↑⟩=−∣↓↑↑⟩. So O∣b⟩=12(∣
 ↓
 ↑
 ↑ ∣)⟨b∣=2
-​
+
  
 1
-​
+
  (⟨↑↓↑∣−⟨↓↑↑∣). So ⟨b∣O∣b⟩=12[1
 −
 (
 − 1)]
-⋅
-⟨b∣O∣b⟩= 
-2
-1
-​
+⋅ ⟨b∣O∣b⟩=21
+
  [1−(−1)]⋅ ... let me just: ⟨b∣O∣b⟩=12[⟨
 ↑
 ↓
@@ -3433,13 +2947,8 @@ O∣↓↑↑⟩=−∣↓↑↑⟩. So O∣b⟩=12(∣
 ↑ ∣O∣
 ↑
 ↓
-↑
-⟩
-]
-⟨b∣O∣b⟩= 
-2
-1
-​
+↑ ⟩]⟨b∣O∣b⟩=21
+
  [⟨↑↓↑∣O∣↑↓↑⟩+⟨↓↑↑∣O∣↓↑↑⟩−⟨↑↓↑∣O∣↓↑↑⟩−⟨↓↑↑∣O∣↑↓↑⟩]
 
 =12[1+(
@@ -3449,7 +2958,7 @@ O∣↓↑↑⟩=−∣↓↑↑⟩. So O∣b⟩=12(∣
 −
 0
 − 0]=0=21
-​
+
  [1+(−1)−0−0]=0.
 
 Wait: 
@@ -3497,17 +3006,11 @@ O∣↓↑↑⟩=−∣↓↑↑⟩, so
 ⟨↑↓↑∣O∣↓↑↑⟩=−⟨↑↓↑∣↓↑↑⟩=0 (orthogonal).
 
 So⟨b∣σzAσzC∣b⟩=12[1
-− 1]=0⟨b∣σzA
-​ σzC
-​ ∣b⟩=21
-​
+− 1]=0⟨b∣σzAσzC∣b⟩=21
+
  [1−1]=0. OK.
 
-Similarly σxAσxCσxA
-​ σxC
-​
- : 
-∣
+SimilarlyσxAσxCσxAσxC:∣
 ↑
 ↓
 ↑
@@ -3520,9 +3023,7 @@ Similarly σxAσxCσxA
 ↓
 ⟩
 ∣↓↑↓⟩. Not in span of ∣b⟩
-∣b⟩&#x27;s components. So ⟨b∣σxAσxC∣b⟩=0⟨b∣σxA
-​ σxC
-​ ∣b⟩=0.So⟨σ
+∣b⟩&#x27;s components. So ⟨b∣σxAσxC∣b⟩=0⟨b∣σxAσxC∣b⟩=0.So⟨σ
 ⃗
 A
 ⋅
@@ -3550,28 +3051,24 @@ C
 ↑ ⟩AB∣
 ↑ ⟩C)=∣s⟩AB∣
 ↑ ⟩C∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓⟩ 
 AB
-​
+
  ∣↑⟩ 
 C
-​
+
  −∣↓↑⟩ 
 AB
-​
+
+ ∣↑⟩ C)=∣s⟩AB
+
  ∣↑⟩ 
 C
-​
- )=∣s⟩ 
-AB
-​
- ∣↑⟩ 
-C
-​
+
  . Yes, singlet AB. So 
 σ
 ⃗
@@ -3587,7 +3084,7 @@ B
   
 B
  =−1 on ∣s⟩AB
-​
+
  . ✓
 
 So∑=
@@ -3608,9 +3105,7 @@ Let me recheck S2=94+12∑σ
 i
 ⋅
 σ
-⃗ jS2=49
-​ +21
-​ ∑σi
+⃗ jS2=49+21∑σi
  ⋅ σj.S2=∑isi2+2∑i
 &lt; jsi
 ⋅ sj=3
@@ -3625,41 +3120,27 @@ i
 i
 ⋅
 σ
-⃗ jS2=∑i
-​ si2
-​
- +2∑ 
-i&lt;j
-​
+⃗ jS2=∑isi2+2∑ i&lt;j
+
  s 
 i
-​
+
  ⋅s 
 j
-​
- =3⋅ 
-4
-3
-​
- +2∑ 
-i&lt;j
-​
+
+ =3⋅ 43+2∑ i&lt;j
+
   
 4
 1
-​
+
   
 σ
   
 i
- ⋅ σj=49
-​ +21
-​ ∑σi
- ⋅ σj.ForS=1/2S=1/2:3/4=9/4+12∑
-3/4=9/4+ 
-2
-1
-​
+ ⋅ σj=49+21∑σi
+ ⋅ σj.ForS=1/2S=1/2:3/4=9/4+12∑3/4=9/4+21
+
  ∑, so ∑=2(3/4
 − 9/4)=
 −
@@ -3681,29 +3162,20 @@ A
 σ
 ⃗ BσA
  ⋅ σBon∣b⟩∣b⟩.∣b⟩=∣s⟩AB∣
-↑
-⟩
-C
-∣b⟩=∣s⟩ 
-AB
-​
- ∣↑⟩ 
-C
-​ where∣s⟩AB=12(∣
+↑ ⟩C∣b⟩=∣s⟩AB
+
+ ∣↑⟩ Cwhere∣s⟩AB=12(∣
 ↑
 ↓
 ⟩
 −
 ∣
 ↓
-↑ ⟩)∣s⟩AB
-​
- = 
-2
-​
+↑ ⟩)∣s⟩AB=2
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩).
 
 σ
@@ -3714,7 +3186,7 @@ A
 ⃗ B=2PAB
 − 1σA
  ⋅ σB=2PAB
-​
+
  −1 where 
 P
 P swaps. On singlet ∣s⟩∣s⟩,P∣s⟩=
@@ -3751,9 +3223,8 @@ B
 
 For AC and BC, let me compute more carefully.
 
-σxAσxCσxA
-​ σxC
-​
+σxAσxC
+
  : flips A and C. ∣b⟩=12(∣
 ↑
 ↓
@@ -3764,10 +3235,10 @@ For AC and BC, let me compute more carefully.
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩). σxAσxC∣b⟩=12(∣
 ↓
 ↓
@@ -3777,28 +3248,21 @@ For AC and BC, let me compute more carefully.
 ∣
 ↑
 ↑
-↓ ⟩)σxA
-​ σxC
-​
- ∣b⟩= 
-2
-​
+↓ ⟩)σxAσxC∣b⟩=2
+
  
 1
-​
+
  (∣↓↓↓⟩−∣↑↑↓⟩).
 
 This is orthogonal to ∣b⟩ (different Sz
-​
- ). So ⟨b∣σxAσxC∣b⟩=0⟨b∣σxA
-​ σxC
-​ ∣b⟩=0.σyAσyCσyA
-​ σyC
-​
+
+ ). So ⟨b∣σxAσxC∣b⟩=0⟨b∣σxAσxC∣b⟩=0.σyAσyCσyAσyC
+
  : flips A and C with sign. σy∣
 ↑ ⟩=i∣
 ↓ ⟩σy
-​
+
  ∣↑⟩=i∣↓⟩, σy∣
 ↓
 ⟩
@@ -3807,13 +3271,12 @@ This is orthogonal to ∣b⟩ (different Sz
 i
 ∣
 ↑ ⟩σy
-​
+
  ∣↓⟩=−i∣↑⟩. σyAσyC∣
 ↑
 ↓
-↑ ⟩σyA
-​ σyC
-​
+↑ ⟩σyAσyC
+
  ∣↑↓↑⟩: A gets 
 i
 ↓
@@ -3854,7 +3317,7 @@ Similarly for
 Hmm wait, signs. σy∣
 ↑ ⟩=i∣
 ↓ ⟩σy
-​
+
  ∣↑⟩=i∣↓⟩ and σy∣
 ↓
 ⟩
@@ -3863,7 +3326,7 @@ Hmm wait, signs. σy∣
 i
 ∣
 ↑ ⟩σy
-​
+
  ∣↓⟩=−i∣↑⟩.
 
 σyAσyC∣
@@ -3883,20 +3346,15 @@ i
 ↓
 ↑
 ?
-↓ ⟩σyA
-​ σyC
-​
+↓ ⟩σyAσyC
+
  ∣↑↓↑⟩=(i↓ 
 A
-​
+
  )⊗↓ 
 B
-​
- ⊗(i↓ 
-C
-​
- )=i 
-2
+
+ ⊗(i↓ C)=i2
  ∣↓↑?↓⟩... no wait, state is 
 ∣
 ↑
@@ -3912,29 +3370,27 @@ C
 C
 ∣↑⟩ 
 A
-​
+
  ∣↓⟩ 
 B
-​
+
  ∣↑⟩ 
 C
-​
- . Apply σyA
-​ :i∣
+
+ . Apply σyAσyA:i∣
 ↓
 ⟩
 A
 i∣↓⟩ 
 A
-​
- . Apply σyC
-​ :i∣
+
+ . Apply σyCσyC:i∣
 ↓
 ⟩
 C
 i∣↓⟩ 
 C
-​
+
  . So result: 
 i
 ⋅
@@ -3951,13 +3407,13 @@ i
 ⟩
 i⋅i∣↓⟩ 
 A
-​
+
  ∣↓⟩ 
 B
-​
+
  ∣↓⟩ 
 C
-​
+
  =−∣↓↑↓⟩. Wait, B is unchanged: 
 ∣
 ↓
@@ -3965,7 +3421,7 @@ C
 B
 ∣↓⟩ 
 B
-​
+
  . So 
 −
 ∣
@@ -3976,40 +3432,34 @@ B
 C
 −∣↓⟩ 
 A
-​
+
  ∣↓⟩ 
 B
-​
+
  ∣↓⟩ 
 C
-​
+
  . OK.
 
 σyAσyC∣
 ↓
 ↑
-↑ ⟩σyA
-​ σyC
-​
- ∣↓↑↑⟩: σyA
-​
-  gives 
+↑ ⟩σyAσyC
+
+ ∣↓↑↑⟩: σyAσyAgives
 −
 i
 ∣
 ↑
 ⟩
 A
-−i∣↑⟩ 
-A
-​ ;σyCσyC
-​ givesi∣
+−i∣↑⟩ A;σyCσyCgivesi∣
 ↓
 ⟩
 C
 i∣↓⟩ 
 C
-​
+
  . Product: 
 −
 i
@@ -4025,13 +3475,13 @@ i
 ⟩
 −i⋅i∣↑⟩ 
 A
-​
+
  ∣↑⟩ 
 B
-​
+
  ∣↓⟩ 
 C
-​
+
  =∣↑↑↓⟩.
 
 SoσyAσyC∣b⟩=12(
@@ -4045,25 +3495,16 @@ SoσyAσyC∣b⟩=12(
 ∣
 ↑
 ↑
-↓ ⟩)σyA
-​ σyC
-​
- ∣b⟩= 
-2
-​
+↓ ⟩)σyAσyC∣b⟩=2
+
  
 1
-​
- (−∣↓↓↓⟩−∣↑↑↓⟩), orthogonal to ∣b⟩. So ⟨b∣σyAσyC∣b⟩=0⟨b∣σyA
-​ σyC
-​
+
+ (−∣↓↓↓⟩−∣↑↑↓⟩), orthogonal to ∣b⟩. So ⟨b∣σyAσyC∣b⟩=0⟨b∣σyAσyC
+
  ∣b⟩=0. ✓
 
-σzAσzC∣b⟩σzA
-​ σzC
-​
- ∣b⟩: 
-∣
+σzAσzC∣b⟩:∣
 ↑
 ↓
 ↑ ⟩→(+1)(+1)∣
@@ -4099,22 +3540,16 @@ SoσzAσzC∣b⟩=12(∣
 ↑ ⟩+∣
 ↓
 ↑
-↑ ⟩)σzA
-​ σzC
-​
- ∣b⟩= 
-2
-​
+↑ ⟩)σzAσzC∣b⟩=2
+
  
 1
-​
+
  (∣↑↓↑⟩+∣↓↑↑⟩).
 
 ⟨b∣σzAσzC∣b⟩=12(1
-− 1)⟨b∣σzA
-​ σzC
-​ ∣b⟩=21
-​
+− 1)⟨b∣σzAσzC∣b⟩=21
+
  (1−1)... let me compute:
 
 ⟨b∣=12(⟨
@@ -4127,10 +3562,10 @@ SoσzAσzC∣b⟩=12(∣
 ↓
 ↑
 ↑ ∣)⟨b∣=2
-​
+
  
 1
-​
+
  (⟨↑↓↑∣−⟨↓↑↑∣). ∣b⟩=12(∣
 ↑
 ↓
@@ -4141,25 +3576,21 @@ SoσzAσzC∣b⟩=12(∣
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩). σzAσzC∣b⟩=12(∣
 ↑
 ↓
 ↑ ⟩+∣
 ↓
 ↑
-↑ ⟩)σzA
-​ σzC
-​
- ∣b⟩= 
-2
-​
+↑ ⟩)σzAσzC∣b⟩=2
+
  
 1
-​
+
  (∣↑↓↑⟩+∣↓↑↑⟩).
 
 ⟨b∣σzAσzC∣b⟩=12[⟨
@@ -4196,15 +3627,13 @@ SoσzAσzC∣b⟩=12(∣
 ∣
 ↓
 ↑
-↑ ⟩]⟨b∣σzA
-​ σzC
-​ ∣b⟩=21
-​
+↑ ⟩]⟨b∣σzAσzC∣b⟩=21
+
  [⟨↑↓↑∣↑↓↑⟩+⟨↑↓↑∣↓↑↑⟩−⟨↓↑↑∣↑↓↑⟩−⟨↓↑↑∣↓↑↑⟩] =12[1+0
 −
 0
 − 1]=0=21
-​
+
  [1+0−0−1]=0. ✓
 
 So⟨σ
@@ -4231,26 +3660,16 @@ Hmm so my direct computation gives
 
 S2=∑isi2+2∑i
 &lt; jsi
-⋅ sjS2=∑i
-​ si2
-​
- +2∑ 
-i&lt;j
-​
+⋅ sjS2=∑isi2+2∑ i&lt;j
+
  s 
 i
-​
- ⋅s 
-j
-​ .si=σi/2si
-​
- =σ 
-i
-​
+
+ ⋅s j.si=σi/2si=σi
+
  /2, so si2=3/4si2
-​
- =3/4 for spin-1/2. ∑si2=9/4∑si2
-​ =9/4.2∑si
+
+ =3/4 for spin-1/2. ∑si2=9/4∑si2=9/4.2∑si
 ⋅ sj=2
 ⋅ ∑14σ
 ⃗
@@ -4263,35 +3682,32 @@ i
 ⋅
 σ
 ⃗ j2∑si
-​
+
  ⋅s 
 j
-​
+
  =2⋅∑ 
 4
 1
-​
+
   
 σ
   
 i
- ⋅ σj=21
-​ ∑σi
+ ⋅ σj=21∑σi
  ⋅ σj.SoS2=9/4+12∑σ
 ⃗
 i
 ⋅
 σ
-⃗ jS2=9/4+21
-​ ∑σi
+⃗ jS2=9/4+21∑σi
  ⋅ σj.
 
 Hmm wait. 
 s
 ⃗ i=12σ
-⃗ isi
-​ =21
-​
+⃗ isi=21
+
   
 σ
   
@@ -4305,11 +3721,9 @@ i
 ⋅
 σ
 ⃗ jsi
-​
- ⋅s 
-j
-​ =41
-​
+
+ ⋅s j=41
+
   
 σ
   
@@ -4321,18 +3735,12 @@ i
 ⋅
 σ
 ⃗ j∑si
-​
- ⋅s 
-j
-​ =41
-​ ∑σi
+
+ ⋅s j=41∑σi
  ⋅ σj.S2=9/4+2
 ⋅ 14∑=9/4+12∑S2
- =9/4+2⋅ 
-4
-1
-​ ∑=9/4+21
-​
+ =9/4+2⋅ 41∑=9/4+21
+
  ∑. So ∑=2(S2
 − 9/4)∑=2(S2
  −9/4).
@@ -4368,52 +3776,36 @@ B
 ∣b⟩=∣s⟩AB
 ⊗
 ∣
-↑
-⟩
-C
-∣b⟩=∣s⟩ 
-AB
-​
- ⊗∣↑⟩ 
-C
-​ where∣s⟩AB=12(∣
+↑ ⟩C∣b⟩=∣s⟩AB
+
+ ⊗∣↑⟩ Cwhere∣s⟩AB=12(∣
 ↑
 ↓
 ⟩
 −
 ∣
 ↓
-↑ ⟩)∣s⟩AB
-​
- = 
-2
-​
+↑ ⟩)∣s⟩AB=2
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩).
 
-σxAσxB∣s⟩ABσxA
-​ σxB
-​
- ∣s⟩ 
-AB
-​ :σxσx
-​
+σxAσxB∣s⟩ABσxAσxB∣s⟩AB:σxσx
+
   flips each. σxAσxB∣
 ↑
 ↓ ⟩=∣
 ↓
-↑ ⟩σxA
-​ σxB
-​
+↑ ⟩σxAσxB
+
  ∣↑↓⟩=∣↓↑⟩. σxAσxB∣
 ↓
 ↑ ⟩=∣
 ↑
-↓ ⟩σxA
-​ σxB
-​
+↓ ⟩σxAσxB
+
  ∣↓↑⟩=∣↑↓⟩.
 
 SoσxAσxB∣s⟩=12(∣
@@ -4424,29 +3816,22 @@ SoσxAσxB∣s⟩=12(∣
 ∣
 ↑
 ↓ ⟩)=
-− ∣s⟩σxA
-​ σxB
-​
- ∣s⟩= 
-2
-​
+− ∣s⟩σxAσxB∣s⟩=2
+
  
 1
-​
+
  (∣↓↑⟩−∣↑↓⟩)=−∣s⟩.
 
 So⟨s∣σxAσxB∣s⟩=
-− 1⟨s∣σxA
-​ σxB
-​
+− 1⟨s∣σxAσxB
+
  ∣s⟩=−1.
 
-σyAσyB∣s⟩σyA
-​ σyB
-​ ∣s⟩:σy∣
+σyAσyB∣s⟩σyAσyB∣s⟩:σy∣
 ↑ ⟩=i∣
 ↓ ⟩σy
-​
+
  ∣↑⟩=i∣↓⟩, σy∣
 ↓
 ⟩
@@ -4455,7 +3840,7 @@ So⟨s∣σxAσxB∣s⟩=
 i
 ∣
 ↑ ⟩σy
-​
+
  ∣↓⟩=−i∣↑⟩. σyAσyB∣
 ↑
 ↓ ⟩=(i
@@ -4466,15 +3851,13 @@ i
 i
 ↑ )=∣
 ↓
-↑ ⟩σyA
-​ σyB
-​
+↑ ⟩σyAσyB
+
  ∣↑↓⟩=(i↓)(−i↑)=∣↓↑⟩ (since 
 i
 ⋅
 (
-− i)=1
-i⋅(−i)=1). σyAσyB∣
+− i)=1 i⋅(−i)=1). σyAσyB∣
 ↓
 ↑ ⟩=(
 −
@@ -4482,12 +3865,10 @@ i
 ↑ )(i
 ↓ )=∣
 ↑
-↓ ⟩σyA
-​ σyB
-​
- ∣↓↑⟩=(−i↑)(i↓)=∣↑↓⟩. SoσyAσyB∣s⟩=∣s⟩σyA
-​ σyB
-​
+↓ ⟩σyAσyB
+
+ ∣↓↑⟩=(−i↑)(i↓)=∣↑↓⟩. SoσyAσyB∣s⟩=∣s⟩σyAσyB
+
  ∣s⟩=∣s⟩... wait: 12(∣
 ↓
 ↑
@@ -4497,10 +3878,10 @@ i
 ↑
 ↓ ⟩)=
 − ∣s⟩2
-​
+
  
 1
-​
+
  (∣↓↑⟩−∣↑↓⟩)=−∣s⟩. Hmm.
 
 Let me recompute: σyAσyB∣
@@ -4517,9 +3898,8 @@ i
 ↓
 ↑ ⟩=∣
 ↓
-↑ ⟩σyA
-​ σyB
-​
+↑ ⟩σyAσyB
+
  ∣↑↓⟩=(i∣↓⟩)(−i∣↑⟩)=i⋅(−i)∣↓↑⟩=∣↓↑⟩. σyAσyB∣
 ↓
 ↑ ⟩=(
@@ -4532,9 +3912,8 @@ i
 ↑
 ↓ ⟩=∣
 ↑
-↓ ⟩σyA
-​ σyB
-​
+↓ ⟩σyAσyB
+
  ∣↓↑⟩=(−i∣↑⟩)(i∣↓⟩)=(−i)(i)∣↑↓⟩=∣↑↓⟩.
 
 SoσyAσyB∣s⟩=12(∣
@@ -4545,22 +3924,14 @@ SoσyAσyB∣s⟩=12(∣
 ∣
 ↑
 ↓ ⟩)=
-− ∣s⟩σyA
-​ σyB
-​
- ∣s⟩= 
-2
-​
+− ∣s⟩σyAσyB∣s⟩=2
+
  
 1
-​
+
  (∣↓↑⟩−∣↑↓⟩)=−∣s⟩. ✓
 
-σzAσzB∣s⟩σzA
-​ σzB
-​
- ∣s⟩: 
-∣
+σzAσzB∣s⟩:∣
 ↑
 ↓
 ⟩
@@ -4611,13 +3982,8 @@ A
 ⋅
 σ
 ⃗ B=σxAσxB+σyAσyB+σzAσzBσA
- ⋅ σB=σxA
-​ σxB
-​ +σyA
-​ σyB
-​ +σzA
-​ σzB
-​
+ ⋅ σB=σxAσxB+σyAσyB+σzAσzB
+
  , each gives eigenvalue 
 −
 1
@@ -4628,7 +3994,7 @@ A
 
 But2PAB
 − 12PAB
-​
+
  −1 has eigenvalue 
 −
 1
@@ -4659,9 +4025,7 @@ P is swap. Eigenvalues:
 1
 −1 on singlet.
 
-Actually 
-2
-P
+Actually2P
 −
 1
 2P−1: eigenvalue on singlet is 
@@ -4713,22 +4077,14 @@ A
 ⊗ σy+σz
 ⊗ σzσA
  ⋅ σB=σx
-​
- ⊗σ 
-x
-​
- +σ 
-y
-​
- ⊗σ 
-y
-​
- +σ 
-z
-​
+
+ ⊗σ x+σy
+
+ ⊗σ y+σz
+
  ⊗σ 
 z
-​
+
  . On 
 ∣
 ↑
@@ -4742,24 +4098,20 @@ x
 ↑ ⟩=∣
 ↓
 ↓ ⟩σx
-​
+
  ⊗σ 
 x
-​
- ∣↑↑⟩=∣↓↓⟩ (orthogonal), σy
-​
-  similar, 
-σ
-z
+
+ ∣↑↑⟩=∣↓↓⟩ (orthogonal), σyσysimilar,σz
 ⊗ σz∣
 ↑
 ↑ ⟩=∣
 ↑
 ↑ ⟩σz
-​
+
  ⊗σ 
 z
-​
+
  ∣↑↑⟩=∣↑↑⟩. So 
 ⟨
 ↑
@@ -4793,10 +4145,10 @@ On singlet ∣s⟩=12(∣
 ∣
 ↓
 ↑ ⟩)∣s⟩=2
-​
+
  
 1
-​
+
  (∣↑↓⟩−∣↓↑⟩): we computed each term gives 
 −
 1
@@ -4835,20 +4187,12 @@ Hij=ω2(σzi+σzj)+Jσ
 i
 ⋅
 σ
-⃗ jHij
-​ =2ω
-​ (σzi
-​ +σzj
-​ )+Jσi
+⃗ jHij=2ω(σzi+σzj)+Jσi
  ⋅ σj.On∣t+⟩=∣
 ↑
 ↑ ⟩∣t+
-​
- ⟩=∣↑↑⟩: σzi+σzj=2σzi
-​ +σzj
-​
- =2, 
-σ
+
+ ⟩=∣↑↑⟩: σzi+σzj=2,σ
 ⃗
 ⋅
 σ
@@ -4859,18 +4203,12 @@ i
 ↑
 ↓ ⟩+∣
 ↓
-↑ ⟩2∣t0
-​
- ⟩= 
-2
-​
+↑ ⟩2∣t0⟩=2
+
  
 ∣↑↓⟩+∣↓↑⟩
-​ :σzi+σzj=0σzi
-​ +σzj
-​
- =0, 
-σ
+
+:σzi+σzj=0σzi+σzj=0,σ
 ⃗
 ⋅
 σ
@@ -4884,11 +4222,10 @@ i
 ⟩
 ∣t 
 −
-​
+
  ⟩=∣↓↓⟩: σzi+σzj=
-− 2σzi
-​ +σzj
-​
+− 2σzi+σzj
+
  =−2, 
 σ
 ⃗
@@ -4901,11 +4238,7 @@ i
 E
 =
 − ω+J
-E=−ω+J. On∣s⟩∣s⟩:σzi+σzj=0σzi
-​ +σzj
-​
- =0, 
-σ
+E=−ω+J. On∣s⟩∣s⟩:σzi+σzj=0σzi+σzj=0,σ
 ⃗
 ⋅
 σ
@@ -4924,14 +4257,12 @@ E
 J
 E=−3J.
 
-OK so for J=ω/2J=ω/2:∣t+⟩∣t+
-​ ⟩:3ω/23ω/2∣t0⟩∣t0
-​ ⟩:ω/2ω/2∣t
+OK so for J=ω/2J=ω/2:∣t+⟩∣t+⟩:3ω/23ω/2∣t0⟩∣t0⟩:ω/2ω/2∣t
 −
 ⟩
 ∣t 
 −
-​
+
  ⟩: 
 − ω/2
 −ω/2
@@ -4957,14 +4288,13 @@ i
 4
 ∑ 
 i&lt;j
-​
+
   
 σ
   
 i
- ⋅ σj=21
-​ (Stot2
-​
+ ⋅ σj=21(Stot2
+
  −9/4)⋅4... wait:
 
 S2=9/4+12∑σ
@@ -4972,8 +4302,7 @@ S2=9/4+12∑σ
 i
 ⋅
 σ
-⃗ jS2=9/4+21
-​ ∑σi
+⃗ jS2=9/4+21∑σi
  ⋅ 
 σ
   
@@ -5009,12 +4338,7 @@ Hmm same as before. But now I need to recheck: is
 σ
 ⃗
 σ
- ⋅ 
-σ
-  eigenvalues 
-+
-1
-+1 and 
+ ⋅ σeigenvalues+1+1 and
 −
 3
 −3, or 
@@ -5025,24 +4349,7 @@ Hmm same as before. But now I need to recheck: is
 1
 −1?
 
-We just showed on singlet, each of σxσx,σyσy,σzσzσx
-​
- σ 
-x
-​
- ,σ 
-y
-​
- σ 
-y
-​
- ,σ 
-z
-​
- σ 
-z
-​
-  gives 
+We just showed on singlet, each of σxσx,σyσy,σzσzσxσx,σyσy,σzσzgives
 −
 1
 −1 on the singlet state, so total 
@@ -5068,18 +4375,9 @@ OK so
 −
 3
 ∑=−3 for S=1/2 means... let me verify: in ∣b⟩=∣s⟩AB∣
-↑
-⟩
-C
-∣b⟩=∣s⟩ 
-AB
-​
- ∣↑⟩ 
-C
-​
- :
+↑ ⟩C∣b⟩=∣s⟩AB
 
-σ
+ ∣↑⟩ C:σ
 ⃗
 A
 ⋅
@@ -5115,8 +4413,7 @@ Sum =
 
 Good, consistent.
 
-And the Hamiltonian for pair AB at J=ω/2J=ω/2:On∣s⟩AB∣s⟩AB
-​ :E=
+And the Hamiltonian for pair AB at J=ω/2J=ω/2:On∣s⟩AB∣s⟩AB:E=
 − 3J=
 − 3ω/2
 E=−3J=−3ω/2.
@@ -5126,13 +4423,8 @@ For the 3-qubit Hamiltonian: H=ω2∑σzi+J∑σ
 i
 ⋅
 σ
-⃗ jH=2ω
-​ ∑σzi
-​ +J∑σi
- ⋅ σj.On∣S=3/2,m⟩
-∣S=3/2,m⟩: H=ωm+3J
-H=ωm+3J. On∣S=1/2,m⟩
-∣S=1/2,m⟩: H=ωm
+⃗ jH=2ω∑σzi+J∑σi
+ ⋅ σj.On∣S=3/2,m⟩∣S=3/2,m⟩:H=ωm+3JH=ωm+3J.On∣S=1/2,m⟩∣S=1/2,m⟩:H=ωm
 −
 3
 J
@@ -5144,17 +4436,11 @@ S=3/2,m=
 − 3/2
 S=3/2,m=−3/2: J=ω/2J=ω/2S=3/2,m=
 − 1/2
-S=3/2,m=−1/2: J=ω/6J=ω/6S=3/2,m=1/2
-S=3/2,m=1/2: 
-J
-=
+S=3/2,m=−1/2: J=ω/6J=ω/6S=3/2,m=1/2S=3/2,m=1/2:J=
 − ω/6
 J=−ω/6
 
-S=3/2,m=3/2
-S=3/2,m=3/2: 
-J
-=
+S=3/2,m=3/2S=3/2,m=3/2:J=
 − ω/2
 J=−ω/2
 
@@ -5166,8 +4452,7 @@ J
 − ω/6
 J=−ω/6
 
-S=1/2,m=1/2
-S=1/2,m=1/2: J=ω/6
+S=1/2,m=1/2S=1/2,m=1/2:J=ω/6J=ω/6
 
 So at J=ω/2: constraint subspace = span{ ∣S=3/2,m=
 − 3/2⟩
@@ -5186,17 +4471,12 @@ S=1/2,m=1/2 states}. The S=1/2 sector has 2-fold multiplicity. So 1+2 = 3D. Good
 
 Same structure as before. But now the energies are different:
 
-ForJ=ω/2J=ω/2:∣t+⟩∣t+
-​ ⟩:ω+J=3ω/2
-ω+J=3ω/2
-
-∣t0⟩∣t0
-​ ⟩:J=ω/2J=ω/2∣t
+ForJ=ω/2J=ω/2:∣t+⟩∣t+⟩:ω+J=3ω/2ω+J=3ω/2∣t0⟩∣t0⟩:J=ω/2J=ω/2∣t
 −
 ⟩
 ∣t 
 −
-​
+
  ⟩: 
 − ω+J=
 − ω/2
@@ -5216,14 +4496,14 @@ SoUAB∣
 ↓ ⟩=eiωτ/2∣
 ↓
 ↓ ⟩UAB
-​
+
  ∣↓↓⟩=e 
 −iE 
 ∣t 
 −
-​
+
  ⟩
-​
+
  τ
  ∣↓↓⟩=e 
 iωτ/2
@@ -5242,7 +4522,7 @@ U
 ⟩
 U 
 △
-​
+
  ∣↓↓↓⟩=e 
 3iωτ/2
  ∣↓↓↓⟩. Trivial phase.
@@ -5269,10 +4549,10 @@ Constraint subspace is 3D. Let&#x27;s span it by ∣a⟩,∣b⟩,∣c⟩
 )
 ∣a⟩=∣S=3/2,m=−1/2⟩= 
 3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩). ∣b⟩=∣S=1/2,m=1/2,I⟩
 ∣b⟩=∣S=1/2,m=1/2,I⟩ (singlet AB ⊗ ↑C) = 12(∣
 ↑
@@ -5284,23 +4564,22 @@ Constraint subspace is 3D. Let&#x27;s span it by ∣a⟩,∣b⟩,∣c⟩
 ↓
 ↑
 ↑ ⟩)2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩). ∣c⟩=∣S=1/2,m=1/2,II⟩
 ∣c⟩=∣S=1/2,m=1/2,II⟩ (the other S=1/2 state).
 
 Wait,∣b⟩∣b⟩ has m=1/2, but ∣a⟩ has
 m
 =
-− 1/2
-m=−1/2. The constraint subspace must be within fixed 
+− 1/2 m=−1/2. The constraint subspace must be within fixed
 m
 m? No, 
 H
 H commutes with Sz
-​
+
  , so different 
 m
 m sectors are separate. The constraint eigenvalue equation H∣Ψ⟩=0 means zero-energy states at specific
@@ -5323,10 +4602,10 @@ S=3/2,m=−1/2 (1 state): ∣a⟩=13(∣
 ↓
 ↓
 ↑ ⟩)∣a⟩=3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩)
 
 S=1/2,m=1/2
@@ -5340,9 +4619,7 @@ H
 H. So the constraint subspace at J=ω/6 is really the direct sum of the
 m
 =
-− 1/2
-m=−1/2 zero state and the m=1/2 zero states (2 of them, both S=1/2
-S=1/2).
+− 1/2 m=−1/2 zero state and the m=1/2 zero states (2 of them, both S=1/2).
 
 Hmm but this is an unusual &quot;constraint subspace&quot; — physical states should be gauge orbits, but here we&#x27;re just finding kernel of H.
 
@@ -5368,10 +4645,10 @@ For∣a⟩=13(∣
 ↓
 ↓
 ↑ ⟩)∣a⟩=3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩):
 
 ⟨
@@ -5389,7 +4666,7 @@ A
 ⃗ B=2PAB
 − 1σA
  ⋅ σB=2PAB
-​
+
  −1.
 On 
 ∣
@@ -5397,10 +4674,7 @@ On
 ↓
 ↓
 ⟩
-∣↑↓↓⟩: PAB
-​
-  gives 
-∣
+∣↑↓↓⟩: PABPABgives∣
 ↓
 ↑
 ↓
@@ -5412,7 +4686,7 @@ On
 ↓
 ↑
 ↓ ⟩PAB
-​
+
  ∣↑↓↓⟩=∣↓↑↓⟩.
 On 
 ∣
@@ -5452,10 +4726,10 @@ P∣↓↓↑⟩=∣↓↓↑⟩ (both down).
 ⟨a∣2PAB
 − 1∣a⟩=2⟨a∣PAB∣a⟩
 − 1⟨a∣2PAB
-​
+
  −1∣a⟩=2⟨a∣P 
 AB
-​
+
  ∣a⟩−1.
 
 ⟨a∣PAB∣a⟩=13[⟨
@@ -5479,14 +4753,11 @@ AB
 ↑
 ⟩
 +
-cross terms ]⟨a∣PAB
-​ ∣a⟩=31
-​
+cross terms ]⟨a∣PAB∣a⟩=31
+
  [⟨↑↓↓∣P∣↑↓↓⟩+⟨↓↑↓∣P∣↓↑↓⟩+⟨↓↓↑∣P∣↓↓↑⟩+cross terms]
 
-=13[0+0+1+cross]=31
-​
- [0+0+1+cross].
+=13[0+0+1+cross]=31[0+0+1+cross].
 
 Cross terms: 
 ⟨
@@ -5511,18 +4782,10 @@ Cross terms:
 ↑
 ↓
 ↓ ⟩=1
-⟨↓↑↓∣P∣↑↓↓⟩=1. So cross term contribution: 13(1+1)=2/331
-​
- (1+1)=2/3.
+⟨↓↑↓∣P∣↑↓↓⟩=1. So cross term contribution: 13(1+1)=2/331(1+1)=2/3.
 
-Wait, more carefully: ⟨a∣P∣a⟩=13∑ij⟨i∣P∣j⟩
-⟨a∣P∣a⟩= 
-3
-1
-​
- ∑ 
-ij
-​
+Wait, more carefully: ⟨a∣P∣a⟩=13∑ij⟨i∣P∣j⟩⟨a∣P∣a⟩=31∑ij
+
  ⟨i∣P∣j⟩ where sum is over the three basis states.
 
 ⟨
@@ -5622,11 +4885,8 @@ ij
 Sum: 0+1+0+1+0+0+0+0+1 = 3.
 
 ⟨a∣P∣a⟩=13
-⋅ 3=1
-⟨a∣P∣a⟩= 
-3
-1
-​
+⋅ 3=1⟨a∣P∣a⟩=31
+
  ⋅3=1.
 
 So⟨σ
@@ -5652,10 +4912,10 @@ B
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩):
 
 Pairs:
@@ -5696,26 +4956,22 @@ Earlier I computed this = 0. Let me redo with the corrected ∣b⟩ since m=1/2 
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩). Yes, 2 ups, 1 down. m=12(1
 − 1+1)=1/2m=21
-​
+
  (1−1+1)=1/2? Wait: m=12(1+(
 − 1)+1)=1/2m=21
-​
+
  (1+(−1)+1)=1/2. ✓
 
-⟨b∣σzAσzC∣b⟩=0⟨b∣σzA
-​ σzC
-​
- ∣b⟩=0 (computed before). ⟨b∣σxAσxC∣b⟩=0⟨b∣σxA
-​ σxC
-​ ∣b⟩=0,⟨b∣σyAσyC∣b⟩=0⟨b∣σyA
-​ σyC
-​
+⟨b∣σzAσzC∣b⟩=0⟨b∣σzAσzC
+
+ ∣b⟩=0 (computed before). ⟨b∣σxAσxC∣b⟩=0⟨b∣σxAσxC∣b⟩=0,⟨b∣σyAσyC∣b⟩=0⟨b∣σyAσyC
+
  ∣b⟩=0. So 
 ⟨
 σ
@@ -5748,10 +5004,10 @@ Sum:
 ↓
 ↑
 ↑ ⟩)∣c⟩=6
-​
+
  
 1
-​
+
  (2∣↑↑↓⟩−∣↑↓↑⟩−∣↓↑↑⟩):
 
 Need to verify this is in S=1/2,m=1/2
@@ -5784,21 +5040,19 @@ Orthogonality to ∣a′⟩=∣S=3/2,m=1/2⟩=13(∣
 ↑ ⟩+∣
 ↓
 ↑
-↑ ⟩)∣a′
- ⟩=∣S=3/2,m=1/2⟩= 
-3
-​
+↑ ⟩)∣a′⟩=∣S=3/2,m=1/2⟩=3
+
  
 1
-​
+
  (∣↑↑↓⟩+∣↑↓↑⟩+∣↓↑↑⟩): ⟨a′∣c⟩=118(2
 −
 1
 − 1)=0⟨a′∣c⟩=18
-​
+
  
 1
-​
+
  (2−1−1)=0. ✓
 
 Orthogonality to ∣b⟩∣b⟩:⟨b∣c⟩=112(0
@@ -5813,16 +5067,16 @@ Orthogonality to ∣b⟩∣b⟩:⟨b∣c⟩=112(0
 (
 − 1))=112(1
 − 1)=0⟨b∣c⟩=12
-​
+
  
 1
-​
+
  (0⋅2−1⋅(−1)+1⋅(−1))= 
 12
-​
+
  
 1
-​
+
  (1−1)=0. ✓
 
 Wait:⟨b∣c⟩=12(0,
@@ -5833,27 +5087,26 @@ Wait:⟨b∣c⟩=12(0,
 ,
 − 1)=112(0+1
 − 1)=0⟨b∣c⟩=2
-​
+
  
 1
-​
+
  (0,−1,1)⋅ 
 6
-​
+
  
 1
-​
+
  (2,−1,−1)= 
 12
-​
+
  
 1
-​
+
  (0+1−1)=0. ✓
 
 So∣b⟩∣b⟩ and ∣c⟩ are orthogonal S=1/2,m=1/2
-S=1/2,m=1/2 states. But wait, ∣b⟩ had m=1/2
-m=1/2? Yes, ∣b⟩=12(∣
+S=1/2,m=1/2 states. But wait, ∣b⟩ had m=1/2 m=1/2? Yes, ∣b⟩=12(∣
 ↑
 ↓
 ↑
@@ -5863,10 +5116,10 @@ m=1/2? Yes, ∣b⟩=12(∣
 ↓
 ↑
 ↑ ⟩)∣b⟩=2
-​
+
  
 1
-​
+
  (∣↑↓↑⟩−∣↓↑↑⟩), both terms have m=1/2. ✓
 
 But then where&#x27;s the S=1/2,m=
@@ -5883,8 +5136,7 @@ S=3/2,m=−1/2: H=ω(
 − ω/2+ω/2=0
 H=ω(−1/2)+3(ω/6)=−ω/2+ω/2=0. ✓
 
-S=1/2,m=1/2
-S=1/2,m=1/2: H=ω(1/2)
+S=1/2,m=1/2S=1/2,m=1/2:H=ω(1/2)
 − 3(ω/6)=ω/2
 − ω/2=0
 H=ω(1/2)−3(ω/6)=ω/2−ω/2=0. ✓
@@ -5895,28 +5147,23 @@ So constraint subspace at J=ω/6J=ω/6:∣S=3/2,m=
 S=1/2,m=1/2 (2 ups, 1 down). These have different 
 m
 m, so they span 3 dimensions but with distinct Sz
-​
+
   values. Hmm, actually they&#x27;re not mixed by anything since 
 H
-H commutes with Sz
-​
- .
+H commutes with Sz.
 
 So physical states: any superposition in this 3D space. But different superpositions have different Sz
-​
+
   expectation values.
 
 Actually, the constraint subspace is a direct sum of eigenspaces of Sz
-​
+
  : the 
 m
 =
-− 1/2
-m=−1/2 subspace (1D) and the m=1/2 subspace (2D). Any superposition of these has a definite... no, a superposition of different
+− 1/2 m=−1/2 subspace (1D) and the m=1/2 subspace (2D). Any superposition of these has a definite... no, a superposition of different
 m
-m states doesn&#x27;t have definite Sz
-​
- .
+m states doesn&#x27;t have definite Sz.
 
 OK this is getting complex. Let me try to organize the calculation.
 
@@ -5927,8 +5174,7 @@ Constraint spectrum: H=ωSz+J∑σ
 i
 ⋅
 σ
-⃗ jH=ωSz
-​ +J∑σi
+⃗ jH=ωSz+J∑σi
  ⋅ 
 σ
   
@@ -5945,7 +5191,7 @@ J/ω∈{±1/2,±1/6}. At J=ω/2: unique state
 
 Distance candidates:
 
-Correlation-based: dij=
+Correlation-based:dij=
 − 1κln
 ⁡ ∣⟨σ
 ⃗
@@ -5953,11 +5199,8 @@ i
 ⋅
 σ
 ⃗ j⟩/3+1/2∣dij
-​
- =− 
-κ
-1
-​ ln∣⟨σi
+
+ =− κ1ln∣⟨σi
  ⋅ 
 σ
   
@@ -5972,24 +5215,16 @@ i
 ⋅
 σ
 ⃗ j⟩)dij
-​
- =− 
-κ
-1
-​ lnf(⟨σi
+
+ =− κ1lnf(⟨σi
  ⋅ 
 σ
   
 j
- ⟩) with f(3)=1
-f(3)=1, f(0)=1/e
-f(0)=1/e, 
-f
-(
-− 3)=0
-f(−3)=0.
+ ⟩) with f(3)=1f(3)=1,f(0)=1/ef(0)=1/e,f(
+− 3)=0 f(−3)=0.
 
-Simpler: dij=
+Simpler:dij=
 − 1κln
 ⁡ ∣⟨σ
 ⃗
@@ -5997,26 +5232,22 @@ i
 ⋅
 σ
 ⃗ j⟩+36∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​
+
+ =− κ1ln
+
   
 6⟨σi
  ⋅ σj⟩+3
-​
+
   
-​
+
  ? At =3: 
 − 1κln
 ⁡ 1=0
 − 
 κ
 1
-​
+
  ln1=0. At 0: 
 − 1κln
 ⁡ (1/2)=ln
@@ -6024,7 +5255,7 @@ i
 − 
 κ
 1
-​
+
  ln(1/2)=ln2/κ. At -3: 
 − 1κln
 ⁡
@@ -6034,7 +5265,7 @@ i
 − 
 κ
 1
-​
+
  ln0=∞.
 
 So∣a⟩∣a⟩: all pairs = 3, d=0 (degenerate). ∣b⟩: pairs AB = -3 (∞), AC = 0, BC = 0. So AB is at infinite distance. ∣c⟩: pairs? Need to compute.
@@ -6061,10 +5292,10 @@ i
 ↓
 ↑
 ↑ ⟩)∣c⟩=6
-​
+
  
 1
-​
+
  (2∣↑↑↓⟩−∣↑↓↑⟩−∣↓↑↑⟩).
 
 AB:
@@ -6076,7 +5307,7 @@ A
 ⃗ B=2PAB
 − 1σA
  ⋅ σB=2PAB
-​
+
  −1.
 
 PAB∣
@@ -6086,7 +5317,7 @@ PAB∣
 ↑
 ↑
 ↓ ⟩PAB
-​
+
  ∣↑↑↓⟩=∣↑↑↓⟩ (both up). PAB∣
 ↑
 ↓
@@ -6094,7 +5325,7 @@ PAB∣
 ↓
 ↑
 ↑ ⟩PAB
-​
+
  ∣↑↓↑⟩=∣↓↑↑⟩. PAB∣
 ↓
 ↑
@@ -6102,7 +5333,7 @@ PAB∣
 ↑
 ↓
 ↑ ⟩PAB
-​
+
  ∣↓↑↑⟩=∣↑↓↑⟩.
 
 ⟨c∣P∣c⟩=16[4⟨
@@ -6133,11 +5364,8 @@ PAB∣
 ↓ ∣P∣
 ↑
 ↓
-↑ ⟩+...]
-⟨c∣P∣c⟩= 
-6
-1
-​
+↑ ⟩+...]⟨c∣P∣c⟩=61
+
  [4⟨↑↑↓∣P∣↑↑↓⟩+⟨↑↓↑∣P∣↑↓↑⟩+⟨↓↑↑∣P∣↓↑↑⟩+2⋅2⋅⟨↑↑↓∣P∣↑↓↑⟩+...]
 
 Let me be careful with the signs. ∣c⟩=16(2,
@@ -6145,10 +5373,10 @@ Let me be careful with the signs. ∣c⟩=16(2,
 1
 ,
 − 1)∣c⟩=6
-​
+
  
 1
-​
+
  (2,−1,−1) in basis 
 (
 ↑
@@ -6202,53 +5430,49 @@ P
 P∣↓↑↑⟩=∣↑↓↑⟩: off-diagonal.
 
 P=(100001010)P=
-​
+
   
 100
-​
+
   
 001
-​
+
   
 010
-​
+
   
-​ .⟨c∣P∣c⟩=16(2,
+
+.⟨c∣P∣c⟩=16(2,
 −
 1
 ,
 − 1)(100001010)(2
 −
 1
-−
-1
-)
-⟨c∣P∣c⟩= 
-6
-1
-​
+− 1)⟨c∣P∣c⟩=61
+
  (2,−1,−1) 
-​
+
   
 100
-​
+
   
 001
-​
+
   
 010
-​
+
   
-​
+
   
-​
+
   
 2
 −1
 −1
-​
+
   
-​
+
  
 
 =16(2,
@@ -6263,7 +5487,7 @@ P=(100001010)P=
 1
 ,
 − 1)=61
-​
+
  (2,−1,−1)⋅(2,−1,−1)... wait: P(2,
 −
 1
@@ -6320,15 +5544,14 @@ SoP∣c⟩P∣c⟩ (unnormalized) = (2,
 − 1)/6=∣c⟩
 (2,−1,−1)/ 
 6
-​
- =∣c⟩. So P∣c⟩=∣c⟩
-P∣c⟩=∣c⟩.
+
+ =∣c⟩. So P∣c⟩=∣c⟩.
 
 Interesting! So ∣c⟩ is a
 +
 1
 +1 eigenstate of PAB
-​
+
  , meaning triplet AB. Then 
 σ
 ⃗
@@ -6375,7 +5598,7 @@ A
 ⃗ C=2PAC
 − 1σA
  ⋅ σC=2PAC
-​
+
  −1.
 
 PAC∣
@@ -6385,7 +5608,7 @@ PAC∣
 ↓
 ↑
 ↑ ⟩PAC
-​
+
  ∣↑↑↓⟩=∣↓↑↑⟩ (swap A and C: ↑↓↑... wait A is up, C is down; after swap A is down, C is up: |↓↑↑⟩). Yes. PAC∣
 ↑
 ↓
@@ -6393,7 +5616,7 @@ PAC∣
 ↑
 ↓
 ↑ ⟩PAC
-​
+
  ∣↑↓↑⟩=∣↑↓↑⟩ (A up, C up: unchanged). PAC∣
 ↓
 ↑
@@ -6401,11 +5624,11 @@ PAC∣
 ↑
 ↑
 ↓ ⟩PAC
-​
+
  ∣↓↑↑⟩=∣↑↑↓⟩ (A down, C up: swap gives A up, C down: |↑↑↓⟩).
 
 PAC
-​
+
   in basis 
 (
 ↑
@@ -6421,49 +5644,49 @@ PAC
 ↑
 )
 (↑↑↓,↑↓↑,↓↑↑): matrix (001010100)
-​
+
   
 001
-​
+
   
 010
-​
+
   
 100
-​
+
   
-​ .⟨c∣PAC∣c⟩=16(2,
+
+.⟨c∣PAC∣c⟩=16(2,
 −
 1
 ,
 − 1)(001010100)(2
 −
 1
-− 1)⟨c∣PAC
-​ ∣c⟩=61
-​
+− 1)⟨c∣PAC∣c⟩=61
+
  (2,−1,−1) 
-​
+
   
 001
-​
+
   
 010
-​
+
   
 100
-​
+
   
-​
+
   
-​
+
   
 2
 −1
 −1
-​
+
   
-​
+
  
 
 =16(2,
@@ -6479,17 +5702,17 @@ PAC
 1
 ,
 − 1,2)T=61
-​
+
  (2,−1,−1)⋅(−1,−1,2) T=16(
 − 2+1
 − 2)=
 − 36=
 − 1/261
-​
+
  (−2+1−2)= 
 6
 −3
-​
+
  =−1/2.
 
 Hmm wait: PAC(2,
@@ -6522,7 +5745,7 @@ Hmm wait: PAC(2,
 1
 ,
 − 1,2)PAC
-​
+
  (2,−1,−1)=(0⋅2+0⋅(−1)+1⋅(−1),0⋅2+1⋅(−1)+0⋅(−1),1⋅2+0⋅(−1)+0⋅(−1))=(−1,−1,2).
 
 ⟨c∣PAC∣c⟩=16(2,
@@ -6541,17 +5764,16 @@ Hmm wait: PAC(2,
 − 2+1
 − 2)=
 − 36=
-− 1/2⟨c∣PAC
-​ ∣c⟩=61
-​
+− 1/2⟨c∣PAC∣c⟩=61
+
  (2,−1,−1)⋅(−1,−1,2)= 
 6
 1
-​
+
  (−2+1−2)=− 
 6
 3
-​
+
  =−1/2.
 
 So⟨σ
@@ -6642,55 +5864,45 @@ i
 ⋅
 σ
 ⃗ j⟩+36∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​
+
+ =− κ1ln
+
   
 6⟨σi
  ⋅ σj⟩+3
-​
+
   
-​ :∣a⟩∣a⟩:d=(0,0,0)
-d=(0,0,0) — degenerate (all at same point)
+
+:∣a⟩∣a⟩:d=(0,0,0) d=(0,0,0) — degenerate (all at same point)
 
 ∣b⟩∣b⟩:d=(
 ∞
 ,
 ln
 ⁡ 2/κ,ln
-⁡ 2/κ)
-d=(∞,ln2/κ,ln2/κ) — AB infinitely far
+⁡ 2/κ) d=(∞,ln2/κ,ln2/κ) — AB infinitely far
 
 ∣c⟩: AB:
 ⟨
 ⋅ ⟩+36=46=2/36
 ⟨⋅⟩+3
-​ =64
-​
+
+=64
+
  =2/3, so dAB=
 − 1κln
 ⁡ (2/3)=ln
 ⁡ (3/2)κdAB
-​
- =− 
-κ
-1
-​
- ln(2/3)= 
-κ
-ln(3/2)
-​
+
+ =− κ1ln(2/3)=κln(3/2)
+
  . AC: 
 − 2+36=1/66
 −2+3
-​ =1/6,dAC=ln
-⁡ 6κdAC
-​ =κln6
-​
+
+=1/6,dAC=ln
+⁡ 6κdAC=κln6
+
  . Same for BC.
 
 Interesting! Different states give different geometries. So the choice of state in the constraint subspace matters — different states = different spacetimes.
@@ -6701,41 +5913,27 @@ Now I need to compute
 U
 △ =UCAUBCUABU
 △
-​
- =U 
-CA
-​
- U 
-BC
-​
- U 
-AB
-​
+
+=UCAUBCUAB
+
   restricted to the constraint surface.
 
 Uij=e
-− iHijτUij
-​
- =e 
+− iHijτUij=e
 −iH 
 ij
-​
+
  τ
  . For J=ω/6J=ω/6,HijHij
-​
+
   eigenvalues are:
 
-∣t+⟩∣t+
-​ ⟩:ω+ω/6=7ω/6
-ω+ω/6=7ω/6
-
-∣t0⟩∣t0
-​ ⟩:ω/6ω/6∣t
+∣t+⟩∣t+⟩:ω+ω/6=7ω/6ω+ω/6=7ω/6∣t0⟩∣t0⟩:ω/6ω/6∣t
 −
 ⟩
 ∣t 
 −
-​
+
  ⟩: 
 − ω+ω/6=
 − 5ω/6
@@ -6751,40 +5949,20 @@ SoUij=e
 − iτ(7ω/6)∣t+⟩⟨t+∣+e
 − iτ(ω/6)∣t0⟩⟨t0∣+eiτ(5ω/6)∣t
 − ⟩⟨t
-− ∣+eiτ(ω/2)∣s⟩⟨s∣Uij
-​
- =e 
+− ∣+eiτ(ω/2)∣s⟩⟨s∣Uij=e
 −iτH 
 ij
-​
+
  
  =e 
-−iτ(7ω/6)
- ∣t 
-+
-​
- ⟩⟨t 
-+
-​
- ∣+e 
-−iτ(ω/6)
- ∣t 
-0
-​
- ⟩⟨t 
-0
-​
- ∣+e 
-iτ(5ω/6)
- ∣t 
+−iτ(7ω/6) ∣t+⟩⟨t+∣+e
+−iτ(ω/6) ∣t0⟩⟨t0∣+eiτ(5ω/6)∣t
 −
-​
+
  ⟩⟨t 
 −
-​
- ∣+e 
-iτ(ω/2)
- ∣s⟩⟨s∣.
+
+∣+eiτ(ω/2)∣s⟩⟨s∣.
 
 This is an operator on two qubits. The full triangle operator acts on 3 qubits.
 
@@ -6792,17 +5970,17 @@ Computing
 U
 △ ∣a⟩U
 △
-​
+
  ∣a⟩ or 
 U
 △ ∣b⟩U
 △
-​
+
  ∣b⟩ or 
 U
 △ ∣c⟩U
 △
-​
+
  ∣c⟩ and checking whether the result is in the constraint subspace (it should be, since 
 H
 H commutes with 
@@ -6810,31 +5988,22 @@ U
 △
 U 
 △
-​
+
  ? No, 
 H
 H doesn&#x27;t commute with Uij
-​
-  individually because Hij
-​
-  and 
-H
+
+  individually because HijHijandH
 H don&#x27;t commute).
 
-Wait:H=HAB+ω2σzCH=HAB
-​ +2ω
-​ σzC
-​
+Wait:H=HAB+ω2σzCH=HAB+2ωσzC
+
  ... no: HAB=ω2(σzA+σzB)+Jσ
 ⃗
 A
 ⋅
 σ
-⃗ BHAB
-​ =2ω
-​ (σzA
-​ +σzB
-​ )+JσA
+⃗ BHAB=2ω(σzA+σzB)+JσA
  ⋅ σB.H=HAB+ω2σzC+J(σ
 ⃗
 B
@@ -6845,13 +6014,10 @@ B
 A
 ⋅
 σ
-⃗ C)H=HAB
-​ +2ω
-​ σzC
-​ +J(σB
+⃗ C)H=HAB+2ωσzC+J(σB
  ⋅ σC+σA
  ⋅ σC).HABHAB
-​
+
   does not commute with 
 H
 H because 
@@ -6863,17 +6029,17 @@ U
 △
 U 
 △
-​
+
   will generally map the constraint subspace out of itself. This is a problem for the &quot;holonomy on the constraint surface&quot; interpretation.
 
 Hmm, but that&#x27;s actually an interesting point: in Regge calculus, holonomy is computed on the connection restricted to the constraint surface. Here we have a problem: Uij
-​
+
   doesn&#x27;t preserve the constraint surface.
 
 This might actually be a physical issue with the model: the &quot;parallel transport&quot; doesn&#x27;t preserve the &quot;physical states&quot;.
 
 Possible resolution: The holonomy should be defined using the projected transport: PUijPPUij
-​
+
  P where 
 P
 P is the projector onto the constraint subspace. This is the standard &quot;quantum holonomy&quot; in constrained systems (like in the &quot;quantum holonomy&quot; literature and in loop quantum gravity, where the connection is projected onto the constraint surface).
@@ -6903,8 +6069,7 @@ j
 −
 3
 ,
-− 2,0,1,3}Cij
-​ =⟨σi
+− 2,0,1,3}Cij=⟨σi
  ⋅ 
 σ
   
@@ -6914,36 +6079,25 @@ j
 Definedij=
 − 1κln
 ⁡ ∣Cij+36∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​
+
+ =− κ1ln
+
   
-6Cij
-​
- +3
-​
+6Cij+3
+
   
-​ withC=3→d=0
-C=3→d=0
+
+withC=3→d=0C=3→d=0
 
 Compute for ∣a⟩,∣b⟩,∣c⟩
-∣a⟩,∣b⟩,∣c⟩
 
 Section 3: Holonomy
 
-Uij
-​
-  eigenvalues
-
-U
+UijUijeigenvaluesU
 △
 U 
 △
-​
+
   doesn&#x27;t preserve constraint surface
 
 Projected holonomy 
@@ -6953,22 +6107,14 @@ U
 P
 PU 
 △
-​
+
  P
 
 Result: depends on state
 
 Section 4: Regge-type relation
 
-In a triangle, deficit angle at vertex = curvature. Regge action S=∑vδvAvS=∑v
-​
- δ 
-v
-​
- A 
-v
-​
- .
+In a triangle, deficit angle at vertex = curvature. Regge action S=∑vδvAv.
 
 Here we have three &quot;vertices&quot; (qubits) and three &quot;edges&quot; (pairs). Holonomy is around the full triangle, not at a single vertex.
 
@@ -7012,8 +6158,7 @@ Let me write this up now. I&#x27;ll keep it structured and flag uncertainties.
 
 One more sanity check: the claim about J=ω/6 constraint subspace. Let me verify the S=1/2 sector.
 
-For 3 spin-1/2, the S=1/2 sector has 2 copies. The two S=1/2 multiplets have m=±1/2. At J=ω/6J=ω/6:S=1/2,m=1/2
-S=1/2,m=1/2: H=ω(1/2)
+For 3 spin-1/2, the S=1/2 sector has 2 copies. The two S=1/2 multiplets have m=±1/2. At J=ω/6J=ω/6:S=1/2,m=1/2S=1/2,m=1/2:H=ω(1/2)
 − 3(ω/6)=ω/2
 − ω/2=0
 H=ω(1/2)−3(ω/6)=ω/2−ω/2=0. ✓
@@ -7042,30 +6187,25 @@ So the 3D subspace is: S=3/2,m=
 − 1/2
 S=3/2,m=−1/2 (1D, Sz=
 − 1/2Sz
-​
+
  =−1/2) ⊕ S=1/2,m=1/2
-S=1/2,m=1/2 (2D, Sz=+1/2Sz
-​
- =+1/2).
+S=1/2,m=1/2 (2D, Sz=+1/2).
 
 These have different Sz
-​
+
  , so no mixing. The subspace is really a direct sum of a 
 m
 =
-− 1/2
-m=−1/2 1D piece and a m=+1/2 2D piece. Interesting. The physical state could be in either sector or a superposition.
+− 1/2 m=−1/2 1D piece and a m=+1/2 2D piece. Interesting. The physical state could be in either sector or a superposition.
 
 Now let me look at the holonomy issue. Uij
-​
-  eigenvalues at J=ω/6J=ω/6:∣t+⟩∣t+
-​ ⟩:7ω/67ω/6∣t0⟩∣t0
-​ ⟩:ω/6ω/6∣t
+
+  eigenvalues at J=ω/6J=ω/6:∣t+⟩∣t+⟩:7ω/67ω/6∣t0⟩∣t0⟩:ω/6ω/6∣t
 −
 ⟩
 ∣t 
 −
-​
+
  ⟩: 
 − 5ω/6
 −5ω/6
@@ -7075,7 +6215,7 @@ Now let me look at the holonomy issue. Uij
 −ω/2
 
 ForUABUAB
-​
+
   acting on ∣a⟩: need to decompose into AB eigenstates.
 
 ∣a⟩=13(∣
@@ -7088,10 +6228,10 @@ ForUABUAB
 ↓
 ↓
 ↑ ⟩)∣a⟩=3
-​
+
  
 1
-​
+
  (∣↑↓↓⟩+∣↓↑↓⟩+∣↓↓↑⟩).
 
 Write in terms of AB states × C states: ∣a⟩=13(∣
@@ -7104,28 +6244,26 @@ Write in terms of AB states × C states: ∣a⟩=13(∣
 ↓
 ↓ ⟩AB∣
 ↑ ⟩C)∣a⟩=3
-​
+
  
 1
-​
+
  (∣↑↓⟩ 
 AB
-​
+
  ∣↓⟩ 
 C
-​
+
  +∣↓↑⟩ 
 AB
-​
+
  ∣↓⟩ 
 C
-​
+
  +∣↓↓⟩ 
 AB
-​
- ∣↑⟩ 
-C
-​ )=13[(∣
+
+ ∣↑⟩ C)=13[(∣
 ↑
 ↓ ⟩+∣
 ↓
@@ -7134,87 +6272,71 @@ C
 ↓
 ↓ ⟩AB∣
 ↑ ⟩C]=3
-​
+
  
 1
-​
+
  [(∣↑↓⟩+∣↓↑⟩) 
 AB
-​
+
  ∣↓⟩ 
 C
-​
+
  +∣↓↓⟩ 
 AB
-​
- ∣↑⟩ 
-C
-​ ]=23∣t0⟩AB∣
+
+ ∣↑⟩ C]=23∣t0⟩AB∣
 ↓ ⟩C+13∣t
 − ⟩AB∣
 ↑ ⟩C=3
-​
+
  
 2
-​
+
  
-​
- ∣t 
-0
-​
- ⟩ 
-AB
-​
- ∣↓⟩ 
-C
-​
- + 
-3
-​
+
+∣t0⟩AB
+
+ ∣↓⟩ C+3
+
  
 1
-​
+
  ∣t 
 −
-​
+
  ⟩ 
 AB
-​
- ∣↑⟩ 
-C
-​ .SoUAB∣a⟩=23e
+
+ ∣↑⟩ C.SoUAB∣a⟩=23e
 − iτω/6∣t0⟩∣
 ↓ ⟩+13eiτ5ω/6∣t
 −
 ⟩
 ∣
-↑ ⟩UAB
-​
- ∣a⟩= 
-3
-​
+↑ ⟩UAB∣a⟩=3
+
  
 2
-​
+
  
-​
+
  e 
 −iτω/6
  ∣t 
 0
-​
+
  ⟩∣↓⟩+ 
 3
-​
+
  
-1
-​ eiτ5ω/6∣t
+1eiτ5ω/6∣t
 −
-​
+
  ⟩∣↑⟩.
 
 This is not in the constraint subspace (which is 3D but spanned by specific states). So yes, UAB
-​
+
   doesn&#x27;t preserve the constraint surface.
 
 The projected holonomy would be 
@@ -7224,7 +6346,7 @@ U
 P
 PU 
 △
-​
+
  P, which acts within the 3D subspace. But this is a 3×3 matrix, and the &quot;holonomy&quot; as an element of a gauge group is not obvious.
 
 I think this is enough. Let me write it up cleanly.
@@ -7234,7 +6356,7 @@ U
 △
 U 
 △
-​
+
   unitary? Yes, product of unitaries. Does 
 P
 U
@@ -7242,47 +6364,28 @@ U
 P
 PU 
 △
-​
+
  P have a meaning? It&#x27;s the &quot;effective holonomy&quot; on the constraint surface.
 
 Also, I want to check the &quot;Regge relation&quot;. In Regge calculus for a triangle:
 
-Edges: lengths l12,l23,l31l12
-​
- ,l 
-23
-​
- ,l 
-31
-​
+Edges: lengths l12,l23,l31
+
  
 
-Vertices: deficit angles δ1,δ2,δ3δ1
-​
- ,δ 
-2
-​
- ,δ 
-3
-​ with∑δ=2π
+Vertices: deficit angles δ1,δ2,δ3δ1,δ2,δ3with∑δ=2π
 −
 angle sum
 ∑δ=2π−angle sum (for flat) or ∑δ=0 for non-trivial curvature...
 
-Actually for a triangle in flat space: angles α1+α2+α3=πα1
-​
- +α 
-2
-​
- +α 
-3
-​
+Actually for a triangle in flat space: angles α1+α2+α3=πα1+α2+α3
+
  =π, deficit δi=2π
 − 2αiδi
-​
+
  =2π−2α 
 i
-​
+
   (if each edge has dihedral angle 
 2
 π
@@ -7291,17 +6394,11 @@ i
 i
 2π−α 
 i
-​
+
  ).
 
-The relation between holonomy and deficit angle: transport around the triangle gives a rotation by δ1+δ2+δ3δ1
-​
- +δ 
-2
-​
- +δ 
-3
-​
+The relation between holonomy and deficit angle: transport around the triangle gives a rotation by δ1+δ2+δ3
+
   (with the deficit angles encoded in the connection).
 
 In our model, we have one holonomy operator (around the whole triangle), not three. So to identify &quot;local curvature at each vertex&quot;, we&#x27;d need to decompose the holonomy into contributions from each vertex.
@@ -7311,22 +6408,17 @@ For a more complete Regge-like correspondence, we&#x27;d need:
 Vertices: qubits with local curvature (how?)
 
 Edges: distances dij
-​
+
  
 
 Holonomy: around faces
 
 Here the &quot;face&quot; is the whole triangle, and &quot;vertices&quot; are qubits. The correspondence would be:
 
-Edge length lij↔dijlij
-​
- ↔d 
-ij
-​
-  (correlation-based)
+Edge length lij↔dijlij↔dij(correlation-based)
 
 Curvature at vertex δi↔δi
-​
+
  ↔ something local at qubit 
 i
 i
@@ -7337,12 +6429,11 @@ U
 ↔
 U 
 △
-​
+
  ↔ product of edge transports
 
-For a proper comparison, we&#x27;d need to define local curvature at each qubit. One possibility: δi
-​ from⟨σzi⟩⟨σzi
-​
+For a proper comparison, we&#x27;d need to define local curvature at each qubit. One possibility: δiδifrom⟨σzi⟩⟨σzi
+
  ⟩ deviation from some reference, or from the local energy density.
 
 But this is not obvious, and that&#x27;s the main open question.
@@ -7353,11 +6444,9 @@ Let me also think about one more thing: the Regge relation would need something 
 U
 △ =∏veiδvU
 △
-​
- =∏ 
-v
-​ eiδv
-​
+
+=∏veiδv
+
  
  
 for some deficit angles. In our case, the holonomy is a unitary operator on 3 qubits, not a scalar phase. So extracting &quot;deficit angles&quot; from it requires a state and a choice of basis.
@@ -7394,35 +6483,23 @@ j
 With distance function dij=
 − 1κln
 ⁡ ∣C+36∣dij
-​
- =− 
-κ
-1
-​
- ln 
-​
+
+ =− κ1ln
+
   
 6
 C+3
-​
+
   
-​
+
  : for C=1C=1,d=
 − 1κln
 ⁡ (4/6)=1κln
-⁡ (3/2)
-d=− 
-κ
-1
-​
- ln(4/6)= 
-κ
-1
-​
+⁡ (3/2) d=− κ1ln(4/6)=κ1
+
  ln(3/2). Same for all pairs. So equilateral triangle with side length 
 ln
-⁡ (3/2)/κ
-ln(3/2)/κ.
+⁡ (3/2)/κln(3/2)/κ.
 
 OK so at J = ω/2, we have a unique constraint state giving an equilateral triangle geometry.
 
@@ -7439,162 +6516,77 @@ U
 ⟩
 U 
 △
-​
+
  ∣↓↓↓⟩=e 
 3iωτ/2
- ∣↓↓↓⟩. The eigenvalue is e3iωτ/2
- , which is just a phase. In Regge terms, a &quot;global phase&quot; from a triangle would be eiAeiAwhereA
+ ∣↓↓↓⟩. The eigenvalue is e3iωτ/2 , which is just a phase. In Regge terms, a &quot;global phase&quot; from a triangle would be eiAeiAwhereA
 A is the total curvature enclosed. The sum of deficit angles ∑δv=2π
 − ∑αv∑δv
-​
+
  =2π−∑α 
 v
-​
+
  . For a flat triangle ∑α=π, so ∑δ=π (mod 2π2π).3ωτ/23ωτ/2: if we match ωτ/2 to π/3 (one angle?), then the phase would be
 π
 π, consistent with flat triangle total curvature 
 π
 π. But this is numerology — I shouldn&#x27;t push it.
 
-Actually, a cleaner interpretation: the phase e3iωτ/2
-  corresponds to ωτ/2×3. If we set ωτ/2=
-something
-ωτ/2=something, we get a relation. But this is forced matching.
+Actually, a cleaner interpretation: the phase e3iωτ/2 corresponds to ωτ/2×3. If we set ωτ/2=something, we get a relation. But this is forced matching.
 
 Let me write this up. I&#x27;ll note it as an observation not a derivation.
 
-Let me also double-check the very first result about commutators giving non-zero holonomy. Earlier I wrote [VAB,VBC]=2iJABJBC∑εαβγσαAσγBσβC[VAB
-​
- ,V 
-BC
-​
- ]=2iJ 
-AB
-​
- J 
-BC
-​
- ∑ε 
-αβγ
-​ σαA
-​ σγB
-​ σβC
-​
+Let me also double-check the very first result about commutators giving non-zero holonomy. Earlier I wrote [VAB,VBC]=2iJABJBC∑εαβγσαAσγBσβC
+
  . Let me verify.
 
-VAB=J∑ασαAσαBVAB
-​
- =J∑ 
-α
-​ σαA
-​ σαB
-​ ,VBC=J∑βσβBσβCVBC
-​
- =J∑ 
-β
-​ σβB
-​ σβC
-​ .[VAB,VBC]=J2∑α,β[σαAσαB,σβBσβC][VAB
-​
- ,V 
-BC
-​ ]=J2∑α,β
-​ [σαA
-​ σαB
-​ ,σβB
-​ σβC
-​ ].σαAσαA
-​
-  commutes with σβBσβCσβB
-​ σβC
-​
+VAB=J∑ασαAσαBVAB=J∑ασαAσαB,VBC=J∑βσβBσβCVBC=J∑βσβBσβC.[VAB,VBC]=J2∑α,β[σαAσαB,σβBσβC][VAB,VBC]=J2∑α,β[σαAσαB,σβBσβC].σαAσαA
+
+  commutes with σβBσβC
+
   (different qubits). σαB
-​
+
   commutes with σβB
-​
+
   unless... they&#x27;re the same qubit. σαB
-​
+
+  commutes with σβCσβC(different).σαAσαBσαAσαB
+
   commutes with σβC
-​
-  (different). σαAσαBσαA
-​ σαB
-​
-  commutes with σβC
-​
+
   (yes, different qubits from A, B).
 
-[σαAσαB,σβBσβC]=σαA[σαB,σβBσβC]+[σαA,σβBσβC]σαB[σαA
-​ σαB
-​ ,σβB
-​ σβC
-​ ]=σαA
-​ [σαB
-​ ,σβB
-​ σβC
-​ ]+[σαA
-​ ,σβB
-​ σβC
-​ ]σαB
-​
+[σαAσαB,σβBσβC]=σαA[σαB,σβBσβC]+[σαA,σβBσβC]σαB
+
  
 
-=σαA[σαB,σβB]σβC+0=σαA
-​ [σαB
-​ ,σβB
-​ ]σβC
-​
+=σαA[σαB,σβB]σβC+0=σαA[σαB,σβB]σβC
+
  +0 (since σαA
-​
-  commutes with σβBσβCσβB
-​ σβC
-​ )=σαA
+
+  commutes with σβBσβCσβBσβC)=σαA
 ⋅ 2iεαβγσγB
 ⋅ σβC=σαA
-​
- ⋅2iε 
-αβγ
-​ σγB
-​
+
+ ⋅2iε αβγσγB
+
  ⋅σ 
 β
 C
-​
+
  
 
-=2iεαβγσαAσγBσβC=2iεαβγ
-​ σαA
-​ σγB
-​ σβC
-​
- .
+=2iεαβγσαAσγBσβC.
 
-OK sum over α,βα,β:∑α,β2iεαβγσαAσγBσβC∑α,β
-​
- 2iε 
-αβγ
-​ σαA
-​ σγB
-​ σβC
-​
- . If I sum over α,β
-α,β and then over 
+OK sum over α,βα,β:∑α,β2iεαβγσαAσγBσβC∑α,β2iεαβγσαAσγBσβC
+
+ . If I sum over α,β α,β and then over
 γ
 γ, the 
 γ
 γ is determined. Rewriting:
 
-=2i∑γσγB∑α,βεαβγσαAσβC=2i∑γ
-​ σγB
-​
- ∑ 
-α,β
-​
- ε 
-αβγ
-​ σαA
-​ σβC
-​
- .
+=2i∑γσγB∑α,βεαβγσαAσβC.
 
 Hmm, this is a scalar triple product type structure. Good, this is non-zero.
 

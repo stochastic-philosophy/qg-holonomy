@@ -152,7 +152,7 @@ EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on ei-geomet
 <p><strong>(B) \(\gamma\to i\) -raja.</strong> Tutki, mitä tapahtuu, kun \(\gamma\to i\). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j), ja saattaa olla, että \(\delta_t\):stä tulee eksakti — tai että Regge-rakenne katoaa. Tämä vastaisi suoraan Q7b5′:een (yhteys 2+1D:hen).</p>
 <p>Suosittelen <strong>(B)</strong>:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa selittää, miksi \(\delta_t\) on 3+1D:ssä vain semiclassical-käsite: ehkä eksakti raja on olemassa mutta vaatii \(\gamma\to i\):n. (A) on teknisempi eikä tuota uutta käsitteellistä sisältöä.</p>
 <p>Kumpi — (A) prefaktori vai (B) \(\gamma\to i\)?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (46.0 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
+<details class="thinking"><summary>Deepseek-ajattelu (45.9 kt)</summary><div class="thinking-body">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
 
 EPRL (Engle-Pereira-Rovelli-Livine) vertex amplitude. The key results:
 
@@ -477,9 +477,7 @@ But for a 4-simplex, the deficit angle at a face is:
 δ_f = 2π - (sum of dihedral angles of tetrahedra around face f)
 
 In a single 4-simplex, there are 2 tetrahedra around each face, so:
-δ_f = 2π - 2θ_dihedral
-
-For regular: θ_dihedral = arccos(1/4) ≈ 1.318 rad
+δ_f = 2π - 2θ_dihedral = arccos(1/4) ≈ 1.318 rad
 δ_f = 2π - 2(1.318) ≈ 3.647 rad
 
 But wait, in 4D Regge calculus, deficit angle is at triangles (2-simplices), and the sum is over tetrahedra (3-simplices). Each triangle in a 4-simplex is shared by 2 tetrahedra.
@@ -503,9 +501,7 @@ A_v ~ sum_{σ_±} N exp(±i S_Regge)
 
 with:
 
-S_Regge = sum_f γ_f j_f δ_f
-
-δ_f = the deficit angle of the 4-simplex
+S_Regge = sum_f γ_f j_f δ_f = the deficit angle of the 4-simplex
 
 For a 4-simplex that&#x27;s part of a triangulation, δ_f = 2π - sum of dihedral angles around face f
 
@@ -688,9 +684,7 @@ I recall there&#x27;s a subtlety: in 4D Regge calculus, the deficit angle at a t
 For a single 4-simplex, there are 2 tetrahedra containing each triangle (since in a 4-simplex, each face/2-simplex is in exactly 2 facets/3-simplices — wait, is that right? 5 vertices, each 3-simplex uses 4 vertices, so C(5,4) = 5 tetrahedra. Each triangle uses 3 vertices, C(5,3) = 10 triangles. Each tetrahedron contains 4 triangles. So 5*4/2 = 10, each triangle in 2 tetrahedra. ✓)
 
 So for single 4-simplex:
-δ_f = 2π - 2θ_dihedral
-
-For regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 1.318 rad
+δ_f = 2π - 2θ_dihedral = arccos(1/4) ≈ 1.318 rad
 δ_f ≈ 6.283 - 2.636 = 3.647 rad
 
 S_Regge = ∑_{10 faces} γ j δ_f = 10 γ j δ_f ≈ 36.47 γ j
@@ -760,9 +754,7 @@ For regular case: S_Regge = 10 γ j (2π - 2 arccos(1/4))
 
 Numerically: 2π - 2 arccos(1/4) ≈ 6.283 - 2.636 = 3.647
 10 * 3.647 = 36.47
-S_Regge ≈ 36.47 γ j
-
-For γ = 1, j = 1: S_Regge ≈ 36.47, which is a huge phase (oscillates rapidly).
+S_Regge ≈ 36.47 γ j = 1: S_Regge ≈ 36.47, which is a huge phase (oscillates rapidly).
 
 Hmm, but for small j (like j = 1/2), S_Regge ≈ 18.2, still large.
 
@@ -1133,9 +1125,6 @@ Tämä on uusi rakenteellinen ero: 2+1D:ssä
 γ skaalautuu vaiheessa: 
 S
 ∝
-γ
-S∝γ
-
 γ=1 antaa klassisen Regge-toiminnon
 
 γ=±i (self-dual) antaa eksaktin kaavan Wigner-symboleilla

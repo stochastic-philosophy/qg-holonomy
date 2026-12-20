@@ -128,7 +128,7 @@ print(f&quot;\nS_Regge = {S:.4f}&quot;)
 <h2 id="5-seuraava-askel">5. Seuraava askel</h2>
 <p><strong>(Q7b30⁸″) Aja koodi Colabissa ja raportoi tulos.</strong> Se on ainoa tapa saada luotettava \(S_{\rm Regge}\). Koodi on valmis, itsenäinen ja testattavissa kolmen flat-kolmion tarkistuksella.</p>
 <p>Jos haluat, että jatkan manuaalisesti, suosittelen ensin <strong>tarkistamaan kolme flat-kolmiota</strong> koodilla — se paljastaa, onko aiempi Q7b30⁗-ketju ollut oikein vai väärin. Vasta sen jälkeen kannattaa laskea loput.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (63.0 kt)</summary><div class="thinking-body">The user wants me to do Q7b30⁸′: compute the exact Regge action S_Regge = Σ δ_t A_t for all 40 triangles.
+<details class="thinking"><summary>Deepseek-ajattelu (62.9 kt)</summary><div class="thinking-body">The user wants me to do Q7b30⁸′: compute the exact Regge action S_Regge = Σ δ_t A_t for all 40 triangles.
 
 This is a huge computational task. Let me think about what I can actually do here without a Colab environment.
 
@@ -1655,8 +1655,7 @@ for tri in all_tris:
             thetas.append(dihedral(tri_list, extra))
     delta = 2*np.pi - sum(thetas)
     A = area(tri_list)
-    S_regge += delta * A
-    print(f&quot;{tri_list}: δ={delta:.4f}, A={A:.4f}, δA={delta*A:.4f}, n_simplices={len(thetas)}&quot;)
+    S_regge += delta * A={A:.4f}, δA={delta*A:.4f}, n_simplices={len(thetas)}&quot;)
 
 print(f&quot;\nS_Regge = {S_regge}&quot;)
 This should work. Let me write the response.

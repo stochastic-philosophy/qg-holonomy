@@ -289,7 +289,7 @@ print(&quot;=&quot;*80)
 - Jos <code>(P1,P3,P4)</code> näkyy <code>POINT</code> tai hyvin lyhyt viiva → 1D-kiss ei laajene 2D-käyräksi
 - Jos jokin näkyy <code>2D REGION</code> → flatness on aidosti 2-ulotteinen alue (yllättävä ja merkittävä löydös)</p>
 <p><strong>ASCII-kuvat</strong> antavat välittömän visuaalisen tuntuman: suorat viivat, pisteet ja alueet erottuvat heti.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (88.7 kt)</summary><div class="thinking-body">The user wants me to write Colab code for:
+<details class="thinking"><summary>Deepseek-ajattelu (88.6 kt)</summary><div class="thinking-body">The user wants me to write Colab code for:
 
 Precise root-finding of critical points (transition points)
 
@@ -571,8 +571,7 @@ def find_root_near(tri, phi1_hint, window=0.02, n_bracket=101):
     
     return None, None, &quot;NONE&quot;
 
-# Test on the specific transitions
-print(&quot;=== PART A: 1D refined transitions ===\n&quot;)
+# Test on the specific transitions ===\n&quot;)
 
 # Kissing points
 kissing_candidates = [
@@ -758,8 +757,7 @@ if len(ii) &gt; 0:
     else:
         print(f&quot;→ NOT a simple linear combination (std too large)&quot;)
 
-# Same for other key triangles
-print(&quot;\n=== Same check for other key triangles ===\n&quot;)
+# Same for other key triangles ===\n&quot;)
 for tri_name in [(&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;)]:
     tri = tuple(sorted(tri_name))
     mask = flat_masks[tri]

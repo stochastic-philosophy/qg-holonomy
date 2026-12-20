@@ -427,9 +427,7 @@ simplices = [
     (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
 ]
 
-# Collect all triangles
-from itertools import combinations
-triangles = set()
+# Collect all triangles = set()
 for sigma in simplices:
     for tri in combinations(sigma, 3):
         triangles.add(tuple(sorted(tri)))
@@ -783,8 +781,7 @@ for tri in triangles:
     else:
         # find intervals
         flat_mask = abs_vals &lt; 1e-5
-        # transitions
-        transitions = np.where(np.diff(flat_mask.astype(int)) != 0)[0]
+        # transitions = np.where(np.diff(flat_mask.astype(int)) != 0)[0]
         status = f&quot;INTERVALS near phi1={[phi1_grid[t] for t in transitions]}&quot;
     print(f&quot;  {tri}: min|δ|={min_abs:.3e} at phi1={min_phi:+.4f}, flat_frac={n_flat}/{len(phi1_grid)}, {status}&quot;)
 This should give a good picture. Let me combine everything into a clean notebook.

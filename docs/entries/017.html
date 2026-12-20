@@ -137,7 +137,7 @@ V_{\rm loop}^{\rm step}=V_{42}V_{34}V_{23}.
 </ul>
 <p>Se on <strong>eri malli</strong> kuin kubittispin-malli, mutta se on se rakenne, jota LQG-analogiasi vaatii. Kubittispin-malli oli askel kohti geometriaa korrelaatioista; \(U(1)\)-hilagauge-teoria on askel kohti holonomiaa kaarevuudesta.</p>
 <p>Jos haluat, seuraavaksi voi laskea <strong>\(U(1)\)-hilagauge-teorian tetraedrillä</strong>: Gauss-lain fysikaalisen avaruuden dimensio, Wilson-silmukoiden spektri ja niiden suhde tetraedrin geometriaan. Se on konkreettinen ja laskettavissa oleva seuraava askel, ja se vie Q4:n (kärkikohtainen kaarevuus) ja Q4f:n (dressatun holonomian olemassaolo) aidosti eteenpäin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (73.3 kt)</summary><div class="thinking-body">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
+<details class="thinking"><summary>Deepseek-ajattelu (73.2 kt)</summary><div class="thinking-body">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
 
 Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &quot;dress&quot; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
 
@@ -537,9 +537,7 @@ On a basis state e_k (single down spin at k):
 
 e_1:
 
-U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1
-
-U_34: e_1 → c e_1 = a³ e_1
+U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1 = a³ e_1
 
 U_42: e_1 → a·e_1 (since 1 outside pair 42... wait, pair 42: |4⟩⟨2|+|2⟩⟨4| term. e_1 is in the &quot;outside&quot; complement. So a³ e_1.)
 
@@ -559,9 +557,7 @@ So U_loop e_2 = a·a·a·e_2 = a³ e_2. ✓
 
 e_3:
 
-U_23: e_3 → a e_2
-
-U_34: e_2 → c e_2 = a³ e_2
+U_23: e_3 → a e_2 = a³ e_2
 
 U_42: e_2 → a e_4
 
@@ -571,9 +567,7 @@ e_4:
 
 U_23: e_4 → c e_4 = a³ e_4
 
-U_34: e_4 → a e_3
-
-U_42: e_3 → c e_3 = a³ e_3
+U_34: e_4 → a e_3 = a³ e_3
 
 So U_loop e_4 = a³·a·a³·e_3 = a^7 e_3. ✓
 
@@ -1147,8 +1141,7 @@ Let me compute A = P_W U_loop P_W|_W directly.
 U_loop = U_42 U_34 U_23. From before:
 U_loop e_1 = a^9 e_1
 U_loop e_2 = a³ e_2
-U_loop e_3 = a^5 e_4
-U_loop e_4 = a^7 e_3
+U_loop e_3 = a^5 e_4 = a^7 e_3
 
 So U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
 

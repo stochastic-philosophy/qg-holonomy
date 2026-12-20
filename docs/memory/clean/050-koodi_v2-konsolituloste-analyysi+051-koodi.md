@@ -1,6 +1,6 @@
 # 050-koodi_v2-konsolituloste-analyysi+051-koodi — Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb
 Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_009_(F)_volume-constrained_minimization.ipynb
 
 ## Content

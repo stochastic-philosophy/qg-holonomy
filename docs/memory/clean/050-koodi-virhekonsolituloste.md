@@ -1,6 +1,6 @@
 # 050-koodi-virhekonsolituloste — Konsolituloste (E): Overflow-virhe — Powell karkasi äärettömyyteen
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb
 
 ## Content
 [3] 15D full optimization  (phi, a, b free;  selected Lambda)

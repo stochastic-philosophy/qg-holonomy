@@ -1,7 +1,7 @@
 # 050-koodi-virhekonsolituloste-analyysi+050-koodi_v2 — Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function.ipynb
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb
 
 ## Content
 Lauri Arvilommi:

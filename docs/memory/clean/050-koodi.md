@@ -1,6 +1,6 @@
 # 050-koodi — Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function.ipynb
 
 ## Prompt
 Kirjoita Λ-koodi.

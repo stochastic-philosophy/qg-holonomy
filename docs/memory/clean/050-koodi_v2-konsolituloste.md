@@ -1,6 +1,6 @@
 # 050-koodi_v2-konsolituloste — Konsolituloste (E-fix): Rajattu 5D- ja 15D Λ-skannaus (4 validia tulosta)
 
-Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_Λ-expanded_Regge-function_v2.ipynb
+Notebook: https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/ds_qg_008_(E)_lambda-expanded_Regge-function_v2.ipynb
 
 ## Content
 ==============================================================================

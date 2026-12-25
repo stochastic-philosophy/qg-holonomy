@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="016.html">&larr; Edellinen</a> &middot; <a href="018.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">017</span> Dressattu holonomia ja LQG-analogian katkeaminen <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div><a class="pager-btn" href="016.html">&larr; <strong>016</strong> Q4f: Ei ei-triviaalia τ:ta unitaarise...</a></div><div><a class="pager-btn" href="018.html"><strong>018</strong> Z₂-hilagauge-teoria ja paikallinen ga... &rarr;</a></div></div>
+<h1><span class="entry-id">017</span> Dressattu holonomia ja LQG-analogian katkeaminen <span class="badge">theory</span></h1>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p>Edetään ensin vaihtoehtoon C.</p></div>
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
@@ -139,7 +173,7 @@ V_{\rm loop}^{\rm step}=V_{42}V_{34}V_{23}.
 </ul>
 <p>Se on <strong>eri malli</strong> kuin kubittispin-malli, mutta se on se rakenne, jota LQG-analogiasi vaatii. Kubittispin-malli oli askel kohti geometriaa korrelaatioista; \(U(1)\)-hilagauge-teoria on askel kohti holonomiaa kaarevuudesta.</p>
 <p>Jos haluat, seuraavaksi voi laskea <strong>\(U(1)\)-hilagauge-teorian tetraedrillä</strong>: Gauss-lain fysikaalisen avaruuden dimensio, Wilson-silmukoiden spektri ja niiden suhde tetraedrin geometriaan. Se on konkreettinen ja laskettavissa oleva seuraava askel, ja se vie Q4:n (kärkikohtainen kaarevuus) ja Q4f:n (dressatun holonomian olemassaolo) aidosti eteenpäin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (73.3 kt)</summary><div class="thinking-body">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
+<details class="thinking"><summary>Deepseek-ajattelu (73.3 kt)</summary><div class="thinking-body tex2jax_ignore">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
 
 Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &quot;dress&quot; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
 
@@ -419,7 +453,8 @@ Hmm, that&#x27;s real. Interesting.
 
 So the matrix A_23 = P U_23 P|_W in basis (w_1,w_2,w_3) is:
 
-A_23 = [[a³/2, -a/2, -i/2], [-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
+A_23 = [[a³/2, -a/2, -i/2],
+[-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
 
 Wait, I need to double check the off-diagonal.
 
@@ -606,7 +641,8 @@ This is the &quot;closest unitary to P U P on W&quot;.
 
 Let&#x27;s compute this. For A_23 at τ=π/2:
 
-A_23 = [[a³/2, -a/2, -i/2], [-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
+A_23 = [[a³/2, -a/2, -i/2],
+[-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
 
 with a=e^{-iπ/4}= (1-i)/√2, a³ = e^{-i3π/4}=(-1-i)/√2.
 
@@ -646,7 +682,9 @@ By symmetry (1↔2), (A†A)[2,2] = 3/4.
 
 (A†A)[3,3] = |A[1,3]|² + |A[2,3]|² + |A[3,3]|² = 1/4 + 1/4 + 1/2 = 1. Hmm wait, |A[3,3]|² = |-√2/2|² = 1/2. So sum = 1/4 + 1/4 + 1/2 = 1.
 
-(A†A)[1,2] = Σ_k A†[1,k]A[k,2] = A†[1,1]A[1,2] + A†[1,2]A[2,2] + A†[1,3]A[3,2] = A[1,1]·A[1,2] + A[2,1]·A[2,2] + A[3,1]*·A[3,2] = [(-1+i)/(2√2)]·[(-1+i)/(2√2)] + [(-1-i)/(2√2)]·[(-1-i)/(2√2)] + [i/2]·[-i/2] = [(-1+i)² + (-1-i)²]/(4·2) + (i·(-i))/4
+(A†A)[1,2] = Σ_k A†[1,k]A[k,2] = A†[1,1]A[1,2] + A†[1,2]A[2,2] + A†[1,3]A[3,2] = A[1,1]·A[1,2] + A[2,1]·A[2,2] + A[3,1]*·A[3,2]
+= [(-1+i)/(2√2)]·[(-1+i)/(2√2)] + [(-1-i)/(2√2)]·[(-1-i)/(2√2)] + [i/2]·[-i/2]
+= [(-1+i)² + (-1-i)²]/(4·2) + (i·(-i))/4
 
 (-1+i)² = 1 - 2i - 1 = -2i (-1-i)² = 1 + 2i - 1 = 2i
 Sum = 0
@@ -662,7 +700,10 @@ So (A†A)[1,2] = 0 + 1/4 = 1/4.
 
 Hmm, but is this Hermitian? (A†A)[2,1] should equal (A†A)[1,2]* = 1/4 (real). Let me trust Hermiticity.
 
-(A†A)[1,3] = Σ_k A†[1,k]A[k,3] = A[1,1]A[1,3] + A[2,1]A[2,3] + A[3,1]*A[3,3] = [(-1+i)/(2√2)]·[-i/2] + [(-1-i)/(2√2)]·[-i/2] + [i/2]·[-√2/2] = [(-1+i)(-i) + (-1-i)(-i)]/(4√2) + (i·(-√2))/4 = [(i + 1) + (i - 1)]/(4√2)...
+(A†A)[1,3] = Σ_k A†[1,k]A[k,3] = A[1,1]A[1,3] + A[2,1]A[2,3] + A[3,1]*A[3,3]
+= [(-1+i)/(2√2)]·[-i/2] + [(-1-i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
+= [(-1+i)(-i) + (-1-i)(-i)]/(4√2) + (i·(-√2))/4
+= [(i + 1) + (i - 1)]/(4√2)...
 
 (-1+i)(-i) = i + i² = i - 1 (-1-i)(-i) = i + i² = i - 1
 
@@ -678,7 +719,10 @@ So (A†A)[1,3] = -1/(2√2) ≈ -0.354.
 
 (A†A)[2,3] by symmetry (1↔2): should also be -1/(2√2).
 
-Let me verify: A†[2,k]A[k,3] for k=1,2,3: A[2,1]A[1,3] + A[2,2]A[2,3] + A[2,3]*A[3,3] = [(-1-i)/(2√2)]·[-i/2] + [(-1+i)/(2√2)]·[-i/2] + [i/2]·[-√2/2] = [(-1-i)(-i) + (-1+i)(-i)]/(4√2) - i√2/4 (-1-i)(-i) = i + i² = i - 1 (-1+i)(-i) = i - i² = i + 1
+Let me verify: A†[2,k]A[k,3] for k=1,2,3: A[2,1]A[1,3] + A[2,2]A[2,3] + A[2,3]*A[3,3]
+= [(-1-i)/(2√2)]·[-i/2] + [(-1+i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
+= [(-1-i)(-i) + (-1+i)(-i)]/(4√2) - i√2/4
+(-1-i)(-i) = i + i² = i - 1 (-1+i)(-i) = i - i² = i + 1
 Sum = 2i. So 2i/(4√2) = i/(2√2).
 And -i√2/4 = -i/(2√2). Sum = 0.
 
@@ -1179,7 +1223,8 @@ U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 ⟨w_2, ·⟩ = (1/(2√2
 
 So A = P_W U_loop P_W|_W in basis (w_1,w_2,w_3):
 
-A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2],
+[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
 Let me verify: A[1,1] = -i/√2, A[1,2] = 0, A[1,3] = 1/2, A[2,1] = 0, A[2,2] = -√2/2, A[2,3] = -1/2, A[3,1] = -i/2, A[3,2] = -1/2, A[3,3] = 0.
 
@@ -1207,11 +1252,13 @@ U_ij^dressed = exp(i arg(P_W U_ij P_W))... no, this doesn&#x27;t work for matric
 
 OK let me just compute the polar decomposition numerically and see what happens.
 
-A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2],
+[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
 Compute A†A:
 
-A† = [[i/√2, 0, i/2], [0, -√2/2, -1/2], [1/2, -1/2, 0]]
+A† = [[i/√2, 0, i/2],
+[0, -√2/2, -1/2], [1/2, -1/2, 0]]
 
 A†A[1,1] = i/√2·(-i/√2) + 0·0 + i/2·(-i/2) = 1/2 + 1/4 = 3/4
 A†A[1,2] = i/√2·0 + 0·(-√2/2) + i/2·(-1/2) = -i/4
@@ -1225,7 +1272,8 @@ A†A[3,1] = (1/2)(-i/√2) + (-1/2)·0 + 0·(-i/2) = -i/(2√2)
 A†A[3,2] = (1/2)·0 + (-1/2)(-√2/2) + 0·(-1/2) = √2/4
 A†A[3,3] = (1/2)² + (-1/2)² + 0² = 1/4 + 1/4 = 1/2
 
-So A†A = [[3/4, -i/4, i/(2√2)], [i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
+So A†A = [[3/4, -i/4, i/(2√2)],
+[i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
 
 Is this Hermitian? (A†A)† = A†A should hold.
 [A†A]†[1,2] = (A†A[2,1])* = (i/4)* = -i/4. ✓ matches A†A[1,2] = -i/4.
@@ -1237,7 +1285,8 @@ This is a real symmetric (Hermitian) matrix. Eigenvalues should be positive (sin
 
 det(A†A) = det(A)². Let me compute det(A).
 
-A = [[-i/√2, 0, 1/2], [0, -√2/2, -1/2], [-i/2, -1/2, 0]]
+A = [[-i/√2, 0, 1/2],
+[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
 
 det = -i/√2·[(-√2/2)(0) - (-1/2)(-1/2)] - 0·[...] + 1/2·[0·(-1/2) - (-√2/2)(-i/2)] = -i/√2·(-1/4) + 1/2·(√2/2·i/2) = i/(4√2) + 1/2·(i√2/4) = i/(4√2) + i√2/8 = i/(4√2) + i/(4√2) (since √2/8 = 1/(4√2)) = 2i/(4√2) = i/(2√2)
 
@@ -1327,7 +1376,8 @@ Actually, let me try to also compute the polar decomposition V and see if it has
 
 Hmm, computing (A†A)^{-1/2} by hand is painful. Let me see if I can do it.
 
-A†A = [[3/4, -i/4, i/(2√2)], [i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
+A†A = [[3/4, -i/4, i/(2√2)],
+[i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
 
 Eigenvalues: 1/2, (3+√5)/4, (3-√5)/4.
 
@@ -1742,7 +1792,82 @@ Section 2: Diagnosis (why dressing doesn&#x27;t give clean phase)
 
 Section 3: Next step (lattice gauge theory)
 
-Let me write it now.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Let me write it now.</div></details>
+<div class="entry-pager"><div><a class="pager-btn" href="016.html">&larr; <strong>016</strong> Q4f: Ei ei-triviaalia τ:ta unitaarise...</a></div><div><a class="pager-btn" href="018.html"><strong>018</strong> Z₂-hilagauge-teoria ja paikallinen ga... &rarr;</a></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

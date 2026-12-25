@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="042_new_converastion.html">&larr; Edellinen</a> &middot; <a href="044-koodi.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">043</span> Tilannekuvan varmistus ja jatkosuunnitelma A → B → C → D (keskustelu II) <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div><a class="pager-btn" href="042_new_converastion.html">&larr; <strong>042_new_converastion</strong> Uuden keskustelun aloitus ja GitHub P...</a></div><div><a class="pager-btn" href="044-koodi.html"><strong>044-koodi</strong> Python-koodi (A+B): Kaksi perturbaati... &rarr;</a></div></div>
+<h1><span class="entry-id">043</span> Tilannekuvan varmistus ja jatkosuunnitelma A → B → C → D (keskustelu II) <span class="badge">theory</span></h1>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p>Löydätkö viimeisimmän tiedoston 043-(042-konsolituloste_01-analyysi) (ennen yhteenvetoa:043-yhteenveto(Gemini_Neon_4))? jos luet hieman mitä sitä ennen on tehty ja nuo yhteenvetotiedostot osaatko jatkaa projektia? Aloitin projektin toisessa keskustelussa sinun kanssasi, mutta kirjoitusraja tuli täyteen promptin ja vastauksesi 043-jälkeen ja annoin Geminin tehdä yhteenvedon dokumenttien 029-043 -väliltä, joka auttaa ymmärtämään sisältöä karkealla tasolla. Eli jos saat käsityksen, mitä olimme tekemässä ennen Geminin yhteenvetoa, niin ehdotatko miten mielestäsi olisi järkevä jatkaa? Lue niin paljon noita tiedostoja että saat yleiskuvan mikä on tavoite kenties tiedostossa "[009-tone-setting] Vertaisarviointimoodin purku ja tutkimusohjelma (theory): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/009-tone-setting.md" ja missä kohtaa olemme tutkimusmatkaamme yhteenveto 043 ja tai sitä edeltävät dokumentit. Siellä on myös päätöspuu nyt mukana kyseisellä nettisivulla, josta pitäisi näkyä mitä polkua pitkin on edetty.</p></div>
 <nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
 <ul>
@@ -52,7 +86,7 @@
 <p>Päätöspuussa on myös <strong>tutkimattomia haaroja</strong>, kuten <code>Q7b25</code> (kahden flat-kolmion kirja) ja <code>Q7b26</code> (täysin flat 4D-triangulaatio). Ne ovat kiinnostavia pitkän aikavälin kysymyksiä, mutta <strong>akuutti seuraava askel on ehdottomasti A → B → C</strong>. Vasta kun tiedämme, onko kompleksi topologisesti S⁴ ja millainen flatness-monisto on, on järkevää laajentaa triangulaatiota tai etsiä stationaarisuutta.</p>
 <h2 id="yhteenveto">Yhteenveto</h2>
 <p>Jatkaisin siis näin: <strong>aja (A) ja (B) Colabissa ensin</strong> — ne ovat nopeita ja antavat välittömän kuvan flatness-lokuksesta. Sen jälkeen <strong>aja (C) topologiaverifiointi</strong>, ja vasta sitten harkitse (D):tä. Tämä järjestys on linjassa sekä <code>CURRENT_STATE.md</code>:n että päätöspuun logiikan kanssa.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (2.1 kt)</summary><div class="thinking-body">Käyttäjä haluaa minun jatkavan kvanttigravitaatiotutkimusprojektia, joka on dokumentoitu GitHub Pages -sivustolle. Minun on luettava keskeiset tiedostot, ymmärrettävä kokonaiskuva ja ehdotettava seuraavia askelia. Aloitan avaamalla tärkeimmät tiedostot: CURRENT_STATE.md, 009-tone-setting.md, 043-analyysi, 043-yhteenveto ja 028-yhteenveto. Lisäksi etsin päätöspuuta.
+<details class="thinking"><summary>Deepseek-ajattelu (2.1 kt)</summary><div class="thinking-body tex2jax_ignore">Käyttäjä haluaa minun jatkavan kvanttigravitaatiotutkimusprojektia, joka on dokumentoitu GitHub Pages -sivustolle. Minun on luettava keskeiset tiedostot, ymmärrettävä kokonaiskuva ja ehdotettava seuraavia askelia. Aloitan avaamalla tärkeimmät tiedostot: CURRENT_STATE.md, 009-tone-setting.md, 043-analyysi, 043-yhteenveto ja 028-yhteenveto. Lisäksi etsin päätöspuuta.
 
 Selaa 5 sivua stochastic-philosophy.github.io stochastic-philosophy.github.io stochastic-philosophy.github.io stochastic-philosophy.github.io stochastic-philosophy.github.io
 Olen lukenut CURRENT_STATE.md:n, 009-tone-setting.md:n, 043-analyysin, 043-yhteenvedon ja 028-yhteenvedon. Nyt minun on etsittävä päätöspuuta. Se saattaa olla HTML-sivulla tai erillisessä tiedostossa. Etsin sivustolta &quot;päätöspuu&quot; tai &quot;decision tree&quot;.
@@ -65,7 +99,82 @@ Kvanttigravitaatio — Tutkimusarkisto ja AI-muisti
 Sivulla on linkki &quot;Päätöspuu&quot; ja osoite https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md. Avataan se.
 
 Selaa 1 sivua stochastic-philosophy.github.io
-Päätöspuusta näkyy tutkimuspolku. Nyt minulla on riittävä käsitys. Käyttäjä kysyy: &quot;Löydätkö viimeisimmän tiedoston 043-(042-konsolituloste_01-analyysi) (ennen yhteenvetoa:043-yhteenveto(Gemini_Neon_4))? jos luet hieman mitä sitä ennen on tehty ja nuo yhteenvetotiedostot osaatko jatkaa projektia? ... ehdotatko miten mielestäsi olisi järkevä jatkaa?&quot; Minun on vastattava, että löysin tiedoston, olen lukenut keskeiset dokumentit ja ehdotan seuraavia askelia CURRENT_STATEN kohdan 6 pohjalta, ottaen huomioon päätöspuun ja aiemmat tulokset. Ehdottelen askelia A, B, C, D ja priorisoin niitä. Lisäksi voin huomioida, että päätöspuussa on vielä tutkimattomia haaroja, mutta keskityn akuutteihin seuraaviin askeleisiin. Vastauksen tulee olla suomeksi. Viittaan lähteisiin.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Päätöspuusta näkyy tutkimuspolku. Nyt minulla on riittävä käsitys. Käyttäjä kysyy: &quot;Löydätkö viimeisimmän tiedoston 043-(042-konsolituloste_01-analyysi) (ennen yhteenvetoa:043-yhteenveto(Gemini_Neon_4))? jos luet hieman mitä sitä ennen on tehty ja nuo yhteenvetotiedostot osaatko jatkaa projektia? ... ehdotatko miten mielestäsi olisi järkevä jatkaa?&quot; Minun on vastattava, että löysin tiedoston, olen lukenut keskeiset dokumentit ja ehdotan seuraavia askelia CURRENT_STATEN kohdan 6 pohjalta, ottaen huomioon päätöspuun ja aiemmat tulokset. Ehdottelen askelia A, B, C, D ja priorisoin niitä. Lisäksi voin huomioida, että päätöspuussa on vielä tutkimattomia haaroja, mutta keskityn akuutteihin seuraaviin askeleisiin. Vastauksen tulee olla suomeksi. Viittaan lähteisiin.</div></details>
+<div class="entry-pager"><div><a class="pager-btn" href="042_new_converastion.html">&larr; <strong>042_new_converastion</strong> Uuden keskustelun aloitus ja GitHub P...</a></div><div><a class="pager-btn" href="044-koodi.html"><strong>044-koodi</strong> Python-koodi (A+B): Kaksi perturbaati... &rarr;</a></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

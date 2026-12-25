@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="006.html">&larr; Edellinen</a> &middot; <a href="008-frustration.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">007-conversation.docx</span> GPT-6.3 Astra -keskustelun 6 tutkimuslankaa <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div><a class="pager-btn" href="006.html">&larr; <strong>006</strong> Compton-taajuus, Penrosen kello ja Co...</a></div><div><a class="pager-btn" href="008-frustration.html"><strong>008-frustration</strong> Roolin selvennys: tutkimusohjelma, ei... &rarr;</a></div></div>
+<h1><span class="entry-id">007-conversation.docx</span> GPT-6.3 Astra -keskustelun 6 tutkimuslankaa <span class="badge">theory</span></h1>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="conversation.docx.html">📎 conversation.docx</a>
 Liitteenä käymäni keskustelu GPT-6.3 Astran kanssa. Saatko siitä juonen päästä kiinni?</p></div>
 <div class="content-card"><p>Saan juonesta kiinni. Se on koherentti tutkimusohjelma, ei valmis teoria. Tiivistän sen näin:</p>
@@ -90,7 +124,7 @@ Liitteenä käymäni keskustelu GPT-6.3 Astran kanssa. Saatko siitä juonen pä�
 <p><strong>Mitä tästä voi sanoa suoraan:</strong><br />
 Juoni on ymmärrettävä ja se sopii Penrosen “gravitize quantum mechanics” -henkeen. Vahvimmat konkreettiset kohdat ovat vaihe–itseisaika-yhteys, heikon kentän vaihelasku, sisäisen kellon kytkentä ja 2×2-matriisien Minkowski-isomorfismi. Nämä ovat tunnettua matematiikkaa ja fysiikkaa, ja niistä voi rakentaa toy-malleja. Spekulatiivisimmat kohdat ovat se, että Minkowskin signatuuri ja kaarevuus <em>johtuisivat</em> kvanttitilojen positiivisuudesta ja vaiheiden holonomiasta. Se on avoin tutkimusohjelma, ei vielä tulos.</p>
 <p><strong>Seuraava järkevä askel</strong> ei ole satoja yhtälöitä vaan yksi selkeä toy-malli: esimerkiksi \(N\) kahden tason kvanttikelloa, joilla on sisäiset energiat ja jotka kytkeytyvät heikosti toisiinsa; määritellään relationaaliset vaiheet, lasketaan suljetun kierroksen holonomia ja katsotaan, syntyykö efektiivinen metriikka, joka toteuttaa Lorentz-invarianssin ja Newtonin rajan. Colabissa voi simuloida tätä, mutta ensin pitää kirjoittaa observaabelit ja rajat, ettei simulointi ole pelkkää numerologiaa. Aiempi keskustelu systeemin invariantista massasta sopii tähän hyvin: se on kollektiivinen vaihe-/energiasaale, ei hiukkasten väliin syntyvää massaa.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (6.4 kt)</summary><div class="thinking-body">We need answer Finnish. Need understand user attached conversation, asks &quot;Liitteenä käymäni keskustelu GPT-6.3 Astran kanssa. Saatko siitä juonen päästä kiinni?&quot; Need summarize and assess. Need respond in Finnish. Need identify core thread: Lauri exploring Penrose &quot;gravitize QM not quantize gravity&quot;, starting from QM to find Minkowski metric/dynamic metric. Claude gave directions. GPT-6.3 Astra expanded: time as relational, phase of wavefunction, action phase exp(-i mc^2 τ/ℏ), Newtonian gravity hidden in phase, mass as key, Fubini-Study geometry, qubit density matrix determinant = Minkowski interval, causal structure vs positivity, phase compatibility/curvature and geometric phase. Need say yes, get plot. Need perhaps clarify known vs speculative, identify strongest leads and pitfalls. Need maybe answer as continuation: &quot;Saatko juonesta kiinni?&quot; Yes. Summarize in structured way. Desired oververbosity 5. Need maybe mention attached doc has OCR weirdness but content clear. Need emphasize: thread is not one theory but research program with several threads. Need identify central hypothesis: gravity/geometric time emerges from relative quantum phases / proper time, and seek derive signature (-+++) from QM structures. Need mention strongest concrete starting points: 1) action phase and proper time; weak-field Newtonian phase; 2) mass operator and internal clock coupling; 3) Fubini-Study vs indefinite signature; 4) qubit density matrix cone mapping to Minkowski causal cone; 5) phase holonomy/curvature. Need assess: Some are known math (Compton phase, weak-field expansion, Page-Wootters, Fubini-Study, SL(2,C), density matrix positivity). Speculative: deriving metric dynamics, signature, gravity from phase compatibility, causal=positivity. Need caution about &quot;Newtonian gravity hidden in phase&quot;: actually weak-field proper time expansion; potential enters as phase, but that&#x27;s standard relativistic phase; does not derive Newtonian dynamics. &quot;Mass operator M=m0+H_int/c^2&quot;: known in composite systems; internal energy contributes inertia/gravitational mass; not new. &quot;Qubit determinant = Minkowski interval&quot;: mathematical isomorphism between Hermitian 2x2 matrices and Minkowski vector; known. Density matrix positivity maps to future cone for normalized? Need careful: general Hermitian matrix X = ct I + x σ; det = c²t² - |x|². Positive semidefinite iff t≥0 and det≥0 = future cone. Density matrices are positive semidefinite trace 1 =&gt; subset. Pure states det=0 light cone? For normalized rho = 1/2(I+r·σ), det = (1-|r|²)/4; pure |r|=1 det=0, mixed |r|&lt;1 det&gt;0. Max mixed r=0 det=1/4, maps to time axis if trace fixed? But mapping is not unique due trace normalization. Need mention caution: this is algebraic analogy; physical time coordinate identification is extra postulate. Signature of Fubini-Study positive definite cannot become indefinite by coordinate change; need additional structure (e.g. complex/indefinite inner product, tensor product, causal order, Lorentzian cone). Good.
+<details class="thinking"><summary>Deepseek-ajattelu (6.4 kt)</summary><div class="thinking-body tex2jax_ignore">We need answer Finnish. Need understand user attached conversation, asks &quot;Liitteenä käymäni keskustelu GPT-6.3 Astran kanssa. Saatko siitä juonen päästä kiinni?&quot; Need summarize and assess. Need respond in Finnish. Need identify core thread: Lauri exploring Penrose &quot;gravitize QM not quantize gravity&quot;, starting from QM to find Minkowski metric/dynamic metric. Claude gave directions. GPT-6.3 Astra expanded: time as relational, phase of wavefunction, action phase exp(-i mc^2 τ/ℏ), Newtonian gravity hidden in phase, mass as key, Fubini-Study geometry, qubit density matrix determinant = Minkowski interval, causal structure vs positivity, phase compatibility/curvature and geometric phase. Need say yes, get plot. Need perhaps clarify known vs speculative, identify strongest leads and pitfalls. Need maybe answer as continuation: &quot;Saatko juonesta kiinni?&quot; Yes. Summarize in structured way. Desired oververbosity 5. Need maybe mention attached doc has OCR weirdness but content clear. Need emphasize: thread is not one theory but research program with several threads. Need identify central hypothesis: gravity/geometric time emerges from relative quantum phases / proper time, and seek derive signature (-+++) from QM structures. Need mention strongest concrete starting points: 1) action phase and proper time; weak-field Newtonian phase; 2) mass operator and internal clock coupling; 3) Fubini-Study vs indefinite signature; 4) qubit density matrix cone mapping to Minkowski causal cone; 5) phase holonomy/curvature. Need assess: Some are known math (Compton phase, weak-field expansion, Page-Wootters, Fubini-Study, SL(2,C), density matrix positivity). Speculative: deriving metric dynamics, signature, gravity from phase compatibility, causal=positivity. Need caution about &quot;Newtonian gravity hidden in phase&quot;: actually weak-field proper time expansion; potential enters as phase, but that&#x27;s standard relativistic phase; does not derive Newtonian dynamics. &quot;Mass operator M=m0+H_int/c^2&quot;: known in composite systems; internal energy contributes inertia/gravitational mass; not new. &quot;Qubit determinant = Minkowski interval&quot;: mathematical isomorphism between Hermitian 2x2 matrices and Minkowski vector; known. Density matrix positivity maps to future cone for normalized? Need careful: general Hermitian matrix X = ct I + x σ; det = c²t² - |x|². Positive semidefinite iff t≥0 and det≥0 = future cone. Density matrices are positive semidefinite trace 1 =&gt; subset. Pure states det=0 light cone? For normalized rho = 1/2(I+r·σ), det = (1-|r|²)/4; pure |r|=1 det=0, mixed |r|&lt;1 det&gt;0. Max mixed r=0 det=1/4, maps to time axis if trace fixed? But mapping is not unique due trace normalization. Need mention caution: this is algebraic analogy; physical time coordinate identification is extra postulate. Signature of Fubini-Study positive definite cannot become indefinite by coordinate change; need additional structure (e.g. complex/indefinite inner product, tensor product, causal order, Lorentzian cone). Good.
 
 Need answer &quot;Saatko juonesta kiinni?&quot; Maybe say &quot;Kyllä: juoni on ...&quot; Need maybe propose next steps: formalize variables, separate known results from hypotheses, choose a toy model, derive consistency conditions. Need not too long. But user likely wants confirmation and perhaps continuation. We can say &quot;Saan. Tiivistän juonen ja mitkä kohdat ovat vahvoja vs spekulatiivisia. Jos haluat, voin jatkaa yhdestä.&quot; Need include formula corrections? Could mention OCR formulas have typos but intent clear. Need maybe mention &quot;Penrose E_G&quot; not in doc? Claude mentioned. Need not.
 
@@ -120,7 +154,82 @@ Need maybe mention &quot;Penrose &#x27;gravitize QM&#x27; tarkoittaa, että aika
 
 Need answer &quot;Saatko siitä juonen päästä kiinni?&quot; Yes.
 
-Let&#x27;s produce final.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Let&#x27;s produce final.</div></details>
+<div class="entry-pager"><div><a class="pager-btn" href="006.html">&larr; <strong>006</strong> Compton-taajuus, Penrosen kello ja Co...</a></div><div><a class="pager-btn" href="008-frustration.html"><strong>008-frustration</strong> Roolin selvennys: tutkimusohjelma, ei... &rarr;</a></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

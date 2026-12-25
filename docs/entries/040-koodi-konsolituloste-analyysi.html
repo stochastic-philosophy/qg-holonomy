@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="039-koodi-konsolituloste-analyysi+040-koodi.html">&larr; Edellinen</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">040-koodi-konsolituloste-analyysi</span> 040-koodi-konsolituloste-analyysi <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div><a class="pager-btn" href="039-koodi-konsolituloste-analyysi+040-koodi.html">&larr; <strong>039-koodi-konsolituloste-analyysi+040-koodi</strong> 039-koodi-konsolituloste-analyysi+040...</a></div><div></div></div>
+<h1><span class="entry-id">040-koodi-konsolituloste-analyysi</span> 040-koodi-konsolituloste-analyysi <span class="badge">theory</span></h1>
 <div class="nb-bar"><strong>Colab-työkirja:</strong> <span><code>qg_040_phi_angle_perturbations.ipynb</code> <a class="badge badge-colab" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_040_phi_angle_perturbations.ipynb" target="_blank">▶ Avaa Colabissa</a> <a class="badge" href="https://github.com/stochastic-philosophy/qg-holonomy/blob/main/notebooks/qg_040_phi_angle_perturbations.ipynb" target="_blank">GitHub</a></span></div>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p><a class="badge" href="040-koodi-konsolituloste.html">📎 040-koodi-konsolituloste.md</a>
 Liitteenä koodin konsolituloste.</p></div>
@@ -80,7 +114,7 @@ Liitteenä koodin konsolituloste.</p></div>
 <p><strong>(A) Tunnista 2 uutta flat-kolmiota φ₁ − 0.5:ssä.</strong> Muokkaa koodia tulostamaan <code>flats.keys()</code> ja vertaa <code>ORIG_FLATS</code>-listaan. Tämä kertoisi, mitkä kolmiot "korvaavat" pettäneet \((A,B,P_3)\) ja \((O,P_1,P_3)\).</p>
 <p><strong>(B) Etsi flatness-lokuksen raja φ₁-avaruudessa.</strong> Skannaa \(\varphi_1\) välillä \([-1, +1]\) ja kirjaa jokaiselle arvolle, kuinka monta flat-kolmiota on ja mitkä ne ovat. Tämä kertoisi, onko flatness-lokus jatkuva käyrä vai erillisiä pisteitä — ja missä kohdassa \((A,B,P_3)\) pettää.</p>
 <p>Kumpi — (A) uusien flat-kolmioiden tunnistus vai (B) φ₁-skannaus?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (46.1 kt)</summary><div class="thinking-body">The user ran the phi perturbation code. The results are surprising: the 8 flat triangles survive almost all φ perturbations. Even random φ perturbations (with ±0.1 rad changes) keep all 8 flats at ~0. Even gap redistributions that break the &quot;2π sum&quot; for t keep t flat!
+<details class="thinking"><summary>Deepseek-ajattelu (46.1 kt)</summary><div class="thinking-body tex2jax_ignore">The user ran the phi perturbation code. The results are surprising: the 8 flat triangles survive almost all φ perturbations. Even random φ perturbations (with ±0.1 rad changes) keep all 8 flats at ~0. Even gap redistributions that break the &quot;2π sum&quot; for t keep t flat!
 
 Wait, that&#x27;s very suspicious. Let me think carefully.
 
@@ -993,7 +1027,82 @@ Give the explanation for the robustness.
 
 Suggest next steps.
 
-Let me be efficient.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Let me be efficient.</div></details>
+<div class="entry-pager"><div><a class="pager-btn" href="039-koodi-konsolituloste-analyysi+040-koodi.html">&larr; <strong>039-koodi-konsolituloste-analyysi+040-koodi</strong> 039-koodi-konsolituloste-analyysi+040...</a></div><div></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

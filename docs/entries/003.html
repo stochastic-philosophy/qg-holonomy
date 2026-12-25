@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="002.html">&larr; Edellinen</a> &middot; <a href="004.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">003</span> Kolmen hiukkasen muuttuvat etäisyydet ja suunnat <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div><a class="pager-btn" href="002.html">&larr; <strong>002</strong> Systeemin kollektiiviset ja relationa...</a></div><div><a class="pager-btn" href="004.html"><strong>004</strong> Comoving-koordinaatit ja geodeettinen... &rarr;</a></div></div>
+<h1><span class="entry-id">003</span> Kolmen hiukkasen muuttuvat etäisyydet ja suunnat <span class="badge">theory</span></h1>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p>Mutta kun kaikkien kolmen hiukkasen etäisyydet eivät pysy vakioina eivätkä liikkeensä suunnat suhteessa toisinsa osoita samoihin suuntiin samassa kulmassa.</p></div>
 <div class="content-card"><p>Juuri tuossa tilanteessa on tärkeää erottaa kaksi asiaa:</p>
 <ol>
@@ -42,7 +76,7 @@ M_{\rm sys}^2c^4
 <li><strong>Kvanttimekaniikassa:</strong> jos tila on entangled tai aalto-paketti, yksittäisillä hiukkasilla ei välttämättä ole teräviä liikemääriä. Kokonaisneliliikemääräoperaattori \(P^\mu=\sum_i p_i^\mu\) on kuitenkin olemassa, ja sen spektri määrää systeemin invariantin massan. Etäisyydet eivät ole tässä fundamentaalisia; fotonille ei edes ole samanlaista terävää paikkaoperaattoria kuin massalliselle hiukkaselle.</li>
 </ul>
 <p>Eli: “etäisyydet eivät pysy vakioina eivätkä suunnat ole samat” ei kumoa invariantin massan käsitettä, mutta se tarkoittaa, ettei kyse ole yhdestä pysyvästä kappaleesta. Kolmen eri suuntiin liikkuvan massattoman hiukkasen kokoelmalla voi olla positiivinen invariantti massa, mutta se on kokoelman relativistinen ominaisuus, ei hiukkasten väliin syntynyt massa eikä itsestään syntyvä vetovoima. Jos haluat kuvata aidosti muuttuvaa, vuorovaikutuksessa olevaa kolmen hiukkasen systeemiä, tarvitset mukaan kentän tai taustan ja määriteltävä, mitä “systeemin massa” tarkoittaa: asymptoottinen kokonaisenergia, paikallinen kvasisuure vai koko kentän energia. Pelkkä etäisyyksien ja suuntien tarkastelu ei riitä uudeksi teoriaksi, mutta se on hyvä intuitio siitä, että massa on systeeminen ja relationaalinen suure.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (7.1 kt)</summary><div class="thinking-body">We need answer Finnish. Need parse user: &quot;But when all three particles&#x27; distances do not stay constant nor their directions of motion relative to each other point in same directions at same angle.&quot; They are challenging: system of three massless particles, distances and relative directions not constant, so can you sum? Need explain invariant mass still defined at each time/event? Need caution: total four-momentum conservation for free particles; if interactions? For three photons moving in different directions, total P^mu sum is well-defined if define common inertial frame and simultaneous? Four-momentum sum is frame-dependent but invariant mass of total system is Lorentz invariant; no need distances constant. However for spatially separated particles, total four-momentum is not a local observable in GR; in flat spacetime asymptotic total is fine. In curved spacetime total energy/momentum of finite region not generally well-defined; ADM/Bondi at infinity. If particles diverge, system invariant mass is still algebraic sum of their momenta in flat spacetime; but not bound. Relative distances changing means no rigid system; invariant mass is not &quot;mass of object&quot; but property of collection at a chosen cut. If three photons non-collinear, total P is timelike generally? Sum of null vectors can be timelike, null, or spacelike? Sum of future-directed null vectors is future-directed causal; timelike if not all collinear same direction; null if all parallel same direction. So M&gt;0 if not all same direction. Distances/directions relative change don&#x27;t matter. But if particles are emitted at different times/places, total four-momentum depends on which particles included; need define hypersurface or asymptotic states. In QFT, asymptotic Fock states; S-matrix. In curved spacetime no global P. Need mention angles not same: non-collinear makes total spatial momentum nonzero, but invariant mass formula uses sum vector. Example three photons with momenta magnitudes E_i directions n_i: P^0=ΣE/c, P=Σ E_i n_i/c; M^2=(ΣE)^2-|ΣE n|^2 /c^4. Always positive unless all n same. If directions vary, M changes? For isolated free photons, individual momenta constant, so total P constant, M constant. Distances increase but M constant. If interactions change momenta, total conserved if no external; M constant. If including only subset, changes when particles enter/leave.
+<details class="thinking"><summary>Deepseek-ajattelu (7.1 kt)</summary><div class="thinking-body tex2jax_ignore">We need answer Finnish. Need parse user: &quot;But when all three particles&#x27; distances do not stay constant nor their directions of motion relative to each other point in same directions at same angle.&quot; They are challenging: system of three massless particles, distances and relative directions not constant, so can you sum? Need explain invariant mass still defined at each time/event? Need caution: total four-momentum conservation for free particles; if interactions? For three photons moving in different directions, total P^mu sum is well-defined if define common inertial frame and simultaneous? Four-momentum sum is frame-dependent but invariant mass of total system is Lorentz invariant; no need distances constant. However for spatially separated particles, total four-momentum is not a local observable in GR; in flat spacetime asymptotic total is fine. In curved spacetime total energy/momentum of finite region not generally well-defined; ADM/Bondi at infinity. If particles diverge, system invariant mass is still algebraic sum of their momenta in flat spacetime; but not bound. Relative distances changing means no rigid system; invariant mass is not &quot;mass of object&quot; but property of collection at a chosen cut. If three photons non-collinear, total P is timelike generally? Sum of null vectors can be timelike, null, or spacelike? Sum of future-directed null vectors is future-directed causal; timelike if not all collinear same direction; null if all parallel same direction. So M&gt;0 if not all same direction. Distances/directions relative change don&#x27;t matter. But if particles are emitted at different times/places, total four-momentum depends on which particles included; need define hypersurface or asymptotic states. In QFT, asymptotic Fock states; S-matrix. In curved spacetime no global P. Need mention angles not same: non-collinear makes total spatial momentum nonzero, but invariant mass formula uses sum vector. Example three photons with momenta magnitudes E_i directions n_i: P^0=ΣE/c, P=Σ E_i n_i/c; M^2=(ΣE)^2-|ΣE n|^2 /c^4. Always positive unless all n same. If directions vary, M changes? For isolated free photons, individual momenta constant, so total P constant, M constant. Distances increase but M constant. If interactions change momenta, total conserved if no external; M constant. If including only subset, changes when particles enter/leave.
 
 Need address &quot;relative directions don&#x27;t point same directions at same angle&quot; maybe they think sum of vectors invalid because changing geometry. Explain four-momentum addition is at same inertial frame and same time slice? For free particles, four-momentum is conserved per particle, so sum independent of time. For interacting, total conserved. In QFT, particles are asymptotic; no unique &quot;three particles at arbitrary times&quot; decomposition. In GR, if separated and curved, no global sum; only asymptotic ADM/Bondi, and quasilocal definitions complicated. Distances not constant = system not bound; invariant mass of collection is not object mass. Three non-collinear massless particles: total invariant mass positive; if all exactly same direction zero. If angles and energies fixed, M fixed. If distances change, no effect. If directions relative change due to gravity/interactions, individual momenta change, but total (including field) conserved; if ignore field, sum not conserved. Need answer Finnish, concise but detailed.
 
@@ -64,7 +98,82 @@ Need answer: &quot;Etäisyyksien muuttuminen ei estä neliliikemäärän summaa,
 
 Need maybe answer &quot;suunnat suhteessa toisiinsa osoittavat eri suuntiin eri kulmissa&quot; = non-collinear. Sum of null vectors with different directions is timelike, so M&gt;0. This is exactly &quot;systeemi näyttää massalliselta kaukaa&quot; but no binding. If directions change with time due to mutual gravity? Photons&#x27; mutual gravity tiny; in principle total including gravitational field conserved. If only photons, no bound state known. Geon hypothetical.
 
-Need final in Finnish with sections. Ensure not too long.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Need final in Finnish with sections. Ensure not too long.</div></details>
+<div class="entry-pager"><div><a class="pager-btn" href="002.html">&larr; <strong>002</strong> Systeemin kollektiiviset ja relationa...</a></div><div><a class="pager-btn" href="004.html"><strong>004</strong> Comoving-koordinaatit ja geodeettinen... &rarr;</a></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

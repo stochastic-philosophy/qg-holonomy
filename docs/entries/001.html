@@ -9,15 +9,49 @@
   <link rel="stylesheet" href="../assets/style.css">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] } };</script>
+  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
   <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <nav class="topbar">
-    <div><strong>Kvanttigravitaatio — Tutkimusmuisti</strong></div>
-    <div><a href="../index.html">Etusivu</a> &middot; <a href="002.html">Seuraava &rarr;</a> &middot; <a href="../tree.html">Päätöspuu</a> &middot; <a href="../llms.txt">llms.txt</a></div>
-  </nav>
-  <main><h1><span class="entry-id">001</span> Kahden massattoman hiukkasen invariantti massa (keskustelu I) <span class="badge">theory</span></h1>
+  <div class="topbar-wrap">
+    <nav class="topbar" aria-label="Päänavigaatio">
+      <a class="brand" href="../index.html">
+        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
+        <span class="brand-text">
+          <span class="brand-title">QG · HOLONOMY</span>
+          <span class="brand-sub">TUTKIMUSMUISTI</span>
+        </span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="../index.html">Etusivu</a>
+        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
+        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
+        <a class="nav-link" href="../tree.html">Päätöspuu</a>
+        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
+      </div>
+      <div class="nav-actions">
+        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
+        </button>
+        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
+        <a class="cta-btn" href="../llms.txt">llms.txt</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
+    <div class="search-dialog">
+      <div class="search-head">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
+        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
+      </div>
+      <ul class="search-results" id="global-search-results"></ul>
+    </div>
+  </div>
+
+  <main><div class="entry-pager"><div></div><div><a class="pager-btn" href="002.html"><strong>002</strong> Systeemin kollektiiviset ja relationa... &rarr;</a></div></div>
+<h1><span class="entry-id">001</span> Kahden massattoman hiukkasen invariantti massa (keskustelu I) <span class="badge">theory</span></h1>
 <div class="prompt-card"><div class="prompt-label">Prompt</div><p>Jos meillä on kaksi massatonta hiukkasta jotka liikkuvat päinvastaisin suuntiin näiden nämä ja tai näiden välillä on tai kenties voisi ajatella olevan massaa, vaikka jos kulkisivat samaan suuntaa niillä ei sellaista olisi. Mietin että jos tuodaan kolmas hiukkanen systeemiin tuo kahden hukkasen systeemin massa kenties vetää kolmatta hiukkasta puoleensa tai kenties avaruus kaareutuu jolloin nuo kolme hiukkasta voivat olla massattomia. vaikka kaikki muodstaa yhdessä yhden massan tai yhden ajan kenties jos tutkii susteemiä kahden hiukkasen systeemeinä joissa yhtä vedetään puoleensa tai avatruus kaareutuu niin että se näyttää vetävän puoileensa kenties jotenkin näin saisi relativistista kaareutumista kvanttmekaniikan tasolle? En ehdota tätä tosissaan tieteenä, koska en ole ammattifyysikko.</p></div>
 <div class="content-card"><p>Ideaasi on aito fysiikan havainto, vaikka se ei toimi sellaisenaan uutena teoriana. Ydin on <strong>systeemin invariantti massa</strong>, ei “hiukkasten välissä oleva massa”.</p>
 <p>Kahdelle hiukkaselle pätee</p>
@@ -34,7 +68,7 @@ M_{\rm sys}=\frac{2E}{c^2}&gt;0.
 <p>Yleisessä suhteellisuusteoriassa gravitaatio ei synny pelkästään “massasta” vaan koko jännitys-energiatensorista. Fotonitkin ovat gravitaation lähteitä ja niitä voidaan gravitaatiolinssata. Kaukaa katsottuna kahden vastakkaisen fotonin systeemi voisi näyttää hyvin heikolta massalta \(M\approx 2E/c^2\), mutta lähellä sen gravitaatiokenttä ei ole pistemäisen massan kenttä, ja efekti on häviävän pieni. Kolmas fotoni voisi periaatteessa kaareutua tämän energian vaikutuksesta, mutta ei jää siihen kiertämään ilman jotain hyvin eksoottista järjestelyä. Hypoteettisia itsensä gravitaatiolla koossa pysyviä säteilyrakenteita kutsutaan joskus geoneiksi, mutta ne eivät ole tunnettuja pysyvinä hiukkasina.</p>
 <p>“Avaruus kaareutuu, jolloin kolme hiukkasta voivat olla massattomia” -ajatuksessa on väärä suunta: massattomat hiukkaset ovat jo massattomia, eikä kaareutuminen tee niistä massallisia. Kaareutuminen muuttaa niiden liikeratoja. “Yksi aika” ei myöskään synny massasta; massa/energia kaareuttaa aika-avaruutta, mutta aika on edelleen aika-avaruuden ulottuvuus.</p>
 <p>Tämä kaikki on pääosin erityis- ja yleissuhteellisuusteoriaa, ei kvanttigravitaation ratkaisu. Kvanttitasolla fotonien keskinäinen gravitaatio on äärimmäisen heikko, ja gravitaation kvantittaminen on avoin ongelma. Ideassasi on siis oikea “systeemin massa on relationaalinen” -ydin, mutta ei mekanismia, jolla siitä saataisiin kvanttimekaniikan ja relativistisen kaareutumisen yhdistävä uusi ilmiö.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (8.3 kt)</summary><div class="thinking-body">We need answer in Finnish. Need parse convoluted question. They ask speculative: two massless particles moving opposite directions; between them maybe mass, if same direction no mass. Third particle added; system mass attracts third or spacetime curves so three massless? all form one mass/time; studying as two-particle systems where one attracted/spacetime curves; get relativistic curvature to quantum level? Not serious. Need respond respectfully: explain invariant mass of system, massless particles. Key: total invariant mass of two photons/photons moving opposite directions is nonzero: M^2 c^4 = (E1+E2)^2 - (p1+p2)^2 c^2; if opposite equal E, M=2E/c^2. Same direction net momentum E/c, M=0. But this is system invariant mass, not particle rest mass. It doesn&#x27;t create local gravitational attraction? It contributes to stress-energy and gravitational field; for two photons opposite, system has energy-momentum like massive body at rest in CM, but not localized point; gravitational field described by stress-energy tensor, not just mass. Third massless particle: if photon, no direct &quot;pull&quot; except gravitational deflection; in GR all energy gravitates; a photon can be lensed by system. But two-photon system&#x27;s gravitational field is tiny; no bound &quot;mass object&quot; unless confined. Curvature not quantized here; QG needed. Need explain &quot;mass between particles&quot; no. Mass is invariant property of system; not an object between. Relativistic curvature to quantum mechanics? GR classical; quantum gravity unsolved. Photons don&#x27;t attract enough to form bound state; no known self-gravitating photon bound state (geon hypothetical, not stable; maybe geon). Need mention &quot;massless particles moving opposite directions can form massive system&quot; in CM frame; invariant mass. If same direction, invariant mass zero (for parallel equal). If not exactly equal? For two photons, invariant mass zero iff momenta parallel (or one zero impossible). Opposite nonzero.
+<details class="thinking"><summary>Deepseek-ajattelu (8.3 kt)</summary><div class="thinking-body tex2jax_ignore">We need answer in Finnish. Need parse convoluted question. They ask speculative: two massless particles moving opposite directions; between them maybe mass, if same direction no mass. Third particle added; system mass attracts third or spacetime curves so three massless? all form one mass/time; studying as two-particle systems where one attracted/spacetime curves; get relativistic curvature to quantum level? Not serious. Need respond respectfully: explain invariant mass of system, massless particles. Key: total invariant mass of two photons/photons moving opposite directions is nonzero: M^2 c^4 = (E1+E2)^2 - (p1+p2)^2 c^2; if opposite equal E, M=2E/c^2. Same direction net momentum E/c, M=0. But this is system invariant mass, not particle rest mass. It doesn&#x27;t create local gravitational attraction? It contributes to stress-energy and gravitational field; for two photons opposite, system has energy-momentum like massive body at rest in CM, but not localized point; gravitational field described by stress-energy tensor, not just mass. Third massless particle: if photon, no direct &quot;pull&quot; except gravitational deflection; in GR all energy gravitates; a photon can be lensed by system. But two-photon system&#x27;s gravitational field is tiny; no bound &quot;mass object&quot; unless confined. Curvature not quantized here; QG needed. Need explain &quot;mass between particles&quot; no. Mass is invariant property of system; not an object between. Relativistic curvature to quantum mechanics? GR classical; quantum gravity unsolved. Photons don&#x27;t attract enough to form bound state; no known self-gravitating photon bound state (geon hypothetical, not stable; maybe geon). Need mention &quot;massless particles moving opposite directions can form massive system&quot; in CM frame; invariant mass. If same direction, invariant mass zero (for parallel equal). If not exactly equal? For two photons, invariant mass zero iff momenta parallel (or one zero impossible). Opposite nonzero.
 
 Need answer in Finnish, maybe with equations. Desired oververbosity 5. We can structure. Also mention &quot;kolmas hiukkanen&quot; if massless: total invariant mass of three depends on total E and total p: M^2=(ΣE)^2/c^4 - |Σp|^2/c^2. If photons all balanced, nonzero; one photon can&#x27;t be &quot;pulled&quot; into bound orbit by two photons? Gravitational interaction between photons extremely weak and no static potential; in GR null dust can curve spacetime but no stable localized configuration without exotic conditions. &quot;Avaruus kaareutuu jolloin kolme hiukkasta voivat olla massattomia&quot; — each remains massless; system can have invariant mass. Curvature doesn&#x27;t make individual photons massive; it changes paths. &quot;Yksi aika&quot; — time is coordinate/global; not formed by mass. Need avoid endorsing. Mention if two photons opposite, their CM frame is at rest; stress-energy has energy density and anisotropic pressure; gravitates. In weak field far away, behaves approximately like mass M=2E/c^2, but near field not Schwarzschild point mass. Third photon deflected by curvature. If same direction, no CM rest frame, invariant mass zero; no &quot;mass&quot; in system. Good.
 
@@ -70,7 +104,82 @@ Need maybe mention &quot;kvanttimekaniikan tasolle&quot;: &quot;Tämä on lähin
 
 Need final in Finnish. Desired oververbosity 5. We can be concise but detailed. Use equations with c maybe.
 
-Need answer no need ask. Let&#x27;s produce.</div></details></main>
-  <script>hljs.highlightAll();</script>
+Need answer no need ask. Let&#x27;s produce.</div></details>
+<div class="entry-pager"><div></div><div><a class="pager-btn" href="002.html"><strong>002</strong> Systeemin kollektiiviset ja relationa... &rarr;</a></div></div></main>
+
+  <script>
+    hljs.highlightAll();
+    (function() {
+      const relRoot = "..";
+      const modal = document.getElementById('search-modal');
+      const openBtn = document.getElementById('open-search');
+      const closeBtn = document.getElementById('close-search');
+      const input = document.getElementById('global-search-input');
+      const list = document.getElementById('global-search-results');
+      let entriesCache = null;
+
+      async function loadEntries() {
+        if (entriesCache) return entriesCache;
+        try {
+          const res = await fetch(relRoot + '/memory/index.json');
+          const data = await res.json();
+          entriesCache = data.entries || [];
+        } catch (e) {
+          entriesCache = [];
+        }
+        return entriesCache;
+      }
+
+      function esc(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      function render(q) {
+        if (!entriesCache) return;
+        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+        const matches = entriesCache.filter(e => {
+          if (!terms.length) return true;
+          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
+          return terms.every(t => hay.includes(t));
+        }).slice(0, 25);
+
+        if (!matches.length) {
+          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
+          return;
+        }
+        list.innerHTML = matches.map(e =>
+          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
+          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
+          '<span class="badge">' + esc(e.type) + '</span></a></li>'
+        ).join('');
+      }
+
+      async function openSearch() {
+        modal.hidden = false;
+        input.value = '';
+        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
+        input.focus();
+        await loadEntries();
+        render('');
+      }
+
+      function closeSearch() {
+        modal.hidden = true;
+      }
+
+      openBtn.addEventListener('click', openSearch);
+      closeBtn.addEventListener('click', closeSearch);
+      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
+      input.addEventListener('input', () => render(input.value));
+      document.addEventListener('keydown', (e) => {
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          modal.hidden ? openSearch() : closeSearch();
+        } else if (e.key === 'Escape' && !modal.hidden) {
+          closeSearch();
+        }
+      });
+    })();
+  </script>
 </body>
 </html>

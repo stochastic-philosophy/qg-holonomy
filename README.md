@@ -1,5 +1,9 @@
 # qg-holonomy
 
+[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Tutkimusarkisto-6ea8fe)](https://stochastic-philosophy.github.io/qg-holonomy/)
+[![Code License: MIT](https://img.shields.io/badge/Code%20License-MIT-yellow.svg)](LICENSE)
+[![Content License: CC BY 4.0](https://img.shields.io/badge/Content%20License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 **Kvanttigravitaation tutkimusarkisto ja AI-muisti: holonomia → kaarevuus → 4D Regge -lasku.**
 
 Tämä repositorio kokoaa yhteen iteratiivisen, tekoälyavusteisen (DeepSeek + Gemini) ja numeerisesti Google Colabissa verifioidun tutkimusketjun. Lähtökohtana on Penrosen ajatus *"gravitize quantum mechanics, not quantize gravity"* ja erityisesti kysymys siitä, kuinka pitkälle kvanttisysteemien välinen geometrinen vaihe (holonomia) kantaa kohti yleisen suhteellisuusteorian kaarevuutta.
@@ -27,19 +31,44 @@ Tämä repositorio kokoaa yhteen iteratiivisen, tekoälyavusteisen (DeepSeek + G
 ## Repositorion rakenne
 
 ```text
+.
 ├── docs/                  # GitHub Pages -julkaisu (generoituu automaattisesti Colabista)
 │   ├── index.html         # Etusivu ja kuusiosainen sisällysluettelo
 │   ├── tree.html          # Klikattava Mermaid-päätöspuu ja avoimet paluupisteet
 │   ├── llms.txt           # Tekoälyn sisääntuloportti
+│   ├── assets/            # CSS-tyylit ja favicon
 │   ├── entries/           # Staattiset HTML-sivut (MathJax + highlight.js)
 │   └── memory/            # CURRENT_STATE.md, DECISION_TREE.md, index.json ja clean/*.md
-└── notebooks/             # Google Colab -työkirjat (qg_038 – qg_056, 1:1 merkintänumerointi)
+├── notebooks/             # Google Colab -työkirjat (qg_038 – qg_056, 1:1 merkintänumerointi)
+├── LICENSE                # MIT-lisenssi ohjelmistokoodille
+└── README.md
 ```
 
 ## Menetelmä
 
 Jokaisessa vaiheessa erotetaan eksplisiittisesti (1) standardi tunnettu fysiikka, (2) tässä ketjussa johdettu tai numeerisesti verifioitu tulos sekä (3) avoimet kysymykset. Virheelliset käsinlaskut ja parametrisointiartefaktit säilytetään arkistossa läpinäkyvyyden vuoksi ja merkitään kumotuiksi tai korjatuiksi myöhempien Colab-ajojen perusteella.
 
-## Lisenssi
+## Viittaaminen (Citation)
 
-Koodi ja Colab-työkirjat on lisensoitu MIT-lisenssillä; tutkimusmuistiinpanot ja tekstit on lisensoitu CC BY 4.0 -lisenssillä.
+Jos hyödynnät tämän repositorion tekstiä, analyysejä, päätöspuuta tai Colab-työkirjoja, viittaa lähteeseen esimerkiksi seuraavasti:
+
+> Arvilommi, L. (2026). *qg-holonomy — Kvanttigravitaation tutkimusarkisto ja AI-muisti*. GitHub. https://github.com/stochastic-philosophy/qg-holonomy
+
+## Lisenssit (Dual Licensing)
+
+Tämä repositorio käyttää kaksoislisensointia, jotta sekä lähdekoodin että tieteellisen sisällön avoin jatkokäyttö olisi yksiselitteistä ja juridisesti selkeää:
+
+### 1. Ohjelmistokoodi ja työkirjat — MIT License
+Kaikki repositorion ohjelmistokoodi — mukaan lukien skriptit, sivustogeneraattori, HTML/CSS/JavaScript-pohjat sekä Python- ja Google Colab -työkirjat (`notebooks/`, `docs/assets/`, `*.py`, `*.ipynb`) — on lisensoitu **MIT-lisenssillä**. Katso tarkemmat ehdot tiedostosta [`LICENSE`](LICENSE).
+
+### 2. Tieteellinen sisältö, teksti ja kaaviot — CC BY 4.0
+Kaikki repositorion alkuperäinen tekstisisältö, tutkimusmerkinnät, analyysit, yhteenvedot, tilannekuvat, päätöspuut ja dokumentaatio (`README.md`, `docs/memory/*`, `docs/entries/*`, `docs/tree.html`, `docs/llms.txt`) on lisensoitu kansainvälisellä **[Creative Commons Nimeä 4.0 (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/)** -lisenssillä.
+
+[![CC BY 4.0](https://licensebuttons.net/l/by/4.0/88x31.png)](https://creativecommons.org/licenses/by/4.0/)
+
+Voit vapaasti:
+- **Jakaa** — kopioida ja levittää aineistoa missä tahansa välineessä ja muodossa.
+- **Muunnella** — remiksata, muokata ja luoda uutta aineiston pohjalta missä tahansa tarkoituksessa, myös kaupallisesti.
+
+Seuraavin ehdoin:
+- **Nimeä (Attribution)** — Sinun on mainittava tekijä (*Lauri Arvilommi*), lisättävä linkki lisenssiin ja ilmoitettava, jos olet tehnyt muutoksia.

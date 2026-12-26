@@ -23,6 +23,7 @@
         </span>
       </a>
       <div class="nav-links">
+        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
         <a class="nav-link active" href="./index.html">Etusivu</a>
         <a class="nav-link" href="./index.html#sisallysluettelo">Merkinnät</a>
         <a class="nav-link" href="./index.html#tyokirjat">Työkirjat</a>
@@ -55,6 +56,7 @@
   <h1>Kvanttigravitaatio — Tutkimusarkisto ja AI-muisti</h1>
   <p class="hero-sub">Holonomia &rarr; kaarevuus &rarr; 4D Regge -lasku (81 merkintää &middot; 17 Colab-työkirjaa)</p>
   <div class="hero-pills">
+    <a href="https://stochastic-philosophy.github.io/research-portal/">&larr; Tutkimusportaali</a>
     <a href="memory/CURRENT_STATE.md">CURRENT_STATE.md</a>
     <a href="llms.txt">llms.txt</a>
     <a href="memory/index.json">index.json</a>
@@ -81,13 +83,8 @@ Kerro lyhyesti missä mennään ja jatketaan kohdan 6 avoimista askeleista.</pre
 <script>
   document.getElementById('copy-boot').addEventListener('click', async function() {
     const txt = document.getElementById('boot-text').textContent;
-    try {
-      await navigator.clipboard.writeText(txt);
-      this.textContent = 'Kopioitu ✓';
-      setTimeout(() => { this.textContent = 'Kopioi prompti'; }, 1800);
-    } catch (e) {
-      this.textContent = 'Valitse teksti käsin';
-    }
+    try { await navigator.clipboard.writeText(txt); this.textContent = 'Kopioitu ✓'; setTimeout(() => { this.textContent = 'Kopioi prompti'; }, 1800); }
+    catch (e) { this.textContent = 'Valitse teksti käsin'; }
   });
 </script>
 
@@ -248,9 +245,7 @@ Kerro lyhyesti missä mennään ja jatketaan kohdan 6 avoimista askeleista.</pre
         render('');
       }
 
-      function closeSearch() {
-        modal.hidden = true;
-      }
+      function closeSearch() { modal.hidden = true; }
 
       openBtn.addEventListener('click', openSearch);
       closeBtn.addEventListener('click', closeSearch);

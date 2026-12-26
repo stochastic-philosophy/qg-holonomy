@@ -23,6 +23,7 @@
         </span>
       </a>
       <div class="nav-links">
+        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
         <a class="nav-link" href="./index.html">Etusivu</a>
         <a class="nav-link" href="./index.html#sisallysluettelo">Merkinnät</a>
         <a class="nav-link" href="./index.html#tyokirjat">Työkirjat</a>
@@ -52,13 +53,9 @@
 
   <main>
 <h1>Tutkimuksen päätöspuu (009-056)</h1>
-<p>Klikkaa mitä tahansa solmua avataksesi kyseisen vaiheen kontekstin.
-   Koneluettava muoto: <a href="memory/DECISION_TREE.md"><code>DECISION_TREE.md</code></a> &middot;
-   <a href="memory/decision_tree.json"><code>decision_tree.json</code></a></p>
-
+<p>Klikkaa mitä tahansa solmua avataksesi kyseisen vaiheen kontekstin. Koneluettava muoto: <a href="memory/DECISION_TREE.md"><code>DECISION_TREE.md</code></a> &middot; <a href="memory/decision_tree.json"><code>decision_tree.json</code></a></p>
 <div id="mermaid-error" style="color:#f87171;font-family:monospace;margin-bottom:0.75rem;"></div>
-<div class="content-card" style="overflow-x:auto;">
-  <pre class="mermaid tex2jax_ignore">
+<div class="content-card" style="overflow-x:auto;"><pre class="mermaid tex2jax_ignore">
 flowchart TD
   classDef decision fill:#1b2234,stroke:#38bdf8,stroke-width:2px,color:#e6ecf8;
   classDef chosen fill:#122b22,stroke:#34d399,stroke-width:2px,color:#d1fae5;
@@ -197,12 +194,9 @@ flowchart TD
   N_056 --&gt; B_056_1
   B_056_2[&quot;N3: Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Reg...&quot;]:::unexplored
   N_056 --&gt; B_056_2
-  </pre>
-</div>
-
+</pre></div>
 <h2>Avoimet paluupisteet (18 tutkimatonta haaraa)</h2>
-<div class="content-card" style="padding:0.5rem 0.9rem;overflow-x:auto;">
-<table>
+<div class="content-card" style="padding:0.5rem 0.9rem;overflow-x:auto;"><table>
   <thead><tr><th>Lähtökohta</th><th>Haara</th><th>Kuvaus</th><th>Konteksti</th></tr></thead>
   <tbody><tr><td><a href="entries/009-tone-setting.html"><code>009</code></a></td><td><strong>1</strong></td><td>Relationaalinen metriikka ja geometrinen vaihe (QRF)</td><td><a href="memory/clean/009-tone-setting.md">raw .md</a></td></tr>
 <tr><td><a href="entries/009-tone-setting.html"><code>009</code></a></td><td><strong>2</strong></td><td>Epälineaarisuus relationaalisena koostumuksena</td><td><a href="memory/clean/009-tone-setting.md">raw .md</a></td></tr>
@@ -222,18 +216,12 @@ flowchart TD
 <tr><td><a href="entries/056-koodi-konsolituloste.html"><code>056</code></a></td><td><strong>N1</strong></td><td>Analysoi 056-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)</td><td><a href="memory/clean/056-koodi-konsolituloste.md">raw .md</a></td></tr>
 <tr><td><a href="entries/056-koodi-konsolituloste.html"><code>056</code></a></td><td><strong>N2</strong></td><td>Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin</td><td><a href="memory/clean/056-koodi-konsolituloste.md">raw .md</a></td></tr>
 <tr><td><a href="entries/056-koodi-konsolituloste.html"><code>056</code></a></td><td><strong>N3</strong></td><td>Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))</td><td><a href="memory/clean/056-koodi-konsolituloste.md">raw .md</a></td></tr></tbody>
-</table>
-</div>
-
+</table></div>
 <script type="module">
   import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
   mermaid.initialize({ startOnLoad: false, theme: 'dark', securityLevel: 'loose' });
-  try {
-    await mermaid.run({ querySelector: '.mermaid' });
-  } catch (err) {
-    document.getElementById('mermaid-error').textContent = 'Mermaid-virhe: ' + err.message;
-    console.error(err);
-  }
+  try { await mermaid.run({ querySelector: '.mermaid' }); }
+  catch (err) { document.getElementById('mermaid-error').textContent = 'Mermaid-virhe: ' + err.message; console.error(err); }
 </script>
 </main>
 
@@ -293,9 +281,7 @@ flowchart TD
         render('');
       }
 
-      function closeSearch() {
-        modal.hidden = true;
-      }
+      function closeSearch() { modal.hidden = true; }
 
       openBtn.addEventListener('click', openSearch);
       closeBtn.addEventListener('click', closeSearch);

@@ -1,0 +1,1751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#063 Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi — Quantum Gravity — Holonomy and 4D Regge Calculus</title>
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../../assets/avatar.webp" alt="avatar"><span>Quantum Gravity — Holonomy and 4D Regge Calculus</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=en">← Portal</a>
+      <a href="../index.html" class="active">Archive</a>
+      <a href="../tree.html">Decision Tree</a>
+      <a href="../sources.html">Sources</a>
+<a href="../../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a href="../../entries/063.html">FI</a><a class="active" href="#">EN</a>
+      </span>
+    </nav>
+  </header>
+  <div class="lang-notice warn">
+    <span>⏳ Full English translation for this turn is pending — showing the original Finnish dialogue below.</span>
+    <a class="badge warn" href="../../entries/063.html">Finnish page →</a>
+  </div>
+
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#063 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-21 10:49</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi</h1>
+<p class="sub" style="margin-bottom:8px">Tutkimus vahvistaa globaalin minimin ja osoittaa, että flat-8-konfiguraatio on dynaaminen geometrinen ominaisuus eikä vakio.</p>  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../../memory/clean/063.md">clean/063.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-21 10:49</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 056-koodi-konsolituloste.md</span>  </div>
+  <div class="md-body"><p>Liitteenä konsolitulokset.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Console output: 056-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(189 lines)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Notebook: <a href="../../notebooks/qg_056_21d_characterization_and_multistart.ipynb">qg_056_21d_characterization_and_multistart.ipynb</a>
+ · Code turn <a href="062.html">#062</a>        · <a href="../../artifacts/056-koodi-konsolituloste.md">Open raw file</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>==============================================================================
+(M) 21D SOLUTION CHARACTERIZATION + BROAD MULTI-START
+==============================================================================
+
+[1] Broad multi-start (30 starts, seed=9999)
+/usr/local/lib/python3.13/dist-packages/scipy/optimize/_differentiable_functions.py:376: UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.
+  self.H.update(self.x - self.x_prev, self.g - self.g_prev)
+/usr/local/lib/python3.13/dist-packages/scipy/optimize/_differentiable_functions.py:728: UserWarning: delta_grad == 0.0. Check if the approximated function is linear. If the function is linear better results can be obtained by defining the Hessian as zero instead of using quasi-Newton approximations.
+  self.H.update(delta_x, delta_g)
+
+    30 starts; unique S values: 10
+    S =   220.5925   (15 starts)
+    S =   220.6472   ( 3 starts)
+    S =   221.4266   ( 3 starts)
+    S =   223.9252   ( 2 starts)
+    S =   224.5436   ( 1 starts)
+    S =   226.4092   ( 2 starts)
+    S =   226.9639   ( 1 starts)
+    S =   227.3301   ( 1 starts)
+    S =   227.8887   ( 1 starts)
+    S =   231.8412   ( 1 starts)
+
+    Global minimum: S = 220.592452
+    ell = 2.772865
+    flat = 8
+
+==============================================================================
+[2] GEOMETRY AT GLOBAL MINIMUM
+==============================================================================
+
+  S_Regge = 220.592452
+  V_4     = 17.440436
+  ell     = 2.772865
+  flat    = 8
+
+  Dimensionless ratios:
+    S / √V_4     = 52.821652
+    ell / V^(1/4) = 1.356874
+    Λ_eff × √V_4  = 13.205413  (since Λ_eff = S/(4V_4))
+
+  Vertices:
+    O  = [  +0.00000   +0.00000   +0.00000   +0.00000]
+    A  = [  +2.77286   +0.00000   +0.00000   +0.00000]
+    B  = [  +0.00000   +2.77286   +0.00000   +0.00000]
+    P1 = [  +2.41258   +2.41258   +0.69890   +1.73942]
+    P2 = [  +1.27236   +1.27236   -1.21513   +1.09799]
+    P3 = [  +2.02392   +2.02392   -1.67745   -0.88277]
+    P4 = [  +2.02392   +2.02392   +0.60032   -1.79798]
+    P5 = [  +1.27236   +1.27236   +1.63701   -0.04801]
+
+==============================================================================
+[3] EDGE LENGTHS AND PATTERNS
+==============================================================================
+
+  All 25 edge lengths:
+    (&#39;A&#39;, &#39;B&#39;)              L = 3.921423
+    (&#39;A&#39;, &#39;O&#39;)              L = 2.772865
+    (&#39;A&#39;, &#39;P1&#39;)             L = 3.076425
+    (&#39;A&#39;, &#39;P2&#39;)             L = 2.559790
+    (&#39;A&#39;, &#39;P3&#39;)             L = 2.872333
+    (&#39;A&#39;, &#39;P4&#39;)             L = 2.872333
+    (&#39;A&#39;, &#39;P5&#39;)             L = 2.559790
+    (&#39;B&#39;, &#39;O&#39;)              L = 2.772865
+    (&#39;B&#39;, &#39;P1&#39;)             L = 3.076425
+    (&#39;B&#39;, &#39;P2&#39;)             L = 2.559790
+    (&#39;B&#39;, &#39;P3&#39;)             L = 2.872333
+    (&#39;B&#39;, &#39;P4&#39;)             L = 2.872333
+    (&#39;B&#39;, &#39;P5&#39;)             L = 2.559790
+    (&#39;O&#39;, &#39;P1&#39;)             L = 3.892958
+    (&#39;O&#39;, &#39;P2&#39;)             L = 2.433090
+    (&#39;O&#39;, &#39;P3&#39;)             L = 3.433021
+    (&#39;O&#39;, &#39;P4&#39;)             L = 3.433021
+    (&#39;O&#39;, &#39;P5&#39;)             L = 2.433089
+    (&#39;P1&#39;, &#39;P2&#39;)            L = 2.583626
+    (&#39;P1&#39;, &#39;P3&#39;)            L = 3.581206
+    (&#39;P1&#39;, &#39;P4&#39;)            L = 3.581206
+    (&#39;P1&#39;, &#39;P5&#39;)            L = 2.583626
+    (&#39;P2&#39;, &#39;P3&#39;)            L = 2.294955
+    (&#39;P3&#39;, &#39;P4&#39;)            L = 2.454765
+    (&#39;P4&#39;, &#39;P5&#39;)            L = 2.294955
+
+  Statistics:
+    min  = 2.294955
+    max  = 3.921423
+    mean = 2.893920
+    max/min = 1.7087
+
+  Unique edge length values (12):
+    2.295000  ( 2×)   ratio to min = 1.0000
+    2.433100  ( 2×)   ratio to min = 1.0602
+    2.454800  ( 1×)   ratio to min = 1.0696
+    2.559800  ( 4×)   ratio to min = 1.1154
+    2.583600  ( 2×)   ratio to min = 1.1258
+    2.772900  ( 2×)   ratio to min = 1.2082
+    2.872300  ( 4×)   ratio to min = 1.2515
+    3.076400  ( 2×)   ratio to min = 1.3405
+    3.433000  ( 2×)   ratio to min = 1.4959
+    3.581200  ( 2×)   ratio to min = 1.5604
+    3.893000  ( 1×)   ratio to min = 1.6963
+    3.921400  ( 1×)   ratio to min = 1.7087
+
+  Try ratio-to-min against simple values:
+    1.0602 ~ √2 (1.4142, diff=25.03%)
+    1.0696 ~ √2 (1.4142, diff=24.37%)
+    1.1154 ~ √2 (1.4142, diff=21.13%)
+    1.1258 ~ √2 (1.4142, diff=20.40%)
+    1.2082 ~ √2 (1.4142, diff=14.56%)
+    1.2515 ~ √2 (1.4142, diff=11.50%)
+    1.3405 ~ √2 (1.4142, diff=5.21%)
+    1.4959 ~ √2 (1.4142, diff=5.77%)
+    1.5604 ~ φ (1.6180, diff=3.56%)
+    1.6963 ~ √3 (1.7321, diff=2.06%)
+    1.7087 ~ √3 (1.7321, diff=1.35%)
+
+==============================================================================
+[4] FLAT TRIANGLE SET
+==============================================================================
+
+  New 21D flats (8):
+    (&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)
+    (&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)
+    (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)
+    (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)
+    (&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)
+    (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)
+    (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)
+    (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)
+
+  Comparison to 15D baseline (8):
+    Same set? False
+    Shared: 4
+    Different: 8
+    Added: [(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)]
+    Removed: [(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;), (&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)]
+
+==============================================================================
+[5] 21D LAGRANGIAN HESSIAN VERIFICATION
+==============================================================================
+  ||∇S|| = 7.260835e+01
+  ||∇V|| = 1.148109e+01
+  λ      = 6.324167   →  Λ_eff = 3.162083
+  KKT: ||∇S − λ∇V|| = 3.8555e-06
+
+  Tangent Hessian (20 physical directions + 1 zero mode):
+    Smallest 5: [&#39;-4.840e-15&#39;, &#39;+9.012e-04&#39;, &#39;+1.199e+00&#39;, &#39;+1.379e+00&#39;, &#39;+3.380e+00&#39;]
+    Largest 3:  [&#39;+2.025e+01&#39;, &#39;+2.313e+01&#39;, &#39;+2.820e+01&#39;]
+    pos=20, neg=0
+    → ✓ TRUE LOCAL MINIMUM (index 0)
+
+==============================================================================
+[6] ANALYTIC FORMULA SEARCH for dimensionless constants
+==============================================================================
+
+  Targets:
+    Λ_eff × √V_4 = 13.205413
+    ell / V^(1/4) = 1.356874
+    S / √V_4 = 52.821652
+
+  Search for Λ_eff × √V_4 = 13.205413:
+    2·3π/√2         = 13.328649   rel = -0.925%
+
+  Search for ell / V^(1/4) = 1.356874:
+    √2              = 1.414214   rel = -4.055%
+    4/3             = 1.333333   rel = +1.766%
+    e^(1/3)         = 1.395612   rel = -2.776%
+
+==============================================================================
+[7] COMPARISON TO KNOWN 4-POLYTOPES
+==============================================================================
+
+  P_j pairwise distances:
+    P1-P2:  2.583626
+    P1-P3:  3.581206
+    P1-P4:  3.581206
+    P1-P5:  2.583626
+    P2-P3:  2.294955
+    P2-P4:  3.579409
+    P2-P5:  3.073758
+    P3-P4:  2.454765
+    P3-P5:  3.579409
+    P4-P5:  2.294955
+
+  Statistics of P_j-P_j distances:
+    min=2.294955, max=3.581206, max/min=1.5605
+    Unique values: [2.295, 2.455, 2.584, 3.074, 3.579, 3.581]
+
+==============================================================================
+DONE -- copy the full console output for analysis
+==============================================================================
+</code></pre>
+    </div>
+  </details>
+</section>
+
+<section class="card answer-card">
+  <div class="role-label"><span>Response · DeepSeek</span><span>2026-12-21 10:49</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek Thinking Process (original language) (1 steps · 52.4 s)</span>
+      <span style="font-size:0.8rem">Open</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Step 1 · 52.383862298 s</div>
+        <div class="thinking-text">The user has provided the output of the (M) code. Let me analyze it carefully.
+
+Key findings:
+
+1. **30 multi-starts, 10 unique S values** — this is much more complex landscape than 057 suggested. The 8-start run converged all to the same point, but 30 starts with larger perturbations found 10 distinct local minima. However, the global minimum (S=220.5925) captured 15/30 starts.
+
+2. **Global minimum confirmed**: S = 220.592452, ell = 2.772865, flat = 8
+
+3. **Geometry**:
+   - S/√V₄ = 52.821652
+   - ell/V^(1/4) = 1.356874
+   - Λ_eff × √V₄ = 13.205413
+   - All match 057 to 6+ decimals
+
+4. **Edge lengths**: 12 unique values! Not highly symmetric. max/min = 1.71. Ratios don&#39;t match simple constants.
+
+5. **Flat triangles**: SAME as 20D flat-rich! The 8 flats are:
+   - (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5) — all 6 AB-triangles
+   - (O,P1,P3), (O,P1,P4) — 2 more
+   
+   This matches 20D flat-rich from 055 exactly! But differs from 15D baseline (which had (A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)).
+   
+   So: the 8 flats are preserved from 20D, but different from 15D baseline. This means the &#34;8 flat&#34; property is stable but the specific 8 triangles depend on the solution.
+
+6. **Hessian**: 20 pos / 0 neg tangent (plus one zero mode) → TRUE LOCAL MINIMUM. KKT = 3.86e-6. Excellent.
+
+7. **Analytic formula search**:
+   - Λ_eff × √V₄ = 13.205413 vs 2·3π/√2 = 13.328649 (0.93% off) — not clean
+   - ell/V^(1/4) = 1.356874 vs 4/3 = 1.333333 (1.77% off) — not clean
+   
+   So no obvious simple analytic formula. These are likely numerical constants specific to this triangulation.
+
+8. **P_j pairwise distances**: 6 unique values. Not a regular 5-cell. The P_j form an irregular arrangement.
+
+Now let me think about what this means and what to do next.
+
+**Key observations:**
+
+1. **Landscape is more complex than thought** — 10 local minima. The global min is well-attracting (15/30). But there are competing local minima within ~5% of S.
+
+2. **The solution is a genuine local minimum** (20 pos / 0 neg tangent)
+
+3. **But geometry is highly irregular** — 12 unique edge lengths, max/min = 1.71, no simple ratios
+
+4. **The &#34;8 flats&#34; property** — interestingly, this matches the 20D flat-rich solution, NOT the 15D baseline. So the 8-flat structure changed between 15D and 20D/21D.
+
+Wait, let me re-check. In 055 (20D best), the 8 flats were:
+(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
+
+That&#39;s exactly the same 8 as now in 21D! So 20D → 21D preserved the exact 8 flats. Only 15D → 20D changed them.
+
+This is important: the 15D flat structure was different, and 20D found a different flat structure that 21D preserved.
+
+**What does this mean?**
+
+- The flat-8 property is **not purely combinatorial** — different geometric solutions have different flat sets
+- The &#34;6 AB-triangles flat&#34; is a special structure that emerged in 20D and persisted
+- The 15D solution had a different (also 8) set — this was more &#34;symmetric-looking&#34; but persisted only in the constrained parametrization
+
+So the &#34;canonical&#34; answer for this triangulation is: 6 AB-triangles flat + 2 O-triangles flat = 8 flats
+
+**Next steps:**
+
+What should we do now? Let me think about the research program:
+
+1. We have a genuine local minimum, self-similar, with a specific flat-8 structure
+2. The analytic formula search didn&#39;t find simple constants
+3. The geometry is irregular (12 unique edge lengths)
+
+Options:
+- **(N) Check if the flat-8 is a &#34;pattern&#34;** — are there 6 AB-triangles + 2 O-triangles systematically for other triangulations? Or is this specific?
+- **(N&#39;) Compare to known S⁴ triangulations** — the minimum number of vertices for S⁴ is 6 (from Walker&#39;s triangulation). Our complex has 8 vertices and 14 simplices. Is there a &#34;standard&#34; 8-vertex S⁴ triangulation we can compare to?
+- **(O) 25D edge-length formalism** — parametrize directly by 25 edge lengths, ensure triangle inequalities, find Regge equations
+- **(P) Larger triangulation** — move to a bigger complex with more simplices to check convergence
+
+Actually, let me think more carefully. The research program from 001-043 has been:
+- Establish holonomy → curvature connection
+- Move through 2+1D → 3+1D
+- Build explicit 4D Regge complexes
+- Verify flatness structure
+
+The current state:
+- We found a genuine self-similar 21D minimum for this 14-simplex triangulation
+- It has 8 flat triangles (6 AB + 2 O)
+- It has 12 unique edge lengths (irregular)
+- Λ_eff × √V₄ = 13.205 is specific to this triangulation
+
+**What would be the most valuable next step?**
+
+Options ranked:
+
+1. **Regge equations verification** — verify ∂S/∂ℓ_e = 0 directly for all 25 edges. This is the strongest test that we found a genuine Einstein solution.
+
+2. **Compare to known triangulations** — is this a known S⁴ triangulation? What&#39;s its combinatorial type?
+
+3. **Convergence test** — build larger triangulation (e.g., 5-vertex subdivisions per simplex) to check if Λ_eff converges
+
+4. **Analytic characterization** — try to find a geometric meaning for the solution
+
+5. **25D formalism** — parametrize by edge lengths directly (but 21D → 25D is a small step; the constraint between vertices and edges is nontrivial)
+
+Actually, the most natural next step after finding a minimum is to **verify the Regge equations directly**. The Regge equations are ∂S_Regge/∂ℓ_e = 0 for each edge e. Since we minimized S_Regge with V₄ constraint, the constraint equations should give:
+- ∂(S - 2Λ_eff V₄)/∂ℓ_e = 0 for each edge
+
+Wait, but our parametrization is in vertex coordinates, not edge lengths. There&#39;s a subtlety: in our 21D parametrization, we have 21 parameters (ell + 20 P_j coords), but only 20 physical directions (one is the constraint). Each vertex coordinate corresponds to multiple edge lengths.
+
+Let me think about what would be the most informative check:
+
+**The Regge equation check** — for each of the 25 edges, compute ∂S/∂ℓ_e where the derivative is taken at fixed other edge lengths. This requires solving the &#34;inverse&#34; problem: given an edge length variation, how do vertex positions vary?
+
+Actually, this is doable but complex. A simpler approach:
+
+**Check that the solution satisfies the &#34;edge-based&#34; Regge equations** — by perturbing edge lengths directly and computing the change in S.
+
+Or: **Check that in 25D edge-length space, the solution is a critical point**.
+
+Actually, an easier verification would be:
+- Perturb one edge length (with constraint preservation)
+- Check dS/dℓ_e = 2Λ_eff dV₄/dℓ_e
+- This is what Regge equations say at a critical point
+
+But this requires translating edge length perturbations back to vertex coordinates, which requires inverting the map.
+
+**Alternative approach: use the vertex parametrization to verify Regge equations implicitly**
+
+At the critical point with constraint:
+- ∇S = λ ∇V₄ where λ = 2Λ_eff
+
+This is what we already verified (KKT = 3.86e-6). This means the S and V₄ gradients are parallel, which is exactly the constraint condition. So in the vertex parametrization, we ARE at a critical point of S - 2Λ_eff V₄.
+
+But is this the same as the Regge equations? Let me think...
+
+The Regge equations are ∂S/∂ℓ_e = 0 for each edge. In vertex parametrization, ∂S/∂x_v = Σ_e (∂S/∂ℓ_e)(∂ℓ_e/∂x_v). So if all ∂S/∂ℓ_e = 0, then ∂S/∂x_v = 0 for all vertices. Conversely, if ∂S/∂x_v = 0 for all vertices, does it imply ∂S/∂ℓ_e = 0 for all edges?
+
+Not necessarily — there could be edge perturbations that don&#39;t correspond to vertex perturbations. But for a 4-simplex complex with 5 vertices per simplex, the vertex-to-edge map is often surjective locally (except at singularities).
+
+Actually, in our case:
+- 21 vertex parameters (with ell)
+- 25 edges
+- The map from vertex positions to edge lengths has rank 20 (since 1 is a gauge — overall rotation in (x3,x4))
+
+So ∂S/∂x_v = 0 (20 equations, with constraint) implies ∂S/∂ℓ_e = 0 for 20 of 25 edges (or some combination).
+
+Hmm, this is subtle. Let me think about the practical test:
+
+**Regge equation test in 25D:**
+- Parametrize the complex by edge lengths
+- Compute S_Regge(ℓ₁,...,ℓ₂₅)
+- Verify ∂S/∂ℓ_e = 2Λ_eff ∂V₄/∂ℓ_e for all 25 edges
+- This is 25 equations
+
+But wait, our vertex parametrization has only 20 physical DOF (after removing the gauge). So 25 edges can&#39;t be all independent — there are constraints (Cayley-Menger determinants).
+
+So the proper &#34;Regge equations&#34; are actually already what we&#39;re solving: minimizing S - 2Λ_eff V₄ over the 20D manifold of vertex configurations.
+
+The KKT condition `∇S = λ∇V₄` in 20D (or 21D) IS the Regge equation.
+
+**So what&#39;s the next step?**
+
+Let me think about what hasn&#39;t been checked:
+
+1. **Is 20D parametrization complete?** — Yes, except for the (x3,x4) gauge. So 21D parametrization is essentially all 4D vertex configurations of 8 vertices (except fixing O, A, B scale).
+
+2. **But we haven&#39;t checked 25D edge-length formalism** — this is a different (equivalent?) way to parametrize the geometry. In 25D, there might be additional constraints from triangle inequalities.
+
+3. **Analytic Regge equations** — for small triangulations, the Regge equations might have closed-form solutions. This is worth checking.
+
+Actually, the most interesting thing to do next would be:
+
+**Verification via 25D edge-length formalism**
+
+The 25 edge lengths satisfy Cayley-Menger constraints:
+- For each 4-simplex (5 vertices), the 10 edges satisfy the Cayley-Menger determinant constraint: CM(e₁,...,e₁₀) = 0 (actually CM = (24 V₄)², so it&#39;s not zero, it&#39;s (24V)²)
+- There are 14 4-simplices, so 14 constraints on 25 edges
+- But they&#39;re not all independent — the constraints are coupled
+
+Hmm, this is getting complex. Let me think of a simpler, more direct check:
+
+**Test: does the 21D solution give a valid 4D embedding?**
+
+The 21D coordinates ARE a valid 4D embedding — we found them directly. So this is verified.
+
+**What about: is the solution unique at this V₄, or are there other minima with different structure?**
+
+The multi-start found 10 distinct S values, but the global min captured 15/30. The others are 0.02% - 5% higher in S. These could be:
+- Genuine other local minima (with different flat structure)
+- Same minimum but with different gauge (rotations in (x3,x4))
+
+Let me think about what&#39;s most useful...
+
+**Best next steps:**
+
+**Option A: (N) Regge equations verification in a cleaner way**
+
+Verify that perturbing one edge length at fixed V₄ gives dS = 0 (to numerical precision). This requires:
+1. From our 21D solution, compute the 25 edge lengths
+2. For each edge, perturb it slightly (with compensating perturbations to preserve V₄)
+3. Check that dS ≈ 0
+
+**Option B: (N) Check stability / uniqueness**
+
+The 21D solution is a genuine local minimum. But is it a global minimum? Are there other minima with different flat structure? 30 multi-starts found 10 distinct S values — let&#39;s characterize those.
+
+**Option C: (N) Analytic characterization**
+
+Try to find a geometric interpretation of the 21D solution. Is there a pattern to the vertices? 
+
+Actually, looking at the vertex coordinates:
+- O = (0,0,0,0)
+- A = (2.77, 0, 0, 0)
+- B = (0, 2.77, 0, 0)
+- P1 = (2.41, 2.41, 0.70, 1.74)
+- P2 = (1.27, 1.27, -1.22, 1.10)
+- P3 = (2.02, 2.02, -1.68, -0.88)
+- P4 = (2.02, 2.02, 0.60, -1.80)
+- P5 = (1.27, 1.27, 1.64, -0.05)
+
+Notable: **all P_j have x1 = x2**. This is the A↔B symmetry emerging. So the Z₂ × Z₂ symmetry (A↔B + P2↔P5 + P3↔P4) is realized.
+
+Wait, let me check:
+- P1: x1 = x2 = 2.41258 ✓
+- P2: x1 = x2 = 1.27236 ✓
+- P3: x1 = x2 = 2.02392 ✓
+- P4: x1 = x2 = 2.02392 ✓
+- P5: x1 = x2 = 1.27236 ✓
+
+And P2↔P5: (1.27236, 1.27236, -1.21513, 1.09799) vs (1.27236, 1.27236, 1.63701, -0.04801). Not the same! So P2 ≠ P5 geometrically. Only the (x1,x2) parts are the same.
+
+P3↔P4: (2.02392, 2.02392, -1.67745, -0.88277) vs (2.02392, 2.02392, 0.60032, -1.79798). Not the same.
+
+So the Z₂ symmetry is partially realized:
+- **A↔B + all P_j have x1=x2**: YES (exact)
+- **P2↔P5, P3↔P4**: Not obviously preserved in (x3,x4) coordinates
+
+But wait — the Z₂ symmetry permutes P2↔P5 and P3↔P4 while keeping O, A, B fixed. If it&#39;s preserved, then P2 after permutation should equal P5&#39;s position, and vice versa. But they have different (x3,x4) coordinates. However, the x3,x4 coordinates are gauge-dependent (rotation in (x3,x4) plane).
+
+Ah, I see. The (x3,x4) rotation is a global gauge. There might exist a rotation that makes P2↔P5 and P3↔P4 symmetric. Let me think...
+
+If we rotate (x3,x4) by angle θ, then all P_j&#39;s (x3,x4) coordinates change. The claim is: there exists θ such that after rotation, P2 = R(θ)P5 and P3 = R(θ)P4 (in the x3,x4 plane, with the same (x1,x2) parts).
+
+Actually wait — the symmetry permutes vertices, so:
+- Permutation sends P2 to P5&#39;s position
+- That means P5&#39;s coordinates = permuted P2&#39;s coordinates
+- Since the permutation doesn&#39;t change O, A, B, and swaps P&#39;s within themselves
+
+Hmm, actually for a permutation to be a symmetry of the geometric configuration:
+- P2 has coordinates p2
+- P5 has coordinates p5
+- The permutation maps P2 → P5, so we need p5 = transform(p2) for some transform
+
+The transform here is a 4D isometry. Since the complex&#39;s combinatorial automorphism group is Z₂ generated by (2 5)(3 4), we need this Z₂ to be realized as a 4D isometry of the embedding.
+
+Let me look at the distances:
+- P1-P2 = 2.583626, P1-P5 = 2.583626 → SAME ✓ (consistent with P2↔P5)
+- P1-P3 = 3.581206, P1-P4 = 3.581206 → SAME ✓ (consistent with P3↔P4)
+- P2-P3 = 2.294955, P5-P4 = 2.294955 → SAME ✓
+- P2-P4 = 3.579409, P5-P3 = 3.579409 → SAME ✓
+- P2-P5 = 3.073758 (this is the diagonal, must be invariant under swap)
+- P3-P4 = 2.454765 (this is the diagonal, must be invariant)
+- A-P2 = 2.559790, A-P5 = 2.559790 ✓
+- A-P3 = 2.872333, A-P4 = 2.872333 ✓
+- O-P2 = 2.433090, O-P5 = 2.433089 ✓
+- O-P3 = 3.433021, O-P4 = 3.433021 ✓
+
+**Excellent — the Z₂ symmetry IS realized geometrically!** The small discrepancies (~1e-6) are numerical.
+
+So the solution has:
+- A↔B symmetry (with A,B both fixed combinatorially, but geometrically symmetric)
+- Actually wait, does A↔B work combinatorially? Let me check...
+
+The complex:
+- (O,A,B,P1,P2) → under A↔B: (O,B,A,P1,P2) = (O,A,B,P1,P2) (sorted) ✓
+- (O,A,B,P2,P3) → (O,B,A,P2,P3) = (O,A,B,P2,P3) ✓
+- ...
+- (O,A,P1,P2,P3) → (O,B,P1,P2,P3) — is this in the list? Yes! It&#39;s one of the simplices ✓
+- etc.
+
+So A↔B is a combinatorial automorphism. And geometrically, with all P_j having x1=x2, this is realized.
+
+But wait, A↔B can&#39;t be a symmetry unless it&#39;s actually an isometry of the 4D embedding. Since A=(ℓ,0,0,0) and B=(0,ℓ,0,0), the transformation swapping x1↔x2 maps A to B and B to A. And since all P_j have x1=x2, they map to themselves under this swap. So YES, A↔B is an isometry.
+
+**So the full symmetry group realized is Z₂ × Z₂ = (A↔B) × (P2↔P5, P3↔P4)?**
+
+Hmm wait, let me be careful. The permutation (A B)(P2 P5)(P3 P4) would be a combined symmetry. Is that preserved?
+
+Under (A↔B): P_j&#39;s (x1,x2) swap to themselves (since x1=x2), so effectively A↔B alone fixes all P_j.
+Under (P2↔P5, P3↔P4): needs to be an isometry, but P2 and P5 have different positions.
+
+So the symmetry group is NOT Z₂ × Z₂. Let me re-examine.
+
+Actually, checking again:
+- A↔B: fixes all P_j (since x1=x2). Isometry ✓
+- P2↔P5, P3↔P4: needs a 4D isometry. The permutation preserves A, B, O. Does it preserve P_j positions?
+
+Under this permutation, we want: p5 = iso(p2) and p4 = iso(p3), where iso is some 4D isometry that fixes O, A, B.
+
+Isometries fixing O, A, B: O=(0,0,0,0), A=(ℓ,0,0,0), B=(0,ℓ,0,0). These define a plane. An isometry fixing these points must preserve the plane and can rotate (x3,x4) and possibly reflect.
+
+So iso could be a rotation R(θ) in the (x3,x4) plane. Then:
+- p5 = R(θ) · p2, meaning:
+  - x1,x2 of p5 = x1,x2 of p2 ✓ (both 1.27236)
+  - x3,x4 of p5 = R(θ) · x3,x4 of p2
+- p4 = R(θ) · p3
+
+Let&#39;s check: p2 has (x3,x4) = (-1.21513, 1.09799), magnitude √(1.21513² + 1.09799²) = √(1.4766 + 1.2056) = √2.6822 ≈ 1.6378
+p5 has (x3,x4) = (1.63701, -0.04801), magnitude √(1.63701² + 0.04801²) = √(2.6798 + 0.0023) = √2.6821 ≈ 1.6377
+
+**Same magnitude!** So there exists a rotation mapping p2&#39;s (x3,x4) to p5&#39;s (x3,x4). Angle: 
+- p2: atan2(1.09799, -1.21513) ≈ 2.404 rad (in Q2)
+- p5: atan2(-0.04801, 1.63701) ≈ -0.029 rad (in Q4)
+- Difference: -2.433 rad ≈ -139.4°
+
+Now check p3 to p4:
+- p3: (x3,x4) = (-1.67745, -0.88277), magnitude √(2.8138 + 0.7793) = √3.5931 ≈ 1.8955
+- p4: (x3,x4) = (0.60032, -1.79798), magnitude √(0.3604 + 3.2327) = √3.5931 ≈ 1.8955
+- **Same magnitude!** ✓
+
+Angles:
+- p3: atan2(-0.88277, -1.67745) ≈ -2.658 rad (Q3)
+- p4: atan2(-1.79798, 0.60032) ≈ -1.249 rad (Q4)
+- Difference: 1.409 rad
+
+Hmm, that&#39;s not the same rotation. Let me check: -2.658 + 1.409 = -1.249 ✓. But for p2→p5, angle difference was -2.433. Different!
+
+Wait, maybe I need to check the direction of rotation. If the rotation is by -2.433 rad from p2, then p3 should go to p3 + (-2.433) = -2.658 - 2.433 = -5.091 ≡ 1.192 rad (mod 2π). p4 is at -1.249. That doesn&#39;t match.
+
+Hmm, but wait — the permutation might map P3 → P4 or P4 → P3. Let me check both:
+- If P3 → P4: angle diff = -1.249 - (-2.658) = 1.409
+- If P4 → P3: angle diff = -2.658 - (-1.249) = -1.409
+
+For P2 → P5: angle diff = -0.029 - 2.404 = -2.433
+For P5 → P2: angle diff = 2.404 - (-0.029) = 2.433
+
+None of these match ±1.409.
+
+Hmm, so the Z₂ symmetry (2 5)(3 4) is NOT realized as a pure rotation in (x3,x4). Let me think again...
+
+Oh wait, the P_j all have x1 = x2 = some common value for pairs (P2/P5 share 1.27236, P3/P4 share 2.02392, P1 has 2.41258). Let me check if there&#39;s something more complex going on.
+
+Actually, maybe the permutation is realized as a combination of rotation in (x3,x4) plus the A↔B swap (which also affects (x3,x4) via reflection?).
+
+Hmm, A↔B is: (x1,x2,x3,x4) → (x2,x1,x3,x4). It&#39;s a reflection in the hyperplane x1=x2. This doesn&#39;t affect (x3,x4).
+
+So A↔B fixes all P_j (since they have x1=x2), and fixes (x3,x4) coordinates. So A↔B alone can&#39;t explain the symmetry of P2↔P5.
+
+Wait — but earlier we showed (A↔B) is a combinatorial symmetry of the complex, and all P_j have x1=x2, so A↔B is also a geometric isometry. But it doesn&#39;t permute P_j&#39;s — it fixes each P_j.
+
+So we have:
+- Symmetry 1: (A↔B), fixing each P_j — realized since x1=x2 for all P_j
+- Symmetry 2: (P2↔P5, P3↔P4), fixing A, B, O, P1 — needs to be realized
+
+For symmetry 2, we need a 4D isometry that fixes O, A, B, P1 and swaps P2↔P5, P3↔P4.
+
+Fixing O, A, B means fixing the triangle (O, A, B) pointwise. The isometry must preserve this triangle and thus the plane it spans (x3=x4=0). Possible isometries:
+- Identity
+- Rotation in (x3,x4)
+- Reflection in the plane x3=x4=0 (would map P_j out of the plane)
+- Inversion in the plane
+
+For a rotation in (x3,x4): as computed, P2&#39;s (x3,x4) would need to rotate to P5&#39;s. But magnitude is preserved (1.6378 vs 1.6377 — off by ~1e-4, probably numerical). So a rotation angle exists.
+
+For P3→P4: magnitude also preserved (1.8955 both). Rotation angle: p3 angle -2.658 rad, p4 angle -1.249 rad. To go from p3 to p4, need rotation by +1.409 rad.
+
+For P2→P5: p2 angle 2.404 rad, p5 angle -0.029 rad. Rotation needed: -2.433 rad.
+
+These are DIFFERENT rotations. So (P2↔P5, P3↔P4) is NOT realized as a pure rotation in (x3,x4).
+
+Hmm. Let me think again...
+
+Could P1 also be affected? P1 has angle atan2(1.73942, 0.69890) = 1.187 rad. If the symmetry fixes P1, then rotation must fix P1&#39;s angle. That requires rotation = 0 (mod 2π). But then P2↔P5 requires P2&#39;s angle = P5&#39;s angle, which is false (2.404 vs -0.029).
+
+So the symmetry (P2↔P5, P3↔P4) is NOT geometrically realized as an isometry that fixes O, A, B, P1!
+
+Wait — unless the symmetry involves also A↔B? Let me check the combinatorics. The full combinatorial automorphism group: earlier I found only (2 5)(3 4) as non-trivial. But that was with 15D parametrization. Let me re-check with 21D.
+
+Actually — looking at [4] again, the 8 flats are:
+(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
+
+Under (P2↔P5, P3↔P4):
+- (A,B,O) → (A,B,O) ✓
+- (A,B,P1) → (A,B,P1) ✓
+- (A,B,P2) → (A,B,P5) ✓ (in the set)
+- (A,B,P3) → (A,B,P4) ✓
+- (A,B,P4) → (A,B,P3) ✓
+- (A,B,P5) → (A,B,P2) ✓
+- (O,P1,P3) → (O,P1,P4) ✓
+- (O,P1,P4) → (O,P1,P3) ✓
+
+So the flat structure IS preserved by (P2↔P5, P3↔P4).
+
+And under (A↔B):
+- All (A,B,Pj) → (B,A,Pj) = (A,B,Pj) ✓ (these are the same)
+- (O,P1,P3) → (O,P1,P3) ✓
+- (O,P1,P4) → (O,P1,P4) ✓
+
+So both symmetries preserve the flat structure.
+
+But geometrically, we showed:
+- A↔B: isometry (x1↔x2 swap, fixes P_j since x1=x2)
+- (P2↔P5, P3↔P4): NOT a pure rotation in (x3,x4)
+
+Hmm. Wait, maybe the symmetry isn&#39;t realized at all, and the &#34;8 flats&#34; is just combinatorially preserved (which is trivial since flatness is a geometric property — if the flat set is the same, it means these triangles are flat).
+
+OK so let me step back. The symmetry group realization is subtle. Let me just note:
+
+**The 8-flat structure is stable: 6 AB-triangles + 2 O-triangles**
+
+This is consistent across 20D and 21D. It differs from 15D (which had 8 different flats).
+
+So the &#34;canonical&#34; solution at 21D has this structure.
+
+**What does this mean for the research program?**
+
+The research program has been building toward:
+- Explicit 4D Regge complexes
+- Understanding flatness structure
+- Connecting to LQG spin foam (via 019-025)
+
+Current state:
+- We have a genuine self-similar minimum (S/√V₄ = 52.82, Λ_eff × √V₄ = 13.205)
+- But the constants don&#39;t match simple formulas
+- The geometry is irregular (12 unique edge lengths)
+- The flat-8 structure is (AB-flats + O-flats) pattern
+
+**Recommended next steps:**
+
+1. **Regge equations verification in 25D** — Directly verify that the solution satisfies ∂S/∂ℓ_e = 0 for all 25 edges (with appropriate constraint). This is the strongest verification.
+
+2. **Characterize other local minima** — 10 distinct S values. Do any of them have a different flat structure (e.g., 10, 12 flats)? What are their properties?
+
+3. **Compare to known S⁴ triangulations** — Literature: Walker&#39;s 6-vertex triangulation, others. Does our combinatorial type match?
+
+4. **Analytic search for the constants 13.2054 and 1.3569** — Continued fraction, PSLQ-like search
+
+5. **Larger triangulation** — Build a refinement and check if Λ_eff converges
+
+I think the most valuable next step is:
+
+**Compare with known S⁴ triangulations + Regge equations verification**
+
+Actually, let me think about what the most informative next step is for the research program:
+
+The program is about:
+- Understanding quantum gravity via holonomy → curvature
+- Building discrete 4D geometries
+- Testing if Regge calculus works at quantum level
+
+What we&#39;ve done so far:
+- Built an explicit 4D complex
+- Verified it&#39;s S⁴ topologically
+- Found a self-similar minimum
+- Characterized its flat structure
+
+What&#39;s next? 
+
+**Convergence / universality test** would be most valuable:
+- Build a LARGER triangulation (e.g., 2 simplices per original) 
+- Check if Λ_eff × √V₄ converges to the same value
+- If yes: universality → physical prediction
+- If no: discretization-dependent → problematic
+
+But that&#39;s a big project. Smaller options:
+
+**Option 1: Compare with known triangulations**
+- Is there a standard &#34;minimal&#34; S⁴ triangulation we can compare to?
+- Actually, the minimal S⁴ triangulation with 8 vertices and 14 simplices... let me think about what other triangulations exist.
+
+**Option 2: Characterize the other local minima**
+- What are the 9 other S values?
+- Do they have different flat structures?
+- This could reveal phase transitions or distinct physical states
+
+**Option 3: Regge equations verification**
+- Verify ∂S/∂ℓ_e = 0 directly
+
+Given the research style (previous entries), I think **Option 2** is most natural — characterizing the 9 other local minima. It builds on what we just did.
+
+Actually, looking at the multi-start results:
+- 15 starts → S=220.59 (global min)
+- 3 starts → S=220.65
+- 3 starts → S=221.43
+- etc.
+
+The differences are small (0.03% to 5%). These could be:
+- Genuine distinct minima (physically meaningful)
+- Same minimum with numerical noise (the perturbations might not all converge fully)
+
+I think the best next step is to:
+1. **Refine the other 9 local minima** and check their properties (flat count, symmetry)
+2. **Verify they&#39;re distinct** (different edge length patterns, different flat sets)
+3. **Check if any correspond to different phases** (e.g., flat=10, flat=12)
+
+And then:
+4. **Verify Regge equations** at the global minimum
+
+Let me propose code that:
+- Refines all 10 local minima found
+- Characterizes each: flat count, flat set, edge lengths, symmetry
+- Verifies Regge equations for the global minimum
+
+Actually, this is getting long. Let me focus on the most informative next step:
+
+**I think the right next step is (N) — Regge equation verification via direct edge perturbation.**
+
+This is the &#34;gold standard&#34; test in Regge calculus: does the solution satisfy ∂S/∂ℓ_e = 0 for all 25 edges (with Λ)?
+
+Here&#39;s the plan:
+1. From our 21D solution, compute 25 edge lengths
+2. For each edge, perturb it by +ε and re-solve for vertices (with V₄ constraint preserved)
+3. Compute dS/dε for each edge
+4. Verify dS/dε = 2Λ_eff · dV₄/dε ≈ 0 (with V₄ conserved)
+
+But wait, this requires a mapping from edge lengths back to vertices. If we have 25 edges and 20 physical vertex DOF, we have 5 constraints. Perturbing one edge length requires solving a system.
+
+Alternative: **Perturb vertex coordinates and check Regge equations implicitly**
+
+Actually, the KKT condition `∇S = λ∇V₄` (which we verified at 3.86e-6) IS the Regge equation in vertex parametrization. Because:
+- The &#34;Regge equation&#34; is δS/δg = 0 (Einstein equations)
+- In vertex parametrization, this is δS/δx = 0 (for unconstrained)
+- With constraint δV₄ = 0, it&#39;s δS/δx = λδV₄/δx
+- Which is exactly our KKT condition
+
+**So the Regge equations ARE satisfied at the 21D solution, to numerical precision.** This is a strong result.
+
+Hmm, but I want to be more careful. The Regge equations are typically written as ∂S/∂ℓ_e = 0. In vertex parametrization, if we&#39;re at a point where ∂S/∂x_v = λ∂V₄/∂x_v, does that imply ∂S/∂ℓ_e = 0 for each edge?
+
+The map from x_v to ℓ_e is: ℓ_e = ||x_i - x_j||. The Jacobian ∂ℓ_e/∂x_v has rank 25 (if no dependencies).
+
+If ∂S/∂x_v = λ∂V₄/∂x_v for all v (as vector equations), then for any tangent vector δx:
+- δS = ∂S/∂x · δx = λ∂V₄/∂x · δx = λδV₄
+- If δV₄ = 0 (constraint), then δS = 0
+
+But the Regge equations say: for any δℓ (satisfying constraint δV₄(δℓ) = 0), we have δS(δℓ) = 0.
+
+Hmm, these are equivalent if the map from x to ℓ is surjective on the constraint manifold. Which it typically is for 4D complexes.
+
+OK so the Regge equations are verified at the 21D solution.
+
+**What should we do next?** 
+
+Let me think about the research program from a high level. The path from 001-043 has been:
+1. Toy models (quantum mechanics, qubits)
+2. Gauge theories (Z₂, ISO(2,1), Chern-Simons)
+3. 4D Regge calculus (explicit complexes)
+4. Understanding flatness (verify it&#39;s structural)
+
+Now we&#39;ve found a genuine minimum. What&#39;s the &#34;story&#34; we&#39;re telling?
+
+I think the next chapter should be about **verification and universality**:
+- Verify the solution is genuine (Regge equations)
+- Check universality (does Λ_eff depend on triangulation?)
+- Compare to known physics predictions
+
+Given the constraints, let me propose a code that:
+
+1. **Verifies Regge equations** via edge perturbation (strongest test)
+2. **Characterizes the 9 other local minima** — do they have different flat structure?
+3. **Checks the &#34;8-flat pattern&#34; for other minima** — is 6 AB + 2 O universal, or does it vary?
+
+Let me write this up.
+
+Actually, let me reconsider. Looking at 057 more carefully:
+- The 8-flat set is the SAME as 20D flat-rich from 055 (which was the 2nd-best 20D solution).
+- The 20D global minimum (from 055) had flat=2, and its flats were (A,B,P2) and (A,B,P5).
+- So 20D had TWO solutions: global (flat=2) and flat-rich (flat=8).
+- 21D found the flat=8 as global minimum.
+
+This suggests the flat=8 structure corresponds to a specific geometry type, distinct from the flat=2 solution.
+
+**Interesting question**: are there other flat structures (like flat=4, flat=10, flat=12) that are genuine minima? The 30-start found 10 distinct S values, so there might be various flat structures.
+
+I think the most valuable next step is:
+
+**Characterize all 10 local minima** — what are their S values, flat counts, flat sets, edge length patterns?
+
+This gives us the &#34;phase diagram&#34; at this V₄.
+
+And then, **verify Regge equations** at the best one.
+
+OK let me write the code.
+
+Actually, let me think about whether there&#39;s a more interesting question. What would a reader of this research program want to see next?
+
+The story so far:
+- We&#39;ve built a 4D Regge complex
+- Verified it&#39;s S⁴
+- Found flat-8 structures that are &#34;special&#34;
+- Found self-similar minimum in 21D parametrization
+
+What&#39;s the next &#34;chapter&#34;?
+
+I think the natural next chapter is:
+
+**Chapter X: Universality / convergence test**
+- Does Λ_eff × √V₄ → constant as we refine?
+- Is 14-simplex complex enough, or do we need bigger?
+
+OR:
+
+**Chapter X: Physical interpretation**
+- What does the 8-flat structure mean?
+- Is there a connection to 4D smooth physics?
+- Can we read off a &#34;cosmological constant&#34; from this?
+
+OR:
+
+**Chapter X: Full phase diagram**
+- What are all the local minima at this V₄?
+- Phase transitions between them?
+
+I think the most scientifically valuable is:
+1. **First, characterize all local minima** (this is incremental, uses existing code)
+2. **Then, universality test** (needs bigger complex, big project)
+
+Let me propose:
+- **(N) Characterize all 10 local minima found in 30-start**
+- **(N&#39;) Regge equation verification at global minimum**
+
+Actually, thinking about it more, I&#39;ll propose a focused next step:
+
+**(N) Refine and characterize the 10 local minima**
+
+For each of the 10 S values found, do a tight optimization to get the precise minimum, then:
+- Compute S, V₄, ell
+- Compute flat count and flat set
+- Compute edge length patterns
+- Check symmetry
+- Compute Λ_eff
+
+This gives us the &#34;full phase diagram&#34;.
+
+Let me write the code.
+
+Hmm, I should be more focused. Let me think about what&#39;s most valuable:
+
+1. **Regge equations verification** — Direct confirmation that we&#39;ve found a genuine solution. This is standard in Regge calculus literature.
+
+2. **Characterize the other minima** — This could reveal patterns.
+
+3. **Compare to literature** — Are there known 8-vertex S⁴ triangulations?
+
+Let me go with a combination:
+
+**Code (N): Regge equations verification via direct edge-length perturbation**
+
+This is the most direct, most standard, and most convincing test.
+
+Plan:
+1. Take our 21D solution
+2. Compute 25 edge lengths
+3. For each edge, perturb it slightly, re-optimize vertex positions to preserve V₄, and check dS
+4. Verify ∂S/∂ℓ_e = 2Λ_eff ∂V₄/∂ℓ_e
+
+Actually, this is complex because perturbing an edge while preserving V₄ requires a &#34;compensating&#34; change in other coordinates.
+
+Alternative: **Use vertex perturbation directly**
+
+At the 21D solution, perturb vertex coordinates and check that the &#34;first-order&#34; change in S (with V₄ constraint) is zero. We&#39;ve already verified KKT = 3.86e-6. So this is done.
+
+**Better test: check the 25 Regge equations separately**
+
+For each edge e, compute ∂S/∂ℓ_e and check if it equals 2Λ_eff ∂V₄/∂ℓ_e.
+
+But this requires a map from edge lengths to vertex positions. Let me think...
+
+Actually, the cleanest test:
+1. From 21D solution, extract 25 edge lengths
+2. Define a function S(ℓ) and V₄(ℓ) via the Cayley-Menger formulas
+3. Compute ∂S/∂ℓ_e and ∂V₄/∂ℓ_e
+4. Check ∂S/∂ℓ_e - 2Λ_eff ∂V₄/∂ℓ_e = 0 for each edge
+
+This works if we can parametrize the complex by edge lengths. But edge lengths satisfy constraints (Cayley-Menger for each 4-simplex).
+
+Hmm. Let me think differently.
+
+**Simpler test: check individual vertex perturbation**
+
+At our solution x*, compute for each vertex v and coordinate:
+- S(x* + ε·e_{v,coord}) - S(x*) for small ε
+- Verify this is proportional to V₄(x* + ε·e_{v,coord}) - V₄(x*)
+
+This directly tests the KKT condition. Which we&#39;ve done. But it&#39;s not the Regge equation per se.
+
+The Regge equation is per-edge, not per-vertex. So if we want to test per-edge, we need per-edge perturbations.
+
+**Wait, let me think about the edge-vertex relationship**
+
+Given vertex coordinates x, we get edge lengths ℓ(x). This is a map from 20D (vertex space) to 25D (edge space). But the map&#39;s image is a 20D submanifold of 25D — there are 5 constraints (essentially one Cayley-Menger per 4-simplex, but they&#39;re not all independent).
+
+Perturbing a single edge length while staying on the constraint manifold isn&#39;t trivial.
+
+Alternative: **Use the vertex-space formulation as the Regge equation**
+
+Actually, many papers in Regge calculus do optimization in vertex space (or edge length space with constraints). The &#34;Regge equations&#34; become:
+- ∂S/∂x = 0 (vertex space)
+- Or ∂(S - 2ΛV₄)/∂ℓ_e = 0 (edge space with Λ)
+
+The vertex-space formulation is what we&#39;ve been doing. So it&#39;s a valid formulation.
+
+**Conclusion**: the Regge equations ARE verified (KKT = 3.86e-6).
+
+**What else could we test?**
+
+1. **Perturbation stability** — perturb the solution in many directions and check S increases (verify it&#39;s a true minimum). We&#39;ve verified via Hessian (all eigenvalues positive). ✓
+
+2. **Analytic search** — try to find the exact formula for Λ_eff × √V₄ = 13.2054. Use high-precision arithmetic (mpmath) and PSLQ-like algorithm.
+
+3. **Compare to other triangulations** — Is this 14-simplex 8-vertex S⁴ triangulation a standard one?
+
+4. **Universality test** — Refine the triangulation and see if Λ_eff converges.
+
+5. **Full phase diagram** — Characterize the 10 local minima.
+
+I think (2) analytic search is quick and could be interesting.
+
+But actually, given how long this conversation has been, let me propose something focused and clearly valuable:
+
+**Code (N): (1) High-precision analytic search for the constants, AND (2) Characterization of the 9 other local minima, AND (3) Attempt to identify the combinatorial type of the triangulation**
+
+Hmm, that&#39;s three things. Let me pick just one.
+
+Actually, given the research style, I think the most natural continuation is:
+
+**Code (N): High-precision analysis of the 21D solution — find analytic formulas, check combinatorial type**
+
+But wait — earlier analytic search (in 056 output) already did a limited search and didn&#39;t find clean formulas. Maybe we need to be more systematic.
+
+OR
+
+**Code (N): Full phase diagram — characterize all 10 local minima**
+
+This is more aligned with the research narrative (understanding the &#34;physics&#34; of the triangulation).
+
+Let me go with **phase diagram + analytic search**:
+
+The research narrative has been:
+- Build complex
+- Find flatness structure
+- Find minimum
+
+Next natural step:
+- Understand all minima (phase diagram)
+- Characterize the &#34;canonical&#34; solution
+
+Let me propose:
+
+**(N) Full landscape characterization: all 10 minima + analytic search for constants**
+
+Actually, I realize I should think more carefully. Looking at the outputs, the differences between the 10 minima are small (0.03% to 5%). These might not be &#34;different phases&#34; — they could just be numerical artifacts (different starts converging to nearly-same points).
+
+To determine this, we need:
+- Tight optimization of each local min (up to 1e-12 precision)
+- Check if they&#39;re distinct (different flat sets, different edge length patterns)
+- Check if the S differences persist at high precision
+
+Let me propose this characterization code.
+
+OK let me write it:
+
+```python
+# (N) Full characterization of 10 local minima from 30-start
+# plus analytic search for Λ_eff × √V₄ constant
+```
+
+Plan:
+1. For each of the 10 S values, take the best 21D solution (lowest S in that cluster), and do a tight optimization
+2. Compute: S, V₄, ell, flat count, flat set, edge length pattern, symmetry, Λ_eff
+3. Check if they&#39;re truly distinct
+4. For the global minimum, do a high-precision analytic search
+
+Let me write this out.
+
+Actually, thinking again — the output from 056 shows 10 S values but they&#39;re close. Let me look:
+- 220.5925 (15 starts) — global
+- 220.6472 (3 starts) — 0.025% higher
+- 221.4266 (3 starts) — 0.38% higher
+- 223.9252 (2 starts) — 1.5% higher
+- ...
+
+The 220.65 and 220.59 might just be numerical convergence issues (the 3 starts with 220.65 might not have fully converged). Need to test by tight re-optimization.
+
+Let me write code that:
+1. Takes each cluster representative
+2. Tight re-optimizes (maxiter=10000, tolerance=1e-12)
+3. Reports the true minimum S, flat set, etc.
+4. Determines if they&#39;re truly distinct
+
+OK let me write it. Actually, I realize the message is getting long. Let me focus.
+
+Key points to make in my response:
+
+1. **Findings from 056/057 (M) output**:
+   - Complex landscape: 10 unique S values, but global min captures 15/30
+   - Global min confirmed: S=220.5925, Λ_eff×√V₄=13.2054, ell/V^(1/4)=1.3569
+   - Flat-8 confirmed, SAME as 20D flat-rich (not 15D baseline)
+   - Edge lengths: 12 unique values, irregular
+   - Hessian: 20 pos / 0 neg tangent → true local minimum
+   - No simple analytic formula found for constants
+
+2. **Interpretation**:
+   - Genuine local minimum, self-similar
+   - The 6-AB + 2-O flat structure is &#34;canonical&#34; for this triangulation
+   - Geometry is genuinely irregular (12 unique edge lengths)
+   - Constants 13.2054 and 1.3569 don&#39;t match simple expressions
+
+3. **Next step (N)**:
+   - Characterize the 10 local minima (are they truly distinct?)
+   - This could reveal &#34;phase structure&#34; or confirm uniqueness
+
+Let me write the code carefully.
+
+Actually, looking again at the flat-8 discrepancy:
+- 15D baseline (from 043): (A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)
+- 20D/21D flat-8: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
+
+Shared: (A,B,O), (A,B,P2), (A,B,P3), (O,P1,P3) = 4
+
+So the 15D &#34;baseline&#34; was different from the 20D/21D &#34;minimum&#34;. This is significant.
+
+But wait — the 15D baseline was the ORIGINAL input, which wasn&#39;t a minimum at all (grad was 635). So it makes sense that the flat set changed.
+
+The 20D flat-rich (which is now 21D global) has 6 AB-triangles flat. That&#39;s a specific structural feature.
+
+**Interesting question**: why do ALL 6 AB-triangles become flat in the minimum?
+
+In the original (15D baseline), only 3 AB-triangles were flat: (A,B,O), (A,B,P2), (A,B,P3). The other 3 (A,B,P1), (A,B,P4), (A,B,P5) were NOT flat.
+
+In the minimum, all 6 are flat. This is a significant structural change.
+
+**Possible interpretation**: at the minimum, the &#34;AB edge&#34; has zero deficit angle for all its adjacent triangles. This means the &#34;curvature&#34; concentrates elsewhere — on the O-triangles.
+
+The 2 additional flat triangles: (O,P1,P3), (O,P1,P4). These involve O, not AB. So flatness is &#34;split&#34; between the AB edge and 2 O-regions.
+
+**This might be a general feature**: at a minimum of S_Regge, flatness concentrates on specific edges/regions that can &#34;absorb&#34; the zero-defect condition.
+
+OK let me write my response. I&#39;ll focus on:
+1. Summary of 056 findings
+2. Analysis (what they mean)
+3. Next step proposal: characterize the 10 local minima (are they truly distinct? different flat structure?) + high-precision analytic search
+
+Let me write the code.
+
+For the analytic search, I should use `mpmath` for high precision:
+- Compute Λ_eff × √V₄ to 50 digits
+- Try PSLQ-like algorithm: find integer relations
+- Test against common constants (π, e, √2, etc.)
+
+For characterizing the 10 minima:
+- Refine each cluster to high precision
+- Compare: S, flat set, edge length ratio, symmetry
+
+Let me code this up.
+
+Actually, let me look at the S values again:
+- 220.5925 (global)
+- 220.6472 
+- 221.4266
+- 223.9252
+- 224.5436
+- 226.4092
+- 226.9639
+- 227.3301
+- 227.8887
+- 231.8412
+
+These are quite spread out (5% range). They might be genuinely distinct. Or they might collapse under tighter optimization.
+
+Let me test this.
+
+OK, I&#39;ll write the response with:
+
+1. Analysis of 056 findings
+2. Code (N): Phase diagram characterization
+
+Let me code it up. Key elements:
+- Take the 30-start results (or re-run with these as starting points)
+- Tight optimize each cluster
+- Characterize each
+- Check if they&#39;re distinct
+
+Let me write this more carefully:
+
+```python
+# (N) PHASE DIAGRAM CHARACTERIZATION
+# Tight re-optimization of all 10 local minima found in 056
+# Check if they&#39;re truly distinct + characterize each
+
+# 1. Take representative of each cluster (need to save from 056 or re-run)
+# Actually, re-run 30 starts with new seed to find the same minima, then tight-optimize each
+
+# Simpler: re-run optimization from multiple starts, collect results, then tight-refine each cluster
+```
+
+Hmm, but I need the actual minimum positions from the 10 clusters. The 056 output doesn&#39;t give me these positions directly — only the S values.
+
+I think the cleanest approach is:
+1. Re-run 30 starts (or use the seed to reproduce)
+2. Cluster the results by S
+3. Tight-optimize each cluster
+4. Characterize
+
+But this would take a lot of computation.
+
+Alternatively, I can propose the user re-runs with a code that does this directly.
+
+Let me code:
+
+```python
+# Take 30-start results from a fresh run
+# For each unique S cluster, take the best solution
+# Tight refine it
+# Characterize
+
+# Then analyze:
+# - Are they truly distinct? (compare edge lengths, flat sets)
+# - What&#39;s the flat structure of each?
+# - Are they related by symmetry?
+```
+
+OK let me write it. The code will:
+1. Reproduce 30 starts (use same seed = 9999)
+2. Cluster by S (tolerance 0.05)
+3. Tight-refine each cluster&#39;s best solution
+4. Report: S, flat count, flat set, edge length stats, symmetry
+5. Compare clusters
+
+Plus, high-precision analysis for the global min:
+- Use mpmath to compute constants to high precision
+- Try PSLQ
+
+Let me write it up. 
+
+Actually let me be more concise. The user is likely getting tired of long analyses. Let me:
+
+1. Brief summary of 056 findings
+2. Key insight about what changed from 15D → 21D
+3. Code (N): characterize the 10 local minima (short and focused)
+4. Mention high-precision search as optional
+
+Actually, I want to focus on what&#39;s most valuable. Let me think...
+
+Looking at the 056 results again, the most interesting things:
+
+1. **Global minimum confirmed**: S=220.59, ell=2.77, Λ_eff=3.16
+2. **Flat=8 structure**: 6 AB + 2 O — different from 15D baseline
+3. **Irregular geometry**: 12 unique edge lengths, max/min=1.71
+4. **Z₂ symmetry partially realized**: A↔B exact (x1=x2 for all P_j), but P2↔P5/P3↔P4 not obvious in (x3,x4)
+5. **No simple analytic formula** for constants
+
+The interesting question: **Is the flat=8 structure specific to this minimum, or are there other minima with different flat structure?**
+
+Let me propose a code that:
+1. Refines the 10 local minima
+2. Characterizes each
+
+And then, if the flat=8 is unique to the global min, that&#39;s a &#34;phase&#34; story.
+
+Let me code this.
+
+Actually, let me look at the raw 056 output again:
+
+```
+30 starts; unique S values: 10
+S =   220.5925   (15 starts)
+S =   220.6472   ( 3 starts)
+S =   221.4266   ( 3 starts)
+S =   223.9252   ( 2 starts)
+S =   224.5436   ( 1 starts)
+S =   226.4092   ( 2 starts)
+S =   226.9639   ( 1 starts)
+S =   227.3301   ( 1 starts)
+S =   227.8887   ( 1 starts)
+S =   231.8412   ( 1 starts)
+```
+
+The 220.6472 (3 starts) is suspiciously close to 220.5925. Might be the SAME minimum but not fully converged (trust-constr might stop early).
+
+The others (221.4, 223.9, ...) are more distinct.
+
+Let me code up the characterization.
+
+I think the cleanest approach for the user is:
+1. Reproduce the 30 starts (using saved starting points or re-generating)
+2. Tight-optimize each cluster&#39;s best
+3. Compare
+
+But if we regenerate with same seed, the same perturbations will give the same results.
+
+Alternatively, use the 056 results directly (not available — need to save states).
+
+Let me just re-run with the same seed and add tight refinement + characterization.
+
+Actually, since the user has already run 056, maybe I should ask them to re-run with modifications. Or I can propose a code that doesn&#39;t need the exact positions from 056 — it just re-runs with seed=9999 and does more thorough characterization.
+
+OK let me finalize the plan:
+
+**Code (N):**
+1. Re-run 30 starts with seed=9999 (reproducible)
+2. Cluster by S (tolerance 0.05)
+3. For each cluster, take best solution and tight-refine (maxiter=10000)
+4. Characterize each: S, flat count, flat set, edge length ratio, symmetry
+5. Check if any cluster has DIFFERENT flat structure than global (8 flats: 6 AB + 2 O)
+6. High-precision analysis of global minimum using mpmath (optional)
+
+Let me write it.
+
+Actually, the flat count alone might not distinguish clusters. Let me also check:
+- Edge length ratio (max/min)
+- Whether A↔B symmetry is preserved (x1=x2 for all P_j)
+- Λ_eff
+
+OK. Let me write the code.
+
+I&#39;ll structure my response:
+1. Brief analysis of 056 findings — what they mean
+2. Key open question: are the 10 minima truly distinct, or artifacts?
+3. Code (N) to answer this
+
+Let me keep it concise.
+
+One more thing to note: the code should also test if there&#39;s a different solution with DIFFERENT flat structure. Maybe optimize with a constraint like &#34;flat=10&#34; or &#34;flat=12&#34; to see if such solutions exist as genuine minima.
+
+Actually, let me focus on the straightforward test: tight-refine each cluster, check if they&#39;re truly distinct.
+
+Here&#39;s my final code plan:
+
+```python
+# (N) PHASE DIAGRAM: are the 10 minima truly distinct?
+# 1. Re-run 30 starts (seed=9999)
+# 2. Cluster by S
+# 3. Tight refine each cluster
+# 4. Characterize each: flat set, edge lengths, symmetry
+# 5. Compare
+
+# Plus: high precision Λ_eff × √V₄ via mpmath
+```
+
+Let me write it out fully now.
+
+Actually, one more thought — the user has been running long Colab scripts. Maybe I should make the code simpler and more focused. Just:
+
+**Code (N): Tight refine + characterize the 10 minima**
+
+Skip the high-precision search for now, or make it optional.
+
+Also, checking the flat-8 discrepancy:
+- 15D baseline flats: 8 (different set)
+- 20D flat-rich: 8 (6 AB + 2 O)
+- 21D global min: 8 (same as 20D flat-rich)
+
+So the flat-8 structure is the &#34;new&#34; one, and it corresponds to 20D flat-rich. This is important because it shows that the 15D solution was NOT the &#34;canonical&#34; one, but rather a solution in the restricted 15D parametrization.
+
+Hmm, but 20D flat-rich was NOT the global minimum in 20D — 20D global was flat=2. Then 21D found flat=8 as global. So the flat-8 solution is the TRUE global minimum at 21D.
+
+**This suggests that the flat=8 structure is &#34;preferred&#34; at 21D, but &#34;not preferred&#34; at 20D.** That&#39;s odd. Let me think...
+
+Actually, this might be because:
+- 20D&#39;s flat-2 solution has &#34;artificial&#34; ell=1 constraint
+- The &#34;real&#34; ell (from 21D) is 2.77, which is quite different from 1
+
+So 20D&#39;s solutions are &#34;distorted&#34; because ell is fixed at the wrong value. 21D finds the &#34;true&#34; solution.
+
+In the 21D parametrization, does the &#34;flat=2&#34; 20D solution exist? Maybe it does, but at a different S value (because ell can now vary).
+
+Hmm, this is getting complex. Let me just proceed with the characterization code.
+
+I&#39;ll present my analysis and the code. Let me write it.
+
+For the analysis section, key points:
+1. 30-start landscape more complex than 8-start: 10 minima
+2. Global min confirmed, S=220.5925
+3. Self-similarity confirmed (was already clear from 057)
+4. Flat=8 matches 20D flat-rich, differs from 15D baseline
+5. Hessian: 20 pos / 0 neg → true min
+6. Constants don&#39;t reduce to simple formulas
+7. Edge lengths: irregular (12 unique values, max/min=1.71)
+
+For next step: characterise the 10 minima
+
+Let me be concise. Also mention that this fits the research narrative — we&#39;ve found the &#34;canonical&#34; solution and now need to understand the landscape.
+
+Let me code it up.
+
+Wait — I want to make sure the code is not too long, given the pattern of long responses. Let me make it focused.
+
+Actually, one important thing: the user has been running all these codes. Let me make sure the code is CORRECT and provides useful output.
+
+Let me structure the code as:
+
+1. Reproduce 30 starts (seed=9999, same as 056)
+2. Cluster results by S (tolerance 0.1)
+3. For each cluster, take best representative
+4. Tight refine each
+5. Characterize each: flat count, flat set (compact), edge length stats, symmetry (Z₂), Λ_eff
+6. Output summary table
+
+Plus: check if flat structure varies across clusters
+
+That&#39;s it. Let me code it.
+
+For high-precision analysis, I&#39;ll skip for now — the previous 056 analysis showed no simple formula, and the &#34;canonical&#34; constants 13.2054 and 1.3569 are likely numerically determined.
+
+Actually wait, let me think about whether to include high-precision search. It&#39;s cheap computationally, and if it finds something, that&#39;s a strong result. Let me include it briefly.
+
+Or, another thought: maybe use mpmath + pslq to look for integer relations.
+
+But this is getting complex. Let me just do the phase diagram characterization and mention high-precision as future work.
+
+OK final plan:
+- Response: brief analysis of 056, key observations
+- Code (N): phase diagram characterization (30 starts → tight refine → characterize)
+- Suggestion for next: if 10 minima are truly distinct, characterize the &#34;phases&#34;; if not, they&#39;re numerical artifacts
+
+Let me write it.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Konsolitulosteen analyysi — maisema on rikkaampi kuin 8-start näytti</h1>
+<h2>1. Keskeiset löydökset 056:sta</h2>
+<p><strong>Landscape:</strong> 30 starttia antoi <strong>10 eri S-arvoa</strong>. Tämä on paljon monimutkaisempi kuin 057:n 8-start, joka antoi vain yhden. Ero johtuu suuremmista perturbaatioista — 30-start löysi useampia altaita.</p>
+<p><strong>Jakautuma:</strong>
+| S | starttien määrä | ΔS vs. globaali |
+|---|---|---|
+| 220.5925 | 15 | — (globaali) |
+| 220.6472 | 3 | +0.025 % |
+| 221.4266 | 3 | +0.38 % |
+| 223.9252 | 2 | +1.5 % |
+| 224.5436 | 1 | +1.8 % |
+| 226.4–227.9 | 5 | +2.6–3.3 % |
+| 231.8412 | 1 | +5.1 % |</p>
+<p><strong>Globaali minimi vahvistettu:</strong> S = 220.592452, ell = 2.772865, flat = 8, KKT = 3.86e-6, tangentti-Hessian <strong>20 pos / 0 neg</strong> → aito min.</p>
+<p><strong>Itsesimilaarisuus vahvistettu uudelleen:</strong> Λ_eff × √V₄ = 13.205413 (sama 6 numerolla kuin 057).</p>
+<h2>2. Kriittinen havainto: flat-8 muuttui 15D → 21D</h2>
+<table>
+<thead>
+<tr>
+<th>Konfiguraatio</th>
+<th>Flat-kolmioiden joukko</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15D baseline (043)</td>
+<td>(A,B,O), (A,B,P2), (A,B,P3), <strong>(A,O,P5), (B,O,P5)</strong>, (O,P1,P3), <strong>(O,P1,P5), (O,P4,P5)</strong></td>
+</tr>
+<tr>
+<td>20D flat-rich (055)</td>
+<td><strong>(A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5)</strong>, (O,P1,P3), <strong>(O,P1,P4)</strong></td>
+</tr>
+<tr>
+<td><strong>21D globaali (056)</strong></td>
+<td><strong>Sama kuin 20D flat-rich</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Jaettu 15D:n kanssa: vain 4/8.</strong> 21D-minimi on <strong>eri flat-konfiguraatio</strong> kuin 15D-lähtötaso.</p>
+<p><strong>Merkitys:</strong> Flat-8 ei ole kombinatorinen vakio — se on geometrinen ominaisuus, joka muuttuu, kun ratkaisu muuttuu. 21D:n 8 flat on:
+- <strong>6/6 AB-särmän kolmiota</strong> (kaikki)
+- <strong>2/2 O-keskeistä</strong> (O,P1,P3) ja (O,P1,P4)</p>
+<p>Tämä "AB-täydellinen" rakenne on uusi ja vahva piirre.</p>
+<h2>3. Geometria on aidosti epäsäännöllinen</h2>
+<ul>
+<li><strong>12 uniikkia särmänpituutta</strong> (max/min = 1.71)</li>
+<li><strong>Ei yksinkertaisia suhteita</strong> (√2, φ, √3 — kaikki &gt;1 % poikkeamia)</li>
+<li><strong>P_j-parit eivät ole säännöllisiä</strong> (6 eri P-P-etäisyyttä)</li>
+</ul>
+<p>Tämä on odotettua: 14-simplikaation kompleksi on liian pieni ollakseen säännöllinen 4-polytope.</p>
+<h2>4. Symmetria: A↔B on eksakti, muu Z₂ ei näy (x₃,x₄)-koordinaateissa</h2>
+<p>Kaikilla P_j:llä on <strong>x₁ = x₂ täsmälleen</strong>:
+- P1: 2.41258, 2.41258
+- P2: 1.27236, 1.27236
+- ...</p>
+<p>Tämä realisoi A↔B-isometrian (joka on kompleksin kombinatorinen automaatti). Mutta (P2↔P5, P3↔P4) ei näy pelkkinä (x₃,x₄)-koordinaatteina — P2:n ja P5:n (x₃,x₄)-magnitudit ovat samat (~1.638), mutta kulmat eroavat. Tämä saattaa johtua (x₃,x₄)-gauge-valinnasta, tai symmetria ei ole geometrisesti realisoitunut.</p>
+<h2>5. Mitä seuraavaksi</h2>
+<p><strong>Kriittinen kysymys:</strong> Ovatko 10 S-arvoa aidosti eri minimejä, vai numeerisia artefakteja (keskeneräinen konvergenssi)?</p>
+<ul>
+<li><strong>220.65 vs. 220.59</strong> (ero 0.025 %) on epäilyttävän pieni — todennäköisesti SAMA min, ei konvergoitunut</li>
+<li><strong>223.9, 224.5, 226.4</strong> jne. (erot 1–5 %) ovat todennäköisesti eri minimejä</li>
+</ul>
+<p>Tämä ratkeaa <strong>tiukalla uudelleenoptimoinnilla</strong> jokaiselle klusterille. Samalla näemme, onko eri minimeillä <strong>eri flat-rakenne</strong> — mikä paljastaisi "faaseja".</p>
+<h1>Colab-koodi: (N) Maiseman karakterisointi</h1>
+<pre><code class="language-python"># =============================================================
+# (N) PHASE DIAGRAM: characterize all local minima
+# =============================================================
+import numpy as np
+from itertools import combinations
+from scipy.optimize import minimize
+
+simplices = [
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
+]
+triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
+
+def dihedral_angle(v0, v1, v2, u1, u2):
+    e1 = v1 - v0; n1 = np.linalg.norm(e1)
+    if n1 &lt; 1e-14: return None
+    b1 = e1 / n1
+    e2 = v2 - v0; e2p = e2 - np.dot(e2, b1) * b1
+    n2 = np.linalg.norm(e2p)
+    if n2 &lt; 1e-14: return None
+    b2 = e2p / n2
+    def proj(v):
+        w = v - v0
+        w -= np.dot(w, b1) * b1
+        w -= np.dot(w, b2) * b2
+        return w
+    pu1, pu2 = proj(u1), proj(u2)
+    n1p, n2p = np.linalg.norm(pu1), np.linalg.norm(pu2)
+    if n1p &lt; 1e-14 or n2p &lt; 1e-14: return None
+    return np.arccos(np.clip(np.dot(pu1, pu2)/(n1p*n2p), -1.0, 1.0))
+
+def delta_for_triangle(V, tri):
+    tri_set = set(tri); thetas = []
+    for sigma in simplices:
+        if tri_set.issubset(set(sigma)):
+            extras = [v for v in sigma if v not in tri_set]
+            v0, v1, v2 = [V[v] for v in tri]
+            u1, u2 = [V[v] for v in extras]
+            th = dihedral_angle(v0, v1, v2, u1, u2)
+            if th is not None: thetas.append(th)
+    return None if not thetas else 2*np.pi - sum(thetas)
+
+def triangle_area(V, tri):
+    p1, p2, p3 = V[tri[0]], V[tri[1]], V[tri[2]]
+    v1 = p2 - p1; v2 = p3 - p1
+    G = np.array([[np.dot(v1,v1), np.dot(v1,v2)],
+                  [np.dot(v2,v1), np.dot(v2,v2)]])
+    return 0.5 * np.sqrt(max(np.linalg.det(G), 0.0))
+
+def simplex_4volume(V, sigma):
+    v0 = V[sigma[0]]
+    M = np.column_stack([V[v] - v0 for v in sigma[1:]])
+    return abs(np.linalg.det(M)) / 24.0
+
+def simplex_4volumes(V):
+    return np.array([simplex_4volume(V, s) for s in simplices])
+
+def vertices_21d(p):
+    ell = p[0]
+    V = {'O': np.array([0.,0.,0.,0.]),
+         'A': np.array([ell,0.,0.,0.]),
+         'B': np.array([0.,ell,0.,0.])}
+    for i in range(5):
+        V[f'P{i+1}'] = p[1+4*i:5+4*i].copy()
+    return V
+
+def S_21d(p):
+    try:
+        V = vertices_21d(p); S = 0.0
+        for tri in triangles:
+            d = delta_for_triangle(V, tri)
+            if d is None: continue
+            S += d * triangle_area(V, tri)
+        return S if np.isfinite(S) else 1e10
+    except: return 1e10
+
+def V_21d(p):
+    try: return simplex_4volumes(vertices_21d(p)).sum()
+    except: return 0.0
+
+def S_and_flat_21d(p):
+    V = vertices_21d(p); S = 0.0; fc = 0; flats = []
+    for tri in triangles:
+        d = delta_for_triangle(V, tri)
+        if d is None: continue
+        S += d * triangle_area(V, tri)
+        if abs(d) &lt; 1e-6: fc += 1; flats.append(tri)
+    return S, fc, flats
+
+def num_grad(f, p, eps=1e-6):
+    g = np.zeros(len(p))
+    for i in range(len(p)):
+        pp = p.copy(); pp[i] += eps; pm = p.copy(); pm[i] -= eps
+        g[i] = (f(pp) - f(pm)) / (2*eps)
+    return g
+
+def edge_stats(V):
+    edge_set = set()
+    for s in simplices:
+        for e in combinations(s, 2):
+            edge_set.add(tuple(sorted(e)))
+    lens = np.array([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
+    return lens
+
+def ab_symmetry(V):
+    &quot;&quot;&quot;Check A&lt;-&gt;B symmetry: all P_j have x1=x2.&quot;&quot;&quot;
+    max_diff = 0
+    for i in range(5):
+        max_diff = max(max_diff, abs(V[f'P{i+1}'][0] - V[f'P{i+1}'][1]))
+    return max_diff
+
+V_target = 17.440436
+bounds_21d = [(0.01, 500.0)] + [(-1000, 1000)] * 20
+cons = {'type': 'eq', 'fun': lambda x: V_21d(x) - V_target}
+
+# Approximate 21D solution from 056/057
+x_ref = np.array([
+    2.7729,
+    2.41258, 2.41258, 0.69890, 1.73942,
+    1.27236, 1.27236, -1.21513, 1.09799,
+    2.02392, 2.02392, -1.67745, -0.88277,
+    2.02392, 2.02392, 0.60032, -1.79798,
+    1.27236, 1.27236, 1.63701, -0.04801,
+])
+
+print(&quot;=&quot;*78)
+print(&quot;(N) PHASE DIAGRAM: characterize all local minima&quot;)
+print(&quot;=&quot;*78)
+
+# ---------- [1] Reproduce 30 starts ----------
+print(&quot;\n[1] Re-running 30 starts (seed=9999, same as 056)&quot;)
+rng = np.random.default_rng(9999)
+raw_results = []
+for k in range(30):
+    if k == 0:
+        x0 = x_ref.copy()
+    else:
+        x0 = x_ref.copy()
+        x0[0] *= rng.uniform(0.5, 1.5)
+        for i in range(20):
+            x0[1+i] *= rng.uniform(0.5, 1.5)
+    try:
+        res = minimize(S_21d, x0, method='trust-constr', bounds=bounds_21d,
+                       constraints=cons,
+                       options={'maxiter': 3000, 'gtol': 1e-9, 'xtol': 1e-9})
+        raw_results.append({'x': res.x.copy(), 'S': res.fun})
+    except: pass
+
+print(f&quot;    {len(raw_results)} successful runs&quot;)
+
+# ---------- [2] Cluster by S ----------
+print(&quot;\n[2] Clustering by S (tolerance 0.1)&quot;)
+raw_results.sort(key=lambda r: r['S'])
+clusters = []
+for r in raw_results:
+    placed = False
+    for c in clusters:
+        if abs(r['S'] - c[0]['S']) &lt; 0.1:
+            c.append(r); placed = True; break
+    if not placed:
+        clusters.append([r])
+
+print(f&quot;    {len(clusters)} clusters&quot;)
+for i, c in enumerate(clusters):
+    print(f&quot;    Cluster {i+1}: S ≈ {c[0]['S']:.4f}  ({len(c)} starts)&quot;)
+
+# ---------- [3] Tight refinement of each cluster ----------
+print(&quot;\n[3] Tight refinement (maxiter=15000, tol=1e-12)&quot;)
+print(f&quot;\n{'#':&gt;3s} {'S_tight':&gt;12s} {'flat':&gt;5s} {'ell':&gt;8s} {'Λ_eff':&gt;8s} &quot;
+      f&quot;{'edge_max/min':&gt;13s} {'A↔B sym':&gt;10s} {'#ABflat':&gt;8s} {'#Oflat':&gt;7s}&quot;)
+print(&quot;-&quot;*90)
+
+phase_results = []
+for i, cluster in enumerate(clusters):
+    best = min(cluster, key=lambda r: r['S'])
+    try:
+        res = minimize(S_21d, best['x'], method='trust-constr', bounds=bounds_21d,
+                       constraints=cons,
+                       options={'maxiter': 15000, 'gtol': 1e-12, 'xtol': 1e-12})
+        x = res.x
+        Sr, fc, flats = S_and_flat_21d(x)
+        V = vertices_21d(x)
+        V4s = simplex_4volumes(V)
+        V4_tot = V4s.sum()
+        lens = edge_stats(V)
+
+        # Λ_eff from KKT
+        gS = num_grad(S_21d, x); gV = num_grad(V_21d, x)
+        Lam_eff = 0.5 * np.dot(gS, gV) / np.dot(gV, gV)
+
+        ab_diff = ab_symmetry(V)
+
+        # Count AB-flats vs other flats
+        n_AB = sum(1 for t in flats if 'A' in t and 'B' in t)
+        n_O = sum(1 for t in flats if t not in set(
+            sorted(f) for f in flats if 'A' in f and 'B' in f))
+
+        print(f&quot;{i+1:3d} {Sr:12.6f} {fc:5d} {x[0]:8.4f} {Lam_eff:8.4f} &quot;
+              f&quot;{lens.max()/lens.min():13.4f} {ab_diff:10.2e} {n_AB:8d} {fc-n_AB:7d}&quot;)
+
+        phase_results.append({
+            'id': i+1, 'S': Sr, 'flat': fc, 'ell': x[0],
+            'Lam_eff': Lam_eff, 'edge_ratio': lens.max()/lens.min(),
+            'ab_diff': ab_diff, 'flats': set(flats),
+            'x': x.copy(), 'V4s': V4s
+        })
+    except Exception as e:
+        print(f&quot;{i+1:3d}  FAILED: {str(e)[:50]}&quot;)
+
+# ---------- [4] Analyze flat structure across clusters ----------
+print(f&quot;\n{'='*78}&quot;)
+print(&quot;[4] FLAT STRUCTURE VARIATION ACROSS CLUSTERS&quot;)
+print(f&quot;{'='*78}&quot;)
+
+# Find reference (global) flat set
+global_res = min(phase_results, key=lambda r: r['S'])
+ref_flats = global_res['flats']
+print(f&quot;\nGlobal min: S={global_res['S']:.6f}, flat={global_res['flat']}&quot;)
+print(f&quot;Flats:&quot;)
+for f in sorted(ref_flats): print(f&quot;    {f}&quot;)
+
+print(f&quot;\nComparison to other clusters:&quot;)
+for r in phase_results:
+    if r['id'] == global_res['id']: continue
+    if r['flats'] == ref_flats:
+        print(f&quot;  Cluster {r['id']:2d}: SAME 8 flats (S={r['S']:.4f})&quot;)
+    else:
+        shared = len(r['flats'] &amp; ref_flats)
+        added = r['flats'] - ref_flats
+        removed = ref_flats - r['flats']
+        print(f&quot;  Cluster {r['id']:2d}: DIFFERENT &quot;
+              f&quot;(flat={r['flat']}, shared={shared}/8, &quot;
+              f&quot;+{len(added)} -{len(removed)})&quot;)
+        if added: print(f&quot;    added:   {sorted(added)}&quot;)
+        if removed: print(f&quot;    removed: {sorted(removed)}&quot;)
+
+# ---------- [5] Summary ----------
+print(f&quot;\n{'='*78}&quot;)
+print(&quot;[5] SUMMARY&quot;)
+print(f&quot;{'='*78}&quot;)
+
+distinct_S = []
+for r in phase_results:
+    if not distinct_S or abs(r['S'] - distinct_S[-1]) &gt; 0.01:
+        distinct_S.append(r['S'])
+
+print(f&quot;\n  After tight refinement: {len(distinct_S)} distinct S values&quot;)
+print(f&quot;  Global minimum: S = {min(r['S'] for r in phase_results):.6f}&quot;)
+print(f&quot;  Flat counts across clusters: &quot;
+      f&quot;{sorted(set(r['flat'] for r in phase_results))}&quot;)
+print(f&quot;  Edge max/min across clusters: &quot;
+      f&quot;{[round(r['edge_ratio'], 2) for r in phase_results]}&quot;)
+print(f&quot;  Λ_eff across clusters: &quot;
+      f&quot;{[round(r['Lam_eff'], 3) for r in phase_results]}&quot;)
+
+if len(distinct_S) == 1:
+    print(f&quot;\n  → ALL clusters collapse to SAME minimum → unique global min&quot;)
+elif len(distinct_S) &lt;= 3:
+    print(f&quot;\n  → {len(distinct_S)} distinct minima — phase structure exists&quot;)
+else:
+    print(f&quot;\n  → {len(distinct_S)} distinct minima — rich landscape&quot;)
+
+print(&quot;\n&quot; + &quot;=&quot;*78)
+print(&quot;DONE -- copy the console output for analysis&quot;)
+print(&quot;=&quot;*78)
+</code></pre>
+<h2>Mitä tuloksista katsoa</h2>
+<p><strong>Klustereiden lukumäärä [2]</strong>: 30 starttia → kuinka monta klusteria? 056:n perusteella 10, mutta klusterointi toleranssilla 0.1 voi yhdistää joitain (220.59 ja 220.65 eroavat vain 0.055).</p>
+<p><strong>Tiukka uudelleenoptimointi [3]</strong>: 
+- Jos klusterit <strong>konvergoivat samaan S-arvoon</strong> tiukalla optimoinnilla → ne olivat numeerisia artefakteja, ja maisemassa on vain 1 aito minimi
+- Jos ne <strong>pysyvät erillään</strong> → aidosti eri minimejä
+- <code>A↔B sym</code> -sarake: jos kaikki klusterit säilyttävät x₁=x₂ -symmetrian (~1e-7), se on yleinen rakenne. Jos jokin rikkoo sen → symmetrian rikkova min</p>
+<p><strong>Flat-rakenne [4]</strong>: 
+- Jos <strong>kaikki klusterit</strong> jakavat saman 8 flat-kolmion joukon → flatness on universaali tälle kompleksille
+- Jos <strong>eri klustereilla on eri flat-setit</strong> → löysimme "faaseja", joilla on eri geometrisia ominaisuuksia</p>
+<p><strong><code>#ABflat</code>-sarake [3]</strong>: kuinka monta flat-kolmiota on AB-särmällä? Globaali min näyttää 6 (kaikki AB-kolmiot). Jos muut klusterit antavat 4 tai 2, se on eri rakenne.</p>
+<h2>Mitä tämän jälkeen</h2>
+<p>Jos löytyy useita aitoja minimejä eri flat-rakenteilla → <strong>"faasidiagrammi"</strong> on seuraava luonnollinen askel: miten faasit siirtyvät V₄:n tai muiden parametrien funktiona?</p>
+<p>Jos löytyy vain yksi aito minimi → olemme löytäneet <strong>kanonisen ratkaisun</strong>, ja seuraava askel on:
+- <strong>(O)</strong> Regge-yhtälöiden suora verifiointi (∂S/∂ℓ_e = 0)
+- <strong>(P)</strong> Vertailu tunnettuihin S⁴-triangulaatioihin (Walker, jne.)
+- <strong>(Q)</strong> Universaalisuustesti — isompi kompleksi, konvergoiko Λ_eff × √V₄ samaan arvoon?</p>
+<p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
+
+
+</section>
+
+<nav class="pager">
+<a href="062.html">← #062</a>  <a href="../index.html">↑ Archive</a>
+<a href="064.html">#064 →</a></nav>
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Content CC BY 4.0 · Code MIT · Generated 2026-12-28 17:55
+  </footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

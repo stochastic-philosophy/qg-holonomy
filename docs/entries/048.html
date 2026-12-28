@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#048 Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,84 +24,94 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/048.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#048 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:52</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/048.md">clean/048.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:52</span></div>
-          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">📎 047-koodi-konsolituloste.md</span></div>
-          <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
-          <details class="fold"><summary><span>🖥️ Konsolituloste: 045-koodi-konsolituloste.md</span><span style="font-weight:400;font-size:0.8rem">(280 riviä)</span></summary><div class="fold-body"><div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">Työkirja: <a href="../notebooks/qg_045_exact_1d_transitions_and_2d_scan.ipynb">qg_045_exact_1d_transitions_and_2d_scan.ipynb</a> · Koodivuoro <a href="047.html">#047</a> · <a href="../artifacts/045-koodi-konsolituloste.md">Avaa raakatiedosto</a></div><pre style="margin:0;max-height:460px;overflow:auto"><code>================================================================================
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#048 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:52</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/048.md">clean/048.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:52</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 047-koodi-konsolituloste.md</span>  </div>
+  <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Konsolituloste: 045-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(280 riviä)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Työkirja: <a href="../notebooks/qg_045_exact_1d_transitions_and_2d_scan.ipynb">qg_045_exact_1d_transitions_and_2d_scan.ipynb</a>
+ · Koodivuoro <a href="047.html">#047</a>        · <a href="../artifacts/045-koodi-konsolituloste.md">Avaa raakatiedosto</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>================================================================================
 PART A: refined 1D transitions  (previous hints from 046 run)
 ================================================================================
 
 triangle                        hint     method           phi1*      |delta|
 --------------------------------------------------------------------------------
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)           -0.4450       KISS     -0.44822477    0.000e+00
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)           -0.4450   BOUNDARY     -0.44919376    1.333e-10
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)           -0.4450   BOUNDARY     -0.43625840    9.948e-11
-(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)           +0.5044       KISS     +0.50177638    1.776e-15
-(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)           +0.5044   BOUNDARY     +0.50174394    7.977e-11
-(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)           +0.5044   BOUNDARY     +0.50798977    1.841e-10
-(&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445       KISS     +0.04446954    9.039e-10
-(&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445   BOUNDARY     +0.04446954    9.999e-11
-(&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445   BOUNDARY     +0.04446954    1.000e-10
-(&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445       KISS     +0.04446954    9.039e-10
-(&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445   BOUNDARY     +0.04446954    9.999e-11
-(&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.0445   BOUNDARY     +0.04446954    1.000e-10
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)            -0.4500       KISS     -0.44909708    0.000e+00
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)            -0.4500   BOUNDARY     -0.44919376    1.297e-10
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)             -0.4400       KISS     -0.43117593    1.776e-15
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)             -0.4400   BOUNDARY     -0.43625821    1.000e-10
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)             -0.4500       KISS     -0.46924884    0.000e+00
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)             -0.4500   BOUNDARY     -0.44919396    7.560e-11
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)             -0.4500       KISS     -0.46924884    0.000e+00
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)             -0.4500   BOUNDARY     -0.44919396    7.560e-11
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            -0.4500       KISS     -0.46990075    0.000e+00
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            -0.4500   BOUNDARY     -0.44919376    2.931e-11
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.5000       KISS     +0.50177916    0.000e+00
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            +0.5000   BOUNDARY     +0.50174394    8.396e-11
-(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            -0.4500       KISS     -0.46990001    3.553e-15
-(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            -0.4500   BOUNDARY     -0.44919376    9.814e-11
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             +0.5000       KISS     +0.48017755    0.000e+00
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             +0.5000   BOUNDARY     +0.50174352    1.000e-10
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             +0.5000       KISS     +0.48017755    0.000e+00
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             +0.5000   BOUNDARY     +0.50174352    1.000e-10
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)            +0.5000       KISS     +0.48342494    1.776e-15
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)            +0.5000   BOUNDARY     +0.50174394    1.023e-10
-(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            +0.5000       KISS     +0.48009999    1.865e-14
-(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            +0.5000   BOUNDARY     +0.50174394    9.996e-11
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)             +0.5050       KISS     +0.52159472    3.730e-14
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)             +0.5050   BOUNDARY     +0.50804810    2.181e-10
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)             +0.5050   BOUNDARY     +0.50807529    8.122e-11
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)             +0.5050   BOUNDARY     +0.50804078    1.177e-10
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)             +0.5050       KISS     +0.50987361    8.882e-16
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)             +0.5050   BOUNDARY     +0.50799108    1.383e-10
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)             +0.5050       KISS     +0.51044319    6.217e-15
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)             +0.5050   BOUNDARY     +0.50799130    1.000e-10
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)           -0.4450       KISS     -0.44822477    0.000e+00
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)           -0.4450   BOUNDARY     -0.44919376    1.333e-10
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)           -0.4450   BOUNDARY     -0.43625840    9.948e-11
+(&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)           +0.5044       KISS     +0.50177638    1.776e-15
+(&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)           +0.5044   BOUNDARY     +0.50174394    7.977e-11
+(&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)           +0.5044   BOUNDARY     +0.50798977    1.841e-10
+(&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445       KISS     +0.04446954    9.039e-10
+(&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445   BOUNDARY     +0.04446954    9.999e-11
+(&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445   BOUNDARY     +0.04446954    1.000e-10
+(&#39;B&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445       KISS     +0.04446954    9.039e-10
+(&#39;B&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445   BOUNDARY     +0.04446954    9.999e-11
+(&#39;B&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.0445   BOUNDARY     +0.04446954    1.000e-10
+(&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)            -0.4500       KISS     -0.44909708    0.000e+00
+(&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)            -0.4500   BOUNDARY     -0.44919376    1.297e-10
+(&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)             -0.4400       KISS     -0.43117593    1.776e-15
+(&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)             -0.4400   BOUNDARY     -0.43625821    1.000e-10
+(&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)             -0.4500       KISS     -0.46924884    0.000e+00
+(&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)             -0.4500   BOUNDARY     -0.44919396    7.560e-11
+(&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)             -0.4500       KISS     -0.46924884    0.000e+00
+(&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)             -0.4500   BOUNDARY     -0.44919396    7.560e-11
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)            -0.4500       KISS     -0.46990075    0.000e+00
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)            -0.4500   BOUNDARY     -0.44919376    2.931e-11
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.5000       KISS     +0.50177916    0.000e+00
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)            +0.5000   BOUNDARY     +0.50174394    8.396e-11
+(&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)            -0.4500       KISS     -0.46990001    3.553e-15
+(&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)            -0.4500   BOUNDARY     -0.44919376    9.814e-11
+(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)             +0.5000       KISS     +0.48017755    0.000e+00
+(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)             +0.5000   BOUNDARY     +0.50174352    1.000e-10
+(&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)             +0.5000       KISS     +0.48017755    0.000e+00
+(&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)             +0.5000   BOUNDARY     +0.50174352    1.000e-10
+(&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)            +0.5000       KISS     +0.48342494    1.776e-15
+(&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)            +0.5000   BOUNDARY     +0.50174394    1.023e-10
+(&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)            +0.5000       KISS     +0.48009999    1.865e-14
+(&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)            +0.5000   BOUNDARY     +0.50174394    9.996e-11
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)             +0.5050       KISS     +0.52159472    3.730e-14
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)             +0.5050   BOUNDARY     +0.50804810    2.181e-10
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)             +0.5050   BOUNDARY     +0.50807529    8.122e-11
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)             +0.5050   BOUNDARY     +0.50804078    1.177e-10
+(&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)             +0.5050       KISS     +0.50987361    8.882e-16
+(&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)             +0.5050   BOUNDARY     +0.50799108    1.383e-10
+(&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)             +0.5050       KISS     +0.51044319    6.217e-15
+(&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)             +0.5050   BOUNDARY     +0.50799130    1.000e-10
 
 ================================================================================
 PART A2: shift-symmetry test  (does delta(p1,p3) = delta(p1+c,p3+c)?)
 ================================================================================
 
-Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), base point (phi1=-0.80, phi3-pi=+0.00):
+Triangle (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;), base point (phi1=-0.80, phi3-pi=+0.00):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000   -0.800     0.000    7.321242e-02            —
@@ -110,7 +120,7 @@ Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), base point (phi1=-0.80
    0.500   -0.300     0.500    7.321242e-02    0.000e+00
    1.000    0.200     1.000    7.321242e-02    0.000e+00
 
-Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), base point (phi1=+0.30, phi3-pi=+0.70):
+Triangle (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;), base point (phi1=+0.30, phi3-pi=+0.70):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000    0.300     0.700    3.944138e-02            —
@@ -119,7 +129,7 @@ Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), base point (phi1=+0.30
    0.500    0.800     1.200    3.944138e-02    0.000e+00
    1.000    1.300     1.700    3.944138e-02    8.882e-16
 
-Triangle (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), base point (phi1=-0.80, phi3-pi=+0.00):
+Triangle (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;), base point (phi1=-0.80, phi3-pi=+0.00):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000   -0.800     0.000   -7.165299e-01            —
@@ -128,7 +138,7 @@ Triangle (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), base point (phi1=-0.80,
    0.500   -0.300     0.500   -9.226760e-01    2.061e-01
    1.000    0.200     1.000   -1.506112e+00    7.896e-01
 
-Triangle (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), base point (phi1=+0.30, phi3-pi=+0.70):
+Triangle (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;), base point (phi1=+0.30, phi3-pi=+0.70):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000    0.300     0.700   -3.264637e-01            —
@@ -137,7 +147,7 @@ Triangle (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), base point (phi1=+0.30,
    0.500    0.800     1.200   -7.858079e-01    4.593e-01
    1.000    1.300     1.700   -5.842619e-01    2.578e-01
 
-Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;), base point (phi1=-0.80, phi3-pi=+0.00):
+Triangle (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;), base point (phi1=-0.80, phi3-pi=+0.00):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000   -0.800     0.000   -1.953993e-13            —
@@ -146,7 +156,7 @@ Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;), base point (phi1=-0.80
    0.500   -0.300     0.500    1.154632e-14    2.069e-13
    1.000    0.200     1.000    6.217249e-15    2.016e-13
 
-Triangle (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;), base point (phi1=+0.30, phi3-pi=+0.70):
+Triangle (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;), base point (phi1=+0.30, phi3-pi=+0.70):
        c     phi1   phi3-pi           delta       |d-d0|
 --------------------------------------------------------
    0.000    0.300     0.700   -1.776357e-14            —
@@ -163,29 +173,29 @@ Done.
 
 triangle                    #flat     %  classification
 ----------------------------------------------------------------------------------------------------
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)              2601 100.0%  2D REGION (ratio=1.000)
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)              616 23.7%  2D REGION (ratio=0.073)
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)             2601 100.0%  2D REGION (ratio=1.000)
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)             1696 65.2%  2D REGION (ratio=0.405)
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)              616 23.7%  2D REGION (ratio=0.073)
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)              663 25.5%  2D REGION (ratio=0.065)
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              843 32.4%  2D REGION (ratio=0.333)
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             1938 74.5%  2D REGION (ratio=0.555)
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              843 32.4%  2D REGION (ratio=0.333)
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)             1938 74.5%  2D REGION (ratio=0.555)
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)            1713 65.9%  2D REGION (ratio=0.409)
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)            1461 56.2%  2D REGION (ratio=0.428)
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)            1938 74.5%  2D REGION (ratio=0.555)
-(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             888 34.1%  2D REGION (ratio=0.275)
-(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            1938 74.5%  2D REGION (ratio=0.555)
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             17  0.7%  1D LINE slope=+0.845, resid=0.075
+(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)              2601 100.0%  2D REGION (ratio=1.000)
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)              616 23.7%  2D REGION (ratio=0.073)
+(&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)             2601 100.0%  2D REGION (ratio=1.000)
+(&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)             1696 65.2%  2D REGION (ratio=0.405)
+(&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)              616 23.7%  2D REGION (ratio=0.073)
+(&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)              663 25.5%  2D REGION (ratio=0.065)
+(&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)              843 32.4%  2D REGION (ratio=0.333)
+(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)             1938 74.5%  2D REGION (ratio=0.555)
+(&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)              843 32.4%  2D REGION (ratio=0.333)
+(&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)             1938 74.5%  2D REGION (ratio=0.555)
+(&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)            1713 65.9%  2D REGION (ratio=0.409)
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)            1461 56.2%  2D REGION (ratio=0.428)
+(&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)            1938 74.5%  2D REGION (ratio=0.555)
+(&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)             888 34.1%  2D REGION (ratio=0.275)
+(&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)            1938 74.5%  2D REGION (ratio=0.555)
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)             17  0.7%  1D LINE slope=+0.845, resid=0.075
 
 ================================================================================
 PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 (block = flat, dot = not flat)
 ================================================================================
 
---- (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;) ---
+--- (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;) ---
 +1.00 ..................................................#
 +0.88 ............................................#######
 +0.76 .......................................############
@@ -205,7 +215,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ###################################################
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;) ---
+--- (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;) ---
 +1.00 ..................................................#
 +0.88 .............................................######
 +0.76 ........................................###########
@@ -225,7 +235,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ###################################################
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;) ---
+--- (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;) ---
 +1.00 ######################################.............
 +0.88 ######################################.............
 +0.76 ######################################.............
@@ -245,7 +255,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ######################################.............
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;) ---
+--- (&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;) ---
 +1.00 ...................................................
 +0.88 ............................................#......
 +0.76 .......................................#...........
@@ -265,7 +275,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ...................................................
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;) ---
+--- (&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;) ---
 +1.00 ...................................................
 +0.88 ...................................................
 +0.76 ...................................................
@@ -285,7 +295,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ...................................................
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;) ---
+--- (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;) ---
 +1.00 ######################################............#
 +0.88 ######################################......#######
 +0.76 ######################################.############
@@ -305,7 +315,7 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 -0.92 ......................................#############
       phi1 in [-1.00, +1.00], phi3-pi in [-1.00, +1.00]
 
---- (&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;) ---
+--- (&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;) ---
 +1.00 ...................................................
 +0.88 ...................................................
 +0.76 ...................................................
@@ -328,22 +338,32 @@ PART B2: ASCII flatness maps  (x-axis: phi1, y-axis: phi3-pi)
 ================================================================================
 DONE -- copy the full console output for analysis
 ================================================================================
-</code></pre></div></details>
-        </section>
+</code></pre>
+    </div>
+  </details>
+</section>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:52</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 44.5 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 44.536656325 s</div><div class="thinking-text">The user has given me the console output from the 2D scan and refined 1D analysis. Let me analyze what happened.
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:52</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 44.5 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 44.536656325 s</div>
+        <div class="thinking-text">The user has given me the console output from the 2D scan and refined 1D analysis. Let me analyze what happened.
 
 Part A refined 1D transitions:
-- Many boundaries converge to -0.44919 and +0.50174 — these are clear &quot;universal&quot; transition points
+- Many boundaries converge to -0.44919 and +0.50174 — these are clear &#34;universal&#34; transition points
 - KISS points differ per triangle
 - (O,P1,P3): KISS at -0.44909, boundary at -0.44919 — essentially the same point within numerical error
-- (A,B,P3): KISS at -0.43118, boundary at -0.43626 — hmm, actually the KISS is INSIDE the flat region here? Wait, let me re-read. Actually for (A,B,P3), the flat interval was [-0.44, +1]. So boundary should be at -0.43626 (which is close to but not exactly the 1D boundary). The KISS at -0.43118 with |δ|=1.78e-15 — wait that&#x27;s within the flat region. So actually KISS just found a point where δ=0 within the flat region, which makes sense because the flat region is where δ=0 identically.
+- (A,B,P3): KISS at -0.43118, boundary at -0.43626 — hmm, actually the KISS is INSIDE the flat region here? Wait, let me re-read. Actually for (A,B,P3), the flat interval was [-0.44, +1]. So boundary should be at -0.43626 (which is close to but not exactly the 1D boundary). The KISS at -0.43118 with |δ|=1.78e-15 — wait that&#39;s within the flat region. So actually KISS just found a point where δ=0 within the flat region, which makes sense because the flat region is where δ=0 identically.
 
-Actually let me look again: for (A,B,P3), 1D flat was [-0.44, +1]. So KISS at -0.43118 is within flat region (makes sense, δ=0 throughout). Boundary at -0.43626 — this is the actual entry point into flat region? Hmm but that&#x27;s weird because the flat region should start at -0.44. Actually the boundary -0.43626 is very close to -0.44. Wait let me re-read.
+Actually let me look again: for (A,B,P3), 1D flat was [-0.44, +1]. So KISS at -0.43118 is within flat region (makes sense, δ=0 throughout). Boundary at -0.43626 — this is the actual entry point into flat region? Hmm but that&#39;s weird because the flat region should start at -0.44. Actually the boundary -0.43626 is very close to -0.44. Wait let me re-read.
 
-Actually the hint was -0.4400 and the window was ±0.02, so search range was [-0.46, -0.42]. The boundary found at -0.43626 is the actual boundary. The KISS at -0.43118 is just where |δ| minimum is found — but since it&#x27;s flat from -0.43626 onward, that&#x27;s just any point inside flat. So this shows KISS isn&#x27;t useful for finding transition if the flat region is a full interval.
+Actually the hint was -0.4400 and the window was ±0.02, so search range was [-0.46, -0.42]. The boundary found at -0.43626 is the actual boundary. The KISS at -0.43118 is just where |δ| minimum is found — but since it&#39;s flat from -0.43626 onward, that&#39;s just any point inside flat. So this shows KISS isn&#39;t useful for finding transition if the flat region is a full interval.
 
 Similarly for (A,B,P4), (A,B,P5): KISS found different points inside flat region.
 
@@ -360,7 +380,7 @@ So boundaries cluster around TWO values: -0.44919 and +0.50174.
 
 Actually could be something like -arctan(1/2) = -0.4636, no. -arctan(1/3) = -0.3217. -arctan(2/5) = -0.3805. -arctan(3/7) = -0.4049. Hmm.
 
-What about -(π/7) = -0.44880. Close but off by 0.0004. What about -0.44919? Maybe it&#x27;s a specific algebraic number from the geometry.
+What about -(π/7) = -0.44880. Close but off by 0.0004. What about -0.44919? Maybe it&#39;s a specific algebraic number from the geometry.
 
 Let me try: perhaps -0.44919 is not a simple constant. But two independent boundary computations gave -0.44919376 and -0.44919396 — this is very stable at 8 decimals.
 
@@ -370,13 +390,13 @@ Actually wait — could these boundaries relate to specific dihedral angle relat
 
 Part A2 shift-symmetry test:
 - (O,P1,P3) at (-0.8, 0): invariance under shift EXACTLY, |d-d0| = 0 for all c. So δ depends ONLY on φ₁ − φ₃.
-- (O,P1,P3) at (+0.3, +0.7): interesting! Some c values give 0, others give same nonzero. So NOT universally φ₁−φ₃ only — the point at (0.3, 0.7) is in flat region! Because shift c=-1 gives (-0.7, -0.3) which should be flat too... wait let me check. Flat for (O,P1,P3) in 2D: it&#x27;s a region. Looking at the ASCII map, the flat region has a diagonal boundary. Points (-0.7, -0.3) and (-0.2, 0.2) are flat, but (0.3, 0.7) is not? Wait, the delta is 3.94e-2 which is nonzero. So (0.3, 0.7) is NOT flat, but (-0.7, -0.3) IS flat. That breaks shift symmetry.
+- (O,P1,P3) at (+0.3, +0.7): interesting! Some c values give 0, others give same nonzero. So NOT universally φ₁−φ₃ only — the point at (0.3, 0.7) is in flat region! Because shift c=-1 gives (-0.7, -0.3) which should be flat too... wait let me check. Flat for (O,P1,P3) in 2D: it&#39;s a region. Looking at the ASCII map, the flat region has a diagonal boundary. Points (-0.7, -0.3) and (-0.2, 0.2) are flat, but (0.3, 0.7) is not? Wait, the delta is 3.94e-2 which is nonzero. So (0.3, 0.7) is NOT flat, but (-0.7, -0.3) IS flat. That breaks shift symmetry.
 
 Wait but |d-d0| for c=+0.5 gives 0, so (0.8, 1.2) gives same as (0.3, 0.7). And c=+1 gives (1.3, 1.7) same. So the shift invariance holds for c&gt;=0 from that point, but breaks for c&lt;0.
 
-Hmm, that&#x27;s odd. Actually re-reading: at base (0.3, 0.7), shift -1 to (-0.7, -0.3) gives delta=0. So it becomes flat! But (0.3, 0.7) is not flat. Then shift -0.5 to (-0.2, 0.2) also gives 0. And +0.5, +1 give same as base.
+Hmm, that&#39;s odd. Actually re-reading: at base (0.3, 0.7), shift -1 to (-0.7, -0.3) gives delta=0. So it becomes flat! But (0.3, 0.7) is not flat. Then shift -0.5 to (-0.2, 0.2) also gives 0. And +0.5, +1 give same as base.
 
-So the flat region for (O,P1,P3) is bounded by something like φ₁ - φ₃ = const in the diagonal direction, AND another boundary. Actually looking at the ASCII map for (O,P1,P3), the boundary is a diagonal line, and there&#x27;s one edge of the region. Let me check: the flat region is where phi1 is more negative than phi3-pi? Looking at the map, at phi3-pi = +1, only phi1=+1 is flat. At phi3-pi = -0.68, all phi1 are flat. Hmm.
+So the flat region for (O,P1,P3) is bounded by something like φ₁ - φ₃ = const in the diagonal direction, AND another boundary. Actually looking at the ASCII map for (O,P1,P3), the boundary is a diagonal line, and there&#39;s one edge of the region. Let me check: the flat region is where phi1 is more negative than phi3-pi? Looking at the map, at phi3-pi = +1, only phi1=+1 is flat. At phi3-pi = -0.68, all phi1 are flat. Hmm.
 
 Actually the ASCII shows bottom-left is all flat, top-right has a diagonal boundary that cuts across. So flat is where roughly φ₁ + (something like -φ₃) &gt; threshold... The boundary line seems to have slope ~ -1 in the ASCII (as phi3-pi decreases, more phi1 values are flat).
 
@@ -387,10 +407,10 @@ Wait let me look more carefully at (O,P1,P3) map:
 
 So the boundary is roughly: φ₁ - something*φ₃ ≈ const. Actually as φ₃ decreases, φ₁ threshold decreases.
 
-From the base point (-0.8, 0) is flat with δ ≈ 0.073? Wait no, δ = 7.32e-2 there! That&#x27;s NOT flat. Wait but &quot;flat&quot; means |δ| &lt; 1e-6. δ = 0.073 is way above threshold.
+From the base point (-0.8, 0) is flat with δ ≈ 0.073? Wait no, δ = 7.32e-2 there! That&#39;s NOT flat. Wait but &#34;flat&#34; means |δ| &lt; 1e-6. δ = 0.073 is way above threshold.
 
 Oh! I misread the ASCII. Let me re-read:
-- (O,P1,P3) ASCII: at phi3-pi=+1.00, only rightmost &quot;#&quot; — flat only at phi1≈+1. At phi3-pi=0.00 (between +0.04 and -0.08 lines), almost entire row &quot;###...&quot;. At phi3-pi=-0.80, entire row &quot;###...&quot;. So bottom is all flat, top-right has a bit.
+- (O,P1,P3) ASCII: at phi3-pi=+1.00, only rightmost &#34;#&#34; — flat only at phi1≈+1. At phi3-pi=0.00 (between +0.04 and -0.08 lines), almost entire row &#34;###...&#34;. At phi3-pi=-0.80, entire row &#34;###...&#34;. So bottom is all flat, top-right has a bit.
 
 But wait, at (-0.8, 0) the delta was 7.32e-2! Yet the ASCII shows (row phi3-pi=0.00 to +0.04) all flat! Contradiction!
 
@@ -398,21 +418,21 @@ Oh wait, let me re-check. Looking at the ASCII:
 ```
 -0.08 ............#######################################
 ```
-So at phi3-pi=-0.08, phi1 from -1 to about -0.55 is NOT flat (dots), phi1 from -0.5 to +1 IS flat. Wait let me count: 12 dots then #&#x27;s. 51 columns total. 12 dots means phi1 from -1 to -1 + 12*0.04 = -0.52 to be flat. No wait, phi1 in [-1,1], so 51 points means spacing 0.04. 12 dots = phi1 in [-1, -0.52], so flat from -0.52 upward.
+So at phi3-pi=-0.08, phi1 from -1 to about -0.55 is NOT flat (dots), phi1 from -0.5 to +1 IS flat. Wait let me count: 12 dots then #&#39;s. 51 columns total. 12 dots means phi1 from -1 to -1 + 12*0.04 = -0.52 to be flat. No wait, phi1 in [-1,1], so 51 points means spacing 0.04. 12 dots = phi1 in [-1, -0.52], so flat from -0.52 upward.
 
-Actually wait, the line at -0.08 has 12 dots then #. So flat starts around phi1 = -1 + 12*0.04 = -0.52. So the point (-0.8, 0) — hmm, phi3-pi=0 is between -0.08 and +0.04 rows. At -0.08, flat starts at phi1=-0.52. At +0.04, let me count: &quot;...............&quot; 15 dots then #. So flat starts at -1+15*0.04 = -0.4.
+Actually wait, the line at -0.08 has 12 dots then #. So flat starts around phi1 = -1 + 12*0.04 = -0.52. So the point (-0.8, 0) — hmm, phi3-pi=0 is between -0.08 and +0.04 rows. At -0.08, flat starts at phi1=-0.52. At +0.04, let me count: &#34;...............&#34; 15 dots then #. So flat starts at -1+15*0.04 = -0.4.
 
-So (-0.8, 0) is NOT flat, since -0.8 &lt; -0.52. But the shift-symmetry test gave delta=0.073 at (-0.8, 0). Yes, that&#x27;s consistent — 0.073 is not flat.
+So (-0.8, 0) is NOT flat, since -0.8 &lt; -0.52. But the shift-symmetry test gave delta=0.073 at (-0.8, 0). Yes, that&#39;s consistent — 0.073 is not flat.
 
-But then shifts of (-0.8, 0) to (-1.8, -1) etc — those give the same delta=0.073. So δ(φ₁, φ₃) is shift-invariant in the direction (φ₁, φ₃) → (φ₁+c, φ₃+c) for that specific triangle at that specific point. That means δ depends on φ₁ − φ₃ (difference, not sum), but the function isn&#x27;t zero along lines of constant difference in general — it just depends on difference.
+But then shifts of (-0.8, 0) to (-1.8, -1) etc — those give the same delta=0.073. So δ(φ₁, φ₃) is shift-invariant in the direction (φ₁, φ₃) → (φ₁+c, φ₃+c) for that specific triangle at that specific point. That means δ depends on φ₁ − φ₃ (difference, not sum), but the function isn&#39;t zero along lines of constant difference in general — it just depends on difference.
 
-Wait, that&#x27;s the meaning of shift symmetry: δ(φ₁, φ₃) = f(φ₁ − φ₃). Not f(φ₁, φ₃) = 0 along lines. So it says: along lines of constant φ₁ − φ₃, δ is constant. That&#x27;s what we see: at (-0.8, 0) → δ = 0.073, at (-1.8, -1) → φ₁−φ₃ = -0.8 (wait, (-1.8, -1) with φ₃ = π-1 ≈ 2.14)... 
+Wait, that&#39;s the meaning of shift symmetry: δ(φ₁, φ₃) = f(φ₁ − φ₃). Not f(φ₁, φ₃) = 0 along lines. So it says: along lines of constant φ₁ − φ₃, δ is constant. That&#39;s what we see: at (-0.8, 0) → δ = 0.073, at (-1.8, -1) → φ₁−φ₃ = -0.8 (wait, (-1.8, -1) with φ₃ = π-1 ≈ 2.14)... 
 
 Hmm let me be careful. phi3-pi means the deviation from π. So c=-1 shifts phi1 to -1.8 and phi3-pi to -1, meaning phi3 = π-1. Then φ₁ - φ₃ = -1.8 - (π-1) = -0.8 - π. And at base, φ₁ - φ₃ = -0.8 - π. So indeed same difference.
 
 So shift symmetry in the (φ₁, φ₃-π) plane means δ depends on φ₁ - (φ₃-π), i.e., δ = f(φ₁ - φ₃ + π). Hmm or equivalently depends on φ₁ - φ₃.
 
-Wait, but actually if it depends on φ₁ - φ₃, then it doesn&#x27;t matter whether we use φ₃ or φ₃-π, since the constant offset π is irrelevant to the &quot;depends on difference&quot; statement.
+Wait, but actually if it depends on φ₁ - φ₃, then it doesn&#39;t matter whether we use φ₃ or φ₃-π, since the constant offset π is irrelevant to the &#34;depends on difference&#34; statement.
 
 So Part A2 shows: (O,P1,P3) has shift symmetry, meaning δ = f(φ₁ - φ₃).
 
@@ -425,104 +445,104 @@ But at the second test point (+0.3, +0.7), shift symmetry breaks for c&lt;0! Let
 
 So for c&gt;=0, shift invariance holds. For c&lt;0, it breaks (becomes 0 — flat!).
 
-Hmm, that&#x27;s strange. If δ = f(φ₁ - φ₃), then all shifts should give the same value. Unless there&#x27;s an additional symmetry condition, or the value &quot;0&quot; is somehow the same as 0.0394 due to some modular/sign structure.
+Hmm, that&#39;s strange. If δ = f(φ₁ - φ₃), then all shifts should give the same value. Unless there&#39;s an additional symmetry condition, or the value &#34;0&#34; is somehow the same as 0.0394 due to some modular/sign structure.
 
-Actually wait — δ = f(φ₁ - φ₃) but δ is periodic? No, it doesn&#x27;t have to be.
+Actually wait — δ = f(φ₁ - φ₃) but δ is periodic? No, it doesn&#39;t have to be.
 
 Or maybe f has a piecewise nature? Or perhaps the flatness depends on other things too?
 
-Actually let me reconsider. Looking at 2D scan, (O,P1,P3) shows a diagonal boundary in the (φ₁, φ₃-π) plane. So flatness is bounded by a line like φ₁ - φ₃ = const (in the shifted coordinates, φ₁ - (φ₃-π) = const means φ₁ - φ₃ + π = const, i.e., φ₁ - φ₃ = const&#x27;).
+Actually let me reconsider. Looking at 2D scan, (O,P1,P3) shows a diagonal boundary in the (φ₁, φ₃-π) plane. So flatness is bounded by a line like φ₁ - φ₃ = const (in the shifted coordinates, φ₁ - (φ₃-π) = const means φ₁ - φ₃ + π = const, i.e., φ₁ - φ₃ = const&#39;).
 
-So if the flat region is φ₁ - φ₃ + π &gt; some threshold (say), then for base (+0.3, +0.7): φ₁ - (φ₃-π) = 0.3 - 0.7 = -0.4. For c=-1: (-0.7, -0.3) gives -0.7 - (-0.3) = -0.4 too. So same difference, same &quot;sign of flatness&quot;. But we get different delta!
+So if the flat region is φ₁ - φ₃ + π &gt; some threshold (say), then for base (+0.3, +0.7): φ₁ - (φ₃-π) = 0.3 - 0.7 = -0.4. For c=-1: (-0.7, -0.3) gives -0.7 - (-0.3) = -0.4 too. So same difference, same &#34;sign of flatness&#34;. But we get different delta!
 
-Hmm, that contradicts. Unless the flatness region boundary isn&#x27;t just a straight line but there&#x27;s more structure.
+Hmm, that contradicts. Unless the flatness region boundary isn&#39;t just a straight line but there&#39;s more structure.
 
-Wait, let me recompute. At base point (+0.3, +0.7): φ₁ - (φ₃-π) = -0.4. At shift c=-1: (-0.7, -0.3), φ₁ - (φ₃-π) = -0.4. Same. So they should have same delta if δ depends only on the difference. But they don&#x27;t.
+Wait, let me recompute. At base point (+0.3, +0.7): φ₁ - (φ₃-π) = -0.4. At shift c=-1: (-0.7, -0.3), φ₁ - (φ₃-π) = -0.4. Same. So they should have same delta if δ depends only on the difference. But they don&#39;t.
 
 So either:
-1. δ is not purely a function of φ₁ - φ₃ (there&#x27;s more structure)
-2. My computation of the shift-symmetric case at (-0.8, 0) happened to be at a &quot;safe&quot; point where the other structure coincides
+1. δ is not purely a function of φ₁ - φ₃ (there&#39;s more structure)
+2. My computation of the shift-symmetric case at (-0.8, 0) happened to be at a &#34;safe&#34; point where the other structure coincides
 
 Hmm, or perhaps δ depends on φ₁ - φ₃ modulo something? No, deltas differ.
 
-Or perhaps δ involves both φ₁ - φ₃ AND φ₁ + φ₃ (sum)? Let me check: for (-0.8, 0) base: sum = -0.8. Shift -1: (-1.8, -1) sum = -2.8. That&#x27;s different. Yet δ is the same. So sum doesn&#x27;t matter.
+Or perhaps δ involves both φ₁ - φ₃ AND φ₁ + φ₃ (sum)? Let me check: for (-0.8, 0) base: sum = -0.8. Shift -1: (-1.8, -1) sum = -2.8. That&#39;s different. Yet δ is the same. So sum doesn&#39;t matter.
 
 For (+0.3, +0.7): sum = 1.0. Shift -1: (-0.7, -0.3) sum = -1.0. Different sums, different deltas (0.0394 vs 0). Hmm.
 
 Actually wait, at (-0.7, -0.3), the difference φ₁ - (φ₃-π) = -0.4 same as base. But delta is 0. Let me check the 2D scan map for (O,P1,P3):
 
-At phi3-pi=-0.32, &quot;.......####################################&quot; — 7 dots, then #. Flat from phi1 = -1+7*0.04 = -0.72 to +1. So (-0.7, -0.32) IS flat. (Not exactly, but close: -0.72 &lt; -0.7, so yes flat.)
+At phi3-pi=-0.32, &#34;.......####################################&#34; — 7 dots, then #. Flat from phi1 = -1+7*0.04 = -0.72 to +1. So (-0.7, -0.32) IS flat. (Not exactly, but close: -0.72 &lt; -0.7, so yes flat.)
 
-At phi3-pi=+0.76, &quot;.......................................############&quot; — 39 dots, then #. Flat from phi1 = -1+39*0.04 = +0.56 to +1. So (+0.3, +0.76) is NOT flat (0.3 &lt; 0.56).
+At phi3-pi=+0.76, &#34;.......................................############&#34; — 39 dots, then #. Flat from phi1 = -1+39*0.04 = +0.56 to +1. So (+0.3, +0.76) is NOT flat (0.3 &lt; 0.56).
 
-Base (+0.3, +0.7) — between rows +0.64 and +0.76. At +0.64, &quot;...................................################&quot; — 35 dots, then #. Flat starts phi1 = -1+35*0.04 = +0.4. So (0.3, 0.64) is NOT flat (0.3 &lt; 0.4). At +0.76, not flat either (0.3 &lt; 0.56). At +0.52, &quot;..............................#####################&quot; — 30 dots, flat starts at +0.2. So (0.3, 0.52) IS flat (0.3 &gt; 0.2).
+Base (+0.3, +0.7) — between rows +0.64 and +0.76. At +0.64, &#34;...................................################&#34; — 35 dots, then #. Flat starts phi1 = -1+35*0.04 = +0.4. So (0.3, 0.64) is NOT flat (0.3 &lt; 0.4). At +0.76, not flat either (0.3 &lt; 0.56). At +0.52, &#34;..............................#####################&#34; — 30 dots, flat starts at +0.2. So (0.3, 0.52) IS flat (0.3 &gt; 0.2).
 
 So (0.3, 0.7) is close to the boundary but not flat. Good.
 
 Shift -1: (-0.7, -0.3). At phi3-pi=-0.32: flat starts at -0.72, so (φ₁=-0.7) IS flat. Consistent with δ=0.
 
-Shift -0.5: (-0.2, +0.2). At phi3-pi=+0.16: &quot;...................################################&quot; — 19 dots, flat starts at -1+19*0.04 = -0.24. So (φ₁=-0.2) IS flat. Consistent with δ=0.
+Shift -0.5: (-0.2, +0.2). At phi3-pi=+0.16: &#34;...................################################&#34; — 19 dots, flat starts at -1+19*0.04 = -0.24. So (φ₁=-0.2) IS flat. Consistent with δ=0.
 
 Shift +0.5: (+0.8, +1.2). At phi3-pi=+1.00 (edge): only col 51 (phi1=+1) flat. Hmm, but shift +0.5 from (0.3, 0.7) gives (0.8, 1.2) — phi3-pi = 1.2 is OUTSIDE the grid!
 
-Oh! The shift test used values outside the grid! That&#x27;s why c=+0.5 and +1 gave the same delta as base — they&#x27;re extrapolations beyond the scan.
+Oh! The shift test used values outside the grid! That&#39;s why c=+0.5 and +1 gave the same delta as base — they&#39;re extrapolations beyond the scan.
 
 Similarly c=-1: (-0.7, -0.3) — inside grid. c=-0.5: (-0.2, 0.2) — inside grid. So the negative shifts give flat (0).
 
 And (+0.3, +0.7) is not flat. But (-0.7, -0.3) is flat. So NOT shift-invariant!
 
-So the &quot;shift symmetry&quot; that gave 0.000e+00 differences at (-0.8, 0) — let me re-examine. At (-0.8, 0), delta = 0.0732. All shifts give 0.0732 including ones outside grid? Yes, but that&#x27;s just because they&#x27;re extrapolations of the same function, and delta is analytic so it continues smoothly. So maybe shift symmetry holds genuinely for that point but breaks elsewhere?
+So the &#34;shift symmetry&#34; that gave 0.000e+00 differences at (-0.8, 0) — let me re-examine. At (-0.8, 0), delta = 0.0732. All shifts give 0.0732 including ones outside grid? Yes, but that&#39;s just because they&#39;re extrapolations of the same function, and delta is analytic so it continues smoothly. So maybe shift symmetry holds genuinely for that point but breaks elsewhere?
 
-Or maybe there&#x27;s a subtlety. Let me think about what could cause δ to be shift-invariant at (-0.8, 0) but not at (+0.3, +0.7).
+Or maybe there&#39;s a subtlety. Let me think about what could cause δ to be shift-invariant at (-0.8, 0) but not at (+0.3, +0.7).
 
-Actually, the flatness region for (O,P1,P3) is bounded by a diagonal line. If that boundary is literally φ₁ - (φ₃ - π) = const, then shifts along (1,1) direction are parallel to the boundary, so they should preserve flatness. But (-0.8, 0) has δ = 0.073, not 0 — so it&#x27;s NOT flat!
+Actually, the flatness region for (O,P1,P3) is bounded by a diagonal line. If that boundary is literally φ₁ - (φ₃ - π) = const, then shifts along (1,1) direction are parallel to the boundary, so they should preserve flatness. But (-0.8, 0) has δ = 0.073, not 0 — so it&#39;s NOT flat!
 
-Wait — delta = 0.0732 at (-0.8, 0) means it&#x27;s NOT flat (flat means |δ| &lt; 1e-6). And it&#x27;s below the diagonal boundary. Actually wait, at (-0.8, 0), the delta is 0.073 — not flat. But the ASCII shows rows around phi3-pi = 0 have nearly full flat... 
+Wait — delta = 0.0732 at (-0.8, 0) means it&#39;s NOT flat (flat means |δ| &lt; 1e-6). And it&#39;s below the diagonal boundary. Actually wait, at (-0.8, 0), the delta is 0.073 — not flat. But the ASCII shows rows around phi3-pi = 0 have nearly full flat... 
 
 Hmm let me re-check the ASCII more carefully.
 
-Row phi3-pi = -0.08: &quot;............#######################################&quot;
-12 dots + 39 #&#x27;s. So phi1 from -1 to -1+12*0.04 = -0.52 are non-flat, and from -0.52 to +1 are flat. Wait, that doesn&#x27;t match delta = 0.0732 at (-0.8, 0).
+Row phi3-pi = -0.08: &#34;............#######################################&#34;
+12 dots + 39 #&#39;s. So phi1 from -1 to -1+12*0.04 = -0.52 are non-flat, and from -0.52 to +1 are flat. Wait, that doesn&#39;t match delta = 0.0732 at (-0.8, 0).
 
-Row phi3-pi = +0.04: &quot;...............####################################&quot;
-15 dots + 36 #&#x27;s. Non-flat phi1 in [-1, -0.4].
+Row phi3-pi = +0.04: &#34;...............####################################&#34;
+15 dots + 36 #&#39;s. Non-flat phi1 in [-1, -0.4].
 
 Row phi3-pi = +0.16: 19 dots. Non-flat phi1 in [-1, -0.24].
 
-Row phi3-pi = -0.20: &quot;.........##########################################&quot;
+Row phi3-pi = -0.20: &#34;.........##########################################&#34;
 9 dots. Non-flat phi1 in [-1, -0.64].
 
-Row phi3-pi = -0.32: &quot;.......############################################&quot;
+Row phi3-pi = -0.32: &#34;.......############################################&#34;
 7 dots. Non-flat phi1 in [-1, -0.72].
 
-Row phi3-pi = -0.44: &quot;....###############################################&quot;
+Row phi3-pi = -0.44: &#34;....###############################################&#34;
 4 dots. Non-flat phi1 in [-1, -0.84].
 
-Row phi3-pi = -0.56: &quot;.##################################################&quot;
+Row phi3-pi = -0.56: &#34;.##################################################&#34;
 1 dot. Non-flat phi1 = -1.
 
 So boundary: as phi3-pi decreases, the flat threshold decreases. At phi3-pi=0 (interpolating between -0.08 and +0.04), flat threshold is between -0.52 and -0.4, say -0.46. So (-0.8, 0) has phi1=-0.8 &lt; -0.46, so NOT flat. Consistent with delta=0.0732.
 
-OK so shifting (-0.8, 0) to (-1.8, -1): This is OUTSIDE the grid (phi1=-1.8 &lt; -1). So maybe shift symmetry holds here just because we&#x27;re extrapolating and there&#x27;s no boundary crossing? Or maybe the delta function is actually shift-invariant everywhere but the flatness region isn&#x27;t purely a &quot;difference of φ₁ - φ₃&quot; boundary?
+OK so shifting (-0.8, 0) to (-1.8, -1): This is OUTSIDE the grid (phi1=-1.8 &lt; -1). So maybe shift symmetry holds here just because we&#39;re extrapolating and there&#39;s no boundary crossing? Or maybe the delta function is actually shift-invariant everywhere but the flatness region isn&#39;t purely a &#34;difference of φ₁ - φ₃&#34; boundary?
 
 Hmm actually wait. If δ = f(φ₁ - φ₃), then δ=0 along lines of constant φ₁ - φ₃. So flatness region = f(c) = 0 for some c, i.e., a set of lines. But the ASCII shows a HALF-PLANE (region), not just lines. So δ ≠ f(φ₁ - φ₃) in general.
 
 Unless... f is zero on an interval of c, giving a strip. But then flatness would be a strip not a half-plane.
 
-Actually looking at the map, the flatness region for (O,P1,P3) is: for phi3-pi &gt; some value, phi1 must be &gt; some threshold (diagonal line). For phi3-pi &lt; some value, all phi1 flat. So the region is like a half-plane cut by a diagonal line: flat where φ₁ - (φ₃-π) &gt; const (roughly), i.e., φ₁ - φ₃ &gt; const&#x27;.
+Actually looking at the map, the flatness region for (O,P1,P3) is: for phi3-pi &gt; some value, phi1 must be &gt; some threshold (diagonal line). For phi3-pi &lt; some value, all phi1 flat. So the region is like a half-plane cut by a diagonal line: flat where φ₁ - (φ₃-π) &gt; const (roughly), i.e., φ₁ - φ₃ &gt; const&#39;.
 
 Wait, let me test this: at phi3-pi = 0.16, flat where phi1 &gt; -0.24, so phi1 - (φ₃-π) &gt; -0.24 - 0.16 = -0.4. At phi3-pi = -0.44, flat where phi1 &gt; -0.84, so phi1 - (φ₃-π) &gt; -0.84 - (-0.44) = -0.4. At phi3-pi = 0.76, flat where phi1 &gt; +0.56, so phi1 - (φ₃-π) &gt; 0.56 - 0.76 = -0.2. Hmm not -0.4.
 
-Hmm. Let me check another: at phi3-pi = -0.80, all flat. phi1 - (φ₃-π) = -1 - (-0.8) = -0.2 minimum. So the boundary isn&#x27;t strictly φ₁ - φ₃ = const.
+Hmm. Let me check another: at phi3-pi = -0.80, all flat. phi1 - (φ₃-π) = -1 - (-0.8) = -0.2 minimum. So the boundary isn&#39;t strictly φ₁ - φ₃ = const.
 
 Wait, but at (-0.8, 0), delta = 0.0732. And at (-1.8, -1) delta = 0.0732. So along this line, delta is constant. But this line has φ₁ - (φ₃-π) = -0.8 constant. But other points with same φ₁ - (φ₃-π) = -0.8 might not give same delta...
 
-Like (-0.4, +0.4): difference = -0.8. Let me check the ASCII: at phi3-pi=0.40, flat starts... &quot;..........................#########################&quot; 26 dots, flat from -1+26*0.04 = +0.04. So (0.04, 0.40) is boundary. (-0.4, 0.4) has -0.4 &lt; 0.04, so not flat. OK same as (-0.8, 0)? Wait at (-0.8, 0), delta was 0.073, which means not flat. So both are not flat, but are they the SAME non-flat value? Let me see if the shift invariance really holds...
+Like (-0.4, +0.4): difference = -0.8. Let me check the ASCII: at phi3-pi=0.40, flat starts... &#34;..........................#########################&#34; 26 dots, flat from -1+26*0.04 = +0.04. So (0.04, 0.40) is boundary. (-0.4, 0.4) has -0.4 &lt; 0.04, so not flat. OK same as (-0.8, 0)? Wait at (-0.8, 0), delta was 0.073, which means not flat. So both are not flat, but are they the SAME non-flat value? Let me see if the shift invariance really holds...
 
 At base (-0.8, 0) → 0.0732.
-At (-0.4, +0.4): I don&#x27;t have this computed directly, but let&#x27;s see. If shift-symmetry held globally, this would also give 0.0732. If not, it could differ.
+At (-0.4, +0.4): I don&#39;t have this computed directly, but let&#39;s see. If shift-symmetry held globally, this would also give 0.0732. If not, it could differ.
 
-I think there&#x27;s a symmetry but it&#x27;s more complex than just φ₁ - φ₃. There could be additional symmetries.
+I think there&#39;s a symmetry but it&#39;s more complex than just φ₁ - φ₃. There could be additional symmetries.
 
 Actually looking at the numbers:
 - (-0.8, 0) → 0.0732
@@ -551,7 +571,7 @@ Let me re-read the ASCII for (O,P1,P3) around the diagonal:
 
 So boundary difference is roughly -0.4 to -0.44 across the map. Not exactly constant — small variations due to grid resolution.
 
-So boundary is roughly φ₁ - (φ₃-π) = -0.42. That&#x27;s the previous &quot;1D&quot; boundary we saw at phi3=π (so φ₃-π=0): flat for phi1 &gt; -0.42. Yes! At 1D scan, boundary was at -0.44919 or -0.44822. Close to -0.42? Hmm but they should match exactly...
+So boundary is roughly φ₁ - (φ₃-π) = -0.42. That&#39;s the previous &#34;1D&#34; boundary we saw at phi3=π (so φ₃-π=0): flat for phi1 &gt; -0.42. Yes! At 1D scan, boundary was at -0.44919 or -0.44822. Close to -0.42? Hmm but they should match exactly...
 
 Wait, the 1D scan had phi3 = π (so φ₃-π = 0), and the boundary was at phi1 = -0.449. Then the flatness condition at φ₃-π=0 is phi1 &gt; -0.449. So difference phi1 - (φ₃-π) &gt; -0.449. At other rows, should be consistent if linear.
 
@@ -561,9 +581,9 @@ So boundary is roughly φ₁ - (φ₃-π) ≈ -0.44 (matching 1D boundary at -0.
 
 Now shift symmetry: if δ = f(φ₁ - (φ₃-π)), then δ should be same on lines of constant φ₁ - (φ₃-π). And flatness region is f(c) = 0 for c &gt; -0.44 (roughly). Let me verify: at (-0.8, 0), φ₁ - (φ₃-π) = -0.8. This is &lt; -0.44, so not flat. delta = 0.073 (nonzero). Good. At (-1.8, -1) [outside grid], φ₁ - (φ₃-π) = -0.8 same, delta = 0.073 (same). Good, shift symmetry holds!
 
-At (+0.3, +0.7): φ₁ - (φ₃-π) = -0.4. This is &gt; -0.44, so flat. But delta = 0.0394 (nonzero)! Hmm, that&#x27;s weird.
+At (+0.3, +0.7): φ₁ - (φ₃-π) = -0.4. This is &gt; -0.44, so flat. But delta = 0.0394 (nonzero)! Hmm, that&#39;s weird.
 
-Wait, -0.4 &gt; -0.44 so flat... but delta is nonzero. Actually wait let me recompute. -0.4 vs -0.44. -0.4 &gt; -0.44. So (-0.4) is &quot;greater than&quot; -0.44 in signed sense. So it should be flat if condition is c &gt; -0.44.
+Wait, -0.4 &gt; -0.44 so flat... but delta is nonzero. Actually wait let me recompute. -0.4 vs -0.44. -0.4 &gt; -0.44. So (-0.4) is &#34;greater than&#34; -0.44 in signed sense. So it should be flat if condition is c &gt; -0.44.
 
 Hmm but delta is 0.0394. So NOT flat. Contradiction.
 
@@ -571,7 +591,7 @@ Actually wait, maybe I have the boundary condition backwards. Let me re-check 1D
 
 At (+0.3, +0.7): difference = -0.4 &gt; -0.449 → flat. But delta is 0.0394!
 
-Wait maybe the boundary isn&#x27;t purely a function of difference, or my sign convention is off. Let me try: at (phi1, phi3-π) = (+0.3, +0.7), what&#x27;s the phase? Wait — is delta=0.0394 maybe &quot;small but not zero&quot; because we&#x27;re very close to boundary (which might be at difference = -0.42 instead of -0.449)? Then difference -0.4 &gt; -0.42 is flat, but barely. But delta = 0.0394 is way above 1e-6.
+Wait maybe the boundary isn&#39;t purely a function of difference, or my sign convention is off. Let me try: at (phi1, phi3-π) = (+0.3, +0.7), what&#39;s the phase? Wait — is delta=0.0394 maybe &#34;small but not zero&#34; because we&#39;re very close to boundary (which might be at difference = -0.42 instead of -0.449)? Then difference -0.4 &gt; -0.42 is flat, but barely. But delta = 0.0394 is way above 1e-6.
 
 Hmm.
 
@@ -579,7 +599,7 @@ Actually wait. Let me re-examine: at shift -0.5 → (-0.2, +0.2), diff = -0.4 (s
 
 If difference is -0.4 for both, and the flatness boundary depends only on difference, then both should have same delta. But base has 0.0394 and shifted -0.5 has 0. So difference-only dependence FAILS here.
 
-Unless the flatness region has a &quot;hole&quot; or a specific structure where the boundary depends on more than difference.
+Unless the flatness region has a &#34;hole&#34; or a specific structure where the boundary depends on more than difference.
 
 Or maybe my linear-analysis assumption (boundary ≈ diagonal line) is wrong, and the actual boundary is curved.
 
@@ -591,19 +611,19 @@ Looking again at (O,P1,P3) ASCII:
 - phi3-pi=-0.32, threshold -0.72, diff=-0.40
 - phi3-pi=-0.44, threshold -0.84, diff=-0.40
 
-So difference varies between -0.40 and -0.44. That&#x27;s a curved boundary or grid artifact.
+So difference varies between -0.40 and -0.44. That&#39;s a curved boundary or grid artifact.
 
-At (+0.3, +0.7): difference = -0.40. If flat region is where diff &gt; threshold(diff varies), then since threshold ≈ -0.40 to -0.44 in this region, and our diff is -0.40, we&#x27;re near boundary. Result: delta = 0.0394, which is &quot;close to flat but not quite.&quot;
+At (+0.3, +0.7): difference = -0.40. If flat region is where diff &gt; threshold(diff varies), then since threshold ≈ -0.40 to -0.44 in this region, and our diff is -0.40, we&#39;re near boundary. Result: delta = 0.0394, which is &#34;close to flat but not quite.&#34;
 
-At (-0.2, +0.2): difference = -0.40 (same). But it&#x27;s flat!
+At (-0.2, +0.2): difference = -0.40 (same). But it&#39;s flat!
 
-So at the same &quot;difference&quot; value, two points give different deltas. So difference-only dependence is FALSE.
+So at the same &#34;difference&#34; value, two points give different deltas. So difference-only dependence is FALSE.
 
 Hmm but then how do we explain the shift-invariance at (-0.8, 0)?
 
-Let me reconsider. Maybe the shift invariance holds only in a specific region, or there&#x27;s some symmetry breaking that only occurs near the boundary.
+Let me reconsider. Maybe the shift invariance holds only in a specific region, or there&#39;s some symmetry breaking that only occurs near the boundary.
 
-Alternative: maybe the true symmetry is something like δ depends on (φ₁ - φ₃) modulo some pattern, and (-0.8, 0) and its shifts all fall in the same &quot;modulo class&quot; while (0.3, 0.7) and (-0.2, 0.2) fall in different ones.
+Alternative: maybe the true symmetry is something like δ depends on (φ₁ - φ₃) modulo some pattern, and (-0.8, 0) and its shifts all fall in the same &#34;modulo class&#34; while (0.3, 0.7) and (-0.2, 0.2) fall in different ones.
 
 Wait, both pairs have the same difference. So even modulo... no.
 
@@ -637,10 +657,10 @@ Let me look at the threshold pattern. Threshold(phi3-pi) approximately:
 - +0.52: +0.16
 - +0.64: +0.40
 - +0.76: +0.56
-- +0.88: +0.72? (let me count &quot;............................................#######&quot; — 44 dots, threshold = -1+44*0.04 = +0.76)
+- +0.88: +0.72? (let me count &#34;............................................#######&#34; — 44 dots, threshold = -1+44*0.04 = +0.76)
 - +1.00: +1 (only col 51, threshold +1)
 
-Hmm, at +0.88, threshold = +0.76. At +1.00, threshold = +1 (but that&#x27;s just one point, so maybe boundary is above +1).
+Hmm, at +0.88, threshold = +0.76. At +1.00, threshold = +1 (but that&#39;s just one point, so maybe boundary is above +1).
 
 Roughly: threshold ≈ -0.44 + 1.1 * (phi3-pi)?? At phi3-pi=0, threshold=-0.44. At phi3-pi=0.4, threshold=0.04. So slope (0.04 - (-0.44))/(0.4 - 0) = 0.48/0.4 = 1.2. At phi3-pi=0.76, threshold=0.56, slope (0.56-(-0.44))/0.76 = 1/0.76 = 1.32. At phi3-pi=-0.44, threshold=-0.84, slope (-0.84-(-0.44))/(-0.44) = -0.4/-0.44 = 0.91. 
 
@@ -656,21 +676,21 @@ Let me not over-speculate. The key observations to report:
 
 2. **Two KISS points** (true tangencies) at -0.44822 for (P1,P3,P4) — wait, that was actually close to boundary -0.44919. And +0.50178 for (P1,P4,P5) — near boundary +0.50174. So these KISS points are essentially the transition boundary, not separate tangencies.
 
-3. **(A,P1,P4) and (B,P1,P4) have a genuine tangency** at +0.04447 — independent of the boundary -0.44919/+0.50174. That&#x27;s a NEW flatness point!
+3. **(A,P1,P4) and (B,P1,P4) have a genuine tangency** at +0.04447 — independent of the boundary -0.44919/+0.50174. That&#39;s a NEW flatness point!
 
-4. **Shift symmetry (φ₁ → φ₁+c, φ₃ → φ₃+c)**: exact for (O,P1,P3) at (-0.8, 0) — suggests δ = f(φ₁ - φ₃) in that region. But breaks at (+0.3, +0.7) for c&lt;0. So either the region around (+0.3, +0.7) is in a different &quot;sheet&quot; of the function, or the flatness boundary is curved.
+4. **Shift symmetry (φ₁ → φ₁+c, φ₃ → φ₃+c)**: exact for (O,P1,P3) at (-0.8, 0) — suggests δ = f(φ₁ - φ₃) in that region. But breaks at (+0.3, +0.7) for c&lt;0. So either the region around (+0.3, +0.7) is in a different &#34;sheet&#34; of the function, or the flatness boundary is curved.
 
-5. **2D classification shows 1D LINE** for (P1,P3,P4) with slope +0.845, resid 0.075 — this is near 1.0 but not exactly 1. So the flatness locus for that triangle is a diagonal line with slope ~0.85, not exactly 1. That&#x27;s a specific nontrivial direction.
+5. **2D classification shows 1D LINE** for (P1,P3,P4) with slope +0.845, resid 0.075 — this is near 1.0 but not exactly 1. So the flatness locus for that triangle is a diagonal line with slope ~0.85, not exactly 1. That&#39;s a specific nontrivial direction.
 
-6. **Many &quot;2D REGION&quot; classifications** — most are grid-resolution artifacts where flat_pts &gt;&gt; 0. But the ratio (small eigenvalue / large eigenvalue) varies: (A,B,P1) ratio=0.073 (close to 1D), others higher.
+6. **Many &#34;2D REGION&#34; classifications** — most are grid-resolution artifacts where flat_pts &gt;&gt; 0. But the ratio (small eigenvalue / large eigenvalue) varies: (A,B,P1) ratio=0.073 (close to 1D), others higher.
 
-Wait, my classification used ratio &lt; 0.02 for &quot;1D LINE&quot;. But the flat regions for many triangles are bounded half-planes, so they appear &quot;2D&quot; with a ratio just above 0.02. That&#x27;s a methodological limitation.
+Wait, my classification used ratio &lt; 0.02 for &#34;1D LINE&#34;. But the flat regions for many triangles are bounded half-planes, so they appear &#34;2D&#34; with a ratio just above 0.02. That&#39;s a methodological limitation.
 
 Actually the ratio comes from PCA of the flat point cloud. Half-plane shapes give ratio close to 1 (isotropic), while thin strips give ratio close to 0. So the 2D classifications are correct — most flat loci are half-planes or regions, not lines.
 
 But for (P1,P3,P4), only 17 flat points forming a diagonal line at slope +0.845 — this is a genuine 1D line, not a region. This is a real finding.
 
-7. **(A,P1,P4) and (B,P1,P4)** have only 1-2 flat points (from 1D scan at +0.0445, and 2D scan shows 0 flat points at 51x51 grid — because the tangency point is a single point in 2D, missed by coarse grid). That&#x27;s consistent with a codimension-2 tangency.
+7. **(A,P1,P4) and (B,P1,P4)** have only 1-2 flat points (from 1D scan at +0.0445, and 2D scan shows 0 flat points at 51x51 grid — because the tangency point is a single point in 2D, missed by coarse grid). That&#39;s consistent with a codimension-2 tangency.
 
 Let me check part B2 ASCII — (A,P1,P4) shows no flat points, so its flatness locus is a 0D point in 2D (isolated tangency). This is different from (P1,P3,P4) which showed a 1D diagonal line.
 
@@ -681,19 +701,19 @@ So we have:
 
 This is a remarkably structured flatness landscape!
 
-Wait, but (P1,P3,P4) had 17 flat points in 2D scan. Let me re-check: it showed 0.7% = 17/2601. PCA gave ratio=0.02 which passed the &lt; 0.02 threshold for &quot;1D LINE&quot;. Slope +0.845. resid=0.075.
+Wait, but (P1,P3,P4) had 17 flat points in 2D scan. Let me re-check: it showed 0.7% = 17/2601. PCA gave ratio=0.02 which passed the &lt; 0.02 threshold for &#34;1D LINE&#34;. Slope +0.845. resid=0.075.
 
-So a diagonal line with slope ≈ +0.845, going through 17 grid points. If this is a genuine 1D locus, it&#x27;s another &quot;codim-1&quot; structure. But the slope 0.845 ≠ 1 suggests it&#x27;s not just the shift-symmetry diagonal.
+So a diagonal line with slope ≈ +0.845, going through 17 grid points. If this is a genuine 1D locus, it&#39;s another &#34;codim-1&#34; structure. But the slope 0.845 ≠ 1 suggests it&#39;s not just the shift-symmetry diagonal.
 
 What could give slope 0.845? Maybe related to some specific geometric ratio. Or maybe 0.845 is just what a line looks like after grid projection.
 
-Actually wait, 17 points on a 51x51 grid is small. Could be a line of length ~17 grid steps in the 2D plane. If the line is not aligned with either axis, it passes through ~17 points (diagonal in grid). That&#x27;s consistent.
+Actually wait, 17 points on a 51x51 grid is small. Could be a line of length ~17 grid steps in the 2D plane. If the line is not aligned with either axis, it passes through ~17 points (diagonal in grid). That&#39;s consistent.
 
 Slope 0.845 means for every 1 unit φ₁ increase, φ₃-π increases by 0.845. Not slope 1, so not the shift-symmetry direction.
 
 Hmm. And the previous 1D scan for (P1,P3,P4) found flat interval [−0.45, −0.44] along φ₁ with φ₃ = π (so φ₃-π = 0). That means at φ₃-π = 0, flat for φ₁ ∈ [−0.45, −0.44]. That matches: the 1D line crosses φ₃-π=0 at φ₁ ≈ -0.445.
 
-The 2D line with slope 0.845: if it passes through (-0.445, 0), then at φ₃-π = 0.4, φ₁ = -0.445 + 0.4/0.845 = -0.445 + 0.473 = +0.028. Let me check 2D scan for (P1,P3,P4) at phi3-pi=+0.40: I don&#x27;t have that data directly, but the ASCII shows a &quot;#&quot; at some point around there.
+The 2D line with slope 0.845: if it passes through (-0.445, 0), then at φ₃-π = 0.4, φ₁ = -0.445 + 0.4/0.845 = -0.445 + 0.473 = +0.028. Let me check 2D scan for (P1,P3,P4) at phi3-pi=+0.40: I don&#39;t have that data directly, but the ASCII shows a &#34;#&#34; at some point around there.
 
 ASCII for (P1,P3,P4):
 ```
@@ -708,19 +728,19 @@ ASCII for (P1,P3,P4):
 Points: (phi1, phi3-pi) with grid spacing 0.04:
 - (44, 44) → phi1=-1+44*0.04 = +0.76, phi3-pi = -1+44*0.04 = +0.76. Wait, rows: y-index 44 = phi3-pi=+0.76 (or close). x-index 44 = phi1=+0.76. So point at (0.76, 0.76). Wait no, the row label is phi3-pi. Let me recompute.
 
-At row label &quot;+0.88&quot; (phi3-pi=0.88), &quot;#&quot; at position 44 (0-indexed). phi1 = -1 + 44*0.04 = +0.76. So point (0.76, 0.88).
-At row &quot;+0.76&quot;, &quot;#&quot; at position 39 → phi1 = -1 + 39*0.04 = +0.56. Point (0.56, 0.76).
-At row &quot;+0.28&quot;, &quot;#&quot; at position 22 → phi1 = -1 + 22*0.04 = -0.12. Point (-0.12, 0.28).
-At row &quot;+0.04&quot;, &quot;#&quot; at position 15 → phi1 = -1 + 15*0.04 = -0.40. Point (-0.40, 0.04).
-At row &quot;-0.08&quot;, &quot;#&quot; at position 12 → phi1 = -1 + 12*0.04 = -0.52. Point (-0.52, -0.08).
-At row &quot;-0.20&quot;, &quot;#&quot; at position 9 → phi1 = -1 + 9*0.04 = -0.64. Point (-0.64, -0.20).
-At row &quot;-0.56&quot;, &quot;#&quot; at position 1 → phi1 = -1 + 1*0.04 = -0.96. Point (-0.96, -0.56).
+At row label &#34;+0.88&#34; (phi3-pi=0.88), &#34;#&#34; at position 44 (0-indexed). phi1 = -1 + 44*0.04 = +0.76. So point (0.76, 0.88).
+At row &#34;+0.76&#34;, &#34;#&#34; at position 39 → phi1 = -1 + 39*0.04 = +0.56. Point (0.56, 0.76).
+At row &#34;+0.28&#34;, &#34;#&#34; at position 22 → phi1 = -1 + 22*0.04 = -0.12. Point (-0.12, 0.28).
+At row &#34;+0.04&#34;, &#34;#&#34; at position 15 → phi1 = -1 + 15*0.04 = -0.40. Point (-0.40, 0.04).
+At row &#34;-0.08&#34;, &#34;#&#34; at position 12 → phi1 = -1 + 12*0.04 = -0.52. Point (-0.52, -0.08).
+At row &#34;-0.20&#34;, &#34;#&#34; at position 9 → phi1 = -1 + 9*0.04 = -0.64. Point (-0.64, -0.20).
+At row &#34;-0.56&#34;, &#34;#&#34; at position 1 → phi1 = -1 + 1*0.04 = -0.96. Point (-0.96, -0.56).
 
 Let me fit: slope = (0.88 - (-0.56))/(0.76 - (-0.96)) = 1.44/1.72 = 0.837. Yes! Slope ≈ 0.84.
 
-The 1D scan at φ₃-π=0 found flat interval φ₁ ∈ [-0.45, -0.44]. Interpolating from points (-0.40, 0.04) and (-0.52, -0.08): at φ₃-π=0, phi1 ≈ -0.40 + (-0.44)*0.04 = hmm, let me use linear regression. Points (-0.40, 0.04) and (-0.52, -0.08): slope = (0.04 - (-0.08))/(-0.40 - (-0.52)) = 0.12/0.12 = 1.0. Hmm that gives slope 1.0 locally. But overall slope 0.84. It&#x27;s probably a curve or grid noise.
+The 1D scan at φ₃-π=0 found flat interval φ₁ ∈ [-0.45, -0.44]. Interpolating from points (-0.40, 0.04) and (-0.52, -0.08): at φ₃-π=0, phi1 ≈ -0.40 + (-0.44)*0.04 = hmm, let me use linear regression. Points (-0.40, 0.04) and (-0.52, -0.08): slope = (0.04 - (-0.08))/(-0.40 - (-0.52)) = 0.12/0.12 = 1.0. Hmm that gives slope 1.0 locally. But overall slope 0.84. It&#39;s probably a curve or grid noise.
 
-Anyway, this is a genuine 1D flatness locus for (P1,P3,P4) with a specific slope ≠ 1. That&#x27;s a finding.
+Anyway, this is a genuine 1D flatness locus for (P1,P3,P4) with a specific slope ≠ 1. That&#39;s a finding.
 
 Now the summary of key findings:
 
@@ -734,24 +754,24 @@ Now the summary of key findings:
 - 1 triangle (P1,P3,P4) has a 1D diagonal line flatness locus with slope ~0.84
 - 2 triangles (A,P1,P4) and (B,P1,P4) have 0D tangency points at φ₁ ≈ +0.0445
 
-Wait, let me double check the count. From the 2D classification: 16 triangles appear. 13 &quot;2D REGION&quot; + 1 &quot;1D LINE&quot; + ... let me count: 
-- (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P3), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5) = 15 &quot;2D REGION&quot;
-- (P1,P3,P4) = 1 &quot;1D LINE&quot;
+Wait, let me double check the count. From the 2D classification: 16 triangles appear. 13 &#34;2D REGION&#34; + 1 &#34;1D LINE&#34; + ... let me count: 
+- (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P3), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5) = 15 &#34;2D REGION&#34;
+- (P1,P3,P4) = 1 &#34;1D LINE&#34;
 - (P1,P4,P5) not in list — 0 flat points in 2D scan (was a point at 1D but at 51x51 grid apparently missed). Hmm but 1D scan showed it had flat_pts=1 (single point at +0.5044). And 2D missed it (would need much finer grid).
 
 Wait, in the 2D classification output, (P1,P4,P5) is not listed. So it has 0 flat points in 2D. Because the tangency is a 0D point in 2D, and 51x51 grid missed it.
 
-Also (A,P1,P4) and (B,P1,P4) are not in 2D list — 0 flat points. But 1D found them as KISS at +0.04447. So they&#x27;re 0D tangencies in 2D, missed by coarse grid.
+Also (A,P1,P4) and (B,P1,P4) are not in 2D list — 0 flat points. But 1D found them as KISS at +0.04447. So they&#39;re 0D tangencies in 2D, missed by coarse grid.
 
 So:
-- 15 triangles have &quot;2D&quot; flat regions
+- 15 triangles have &#34;2D&#34; flat regions
 - 1 triangle (P1,P3,P4) has a 1D line
 - 2-3 triangles (P1,P4,P5), (A,P1,P4), (B,P1,P4) have 0D tangencies
 
 Let me count all 40 triangles:
-- 15 &quot;2D REGION&quot;
-- 1 &quot;1D LINE&quot;
-- 3 &quot;0D&quot; (missed by 2D scan but found in 1D): (P1,P4,P5), (A,P1,P4), (B,P1,P4)
+- 15 &#34;2D REGION&#34;
+- 1 &#34;1D LINE&#34;
+- 3 &#34;0D&#34; (missed by 2D scan but found in 1D): (P1,P4,P5), (A,P1,P4), (B,P1,P4)
 - Rest (~21) never flat in this parameter space?
 
 Actually the 1D scan showed 19/40 triangles had some flatness. So more than 15+1+3 = 19 are flat somewhere. Let me recount from 1D:
@@ -775,20 +795,20 @@ Actually the 1D scan showed 19/40 triangles had some flatness. So more than 15+1
 - A,P1,P4: KISS (tangency, from refined)
 - B,P1,P4: KISS (tangency, from refined)
 
-That&#x27;s 19 total in 1D.
+That&#39;s 19 total in 1D.
 
 In 2D:
-- 15 &quot;2D REGION&quot;
-- 1 &quot;1D LINE&quot; (P1,P3,P4)
+- 15 &#34;2D REGION&#34;
+- 1 &#34;1D LINE&#34; (P1,P3,P4)
 - (P1,P4,P5), (A,P1,P4), (B,P1,P4): 0 flat points in 2D (missed tangencies)
 
 Wait but 15+1 = 16, and 19 - 16 = 3 are the missed ones. Yes, consistent.
 
-Actually (A,P1,P4) and (B,P1,P4) — are they &quot;flat region&quot; or &quot;tangency&quot;? They had only 1-2 flat points in 1D scan (not an interval), and 0 flat points in 2D scan. So they&#x27;re likely 0D tangencies. But they showed KISS at +0.04447 in refined 1D. And the boundaries were also at +0.04447. So it&#x27;s a single tangency where δ crosses zero and stays flat? Or just touches?
+Actually (A,P1,P4) and (B,P1,P4) — are they &#34;flat region&#34; or &#34;tangency&#34;? They had only 1-2 flat points in 1D scan (not an interval), and 0 flat points in 2D scan. So they&#39;re likely 0D tangencies. But they showed KISS at +0.04447 in refined 1D. And the boundaries were also at +0.04447. So it&#39;s a single tangency where δ crosses zero and stays flat? Or just touches?
 
-Hmm the 1D scan didn&#x27;t show them in &quot;flat_pts&quot; list — actually they did show in classification:
+Hmm the 1D scan didn&#39;t show them in &#34;flat_pts&#34; list — actually they did show in classification:
 ```
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
+(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
 ```
 and (A,P1,P4) is not in the 1D classification list. Let me check — actually the 1D classification list only had 19 entries with flat points. Let me count them:
 1. A,B,O (always)
@@ -809,9 +829,9 @@ and (A,P1,P4) is not in the 1D classification list. Let me check — actually th
 16. P1,P3,P4
 17. P1,P4,P5
 
-That&#x27;s 17. And then in refined minima, (A,P1,P4) and (B,P1,P4) appeared with |δ|=5.79e-10 at +0.04447. So they were missed by the 1e-6 grid threshold (since 5.79e-10 was only found via minimize_scalar).
+That&#39;s 17. And then in refined minima, (A,P1,P4) and (B,P1,P4) appeared with |δ|=5.79e-10 at +0.04447. So they were missed by the 1e-6 grid threshold (since 5.79e-10 was only found via minimize_scalar).
 
-Wait no, 5.79e-10 &lt; 1e-6! So they should have been caught. Let me check... Hmm maybe the grid spacing 0.005 missed the exact location. At grid points, |δ| might be &gt; 1e-6 even if at the minimum it&#x27;s 5.79e-10. Yes — because the tangency is a single point in the 1D line, and the grid spacing 0.005 might give values &gt; 1e-6 at adjacent grid points.
+Wait no, 5.79e-10 &lt; 1e-6! So they should have been caught. Let me check... Hmm maybe the grid spacing 0.005 missed the exact location. At grid points, |δ| might be &gt; 1e-6 even if at the minimum it&#39;s 5.79e-10. Yes — because the tangency is a single point in the 1D line, and the grid spacing 0.005 might give values &gt; 1e-6 at adjacent grid points.
 
 Yeah, so (A,P1,P4) and (B,P1,P4) are 0D tangencies in 1D (isolated points), found by refined minimize_scalar.
 
@@ -820,13 +840,13 @@ OK so now the full classification in 2D:
 - 1 triangle (P1,P3,P4): 1D diagonal line (slope 0.84)
 - 3 triangles (P1,P4,P5), (A,P1,P4), (B,P1,P4): 0D tangency points (codim-2)
 
-That&#x27;s 19 total. Matches 1D count.
+That&#39;s 19 total. Matches 1D count.
 
 Very interesting structure.
 
-Now let&#x27;s think about what this means physically. The &quot;2D REGION&quot; classifications might be misleading — many are half-planes where φ₁ &gt; threshold(φ₃). Actually more precisely, some show bounded regions (like A,B,P1 = 23.7% flat).
+Now let&#39;s think about what this means physically. The &#34;2D REGION&#34; classifications might be misleading — many are half-planes where φ₁ &gt; threshold(φ₃). Actually more precisely, some show bounded regions (like A,B,P1 = 23.7% flat).
 
-Let me look at (A,B,P1) — its ASCII wasn&#x27;t shown but classification shows 23.7% flat. Looking at 1D scan: flat_pts=99, INTERVALS [+0.505, +1]. So in 1D it&#x27;s flat at high φ₁. In 2D, 23.7% flat. Might be φ₁ &gt; threshold(φ₃) with threshold ~0.5. So a half-plane.
+Let me look at (A,B,P1) — its ASCII wasn&#39;t shown but classification shows 23.7% flat. Looking at 1D scan: flat_pts=99, INTERVALS [+0.505, +1]. So in 1D it&#39;s flat at high φ₁. In 2D, 23.7% flat. Might be φ₁ &gt; threshold(φ₃) with threshold ~0.5. So a half-plane.
 
 (A,B,P3): 65.2% flat in 2D. In 1D: flat [-0.44, +1]. So half-plane φ₁ &gt; -0.44 in 1D. In 2D, more complex.
 
@@ -859,7 +879,7 @@ Wait actually looking at (-0.92, ...) — flat for phi1 from -0.16 (38 dots) to 
 
 At phi3-pi=+0.04, flat on right from col 38 (phi1 = -1+38*0.04 = +0.52) to +1, and flat on left from col 0 to 15 (phi1 = -1 to -0.4).
 
-So (O,P1,P4) has TWO flat regions: one on left (low φ₁) and one on right (high φ₁), with a diagonal &quot;channel&quot; between.
+So (O,P1,P4) has TWO flat regions: one on left (low φ₁) and one on right (high φ₁), with a diagonal &#34;channel&#34; between.
 
 That matches the 1D behavior: flat [-1,-0.45] and [+0.5,+1]. So the channel moves with φ₃.
 
@@ -870,14 +890,14 @@ OK so let me summarize what to report to the user:
 Key findings:
 1. Two universal boundary values: φ₁* = -0.44919 and +0.50174 (independent of φ₃ and triangle, roughly)
 2. Specific tangency: (A,P1,P4), (B,P1,P4) at φ₁ = +0.04446954 — a genuine new flatness point
-3. Two-sided symmetry: (O,P1,P3) shows shift symmetry in φ₁−φ₃ at points near the diagonal boundary, but breaks near the &quot;corner&quot; of the flatness region
+3. Two-sided symmetry: (O,P1,P3) shows shift symmetry in φ₁−φ₃ at points near the diagonal boundary, but breaks near the &#34;corner&#34; of the flatness region
 4. 2D flatness landscape has hierarchy:
    - 15 triangles with 2D regions (bounded or half-plane)
    - 1 triangle (P1,P3,P4) with 1D diagonal line (slope 0.84, NOT 1.0)
    - 3 triangles (P1,P4,P5, A,P1,P4, B,P1,P4) with 0D tangencies
 5. No exact φ₁-φ₃ shift symmetry globally (despite local appearance)
 
-For the next step: 2D scan with finer resolution around key regions could reveal if the boundaries are truly straight or curved. But that&#x27;s maybe diminishing returns.
+For the next step: 2D scan with finer resolution around key regions could reveal if the boundaries are truly straight or curved. But that&#39;s maybe diminishing returns.
 
 More interesting: (C) topology verification is still the key missing piece. Also (D) Regge action stationarity.
 
@@ -905,9 +925,9 @@ And (P1,P4,P5) — was at φ₁=+0.5044 in 1D. In 2D, no flat points in 51x51 gr
 
 Wait, (P1,P4,P5) 1D had 1 flat point at +0.5044, (P1,P3,P4) 1D had 2 flat points at [-0.45,-0.44]. Different behaviors.
 
-Hmm. Actually (P1,P4,P5) had flat_pts=1 in 1D, meaning one grid point. That&#x27;s a tangency at 1D level. But (P1,P3,P4) had 2 flat points, maybe also a tangency, or maybe a small interval.
+Hmm. Actually (P1,P4,P5) had flat_pts=1 in 1D, meaning one grid point. That&#39;s a tangency at 1D level. But (P1,P3,P4) had 2 flat points, maybe also a tangency, or maybe a small interval.
 
-Let me look again at Part A: (P1,P3,P4) KISS at -0.44822, boundaries at -0.44919 and -0.43626. So it&#x27;s flat between -0.44919 and -0.43626 — a small interval. So (P1,P3,P4) is flat on a small interval in 1D, and a 1D line in 2D. Consistent: interval = line segment&#x27;s projection onto φ₃-π=0 line.
+Let me look again at Part A: (P1,P3,P4) KISS at -0.44822, boundaries at -0.44919 and -0.43626. So it&#39;s flat between -0.44919 and -0.43626 — a small interval. So (P1,P3,P4) is flat on a small interval in 1D, and a 1D line in 2D. Consistent: interval = line segment&#39;s projection onto φ₃-π=0 line.
 
 (P1,P4,P5) KISS at +0.50178, boundaries at +0.50174 and +0.50799. So flat between +0.50174 and +0.50799 — a small interval. Similar structure to (P1,P3,P4).
 
@@ -919,15 +939,15 @@ But 51x51 grid at spacing 0.04 might miss it if the line is thin. So probably it
 
 Similarly (A,P1,P4) and (B,P1,P4) at φ₁=+0.0445 in 1D — probably also 1D lines with different slopes, missed by 2D scan.
 
-Hmm. So my &quot;0D tangency&quot; claim might be wrong. They might be 1D lines, just missed by the 2D grid.
+Hmm. So my &#34;0D tangency&#34; claim might be wrong. They might be 1D lines, just missed by the 2D grid.
 
 I should be careful about claims. Let me note this.
 
-But (P1,P3,P4) was caught (17 points on 51x51 grid = sparse line), so it wasn&#x27;t missed. Why would (P1,P4,P5) be missed? Maybe thinner? Or maybe different slope where grid points don&#x27;t align?
+But (P1,P3,P4) was caught (17 points on 51x51 grid = sparse line), so it wasn&#39;t missed. Why would (P1,P4,P5) be missed? Maybe thinner? Or maybe different slope where grid points don&#39;t align?
 
-Actually 17/2601 = 0.7%, and 51 points along a line would be 51/(2601) = 2%. So (P1,P3,P4)&#x27;s 17 points represent a line of length ~17 grid steps. A line at slope 0.84 going through the grid... let me not over-analyze.
+Actually 17/2601 = 0.7%, and 51 points along a line would be 51/(2601) = 2%. So (P1,P3,P4)&#39;s 17 points represent a line of length ~17 grid steps. A line at slope 0.84 going through the grid... let me not over-analyze.
 
-I should note in my analysis: &quot;0D tangency&quot; is preliminary — likely 1D lines that the coarse grid missed. Recommend finer scan around the tangency points.
+I should note in my analysis: &#34;0D tangency&#34; is preliminary — likely 1D lines that the coarse grid missed. Recommend finer scan around the tangency points.
 
 OK let me write the response.
 
@@ -940,19 +960,23 @@ Structure:
 
 Also: the user might want to know if I can proceed with (C) topology verification now or do another scan. I should recommend (C) as the next major step since we now understand the flatness landscape well enough.
 
-Actually, given the phase diagram understanding, maybe a key question remains: what&#x27;s the &quot;meaning&quot; of the two boundaries -0.44919 and +0.50174? These may correspond to dihedral angles where specific 4-simplices become &quot;flat&quot; in the Regge sense (δ=0 for a single simplex), or they might correspond to some topological transition.
+Actually, given the phase diagram understanding, maybe a key question remains: what&#39;s the &#34;meaning&#34; of the two boundaries -0.44919 and +0.50174? These may correspond to dihedral angles where specific 4-simplices become &#34;flat&#34; in the Regge sense (δ=0 for a single simplex), or they might correspond to some topological transition.
 
 But without more analysis, we should move forward. My recommendation:
 - **Priority 1**: Fine scan around the tangency +0.0445 (to confirm 0D vs 1D)
 - **Priority 2**: (C) topology verification
 
-Let me also note: the flatness landscape now shows a &quot;phase diagram&quot; in (φ₁, φ₃)-space with:
-- Boundaries at -0.449, +0.502 (roughly, mostly from the &quot;universal&quot; part)
+Let me also note: the flatness landscape now shows a &#34;phase diagram&#34; in (φ₁, φ₃)-space with:
+- Boundaries at -0.449, +0.502 (roughly, mostly from the &#34;universal&#34; part)
 - Special points at +0.0445
 - Curved/curved boundaries
 
-Let me write the response.</div></div></div></details>
-          <div class="md-body"><h1>Konsolitulosteen analyysi — 2D-flatness-maisema paljastuu</h1>
+Let me write the response.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Konsolitulosteen analyysi — 2D-flatness-maisema paljastuu</h1>
 <p>Tulokset ovat erittäin informatiivisia. Käyn läpi osioittain ja nostan esiin uudet löydökset.</p>
 <h2>1. Part A — kaksi universaalia rajaa ja yksi uusi tangenssi</h2>
 <p><strong>Universaalit raja-arvot</strong>, jotka toistuvat useiden eri kolmioiden kohdalla 5+ merkitsevällä numerolla:</p>
@@ -1038,15 +1062,17 @@ Let me write the response.</div></div></div></details>
 <li><strong>Topologiaverifiointi (C) on nyt akuutein puuttuva palanen</strong></li>
 </ol>
 <p>Kirjoitanko <strong>(C) topologiaverifiointi -koodin</strong> seuraavaksi? Se on itsenäinen, nopea ajaa, ja antaa vastauksen siihen, onko kompleksi aidosti S⁴ — mikä on metodologinen edellytys kaikelle jatkolle.</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="047.html">← #047</a><a href="../index.html">↑ Arkisto</a><a href="049.html">#049 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="047.html">← #047</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="049.html">#049 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

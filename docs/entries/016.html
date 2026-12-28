@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#016 Dressattu holonomia ja LQG-analogian katkeaminen — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,56 +24,61 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/016.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#016 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:29</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Dressattu holonomia ja LQG-analogian katkeaminen</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/016.md">clean/016.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:29</span></div>
-          
-          <div class="md-body"><p>Edetään ensin vaihtoehtoon C.</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#016 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:29</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Dressattu holonomia ja LQG-analogian katkeaminen</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/016.md">clean/016.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:29</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 173.4 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 173.383484171 s</div><div class="thinking-text">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:29</span></div>
+  <div class="md-body"><p>Edetään ensin vaihtoehtoon C.</p></div>
+</section>
 
-Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &quot;dress&quot; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:29</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 173.4 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 173.383484171 s</div>
+        <div class="thinking-text">The user wants me to develop option (C): &#34;dressed&#34; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
+
+Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &#34;dress&#34; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
 
 For our constraint system: we have constraint H acting on V (4-dim for the one-down-spin sector). The physical Hilbert space is W = ker H = u^⊥.
 
-The naive holonomy U_loop doesn&#x27;t preserve W. We want to &quot;dress&quot; it so that each step preserves W.
+The naive holonomy U_loop doesn&#39;t preserve W. We want to &#34;dress&#34; it so that each step preserves W.
 
 Options for dressing:
 1. Project after each step: U_dressed = P U_42 P U_34 P U_23 P (Sandwich).
-2. Use a unitary in W that&#x27;s close to U_loop (polar decomposition).
-3. Use &quot;dressed&quot; edge operators: for each edge (ij), define U_ij^phys = P U_ij P + something to restore unitarity on W.
-4. Use a &quot;parallel transport&quot; defined via the constraint: project onto W at each step via a unitary U_ij^corr such that P U_ij^corr = U_ij^corr P and U_ij^corr restricts to a unitary on W.
+2. Use a unitary in W that&#39;s close to U_loop (polar decomposition).
+3. Use &#34;dressed&#34; edge operators: for each edge (ij), define U_ij^phys = P U_ij P + something to restore unitarity on W.
+4. Use a &#34;parallel transport&#34; defined via the constraint: project onto W at each step via a unitary U_ij^corr such that P U_ij^corr = U_ij^corr P and U_ij^corr restricts to a unitary on W.
 
-Let me think about the most natural construction. In constrained systems (e.g. Dirac quantization), physical operators are those commuting with the constraint (in operator form) or their projections. One way: use the &quot;dressed&quot; operator
+Let me think about the most natural construction. In constrained systems (e.g. Dirac quantization), physical operators are those commuting with the constraint (in operator form) or their projections. One way: use the &#34;dressed&#34; operator
 
-O_phys = lim_{T→∞} e^{-iHT} O e^{iHT} - ... no, that doesn&#x27;t work for exact constraint.
+O_phys = lim_{T→∞} e^{-iHT} O e^{iHT} - ... no, that doesn&#39;t work for exact constraint.
 
 Better: use the group-averaging over the constraint flow. But constraint is a single operator, not a group.
 
-Alternative: use &quot;unitary dressing&quot; via the polar decomposition. For each edge, given U_ij (unitary on V), define its &quot;compression&quot; to W: A_ij = P U_ij P|_{W}: W → W. Then polar decompose A_ij = V_ij |A_ij| with V_ij unitary on W. Then define the dressed holonomy as V_42 V_34 V_23 on W. This is a standard trick (compression + polar decomposition) to get a unitary on W.
+Alternative: use &#34;unitary dressing&#34; via the polar decomposition. For each edge, given U_ij (unitary on V), define its &#34;compression&#34; to W: A_ij = P U_ij P|_{W}: W → W. Then polar decompose A_ij = V_ij |A_ij| with V_ij unitary on W. Then define the dressed holonomy as V_42 V_34 V_23 on W. This is a standard trick (compression + polar decomposition) to get a unitary on W.
 
 Let me actually compute this for our disphenoid state and τ=π/2. Or for general τ.
 
@@ -88,7 +93,7 @@ w_1 = e_1 - e_2
 w_2 = e_3 - e_4
 w_3 = (e_1+e_2-e_3-e_4)/2  (normalized... let me check)
 
-Actually let&#x27;s pick:
+Actually let&#39;s pick:
 w_1 = (e_1-e_2)/√2
 w_2 = (e_3-e_4)/√2
 w_3 = (e_1+e_2-e_3-e_4)/2
@@ -109,7 +114,7 @@ OK good. So w_1, w_2, w_3 orthonormal basis of W.
 
 Now for the disphenoid state |ψ⟩ = (e_1+e_2-e_3-e_4)/2 = w_3. So |ψ⟩ = w_3.
 
-Now let me compute the &quot;compression&quot; of each edge operator U_ij to W.
+Now let me compute the &#34;compression&#34; of each edge operator U_ij to W.
 
 At τ=π/2: p=0, q=a=e^{-iπ/4}, c=a³=e^{-i3π/4}.
 
@@ -117,7 +122,7 @@ U_ij at this point: U_ij e_i = c e_i? No wait, let me recompute. Earlier:
 
 At τ=π/2: a=e^{-iπ/4}, b=e^{i3π/4}=-a, p=(a+b)/2=0, q=(a-b)/2=a, c=e^{-i3π/4}=a³.
 
-Wait, but we said &quot;a=e^{-iπ/4}&quot; for the triplet m=0, and &quot;b=e^{i3π/2}·e^{iπ/2}=e^{i3π/4}&quot;. Let me re-examine.
+Wait, but we said &#34;a=e^{-iπ/4}&#34; for the triplet m=0, and &#34;b=e^{i3π/2}·e^{iπ/2}=e^{i3π/4}&#34;. Let me re-examine.
 
 H_ij eigenvalues: 3/2, 1/2, -1/2, -3/2.
 U_ij = e^{-iH_ij τ}.
@@ -145,7 +150,7 @@ c/a = e^{-i3π/4}/e^{-iπ/4} = e^{-iπ/2} = -i. So c = -ia = a·(-i) = e^{-iπ/4
 
 e^{-i3π/4} vs -i·e^{-iπ/4} = e^{-iπ/2}·e^{-iπ/4} = e^{-i3π/4}. ✓ Good.
 
-At τ=π/2: p=0, q=a, and the &quot;outside&quot; phase is c=e^{-i3π/4}.
+At τ=π/2: p=0, q=a, and the &#34;outside&#34; phase is c=e^{-i3π/4}.
 
 U_ij = q(|i⟩⟨j|+|j⟩⟨i|) + c(sum outside)
      = a(|i⟩⟨j|+|j⟩⟨i|) + a³·(outside)
@@ -154,7 +159,7 @@ Wait, but we need to be careful. The pair Hamiltonian has eigenstates:
 - triplet m=0: (|↑↓⟩+|↓↑⟩)/√2 
 - singlet: (|↑↓⟩-|↓↑⟩)/√2
 
-In the one-down-spin sector (which is what we&#x27;re working in), the pair (i,j) with one down and one up: |↑_i ↓_j⟩ and |↓_i ↑_j⟩.
+In the one-down-spin sector (which is what we&#39;re working in), the pair (i,j) with one down and one up: |↑_i ↓_j⟩ and |↓_i ↑_j⟩.
 
 |↑↓⟩+|↓↑⟩)/√2 = triplet m=0, eigenvalue 1/2 (since H_ij triplet m=0 = 1/2)
 |↑↓⟩-|↓↑⟩)/√2 = singlet, eigenvalue -3/2.
@@ -169,11 +174,11 @@ So U|↑↓⟩ = U(t_0+s)/√2 = (a·t_0 + b·s)/√2
 
 where p=(a+b)/2, q=(a-b)/2. ✓ (matches earlier)
 
-Now for the &quot;outside&quot; spin configuration: if the pair (i,j) has both up or both down, but in the one-down-spin sector, this means the down spin is on some k∉{i,j}. Then H_ij on ↑↑ has eigenvalue 3/2, giving phase e^{-i3τ/2}=c. On ↓↓... but we never have ↓↓ in this sector. So c = e^{-i3τ/2}. ✓
+Now for the &#34;outside&#34; spin configuration: if the pair (i,j) has both up or both down, but in the one-down-spin sector, this means the down spin is on some k∉{i,j}. Then H_ij on ↑↑ has eigenvalue 3/2, giving phase e^{-i3τ/2}=c. On ↓↓... but we never have ↓↓ in this sector. So c = e^{-i3τ/2}. ✓
 
 OK now at τ=π/2: p=0, q=a, c=a³.
 
-U_ij: |i⟩ → q|j⟩ + ... wait |i⟩ in one-down-spin basis means &quot;down at i, up elsewhere&quot;. So the pair (i,j): down at i, up at j → this is |↓_i ↑_j⟩ state. U maps this to q|j⟩ + p|i⟩ = 0·|i⟩ + a·|j⟩ (at τ=π/2).
+U_ij: |i⟩ → q|j⟩ + ... wait |i⟩ in one-down-spin basis means &#34;down at i, up elsewhere&#34;. So the pair (i,j): down at i, up at j → this is |↓_i ↑_j⟩ state. U maps this to q|j⟩ + p|i⟩ = 0·|i⟩ + a·|j⟩ (at τ=π/2).
 
 And if k is the down spin with k∉{i,j}: pair (i,j) is ↑↑ → c|k⟩ = a³|k⟩.
 
@@ -182,7 +187,7 @@ So U_ij:
 |j⟩ → a|i⟩
 |k⟩ → a³|k⟩ for k∉{i,j}
 
-Now P U_ij P as a map W→W. Let&#x27;s compute.
+Now P U_ij P as a map W→W. Let&#39;s compute.
 
 w_1 = (e_1-e_2)/√2:
 U_23 w_1 = U_23(e_1-e_2)/√2 = (a³e_1 - a·e_3)/√2... wait, U_23: 2↔3 swap, 1→1 with phase c=a³, 4→4 with phase c=a³.
@@ -213,36 +218,36 @@ e_4: √2/4
 
 Hmm, this is getting messy. Let me instead compute in the W basis directly.
 
-Actually, the more elegant thing: compress to W and polar decompose. Let&#x27;s denote A_ij = P U_ij P|_W.
+Actually, the more elegant thing: compress to W and polar decompose. Let&#39;s denote A_ij = P U_ij P|_W.
 
 The polar decomposition of a 3×3 matrix A gives A = V |A| with V unitary.
 
-Let me try a different, cleaner approach: use the &quot;sandwich&quot; P U P directly (not polar decomposition) and see if there&#x27;s a natural &quot;dressed&quot; operator.
+Let me try a different, cleaner approach: use the &#34;sandwich&#34; P U P directly (not polar decomposition) and see if there&#39;s a natural &#34;dressed&#34; operator.
 
-Hmm, actually the user asked for option (C) which is &quot;dressed holonomy: define physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+Hmm, actually the user asked for option (C) which is &#34;dressed holonomy: define physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
 So the dressing should restore the constraint at each step. Options:
 
-1. **Sandwich/Pinching**: U_dressed = P U_42 P U_34 P U_23 P acting on W. But this isn&#x27;t unitary.
+1. **Sandwich/Pinching**: U_dressed = P U_42 P U_34 P U_23 P acting on W. But this isn&#39;t unitary.
 
 2. **Polar decomposition at each step**: U_ij^phys = polar decomposition of P U_ij P|_W → unitary on W. Then U_loop^phys = U_42^phys U_34^phys U_23^phys.
 
-3. **Geometric mean / unitary compression**: There&#x27;s a canonical way to &quot;compress&quot; a unitary to a subspace via the polar decomposition.
+3. **Geometric mean / unitary compression**: There&#39;s a canonical way to &#34;compress&#34; a unitary to a subspace via the polar decomposition.
 
 Let me think about which is most natural.
 
-In LQG, the &quot;dressed&quot; holonomy is the gauge-covariant holonomy that&#x27;s path-ordered with gauge transformations at each vertex. In our constrained setting, the analogy would be:
+In LQG, the &#34;dressed&#34; holonomy is the gauge-covariant holonomy that&#39;s path-ordered with gauge transformations at each vertex. In our constrained setting, the analogy would be:
 
 - W is the gauge-invariant subspace (kernel of constraint)
 - Physical holonomy should be a unitary on W
 
-The canonical construction: given unitary U on V and projection P onto W, the &quot;compression&quot; is PUP. If PUP is invertible on W, we can polar decompose PUP|_W = V_D |PUP|_W with V_D unitary on W. This V_D is the &quot;unitary compression&quot; of U to W.
+The canonical construction: given unitary U on V and projection P onto W, the &#34;compression&#34; is PUP. If PUP is invertible on W, we can polar decompose PUP|_W = V_D |PUP|_W with V_D unitary on W. This V_D is the &#34;unitary compression&#34; of U to W.
 
 But is PUP always invertible on W? For U near identity (small τ), PUP|_W ≈ I + i·O(τ)·(effective) which is close to identity, hence invertible. So locally yes.
 
-Let me compute this for the disphenoid and τ=π/2. But at τ=π/2, p=0, the operator U_ij is a &quot;swap&quot; that maps W to itself? Let&#x27;s check: U_23 maps W to W? 
+Let me compute this for the disphenoid and τ=π/2. But at τ=π/2, p=0, the operator U_ij is a &#34;swap&#34; that maps W to itself? Let&#39;s check: U_23 maps W to W? 
 
-U_23 w_1 = (a³e_1 - ae_3)/√2 which has components. For this to be in W, need sum = 0: a³ - a = -√2 ≠ 0. So NOT in W. So P U_23 P ≠ U_23 on W, and it doesn&#x27;t preserve W.
+U_23 w_1 = (a³e_1 - ae_3)/√2 which has components. For this to be in W, need sum = 0: a³ - a = -√2 ≠ 0. So NOT in W. So P U_23 P ≠ U_23 on W, and it doesn&#39;t preserve W.
 
 Actually let me compute P U_23 P|_W in W basis.
 
@@ -338,7 +343,7 @@ Hmm, let me just expand: ⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩
 
 So ⟨w_3, A_23 w_3⟩ = (2a³-2a)/4 = (a³-a)/2 = -√2/2·... wait, a³-a = -√2, so = -√2/2.
 
-Hmm, that&#x27;s real. Interesting.
+Hmm, that&#39;s real. Interesting.
 
 So the matrix A_23 = P U_23 P|_W in basis (w_1,w_2,w_3) is:
 
@@ -368,9 +373,9 @@ A_23[1,1]* = (-1+i)/(2√2) ≠ A_23[1,1]. So NOT Hermitian. But U_23 is unitary
 
 Now polar decompose A_23 = V|A_23|. Or we can use a different dressing scheme.
 
-Actually, let me reconsider. The user asked to try &quot;option C: dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+Actually, let me reconsider. The user asked to try &#34;option C: dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
-The key insight from LQG: physical (gauge-invariant) observables are constructed by dressing with Wilson lines. In our constrained setting, we need a notion of &quot;dressing&quot; that makes the holonomy unitary on W.
+The key insight from LQG: physical (gauge-invariant) observables are constructed by dressing with Wilson lines. In our constrained setting, we need a notion of &#34;dressing&#34; that makes the holonomy unitary on W.
 
 Possible constructions:
 
@@ -380,34 +385,34 @@ Possible constructions:
 
 (c) **Renormalize**: use P U P / ||P U P|| in some sense.
 
-(d) **Use the constraint flow**: since H generates evolution, define dressed U_ij = e^{iHθ} U_ij e^{-iHθ} for some θ, then project. If H commutes with itself, this doesn&#x27;t change anything on W... actually e^{iHθ} acts trivially on W (since H|_W=0), so this doesn&#x27;t help.
+(d) **Use the constraint flow**: since H generates evolution, define dressed U_ij = e^{iHθ} U_ij e^{-iHθ} for some θ, then project. If H commutes with itself, this doesn&#39;t change anything on W... actually e^{iHθ} acts trivially on W (since H|_W=0), so this doesn&#39;t help.
 
 (e) **BCH/perturbative dressing**: In limit of small τ, perturbatively correct U_ij by adding a term proportional to H to make [U_ij^phys, H]=0. Not tractable in closed form.
 
-Let me try (a) since it&#x27;s canonical and produces a unitary.
+Let me try (a) since it&#39;s canonical and produces a unitary.
 
 Actually, before diving into polar decomposition numerically, let me think about what the disphenoid state gives.
 
-The disphenoid state |ψ⟩ = w_3. We want ⟨ψ| U_loop^phys |ψ⟩. This is the &quot;holonomy phase&quot; for that state.
+The disphenoid state |ψ⟩ = w_3. We want ⟨ψ| U_loop^phys |ψ⟩. This is the &#34;holonomy phase&#34; for that state.
 
 For the naive U_loop: ⟨w_3, U_loop w_3⟩ = ... let me compute.
 
 U_loop = U_42 U_34 U_23. Let me compute in V basis and then project.
 
-Hmm, this is getting quite involved. Let me think about whether there&#x27;s a simpler way to see this.
+Hmm, this is getting quite involved. Let me think about whether there&#39;s a simpler way to see this.
 
 Actually, the polar decomposition approach requires computing A_23, A_34, A_42, taking their polar decompositions on 3-dim W, then multiplying. Doable but tedious by hand.
 
 Let me try a different, more conceptual approach first.
 
-**Observation:** At τ=π/2, we found p=0, so U_ij swaps the spins in pair (i,j) with phase a, and leaves the &quot;outside&quot; spin alone with phase c=a³.
+**Observation:** At τ=π/2, we found p=0, so U_ij swaps the spins in pair (i,j) with phase a, and leaves the &#34;outside&#34; spin alone with phase c=a³.
 
 Actually let me reconsider. In U_ij:
 - |i⟩ → q|j⟩ + p|i⟩ = a|j⟩ (at τ=π/2)
 - |j⟩ → q|i⟩ + p|j⟩ = a|i⟩
 - |k⟩ → c|k⟩ = a³|k⟩ (k outside pair)
 
-So U_ij is essentially: &quot;swap i and j, and multiply outside by a³, and swap term gets a&quot;.
+So U_ij is essentially: &#34;swap i and j, and multiply outside by a³, and swap term gets a&#34;.
 
 Equivalently: U_ij = a·(swap_ij) + a³·(identity on complement) in some sense. Actually let me think.
 
@@ -431,11 +436,11 @@ On a basis state e_k (single down spin at k):
 e_1: 
 - U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1
 - U_34: e_1 → c e_1 = a³ e_1
-- U_42: e_1 → a·e_1 (since 1 outside pair 42... wait, pair 42: |4⟩⟨2|+|2⟩⟨4| term. e_1 is in the &quot;outside&quot; complement. So a³ e_1.)
+- U_42: e_1 → a·e_1 (since 1 outside pair 42... wait, pair 42: |4⟩⟨2|+|2⟩⟨4| term. e_1 is in the &#34;outside&#34; complement. So a³ e_1.)
 
 Hmm wait, pair 42: pair is (4,2). e_1 is outside. So U_42 e_1 = a³ e_1.
 
-But U_23 e_1 = a³ e_1, U_34 e_1 = a³ e_1, U_42 e_1 = a³ e_1. So U_loop e_1 = a^9 e_1. ✓ (matches earlier &quot;a^9&quot;)
+But U_23 e_1 = a³ e_1, U_34 e_1 = a³ e_1, U_42 e_1 = a³ e_1. So U_loop e_1 = a^9 e_1. ✓ (matches earlier &#34;a^9&#34;)
 
 e_2:
 - U_23: e_2 → a e_3
@@ -460,61 +465,61 @@ So U_loop e_4 = a³·a·a³·e_3 = a^7 e_3. ✓
 
 Great, so U_loop e_1 = a^9 e_1, U_loop e_2 = a³ e_2, U_loop e_3 = a^5 e_4, U_loop e_4 = a^7 e_3.
 
-Hmm wait, U_loop maps e_3↔e_4 (with phases), and fixes e_1, e_2 (with phases). So it&#x27;s a permutation of {3,4} combined with phases.
+Hmm wait, U_loop maps e_3↔e_4 (with phases), and fixes e_1, e_2 (with phases). So it&#39;s a permutation of {3,4} combined with phases.
 
-Now let&#x27;s compute P U_loop P|_W. 
+Now let&#39;s compute P U_loop P|_W. 
 
-Actually, better: since we want the &quot;dressed&quot; holonomy, and the natural thing is polar decomposition of the compression, let me compute A_loop = P U_loop P|_W directly.
+Actually, better: since we want the &#34;dressed&#34; holonomy, and the natural thing is polar decomposition of the compression, let me compute A_loop = P U_loop P|_W directly.
 
 Actually the naive P U_loop P has been computed partially. But for the polar decomposition, I need the full 3×3 matrix in W basis.
 
-Actually, let me try yet another approach. In constrained systems, the &quot;dressed&quot; operator should satisfy [U_dressed, H] = 0. One way: average over the constraint flow.
+Actually, let me try yet another approach. In constrained systems, the &#34;dressed&#34; operator should satisfy [U_dressed, H] = 0. One way: average over the constraint flow.
 
-For a constraint H (single operator), the &quot;group averaging&quot; over the flow e^{iHt}:
+For a constraint H (single operator), the &#34;group averaging&#34; over the flow e^{iHt}:
 
 ⟨ψ| U_dressed |ψ⟩ = ∫dt ⟨ψ| e^{iHt} U e^{-iHt} |ψ⟩ / ∫dt ... 
 
 But for a bounded operator on finite-dim space, this diverges unless we normalize. Also for discrete spectrum, ∫ e^{iHt} U e^{-iHt} dt diverges (secular growth).
 
-Hmm, group averaging is subtle. Let me think of the &quot;flow averaging&quot; differently:
+Hmm, group averaging is subtle. Let me think of the &#34;flow averaging&#34; differently:
 
-Define U_dressed via the &quot;Dirac bracket&quot; approach: project to W, then fix up to be unitary.
+Define U_dressed via the &#34;Dirac bracket&#34; approach: project to W, then fix up to be unitary.
 
-OR: use the constraint to define an equivalence relation, and define &quot;physical holonomy&quot; as the induced map on equivalence classes.
+OR: use the constraint to define an equivalence relation, and define &#34;physical holonomy&#34; as the induced map on equivalence classes.
 
 Actually, let me try a cleaner construction:
 
-**Construction: &quot;projector-dressed holonomy&quot;**
+**Construction: &#34;projector-dressed holonomy&#34;**
 
 U_loop^phys = P U_42 P U_34 P U_23 P acting on W (as an operator W→W).
 
-This is the natural &quot;insert P after each edge&quot;. It&#x27;s not unitary, but let me check if it has a natural interpretation.
+This is the natural &#34;insert P after each edge&#34;. It&#39;s not unitary, but let me check if it has a natural interpretation.
 
-Actually, since W is 3-dim and the &quot;restoration&quot; issue is that P U_ij P doesn&#x27;t preserve W, the sandwich P U_42 P U_34 P U_23 P does map W to W (by construction, since P appears on both sides), but it may not be unitary.
+Actually, since W is 3-dim and the &#34;restoration&#34; issue is that P U_ij P doesn&#39;t preserve W, the sandwich P U_42 P U_34 P U_23 P does map W to W (by construction, since P appears on both sides), but it may not be unitary.
 
-The &quot;unitarity deficit&quot; ||P U_loop P - U_loop^phys|| measures how much the constraint is violated. 
+The &#34;unitarity deficit&#34; ||P U_loop P - U_loop^phys|| measures how much the constraint is violated. 
 
 Let me just compute the full thing numerically for a concrete example.
 
-Actually, let me try another approach. Since the user asked for &quot;dressing&quot; and specifically mentioned &quot;open Wilson lines&quot;, maybe I should think of this differently:
+Actually, let me try another approach. Since the user asked for &#34;dressing&#34; and specifically mentioned &#34;open Wilson lines&#34;, maybe I should think of this differently:
 
-In LQG with gauge constraint, a &quot;physical&quot; gauge-invariant operator is built by inserting Wilson lines from a reference point to the operator. The &quot;dressing&quot; is a specific correction that makes the operator gauge-invariant.
+In LQG with gauge constraint, a &#34;physical&#34; gauge-invariant operator is built by inserting Wilson lines from a reference point to the operator. The &#34;dressing&#34; is a specific correction that makes the operator gauge-invariant.
 
-In our case, &quot;constraint&quot; is H=0. The analogy of Wilson line dressing would be: add a &quot;counterterm&quot; to U_ij so that it commutes with H.
+In our case, &#34;constraint&#34; is H=0. The analogy of Wilson line dressing would be: add a &#34;counterterm&#34; to U_ij so that it commutes with H.
 
-The standard way to do this in a constrained system: use the &quot;projector&quot; method but ensure unitarity.
+The standard way to do this in a constrained system: use the &#34;projector&#34; method but ensure unitarity.
 
 **Proposal:** Define U_ij^phys = P U_ij P + (correction) where correction is chosen to make it unitary on W.
 
-The canonical &quot;unitary compression&quot; via polar decomposition:
+The canonical &#34;unitary compression&#34; via polar decomposition:
 
 Let A = P U P|_W. Then A = V|A| with V unitary, |A| = √(A†A) positive.
 
 Define U^phys = V (as an operator on W).
 
-This is the &quot;closest unitary to P U P on W&quot;.
+This is the &#34;closest unitary to P U P on W&#34;.
 
-Let&#x27;s compute this. For A_23 at τ=π/2:
+Let&#39;s compute this. For A_23 at τ=π/2:
 
 A_23 = [[a³/2, -a/2, -i/2],
         [-a/2, a³/2, -i/2],
@@ -631,43 +636,43 @@ Total: (i-1)/(4√2) + (i+1)/(4√2) - i/(2√2) = (2i)/(4√2) - i/(2√2) = i/
 
 OK so (A†A)[2,3] = 0.
 
-This is getting messy. Let me instead compute everything numerically to avoid algebra errors. But I don&#x27;t have a calculator handy... Let me try to be more systematic.
+This is getting messy. Let me instead compute everything numerically to avoid algebra errors. But I don&#39;t have a calculator handy... Let me try to be more systematic.
 
-Actually, maybe there&#x27;s a cleaner path. Let me reconsider.
+Actually, maybe there&#39;s a cleaner path. Let me reconsider.
 
-**Reconsidering the &quot;dressing&quot; question:**
+**Reconsidering the &#34;dressing&#34; question:**
 
-The user asked to try option C: &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+The user asked to try option C: &#34;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
-The key feature of LQG Wilson lines: they make the operator gauge-invariant. The &quot;dressing&quot; is precisely the addition of Wilson lines to turn a non-gauge-invariant operator into a gauge-invariant one.
+The key feature of LQG Wilson lines: they make the operator gauge-invariant. The &#34;dressing&#34; is precisely the addition of Wilson lines to turn a non-gauge-invariant operator into a gauge-invariant one.
 
-In our case, the &quot;gauge&quot; is generated by H. So a &quot;gauge-invariant operator&quot; is one that commutes with H, equivalently one that preserves each eigenspace of H.
+In our case, the &#34;gauge&#34; is generated by H. So a &#34;gauge-invariant operator&#34; is one that commutes with H, equivalently one that preserves each eigenspace of H.
 
-Wait, but if U commutes with H, then U preserves W = ker H. So the natural &quot;dressing&quot; is: find U_dressed such that [U_dressed, H] = 0 and U_dressed is close to U_loop.
+Wait, but if U commutes with H, then U preserves W = ker H. So the natural &#34;dressing&#34; is: find U_dressed such that [U_dressed, H] = 0 and U_dressed is close to U_loop.
 
-The standard construction: U_dressed = P_phys U_loop P_phys where P_phys is the projection onto the kernel of H... no, that&#x27;s just compression, not preserving unitarity.
+The standard construction: U_dressed = P_phys U_loop P_phys where P_phys is the projection onto the kernel of H... no, that&#39;s just compression, not preserving unitarity.
 
-Hmm, but in LQG, gauge invariance of an operator means it commutes with the Gauss constraint (the generator of gauge transformations), not that it&#x27;s a projection onto the gauge-invariant subspace.
+Hmm, but in LQG, gauge invariance of an operator means it commutes with the Gauss constraint (the generator of gauge transformations), not that it&#39;s a projection onto the gauge-invariant subspace.
 
-For a discrete constraint like H (which has discrete spectrum), &quot;commutes with H&quot; means it&#x27;s block-diagonal in H eigenspaces. The restriction to W = ker H is then unitary iff U is unitary on each eigenspace and preserves eigenspaces.
+For a discrete constraint like H (which has discrete spectrum), &#34;commutes with H&#34; means it&#39;s block-diagonal in H eigenspaces. The restriction to W = ker H is then unitary iff U is unitary on each eigenspace and preserves eigenspaces.
 
-So the &quot;dressed&quot; version should be: take U_loop and &quot;block-diagonalize&quot; it with respect to H, i.e., project out the parts connecting different H-eigenspaces.
+So the &#34;dressed&#34; version should be: take U_loop and &#34;block-diagonalize&#34; it with respect to H, i.e., project out the parts connecting different H-eigenspaces.
 
 Formally: if H = Σ_n h_n P_n (spectral decomposition), then define
 
 U_dressed = Σ_n P_n U_loop P_n / |...|  (orthogonal projection onto block-diagonal part, then unitarize each block)
 
-Or more simply: U_dressed = the unitary operator closest to U_loop that commutes with H, i.e., the &quot;polar decomposition&quot; of the block-diagonal projection.
+Or more simply: U_dressed = the unitary operator closest to U_loop that commutes with H, i.e., the &#34;polar decomposition&#34; of the block-diagonal projection.
 
 Actually, in our 4-dim space, H has specific eigenvalues. Let me check.
 
-H in one-down-spin sector: H = (1/2)Σσ_z^i + (1/2)Σσ_i·σ_j. But wait, this is the sector where total S_z = -1 (one down spin, three up). Actually in the standard convention, σ_z eigenvalues are ±1, so one down spin gives S_z = (3·1 + 1·(-1))/2 = 1. Hmm, that&#x27;s S_z = +1, not -1.
+H in one-down-spin sector: H = (1/2)Σσ_z^i + (1/2)Σσ_i·σ_j. But wait, this is the sector where total S_z = -1 (one down spin, three up). Actually in the standard convention, σ_z eigenvalues are ±1, so one down spin gives S_z = (3·1 + 1·(-1))/2 = 1. Hmm, that&#39;s S_z = +1, not -1.
 
 Wait, I need to be careful. Let me reconsider.
 
-Earlier we defined |k⟩ as &quot;down spin at k&quot;. So |k⟩ = |↑↑↓_k↑⟩ (up except at k). Total S_z = 3·(1/2) + 1·(-1/2) = 1. So m = 1.
+Earlier we defined |k⟩ as &#34;down spin at k&#34;. So |k⟩ = |↑↑↓_k↑⟩ (up except at k). Total S_z = 3·(1/2) + 1·(-1/2) = 1. So m = 1.
 
-Hmm, but earlier I said &quot;S=1, m=1 sector&quot;. Let me recheck: yes, the one-down-spin sector has m = 1 (three up, one down, total S_z = 3/2 - 1/2 = 1). ✓
+Hmm, but earlier I said &#34;S=1, m=1 sector&#34;. Let me recheck: yes, the one-down-spin sector has m = 1 (three up, one down, total S_z = 3/2 - 1/2 = 1). ✓
 
 So H in this sector: H = ω·S_z + J·(Σσ_i·σ_j) = ω·1 + J·Σσ_i·σ_j.
 
@@ -685,7 +690,7 @@ For S=1: 2(2-3) = -2. For S=2: 2(6-3) = 6. For S=0: 2(0-3) = -6.
 
 So in one-down-spin sector (m=1):
 - H|ψ⟩ = (ω + J·(-2))|ψ⟩ = (ω - 2J)|ψ⟩ for S=1 states
-- H|ψ⟩ = (ω + 6J)|ψ⟩ for S=2 states (but m=1, S=2 requires also one-down-spin; that&#x27;s the |D_1^4⟩ state, S=2, m=1)
+- H|ψ⟩ = (ω + 6J)|ψ⟩ for S=2 states (but m=1, S=2 requires also one-down-spin; that&#39;s the |D_1^4⟩ state, S=2, m=1)
 
 Wait, but m=1 can come from S=1 or S=2. So the one-down-spin sector decomposes into S=1 (dim 3) + S=2 (dim 1) = dim 4. ✓
 
@@ -705,15 +710,15 @@ Wait, but u = (1,1,1,1) = Σe_k. Is u proportional to |D_1^4⟩?
 
 |D_1^4⟩ = (1/2)(|↑↓↑↑⟩+|↓↑↑↑⟩+|↑↑↓↑⟩+|↑↑↑↓⟩)... hmm, but these are different from my |k⟩ basis.
 
-Actually |k⟩ = &quot;down at k, up elsewhere&quot;. So |D_1^4⟩ = (1/2)(|1⟩+|2⟩+|3⟩+|4⟩) = u/2. Yes! ✓
+Actually |k⟩ = &#34;down at k, up elsewhere&#34;. So |D_1^4⟩ = (1/2)(|1⟩+|2⟩+|3⟩+|4⟩) = u/2. Yes! ✓
 
 So u/2 is the S=2, m=1 state, which has H eigenvalue ω + 6J. At J = ω/2, this eigenvalue is ω + 3ω = 4ω ≠ 0. So u is NOT in W. ✓ (as we expected)
 
-Now, &quot;block-diagonal with respect to H&quot; means: block-diagonal with respect to S=1 (W, 3-dim) and S=2 (span of u, 1-dim).
+Now, &#34;block-diagonal with respect to H&#34; means: block-diagonal with respect to S=1 (W, 3-dim) and S=2 (span of u, 1-dim).
 
-The &quot;gauge-invariant&quot; part of U_loop is its restriction to the S=1 and S=2 blocks separately (no mixing).
+The &#34;gauge-invariant&#34; part of U_loop is its restriction to the S=1 and S=2 blocks separately (no mixing).
 
-Define the &quot;dressed&quot; (block-diagonal) version:
+Define the &#34;dressed&#34; (block-diagonal) version:
 
 U_dressed = P_W U_loop P_W + P_u U_loop P_u  (block-diagonal part)
 
@@ -721,7 +726,7 @@ where P_u = |u⟩⟨u|/4 = projection onto span of u (S=2).
 
 This is not unitary in general (compressions of unitary to subspaces are not unitary). But it does commute with H.
 
-For the holonomy on W (the physical question), we want to further &quot;unitarize&quot; the W-block: U_dressed|_W = polar decomposition of P_W U_loop P_W|_W.
+For the holonomy on W (the physical question), we want to further &#34;unitarize&#34; the W-block: U_dressed|_W = polar decomposition of P_W U_loop P_W|_W.
 
 Hmm, but this is exactly what we were computing. Let me try again, more carefully.
 
@@ -732,7 +737,7 @@ Actually, I realize there might be a cleaner framing. Let me define:
 2. U_dressed is as close as possible to U_loop (in some norm)
 3. U_dressed is unitary
 
-These conditions can&#x27;t all be satisfied simultaneously in general. If we require (1) and (3), the closest to U_loop might be the &quot;polar-decomposed block-diagonal part&quot;:
+These conditions can&#39;t all be satisfied simultaneously in general. If we require (1) and (3), the closest to U_loop might be the &#34;polar-decomposed block-diagonal part&#34;:
 
 Let B = P_W U_loop P_W + P_u U_loop P_u (block-diagonal part, not unitary).
 Then U_dressed = polar decomposition of B (which is block-diagonal, so polar decomposition is block-diagonal).
@@ -742,34 +747,34 @@ On u: U_dressed|_u = u-direction phase (from polar decomposition of scalar).
 
 Let me compute the W-block polar decomposition.
 
-Actually wait. Let me reconsider. P_W U_loop P_W as a map W → W is 3×3. Its polar decomposition on W gives a unitary on W. That IS a &quot;dressed&quot; operator (it&#x27;s a unitary on W, though it doesn&#x27;t come from a unitary on V).
+Actually wait. Let me reconsider. P_W U_loop P_W as a map W → W is 3×3. Its polar decomposition on W gives a unitary on W. That IS a &#34;dressed&#34; operator (it&#39;s a unitary on W, though it doesn&#39;t come from a unitary on V).
 
-But is this canonical? Yes, in the sense that the polar decomposition is the &quot;canonical&quot; way to extract a unitary from a non-unitary operator.
+But is this canonical? Yes, in the sense that the polar decomposition is the &#34;canonical&#34; way to extract a unitary from a non-unitary operator.
 
-However, is it &quot;gauge-invariant&quot;? The polar decomposition of A = P_W U P_W only depends on the action of U on W (restricted and compressed). If we changed U on V\W, the polar decomposition would be unchanged (since P_W kills the V\W components). So it&#x27;s &quot;physically determined&quot; by W alone. Good.
+However, is it &#34;gauge-invariant&#34;? The polar decomposition of A = P_W U P_W only depends on the action of U on W (restricted and compressed). If we changed U on V\W, the polar decomposition would be unchanged (since P_W kills the V\W components). So it&#39;s &#34;physically determined&#34; by W alone. Good.
 
 So: U_loop^phys := polar(A) where A = P_W U_loop P_W|_W.
 
-Then U_loop^phys is unitary on W, and the &quot;holonomy phase&quot; for the disphenoid state w_3 would be ⟨w_3, U_loop^phys w_3⟩.
+Then U_loop^phys is unitary on W, and the &#34;holonomy phase&#34; for the disphenoid state w_3 would be ⟨w_3, U_loop^phys w_3⟩.
 
-But wait, there&#x27;s a subtlety. The polar decomposition of A = V|A| gives V unitary. But V = A(A†A)^{-1/2}. If A is invertible (which it should be for small τ, but maybe not at τ=π/2), V is well-defined.
+But wait, there&#39;s a subtlety. The polar decomposition of A = V|A| gives V unitary. But V = A(A†A)^{-1/2}. If A is invertible (which it should be for small τ, but maybe not at τ=π/2), V is well-defined.
 
 Let me check if A_loop = P_W U_loop P_W|_W is invertible at τ=π/2.
 
-Actually, before that, let me reconsider the whole approach. The user asked for &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+Actually, before that, let me reconsider the whole approach. The user asked for &#34;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
-&quot;After each step&quot; suggests the dressing happens at each edge, not just at the end.
+&#34;After each step&#34; suggests the dressing happens at each edge, not just at the end.
 
 So maybe the construction should be:
 
 U_ij^dressed = polar(P_W U_ij P_W|_W)  (unitary on W for each edge)
 U_loop^dressed = U_42^dressed U_34^dressed U_23^dressed  (unitary on W by composition)
 
-This is the &quot;dressing at each step&quot; version. Let me try this.
+This is the &#34;dressing at each step&#34; version. Let me try this.
 
 For each edge (ij), compute A_ij = P_W U_ij P_W|_W (3×3), polar decompose to get unitary V_ij on W. Then compose.
 
-This gives a unitary on W at each step. The &quot;dressing&quot; restores the constraint at each step. Nice.
+This gives a unitary on W at each step. The &#34;dressing&#34; restores the constraint at each step. Nice.
 
 Let me compute A_23 and polar decompose.
 
@@ -844,7 +849,7 @@ w_1 = (e_1-e_2)/√2
 = (1/2)(⟨e_1,ae_2⟩ + ⟨e_1,-a³e_4⟩ + ⟨-e_2,ae_2⟩ + ⟨-e_2,-a³e_4⟩)
 = (1/2)(0+0+(-a)+0) = -a/2
 
-OK so both are -a/2. Fine. Not symmetric as matrix entries (they&#x27;re both -a/2, but complex conjugate check: ⟨w_1, U_23 w_2⟩* = -a*/2 = -(1+i)/(2√2), while ⟨w_2, U_23 w_1⟩ = -a/2 = -(1-i)/(2√2). So not Hermitian unless a is real. ✓ consistent with U_23 not being Hermitian.)
+OK so both are -a/2. Fine. Not symmetric as matrix entries (they&#39;re both -a/2, but complex conjugate check: ⟨w_1, U_23 w_2⟩* = -a*/2 = -(1+i)/(2√2), while ⟨w_2, U_23 w_1⟩ = -a/2 = -(1-i)/(2√2). So not Hermitian unless a is real. ✓ consistent with U_23 not being Hermitian.)
 
 Continuing:
 
@@ -898,24 +903,24 @@ A[3,3] = -√2/2
 
 So A_23 = (1/2)·[[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
 
-Check: is this the right matrix? Let me verify unitarity of the &quot;compression&quot; is broken.
+Check: is this the right matrix? Let me verify unitarity of the &#34;compression&#34; is broken.
 
 A_23 A_23†: (not unitary expected)
 
 Let me just compute the polar decomposition V_23. 
 
-Actually, let me simplify. Let&#x27;s factor out a common phase. Notice a = e^{-iπ/4}, a³ = e^{-i3π/4}. And a³ = a·(-i) = e^{-iπ/4}·(-i) = e^{-i3π/4}. ✓
+Actually, let me simplify. Let&#39;s factor out a common phase. Notice a = e^{-iπ/4}, a³ = e^{-i3π/4}. And a³ = a·(-i) = e^{-iπ/4}·(-i) = e^{-i3π/4}. ✓
 
 Let me factor a: a³ = a·(-i), -a = a·(-1), so:
-A_23 = (a/2)·[[-i, -1, ...], ...]. Hmm, -i/2 doesn&#x27;t factor nicely as a·something.
+A_23 = (a/2)·[[-i, -1, ...], ...]. Hmm, -i/2 doesn&#39;t factor nicely as a·something.
 
 Let me just compute A†A numerically-ish.
 
-Actually, this is getting very tedious. Let me step back and think about whether there&#x27;s a clean answer.
+Actually, this is getting very tedious. Let me step back and think about whether there&#39;s a clean answer.
 
 **Key insight attempt:** At τ=π/2, the pair operator U_23 is essentially a swap. The compression to W gives A_23. If I polar decompose A_23 = V_23|A_23|, is V_23 something clean?
 
-Hmm. Actually, maybe there&#x27;s an easier way. Let me try τ small instead, where perturbation theory applies.
+Hmm. Actually, maybe there&#39;s an easier way. Let me try τ small instead, where perturbation theory applies.
 
 For small τ:
 U_ij = I - i H_ij τ - (1/2)H_ij² τ² + ...
@@ -939,49 +944,49 @@ While H = (ω/2)Σσ_z^i + JΣσ_i·σ_j.
 
 So Σ_{i&lt;j} H_ij = H + ωΣσ_z^i. Not equal to H!
 
-Hmm. So Σ_{i&lt;j} H_ij ≠ H. This is why the naive holonomy doesn&#x27;t preserve W.
+Hmm. So Σ_{i&lt;j} H_ij ≠ H. This is why the naive holonomy doesn&#39;t preserve W.
 
-Hmm, this is a subtlety. In LQG, the connection is per-edge, and the holonomy of a loop is the product. The constraint (Gauss law) acts at vertices. The constraint doesn&#x27;t sum edge Hamiltonians.
+Hmm, this is a subtlety. In LQG, the connection is per-edge, and the holonomy of a loop is the product. The constraint (Gauss law) acts at vertices. The constraint doesn&#39;t sum edge Hamiltonians.
 
-In our analogy, the &quot;Hamiltonian&quot; for the edge (ij) is H_ij, and the constraint is H = Σ(ω/2)σ_z^i + JΣσ_i·σ_j. These aren&#x27;t naturally related by &quot;sum over edges&quot;.
+In our analogy, the &#34;Hamiltonian&#34; for the edge (ij) is H_ij, and the constraint is H = Σ(ω/2)σ_z^i + JΣσ_i·σ_j. These aren&#39;t naturally related by &#34;sum over edges&#34;.
 
-So the analogy is imperfect. Maybe the &quot;dressing&quot; should be different.
+So the analogy is imperfect. Maybe the &#34;dressing&#34; should be different.
 
-**Alternative approach:** instead of dressing to commute with H, perhaps we should think about &quot;constraint-preserving&quot; as &quot;preserving W&quot;, which is a weaker condition.
+**Alternative approach:** instead of dressing to commute with H, perhaps we should think about &#34;constraint-preserving&#34; as &#34;preserving W&#34;, which is a weaker condition.
 
-An operator O preserves W if O(W) ⊆ W, i.e., if O|_W maps W to W. This doesn&#x27;t require [O,H]=0.
+An operator O preserves W if O(W) ⊆ W, i.e., if O|_W maps W to W. This doesn&#39;t require [O,H]=0.
 
-The compression PU_ijP doesn&#x27;t preserve W (it maps W to W but the result isn&#x27;t equal to U_ij&#x27;s action on W; rather it&#x27;s &quot;the projection of the image back to W&quot;). This is fine as a map W→W, but it doesn&#x27;t preserve unitarity.
+The compression PU_ijP doesn&#39;t preserve W (it maps W to W but the result isn&#39;t equal to U_ij&#39;s action on W; rather it&#39;s &#34;the projection of the image back to W&#34;). This is fine as a map W→W, but it doesn&#39;t preserve unitarity.
 
-Hmm. Actually wait, PU_ijP IS a map W→W by definition (P on both sides). The question is whether it&#x27;s unitary on W.
+Hmm. Actually wait, PU_ijP IS a map W→W by definition (P on both sides). The question is whether it&#39;s unitary on W.
 
-Let me reconsider: PU_ijP|_W is a 3×3 matrix on W. It&#x27;s a map W→W. Is it unitary? Only if U_ij(W) ⊆ W. We showed it&#x27;s not.
+Let me reconsider: PU_ijP|_W is a 3×3 matrix on W. It&#39;s a map W→W. Is it unitary? Only if U_ij(W) ⊆ W. We showed it&#39;s not.
 
-So PU_ijP|_W is a contraction (norm ≤ 1) that&#x27;s not unitary.
+So PU_ijP|_W is a contraction (norm ≤ 1) that&#39;s not unitary.
 
-**Construction:** The &quot;dressed&quot; unitary on W is the polar decomposition of PU_ijP|_W.
+**Construction:** The &#34;dressed&#34; unitary on W is the polar decomposition of PU_ijP|_W.
 
 Then U_loop^phys = V_42 V_34 V_23 where V_ij = polar(PU_ijP|_W) is the unitary on W closest to PU_ijP|_W.
 
-This is the &quot;dressing at each step&quot;. The final operator is unitary on W.
+This is the &#34;dressing at each step&#34;. The final operator is unitary on W.
 
-The question is: is this &quot;canonical&quot; and does it have a nice interpretation?
+The question is: is this &#34;canonical&#34; and does it have a nice interpretation?
 
-Hmm, the polar decomposition is canonical (given the subspace W and the operator U_ij). But whether it corresponds to &quot;dressing&quot; in LQG&#x27;s sense is unclear.
+Hmm, the polar decomposition is canonical (given the subspace W and the operator U_ij). But whether it corresponds to &#34;dressing&#34; in LQG&#39;s sense is unclear.
 
-Let me try yet another approach. Since this calculation is getting messy and the outcome is uncertain, maybe I should think about what &quot;dressed&quot; means more carefully and give a conceptual answer rather than getting bogged down in the computation.
+Let me try yet another approach. Since this calculation is getting messy and the outcome is uncertain, maybe I should think about what &#34;dressed&#34; means more carefully and give a conceptual answer rather than getting bogged down in the computation.
 
 **Conceptual approach:**
 
-The user&#x27;s suggestion was &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+The user&#39;s suggestion was &#34;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
 In LQG, the Wilson line dressing works because the gauge constraint is first-class and generates gauge transformations at each vertex. Physical observables must be gauge-invariant, which means they commute with all gauge transformations. The dressing (inserting Wilson lines) achieves this.
 
-In our toy model, the &quot;gauge&quot; is generated by H. But H is a single operator, not a local gauge group. So the analogy breaks down at the level of &quot;local gauge transformations&quot;.
+In our toy model, the &#34;gauge&#34; is generated by H. But H is a single operator, not a local gauge group. So the analogy breaks down at the level of &#34;local gauge transformations&#34;.
 
-However, there&#x27;s a cleaner analogy: **the group-averaging (Rovelli&#x27;s physical inner product)**. In Dirac quantization of constrained systems, the physical inner product is defined by &quot;group averaging&quot; over the gauge group. For a single constraint H, the &quot;gauge group&quot; is the flow e^{iHt}. But this flow is a one-parameter group acting on V, and its orbits are the H-eigenspaces.
+However, there&#39;s a cleaner analogy: **the group-averaging (Rovelli&#39;s physical inner product)**. In Dirac quantization of constrained systems, the physical inner product is defined by &#34;group averaging&#34; over the gauge group. For a single constraint H, the &#34;gauge group&#34; is the flow e^{iHt}. But this flow is a one-parameter group acting on V, and its orbits are the H-eigenspaces.
 
-The &quot;dressed&quot; operator in this framework is: 
+The &#34;dressed&#34; operator in this framework is: 
 O_phys = ∫dt e^{iHt} O e^{-iHt}   (projected onto W)
 
 For our finite-dim system with discrete H spectrum, this integral diverges (each H eigenspace contributes a term ∫dt = ∞). But if we normalize:
@@ -998,17 +1003,17 @@ To make it unitary on W: polar decompose P_W U_loop P_W|_W.
 
 Alternatively, to make it unitary on the whole V while commuting with H: polar decompose each block.
 
-**So my proposed construction for the &quot;dressed holonomy&quot; is:**
+**So my proposed construction for the &#34;dressed holonomy&#34; is:**
 
 U_dressed = V_W ⊕ v_u
 
 where V_W = polar(P_W U_loop P_W|_W) is unitary on W (3-dim), and v_u = phase of ⟨u, U_loop u⟩ is a phase on u (1-dim).
 
-This U_dressed is unitary on V and commutes with H. It&#x27;s the &quot;closest unitary to U_loop that preserves H eigenspaces&quot;.
+This U_dressed is unitary on V and commutes with H. It&#39;s the &#34;closest unitary to U_loop that preserves H eigenspaces&#34;.
 
 Let me compute V_W = polar(A) where A = P_W U_loop P_W|_W.
 
-Actually, I realize this is the same as computing the &quot;holonomy phase&quot; of the disphenoid state w_3 via the physical (projected-and-unitarized) holonomy. Let me just compute ⟨w_3, V_W w_3⟩.
+Actually, I realize this is the same as computing the &#34;holonomy phase&#34; of the disphenoid state w_3 via the physical (projected-and-unitarized) holonomy. Let me just compute ⟨w_3, V_W w_3⟩.
 
 **Let me compute A = P_W U_loop P_W|_W directly.**
 
@@ -1070,7 +1075,7 @@ So P U_loop w_3 = (α, β, β, α) with α = (1-i)/(2√2) + i√2/4, β = (-1-i
 
 Now I need to express in W basis and compute the full A = P_W U_loop P_W|_W.
 
-Hmm, this is tedious. Let me compute ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ (since w_3 ∈ W, P doesn&#x27;t change inner product).
+Hmm, this is tedious. Let me compute ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ (since w_3 ∈ W, P doesn&#39;t change inner product).
 
 ⟨w_3, U_loop w_3⟩ = ⟨w_3, (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2⟩
 
@@ -1087,11 +1092,11 @@ Oh! ⟨w_3, U_loop w_3⟩ = 0.
 
 So the naive holonomy expectation value for the disphenoid state is zero at τ=π/2.
 
-Interesting. That means the &quot;phase&quot; is not directly extractable from ⟨w_3, U_loop w_3⟩.
+Interesting. That means the &#34;phase&#34; is not directly extractable from ⟨w_3, U_loop w_3⟩.
 
 But the full A = P_W U_loop P_W|_W has more information. Let me compute it.
 
-Actually, let me be more efficient. I&#x27;ll compute A as a 3×3 matrix on W by computing ⟨w_i, U_loop w_j⟩ for all i,j.
+Actually, let me be more efficient. I&#39;ll compute A as a 3×3 matrix on W by computing ⟨w_i, U_loop w_j⟩ for all i,j.
 
 Recall U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
 
@@ -1146,27 +1151,27 @@ A = [[-i/√2, 0, 1/2],
 
 Let me verify: A[1,1] = -i/√2, A[1,2] = 0, A[1,3] = 1/2, A[2,1] = 0, A[2,2] = -√2/2, A[2,3] = -1/2, A[3,1] = -i/2, A[3,2] = -1/2, A[3,3] = 0.
 
-Check A[1,3]* vs A[3,1]: A[1,3]* = 1/2 (real), A[3,1] = -i/2. So not Hermitian. ✓ (U_loop isn&#x27;t Hermitian.)
+Check A[1,3]* vs A[3,1]: A[1,3]* = 1/2 (real), A[3,1] = -i/2. So not Hermitian. ✓ (U_loop isn&#39;t Hermitian.)
 
-Now, the &quot;holonomy phase&quot; for the disphenoid state w_3 would be, in the &quot;dressed&quot; version: ⟨w_3, V w_3⟩ where V = polar(A).
+Now, the &#34;holonomy phase&#34; for the disphenoid state w_3 would be, in the &#34;dressed&#34; version: ⟨w_3, V w_3⟩ where V = polar(A).
 
-But wait, the disphenoid state w_3 is in W, but the &quot;physical&quot; state is a specific vector in W. The dressed holonomy V is a unitary on W, and its &quot;phase on w_3&quot; is ⟨w_3, V w_3⟩.
+But wait, the disphenoid state w_3 is in W, but the &#34;physical&#34; state is a specific vector in W. The dressed holonomy V is a unitary on W, and its &#34;phase on w_3&#34; is ⟨w_3, V w_3⟩.
 
-Actually, an issue: the disphenoid state w_3 is not an eigenstate of V in general. So &quot;the phase on w_3&quot; is really ⟨w_3, V w_3⟩, which is complex of modulus ≤ 1.
+Actually, an issue: the disphenoid state w_3 is not an eigenstate of V in general. So &#34;the phase on w_3&#34; is really ⟨w_3, V w_3⟩, which is complex of modulus ≤ 1.
 
 Hmm, this is getting complicated. Let me try a different tack.
 
-**Alternative construction: &quot;Dressed&quot; via unitary correction**
+**Alternative construction: &#34;Dressed&#34; via unitary correction**
 
-Instead of polar decomposition, use: for each edge, define the &quot;dressed&quot; operator as the unitary on W that agrees with U_ij on W as much as possible.
+Instead of polar decomposition, use: for each edge, define the &#34;dressed&#34; operator as the unitary on W that agrees with U_ij on W as much as possible.
 
 Formally: U_ij^dressed = V where V = argmin_{V unitary on W} ||V - P_W U_ij P_W|_W||.
 
 This is exactly the polar decomposition: V = A(A†A)^{-1/2} where A = P_W U_ij P_W|_W (assuming A invertible).
 
-Alternatively, if we want &quot;conservative&quot; dressing (minimal change), we could use:
+Alternatively, if we want &#34;conservative&#34; dressing (minimal change), we could use:
 
-U_ij^dressed = exp(i arg(P_W U_ij P_W))... no, this doesn&#x27;t work for matrices.
+U_ij^dressed = exp(i arg(P_W U_ij P_W))... no, this doesn&#39;t work for matrices.
 
 OK let me just compute the polar decomposition numerically and see what happens.
 
@@ -1248,38 +1253,38 @@ So λ = 1/2, (3+√5)/4 ≈ 2.309, (3-√5)/4 ≈ 0.191.
 
 The polar decomposition V = A(A†A)^{-1/2} has eigenvalues ±1 (since V is unitary). The singular values of A are √λ.
 
-Hmm, so A is &quot;well-conditioned&quot; (singular values from 0.437 to 1.520, ratio ~3.5). Not too bad.
+Hmm, so A is &#34;well-conditioned&#34; (singular values from 0.437 to 1.520, ratio ~3.5). Not too bad.
 
 Now, I could compute V = A(A†A)^{-1/2} and then ⟨w_3, V w_3⟩.
 
-But this is getting computationally intense for hand calculation. Let me think about whether there&#x27;s a cleaner answer.
+But this is getting computationally intense for hand calculation. Let me think about whether there&#39;s a cleaner answer.
 
-**Observation:** V = polar(A) is unitary with spectrum on the unit circle. But V doesn&#x27;t have an obvious &quot;phase&quot; for w_3.
+**Observation:** V = polar(A) is unitary with spectrum on the unit circle. But V doesn&#39;t have an obvious &#34;phase&#34; for w_3.
 
-Alternatively: the &quot;dressed holonomy phase&quot; for w_3 could be defined as the argument of ⟨w_3, A w_3⟩ if nonzero. But we computed ⟨w_3, A w_3⟩ = 0! 
+Alternatively: the &#34;dressed holonomy phase&#34; for w_3 could be defined as the argument of ⟨w_3, A w_3⟩ if nonzero. But we computed ⟨w_3, A w_3⟩ = 0! 
 
 Hmm, so this definition fails for w_3.
 
-Let me try a different approach. Maybe the &quot;dressing&quot; should be done differently.
+Let me try a different approach. Maybe the &#34;dressing&#34; should be done differently.
 
-**Wait — actually, ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ = 0.** But the matrix A is not zero and has nontrivial structure. Maybe the &quot;phase&quot; should be extracted from eigenvalues of V, or from the trace, or from some other invariant.
+**Wait — actually, ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ = 0.** But the matrix A is not zero and has nontrivial structure. Maybe the &#34;phase&#34; should be extracted from eigenvalues of V, or from the trace, or from some other invariant.
 
 Let me compute Tr(V) or some other invariant.
 
-Actually, maybe I should reconsider the whole construction. The user asked for &quot;dressing&quot; as in option C, and I&#x27;ve been computing a particular version (polar decomposition of compression). Maybe I should present the conceptual framework first and then say what the calculation shows.
+Actually, maybe I should reconsider the whole construction. The user asked for &#34;dressing&#34; as in option C, and I&#39;ve been computing a particular version (polar decomposition of compression). Maybe I should present the conceptual framework first and then say what the calculation shows.
 
 **What the calculation shows (at τ=π/2, J=ω/2, disphenoid state):**
 
-1. Naive U_loop has ⟨w_3, U_loop w_3⟩ = 0 — no direct &quot;phase&quot; for the disphenoid.
+1. Naive U_loop has ⟨w_3, U_loop w_3⟩ = 0 — no direct &#34;phase&#34; for the disphenoid.
 2. Compression A = P_W U_loop P_W|_W is a 3×3 matrix on W with det = i/(2√2) ≠ 0, so invertible; polar decomposition V exists.
-3. But V is not diagonal in w_3, and ⟨w_3, V w_3⟩ is not directly interpretable as &quot;phase&quot;.
-4. The &quot;dressing at each step&quot; (polar decomposition of each A_ij) would give a different result than &quot;dressing at the end&quot; (polar decomposition of A_loop).
+3. But V is not diagonal in w_3, and ⟨w_3, V w_3⟩ is not directly interpretable as &#34;phase&#34;.
+4. The &#34;dressing at each step&#34; (polar decomposition of each A_ij) would give a different result than &#34;dressing at the end&#34; (polar decomposition of A_loop).
 
-**What&#x27;s missing for a clean answer:**
+**What&#39;s missing for a clean answer:**
 
-The &quot;dressing&quot; in LQG works because the gauge constraint is a first-class constraint with a well-defined action on operators. In our toy model, the &quot;gauge&quot; (H) is a single operator without local action, and there&#x27;s no canonical way to &quot;dress&quot; a non-gauge-invariant operator to make it gauge-invariant.
+The &#34;dressing&#34; in LQG works because the gauge constraint is a first-class constraint with a well-defined action on operators. In our toy model, the &#34;gauge&#34; (H) is a single operator without local action, and there&#39;s no canonical way to &#34;dress&#34; a non-gauge-invariant operator to make it gauge-invariant.
 
-This suggests a deeper issue: **the toy model lacks a genuine gauge symmetry, so the analogy with LQG Wilson line dressing breaks down.** To get a genuine &quot;dressing&quot;, we need a model with a local gauge symmetry — e.g., a lattice gauge theory with a Gauss law constraint.
+This suggests a deeper issue: **the toy model lacks a genuine gauge symmetry, so the analogy with LQG Wilson line dressing breaks down.** To get a genuine &#34;dressing&#34;, we need a model with a local gauge symmetry — e.g., a lattice gauge theory with a Gauss law constraint.
 
 **Concrete suggestion:** Extend the model to a Z_2 lattice gauge theory on a tetrahedron. Each edge carries a Z_2 spin (dim 2), and gauge invariance at each vertex is enforced by a Gauss law constraint. Then the Wilson loop around a vertex is automatically gauge-invariant and can be compared to the deficit angle.
 
@@ -1290,12 +1295,12 @@ This would be a bigger model but would have the right structure: gauge constrain
 Given the complexity and the partial negative result, I should:
 
 1. Present the calculation I did at τ=π/2: A matrix, det, polar decomposition existence.
-2. Note that ⟨w_3, A w_3⟩ = 0, which means the naive &quot;phase&quot; extraction fails.
-3. Explain that the polar decomposition V exists but doesn&#x27;t give a clean phase for the disphenoid.
-4. Diagnose: the toy model lacks a genuine gauge symmetry, so &quot;dressing&quot; isn&#x27;t canonical.
+2. Note that ⟨w_3, A w_3⟩ = 0, which means the naive &#34;phase&#34; extraction fails.
+3. Explain that the polar decomposition V exists but doesn&#39;t give a clean phase for the disphenoid.
+4. Diagnose: the toy model lacks a genuine gauge symmetry, so &#34;dressing&#34; isn&#39;t canonical.
 5. Suggest the next concrete step: Z_2 lattice gauge theory on tetrahedron, where Wilson lines are natural.
 
-Let me also verify the key numbers by re-doing them carefully, since I&#x27;ve made some algebra errors earlier.
+Let me also verify the key numbers by re-doing them carefully, since I&#39;ve made some algebra errors earlier.
 
 Actually, let me try to also compute the polar decomposition V and see if it has nice structure.
 
@@ -1319,40 +1324,40 @@ Actually (1+i)/√2 = e^{iπ/4}. So Tr(A) = -e^{iπ/4}.
 
 det(A) = i/(2√2) = (i)/2^(3/2) = e^{iπ/2}/2^(3/2).
 
-Hmm, these are nice-looking numbers but not obviously &quot;physically meaningful.&quot;
+Hmm, these are nice-looking numbers but not obviously &#34;physically meaningful.&#34;
 
 **Let me step back and think about the bigger picture.**
 
-The user&#x27;s option C was: &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
+The user&#39;s option C was: &#34;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&#34;.
 
-I&#x27;ve been trying to implement this literally: define a &quot;dressed&quot; version of U_ij at each edge, then compose. The dressing I chose was &quot;polar decomposition of the compression to W&quot;.
+I&#39;ve been trying to implement this literally: define a &#34;dressed&#34; version of U_ij at each edge, then compose. The dressing I chose was &#34;polar decomposition of the compression to W&#34;.
 
 The calculation shows:
 - At τ=π/2, the compression A_loop has nice structure but the naive phase ⟨w_3, A_loop w_3⟩ = 0.
-- The polar decomposition V exists (A invertible) but doesn&#x27;t give a clean phase on w_3.
+- The polar decomposition V exists (A invertible) but doesn&#39;t give a clean phase on w_3.
 
-The issue is that &quot;dressing&quot; via polar decomposition doesn&#x27;t commute with composition: polar(A_loop) ≠ polar(A_42)polar(A_34)polar(A_23) in general.
+The issue is that &#34;dressing&#34; via polar decomposition doesn&#39;t commute with composition: polar(A_loop) ≠ polar(A_42)polar(A_34)polar(A_23) in general.
 
-So &quot;dressing after each step&quot; gives a different result than &quot;dressing at the end&quot;. Neither is clearly &quot;the right answer&quot;.
+So &#34;dressing after each step&#34; gives a different result than &#34;dressing at the end&#34;. Neither is clearly &#34;the right answer&#34;.
 
-**Diagnosis:** The toy model doesn&#x27;t have a genuine gauge structure. In LQG, the Wilson line dressing works because:
-1. There&#x27;s a local gauge group (SU(2)) at each vertex.
+**Diagnosis:** The toy model doesn&#39;t have a genuine gauge structure. In LQG, the Wilson line dressing works because:
+1. There&#39;s a local gauge group (SU(2)) at each vertex.
 2. The constraint (Gauss law) generates gauge transformations.
 3. The Wilson line is gauge-covariant and can be composed.
 
 Our toy model has:
 1. A single global constraint H.
 2. No local gauge group.
-3. The &quot;holonomy&quot; U_loop doesn&#x27;t transform covariantly under anything.
+3. The &#34;holonomy&#34; U_loop doesn&#39;t transform covariantly under anything.
 
-**Suggestion:** To implement &quot;dressing&quot; properly, we need a model with genuine local gauge structure. The simplest is a Z_2 lattice gauge theory on the tetrahedron:
+**Suggestion:** To implement &#34;dressing&#34; properly, we need a model with genuine local gauge structure. The simplest is a Z_2 lattice gauge theory on the tetrahedron:
 
 - Each edge e carries a Z_2 variable g_e ∈ {+1, -1}.
 - Each vertex v has a Gauss law constraint: ∏_{e∋v} g_e = 1.
 - Gauge-invariant operators are products of g_e around closed loops (Wilson loops).
 - The deficit angle analog is the Wilson loop around a vertex.
 
-This would be a genuine gauge theory, and &quot;dressing&quot; would be the standard procedure. But it&#x27;s a different model from the qubit spin model.
+This would be a genuine gauge theory, and &#34;dressing&#34; would be the standard procedure. But it&#39;s a different model from the qubit spin model.
 
 Alternatively, we could keep the qubit model but add a gauge structure: e.g., introduce ancilla qubits at vertices that transform under a Z_2 gauge symmetry, with the constraint H enforcing gauge invariance.
 
@@ -1372,17 +1377,17 @@ Let me think about what to actually present.
    - V unitary on W, but no clean phase for w_3
 
 3. **Diagnosis — why dressing fails:**
-   - &quot;Dressing at each step&quot; (compose polar decompositions) ≠ &quot;dressing at the end&quot; (polar decomposition of product)
+   - &#34;Dressing at each step&#34; (compose polar decompositions) ≠ &#34;dressing at the end&#34; (polar decomposition of product)
    - No canonical choice
    - Fundamental reason: toy model lacks local gauge symmetry; H is a single global constraint, not a local Gauss law
-   - LQG analogy breaks at the level of &quot;local gauge transformation&quot;
+   - LQG analogy breaks at the level of &#34;local gauge transformation&#34;
 
 4. **Concrete next step: Z_2 lattice gauge theory on tetrahedron**
    - 6 edge qubits (or 6 classical Z_2 variables)
    - 4 Gauss law constraints (one per vertex)
    - Physical Hilbert space: gauge-invariant states
-   - Wilson loop around vertex: gauge-invariant, natural &quot;deficit angle&quot; analog
-   - &quot;Dressing&quot; is standard: any non-gauge-invariant operator is made gauge-invariant by multiplying by a Wilson line
+   - Wilson loop around vertex: gauge-invariant, natural &#34;deficit angle&#34; analog
+   - &#34;Dressing&#34; is standard: any non-gauge-invariant operator is made gauge-invariant by multiplying by a Wilson line
    - This gives a model where the analogy with LQG actually works
 
 5. **Connection to deficit angle:**
@@ -1390,7 +1395,7 @@ Let me think about what to actually present.
    - To get a continuous deficit angle, need U(1) or SU(2) gauge theory
    - The qubit model was a step toward this but lacked the gauge structure
 
-Let me write this up carefully. I&#x27;ll be honest about the partial negative result and explain what would be needed to get a proper &quot;dressing&quot;.
+Let me write this up carefully. I&#39;ll be honest about the partial negative result and explain what would be needed to get a proper &#34;dressing&#34;.
 
 Actually, let me also compute a couple of things to make the answer more concrete:
 
@@ -1417,30 +1422,30 @@ Good, matches earlier.
 
 Now P_W = I - |u⟩⟨u|/4. Let me verify: u = (1,1,1,1), ||u||² = 4, so |u⟩⟨u|/4 is a rank-1 projector. ✓
 
-**One more check:** the &quot;dressed at each step&quot; version.
+**One more check:** the &#34;dressed at each step&#34; version.
 
-If we define V_ij = polar(P_W U_ij P_W|_W), then compose V_loop = V_42 V_34 V_23. This is unitary on W. Its &quot;phase&quot; for w_3 would be ⟨w_3, V_loop w_3⟩.
+If we define V_ij = polar(P_W U_ij P_W|_W), then compose V_loop = V_42 V_34 V_23. This is unitary on W. Its &#34;phase&#34; for w_3 would be ⟨w_3, V_loop w_3⟩.
 
-Let me try to compute V_23 and see if it&#x27;s manageable.
+Let me try to compute V_23 and see if it&#39;s manageable.
 
 Actually, let me try V_23 = polar(A_23). But A_23 is a 3×3 matrix with messy entries. Computing its polar decomposition by hand is too much work.
 
 Let me instead present the conceptual issues and the suggestion to move to lattice gauge theory.
 
-Actually, I realize I should also discuss whether the polar decomposition approach IS a valid &quot;dressing&quot; or not, and what it would mean physically.
+Actually, I realize I should also discuss whether the polar decomposition approach IS a valid &#34;dressing&#34; or not, and what it would mean physically.
 
-**What&#x27;s the physical interpretation of &quot;dressing&quot;?**
+**What&#39;s the physical interpretation of &#34;dressing&#34;?**
 
-In LQG, a &quot;dressed&quot; operator is one that&#x27;s gauge-invariant. Physical observables must be gauge-invariant. The dressing (Wilson lines) makes the operator gauge-invariant by &quot;transporting&quot; it to a gauge-invariant location.
+In LQG, a &#34;dressed&#34; operator is one that&#39;s gauge-invariant. Physical observables must be gauge-invariant. The dressing (Wilson lines) makes the operator gauge-invariant by &#34;transporting&#34; it to a gauge-invariant location.
 
-In our constrained model, &quot;gauge-invariant&quot; = &quot;commutes with H&quot; = &quot;preserves H eigenspaces&quot;. 
+In our constrained model, &#34;gauge-invariant&#34; = &#34;commutes with H&#34; = &#34;preserves H eigenspaces&#34;. 
 
-The polar-decomposed compression V = polar(P_W U P_W|_W) is NOT gauge-invariant on V (it doesn&#x27;t preserve u, it doesn&#x27;t preserve other H eigenspaces if any). It&#x27;s only &quot;unitary on W&quot; — a construction on the physical subspace.
+The polar-decomposed compression V = polar(P_W U P_W|_W) is NOT gauge-invariant on V (it doesn&#39;t preserve u, it doesn&#39;t preserve other H eigenspaces if any). It&#39;s only &#34;unitary on W&#34; — a construction on the physical subspace.
 
-For a genuine &quot;dressing&quot;, we&#x27;d want an operator on V that:
+For a genuine &#34;dressing&#34;, we&#39;d want an operator on V that:
 1. Commutes with H (preserves all H eigenspaces)
 2. Is unitary on V
-3. Is &quot;as close as possible&quot; to U_loop
+3. Is &#34;as close as possible&#34; to U_loop
 
 The closest such operator: for each H-eigenspace E_n, define V_n = polar(P_n U_loop P_n|_{E_n}). Then V_dressed = ⊕_n V_n.
 
@@ -1467,43 +1472,43 @@ So v_u = -i.
 
 Then V_dressed = V_W ⊕ (-i).
 
-This is a &quot;dressed&quot; holonomy: unitary on V, commutes with H. On W: polar(A). On u: phase -i.
+This is a &#34;dressed&#34; holonomy: unitary on V, commutes with H. On W: polar(A). On u: phase -i.
 
 Good. This is a canonical construction. Let me present this.
 
-But the issue remains: V_W doesn&#x27;t give a clean &quot;phase&quot; for w_3 because ⟨w_3, V_W w_3⟩ is complex of modulus &lt; 1 (since w_3 is not an eigenvector of V_W).
+But the issue remains: V_W doesn&#39;t give a clean &#34;phase&#34; for w_3 because ⟨w_3, V_W w_3⟩ is complex of modulus &lt; 1 (since w_3 is not an eigenvector of V_W).
 
-Hmm. So even the &quot;dressed&quot; holonomy doesn&#x27;t have a clean interpretation as &quot;phase accumulated by the disphenoid state&quot;. This is because the disphenoid state is not an eigenstate of the dressed holonomy.
+Hmm. So even the &#34;dressed&#34; holonomy doesn&#39;t have a clean interpretation as &#34;phase accumulated by the disphenoid state&#34;. This is because the disphenoid state is not an eigenstate of the dressed holonomy.
 
-This suggests that to extract a &quot;geometric phase&quot; we need to think about eigenvectors, not expectation values.
+This suggests that to extract a &#34;geometric phase&#34; we need to think about eigenvectors, not expectation values.
 
-**Or:** the disphenoid state w_3 is not special after all — maybe the &quot;geometric phase&quot; should be defined via some other quantity (e.g., the eigenvalues of V_W, or the phase of det(V_W)).
+**Or:** the disphenoid state w_3 is not special after all — maybe the &#34;geometric phase&#34; should be defined via some other quantity (e.g., the eigenvalues of V_W, or the phase of det(V_W)).
 
 Let me compute det(V_W) = det(A)/|det(A)| = [i/(2√2)] / [1/(2√2)] = i.
 
 So det(V_W) = i, meaning V_W has eigenvalues on the unit circle whose product is i.
 
-det(V_W) = i is a natural &quot;total holonomy phase&quot; for the W sector. It&#x27;s a global phase, not a phase for a specific state.
+det(V_W) = i is a natural &#34;total holonomy phase&#34; for the W sector. It&#39;s a global phase, not a phase for a specific state.
 
-Hmm. This is a possible &quot;deficit angle analog&quot;: the phase of det(V_W).
+Hmm. This is a possible &#34;deficit angle analog&#34;: the phase of det(V_W).
 
 But is this canonical? det(V_W) depends on the choice of basis in W. Changing basis by a unitary Q: A → QAQ†, det(A) → det(A)·det(Q)/det(Q)... no wait, det(QAQ†) = det(A). So det is basis-independent. ✓
 
 So det(V_W) = det(A)/|det(A)| is a canonical phase.
 
-At τ=π/2: det(V_W) = i, so the &quot;phase&quot; is π/2.
+At τ=π/2: det(V_W) = i, so the &#34;phase&#34; is π/2.
 
-Compare to the deficit angle δ_i = π (from the geometric calculation). These don&#x27;t match. Hmm.
+Compare to the deficit angle δ_i = π (from the geometric calculation). These don&#39;t match. Hmm.
 
-But wait, we&#x27;re comparing different things: det(V_W) is a holonomy for the full loop 23→34→42 (going around the triangle 234), not around a single vertex. In the tetrahedron, the loop 234 is the face opposite vertex 1.
+But wait, we&#39;re comparing different things: det(V_W) is a holonomy for the full loop 23→34→42 (going around the triangle 234), not around a single vertex. In the tetrahedron, the loop 234 is the face opposite vertex 1.
 
-Hmm. Also, the &quot;deficit angle&quot; δ_i = π was computed from the tetrahedron geometry, not from holonomy.
+Hmm. Also, the &#34;deficit angle&#34; δ_i = π was computed from the tetrahedron geometry, not from holonomy.
 
-So they&#x27;re different quantities. Not surprising they differ.
+So they&#39;re different quantities. Not surprising they differ.
 
-**OK, I think I&#x27;ve done enough calculation. Let me structure the response.**
+**OK, I think I&#39;ve done enough calculation. Let me structure the response.**
 
-Actually, one more idea. The user asked for &quot;dressing at each step&quot;. Let me at least check if V_23 is nice.
+Actually, one more idea. The user asked for &#34;dressing at each step&#34;. Let me at least check if V_23 is nice.
 
 A_23 (from earlier):
 A_23 = (1/2)[[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
@@ -1513,7 +1518,7 @@ with a = e^{-iπ/4}, a³ = -ia.
 Factor out a/2:
 A_23 = (a/2)[[a², -1, -i/a], [-1, a², -i/a], [-i/a, -i/a, -√2/a]]
 
-a² = -i, -i/a = -i/a = -i·(1/a) = -i·e^{iπ/4} = -i(1+i)/√2 = (1-i)/√2... hmm that&#x27;s e^{-iπ/4} = a.
+a² = -i, -i/a = -i/a = -i·(1/a) = -i·e^{iπ/4} = -i(1+i)/√2 = (1-i)/√2... hmm that&#39;s e^{-iπ/4} = a.
 
 Wait: -i/a = -i·e^{iπ/4} = -i·(1+i)/√2 = (-i+1)/√2 = (1-i)/√2 = e^{-iπ/4} = a. So -i/a = a.
 
@@ -1546,13 +1551,13 @@ This is getting too messy. Let me just note the structure and move on.
 The response should:
 1. Present the calculation for τ=π/2: compression A_loop, polar decomposition, det(V_W) = i.
 2. Note ⟨w_3, A_loop w_3⟩ = 0 — naive phase vanishes.
-3. Present the &quot;dressed holonomy&quot; V_dressed = V_W ⊕ v_u with v_u = -i.
-4. Explain: this is a canonical &quot;dressing at the end&quot; (block-diagonalize w.r.t. H, then polar decompose each block).
-5. Note the issue: &quot;dressing at each step&quot; gives a different result, and neither has a clean interpretation for the disphenoid state.
-6. Diagnose: the toy model lacks local gauge structure, so &quot;dressing&quot; is not canonical in the LQG sense.
+3. Present the &#34;dressed holonomy&#34; V_dressed = V_W ⊕ v_u with v_u = -i.
+4. Explain: this is a canonical &#34;dressing at the end&#34; (block-diagonalize w.r.t. H, then polar decompose each block).
+5. Note the issue: &#34;dressing at each step&#34; gives a different result, and neither has a clean interpretation for the disphenoid state.
+6. Diagnose: the toy model lacks local gauge structure, so &#34;dressing&#34; is not canonical in the LQG sense.
 7. Suggest the concrete next step: Z_2 lattice gauge theory on the tetrahedron, where Wilson lines and gauge invariance have a clean local structure.
 
-Actually, I want to reconsider whether the calculation I did gives useful insight even if the &quot;dressing&quot; doesn&#x27;t work cleanly.
+Actually, I want to reconsider whether the calculation I did gives useful insight even if the &#34;dressing&#34; doesn&#39;t work cleanly.
 
 **Key results from the calculation:**
 - A_loop has det = i/(2√2) ≠ 0, so invertible.
@@ -1560,27 +1565,27 @@ Actually, I want to reconsider whether the calculation I did gives useful insigh
 - V_W = polar(A_loop) is unitary on W with det(V_W) = i.
 - ⟨w_3, V_W w_3⟩ is complex with modulus &lt; 1 (not clean).
 
-The det(V_W) = i is a canonical &quot;total phase&quot; of the holonomy on W. Its argument is π/2.
+The det(V_W) = i is a canonical &#34;total phase&#34; of the holonomy on W. Its argument is π/2.
 
-Is this related to the deficit angle? Not obviously. But maybe there&#x27;s a relationship between arg(det(V_W)) and the geometry.
+Is this related to the deficit angle? Not obviously. But maybe there&#39;s a relationship between arg(det(V_W)) and the geometry.
 
-**One more idea:** maybe arg(det(V_W)) has an interpretation as a &quot;total deficit angle&quot; of the tetrahedron, or of the triangle 234.
+**One more idea:** maybe arg(det(V_W)) has an interpretation as a &#34;total deficit angle&#34; of the tetrahedron, or of the triangle 234.
 
 In Regge calculus, the total deficit over the tetrahedron is related to the Euler characteristic and the sum of angles. For a tetrahedron in flat space, sum of all 12 face angles (4 faces × 3 angles each) = 4π. The total deficit = 4π - 4π = 0 for flat tetrahedron. For curved tetrahedron, could be nonzero.
 
-Hmm, but we have δ_i = π at each vertex (from earlier), so total deficit = 4π. That&#x27;s the maximum possible (each deficit bounded by 2π)... 
+Hmm, but we have δ_i = π at each vertex (from earlier), so total deficit = 4π. That&#39;s the maximum possible (each deficit bounded by 2π)... 
 
-Actually wait, our tetrahedron was &quot;flat&quot; in the sense that all triangles have angles summing to π, but each vertex has deficit π. This is NOT a flat tetrahedron — it&#x27;s a tetrahedron with maximal curvature at each vertex.
+Actually wait, our tetrahedron was &#34;flat&#34; in the sense that all triangles have angles summing to π, but each vertex has deficit π. This is NOT a flat tetrahedron — it&#39;s a tetrahedron with maximal curvature at each vertex.
 
 For a regular tetrahedron in flat 3D space, each vertex has 3 equilateral triangles, so sum of angles = 3·60° = 180° = π, deficit = 2π - π = π. So regular tetrahedron in flat space has δ = π at each vertex!
 
-Hmm, but a regular tetrahedron in flat space is &quot;flat&quot; — it embeds in R³ without curvature. The deficit angle is about intrinsic curvature on the surface. A regular tetrahedron&#x27;s surface is intrinsically flat except at vertices. So yes, δ = π at each vertex for a regular tetrahedron. ✓
+Hmm, but a regular tetrahedron in flat space is &#34;flat&#34; — it embeds in R³ without curvature. The deficit angle is about intrinsic curvature on the surface. A regular tetrahedron&#39;s surface is intrinsically flat except at vertices. So yes, δ = π at each vertex for a regular tetrahedron. ✓
 
-OK so our &quot;disphenoid&quot; with all δ = π is like a regular tetrahedron&#x27;s surface — intrinsically flat except at vertices with maximal curvature.
+OK so our &#34;disphenoid&#34; with all δ = π is like a regular tetrahedron&#39;s surface — intrinsically flat except at vertices with maximal curvature.
 
 Interesting but maybe not directly related to det(V_W) = i.
 
-Alright, let me write the response. I&#x27;ll be concise and honest about what&#x27;s been calculated and what remains open.
+Alright, let me write the response. I&#39;ll be concise and honest about what&#39;s been calculated and what remains open.
 
 Let me also reconsider the algebra for A_loop. Let me re-verify the matrix entries.
 
@@ -1592,17 +1597,17 @@ But U_loop maps V → V. In general U_loop(w) is NOT in W for w ∈ W. So P_W U_
 
 OK so A_loop: W → W is the compression. ✓
 
-Let me also reconsider: the &quot;physical&quot; holonomy should be a map from W to W. The naive U_loop doesn&#x27;t do this. The compression A_loop does, but isn&#x27;t unitary. The polar decomposition V_W = polar(A_loop) is unitary on W.
+Let me also reconsider: the &#34;physical&#34; holonomy should be a map from W to W. The naive U_loop doesn&#39;t do this. The compression A_loop does, but isn&#39;t unitary. The polar decomposition V_W = polar(A_loop) is unitary on W.
 
-So V_W is the &quot;dressed holonomy&quot;. det(V_W) = i is its total phase.
+So V_W is the &#34;dressed holonomy&#34;. det(V_W) = i is its total phase.
 
 I think this is a clean result. Let me present it.
 
-Actually, one more subtlety I want to note: P_W U_loop P_W is a compression of a unitary U_loop. The compression of a unitary is a contraction (norm ≤ 1). Its polar decomposition V_W is a unitary that&#x27;s &quot;as close as possible&quot; to the compression. But V_W is NOT equal to P_W U_loop P_W (unless U_loop preserves W).
+Actually, one more subtlety I want to note: P_W U_loop P_W is a compression of a unitary U_loop. The compression of a unitary is a contraction (norm ≤ 1). Its polar decomposition V_W is a unitary that&#39;s &#34;as close as possible&#34; to the compression. But V_W is NOT equal to P_W U_loop P_W (unless U_loop preserves W).
 
-Also: the &quot;dressing at each step&quot; would be V_42 V_34 V_23 where V_ij = polar(P_W U_ij P_W|_W). This is different from V_W = polar(P_W U_loop P_W|_W) in general.
+Also: the &#34;dressing at each step&#34; would be V_42 V_34 V_23 where V_ij = polar(P_W U_ij P_W|_W). This is different from V_W = polar(P_W U_loop P_W|_W) in general.
 
-Which is &quot;more physical&quot;? Neither is obviously right. This is the ambiguity.
+Which is &#34;more physical&#34;? Neither is obviously right. This is the ambiguity.
 
 **Final structure for response:**
 
@@ -1610,9 +1615,9 @@ Which is &quot;more physical&quot;? Neither is obviously right. This is the ambi
 2. Explicit U_loop action.
 3. Compute compression A = P_W U_loop P_W|_W: matrix, Tr, det, eigenvalues of A†A.
 4. Compute polar decomposition V_W = polar(A): det(V_W) = i.
-5. The &quot;dressed holonomy&quot; V_dressed = V_W ⊕ v_u with v_u = -i (from ⟨u, U_loop u⟩).
+5. The &#34;dressed holonomy&#34; V_dressed = V_W ⊕ v_u with v_u = -i (from ⟨u, U_loop u⟩).
 6. Note: ⟨w_3, A w_3⟩ = 0 (naive phase fails); det(V_W) = i is canonical but not directly tied to disphenoid state.
-7. Discuss &quot;dressing at each step&quot; vs &quot;at the end&quot;: different results, no canonical choice.
+7. Discuss &#34;dressing at each step&#34; vs &#34;at the end&#34;: different results, no canonical choice.
 8. Diagnosis: toy model lacks local gauge structure.
 9. Suggestion: Z_2 or U(1) lattice gauge theory on tetrahedron.
 
@@ -1633,23 +1638,27 @@ The U(1) lattice gauge theory on tetrahedron would be:
 - Wilson loop: W_v = ∏_{e in loop around v} e^{iθ_e}
 - Deficit angle: δ_v = arg(W_v)
 
-This is a genuine lattice gauge theory, and &quot;dressing&quot; is standard. It&#x27;s the natural analog of LQG on a finite graph.
+This is a genuine lattice gauge theory, and &#34;dressing&#34; is standard. It&#39;s the natural analog of LQG on a finite graph.
 
 But this is a different model from the qubit spin model. The qubit spin model was an attempt to get geometry from quantum correlations; the lattice gauge theory is more directly about holonomy and curvature.
 
-I should present this as the natural next step, not as the &quot;solution&quot; to the toy model.
+I should present this as the natural next step, not as the &#34;solution&#34; to the toy model.
 
 OK let me write.
 
 Actually, hmm, I realize the response is getting very long. Let me be strategic about length.
 
-I&#x27;ll aim for:
+I&#39;ll aim for:
 - Section 1: Calculation results (compression matrix, eigenvalues, polar decomposition, dressed holonomy)
-- Section 2: Diagnosis (why dressing doesn&#x27;t give clean phase)
+- Section 2: Diagnosis (why dressing doesn&#39;t give clean phase)
 - Section 3: Next step (lattice gauge theory)
 
-Let me write it now.</div></div></div></details>
-          <div class="md-body"><p>Tein laskun τ=π/2-pisteessä, \(J=\omega/2\), yhden alaspin-spinin sektorissa. Tulos on osittain positiivinen: <strong>"dressattu holonomia" on olemassa ja kanoninen, mutta se ei anna puhdasta vaihetta disphenoiditilalle.</strong> Se kertoo myös, miksi LQG-analogia ei toimi sellaisenaan.</p>
+Let me write it now.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Tein laskun τ=π/2-pisteessä, \(J=\omega/2\), yhden alaspin-spinin sektorissa. Tulos on osittain positiivinen: <strong>"dressattu holonomia" on olemassa ja kanoninen, mutta se ei anna puhdasta vaihetta disphenoiditilalle.</strong> Se kertoo myös, miksi LQG-analogia ei toimi sellaisenaan.</p>
 <hr>
 <h2>1. Lähtötiedot</h2>
 <p>Aiemmasta:</p>
@@ -1757,15 +1766,17 @@ V_{\rm loop}^{\rm step}=V_{42}V_{34}V_{23}.
 </ul>
 <p>Se on <strong>eri malli</strong> kuin kubittispin-malli, mutta se on se rakenne, jota LQG-analogiasi vaatii. Kubittispin-malli oli askel kohti geometriaa korrelaatioista; \(U(1)\)-hilagauge-teoria on askel kohti holonomiaa kaarevuudesta.</p>
 <p>Jos haluat, seuraavaksi voi laskea <strong>\(U(1)\)-hilagauge-teorian tetraedrillä</strong>: Gauss-lain fysikaalisen avaruuden dimensio, Wilson-silmukoiden spektri ja niiden suhde tetraedrin geometriaan. Se on konkreettinen ja laskettavissa oleva seuraava askel, ja se vie Q4:n (kärkikohtainen kaarevuus) ja Q4f:n (dressatun holonomian olemassaolo) aidosti eteenpäin.</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="015.html">← #015</a><a href="../index.html">↑ Arkisto</a><a href="017.html">#017 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="015.html">← #015</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="017.html">#017 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

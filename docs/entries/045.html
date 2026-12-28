@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#045 Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1] — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,36 +24,41 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/045.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#045 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:17</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1]</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/045.md">clean/045.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:17</span></div>
-          
-          <div class="md-body"><p>Edetään A ja B avulla. Kirjoitatko Colab koodin, joka ajaa joko A tai B tai sekä A ja B ja jonka tulosteen konsoilissa voin sitten näyttää sinulle analyysiäsi varten?</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#045 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:17</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1]</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/045.md">clean/045.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:17</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 40.7 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 40.737179968 s</div><div class="thinking-text">The user wants a Colab notebook that does (A) and (B) from CURRENT_STATE.md. Let me write a self-contained Python script that:
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:17</span></div>
+  <div class="md-body"><p>Edetään A ja B avulla. Kirjoitatko Colab koodin, joka ajaa joko A tai B tai sekä A ja B ja jonka tulosteen konsoilissa voin sitten näyttää sinulle analyysiäsi varten?</p></div>
+</section>
+
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:17</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 40.7 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 40.737179968 s</div>
+        <div class="thinking-text">The user wants a Colab notebook that does (A) and (B) from CURRENT_STATE.md. Let me write a self-contained Python script that:
 
 1. Reconstructs the 14 simplices with the 8 vertices
 2. Computes all 40 triangles
@@ -74,7 +79,7 @@ with a_j = b_j = j³ for j=1..5, and φ = (0, π/2, π, 4π/3, 5π/3).
 
 Wait, this is 4D coordinates. The triangles are 3-vertex subsets, and 4-simplices are 5-vertex subsets. For each triangle T in a 4-simplex σ⁴, we compute the dihedral angle θ(σ⁴, T) — the angle between the two tetrahedral faces of σ⁴ that share T.
 
-Actually in 4D, a triangle (2-simplex) is contained in a 4-simplex. The &quot;dihedral angle&quot; for a triangle is the angle between the two tetrahedra that meet at that triangle within the 4-simplex. Wait, a 4-simplex has 5 tetrahedral faces. Each triangle is shared by exactly 2 tetrahedra within the simplex (there are C(5,3) = 10 triangles, and each is in exactly 2 of the 5 tetrahedra... wait no).
+Actually in 4D, a triangle (2-simplex) is contained in a 4-simplex. The &#34;dihedral angle&#34; for a triangle is the angle between the two tetrahedra that meet at that triangle within the 4-simplex. Wait, a 4-simplex has 5 tetrahedral faces. Each triangle is shared by exactly 2 tetrahedra within the simplex (there are C(5,3) = 10 triangles, and each is in exactly 2 of the 5 tetrahedra... wait no).
 
 Let me think again. A 4-simplex has 5 vertices. Its faces are:
 - 5 tetrahedra (4-vertex subsets)
@@ -83,19 +88,19 @@ Let me think again. A 4-simplex has 5 vertices. Its faces are:
 
 A given triangle (3 vertices) is contained in exactly 2 tetrahedra of the 4-simplex: the triangle + one of the two remaining vertices. So the dihedral angle at a triangle between these two tetrahedra is the angle relevant for Regge calculus.
 
-In 4D, the &quot;deficit angle&quot; δ_T at a triangle is 2π - Σ_σ θ(σ, T), where the sum runs over all 4-simplices containing T. Wait but a triangle in 4D has a 2D normal space. The deficit angle in 4D is actually a deficit angle in the 2D normal space, which is a rotation... hmm.
+In 4D, the &#34;deficit angle&#34; δ_T at a triangle is 2π - Σ_σ θ(σ, T), where the sum runs over all 4-simplices containing T. Wait but a triangle in 4D has a 2D normal space. The deficit angle in 4D is actually a deficit angle in the 2D normal space, which is a rotation... hmm.
 
-Actually, for Regge calculus in 4D, the deficit at a triangle is a rotation in the 2-plane orthogonal to the triangle, not a scalar. But for the purpose of this study, it seems they&#x27;re treating it as a scalar: δ_T = 2π - Σ_σ θ(σ, T), where θ is the dihedral angle between the two tetrahedra of σ containing T (measured in the 2-plane orthogonal to T within σ).
+Actually, for Regge calculus in 4D, the deficit at a triangle is a rotation in the 2-plane orthogonal to the triangle, not a scalar. But for the purpose of this study, it seems they&#39;re treating it as a scalar: δ_T = 2π - Σ_σ θ(σ, T), where θ is the dihedral angle between the two tetrahedra of σ containing T (measured in the 2-plane orthogonal to T within σ).
 
-Hmm, this is a simplification but it&#x27;s what the current state describes. Let me use this.
+Hmm, this is a simplification but it&#39;s what the current state describes. Let me use this.
 
-Actually let me re-read: &quot;kukin kolmion sisältävä 4-simplikaatio antaa yhden dihedral-kulman θ (ei kahta): δ_t = 2π - Σ_{σ⁴ ⊃ t} θ(σ⁴, t)&quot;
+Actually let me re-read: &#34;kukin kolmion sisältävä 4-simplikaatio antaa yhden dihedral-kulman θ (ei kahta): δ_t = 2π - Σ_{σ⁴ ⊃ t} θ(σ⁴, t)&#34;
 
 OK so for each 4-simplex σ containing triangle t, we compute θ(σ, t) = the dihedral angle in σ between the two tetrahedra (faces of σ) that contain t. Then δ_t = 2π - Σ θ.
 
-Wait but in 4D, this doesn&#x27;t quite work as a single scalar because the deficit is genuinely a bivector/rotation. But maybe the code computes it differently — let me look at the actual computation.
+Wait but in 4D, this doesn&#39;t quite work as a single scalar because the deficit is genuinely a bivector/rotation. But maybe the code computes it differently — let me look at the actual computation.
 
-Actually — a simpler way: in 3D, dihedral angles work this way (scalar). In 4D, the analog is that at each triangle, the 2-plane orthogonal to it accumulates rotations, and the deficit is a rotation angle in SO(2). It&#x27;s still a scalar if you take the magnitude or if all contributions are in the same plane. Let me just do the scalar computation as described:
+Actually — a simpler way: in 3D, dihedral angles work this way (scalar). In 4D, the analog is that at each triangle, the 2-plane orthogonal to it accumulates rotations, and the deficit is a rotation angle in SO(2). It&#39;s still a scalar if you take the magnitude or if all contributions are in the same plane. Let me just do the scalar computation as described:
 
 For each 4-simplex, for each triangle t, compute the dihedral angle between the two tetrahedra of σ containing t.
 
@@ -107,12 +112,12 @@ Let me be concrete:
 - The two tetrahedra containing t are: (v₀,v₁,v₂,u₁) and (v₀,v₁,v₂,u₂)
 
 To compute the dihedral angle at t between these two tetrahedra:
-- The 3D subspace spanned by t&#x27;s edges is the same for both tetrahedra (call it V)
-- The remaining dimension is orthogonal to V: 1D in 4D, so there&#x27;s a 1D normal direction? No wait, t is 2D, 4-simplex is 4D, so the orthogonal complement is 2D.
+- The 3D subspace spanned by t&#39;s edges is the same for both tetrahedra (call it V)
+- The remaining dimension is orthogonal to V: 1D in 4D, so there&#39;s a 1D normal direction? No wait, t is 2D, 4-simplex is 4D, so the orthogonal complement is 2D.
 
-Wait: triangle t = 2D simplex. Within the 4-simplex (4D), the orthogonal complement is 2-dimensional. The two tetrahedra of the 4-simplex containing t each span t + one extra vertex, so they&#x27;re 3D.
+Wait: triangle t = 2D simplex. Within the 4-simplex (4D), the orthogonal complement is 2-dimensional. The two tetrahedra of the 4-simplex containing t each span t + one extra vertex, so they&#39;re 3D.
 
-The dihedral angle between the two tetrahedra at t: within the 2D normal space, the two tetrahedra intersect t at &quot;lines&quot; (rays from t) — the two extra vertices project to two points in the 2D normal space. The angle between these two projections is the dihedral angle.
+The dihedral angle between the two tetrahedra at t: within the 2D normal space, the two tetrahedra intersect t at &#34;lines&#34; (rays from t) — the two extra vertices project to two points in the 2D normal space. The angle between these two projections is the dihedral angle.
 
 Actually, more precisely: 
 - Take the barycenter of t, call it c_t
@@ -127,7 +132,7 @@ def dihedral_angle_at_triangle(v0, v1, v2, u1, u2):
     # edges of triangle
     e1 = v1 - v0
     e2 = v2 - v0
-    # build orthonormal basis for triangle&#x27;s plane
+    # build orthonormal basis for triangle&#39;s plane
     b1 = e1 / norm(e1)
     b2 = e2 - dot(e2, b1) * b1
     b2 = b2 / norm(b2)
@@ -146,19 +151,19 @@ def dihedral_angle_at_triangle(v0, v1, v2, u1, u2):
     return theta
 ```
 
-Wait but there&#x27;s a subtlety: the &quot;dihedral angle&quot; in 4D Regge calculus — is it the angle between the two tetrahedra, or the interior angle of the simplex? Let me think.
+Wait but there&#39;s a subtlety: the &#34;dihedral angle&#34; in 4D Regge calculus — is it the angle between the two tetrahedra, or the interior angle of the simplex? Let me think.
 
 In 3D, the dihedral angle at an edge between two triangles in a tetrahedron is the angle in the plane perpendicular to the edge. In 4D, the dihedral angle at a triangle between two tetrahedra in a 4-simplex is the angle in the 2-plane perpendicular to the triangle.
 
 The Regge deficit is defined as: at a triangle t, the deficit angle δ_t = 2π - Σ θ(σ, t), where the sum is over 4-simplices containing t. This requires that the normal space to t (which is 2D) can be given an orientation, and the angles θ are accumulated in the same direction.
 
-But wait — if there are multiple 4-simplices around t, their dihedral angles need to be added up correctly in the 2D normal space. The issue is that in 4D, the deficit is a rotation in SO(2), not a scalar. However, for the purposes of this study it looks like they&#x27;re computing it as a scalar.
+But wait — if there are multiple 4-simplices around t, their dihedral angles need to be added up correctly in the 2D normal space. The issue is that in 4D, the deficit is a rotation in SO(2), not a scalar. However, for the purposes of this study it looks like they&#39;re computing it as a scalar.
 
-Hmm, actually let me reconsider. In the original Regge paper for 4D, the deficit at each triangle is defined as: &quot;the sum of the dihedral angles at that triangle in the 4-simplices containing it, subtracted from 2π&quot;. This assumes the deficit is small and can be treated as a scalar. This is the standard &quot;scalar Regge calculus&quot; in 4D, which is an approximation.
+Hmm, actually let me reconsider. In the original Regge paper for 4D, the deficit at each triangle is defined as: &#34;the sum of the dihedral angles at that triangle in the 4-simplices containing it, subtracted from 2π&#34;. This assumes the deficit is small and can be treated as a scalar. This is the standard &#34;scalar Regge calculus&#34; in 4D, which is an approximation.
 
 Alternatively, maybe the code is using the 3+1D or some 4D-specific simplification. Let me just go with the scalar formula as described in CURRENT_STATE.
 
-Actually — looking at the original context: 4D Regge calculus with δ_t = 2π - Σ θ_t. This is indeed the standard scalar formula. The full 4D Regge calculus needs bivectors, but the scalar version is what they&#x27;re using to test flatness.
+Actually — looking at the original context: 4D Regge calculus with δ_t = 2π - Σ θ_t. This is indeed the standard scalar formula. The full 4D Regge calculus needs bivectors, but the scalar version is what they&#39;re using to test flatness.
 
 OK let me code it up.
 
@@ -174,14 +179,14 @@ def dot(a, b):
 # Vertices
 def make_vertices(a_vals, b_vals, phi_vals):
     V = {}
-    V[&#x27;O&#x27;] = np.array([0., 0., 0., 0.])
-    V[&#x27;A&#x27;] = np.array([1., 0., 0., 0.])
-    V[&#x27;B&#x27;] = np.array([0., 1., 0., 0.])
+    V[&#39;O&#39;] = np.array([0., 0., 0., 0.])
+    V[&#39;A&#39;] = np.array([1., 0., 0., 0.])
+    V[&#39;B&#39;] = np.array([0., 1., 0., 0.])
     for j in range(1, 6):
         a = a_vals[j-1]
         b = b_vals[j-1]
         phi = phi_vals[j-1]
-        V[f&#x27;P{j}&#x27;] = np.array([a, b, np.cos(phi), np.sin(phi)])
+        V[f&#39;P{j}&#39;] = np.array([a, b, np.cos(phi), np.sin(phi)])
     return V
 
 # Default parameters
@@ -191,12 +196,12 @@ phi_default = [0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3]
 
 # Simplices
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 # Collect all triangles
@@ -206,7 +211,7 @@ for sigma in simplices:
     for tri in combinations(sigma, 3):
         triangles.add(tuple(sorted(tri)))
 triangles = sorted(triangles)
-print(f&quot;Number of triangles: {len(triangles)}&quot;)
+print(f&#34;Number of triangles: {len(triangles)}&#34;)
 
 def dihedral_angle(v0, v1, v2, u1, u2):
     # Compute the dihedral angle at triangle (v0,v1,v2) 
@@ -258,20 +263,20 @@ def compute_delta(vertices, simplices, triangles):
 V0 = make_vertices(a_default, b_default, phi_default)
 deltas0 = compute_delta(V0, simplices, triangles)
 flats0 = [t for t, d in deltas0.items() if d is not None and abs(d) &lt; 1e-6]
-print(f&quot;Baseline flat triangles: {len(flats0)}&quot;)
+print(f&#34;Baseline flat triangles: {len(flats0)}&#34;)
 for t in flats0:
-    print(f&quot;  {t}&quot;)
+    print(f&#34;  {t}&#34;)
 ```
 
-Hmm wait, &quot;flat&quot; is defined with some threshold. Looking at CURRENT_STATE, they say |δ_T| = 0 exactly for 8 triangles, and then &quot;near-flat&quot; |δ| &lt; 0.1 for 4 more. But also they said 8/40 flat exactly.
+Hmm wait, &#34;flat&#34; is defined with some threshold. Looking at CURRENT_STATE, they say |δ_T| = 0 exactly for 8 triangles, and then &#34;near-flat&#34; |δ| &lt; 0.1 for 4 more. But also they said 8/40 flat exactly.
 
-Wait — &quot;Eksaktisti flateja kolmioita (δ_T = 0) on 8/40&quot;. So the threshold is very tight (maybe 1e-10 or so from numerical precision).
+Wait — &#34;Eksaktisti flateja kolmioita (δ_T = 0) on 8/40&#34;. So the threshold is very tight (maybe 1e-10 or so from numerical precision).
 
 Let me set the threshold to 1e-8 or so and see.
 
-Actually for numerical reasons it&#x27;s probably better to use a threshold like 1e-6 and report exact vs near-exact.
+Actually for numerical reasons it&#39;s probably better to use a threshold like 1e-6 and report exact vs near-exact.
 
-OK let me also think about the perturbation: &quot;phi1 - 0.5&quot; means subtracting 0.5 from phi_1. And &quot;phi3 + 0.5&quot; means adding 0.5 to phi_3.
+OK let me also think about the perturbation: &#34;phi1 - 0.5&#34; means subtracting 0.5 from phi_1. And &#34;phi3 + 0.5&#34; means adding 0.5 to phi_3.
 
 phi_1 is j=1, phi_3 is j=3.
 
@@ -281,17 +286,17 @@ So the two perturbation cases are:
 
 Let me build the code.
 
-For (B), we scan phi_1 in [-1, 1] with a dense grid. But wait — &quot;scan φ₁ ∈ [−1, +1] tiheällä hilalla&quot;. So we&#x27;re varying phi_1 in [-1, 1]? Or is phi_1 varying around its default? Let me re-read.
+For (B), we scan phi_1 in [-1, 1] with a dense grid. But wait — &#34;scan φ₁ ∈ [−1, +1] tiheällä hilalla&#34;. So we&#39;re varying phi_1 in [-1, 1]? Or is phi_1 varying around its default? Let me re-read.
 
-The default phi_1 = 0. The range [-1, +1] is around zero. So we&#x27;re scanning phi_1 from -1 to +1 (the default is 0).
+The default phi_1 = 0. The range [-1, +1] is around zero. So we&#39;re scanning phi_1 from -1 to +1 (the default is 0).
 
 Actually maybe they mean the perturbation of phi_1 in range [-1, +1] — i.e., phi_1 ∈ [default - 1, default + 1] = [-1, 1]. Same thing since default is 0.
 
-But also &quot;phi1 - 0.5&quot; gave a flat triangle failure, so the interesting region is around phi_1 = -0.5. And phi_3 = π + 0.5 = 3.6416... is where the other one failed. So we should scan around those.
+But also &#34;phi1 - 0.5&#34; gave a flat triangle failure, so the interesting region is around phi_1 = -0.5. And phi_3 = π + 0.5 = 3.6416... is where the other one failed. So we should scan around those.
 
 Let me scan phi_1 in [-1, 1] (a range including -0.5), and separately track which triangles remain flat and which disappear/appear.
 
-Actually — let me re-read step (B): &quot;Skannaa φ₁ ∈ [−1, +1] tiheällä hilalla: missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät ja uudet flatit syntyvät (onko flatness-lokus jatkuva käyrä/monisto)?&quot;
+Actually — let me re-read step (B): &#34;Skannaa φ₁ ∈ [−1, +1] tiheällä hilalla: missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät ja uudet flatit syntyvät (onko flatness-lokus jatkuva käyrä/monisto)?&#34;
 
 So scan phi_1 in [-1, 1], watch when (A,B,P3) and (O,P1,P3) lose flatness, and watch when new flat triangles appear.
 
@@ -299,14 +304,14 @@ Let me build this properly. Also — we should track all 40 triangles for flatne
 
 Let me also add a secondary scan for phi_3 around its interesting region.
 
-Here&#x27;s the plan for the notebook:
+Here&#39;s the plan for the notebook:
 
 1. Reconstruct geometry and baseline
 2. Verify 8 flat triangles match the known list from CURRENT_STATE
 3. (A) Perturbations at phi_1 - 0.5 and phi_3 + 0.5: identify new flat triangles, compare to baseline
 4. (B) Scan phi_1 in [-1, 1] with dense grid: for each phi_1 value, track which triangles are flat, find critical points where flatness is lost/gained
 
-Let me write the code. I&#x27;ll be careful about robustness — numerical thresholds, edge cases.
+Let me write the code. I&#39;ll be careful about robustness — numerical thresholds, edge cases.
 
 ```python
 import numpy as np
@@ -319,32 +324,32 @@ b_base = np.array([1, 8, 27, 64, 125], dtype=float)
 phi_base = np.array([0., np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 # collect triangles
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
-print(f&quot;Total triangles: {len(triangles)}&quot;)
+print(f&#34;Total triangles: {len(triangles)}&#34;)
 
 # known flats from CURRENT_STATE
 KNOWN_FLATS = [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;),
+    (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 KNOWN_FLATS_SORTED = [tuple(sorted(t)) for t in KNOWN_FLATS]
 
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]),
+         &#39;A&#39;: np.array([1.,0.,0.,0.]),
+         &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for i in range(5):
         j = i + 1
-        V[f&#x27;P{j}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f&#39;P{j}&#39;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -397,25 +402,25 @@ def find_flats(deltas, threshold=1e-6):
 V0 = make_vertices(a_base, b_base, phi_base)
 d0 = compute_deltas(V0, simplices, triangles)
 flats0 = find_flats(d0, threshold=1e-6)
-print(f&quot;\nBaseline flats (|δ| &lt; 1e-6): {len(flats0)}&quot;)
+print(f&#34;\nBaseline flats (|δ| &lt; 1e-6): {len(flats0)}&#34;)
 for t in flats0:
-    print(f&quot;  {t}  δ = {d0[t]:.3e}&quot;)
+    print(f&#34;  {t}  δ = {d0[t]:.3e}&#34;)
 
 # verify against known
 matches = set(flats0) == set(KNOWN_FLATS_SORTED)
-print(f&quot;\nMatch with CURRENT_STATE known flats: {matches}&quot;)
+print(f&#34;\nMatch with CURRENT_STATE known flats: {matches}&#34;)
 if not matches:
-    print(&quot;  In baseline but not in KNOWN_FLATS:&quot;, set(flats0) - set(KNOWN_FLATS_SORTED))
-    print(&quot;  In KNOWN_FLATS but not in baseline:&quot;, set(KNOWN_FLATS_SORTED) - set(flats0))
+    print(&#34;  In baseline but not in KNOWN_FLATS:&#34;, set(flats0) - set(KNOWN_FLATS_SORTED))
+    print(&#34;  In KNOWN_FLATS but not in baseline:&#34;, set(KNOWN_FLATS_SORTED) - set(flats0))
 
 # ==== (A) Perturbations ====
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;(A) TWO TARGETED PERTURBATIONS&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;(A) TWO TARGETED PERTURBATIONS&#34;)
+print(&#34;=&#34;*70)
 
 cases = [
-    (&quot;phi1 - 0.5&quot;, phi_base - np.array([0.5, 0, 0, 0, 0])),
-    (&quot;phi3 + 0.5&quot;, phi_base + np.array([0, 0, 0.5, 0, 0])),
+    (&#34;phi1 - 0.5&#34;, phi_base - np.array([0.5, 0, 0, 0, 0])),
+    (&#34;phi3 + 0.5&#34;, phi_base + np.array([0, 0, 0.5, 0, 0])),
 ]
 for name, phi_new in cases:
     V = make_vertices(a_base, b_base, phi_new)
@@ -423,38 +428,38 @@ for name, phi_new in cases:
     flats = find_flats(d, threshold=1e-6)
     new_flats = set(flats) - set(flats0)
     lost_flats = set(flats0) - set(flats)
-    print(f&quot;\n--- {name} ---&quot;)
-    print(f&quot;  Total flats: {len(flats)}&quot;)
-    print(f&quot;  New flats (not in baseline): {len(new_flats)}&quot;)
+    print(f&#34;\n--- {name} ---&#34;)
+    print(f&#34;  Total flats: {len(flats)}&#34;)
+    print(f&#34;  New flats (not in baseline): {len(new_flats)}&#34;)
     for t in sorted(new_flats):
-        print(f&quot;    NEW: {t}  δ = {d[t]:.3e}&quot;)
-    print(f&quot;  Lost flats (were flat, no longer): {len(lost_flats)}&quot;)
+        print(f&#34;    NEW: {t}  δ = {d[t]:.3e}&#34;)
+    print(f&#34;  Lost flats (were flat, no longer): {len(lost_flats)}&#34;)
     for t in sorted(lost_flats):
-        print(f&quot;    LOST: {t}  δ = {d[t]:.3e}&quot;)
-    print(f&quot;  Full flat list:&quot;)
+        print(f&#34;    LOST: {t}  δ = {d[t]:.3e}&#34;)
+    print(f&#34;  Full flat list:&#34;)
     for t in flats:
-        print(f&quot;    {t}  δ = {d[t]:.3e}&quot;)
+        print(f&#34;    {t}  δ = {d[t]:.3e}&#34;)
 ```
 
-For (B), I&#x27;ll scan phi_1 in [-1, 1] with maybe 201 points (step 0.01), and record for each phi_1 which triangles are flat. Then I&#x27;ll identify:
+For (B), I&#39;ll scan phi_1 in [-1, 1] with maybe 201 points (step 0.01), and record for each phi_1 which triangles are flat. Then I&#39;ll identify:
 - The phi_1 range where (A,B,P3) is flat
 - The phi_1 range where (O,P1,P3) is flat  
 - Any new flats appearing/disappearing
 - Critical points
 
-Actually let me use a finer grid and also track &quot;near flatness&quot; metric for stability.
+Actually let me use a finer grid and also track &#34;near flatness&#34; metric for stability.
 
-Hmm — but there&#x27;s a subtlety: as phi_1 changes, some triangles might pass through flatness at a single point (not an interval). So I should track the minimum |δ| achieved for each triangle across the scan, and the phi_1 value where it&#x27;s achieved. If min|δ| is close to 0 at some phi_1, that&#x27;s a &quot;flatness event&quot;.
+Hmm — but there&#39;s a subtlety: as phi_1 changes, some triangles might pass through flatness at a single point (not an interval). So I should track the minimum |δ| achieved for each triangle across the scan, and the phi_1 value where it&#39;s achieved. If min|δ| is close to 0 at some phi_1, that&#39;s a &#34;flatness event&#34;.
 
 Let me also design this to output concise data that can be pasted into chat for my analysis.
 
-Let me also do a second scan for phi_3 around π (default) since phi_3 + 0.5 caused an event. Actually — the user asked for (A) and (B). Let me stay focused, but add phi_3 scan as bonus if it&#x27;s easy. Hmm, let me re-read: step B mentions specifically &quot;Skannaa φ₁ ∈ [−1, +1]&quot;. So just phi_1.
+Let me also do a second scan for phi_3 around π (default) since phi_3 + 0.5 caused an event. Actually — the user asked for (A) and (B). Let me stay focused, but add phi_3 scan as bonus if it&#39;s easy. Hmm, let me re-read: step B mentions specifically &#34;Skannaa φ₁ ∈ [−1, +1]&#34;. So just phi_1.
 
 But phi_3 + 0.5 also triggered an event in (A). Maybe I should also scan phi_3 around π. Let me add it as an optional second scan in the notebook.
 
-Actually, let me keep it clean and only do what was asked. I&#x27;ll add a note that phi_3 scan can be done next.
+Actually, let me keep it clean and only do what was asked. I&#39;ll add a note that phi_3 scan can be done next.
 
-Hmm, but if (A) reveals events at both phi_1 - 0.5 and phi_3 + 0.5, then scanning phi_1 alone won&#x27;t tell us about the phi_3 locus. Let me add a phi_3 scan too as &quot;bonus&quot;. Actually, the user said &quot;Edetään A ja B avulla&quot; so let&#x27;s do A and B as specified, but I&#x27;ll also add a phi_3 scan because it&#x27;s cheap and directly informative.
+Hmm, but if (A) reveals events at both phi_1 - 0.5 and phi_3 + 0.5, then scanning phi_1 alone won&#39;t tell us about the phi_3 locus. Let me add a phi_3 scan too as &#34;bonus&#34;. Actually, the user said &#34;Edetään A ja B avulla&#34; so let&#39;s do A and B as specified, but I&#39;ll also add a phi_3 scan because it&#39;s cheap and directly informative.
 
 OK let me finalize. For output — the notebook should print:
 1. Baseline flat list
@@ -462,21 +467,21 @@ OK let me finalize. For output — the notebook should print:
 3. (B) results: scan table showing at which phi_1 values each triangle is flat, critical points
 4. Clear summary for analysis
 
-Let me also think about a subtle issue: the definition of &quot;flat triangle&quot; is δ_T = 0. But numerically, we should look at |δ_T|. And it could be that a triangle appears &quot;flat&quot; only at specific points, or on intervals.
+Let me also think about a subtle issue: the definition of &#34;flat triangle&#34; is δ_T = 0. But numerically, we should look at |δ_T|. And it could be that a triangle appears &#34;flat&#34; only at specific points, or on intervals.
 
 For the scan, let me compute for each triangle across the grid:
 - min |δ| and the phi_1 where it occurs
 - range of phi_1 where |δ| &lt; threshold (say 1e-6)
 
 This gives a nice classification:
-- &quot;Always flat&quot; (flat on entire [-1, 1] or most of it)
-- &quot;Flat on interval [a, b]&quot;
-- &quot;Flat only at point phi_1 = p&quot;
-- &quot;Never flat&quot;
+- &#34;Always flat&#34; (flat on entire [-1, 1] or most of it)
+- &#34;Flat on interval [a, b]&#34;
+- &#34;Flat only at point phi_1 = p&#34;
+- &#34;Never flat&#34;
 
 Let me set up the code with grid points and also refine critical points with finer resolution.
 
-Actually for the &quot;flat only at point&quot; case, a coarse grid would miss it. So for triangles that show near-flatness at some grid point, refine locally.
+Actually for the &#34;flat only at point&#34; case, a coarse grid would miss it. So for triangles that show near-flatness at some grid point, refine locally.
 
 Let me just do:
 - Grid of 401 points in [-1, 1] (step 0.005)  
@@ -517,7 +522,7 @@ for phi1_val in phi1_grid:
         results[tri].append(d if d is not None else np.nan)
 
 # classify each triangle
-print(&quot;\nTriangle classification across phi_1 in [-1, 1]:&quot;)
+print(&#34;\nTriangle classification across phi_1 in [-1, 1]:&#34;)
 for tri in triangles:
     vals = np.array(results[tri])
     abs_vals = np.abs(vals)
@@ -529,39 +534,39 @@ for tri in triangles:
     # flat count
     n_flat = np.sum(abs_vals &lt; 1e-5)
     # check if flat at some point
-    status = &quot;NEVER&quot;
+    status = &#34;NEVER&#34;
     if n_flat == 0:
-        status = &quot;NEVER&quot;
+        status = &#34;NEVER&#34;
     elif n_flat == len(phi1_grid):
-        status = &quot;ALWAYS&quot;
+        status = &#34;ALWAYS&#34;
     else:
         # find intervals
         flat_mask = abs_vals &lt; 1e-5
         # transitions
         transitions = np.where(np.diff(flat_mask.astype(int)) != 0)[0]
-        status = f&quot;INTERVALS near phi1={[phi1_grid[t] for t in transitions]}&quot;
-    print(f&quot;  {tri}: min|δ|={min_abs:.3e} at phi1={min_phi:+.4f}, flat_frac={n_flat}/{len(phi1_grid)}, {status}&quot;)
+        status = f&#34;INTERVALS near phi1={[phi1_grid[t] for t in transitions]}&#34;
+    print(f&#34;  {tri}: min|δ|={min_abs:.3e} at phi1={min_phi:+.4f}, flat_frac={n_flat}/{len(phi1_grid)}, {status}&#34;)
 ```
 
 This should give a good picture. Let me combine everything into a clean notebook.
 
-Also for (A), I need to be careful about what &quot;new flats&quot; means. Current state says &quot;2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&quot;. So at phi1 - 0.5 we have 10 flats: the 8 baseline (some may be lost) plus new ones.
+Also for (A), I need to be careful about what &#34;new flats&#34; means. Current state says &#34;2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&#34;. So at phi1 - 0.5 we have 10 flats: the 8 baseline (some may be lost) plus new ones.
 
-Wait — let me re-read: &quot;Samoissa kohdissa (phi1 - 0.5 ja phi3 + 0.5) ilmestyy 2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&quot;. So the count goes from 8 to 10. But also &quot;(A,B,P3) ja (O,P1,P3) pettävät suurissa perturbaatioissa&quot;. So 2 are lost and 2 new appear, net 8 → 8 - 2 + 4 = 10. Hmm, that&#x27;s not right. Or maybe 8 - 2 + 4 = 10. Or maybe 8 baseline, 2 lost (leaving 6), 4 new (giving 10). Or maybe 8, 2 lost, but those are replaced by new ones elsewhere... 
+Wait — let me re-read: &#34;Samoissa kohdissa (phi1 - 0.5 ja phi3 + 0.5) ilmestyy 2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&#34;. So the count goes from 8 to 10. But also &#34;(A,B,P3) ja (O,P1,P3) pettävät suurissa perturbaatioissa&#34;. So 2 are lost and 2 new appear, net 8 → 8 - 2 + 4 = 10. Hmm, that&#39;s not right. Or maybe 8 - 2 + 4 = 10. Or maybe 8 baseline, 2 lost (leaving 6), 4 new (giving 10). Or maybe 8, 2 lost, but those are replaced by new ones elsewhere... 
 
-Actually let me just run the code and see what comes out. The user can paste the output and I&#x27;ll analyze.
+Actually let me just run the code and see what comes out. The user can paste the output and I&#39;ll analyze.
 
-Actually — let me re-read once more: &quot;Numeerisesti/geometrisesti sidotut (70/72 = 97.2%): (A,B,P3) ja (O,P1,P3) — pettävät suurissa perturbaatioissa phi1 - 0.5 ja phi3 + 0.5&quot;
+Actually — let me re-read once more: &#34;Numeerisesti/geometrisesti sidotut (70/72 = 97.2%): (A,B,P3) ja (O,P1,P3) — pettävät suurissa perturbaatioissa phi1 - 0.5 ja phi3 + 0.5&#34;
 
 So in the 72 runs, 2 runs (out of 72) had these two triangles fail. And in those same cases, 2 new flats appear (total 8 → 10).
 
-But wait, that&#x27;s 2 lost and 2 new = 8 - 2 + 2 = 8. Or if 2 lost and 4 new = 10. Or if the &quot;2 new&quot; refers to 2 new total, meaning total goes from 8 to 10 means 8 + 2 new - 2 lost = 8, not 10. Hmm.
+But wait, that&#39;s 2 lost and 2 new = 8 - 2 + 2 = 8. Or if 2 lost and 4 new = 10. Or if the &#34;2 new&#34; refers to 2 new total, meaning total goes from 8 to 10 means 8 + 2 new - 2 lost = 8, not 10. Hmm.
 
-Unless &quot;2 lost&quot; is only 1 lost, or the baseline of 8 already includes those...
+Unless &#34;2 lost&#34; is only 1 lost, or the baseline of 8 already includes those...
 
 Let me just run and see. The code will tell us definitively.
 
-Also — I realize the &quot;8 flats&quot; in baseline might not exactly match what we compute. Let me verify against the known list from CURRENT_STATE:
+Also — I realize the &#34;8 flats&#34; in baseline might not exactly match what we compute. Let me verify against the known list from CURRENT_STATE:
 - (A,B,O) — this is triangle t
 - (A,B,P2)
 - (A,B,P3)
@@ -571,28 +576,28 @@ Also — I realize the &quot;8 flats&quot; in baseline might not exactly match w
 - (O,P1,P5)
 - (O,P4,P5)
 
-That&#x27;s 8 triangles. OK.
+That&#39;s 8 triangles. OK.
 
-Alright let me write the final code. I want it to be clean, well-commented, and produce output that&#x27;s easy to paste.
+Alright let me write the final code. I want it to be clean, well-commented, and produce output that&#39;s easy to paste.
 
-One concern: robustness of the dihedral angle computation. For degenerate configurations (near-collinear points, etc.), the projection could become zero. I&#x27;ll handle that with the None return.
+One concern: robustness of the dihedral angle computation. For degenerate configurations (near-collinear points, etc.), the projection could become zero. I&#39;ll handle that with the None return.
 
 Another concern: numerical precision. At baseline, we expect δ = 0 exactly for the 8 flat triangles. But floating point might give δ ~ 1e-15. So threshold 1e-6 should be fine, or even 1e-10.
 
-Let me check — a &quot;flat&quot; triangle means the sum of dihedral angles is exactly 2π. But 2π ≈ 6.283185307. For a single 4-simplex, one dihedral angle could be 2π (degenerate) or some value. Hmm actually a triangle is in multiple simplices.
+Let me check — a &#34;flat&#34; triangle means the sum of dihedral angles is exactly 2π. But 2π ≈ 6.283185307. For a single 4-simplex, one dihedral angle could be 2π (degenerate) or some value. Hmm actually a triangle is in multiple simplices.
 
 Wait — in our complex, how many 4-simplices contain each triangle? Let me count.
 
-Triangle (O,A,B): contained in 5 simplices (the 5 &quot;pages&quot;). So δ = 2π - Σ of 5 dihedral angles.
+Triangle (O,A,B): contained in 5 simplices (the 5 &#34;pages&#34;). So δ = 2π - Σ of 5 dihedral angles.
 
 Triangle (A,B,P1): contained in... let me check:
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) - yes
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) - yes
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) - yes
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) - yes
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) - yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;) - yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;) - yes
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;) - yes
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;) - yes
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;) - yes
 
-That&#x27;s 5 simplices. Hmm. Each gives a dihedral angle. Sum must equal 2π for flatness.
+That&#39;s 5 simplices. Hmm. Each gives a dihedral angle. Sum must equal 2π for flatness.
 
 Interesting. So flatness is a nontrivial constraint — 5 angles summing to exactly 2π.
 
@@ -602,15 +607,15 @@ OK the code should work. Let me finalize.
 
 Let me also think about what happens at phi1 = -0.5. The known flats are 8. Which ones fail?
 
-From CURRENT_STATE: &quot;(A,B,P3) ja (O,P1,P3) — pettävät suurissa perturbaatioissa phi1 - 0.5 ja phi3 + 0.5&quot;
+From CURRENT_STATE: &#34;(A,B,P3) ja (O,P1,P3) — pettävät suurissa perturbaatioissa phi1 - 0.5 ja phi3 + 0.5&#34;
 
-So (A,B,P3) and (O,P1,P3) are lost. Then 2 new flats appear. So we have 8 - 2 + 2 = 8? But CURRENT_STATE says total goes to 10. So maybe 4 new, or maybe the &quot;2 new&quot; is per case, so both cases (phi1-0.5 and phi3+0.5) produce 2 new each, and total in each case goes from 8 to 10.
+So (A,B,P3) and (O,P1,P3) are lost. Then 2 new flats appear. So we have 8 - 2 + 2 = 8? But CURRENT_STATE says total goes to 10. So maybe 4 new, or maybe the &#34;2 new&#34; is per case, so both cases (phi1-0.5 and phi3+0.5) produce 2 new each, and total in each case goes from 8 to 10.
 
-Wait — &quot;Samoissa kohdissa (phi1 - 0.5 ja phi3 + 0.5) ilmestyy 2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&quot;. So in each of the two specific points, 2 new appear. Total goes from 8 to 10. But then 2 must be lost for the count to be 8+2-2 = 8. Unless &quot;8 → 10&quot; means in each case. OK if 8 baseline, but only 1 lost (or 2 lost and 4 new), then 8 + 2 new - 0 = 10, or 8 + 4 - 2 = 10...
+Wait — &#34;Samoissa kohdissa (phi1 - 0.5 ja phi3 + 0.5) ilmestyy 2 uutta flat-kolmiota (kokonaismäärä nousee 8 → 10)&#34;. So in each of the two specific points, 2 new appear. Total goes from 8 to 10. But then 2 must be lost for the count to be 8+2-2 = 8. Unless &#34;8 → 10&#34; means in each case. OK if 8 baseline, but only 1 lost (or 2 lost and 4 new), then 8 + 2 new - 0 = 10, or 8 + 4 - 2 = 10...
 
 Ugh, ambiguous. Let me just run the code and see what actually happens. The output will clarify.
 
-OK let me write the final clean code. I&#x27;ll also add nice formatting for the output.
+OK let me write the final clean code. I&#39;ll also add nice formatting for the output.
 
 ```python
 import numpy as np
@@ -626,31 +631,31 @@ b_base = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
-print(f&quot;Triangles: {len(triangles)} (expected 40)&quot;)
+print(f&#34;Triangles: {len(triangles)} (expected 40)&#34;)
 
 KNOWN_FLATS = sorted([tuple(sorted(t)) for t in [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;),
+    (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]])
 
 # =====================================================
 # GEOMETRY
 # =====================================================
 def make_vertices(a, b, phi):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]),
+         &#39;A&#39;: np.array([1.,0.,0.,0.]),
+         &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
+        V[f&#39;P{i+1}&#39;] = np.array([a[i], b[i], np.cos(phi[i]), np.sin(phi[i])])
     return V
 
 def dihedral_angle(v0, v1, v2, u1, u2):
@@ -698,31 +703,31 @@ def all_deltas(a, b, phi):
 # =====================================================
 # BASELINE
 # =====================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;BASELINE (default parameters)&quot;)
-print(&quot;=&quot;*72)
+print(&#34;\n&#34; + &#34;=&#34;*72)
+print(&#34;BASELINE (default parameters)&#34;)
+print(&#34;=&#34;*72)
 d0 = all_deltas(a_base, b_base, phi_base)
 flat_thresh = 1e-6
 
 flats0 = sorted([t for t, d in d0.items() if d is not None and abs(d) &lt; flat_thresh])
-print(f&quot;\nFlats found (|δ| &lt; {flat_thresh}): {len(flats0)}&quot;)
+print(f&#34;\nFlats found (|δ| &lt; {flat_thresh}): {len(flats0)}&#34;)
 for t in flats0:
-    print(f&quot;  {t}  δ = {d0[t]:.3e}&quot;)
-print(f&quot;\nMatch known 8 flat list from CURRENT_STATE: {set(flats0) == set(KNOWN_FLATS)}&quot;)
+    print(f&#34;  {t}  δ = {d0[t]:.3e}&#34;)
+print(f&#34;\nMatch known 8 flat list from CURRENT_STATE: {set(flats0) == set(KNOWN_FLATS)}&#34;)
 if set(flats0) != set(KNOWN_FLATS):
-    print(&quot;  Extra in our result:&quot;, set(flats0) - set(KNOWN_FLATS))
-    print(&quot;  Missing from our result:&quot;, set(KNOWN_FLATS) - set(flats0))
+    print(&#34;  Extra in our result:&#34;, set(flats0) - set(KNOWN_FLATS))
+    print(&#34;  Missing from our result:&#34;, set(KNOWN_FLATS) - set(flats0))
 
 # =====================================================
 # (A) TWO PERTURBATION CASES
 # =====================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;(A) PERTURBATIONS: phi1 - 0.5 and phi3 + 0.5&quot;)
-print(&quot;=&quot;*72)
+print(&#34;\n&#34; + &#34;=&#34;*72)
+print(&#34;(A) PERTURBATIONS: phi1 - 0.5 and phi3 + 0.5&#34;)
+print(&#34;=&#34;*72)
 
 cases = [
-    (&quot;phi1 - 0.5&quot;, phi_base.copy()),
-    (&quot;phi3 + 0.5&quot;, phi_base.copy()),
+    (&#34;phi1 - 0.5&#34;, phi_base.copy()),
+    (&#34;phi3 + 0.5&#34;, phi_base.copy()),
 ]
 cases[0][1][0] -= 0.5  # phi_1 - 0.5
 cases[1][1][2] += 0.5  # phi_3 + 0.5
@@ -732,30 +737,30 @@ for name, phi_new in cases:
     flats = sorted([t for t, v in d.items() if v is not None and abs(v) &lt; flat_thresh])
     new_flats = set(flats) - set(flats0)
     lost_flats = set(flats0) - set(flats)
-    print(f&quot;\n--- {name} ---&quot;)
-    print(f&quot;  Total flats: {len(flats)}&quot;)
-    print(f&quot;  NEW flats (not in baseline):&quot;)
+    print(f&#34;\n--- {name} ---&#34;)
+    print(f&#34;  Total flats: {len(flats)}&#34;)
+    print(f&#34;  NEW flats (not in baseline):&#34;)
     for t in sorted(new_flats):
-        print(f&quot;    + {t}  δ = {d[t]:.3e}&quot;)
-    print(f&quot;  LOST flats (were flat, no longer):&quot;)
+        print(f&#34;    + {t}  δ = {d[t]:.3e}&#34;)
+    print(f&#34;  LOST flats (were flat, no longer):&#34;)
     for t in sorted(lost_flats):
-        print(f&quot;    - {t}  δ = {d[t]:.3e}&quot;)
-    print(f&quot;  All current flats:&quot;)
+        print(f&#34;    - {t}  δ = {d[t]:.3e}&#34;)
+    print(f&#34;  All current flats:&#34;)
     for t in flats:
-        print(f&quot;    {t}  δ = {d[t]:.3e}&quot;)
+        print(f&#34;    {t}  δ = {d[t]:.3e}&#34;)
     
     # also print near-flats (0 &lt; |δ| &lt; 0.1)
     near = sorted([t for t, v in d.items() if v is not None and 0.0 &lt; abs(v) &lt; 0.1])
-    print(f&quot;  Near-flats (0 &lt; |δ| &lt; 0.1): {len(near)}&quot;)
+    print(f&#34;  Near-flats (0 &lt; |δ| &lt; 0.1): {len(near)}&#34;)
     for t in near[:10]:  # limit to avoid too much output
-        print(f&quot;    ~ {t}  δ = {d[t]:.4e}&quot;)
+        print(f&#34;    ~ {t}  δ = {d[t]:.4e}&#34;)
 
 # =====================================================
 # (B) SCAN phi_1 IN [-1, 1]
 # =====================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;(B) SCAN phi_1 in [-1, 1], N=401 grid points&quot;)
-print(&quot;=&quot;*72)
+print(&#34;\n&#34; + &#34;=&#34;*72)
+print(&#34;(B) SCAN phi_1 in [-1, 1], N=401 grid points&#34;)
+print(&#34;=&#34;*72)
 
 N = 401
 phi1_grid = np.linspace(-1.0, 1.0, N)
@@ -771,20 +776,20 @@ for k, phi1_val in enumerate(phi1_grid):
         if d is not None:
             delta_table[i, k] = d
 
-print(f&quot;\nScan complete. Table shape: {delta_table.shape}&quot;)
-print(f&quot;NaNs (degenerate configs): {np.isnan(delta_table).sum()}&quot;)
+print(f&#34;\nScan complete. Table shape: {delta_table.shape}&#34;)
+print(f&#34;NaNs (degenerate configs): {np.isnan(delta_table).sum()}&#34;)
 
 # For each triangle: find min|δ|, range where flat, and classification
-print(&quot;\n--- Triangle-by-triangle classification ---&quot;)
-print(f&quot;{&#x27;triangle&#x27;:25s} {&#x27;min|δ|&#x27;:&gt;10s} {&#x27;@phi1&#x27;:&gt;9s} {&#x27;flat_frac&#x27;:&gt;10s} {&#x27;status&#x27;}&quot;)
-print(&quot;-&quot;*90)
+print(&#34;\n--- Triangle-by-triangle classification ---&#34;)
+print(f&#34;{&#39;triangle&#39;:25s} {&#39;min|δ|&#39;:&gt;10s} {&#39;@phi1&#39;:&gt;9s} {&#39;flat_frac&#39;:&gt;10s} {&#39;status&#39;}&#34;)
+print(&#34;-&#34;*90)
 
 classification = {}
 for i, tri in enumerate(triangles):
     vals = delta_table[i, :]
     abs_vals = np.abs(vals)
     if np.all(np.isnan(vals)):
-        classification[tri] = &quot;DEGENERATE_ALL&quot;
+        classification[tri] = &#34;DEGENERATE_ALL&#34;
         continue
     min_idx = int(np.nanargmin(abs_vals))
     min_abs = abs_vals[min_idx]
@@ -794,32 +799,32 @@ for i, tri in enumerate(triangles):
     n_flat = int(np.sum(flat_mask))
     
     if n_flat == N:
-        status = &quot;ALWAYS_FLAT&quot;
+        status = &#34;ALWAYS_FLAT&#34;
     elif n_flat == 0:
         if min_abs &lt; 1e-3:
-            status = f&quot;TOUCHES_FLAT_AT_{min_phi:+.4f}&quot;
+            status = f&#34;TOUCHES_FLAT_AT_{min_phi:+.4f}&#34;
         else:
-            status = &quot;NEVER_FLAT&quot;
+            status = &#34;NEVER_FLAT&#34;
     else:
         # transitions
         d_int = np.diff(flat_mask.astype(int))
         starts = phi1_grid[:-1][d_int == 1]
         ends = phi1_grid[:-1][d_int == -1]
         intervals = list(zip(starts, ends))
-        status = f&quot;FLAT_INTERVALS({len(intervals)})&quot;
+        status = f&#34;FLAT_INTERVALS({len(intervals)})&#34;
     
     classification[tri] = status
     
     # Only print interesting triangles (those that touch flatness)
     if n_flat &gt; 0 or min_abs &lt; 1e-2:
-        print(f&quot;{str(tri):25s} {min_abs:10.3e} {min_phi:+9.4f} {n_flat:6d}/{N}   {status}&quot;)
+        print(f&#34;{str(tri):25s} {min_abs:10.3e} {min_phi:+9.4f} {n_flat:6d}/{N}   {status}&#34;)
 
 # =====================================================
 # REFINE CRITICAL POINTS
 # =====================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;CRITICAL POINTS — refinement with scipy.optimize&quot;)
-print(&quot;=&quot;*72)
+print(&#34;\n&#34; + &#34;=&#34;*72)
+print(&#34;CRITICAL POINTS — refinement with scipy.optimize&#34;)
+print(&#34;=&#34;*72)
 
 # For each triangle that has min|δ| &lt; 1e-2, refine with minimize_scalar
 def abs_delta(phi1_val, tri):
@@ -831,9 +836,9 @@ def abs_delta(phi1_val, tri):
         return 1e10
     return abs(d)
 
-print(&quot;\nRefined minima (only triangles with min|δ|&lt;1e-2 on grid):&quot;)
-print(f&quot;{&#x27;triangle&#x27;:25s} {&#x27;phi1*&#x27;:&gt;10s} {&#x27;|δ(phi1*)|&#x27;:&gt;12s}&quot;)
-print(&quot;-&quot;*55)
+print(&#34;\nRefined minima (only triangles with min|δ|&lt;1e-2 on grid):&#34;)
+print(f&#34;{&#39;triangle&#39;:25s} {&#39;phi1*&#39;:&gt;10s} {&#39;|δ(phi1*)|&#39;:&gt;12s}&#34;)
+print(&#34;-&#34;*55)
 
 for i, tri in enumerate(triangles):
     vals = delta_table[i, :]
@@ -845,20 +850,20 @@ for i, tri in enumerate(triangles):
     # refine around min_idx
     a_lo = max(-1.0, phi1_grid[max(0, min_idx-2)])
     b_hi = min(1.0, phi1_grid[min(N-1, min_idx+2)])
-    res = minimize_scalar(lambda x: abs_delta(x, tri), bounds=(a_lo, b_hi), method=&#x27;bounded&#x27;,
-                          options={&#x27;xatol&#x27;: 1e-9})
-    print(f&quot;{str(tri):25s} {res.x:+10.6f} {res.fun:12.4e}&quot;)
+    res = minimize_scalar(lambda x: abs_delta(x, tri), bounds=(a_lo, b_hi), method=&#39;bounded&#39;,
+                          options={&#39;xatol&#39;: 1e-9})
+    print(f&#34;{str(tri):25s} {res.x:+10.6f} {res.fun:12.4e}&#34;)
 
 # =====================================================
 # TRACK SPECIFIC KNOWN TRIANGLES
 # =====================================================
-print(&quot;\n&quot; + &quot;=&quot;*72)
-print(&quot;DETAILED TRACKING OF KNOWN FLATS&quot;)
-print(&quot;=&quot;*72)
+print(&#34;\n&#34; + &#34;=&#34;*72)
+print(&#34;DETAILED TRACKING OF KNOWN FLATS&#34;)
+print(&#34;=&#34;*72)
 
 watch_list = [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;),
+    (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 for tri in watch_list:
     tri_sorted = tuple(sorted(tri))
@@ -870,7 +875,7 @@ for tri in watch_list:
     n_flat = int(np.sum(flat_mask))
     if n_flat &gt; 0:
         if n_flat == N:
-            print(f&quot;  {tri}: ALWAYS_FLAT&quot;)
+            print(f&#34;  {tri}: ALWAYS_FLAT&#34;)
         else:
             # find contiguous intervals
             d_int = np.diff(flat_mask.astype(int))
@@ -879,36 +884,36 @@ for tri in watch_list:
             if flat_mask[0]: starts.insert(0, -1.0)
             if flat_mask[-1]: ends.append(1.0)
             intervals = list(zip(starts, ends))
-            print(f&quot;  {tri}: FLAT on intervals: {[(f&#x27;{a:+.4f}&#x27;, f&#x27;{b:+.4f}&#x27;) for a,b in intervals]}&quot;)
+            print(f&#34;  {tri}: FLAT on intervals: {[(f&#39;{a:+.4f}&#39;, f&#39;{b:+.4f}&#39;) for a,b in intervals]}&#34;)
     else:
-        print(f&quot;  {tri}: NEVER_FLAT, min|δ|={np.nanmin(abs_vals):.3e}&quot;)
+        print(f&#34;  {tri}: NEVER_FLAT, min|δ|={np.nanmin(abs_vals):.3e}&#34;)
 ```
 
-Hmm I want to add one more thing: at what phi_1 does (A,B,P3) and (O,P1,P3) start failing? The user&#x27;s (B) says &quot;missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät&quot;. So I want to find the exact boundary.
+Hmm I want to add one more thing: at what phi_1 does (A,B,P3) and (O,P1,P3) start failing? The user&#39;s (B) says &#34;missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät&#34;. So I want to find the exact boundary.
 
-The &quot;refinement&quot; section should find this — the minimum |δ| over the grid will show if they ever hit 0 exactly, and if so, at what phi_1.
+The &#34;refinement&#34; section should find this — the minimum |δ| over the grid will show if they ever hit 0 exactly, and if so, at what phi_1.
 
-But wait — if they&#x27;re flat on an interval (say [-0.2, 0.3]) and then fail, we want to know the boundary of the interval. If they&#x27;re flat only at a point, we want to know the point.
+But wait — if they&#39;re flat on an interval (say [-0.2, 0.3]) and then fail, we want to know the boundary of the interval. If they&#39;re flat only at a point, we want to know the point.
 
-Let me look more carefully at the classification. If (A,B,P3) is flat at phi_1 = 0 (baseline) and stays flat until phi_1 = -0.4, then flat on [-0.4, 0.3] (something like that), then at phi_1 = -0.5 it&#x27;s no longer flat. So we&#x27;d have a flat interval, and the boundary is at some specific phi_1*.
+Let me look more carefully at the classification. If (A,B,P3) is flat at phi_1 = 0 (baseline) and stays flat until phi_1 = -0.4, then flat on [-0.4, 0.3] (something like that), then at phi_1 = -0.5 it&#39;s no longer flat. So we&#39;d have a flat interval, and the boundary is at some specific phi_1*.
 
 Let me detect the boundaries carefully. For each triangle that has some flat interval, find the boundary points (where δ crosses zero).
 
 ```python
 # For triangles with flat intervals, find boundaries
-for tri in [&#x27;A_B_P3&#x27;, &#x27;O_P1_P3&#x27;, ...]:
+for tri in [&#39;A_B_P3&#39;, &#39;O_P1_P3&#39;, ...]:
     ...
 ```
 
 Actually, let me just let the code output the intervals and let me analyze.
 
-But actually the user says &quot;missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät&quot;. So they want the exact phi_1 at which (A,B,P3) and (O,P1,P3) are no longer flat. This means we look at the interval and find the boundary.
+But actually the user says &#34;missä täsmällisessä pisteessä (A,B,P3) ja (O,P1,P3) pettävät&#34;. So they want the exact phi_1 at which (A,B,P3) and (O,P1,P3) are no longer flat. This means we look at the interval and find the boundary.
 
-Also — the perturbed case is phi_1 - 0.5 which is phi_1 = -0.5 (since default is 0). So the &quot;failure&quot; is at phi_1 = -0.5 (or somewhere between -0.5 and 0).
+Also — the perturbed case is phi_1 - 0.5 which is phi_1 = -0.5 (since default is 0). So the &#34;failure&#34; is at phi_1 = -0.5 (or somewhere between -0.5 and 0).
 
 Let me add a fine scan between -1 and 0 to nail this down. Actually the 401-point scan covers [-1, 1] with step 0.005, so that should be fine.
 
-OK let me also make sure the output is really clean and organized so the user can paste it into chat. I&#x27;ll use section headers and clear labels.
+OK let me also make sure the output is really clean and organized so the user can paste it into chat. I&#39;ll use section headers and clear labels.
 
 Let me also add a helper to print the boundary values where triangles transition between flat/not-flat.
 
@@ -923,36 +928,36 @@ Let me finalize:
 
 OK. Let me put it all together.
 
-Also, one more consideration — the scan might be slow if the delta_for_triangle function is called 401 × 40 × 5 = 80,200 times, and each time it loops over 14 simplices. That&#x27;s 401 × 40 × 14 = 224,560 iterations of the outer loop, each doing small math. Should be fast (&lt; 30 sec).
+Also, one more consideration — the scan might be slow if the delta_for_triangle function is called 401 × 40 × 5 = 80,200 times, and each time it loops over 14 simplices. That&#39;s 401 × 40 × 14 = 224,560 iterations of the outer loop, each doing small math. Should be fast (&lt; 30 sec).
 
 Actually wait, delta_for_triangle loops over all 14 simplices per triangle. So per phi_1, we do 40 triangles × 14 simplices = 560 tests, of which only ~5 match. So 401 × 40 × 5 ≈ 80,200 actual dihedral computations. Fast enough.
 
-But we&#x27;re recomputing make_vertices for each phi_1. That&#x27;s 401 × 8 = 3208 vertex computations. Fine.
+But we&#39;re recomputing make_vertices for each phi_1. That&#39;s 401 × 8 = 3208 vertex computations. Fine.
 
-OK let me also think about whether the code handles the case where a triangle isn&#x27;t in any simplex. Should return None and delta = None. Fine.
+OK let me also think about whether the code handles the case where a triangle isn&#39;t in any simplex. Should return None and delta = None. Fine.
 
 Let me also add: at the end, output a JSON summary that can be easily pasted back to me for analysis.
 
 Actually, let me just make the output human-readable but structured. The user can copy-paste the console output.
 
-Let me also be aware that in the notebook, they&#x27;ll want to copy the output. So maybe limit output length. The scan output could be long if many triangles are interesting.
+Let me also be aware that in the notebook, they&#39;ll want to copy the output. So maybe limit output length. The scan output could be long if many triangles are interesting.
 
-I&#x27;ll print:
+I&#39;ll print:
 - Summary count
 - Only non-trivial triangles (those that are flat somewhere OR touch flatness)
 - Then details
 
-Let me finalize and write clean code. Also — the notebook should be a single cell for easy Colab execution. I&#x27;ll structure it with clear sections.
+Let me finalize and write clean code. Also — the notebook should be a single cell for easy Colab execution. I&#39;ll structure it with clear sections.
 
 Final code:
 
-Actually I realize I should double-check: CURRENT_STATE says &quot;88/88 ajoa (100 %)&quot; for the (a_j, b_j) invariance test — that&#x27;s a DIFFERENT test from what we&#x27;re doing here. The (a_j, b_j) test varied a_j and b_j but kept φ fixed. We&#x27;re varying φ.
+Actually I realize I should double-check: CURRENT_STATE says &#34;88/88 ajoa (100 %)&#34; for the (a_j, b_j) invariance test — that&#39;s a DIFFERENT test from what we&#39;re doing here. The (a_j, b_j) test varied a_j and b_j but kept φ fixed. We&#39;re varying φ.
 
-OK let me finalize the code now. I&#x27;ll make it clean and focused on (A) and (B).
+OK let me finalize the code now. I&#39;ll make it clean and focused on (A) and (B).
 
 Also, output formatting: I want the console output to be pasteable and analyzable. Let me add clear separators and headers.
 
-Here&#x27;s my final plan:
+Here&#39;s my final plan:
 
 1. Setup (baseline + verify 8 flats)
 2. (A) Two perturbations: 
@@ -972,7 +977,7 @@ One more thing about reproducibility — I should print the exact a, b, phi valu
 
 Let me be careful about one edge case: at phi_1 = 0, cos(0) = 1, sin(0) = 0, so P_1 = (1, 1, 1, 0). At phi_1 = -0.5, cos(-0.5) ≈ 0.878, sin(-0.5) ≈ -0.479. Fine.
 
-Another edge case: at phi_1 = π/2 (default for phi_2)... wait we&#x27;re only changing phi_1 (index 0). So phi_1 goes from 0 to -0.5 (in the A case), or from 0 to some value in [-1, 1] (in the B scan).
+Another edge case: at phi_1 = π/2 (default for phi_2)... wait we&#39;re only changing phi_1 (index 0). So phi_1 goes from 0 to -0.5 (in the A case), or from 0 to some value in [-1, 1] (in the B scan).
 
 At phi_1 = -0.5: cos(-0.5) ≈ 0.878, sin(-0.5) ≈ -0.479. Fine.
 
@@ -986,50 +991,50 @@ Alright, let me write the code.
 
 Oh also — I should double check the flat triangle definitions. From CURRENT_STATE:
 
-&quot;AB-perhe: (A,B,O)=t, (A,B,P2), (A,B,P3)&quot;
-&quot;P5/P1-perhe: (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)&quot;
+&#34;AB-perhe: (A,B,O)=t, (A,B,P2), (A,B,P3)&#34;
+&#34;P5/P1-perhe: (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)&#34;
 
 Total 8. Good.
 
 Let me finalize the code and present it as a single Colab-ready Python cell.
 
-One more consideration: I want the output to be reasonably compact so the user can paste it in the chat. Let me add a &quot;summary section&quot; at the top of the output.
+One more consideration: I want the output to be reasonably compact so the user can paste it in the chat. Let me add a &#34;summary section&#34; at the top of the output.
 
 Let me write this now.
 
 Actually wait, let me reconsider the dihedral angle computation once more. In 4D, the dihedral angle between two tetrahedral faces of a 4-simplex that share a triangle — is the projection method correct?
 
-Yes: take the 2D space orthogonal to the triangle (within the 4-simplex&#x27;s 4D ambient space). The two tetrahedra contain the triangle, and their intersection with the orthogonal space is a ray (1D) each, from the barycenter of the triangle outward to the &quot;extra&quot; vertex projected onto the orthogonal space. The angle between these two rays is the dihedral angle.
+Yes: take the 2D space orthogonal to the triangle (within the 4-simplex&#39;s 4D ambient space). The two tetrahedra contain the triangle, and their intersection with the orthogonal space is a ray (1D) each, from the barycenter of the triangle outward to the &#34;extra&#34; vertex projected onto the orthogonal space. The angle between these two rays is the dihedral angle.
 
-Wait — the projection of a vertex onto the orthogonal space gives a point, not a ray. But the ray from the barycenter of the triangle to that projected point... hmm, actually the projection of u1 onto the orth complement of triangle gives a vector pu1 from v0. But that&#x27;s just a vector. The angle between pu1 and pu2 is the dihedral angle. That should be right.
+Wait — the projection of a vertex onto the orthogonal space gives a point, not a ray. But the ray from the barycenter of the triangle to that projected point... hmm, actually the projection of u1 onto the orth complement of triangle gives a vector pu1 from v0. But that&#39;s just a vector. The angle between pu1 and pu2 is the dihedral angle. That should be right.
 
-Actually let me double check: if we take the barycenter of the triangle c = (v0+v1+v2)/3, then pu1 = projection of (u1 - c) onto orth complement, and pu2 = projection of (u2 - c) onto orth complement. Since the triangle&#x27;s plane is spanned by e1, e2, the orth complement is 2D. The angle between pu1 and pu2 in this 2D space is the dihedral angle.
+Actually let me double check: if we take the barycenter of the triangle c = (v0+v1+v2)/3, then pu1 = projection of (u1 - c) onto orth complement, and pu2 = projection of (u2 - c) onto orth complement. Since the triangle&#39;s plane is spanned by e1, e2, the orth complement is 2D. The angle between pu1 and pu2 in this 2D space is the dihedral angle.
 
 My code uses proj_orth(u1) = u1 - v0 - proj onto b1 and b2, which is projection of (u1 - v0) onto orth complement. Since v0 is on the triangle, proj_orth(u1) equals projection of (u1 - c) onto orth complement (because c - v0 is in the triangle plane, gets subtracted out). So my code is correct.
 
 Great. Let me finalize.
 
-One more thought: should I be worried that δ might be 2π - sum where sum could be near 2π or near 0 or could wrap around? For flat triangles, sum = 2π exactly. For non-flat, sum could be anything from 0 to n×π. In particular, for the large-contribution triangles like (A,P1,P5), δ ≈ +5.22 which means sum ≈ 2π - 5.22 ≈ 1.06. That&#x27;s fine.
+One more thought: should I be worried that δ might be 2π - sum where sum could be near 2π or near 0 or could wrap around? For flat triangles, sum = 2π exactly. For non-flat, sum could be anything from 0 to n×π. In particular, for the large-contribution triangles like (A,P1,P5), δ ≈ +5.22 which means sum ≈ 2π - 5.22 ≈ 1.06. That&#39;s fine.
 
 For flat triangles, δ ≈ 0 which means sum ≈ 2π ≈ 6.283. Each dihedral angle could be around 2π/5 ≈ 1.257 (if 5 simplices) or larger/smaller. Fine.
 
 Alright, code is ready. Let me finalize.
 
 Wait — one concern. For (A,B,P3): CURRENT_STATE says it has 5 simplices containing it? Let me check:
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;)? No P3.
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;): yes
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): yes
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)? No P3.
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;)? No P3.
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;): yes
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): yes
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)? No P3.
-- (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;): yes
-- (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): yes
-- (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)? No P3.
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;): yes
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;): yes
-- (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;)? No P3.
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;)? No P3.
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;): yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;): yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;)? No P3.
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;)? No P3.
+- (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;): yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;): yes
+- (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;)? No P3.
+- (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;): yes
+- (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;): yes
+- (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;)? No P3.
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;): yes
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;): yes
+- (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;)? No P3.
 
 So (A,B,P3) is in 7 simplices. Sum of 7 dihedral angles = 2π for flatness.
 
@@ -1043,11 +1048,11 @@ Actually let me optimize a bit: only compute deltas for triangles that are in so
 
 Also, let me only compute delta_for_triangle when the triangle is in some simplex in the current complex. Since all triangles in the list are already in some simplex (by construction from the simplex list), this is a no-op.
 
-But wait — as we vary φ, the dihedral angles change, but the combinatorial structure is fixed. So all 40 triangles are always &quot;in&quot; the same 14 simplices combinatorially. Good.
+But wait — as we vary φ, the dihedral angles change, but the combinatorial structure is fixed. So all 40 triangles are always &#34;in&#34; the same 14 simplices combinatorially. Good.
 
 Alright let me finalize.
 
-Hmm let me reconsider whether to use the known list for validation in the notebook. If there&#x27;s a discrepancy, it&#x27;s useful to know. Yes, keep that check.
+Hmm let me reconsider whether to use the known list for validation in the notebook. If there&#39;s a discrepancy, it&#39;s useful to know. Yes, keep that check.
 
 Also — the user asked specifically for code that runs A OR B OR both. Let me add a simple toggle at the top:
 
@@ -1060,14 +1065,18 @@ So they can toggle.
 
 OK, final code coming up. Let me also add a `SAVE_JSON` option for easy data download.
 
-Actually, for simplicity, let me just make sure the console output is self-contained and pasteable. That&#x27;s what the user asked for.
+Actually, for simplicity, let me just make sure the console output is self-contained and pasteable. That&#39;s what the user asked for.
 
-Final code structure — I&#x27;ll present it as ONE notebook cell that does everything.
+Final code structure — I&#39;ll present it as ONE notebook cell that does everything.
 
-Let me also add a &quot;SECTION SUMMARY&quot; at the end that summarizes the key findings in a compact way.
+Let me also add a &#34;SECTION SUMMARY&#34; at the end that summarizes the key findings in a compact way.
 
-Here goes:</div></div></div></details>
-          <div class="md-body"><h1>Colab-koodi: (A) kaksi perturbaatiota + (B) φ₁-skannaus</h1>
+Here goes:</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Colab-koodi: (A) kaksi perturbaatiota + (B) φ₁-skannaus</h1>
 <p>Alla oleva koodi on tarkoitettu <strong>yhdeksi solusta</strong> Colabissa. Se:</p>
 <ol>
 <li>Rekonstruoi 14-simplikaation 4-kompleksin ja 40 kolmiota <code>CURRENT_STATE.md</code>:n mukaan</li>
@@ -1305,15 +1314,24 @@ print(&quot;\n[DONE] copy the console output into the chat for analysis.&quot;)
 <li>Onko <code>(A,B,P3)</code>/<code>(O,P1,P3)</code> pettäminen <strong>piste</strong> vai <strong>intervallin raja</strong> (tämä ratkaisee, onko flatness-lokus 0-ulotteinen piste vai positiivisulotteinen monisto)</li>
 <li>Seuraava askel: joko <strong>(C)</strong> topologiaverifiointi (Betti-luvut, kärkien linkit) tai <strong>(B')</strong> φ₃-skannaus, jos (B) paljastaa että φ₃ on symmetrinen tapaus</li>
 </ol></div>
-          <div class="colab-box"><div><strong>📓 Colab-työkirja:</strong> <code>qg_044_two_perturbations_and_phi1_scan.ipynb</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a><a class="badge" href="../notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb">Lataa .ipynb</a><a class="badge ok" href="046.html">Tulosten analyysi → #046</a></div></div>
-          
-        </section>
 
-        <nav class="pager"><a href="044.html">← #044</a><a href="../index.html">↑ Arkisto</a><a href="046.html">#046 →</a></nav>
-        
+  <div class="colab-box">
+    <div><strong>📓 Colab-työkirja:</strong> <code>qg_044_two_perturbations_and_phi1_scan.ipynb</code></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a>
+      <a class="badge" href="../notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb">Lataa .ipynb</a>
+<a class="badge ok" href="046.html">Tulosten analyysi → #046</a>    </div>
+  </div>
+
+</section>
+
+<nav class="pager">
+<a href="044.html">← #044</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="046.html">#046 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

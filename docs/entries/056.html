@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#056 Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,31 +24,41 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/056.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#056 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-20 00:34</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/056.md">clean/056.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-20 00:34</span></div>
-          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">📎 052-koodi-konsolituloste.md</span></div>
-          <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
-          <details class="fold"><summary><span>🖥️ Konsolituloste: 050-koodi-konsolituloste.md</span><span style="font-weight:400;font-size:0.8rem">(186 riviä)</span></summary><div class="fold-body"><div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">Työkirja: <a href="../notebooks/qg_050_geometry_characterization.ipynb">qg_050_geometry_characterization.ipynb</a> · Koodivuoro <a href="055.html">#055</a> · <a href="../artifacts/050-koodi-konsolituloste.md">Avaa raakatiedosto</a></div><pre style="margin:0;max-height:460px;overflow:auto"><code>==============================================================================
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#056 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-20 00:34</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/056.md">clean/056.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-20 00:34</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 052-koodi-konsolituloste.md</span>  </div>
+  <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Konsolituloste: 050-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(186 riviä)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Työkirja: <a href="../notebooks/qg_050_geometry_characterization.ipynb">qg_050_geometry_characterization.ipynb</a>
+ · Koodivuoro <a href="055.html">#055</a>        · <a href="../artifacts/050-koodi-konsolituloste.md">Avaa raakatiedosto</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>==============================================================================
 (G) GEOMETRY CHARACTERIZATION of optimal configurations
 ==============================================================================
 
@@ -112,14 +122,14 @@
     areas: min=0.5000  max=124.5020  mean=40.5337
     |δ|:   min=0.0000e+00  max=5.8953  median=1.5571
     flat triangles (8):
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)
-      (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)
-      (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)
-      (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)
-      (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)
-      (&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)
+      (&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)
+      (&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)
+      (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)
+      (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)
+      (&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)
 
 ==============================================================================
 [GEOMETRY] GLOBAL MINIMUM
@@ -160,8 +170,8 @@
     areas: min=0.5000  max=18.3347  mean=11.9121
     |δ|:   min=8.8818e-16  max=6.1309  median=2.7388
     flat triangles (2):
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)
 
 ==============================================================================
 [GEOMETRY] FLAT-RICH LOCAL MIN
@@ -202,14 +212,14 @@
     areas: min=0.5000  max=22.9645  mean=12.5452
     |δ|:   min=0.0000e+00  max=6.1498  median=1.1803
     flat triangles (8):
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)
-      (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)
-      (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)
-      (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)
+      (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)
+      (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)
+      (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)
 
 ==============================================================================
 [3] P_j-permutation symmetry check (tolerance: 5% of edge length)
@@ -223,23 +233,33 @@
 ==============================================================================
 [4] Flat-triangle comparison between configurations
 ==============================================================================
-    Baseline flats (8): [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;), (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;), (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;), (&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)]
-    Global-min flats (2): [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)]
+    Baseline flats (8): [(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;), (&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;), (&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)]
+    Global-min flats (2): [(&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)]
     Overlap: 1 triangles
-      shared: [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)]
-    Flat-rich flats (8): [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;), (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;), (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)]
+      shared: [(&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)]
+    Flat-rich flats (8): [(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)]
     Overlap with baseline: 4 triangles
-      shared: [(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;), (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;), (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)]
+      shared: [(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;), (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;), (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)]
 
 ==============================================================================
 DONE — copy the full console output for analysis
 ==============================================================================
-</code></pre></div></details>
-        </section>
+</code></pre>
+    </div>
+  </details>
+</section>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-20 00:34</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 111.4 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 111.443579845 s</div><div class="thinking-text">The user has been running a quantum gravity research project involving Regge calculus on a 4D simplicial complex. Let me analyze this output carefully.
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-20 00:34</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 111.4 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 111.443579845 s</div>
+        <div class="thinking-text">The user has been running a quantum gravity research project involving Regge calculus on a 4D simplicial complex. Let me analyze this output carefully.
 
 Key observations from the results:
 
@@ -272,11 +292,11 @@ Key observations from the results:
    - index 3 (P4) maps to perm[3] = 3 → P3
    - index 4 (P5) maps to perm[4] = 2 → P2
    
-   Wait, that&#x27;s confusing. Let me re-read the code:
+   Wait, that&#39;s confusing. Let me re-read the code:
    ```
    def remap(v):
-       if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-       return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+       if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+       return f&#39;P{perm[int(v[1:])-1]}&#39;
    ```
    So perm is a 0-indexed array, but the values are 1-indexed. So perm=(1,5,4,3,2) means:
    - P1 (index 0) → P{perm[0]} = P1  (fixed)
@@ -287,26 +307,26 @@ Key observations from the results:
    
    So the symmetry is: P1 fixed, P2↔P5, P3↔P4.
 
-   That&#x27;s a nontrivial symmetry! It reflects the complex in a way that swaps P2↔P5 and P3↔P4 while keeping P1 fixed.
+   That&#39;s a nontrivial symmetry! It reflects the complex in a way that swaps P2↔P5 and P3↔P4 while keeping P1 fixed.
 
    Interesting! The order is: P1 (0), P2 (π/2), P3 (π), P4 (4π/3), P5 (5π/3). So P2/P5 are at φ = π/2 and 5π/3, and P3/P4 at φ = π and 4π/3.
    
    The symmetry (2↔5, 3↔4) with 1 fixed... in terms of angles: π/2 ↔ 5π/3, π ↔ 4π/3. Not obvious reflection.
 
-5. **Flat-rich min has all 5 (A,B,Pj) flat!** This is the &quot;AB-rikas tila&quot; that was noticed earlier from the 2D scan. This is a special configuration where all AB-adjacent triangles become flat.
+5. **Flat-rich min has all 5 (A,B,Pj) flat!** This is the &#34;AB-rikas tila&#34; that was noticed earlier from the 2D scan. This is a special configuration where all AB-adjacent triangles become flat.
 
 6. **Overlap of flat triangles**:
    - Global min has (A,B,P2) which is also in baseline
    - Flat-rich has all 5 (A,B,Pj) flat (5 of them) + (A,B,O) + (O,P1,P3) + (O,P1,P4)
    - Baseline has 8 including (A,B,O), (A,B,P2), (A,B,P3) - so flat-rich shares 4 with baseline
 
-Let me think about what&#x27;s most important:
+Let me think about what&#39;s most important:
 
 **Key discoveries:**
 
 1. **The optimal configurations have hidden symmetry**: perm=(1,5,4,3,2), i.e., P1 fixed, P2↔P5, P3↔P4
 
-2. **The geometry is bimodal**: edge lengths cluster into &quot;small&quot; (1-3) and &quot;large&quot; (17-25). This suggests two &quot;scales&quot; — the (A,B,O) sub-complex has scale 1, while the P_j structure has scale ~17
+2. **The geometry is bimodal**: edge lengths cluster into &#34;small&#34; (1-3) and &#34;large&#34; (17-25). This suggests two &#34;scales&#34; — the (A,B,O) sub-complex has scale 1, while the P_j structure has scale ~17
 
 3. **P2 and P5 tend to be at same radius** (both 2.28 in flat-rich, both 12.79 in global)
 4. **P3 and P4 tend to be at same radius** (both 17.33 in flat-rich, ~13.98 in global)
@@ -331,9 +351,9 @@ Let me think about what&#x27;s most important:
    - P3 = [13.98, 13.98, +0.5809, -0.8140]
    - P4 = [13.98, 13.98, -0.8557, -0.5175]
 
-   So the symmetry has tol=5% relative to edge lengths. The edge lengths match but the *directions* don&#x27;t — only distances are preserved, which is what matters for Regge calculus!
+   So the symmetry has tol=5% relative to edge lengths. The edge lengths match but the *directions* don&#39;t — only distances are preserved, which is what matters for Regge calculus!
 
-   **This is a genuine &quot;Regge symmetry&quot;**: the distance structure is invariant under perm, even though the vertex positions are not literally permuted.
+   **This is a genuine &#34;Regge symmetry&#34;**: the distance structure is invariant under perm, even though the vertex positions are not literally permuted.
 
 7. **Flat triangles**:
    - Global min (flat=2): (A,B,P2), (A,B,P5) — both AB-adjacent, and both have P2/P5 which are symmetric pair!
@@ -346,9 +366,9 @@ Let me think about what&#x27;s most important:
    - Flat-rich: 761.12/17.44 = 43.64
    - Baseline: 3214.83/17.44 = 184.36
    
-   So flat-rich is 3x more &quot;efficient&quot; than baseline but not as efficient as global min.
+   So flat-rich is 3x more &#34;efficient&#34; than baseline but not as efficient as global min.
 
-Now, what&#x27;s the next step?
+Now, what&#39;s the next step?
 
 The user has been systematically working through:
 - A: identify new flat triangles
@@ -361,19 +381,19 @@ The user has been systematically working through:
 
 What are the open questions now?
 
-1. **The symmetry perm=(1,5,4,3,2)** — this is a genuine structural finding. We should analyze whether it&#x27;s a symmetry of the *whole* complex (combinatorial + geometric), and whether other symmetries exist (with different tolerances or of the (a,b) vs φ structure).
+1. **The symmetry perm=(1,5,4,3,2)** — this is a genuine structural finding. We should analyze whether it&#39;s a symmetry of the *whole* complex (combinatorial + geometric), and whether other symmetries exist (with different tolerances or of the (a,b) vs φ structure).
 
 2. **The flat-rich minimum with flat=8** has a very specific structure:
-   - All 5 AB-Pj flat (the &quot;AB-rich phase&quot;)
+   - All 5 AB-Pj flat (the &#34;AB-rich phase&#34;)
    - 3 more (AB-O, O-P1-P3, O-P1-P4)
    - S=761 (24% above global min)
    - Symmetric under P2↔P5, P3↔P4
    
-   This looks like a &quot;quantum gravity phase&quot; candidate — a local min preserving flat structure.
+   This looks like a &#34;quantum gravity phase&#34; candidate — a local min preserving flat structure.
 
 3. **The bimodal edge length distribution** — is this a real feature? The complex has AB-O-base at scale ~1 (O,A,B edges) and P_j at scale ~13-25. This is a huge scale separation (factor ~17-25). Why?
 
-   Actually this makes sense: A and B are at distance 1 from O (in coordinates), so O-A=O-B=1, A-B=√2. But P_j are at radius ~13-25 from origin. So the &quot;core&quot; triangle (O,A,B) has edges of size 1, and P_j &quot;spokes&quot; have size ~20. This is a very &quot;pointy&quot; complex.
+   Actually this makes sense: A and B are at distance 1 from O (in coordinates), so O-A=O-B=1, A-B=√2. But P_j are at radius ~13-25 from origin. So the &#34;core&#34; triangle (O,A,B) has edges of size 1, and P_j &#34;spokes&#34; have size ~20. This is a very &#34;pointy&#34; complex.
 
    Wait, but the baseline had max edge 176.78 (P5-O distance). So the baseline was even more extreme!
 
@@ -382,26 +402,26 @@ What are the open questions now?
 4. **Now what?**
 
    Options:
-   a) **Hessian analysis at the flat-rich minimum**: Is it a saddle or local min? What&#x27;s the eigenvalue spectrum?
+   a) **Hessian analysis at the flat-rich minimum**: Is it a saddle or local min? What&#39;s the eigenvalue spectrum?
    b) **Full edge-length formalism (25D)**: More freedom, might find different minima
    c) **Verify the symmetry analytically**: Is perm=(1,5,4,3,2) a symmetry of the complex combinatorially, or only accidentally?
    d) **Analyze the phase structure**: How do the basins relate? Can we go from baseline to flat-rich smoothly?
-   e) **Check the &quot;physical interpretation&quot;**: The flat-rich minimum has all 5 AB-Pj flat. What does this mean geometrically?
+   e) **Check the &#34;physical interpretation&#34;**: The flat-rich minimum has all 5 AB-Pj flat. What does this mean geometrically?
 
-   Actually looking back at the user&#x27;s CURRENT_STATE.md, the original work was about &quot;holonomia → kaarevuus&quot; (holonomy → curvature). The flatness of triangles is related to δ = 0, meaning flat spacetime locally. But we&#x27;re finding that flatness and action minimization are separate.
+   Actually looking back at the user&#39;s CURRENT_STATE.md, the original work was about &#34;holonomia → kaarevuus&#34; (holonomy → curvature). The flatness of triangles is related to δ = 0, meaning flat spacetime locally. But we&#39;re finding that flatness and action minimization are separate.
 
-   The flat-rich minimum (S=761) preserves the flat structure (8 flat) but is NOT the global min (S=677, flat=2). So the &quot;physical&quot; configuration isn&#x27;t the flat-rich one — unless there&#x27;s a reason to prefer it.
+   The flat-rich minimum (S=761) preserves the flat structure (8 flat) but is NOT the global min (S=677, flat=2). So the &#34;physical&#34; configuration isn&#39;t the flat-rich one — unless there&#39;s a reason to prefer it.
 
-   Wait, in Regge calculus, the &quot;physical&quot; configurations are those satisfying Regge equations (∂S/∂ℓ = 0), and the min is just a &quot;quantum gravity sum dominated configuration&quot; at large β.
+   Wait, in Regge calculus, the &#34;physical&#34; configurations are those satisfying Regge equations (∂S/∂ℓ = 0), and the min is just a &#34;quantum gravity sum dominated configuration&#34; at large β.
 
-   Hmm, but the fixed-volume minimization isn&#x27;t the same as Regge equations. Regge equations with cosmological constant Λ are:
+   Hmm, but the fixed-volume minimization isn&#39;t the same as Regge equations. Regge equations with cosmological constant Λ are:
    ∂S_Regge/∂ℓ_e - 2Λ ∂V/∂ℓ_e = 0
    
    Which means for each edge e, the variation is a balance. The parameter Λ (Lagrange multiplier in F) is exactly the cosmological constant.
 
-   Actually, in the fixed-volume case, we&#x27;re finding the &quot;stationary points of S at fixed V&quot;, which correspond to Regge equations with some effective Λ. So all our minima correspond to some Regge solution (with the constraint ΛV-term balancing).
+   Actually, in the fixed-volume case, we&#39;re finding the &#34;stationary points of S at fixed V&#34;, which correspond to Regge equations with some effective Λ. So all our minima correspond to some Regge solution (with the constraint ΛV-term balancing).
 
-   The question &quot;which minimum is physical&quot; depends on Λ. But we don&#x27;t have Λ fixed — we&#x27;re free to choose it.
+   The question &#34;which minimum is physical&#34; depends on Λ. But we don&#39;t have Λ fixed — we&#39;re free to choose it.
 
 Let me think about what the next best step is:
 
@@ -409,18 +429,18 @@ Let me think about what the next best step is:
 The discovery of perm=(1,5,4,3,2) symmetry in both global min and flat-rich min is significant. Let me think about what it means:
 - P2↔P5 and P3↔P4, while P1 is fixed
 - In terms of the 14 simplices, this symmetry would map simplices to simplices
-- Let me check: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;) maps to (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;) — is this in the list? Yes ✓
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P4&#x27;) — but the list has (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), so as a set it&#x27;s the same ✓
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;) → (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P3&#x27;) = same set ✓
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;) → (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P2&#x27;) — but list has (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), same set ✓
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;) → (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P1&#x27;) — list has (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), same set ✓
-- (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;) → (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;,&#x27;P4&#x27;) — list has (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;), same set ✓
+- Let me check: (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;) maps to (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P5&#39;) — is this in the list? Yes ✓
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;) → (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P4&#39;) — but the list has (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;), so as a set it&#39;s the same ✓
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;) → (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P3&#39;) = same set ✓
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;) → (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P2&#39;) — but list has (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;), same set ✓
+- (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;) → (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P1&#39;) — list has (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), same set ✓
+- (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;) → (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P5&#39;,&#39;P4&#39;) — list has (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;), same set ✓
 - etc.
    
-   So yes, perm=(1,5,4,3,2) is a **combinatorial symmetry** of the 14-simplex complex! That&#x27;s a genuine structural finding.
+   So yes, perm=(1,5,4,3,2) is a **combinatorial symmetry** of the 14-simplex complex! That&#39;s a genuine structural finding.
 
 **Option B: Hessian analysis**
-The minimum is at S=677 or 761. What&#x27;s the Hessian at these points? Are they true local minima (all eigenvalues positive) or saddles?
+The minimum is at S=677 or 761. What&#39;s the Hessian at these points? Are they true local minima (all eigenvalues positive) or saddles?
 
 **Option C: Physical interpretation**
 - The flat-rich minimum is 24% above global min but preserves flatness
@@ -438,39 +458,39 @@ The minimum is at S=677 or 761. What&#x27;s the Hessian at these points? Are the
 
 I think the most informative next steps are:
 
-1. **Check full combinatorial symmetry group** of the 14-simplex complex — is perm=(1,5,4,3,2) the only one? Are there others that the optimizer didn&#x27;t find?
+1. **Check full combinatorial symmetry group** of the 14-simplex complex — is perm=(1,5,4,3,2) the only one? Are there others that the optimizer didn&#39;t find?
 
-2. **Hessian analysis at the two minima** — are they true local minima? How &quot;deep&quot; are the basins?
+2. **Hessian analysis at the two minima** — are they true local minima? How &#34;deep&#34; are the basins?
 
-3. **Gradient flow / connection**: How does one go from baseline to flat-rich? What&#x27;s the path?
+3. **Gradient flow / connection**: How does one go from baseline to flat-rich? What&#39;s the path?
 
 4. **Physical interpretation**: What does the flat-rich minimum mean?
 
-Actually, thinking more carefully: the user has been systematic and thorough. They&#x27;ve done A→G. What&#x27;s the natural H?
+Actually, thinking more carefully: the user has been systematic and thorough. They&#39;ve done A→G. What&#39;s the natural H?
 
-Let me think about the deeper physics question that hasn&#x27;t been addressed:
+Let me think about the deeper physics question that hasn&#39;t been addressed:
 
-**The original motivation** (from CURRENT_STATE.md): &quot;Kubittimalleista gauge-teorioihin&quot; → &quot;holonomia → kaarevuus&quot; → &quot;2+1D ISO(2,1)-CS-teoria antoi eksaktin tuloksen: U_v = R(δ_v) ja S_CS = S_Regge&quot;
+**The original motivation** (from CURRENT_STATE.md): &#34;Kubittimalleista gauge-teorioihin&#34; → &#34;holonomia → kaarevuus&#34; → &#34;2+1D ISO(2,1)-CS-teoria antoi eksaktin tuloksen: U_v = R(δ_v) ja S_CS = S_Regge&#34;
 
-So the key physics claim is: the 4D Regge action is the semiclassical phase of a 4D spin foam / gauge theory, and flat triangles (δ=0) are the &quot;classical solutions&quot; (Einstein equations).
+So the key physics claim is: the 4D Regge action is the semiclassical phase of a 4D spin foam / gauge theory, and flat triangles (δ=0) are the &#34;classical solutions&#34; (Einstein equations).
 
-But our analysis shows: the &quot;flat&quot; configuration (8 flat triangles at baseline) is NOT the minimum of S_Regge, and the minimum of S_Regge (at fixed volume) doesn&#x27;t preserve flatness.
+But our analysis shows: the &#34;flat&#34; configuration (8 flat triangles at baseline) is NOT the minimum of S_Regge, and the minimum of S_Regge (at fixed volume) doesn&#39;t preserve flatness.
 
-**What does this mean?** It means the &quot;classical&quot; solutions of Regge calculus (at Λ=0, which would be Ricci-flat) don&#x27;t exist on S⁴ (as expected). The flat-rich minimum is not &quot;classical&quot; in the Einstein sense — it&#x27;s a &quot;quantum gravity phase&quot; or &quot;effective action minimum&quot;.
+**What does this mean?** It means the &#34;classical&#34; solutions of Regge calculus (at Λ=0, which would be Ricci-flat) don&#39;t exist on S⁴ (as expected). The flat-rich minimum is not &#34;classical&#34; in the Einstein sense — it&#39;s a &#34;quantum gravity phase&#34; or &#34;effective action minimum&#34;.
 
-**However**, the fact that there&#x27;s a local minimum that *preserves* 8 flat triangles is interesting. Is it possible that:
-- This minimum corresponds to something like &quot;de Sitter phase&quot; in Regge calculus?
+**However**, the fact that there&#39;s a local minimum that *preserves* 8 flat triangles is interesting. Is it possible that:
+- This minimum corresponds to something like &#34;de Sitter phase&#34; in Regge calculus?
 - Or is it just an artifact of the specific initial conditions?
 
-Actually, one thing that&#x27;s been nagging me: **we haven&#x27;t seen whether these minima are true minima or saddles**. Hessian would resolve this.
+Actually, one thing that&#39;s been nagging me: **we haven&#39;t seen whether these minima are true minima or saddles**. Hessian would resolve this.
 
-Also, we haven&#x27;t **characterized the basins of attraction**. Which initial conditions flow to which minima?
+Also, we haven&#39;t **characterized the basins of attraction**. Which initial conditions flow to which minima?
 
 Let me suggest the next steps:
 
 **Hessian analysis at both minima** — this is a clean, well-defined calculation that will tell us:
 - Are they true minima (all eigenvalues positive)?
-- What&#x27;s the &quot;softness&quot; of the flat-rich min (is it near a saddle)?
+- What&#39;s the &#34;softness&#34; of the flat-rich min (is it near a saddle)?
 - The signature (number of negative eigenvalues) if not min
 
 **Full symmetry analysis** — understand perm=(1,5,4,3,2) and any other symmetries of the complex
@@ -481,13 +501,13 @@ I think the user will appreciate a focused code on **Hessian analysis + full sym
 
 **Physical interpretation of flat-rich min**:
 - Why does flat=8? Because some triangle structure is preserved
-- Is this a &quot;known&quot; configuration in Regge calculus?
+- Is this a &#34;known&#34; configuration in Regge calculus?
 
 Actually looking at the flat-rich configuration more carefully:
 
 Flat triangles: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4)
 
-So ALL 5 (A,B,Pj) are flat AND (A,B,O) is flat. That&#x27;s all 6 triangles sharing edge AB are flat!
+So ALL 5 (A,B,Pj) are flat AND (A,B,O) is flat. That&#39;s all 6 triangles sharing edge AB are flat!
 
 Plus (O,P1,P3) and (O,P1,P4).
 
@@ -513,13 +533,13 @@ Let me enumerate all (A,B,*) triangles:
 - (A,B,P4): from (O,A,B,P3,P4), (O,A,B,P4,P5), (A,B,P1,P3,P4), (A,B,P1,P4,P5)
 - (A,B,P5): from (O,A,B,P4,P5), (O,A,B,P5,P1), (A,B,P1,P4,P5)
 
-So there are 6 (A,B,*) triangles total. In flat-rich, ALL 6 are flat. That&#x27;s a significant structural feature!
+So there are 6 (A,B,*) triangles total. In flat-rich, ALL 6 are flat. That&#39;s a significant structural feature!
 
-Wait, but that&#x27;s not necessarily special — the fact that AB is an edge means these triangles are constrained. If AB is a &quot;special&quot; edge in the complex...
+Wait, but that&#39;s not necessarily special — the fact that AB is an edge means these triangles are constrained. If AB is a &#34;special&#34; edge in the complex...
 
 Actually the key insight is that all 5 P_j triangles with AB are flat. This is a very specific configuration. Let me think about what it means geometrically.
 
-If (A,B,Pj) is flat for all j, that means the dihedral angles around this triangle sum to 2π. In particular, the complex is &quot;locally flat&quot; around the AB edge direction.
+If (A,B,Pj) is flat for all j, that means the dihedral angles around this triangle sum to 2π. In particular, the complex is &#34;locally flat&#34; around the AB edge direction.
 
 Hmm, this is interesting but might be specific to this configuration.
 
@@ -532,7 +552,7 @@ I think the most informative next step is:
 This gives:
 - Is the flat-rich min a true local min? (Hessian positive definite?)
 - Full automorphism group of the complex (combinatorial)
-- Analytic understanding of the &quot;AB-flat&quot; structure
+- Analytic understanding of the &#34;AB-flat&#34; structure
 
 **Option 2: Regge equations directly** — solve ∂S/∂ℓ_e - 2Λ∂V/∂ℓ_e = 0 for various Λ
 
@@ -586,7 +606,7 @@ Distance P5-B: |P5 - [0,1,0,0]| = sqrt(2.28²+1.28²+0.996²+0.0897²) ≈ sqrt(
 
 Same distance from B! ✓
 
-So P2 and P5 are &quot;Regge-symmetric&quot; — they have the same edge lengths to O, A, B. But their positions in 4D differ (different φ).
+So P2 and P5 are &#34;Regge-symmetric&#34; — they have the same edge lengths to O, A, B. But their positions in 4D differ (different φ).
 
 Now the symmetry maps (A,B,P2) triangle to (A,B,P5) triangle. Since edge lengths are preserved, the triangles are congruent. Good.
 
@@ -605,7 +625,7 @@ Because:
 1. The complex has a combinatorial automorphism perm=(1,5,4,3,2)
 2. This automorphism preserves the base configuration (a,b,φ) if we identify P2~P5 and P3~P4
 3. The action S_Regge is invariant under this automorphism
-4. Therefore, symmetric configurations are &quot;critical points&quot; of the functional
+4. Therefore, symmetric configurations are &#34;critical points&#34; of the functional
 
 But the flat-rich min is NOT fully symmetric (P1 has different parameters). The symmetry only requires P2↔P5 and P3↔P4 to be equal in their distance signature.
 
@@ -634,7 +654,7 @@ Check distances:
 
 Good. So the symmetry does hold approximately.
 
-But wait, this requires P2 and P5 to have the same (a,b), same distance to A, B, O, and same distance to P1... but they don&#x27;t need same distance to P3, P4! Let me check.
+But wait, this requires P2 and P5 to have the same (a,b), same distance to A, B, O, and same distance to P1... but they don&#39;t need same distance to P3, P4! Let me check.
 
 d(P2, P3)² = (17.33-2.28)²+(17.33-2.28)²+(-0.9638+0.6234)²+(-0.2667-0.7819)²
            = 15.05²+15.05²+0.34²+1.049²
@@ -662,7 +682,7 @@ So d(P2,P3) ≈ d(P5,P4) ✓
 
 And the symmetry perm maps (P2,P3) to (P5,P4) which preserves the length. Good.
 
-OK so the symmetry is genuine but only accurate to ~0.6% level. This is because the optimization is only approximate and the &quot;true&quot; symmetry might be broken at the action level by the specific parameters.
+OK so the symmetry is genuine but only accurate to ~0.6% level. This is because the optimization is only approximate and the &#34;true&#34; symmetry might be broken at the action level by the specific parameters.
 
 Now, what to do next?
 
@@ -671,13 +691,13 @@ Actually, I realize I should think about what makes the flat-rich minimum specia
 Flat-rich min: S=761, flat=8, symmetry perm=(1,5,4,3,2).
 Global min: S=677, flat=2, symmetry perm=(1,5,4,3,2).
 
-Both have the same symmetry! So the &quot;symmetric&quot; configurations form a family that includes both. The difference is:
-- Global min has &quot;generic&quot; configuration with just 2 flat triangles
+Both have the same symmetry! So the &#34;symmetric&#34; configurations form a family that includes both. The difference is:
+- Global min has &#34;generic&#34; configuration with just 2 flat triangles
 - Flat-rich min has all 5 AB-Pj flat
 
 Interesting! Both are symmetric, but the flat-rich one has a very specific flatness structure.
 
-Actually, I wonder if the flat-rich is a &quot;saddle&quot; and the global is a true min. Or are both true minima?
+Actually, I wonder if the flat-rich is a &#34;saddle&#34; and the global is a true min. Or are both true minima?
 
 Hessian analysis would resolve this.
 
@@ -687,7 +707,7 @@ OK let me think about the actual code. I think the next step should be:
 - Is the flat-rich min a true local min?
 - Is the global min a true local min?
 - Are there zero/negative eigenvalues (saddles)?
-- What&#x27;s the &quot;softness&quot; of each direction?
+- What&#39;s the &#34;softness&#34; of each direction?
 
 **Full combinatorial automorphism group**:
 - Beyond perm=(1,5,4,3,2), are there other symmetries?
@@ -700,11 +720,11 @@ OK let me think about the actual code. I think the next step should be:
 
 Let me write this code.
 
-Actually, one more thing: the &quot;minDist&quot; is always 1.0. That&#x27;s O-A or O-B distance. So vertex distances are not collapsing. That&#x27;s good — no degeneracy.
+Actually, one more thing: the &#34;minDist&#34; is always 1.0. That&#39;s O-A or O-B distance. So vertex distances are not collapsing. That&#39;s good — no degeneracy.
 
 And the flat-rich min has min4V=3.83e-2, similar to baseline 3.6e-2. So no 4-simplex is collapsing. Good.
 
-Wait, that&#x27;s interesting — the flat-rich min preserves the 4-volume structure too. Actually 3.83e-2 vs 3.6e-2 — slightly larger.
+Wait, that&#39;s interesting — the flat-rich min preserves the 4-volume structure too. Actually 3.83e-2 vs 3.6e-2 — slightly larger.
 
 Hmm, but the baseline has some 4-simplices with V=4.37 (from baseline sorted list: 4.3662), and some with 0.036. So the 4-volume spread is 0.036-4.37 (factor 120).
 
@@ -714,15 +734,15 @@ The global min: 0.038-2.83 (factor 75). Slightly more uniform.
 
 OK let me write the code for Hessian + symmetry + analytic characterization.
 
-Actually, I realize I should focus. The user is systematic and wants concrete progress. Let me think about what&#x27;s most valuable to compute:
+Actually, I realize I should focus. The user is systematic and wants concrete progress. Let me think about what&#39;s most valuable to compute:
 
 1. **Hessian at flat-rich min** — most important: is it a true min?
 2. **Hessian at global min** — is it a true min?
 3. **Combinatorial automorphism group** — full list
-4. **Hessian eigenvalue spectrum** — information about the &quot;soft modes&quot;
+4. **Hessian eigenvalue spectrum** — information about the &#34;soft modes&#34;
 5. **Gradient descent paths** — how does baseline flow? (optional)
 
-I&#x27;ll focus on Hessian + symmetry analysis. That&#x27;s the natural next step.
+I&#39;ll focus on Hessian + symmetry analysis. That&#39;s the natural next step.
 
 For Hessian, we need to compute:
 H_ij = ∂²S/(∂p_i ∂p_j)
@@ -733,7 +753,7 @@ For symmetry, we need to enumerate all permutations of {1,2,3,4,5} and check if 
 
 Let me write the code.
 
-Actually wait — one more subtle thing. The user&#x27;s constraint is &quot;fixed volume&quot; minimization. So they&#x27;re finding stationary points of S subject to ΣV_4 = V_0. The Hessian should be computed on the constrained subspace. Or we compute the unconstrained Hessian plus check the constraint.
+Actually wait — one more subtle thing. The user&#39;s constraint is &#34;fixed volume&#34; minimization. So they&#39;re finding stationary points of S subject to ΣV_4 = V_0. The Hessian should be computed on the constrained subspace. Or we compute the unconstrained Hessian plus check the constraint.
 
 Hmm, this is getting complicated. Let me simplify:
 
@@ -750,24 +770,24 @@ For the code, we can:
 3. Find eigenvalues of H restricted to subspace perpendicular to ∇V
 4. Report signs
 
-But that&#x27;s more complex. Let me just do unconstrained H and report the full eigenvalue spectrum. Then note that since we constrained V, we expect one negative eigenvalue in the direction of ∇V (the &quot;constraint direction&quot;) if the optimum is &quot;at the boundary of the constraint manifold&quot; (which it isn&#x27;t — the constraint is equality, not inequality).
+But that&#39;s more complex. Let me just do unconstrained H and report the full eigenvalue spectrum. Then note that since we constrained V, we expect one negative eigenvalue in the direction of ∇V (the &#34;constraint direction&#34;) if the optimum is &#34;at the boundary of the constraint manifold&#34; (which it isn&#39;t — the constraint is equality, not inequality).
 
 Actually, for equality constraint, the Lagrangian is L = S + λ(V - V_0). At the optimum, ∇S = -λ∇V. So ∂S/∂p_i = -λ ∂V/∂p_i for all i.
 
-Wait, that means the gradient of S is parallel to the gradient of V. So the unconstrained Hessian has a &quot;special&quot; direction ∂V/∂p.
+Wait, that means the gradient of S is parallel to the gradient of V. So the unconstrained Hessian has a &#34;special&#34; direction ∂V/∂p.
 
 Hmm, actually for constrained optimization:
 - ∂S/∂p = λ ∂V/∂p (stationarity of Lagrangian)
 - The effective Hessian is H_S + λ H_V
 
-But we don&#x27;t know λ at the solution. Actually λ = (∂S/∂p_i)/(∂V/∂p_i) for any i (they&#x27;re all equal at optimum).
+But we don&#39;t know λ at the solution. Actually λ = (∂S/∂p_i)/(∂V/∂p_i) for any i (they&#39;re all equal at optimum).
 
 This is getting complex. Let me just do simple Hessian at the point and report the eigenvalues without worrying about the constraint. The user can interpret.
 
-Actually you know what, let me just compute the unconstrained Hessian on the 15D parameter space. That tells us about the &quot;roughness&quot; of the landscape.
+Actually you know what, let me just compute the unconstrained Hessian on the 15D parameter space. That tells us about the &#34;roughness&#34; of the landscape.
 
 But wait — the point is only stationary in the constrained direction. So we might expect:
-- The Hessian is NOT zero-gradient (because there&#x27;s an effective λ term)
+- The Hessian is NOT zero-gradient (because there&#39;s an effective λ term)
 - The eigenvalues will have some negative ones (saddle in unconstrained space)
 - Only the constrained subspace might have all positive eigenvalues
 
@@ -778,47 +798,47 @@ Hmm, let me think about this differently. The cleanest calculation is:
 1. Compute full 15x15 Hessian at the point
 2. Diagonalize
 3. Report eigenvalues (both signs)
-4. Report which ones are &quot;constraint direction&quot; (aligned with ∇V)
+4. Report which ones are &#34;constraint direction&#34; (aligned with ∇V)
 
-Actually here&#x27;s what I&#x27;ll do: compute BOTH the unconstrained Hessian AND the &quot;constraint-projected&quot; Hessian. The latter is more meaningful for the fixed-volume min.
+Actually here&#39;s what I&#39;ll do: compute BOTH the unconstrained Hessian AND the &#34;constraint-projected&#34; Hessian. The latter is more meaningful for the fixed-volume min.
 
 For constraint-projected Hessian:
 - Let P = I - ∇V ⊗ ∇V / |∇V|² (projection onto tangent space of constraint)
 - H_proj = P H P (or compute eigendecomposition of H restricted to tangent)
 - Then all eigenvalues of H_proj in the tangent subspace should be positive for a min
 
-Hmm, that&#x27;s getting complicated. Let me just do unconstrained Hessian and interpret.
+Hmm, that&#39;s getting complicated. Let me just do unconstrained Hessian and interpret.
 
-Actually, let me think about the user&#x27;s level. They&#x27;re doing detailed numerical work and understanding the math. I can give them:
+Actually, let me think about the user&#39;s level. They&#39;re doing detailed numerical work and understanding the math. I can give them:
 1. Unconstrained Hessian with eigenvalues
 2. Full symmetry group computation
 3. Note about constraint direction
 
-That&#x27;s clean and informative.
+That&#39;s clean and informative.
 
-Alternatively, maybe I should step back and think about what&#x27;s most valuable from a physics perspective.
+Alternatively, maybe I should step back and think about what&#39;s most valuable from a physics perspective.
 
 The user has:
 - Found minimum at fixed volume (2 minima)
 - Characterized geometry
 - Found symmetry
 
-What&#x27;s next to advance the physics?
+What&#39;s next to advance the physics?
 
 **Physical interpretation**: The fact that minima exist at all and are not Einstein solutions (Ricci-flat) is consistent with S⁴ topology. But is the flat-rich min physically meaningful?
 
-**Comparison to known results**: In 4D Regge calculus on S⁴, known results (e.g. from quantum gravity literature) suggest that the action minimum corresponds to &quot;de Sitter&quot; configurations. Let me think...
+**Comparison to known results**: In 4D Regge calculus on S⁴, known results (e.g. from quantum gravity literature) suggest that the action minimum corresponds to &#34;de Sitter&#34; configurations. Let me think...
 
-Actually, if we&#x27;re doing fixed-volume minimization, the &quot;Λ&quot; that emerges is Λ_eff ≈ 19.3 (from F results). This is much larger than the naive Λ_round = 3.69. This 5x discrepancy might be because the 14-simplex complex is very &quot;spiky&quot; and not well-approximating a smooth S⁴.
+Actually, if we&#39;re doing fixed-volume minimization, the &#34;Λ&#34; that emerges is Λ_eff ≈ 19.3 (from F results). This is much larger than the naive Λ_round = 3.69. This 5x discrepancy might be because the 14-simplex complex is very &#34;spiky&#34; and not well-approximating a smooth S⁴.
 
-**Hessian**: If the flat-rich min is a true local min (all eigenvalues &gt; 0), then it&#x27;s a &quot;genuine phase&quot; of the Regge calculus. If it&#x27;s a saddle, it&#x27;s not.
+**Hessian**: If the flat-rich min is a true local min (all eigenvalues &gt; 0), then it&#39;s a &#34;genuine phase&#34; of the Regge calculus. If it&#39;s a saddle, it&#39;s not.
 
 **Symmetry**: If the flat-rich min has a full automorphism (not just perm=(1,5,4,3,2) but a larger group), then we understand its structure.
 
-OK let me focus. I&#x27;ll write the Hessian + full automorphism group code.
+OK let me focus. I&#39;ll write the Hessian + full automorphism group code.
 
 Also I want to add:
-- **Eigenvalue spectrum and soft modes** — which directions are &quot;floppy&quot;?
+- **Eigenvalue spectrum and soft modes** — which directions are &#34;floppy&#34;?
 - **Analytic form of the symmetry perm=(1,5,4,3,2)** — what does it mean?
 - **Gradient descent basin visualization** — too complex for now, skip
 
@@ -843,15 +863,15 @@ Let me think about edge cases:
 
 Let me use tolerance 1e-3 relative to mean edge length, or maybe use absolute tolerance based on the symmetry max_diff we saw (1.5e-4 relative to mean edge length ~12, so ~1.2e-3 absolute).
 
-Actually looking at the result: &quot;max_diff=1.5148e-04&quot; for global min. That&#x27;s absolute (in edge length units). Mean edge length is ~12. So relative is ~1.2e-5. Very tight!
+Actually looking at the result: &#34;max_diff=1.5148e-04&#34; for global min. That&#39;s absolute (in edge length units). Mean edge length is ~12. So relative is ~1.2e-5. Very tight!
 
 Let me use 1e-3 absolute (slightly looser to catch near-symmetries) and also report the actual max_diff for each symmetry.
 
-Hmm wait, the tolerance used in code was `tol_rel=0.05` * mean_len = 0.05 * 12 = 0.6. So any perm with max_diff &lt; 0.6 was accepted. That&#x27;s 5% relative — quite loose.
+Hmm wait, the tolerance used in code was `tol_rel=0.05` * mean_len = 0.05 * 12 = 0.6. So any perm with max_diff &lt; 0.6 was accepted. That&#39;s 5% relative — quite loose.
 
 But max_diff is 1.5e-4, much less than 0.6. So the symmetry is very precise!
 
-Let me tighten the tolerance to 1e-3 absolute to find only &quot;true&quot; symmetries. If perm=(1,5,4,3,2) passes with max_diff=1.5e-4, it&#x27;s a real symmetry.
+Let me tighten the tolerance to 1e-3 absolute to find only &#34;true&#34; symmetries. If perm=(1,5,4,3,2) passes with max_diff=1.5e-4, it&#39;s a real symmetry.
 
 OK let me also think about whether there are MORE symmetries than (1,5,4,3,2). Let me check if (1,2)(3,4)(5)... no.
 
@@ -877,7 +897,7 @@ from scipy.optimize import minimize
 
 # Get minima (from multi-start)
 def find_minima(V_target=V4_base, n_starts=15, seed=2024):
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V_target)}
+    cons = {&#39;type&#39;: &#39;eq&#39;, &#39;fun&#39;: V_constraint(V_target)}
     rng = np.random.default_rng(seed)
     results = []
     for k in range(n_starts):
@@ -896,32 +916,32 @@ def find_minima(V_target=V4_base, n_starts=15, seed=2024):
                 x0[5:10] *= scale; x0[10:15] *= scale
             except: pass
         try:
-            res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+            res = minimize(S_wrap, x0, method=&#39;SLSQP&#39;, bounds=bounds,
                            constraints=cons,
-                           options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-10})
+                           options={&#39;maxiter&#39;: 300, &#39;ftol&#39;: 1e-10})
             phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
             Sr, fc = S_regge_only(phi, a, b)
-            results.append({&#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc, &#x27;phi&#x27;: phi.copy(),
-                            &#x27;a&#x27;: a.copy(), &#x27;b&#x27;: b.copy()})
+            results.append({&#39;S&#39;: Sr, &#39;flat&#39;: fc, &#39;phi&#39;: phi.copy(),
+                            &#39;a&#39;: a.copy(), &#39;b&#39;: b.copy()})
         except: pass
     # Cluster by S (within 1%)
-    results.sort(key=lambda r: r[&#x27;S&#x27;])
+    results.sort(key=lambda r: r[&#39;S&#39;])
     unique = []
     for r in results:
-        if not any(abs(r[&#x27;S&#x27;] - u[&#x27;S&#x27;]) &lt; 0.01 * r[&#x27;S&#x27;] for u in unique):
+        if not any(abs(r[&#39;S&#39;] - u[&#39;S&#39;]) &lt; 0.01 * r[&#39;S&#39;] for u in unique):
             unique.append(r)
     return unique
 
 # Get the two key minima
 minima = find_minima()
 global_min = minima[0]  # S=677
-flat8_min = next((m for m in minima if m[&#x27;flat&#x27;] &gt;= 7), None)
+flat8_min = next((m for m in minima if m[&#39;flat&#39;] &gt;= 7), None)
 
 # =============================================================
 # [1] HESSIAN ANALYSIS
 # =============================================================
 def compute_hessian(p, eps=1e-6):
-    &quot;&quot;&quot;Numerical Hessian of S(p) at p&quot;&quot;&quot;
+    &#34;&#34;&#34;Numerical Hessian of S(p) at p&#34;&#34;&#34;
     n = len(p)
     H = np.zeros((n, n))
     f0 = S_wrap(p)
@@ -941,45 +961,45 @@ def compute_hessian(p, eps=1e-6):
     return H
 
 def hessian_analysis(name, config):
-    p = np.concatenate([config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]])
+    p = np.concatenate([config[&#39;phi&#39;], config[&#39;a&#39;], config[&#39;b&#39;]])
     H = compute_hessian(p)
     eigs = np.linalg.eigvalsh(H)
     eigs_sorted = np.sort(eigs)
     
-    print(f&quot;\n[HESSIAN] {name}&quot;)
-    print(f&quot;  S = {config[&#x27;S&#x27;]:.6f}&quot;)
-    print(f&quot;  Eigenvalues (sorted):&quot;)
+    print(f&#34;\n[HESSIAN] {name}&#34;)
+    print(f&#34;  S = {config[&#39;S&#39;]:.6f}&#34;)
+    print(f&#34;  Eigenvalues (sorted):&#34;)
     n_pos = n_neg = n_zero = 0
     for i, e in enumerate(eigs_sorted):
-        if abs(e) &lt; 1e-6: tag = &quot;~0&quot;; n_zero += 1
-        elif e &gt; 0: tag = &quot;+&quot;; n_pos += 1
-        else: tag = &quot;-&quot;; n_neg += 1
-        print(f&quot;    λ{i+1:2d} = {e:+12.4e}  [{tag}]&quot;)
-    print(f&quot;  Positive: {n_pos}, Negative: {n_neg}, Zero: {n_zero}&quot;)
-    print(f&quot;  det(H) = {np.linalg.det(H):.4e}&quot;)
-    print(f&quot;  Trace  = {np.trace(H):.4e}&quot;)
+        if abs(e) &lt; 1e-6: tag = &#34;~0&#34;; n_zero += 1
+        elif e &gt; 0: tag = &#34;+&#34;; n_pos += 1
+        else: tag = &#34;-&#34;; n_neg += 1
+        print(f&#34;    λ{i+1:2d} = {e:+12.4e}  [{tag}]&#34;)
+    print(f&#34;  Positive: {n_pos}, Negative: {n_neg}, Zero: {n_zero}&#34;)
+    print(f&#34;  det(H) = {np.linalg.det(H):.4e}&#34;)
+    print(f&#34;  Trace  = {np.trace(H):.4e}&#34;)
     
     # Condition number
     nonzero = np.abs(eigs_sorted) &gt; 1e-10
     if np.any(nonzero):
         cn = np.abs(eigs_sorted[nonzero]).max() / np.abs(eigs_sorted[nonzero]).min()
-        print(f&quot;  Condition number = {cn:.2e}&quot;)
+        print(f&#34;  Condition number = {cn:.2e}&#34;)
     
     return eigs_sorted
 
 if global_min:
-    hessian_analysis(&quot;GLOBAL MIN&quot;, global_min)
+    hessian_analysis(&#34;GLOBAL MIN&#34;, global_min)
 if flat8_min:
-    hessian_analysis(&quot;FLAT-RICH MIN&quot;, flat8_min)
+    hessian_analysis(&#34;FLAT-RICH MIN&#34;, flat8_min)
 
 # =============================================================
 # [2] FULL AUTOMORPHISM GROUP
 # =============================================================
 def is_combinatorial_symmetry(perm):
-    &quot;&quot;&quot;Check if permutation of P_j preserves simplex set&quot;&quot;&quot;
+    &#34;&#34;&#34;Check if permutation of P_j preserves simplex set&#34;&#34;&#34;
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+        return f&#39;P{perm[int(v[1:])-1]}&#39;
     
     simplex_set = {tuple(sorted(s)) for s in simplices}
     for s in simplices:
@@ -989,27 +1009,27 @@ def is_combinatorial_symmetry(perm):
     return True
 
 def edge_length_diff(perm, V):
-    &quot;&quot;&quot;Max edge length difference under permutation&quot;&quot;&quot;
+    &#34;&#34;&#34;Max edge length difference under permutation&#34;&#34;&#34;
     edge_set = set()
     for s in simplices:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+        return f&#39;P{perm[int(v[1:])-1]}&#39;
     max_diff = 0.0
     for e in edge_set:
         ep = tuple(sorted([remap(e[0]), remap(e[1])]))
         if ep not in edge_set:
-            return float(&#x27;inf&#x27;)
+            return float(&#39;inf&#39;)
         d1 = np.linalg.norm(V[e[0]] - V[e[1]])
         d2 = np.linalg.norm(V[ep[0]] - V[ep[1]])
         max_diff = max(max_diff, abs(d1 - d2))
     return max_diff
 
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-print(&quot;[2] FULL AUTOMORPHISM GROUP&quot;)
-print(f&quot;{&#x27;=&#x27;*78}&quot;)
+print(f&#34;\n{&#39;=&#39;*78}&#34;)
+print(&#34;[2] FULL AUTOMORPHISM GROUP&#34;)
+print(f&#34;{&#39;=&#39;*78}&#34;)
 
 # Combinatorial symmetries (computed once)
 comb_syms = []
@@ -1018,15 +1038,15 @@ for perm in permutations([1,2,3,4,5]):
     if is_combinatorial_symmetry(perm):
         comb_syms.append(perm)
 
-print(f&quot;  Combinatorial symmetries: {len(comb_syms)}&quot;)
+print(f&#34;  Combinatorial symmetries: {len(comb_syms)}&#34;)
 for p in comb_syms:
-    print(f&quot;    {p}&quot;)
+    print(f&#34;    {p}&#34;)
 
 # Geometric symmetries at each minimum
-for name, config in [(&#x27;GLOBAL MIN&#x27;, global_min), (&#x27;FLAT-RICH MIN&#x27;, flat8_min)]:
+for name, config in [(&#39;GLOBAL MIN&#39;, global_min), (&#39;FLAT-RICH MIN&#39;, flat8_min)]:
     if config is None: continue
-    V = make_vertices(config[&#x27;a&#x27;], config[&#x27;b&#x27;], config[&#x27;phi&#x27;])
-    print(f&quot;\n  Geometric symmetries at {name}:&quot;)
+    V = make_vertices(config[&#39;a&#39;], config[&#39;b&#39;], config[&#39;phi&#39;])
+    print(f&#34;\n  Geometric symmetries at {name}:&#34;)
     geo_syms = []
     for perm in comb_syms:
         md = edge_length_diff(perm, V)
@@ -1036,19 +1056,19 @@ for name, config in [(&#x27;GLOBAL MIN&#x27;, global_min), (&#x27;FLAT-RICH MIN&
         rel = md / mean_len
         if md &lt; 1e-2:  # very tight geometric symmetry
             geo_syms.append((perm, md, rel))
-            print(f&quot;    {perm}: max_diff={md:.4e} (rel={rel:.4e}) ✓&quot;)
+            print(f&#34;    {perm}: max_diff={md:.4e} (rel={rel:.4e}) ✓&#34;)
     if not geo_syms:
-        print(f&quot;    (none with tol &lt; 1e-2)&quot;)
+        print(f&#34;    (none with tol &lt; 1e-2)&#34;)
 
 # =============================================================
 # [3] CONSTRAINT-PROJECTED HESSIAN
 # =============================================================
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-print(&quot;[3] Constrained Hessian (project onto tangent of ΣV_4 = V_0)&quot;)
-print(f&quot;{&#x27;=&#x27;*78}&quot;)
+print(f&#34;\n{&#39;=&#39;*78}&#34;)
+print(&#34;[3] Constrained Hessian (project onto tangent of ΣV_4 = V_0)&#34;)
+print(f&#34;{&#39;=&#39;*78}&#34;)
 
 def constrained_hessian(name, config, eps=1e-5):
-    p = np.concatenate([config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]])
+    p = np.concatenate([config[&#39;phi&#39;], config[&#39;a&#39;], config[&#39;b&#39;]])
     # ∇V
     gV = np.zeros(15)
     for i in range(15):
@@ -1072,21 +1092,21 @@ def constrained_hessian(name, config, eps=1e-5):
     n_neg = sum(1 for e in eigs_nontrivial if e &lt; -1e-6)
     n_zero = 14 - n_pos - n_neg
     
-    print(f&quot;\n  {name}:&quot;)
-    print(f&quot;    ||∇V|| = {np.linalg.norm(gV):.4e}&quot;)
-    print(f&quot;    Nontrivial eigenvalues (14 in tangent):&quot;)
-    print(f&quot;      Positive: {n_pos}, Negative: {n_neg}, Zero/near-zero: {n_zero}&quot;)
-    print(f&quot;    Sorted eigenvalues: {[f&#x27;{e:+.3e}&#x27; for e in np.sort(eigs_nontrivial)]}&quot;)
+    print(f&#34;\n  {name}:&#34;)
+    print(f&#34;    ||∇V|| = {np.linalg.norm(gV):.4e}&#34;)
+    print(f&#34;    Nontrivial eigenvalues (14 in tangent):&#34;)
+    print(f&#34;      Positive: {n_pos}, Negative: {n_neg}, Zero/near-zero: {n_zero}&#34;)
+    print(f&#34;    Sorted eigenvalues: {[f&#39;{e:+.3e}&#39; for e in np.sort(eigs_nontrivial)]}&#34;)
     
     if n_neg == 0:
-        print(f&quot;    → TRUE LOCAL MINIMUM (constrained)&quot;)
+        print(f&#34;    → TRUE LOCAL MINIMUM (constrained)&#34;)
     elif n_neg &lt;= 3:
-        print(f&quot;    → SADDLE POINT (order {n_neg})&quot;)
+        print(f&#34;    → SADDLE POINT (order {n_neg})&#34;)
     else:
-        print(f&quot;    → HIGHER-ORDER SADDLE&quot;)
+        print(f&#34;    → HIGHER-ORDER SADDLE&#34;)
 
-if global_min: constrained_hessian(&quot;GLOBAL MIN&quot;, global_min)
-if flat8_min: constrained_hessian(&quot;FLAT-RICH MIN&quot;, flat8_min)
+if global_min: constrained_hessian(&#34;GLOBAL MIN&#34;, global_min)
+if flat8_min: constrained_hessian(&#34;FLAT-RICH MIN&#34;, flat8_min)
 ```
 
 Hmm, this is getting long. Let me trim and simplify.
@@ -1100,7 +1120,7 @@ Actually, let me check: the permutation (1,5,4,3,2) as a 0-indexed mapping gives
 - P4 (idx 3) → P3 (perm[3]=3)
 - P5 (idx 4) → P2 (perm[4]=2)
 
-So it&#x27;s the permutation that fixes P1 and swaps (P2, P5) and (P3, P4).
+So it&#39;s the permutation that fixes P1 and swaps (P2, P5) and (P3, P4).
 
 As a cycle notation: (2 5)(3 4).
 
@@ -1131,19 +1151,19 @@ From the previous output, I have:
 
 Wait, but these values might have slight differences from what the user would get with different seeds. Let me not hardcode them but instead do a quick multi-start and pick the two minima.
 
-Actually, for simplicity, let me hardcode the values (they&#x27;re stable enough) and do Hessian around them. If the user wants, they can rerun with different seed.
+Actually, for simplicity, let me hardcode the values (they&#39;re stable enough) and do Hessian around them. If the user wants, they can rerun with different seed.
 
-Hmm, but that&#x27;s fragile. Let me instead compute the Hessian at the stored values AND ALSO recompute multi-start for verification.
+Hmm, but that&#39;s fragile. Let me instead compute the Hessian at the stored values AND ALSO recompute multi-start for verification.
 
 Actually let me just do it cleanly: recompute the minima (should converge to same values), then Hessian.
 
-Wait — the user is running on Colab which has cost per cell execution. So I should be efficient. Let me hardcode the two minima (they&#x27;re stable — 2/15 and 3/15 of starts converge there) and just compute Hessian.
+Wait — the user is running on Colab which has cost per cell execution. So I should be efficient. Let me hardcode the two minima (they&#39;re stable — 2/15 and 3/15 of starts converge there) and just compute Hessian.
 
-Actually no, let me recompute. The minimas are &quot;true&quot; minima, and hardcoding is risky. But the code for multi-start is long.
+Actually no, let me recompute. The minimas are &#34;true&#34; minima, and hardcoding is risky. But the code for multi-start is long.
 
 OK compromise: do a quick 5-start multi-start (should be enough to find both minima), then analyze.
 
-Actually even better: just use the KNOWN values as initial points for a single refinement each, then analyze. That&#x27;s fast and reliable.
+Actually even better: just use the KNOWN values as initial points for a single refinement each, then analyze. That&#39;s fast and reliable.
 
 Let me code it that way:
 
@@ -1161,7 +1181,7 @@ b_flatrich = np.array([17.982, 2.280, 17.326, 17.326, 2.280])
 # ...
 ```
 
-OK that&#x27;s cleaner.
+OK that&#39;s cleaner.
 
 Let me finalize:
 
@@ -1174,30 +1194,30 @@ Let me finalize:
 
 # Known minima to refine
 initial_minima = {
-    &#x27;GLOBAL_MIN&#x27;: {
-        &#x27;phi&#x27;: np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
-        &#x27;a&#x27;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
-        &#x27;b&#x27;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
+    &#39;GLOBAL_MIN&#39;: {
+        &#39;phi&#39;: np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
+        &#39;a&#39;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
+        &#39;b&#39;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
     },
-    &#x27;FLAT_RICH&#x27;: {
-        &#x27;phi&#x27;: np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
-        &#x27;a&#x27;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
-        &#x27;b&#x27;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
+    &#39;FLAT_RICH&#39;: {
+        &#39;phi&#39;: np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
+        &#39;a&#39;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
+        &#39;b&#39;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
     }
 }
 
 # Refine each
 refined = {}
 for name, vals in initial_minima.items():
-    x0 = np.concatenate([vals[&#x27;phi&#x27;], vals[&#x27;a&#x27;], vals[&#x27;b&#x27;]])
-    cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V4_base)}
-    res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+    x0 = np.concatenate([vals[&#39;phi&#39;], vals[&#39;a&#39;], vals[&#39;b&#39;]])
+    cons = {&#39;type&#39;: &#39;eq&#39;, &#39;fun&#39;: V_constraint(V4_base)}
+    res = minimize(S_wrap, x0, method=&#39;SLSQP&#39;, bounds=bounds,
                    constraints=cons,
-                   options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-10})
+                   options={&#39;maxiter&#39;: 300, &#39;ftol&#39;: 1e-10})
     phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
     Sr, fc = S_regge_only(phi, a, b)
-    refined[name] = {&#x27;phi&#x27;: phi, &#x27;a&#x27;: a, &#x27;b&#x27;: b, &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc}
-    print(f&quot;Refined {name}: S={Sr:.6f}, flat={fc}&quot;)
+    refined[name] = {&#39;phi&#39;: phi, &#39;a&#39;: a, &#39;b&#39;: b, &#39;S&#39;: Sr, &#39;flat&#39;: fc}
+    print(f&#34;Refined {name}: S={Sr:.6f}, flat={fc}&#34;)
 
 # Hessian
 def compute_hessian(p, eps=1e-6):
@@ -1220,15 +1240,15 @@ def compute_hessian(p, eps=1e-6):
     return H
 
 for name, config in refined.items():
-    p = np.concatenate([config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]])
+    p = np.concatenate([config[&#39;phi&#39;], config[&#39;a&#39;], config[&#39;b&#39;]])
     H = compute_hessian(p)
     eigs = np.linalg.eigvalsh(H)
     n_pos = sum(1 for e in eigs if e &gt; 1e-4)
     n_neg = sum(1 for e in eigs if e &lt; -1e-4)
     n_zero = len(eigs) - n_pos - n_neg
-    print(f&quot;\n[HESSIAN] {name}:&quot;)
-    print(f&quot;  Eigenvalues: {[f&#x27;{e:+.3e}&#x27; for e in np.sort(eigs)]}&quot;)
-    print(f&quot;  Positive: {n_pos}, Negative: {n_neg}, Zero/near-zero: {n_zero}&quot;)
+    print(f&#34;\n[HESSIAN] {name}:&#34;)
+    print(f&#34;  Eigenvalues: {[f&#39;{e:+.3e}&#39; for e in np.sort(eigs)]}&#34;)
+    print(f&#34;  Positive: {n_pos}, Negative: {n_neg}, Zero/near-zero: {n_zero}&#34;)
 
 # Combinatorial symmetries
 comb_syms = []
@@ -1237,22 +1257,22 @@ for perm in permutations([1,2,3,4,5]):
     if is_combinatorial_symmetry(perm):
         comb_syms.append(perm)
 
-print(f&quot;\n[SYMMETRY] Combinatorial: {len(comb_syms)}&quot;)
+print(f&#34;\n[SYMMETRY] Combinatorial: {len(comb_syms)}&#34;)
 for p in comb_syms:
-    print(f&quot;  {p}&quot;)
+    print(f&#34;  {p}&#34;)
 
 # Geometric symmetry check per configuration
 for name, config in refined.items():
-    V = make_vertices(config[&#x27;a&#x27;], config[&#x27;b&#x27;], config[&#x27;phi&#x27;])
-    print(f&quot;\n  {name}:&quot;)
+    V = make_vertices(config[&#39;a&#39;], config[&#39;b&#39;], config[&#39;phi&#39;])
+    print(f&#34;\n  {name}:&#34;)
     for perm in comb_syms:
         md = edge_length_diff(perm, V)
-        print(f&quot;    {perm}: max_diff={md:.4e}&quot;)
+        print(f&#34;    {perm}: max_diff={md:.4e}&#34;)
 ```
 
 OK, let me write this out fully now.
 
-One more thought: I want to make sure I&#x27;m not overwhelming. Let me focus the output on:
+One more thought: I want to make sure I&#39;m not overwhelming. Let me focus the output on:
 1. Hessian eigenvalues (positive/negative/zero counts, sorted list)
 2. Full symmetry group (combinatorial + geometric)
 3. Brief interpretation
@@ -1261,7 +1281,7 @@ Let me write the final code.
 
 Also, thinking about the physics: the symmetry perm=(1,5,4,3,2) is interesting because it means the complex has a 4-fold... hmm, actually 2-fold symmetry (involution).
 
-Let me check if the involution perm=(2 5)(3 4) is what we&#x27;re seeing. In 0-indexed mapping, this is:
+Let me check if the involution perm=(2 5)(3 4) is what we&#39;re seeing. In 0-indexed mapping, this is:
 - perm[1] = 5-1 = 4 → P2 (idx 1) → P5 (idx 4) ✓
 - perm[4] = 2-1 = 1 → P5 (idx 4) → P2 (idx 1) ✓
 - perm[2] = 4-1 = 3 → P3 (idx 2) → P4 (idx 3) ✓
@@ -1274,7 +1294,7 @@ So the complex has a Z_2 symmetry (involution).
 
 The involution maps the 5 vertices P1..P5 with P1 fixed.
 
-This is a genuine structural finding: the complex has a hidden Z_2 symmetry, even though the baseline (a,b,φ) doesn&#x27;t respect it (because baseline a_j = j^3, so a2=8, a5=125 — not equal).
+This is a genuine structural finding: the complex has a hidden Z_2 symmetry, even though the baseline (a,b,φ) doesn&#39;t respect it (because baseline a_j = j^3, so a2=8, a5=125 — not equal).
 
 The symmetric configurations (which are the minima) restore the symmetry.
 
@@ -1282,11 +1302,11 @@ Great. Let me finalize.
 
 I realize also I should add a check: does the permutation map the 14 simplices set onto itself? Yes, we checked combinatorially. But we should also verify — this is what is_combinatorial_symmetry does.
 
-Let me also count: how many permutations of {1,2,3,4,5} exist? 120. Of these, how many are combinatorial symmetries? The output says &quot;1 symmetries&quot; in the previous run, so only 1. But that was checked with a loose tolerance for edge lengths. For pure combinatorial (no tolerance), we should check all 120.
+Let me also count: how many permutations of {1,2,3,4,5} exist? 120. Of these, how many are combinatorial symmetries? The output says &#34;1 symmetries&#34; in the previous run, so only 1. But that was checked with a loose tolerance for edge lengths. For pure combinatorial (no tolerance), we should check all 120.
 
-Let me also check: are there any &quot;subsymmetries&quot; that preserve edge lengths approximately but not exactly? The previous run found 1 with tol=5% relative. Maybe more with looser tolerance.
+Let me also check: are there any &#34;subsymmetries&#34; that preserve edge lengths approximately but not exactly? The previous run found 1 with tol=5% relative. Maybe more with looser tolerance.
 
-Actually the answer &quot;1 symmetry&quot; means only perm=(1,5,4,3,2) preserves edge lengths within 5% mean_len. That&#x27;s very restrictive.
+Actually the answer &#34;1 symmetry&#34; means only perm=(1,5,4,3,2) preserves edge lengths within 5% mean_len. That&#39;s very restrictive.
 
 OK let me finalize the code. Structure:
 
@@ -1321,14 +1341,14 @@ Physics implications:
 - The complex has a Z_2 automorphism (2 5)(3 4) fixing 1
 - The baseline breaks this symmetry (a_j = j^3)
 - The optimization restores it (all minima have the symmetry)
-- This suggests: the &quot;true&quot; classical configurations respect the full automorphism group
-- But there&#x27;s a hierarchy of minima within the symmetric subspace
+- This suggests: the &#34;true&#34; classical configurations respect the full automorphism group
+- But there&#39;s a hierarchy of minima within the symmetric subspace
 
-Wait — let me double-check whether the &quot;1 symmetry&quot; in 052 is only perm=(1,5,4,3,2) or if there are more at looser tolerances. The result said &quot;1 symmetries&quot; — so only 1 for each minimum.
+Wait — let me double-check whether the &#34;1 symmetry&#34; in 052 is only perm=(1,5,4,3,2) or if there are more at looser tolerances. The result said &#34;1 symmetries&#34; — so only 1 for each minimum.
 
-But 5% tolerance is quite loose for a symmetry check... Still only 1 found. So maybe there&#x27;s only one Z_2 symmetry.
+But 5% tolerance is quite loose for a symmetry check... Still only 1 found. So maybe there&#39;s only one Z_2 symmetry.
 
-Hmm, but the combinatorial structure might have more symmetries that aren&#x27;t realized geometrically. Let me check in the code — we should report the FULL combinatorial symmetry group separately from the geometric realizations.
+Hmm, but the combinatorial structure might have more symmetries that aren&#39;t realized geometrically. Let me check in the code — we should report the FULL combinatorial symmetry group separately from the geometric realizations.
 
 OK, let me write the code:
 
@@ -1345,37 +1365,37 @@ from scipy.optimize import minimize
 
 # [1] Refine known minima
 initial_minima = {
-    &#x27;GLOBAL_MIN&#x27;: {
-        &#x27;phi&#x27;: np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
-        &#x27;a&#x27;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
-        &#x27;b&#x27;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
+    &#39;GLOBAL_MIN&#39;: {
+        &#39;phi&#39;: np.array([1.36726, 9.64412, 5.33222, 3.68549, 5.65677]),
+        &#39;a&#39;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
+        &#39;b&#39;: np.array([14.306, 12.787, 13.981, 13.981, 12.787]),
     },
-    &#x27;FLAT_RICH&#x27;: {
-        &#x27;phi&#x27;: np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
-        &#x27;a&#x27;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
-        &#x27;b&#x27;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
+    &#39;FLAT_RICH&#39;: {
+        &#39;phi&#39;: np.array([7.36020, 2.24386, 3.41151, 11.30888, 6.19334]),
+        &#39;a&#39;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
+        &#39;b&#39;: np.array([17.982, 2.280, 17.326, 17.326, 2.280]),
     }
 }
 
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V4_base)}
+cons = {&#39;type&#39;: &#39;eq&#39;, &#39;fun&#39;: V_constraint(V4_base)}
 refined = {}
 
-print(&quot;=&quot;*78)
-print(&quot;(H) HESSIAN + FULL AUTOMORPHISM GROUP&quot;)
-print(&quot;=&quot;*78)
+print(&#34;=&#34;*78)
+print(&#34;(H) HESSIAN + FULL AUTOMORPHISM GROUP&#34;)
+print(&#34;=&#34;*78)
 
-print(&quot;\n[1] Refine known minima&quot;)
+print(&#34;\n[1] Refine known minima&#34;)
 for name, vals in initial_minima.items():
-    x0 = np.concatenate([vals[&#x27;phi&#x27;], vals[&#x27;a&#x27;], vals[&#x27;b&#x27;]])
-    res = minimize(S_wrap, x0, method=&#x27;SLSQP&#x27;, bounds=bounds,
+    x0 = np.concatenate([vals[&#39;phi&#39;], vals[&#39;a&#39;], vals[&#39;b&#39;]])
+    res = minimize(S_wrap, x0, method=&#39;SLSQP&#39;, bounds=bounds,
                    constraints=cons,
-                   options={&#x27;maxiter&#x27;: 300, &#x27;ftol&#x27;: 1e-10})
+                   options={&#39;maxiter&#39;: 300, &#39;ftol&#39;: 1e-10})
     phi = res.x[:5]; a = res.x[5:10]; b = res.x[10:15]
     Sr, fc = S_regge_only(phi, a, b)
     V4s, md = diagnostics(a, b, phi)
-    refined[name] = {&#x27;phi&#x27;: phi, &#x27;a&#x27;: a, &#x27;b&#x27;: b,
-                     &#x27;S&#x27;: Sr, &#x27;flat&#x27;: fc, &#x27;min4V&#x27;: V4s.min(), &#x27;minDist&#x27;: md}
-    print(f&quot;  {name}: S={Sr:.6f}, flat={fc}, min4V={V4s.min():.3e}&quot;)
+    refined[name] = {&#39;phi&#39;: phi, &#39;a&#39;: a, &#39;b&#39;: b,
+                     &#39;S&#39;: Sr, &#39;flat&#39;: fc, &#39;min4V&#39;: V4s.min(), &#39;minDist&#39;: md}
+    print(f&#34;  {name}: S={Sr:.6f}, flat={fc}, min4V={V4s.min():.3e}&#34;)
 
 # [2] Hessian
 def compute_hessian(p, eps=1e-6):
@@ -1397,37 +1417,37 @@ def compute_hessian(p, eps=1e-6):
                 H[j, i] = H[i, j]
     return H
 
-print(&quot;\n[2] Hessian analysis (15x15 unconstrained)&quot;)
+print(&#34;\n[2] Hessian analysis (15x15 unconstrained)&#34;)
 for name, config in refined.items():
-    p = np.concatenate([config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]])
+    p = np.concatenate([config[&#39;phi&#39;], config[&#39;a&#39;], config[&#39;b&#39;]])
     H = compute_hessian(p)
     eigs = np.sort(np.linalg.eigvalsh(H))
     n_pos = sum(1 for e in eigs if e &gt; 1e-3)
     n_neg = sum(1 for e in eigs if e &lt; -1e-3)
     n_zero = 15 - n_pos - n_neg
-    print(f&quot;\n  {name}:&quot;)
-    print(f&quot;    S = {config[&#x27;S&#x27;]:.6f}&quot;)
-    print(f&quot;    Positive: {n_pos}, Negative: {n_neg}, Zero: {n_zero}&quot;)
-    print(f&quot;    Eigenvalues: {[f&#x27;{e:+.2e}&#x27; for e in eigs]}&quot;)
+    print(f&#34;\n  {name}:&#34;)
+    print(f&#34;    S = {config[&#39;S&#39;]:.6f}&#34;)
+    print(f&#34;    Positive: {n_pos}, Negative: {n_neg}, Zero: {n_zero}&#34;)
+    print(f&#34;    Eigenvalues: {[f&#39;{e:+.2e}&#39; for e in eigs]}&#34;)
 
 # [3] Combinatorial symmetry
 def is_comb_sym(perm):
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+        return f&#39;P{perm[int(v[1:])-1]}&#39;
     simplex_set = {tuple(sorted(s)) for s in simplices}
     for s in simplices:
         if tuple(sorted(remap(v) for v in s)) not in simplex_set:
             return False
     return True
 
-print(&quot;\n[3] Combinatorial automorphism group&quot;)
+print(&#34;\n[3] Combinatorial automorphism group&#34;)
 comb_syms = [perm for perm in permutations([1,2,3,4,5])
              if perm != (1,2,3,4,5) and is_comb_sym(perm)]
-print(f&quot;  Non-trivial combinatorial symmetries: {len(comb_syms)}&quot;)
+print(f&#34;  Non-trivial combinatorial symmetries: {len(comb_syms)}&#34;)
 for p in comb_syms:
     # Describe in cycle notation
-    print(f&quot;    perm={p}&quot;)
+    print(f&#34;    perm={p}&#34;)
 
 # [4] Geometric symmetry
 def edge_length_diff(perm, V):
@@ -1436,8 +1456,8 @@ def edge_length_diff(perm, V):
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])-1]}&#x27;
+        if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+        return f&#39;P{perm[int(v[1:])-1]}&#39;
     max_diff = 0.0
     for e in edge_set:
         ep = tuple(sorted([remap(e[0]), remap(e[1])]))
@@ -1446,18 +1466,18 @@ def edge_length_diff(perm, V):
         max_diff = max(max_diff, abs(d1 - d2))
     return max_diff
 
-print(&quot;\n[4] Geometric symmetry (edge lengths preserved)&quot;)
+print(&#34;\n[4] Geometric symmetry (edge lengths preserved)&#34;)
 for name, config in refined.items():
-    V = make_vertices(config[&#x27;a&#x27;], config[&#x27;b&#x27;], config[&#x27;phi&#x27;])
-    print(f&quot;\n  {name}:&quot;)
+    V = make_vertices(config[&#39;a&#39;], config[&#39;b&#39;], config[&#39;phi&#39;])
+    print(f&#34;\n  {name}:&#34;)
     for perm in comb_syms:
         md = edge_length_diff(perm, V)
-        print(f&quot;    perm={perm}: max edge diff = {md:.4e}&quot;)
+        print(f&#34;    perm={perm}: max edge diff = {md:.4e}&#34;)
 
 # [5] Constrained Hessian (project onto ΣV=V0 manifold)
-print(&quot;\n[5] Constrained Hessian (project onto tangent of ΣV_4 = V_base)&quot;)
+print(&#34;\n[5] Constrained Hessian (project onto tangent of ΣV_4 = V_base)&#34;)
 for name, config in refined.items():
-    p = np.concatenate([config[&#x27;phi&#x27;], config[&#x27;a&#x27;], config[&#x27;b&#x27;]])
+    p = np.concatenate([config[&#39;phi&#39;], config[&#39;a&#39;], config[&#39;b&#39;]])
     # ∇V
     eps = 1e-5
     gV = np.zeros(15)
@@ -1476,22 +1496,22 @@ for name, config in refined.items():
     nonzero_eigs = eigs[np.abs(eigs) &gt; 1e-4]
     n_pos = sum(1 for e in nonzero_eigs if e &gt; 0)
     n_neg = sum(1 for e in nonzero_eigs if e &lt; 0)
-    print(f&quot;\n  {name}:&quot;)
-    print(f&quot;    ||∇V|| = {np.linalg.norm(gV):.4e}&quot;)
-    print(f&quot;    Tangent eigenvalues (14 expected):&quot;)
-    print(f&quot;    Positive: {n_pos}, Negative: {n_neg}&quot;)
-    print(f&quot;    Values: {[f&#x27;{e:+.2e}&#x27; for e in nonzero_eigs]}&quot;)
+    print(f&#34;\n  {name}:&#34;)
+    print(f&#34;    ||∇V|| = {np.linalg.norm(gV):.4e}&#34;)
+    print(f&#34;    Tangent eigenvalues (14 expected):&#34;)
+    print(f&#34;    Positive: {n_pos}, Negative: {n_neg}&#34;)
+    print(f&#34;    Values: {[f&#39;{e:+.2e}&#39; for e in nonzero_eigs]}&#34;)
 
-print(&quot;\n&quot; + &quot;=&quot;*78)
-print(&quot;DONE&quot;)
-print(&quot;=&quot;*78)
+print(&#34;\n&#34; + &#34;=&#34;*78)
+print(&#34;DONE&#34;)
+print(&#34;=&#34;*78)
 ```
 
 OK this should work. Let me clean it up and finalize.
 
 Actually one issue — the eigenvalue threshold. Let me use 1e-3 relative to the max eigenvalue.
 
-Also, I want to make sure I properly interpret the &quot;1 symmetry&quot; from 052. Let me re-read:
+Also, I want to make sure I properly interpret the &#34;1 symmetry&#34; from 052. Let me re-read:
 
 ```
 [3] P_j-permutation symmetry check (tolerance: 5% of edge length)
@@ -1511,7 +1531,7 @@ But perm=(1,5,4,3,2) is interesting — it only fixes P1 and swaps P2↔P5, P3�
 
 Now the question: is this the ONLY combinatorial symmetry? Let me check with the code.
 
-There might be more combinatorial symmetries that just don&#x27;t get realized geometrically at these specific minima.
+There might be more combinatorial symmetries that just don&#39;t get realized geometrically at these specific minima.
 
 OK the code will tell us.
 
@@ -1543,7 +1563,7 @@ Analysis summary of 052:
 3. **Flat-rich structure**:
    - All 5 (A,B,Pj) flat + (A,B,O) flat = 6/6 AB-triangles flat!
    - Plus (O,P1,P3), (O,P1,P4) = 8 total
-   - This is very specific: edge AB direction is &quot;fully locally flat&quot;
+   - This is very specific: edge AB direction is &#34;fully locally flat&#34;
 
 4. **Bimodal 4-volumes**:
    - Global min: 0.038 to 2.83 (factor 75)
@@ -1552,12 +1572,12 @@ Analysis summary of 052:
    - Optimization slightly reduces the spread but keeps bimodality
 
 5. **Edge lengths bimodal**:
-   - &quot;small&quot; edges ~1-3 (the O,A,B core)
-   - &quot;large&quot; edges ~17-25 (the P_j spokes)
+   - &#34;small&#34; edges ~1-3 (the O,A,B core)
+   - &#34;large&#34; edges ~17-25 (the P_j spokes)
    - Similar structure preserved across minima
 
 6. **Overlap with baseline flats**:
-   - Global min&#x27;s (A,B,P2) is in baseline
+   - Global min&#39;s (A,B,P2) is in baseline
    - Flat-rich shares 4 with baseline (A,B,O), (A,B,P2), (A,B,P3), (O,P1,P3)
    - But flat-rich has NEW flats (A,B,P1), (A,B,P4), (A,B,P5), (O,P1,P4)
 
@@ -1565,18 +1585,18 @@ Analysis summary of 052:
    - Global: 38.80
    - Flat-rich: 43.64
    - Baseline: 184.36
-   - &quot;Efficiency&quot; of minimum is 4.75× better than baseline
+   - &#34;Efficiency&#34; of minimum is 4.75× better than baseline
 
 Now, the next steps:
 
-**Hessian analysis** to verify they&#x27;re true minima (not saddles)
+**Hessian analysis** to verify they&#39;re true minima (not saddles)
 **Full automorphism group** to understand the symmetry structure
 
 Let me finalize the response.
 
-Additional thought: I should also mention whether the symmetry is *forced* by the optimization or *emergent*. Since baseline is NOT symmetric, but the optimizer finds symmetric minima, the symmetry is &quot;emergent&quot; — it&#x27;s a property of the classical (stationary) configurations, not of the complex itself.
+Additional thought: I should also mention whether the symmetry is *forced* by the optimization or *emergent*. Since baseline is NOT symmetric, but the optimizer finds symmetric minima, the symmetry is &#34;emergent&#34; — it&#39;s a property of the classical (stationary) configurations, not of the complex itself.
 
-This is physically interesting! It suggests that the &quot;classical limit&quot; of the Regge calculus (at least at this fixed volume) has a hidden Z_2 symmetry.
+This is physically interesting! It suggests that the &#34;classical limit&#34; of the Regge calculus (at least at this fixed volume) has a hidden Z_2 symmetry.
 
 OK let me write it.
 
@@ -1598,19 +1618,19 @@ These are all informative.
 
 OK let me write the final response.
 
-Wait, let me think about one more thing. The user said they had a conversation with me before (in another chat) that went up to 043, then Gemini made the summary. So they&#x27;ve been working with me on this project. The collaboration style is:
+Wait, let me think about one more thing. The user said they had a conversation with me before (in another chat) that went up to 043, then Gemini made the summary. So they&#39;ve been working with me on this project. The collaboration style is:
 - I write code
 - User runs it and provides console output
 - I analyze and write next code
 
 So the format is established. Let me continue.
 
-For 052, the user hasn&#x27;t asked a specific question, just provided the output. I should:
+For 052, the user hasn&#39;t asked a specific question, just provided the output. I should:
 1. Analyze it
 2. Suggest next step
 3. Provide the code
 
-Actually looking back at my previous response for 051, I wrote the (G) code and said &quot;when you&#x27;ve run this, copy the console output back — analyze results and decide whether next step is 25D edge-length formalism, Hessian analysis, or something else.&quot;
+Actually looking back at my previous response for 051, I wrote the (G) code and said &#34;when you&#39;ve run this, copy the console output back — analyze results and decide whether next step is 25D edge-length formalism, Hessian analysis, or something else.&#34;
 
 So the user ran (G) and gave me 052. Now I should:
 1. Analyze 052
@@ -1650,7 +1670,7 @@ Actually, one concern: the symmetry perm=(1,5,4,3,2) requires:
 Check global min: a2=12.78668, a5=12.78678 — diff 1e-4. a3=13.98102, a4=13.98103 — diff 1e-5.
 So yes, essentially equal (within tolerance).
 
-But wait — this means the &quot;true&quot; symmetry-restored configuration would have a2=a5 and a3=a4 exactly. But the optimizer might not find this exact value, just approach it.
+But wait — this means the &#34;true&#34; symmetry-restored configuration would have a2=a5 and a3=a4 exactly. But the optimizer might not find this exact value, just approach it.
 
 Actually the diffs are at 1e-4 level, which is close to optimization precision. So the symmetry is essentially exact.
 
@@ -1658,23 +1678,23 @@ Good.
 
 Let me finalize the code and response.
 
-I&#x27;ll also include a check: does the symmetry perm=(1,5,4,3,2) preserve the combinatorial structure? This is what is_comb_sym checks. If yes, it&#x27;s a true Z_2 automorphism of the complex.
+I&#39;ll also include a check: does the symmetry perm=(1,5,4,3,2) preserve the combinatorial structure? This is what is_comb_sym checks. If yes, it&#39;s a true Z_2 automorphism of the complex.
 
 Let me test mentally: perm = (1,5,4,3,2) means index 0→1 (P1→P1), index 1→5 (P2→P5), etc.
 
-The mapping remap for a vertex &quot;P1&quot; would be: int(&quot;1&quot;)-1 = 0, perm[0] = 1, so &quot;P1&quot; → &quot;P1&quot;.
-For &quot;P2&quot;: int(&quot;2&quot;)-1 = 1, perm[1] = 5, so &quot;P2&quot; → &quot;P5&quot;. ✓
-For &quot;P5&quot;: int(&quot;5&quot;)-1 = 4, perm[4] = 2, so &quot;P5&quot; → &quot;P2&quot;. ✓
-For &quot;P3&quot;: int(&quot;3&quot;)-1 = 2, perm[2] = 4, so &quot;P3&quot; → &quot;P4&quot;. ✓
-For &quot;P4&quot;: int(&quot;4&quot;)-1 = 3, perm[3] = 3, so &quot;P4&quot; → &quot;P3&quot;. ✓
+The mapping remap for a vertex &#34;P1&#34; would be: int(&#34;1&#34;)-1 = 0, perm[0] = 1, so &#34;P1&#34; → &#34;P1&#34;.
+For &#34;P2&#34;: int(&#34;2&#34;)-1 = 1, perm[1] = 5, so &#34;P2&#34; → &#34;P5&#34;. ✓
+For &#34;P5&#34;: int(&#34;5&#34;)-1 = 4, perm[4] = 2, so &#34;P5&#34; → &#34;P2&#34;. ✓
+For &#34;P3&#34;: int(&#34;3&#34;)-1 = 2, perm[2] = 4, so &#34;P3&#34; → &#34;P4&#34;. ✓
+For &#34;P4&#34;: int(&#34;4&#34;)-1 = 3, perm[3] = 3, so &#34;P4&#34; → &#34;P3&#34;. ✓
 
-So it&#x27;s the involution (2 5)(3 4) with 1 fixed. Confirmed.
+So it&#39;s the involution (2 5)(3 4) with 1 fixed. Confirmed.
 
-Now let me check one simplex: (O,A,B,P1,P2) → (O,A,B,P1,P5). Is (O,A,B,P1,P5) in the list? Looking at list... yes: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;). As a set, same as (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;). ✓
+Now let me check one simplex: (O,A,B,P1,P2) → (O,A,B,P1,P5). Is (O,A,B,P1,P5) in the list? Looking at list... yes: (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;). As a set, same as (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P5&#39;). ✓
 
-Another: (O,A,B,P2,P3) → (O,A,B,P5,P4) = set {O,A,B,P4,P5}. Is that in the list? Yes: (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;). ✓
+Another: (O,A,B,P2,P3) → (O,A,B,P5,P4) = set {O,A,B,P4,P5}. Is that in the list? Yes: (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;). ✓
 
-Another: (A,B,P1,P2,P3) → (A,B,P1,P5,P4) = {A,B,P1,P4,P5}. In the list? Yes: (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;). ✓
+Another: (A,B,P1,P2,P3) → (A,B,P1,P5,P4) = {A,B,P1,P4,P5}. In the list? Yes: (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;). ✓
 
 So yes, perm is a combinatorial symmetry.
 
@@ -1684,8 +1704,12 @@ Let me finalize.
 
 Length considerations: I want the response to be useful and informative. Let me aim for a well-structured analysis + code.
 
-Let me write it out now.</div></div></div></details>
-          <div class="md-body"><h1>Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂</h1>
+Let me write it out now.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Konsolitulosteen analyysi — symmetria paljastui, ja se on Z₂</h1>
 <p>Tulos on merkittävä: <strong>löysimme piilotetun symmetrian</strong>, joka ei ollut lähtökonfiguraatiossa. Käyn läpi löydökset ja ehdotan seuraavaa askelta.</p>
 <h2>1. Multi-start paljastaa selkeän maiseman</h2>
 <p>Nyt näemme selvästi <strong>neljä eri lokaalia minimiä</strong>:</p>
@@ -2124,15 +2148,24 @@ print(&quot;=&quot;*78)
 <p><strong>Constrained Hessian [5]:</strong> Tämä on <strong>ratkaiseva testi</strong>. Jos kaikki 14 tangentin eigenarvoa ovat positiivisia → kyseessä on <strong>aito lokaali minimi</strong> rajoitetussa ongelmassa. Jos jokin on negatiivinen → kyseessä on <strong>satula</strong> ja minimi on muualla.</p>
 <p>Erityisesti: jos flat-rikas (S=761) osoittautuu satulaksi, se ei ole "aito" faasi — vain välivaihe globaaliin minimiin. Jos se on aito minimi, se on itsenäinen faasi, jolla on oma termodynaaminen merkitys.</p>
 <p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta (esim. Regge-yhtälöt suoraan, 25D edge-length formalism, tai Hessian-pohjainen hajoaminen).</p></div>
-          <div class="colab-box"><div><strong>📓 Colab-työkirja:</strong> <code>qg_051_hessian_and_symmetry_group.ipynb</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_051_hessian_and_symmetry_group.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a><a class="badge" href="../notebooks/qg_051_hessian_and_symmetry_group.ipynb">Lataa .ipynb</a><a class="badge ok" href="057.html">Tulosten analyysi → #057</a></div></div>
-          
-        </section>
 
-        <nav class="pager"><a href="055.html">← #055</a><a href="../index.html">↑ Arkisto</a><a href="057.html">#057 →</a></nav>
-        
+  <div class="colab-box">
+    <div><strong>📓 Colab-työkirja:</strong> <code>qg_051_hessian_and_symmetry_group.ipynb</code></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_051_hessian_and_symmetry_group.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a>
+      <a class="badge" href="../notebooks/qg_051_hessian_and_symmetry_group.ipynb">Lataa .ipynb</a>
+<a class="badge ok" href="057.html">Tulosten analyysi → #057</a>    </div>
+  </div>
+
+</section>
+
+<nav class="pager">
+<a href="055.html">← #055</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="057.html">#057 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

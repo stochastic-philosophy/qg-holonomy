@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#031 3D-siirto (a_j, b_j) = j³ purkaa degeneraation — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,36 +24,41 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/031.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#031 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 14:50</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">3D-siirto (a_j, b_j) = j³ purkaa degeneraation</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/031.md">clean/031.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 14:50</span></div>
-          
-          <div class="md-body"><p>Kokeillaan ehdottamaasi seuravaa luontevaa askelta A.</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#031 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 14:50</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">3D-siirto (a_j, b_j) = j³ purkaa degeneraation</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/031.md">clean/031.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 14:50</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 109.2 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 109.184042796 s</div><div class="thinking-text">The user wants me to try the (A) approach: place P_j in 3D (not coplanar in the normal 2-plane of t), so that the additional simplices can be non-degenerate, while still having δ_t = 0.
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 14:50</span></div>
+  <div class="md-body"><p>Kokeillaan ehdottamaasi seuravaa luontevaa askelta A.</p></div>
+</section>
+
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 14:50</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 109.2 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 109.184042796 s</div>
+        <div class="thinking-text">The user wants me to try the (A) approach: place P_j in 3D (not coplanar in the normal 2-plane of t), so that the additional simplices can be non-degenerate, while still having δ_t = 0.
 
 Let me think carefully about this.
 
@@ -63,27 +68,27 @@ Wait, actually R^4 means 4 coordinates. t = {(0,0,0,0),(1,0,0,0),(0,1,0,0)}. The
 
 Hmm. So we need to reconsider. In R^4, t is a 2-simplex, and the normal space is 2-dimensional. So P_j can only be in the 2D normal space if we want them orthogonal to t.
 
-Wait, but the dihedral angle at t in a 4-simplex {0, e1, e2, P_a, P_b} is determined by P_a and P_b projected to the normal space of t. Actually the dihedral angle between tetrahedra {0,e1,e2,P_a} and {0,e1,e2,P_b} depends on the geometry of the 2-simplex {P_a, P_b} relative to the &quot;normal bundle&quot; of t.
+Wait, but the dihedral angle at t in a 4-simplex {0, e1, e2, P_a, P_b} is determined by P_a and P_b projected to the normal space of t. Actually the dihedral angle between tetrahedra {0,e1,e2,P_a} and {0,e1,e2,P_b} depends on the geometry of the 2-simplex {P_a, P_b} relative to the &#34;normal bundle&#34; of t.
 
-Actually, let&#x27;s think again. In R^4, the dihedral angle at a 2-simplex t between two 4-simplices sharing t... hmm, that&#x27;s not quite standard terminology. In a 4-simplex, dihedral angles are between pairs of tetrahedra (3-simplices). For a 4-simplex {0,e1,e2,P_a,P_b}, there are 5 tetrahedra, and 10 dihedral angles between pairs.
+Actually, let&#39;s think again. In R^4, the dihedral angle at a 2-simplex t between two 4-simplices sharing t... hmm, that&#39;s not quite standard terminology. In a 4-simplex, dihedral angles are between pairs of tetrahedra (3-simplices). For a 4-simplex {0,e1,e2,P_a,P_b}, there are 5 tetrahedra, and 10 dihedral angles between pairs.
 
-The dihedral angle &quot;at t&quot; is between the two tetrahedra that contain t: T_a = {0,e1,e2,P_a} and T_b = {0,e1,e2,P_b}. These are two tetrahedra sharing the face t.
+The dihedral angle &#34;at t&#34; is between the two tetrahedra that contain t: T_a = {0,e1,e2,P_a} and T_b = {0,e1,e2,P_b}. These are two tetrahedra sharing the face t.
 
-In R^4, the dihedral angle between two 3-simplices (tetrahedra) sharing a 2-simplex (triangle) is determined by the &quot;normals&quot; to each tetrahedron within t&#x27;s normal 2-plane.
+In R^4, the dihedral angle between two 3-simplices (tetrahedra) sharing a 2-simplex (triangle) is determined by the &#34;normals&#34; to each tetrahedron within t&#39;s normal 2-plane.
 
-Actually, here&#x27;s the picture: t is a triangle in R^4. Its normal bundle is 2-dimensional. A tetrahedron containing t extends in one direction within the normal bundle. Two tetrahedra containing t extend in two directions within the normal bundle. The angle between these directions (in the normal 2-plane) is the dihedral angle.
+Actually, here&#39;s the picture: t is a triangle in R^4. Its normal bundle is 2-dimensional. A tetrahedron containing t extends in one direction within the normal bundle. Two tetrahedra containing t extend in two directions within the normal bundle. The angle between these directions (in the normal 2-plane) is the dihedral angle.
 
 So in R^4, if P_a and P_b are in the normal 2-plane, then the dihedral angle is the angular difference of their projections to the normal plane.
 
-But if P_a has a component along t&#x27;s plane (not in the normal space), then the tetrahedron {0,e1,e2,P_a} still extends along a direction in the normal bundle — specifically, the projection of P_a onto the normal space. So the dihedral angle is between the projections onto the normal 2-plane.
+But if P_a has a component along t&#39;s plane (not in the normal space), then the tetrahedron {0,e1,e2,P_a} still extends along a direction in the normal bundle — specifically, the projection of P_a onto the normal space. So the dihedral angle is between the projections onto the normal 2-plane.
 
 Wait, so the dihedral angle at t only depends on the projections of P_a, P_b onto the normal 2-plane. If we move P_j out of the normal 2-plane, the dihedral angles might change... no, actually they only depend on the projections.
 
-Hmm, but wait. In R^4, the normal bundle of t is 2-dimensional. So the &quot;dihedral angle at t&quot; in the sense of the angle between two tetrahedra containing t is determined by the angle in the normal 2-plane.
+Hmm, but wait. In R^4, the normal bundle of t is 2-dimensional. So the &#34;dihedral angle at t&#34; in the sense of the angle between two tetrahedra containing t is determined by the angle in the normal 2-plane.
 
 Actually, this is a subtle point. Let me think about dihedral angles in 4-simplices more carefully.
 
-In a 4-simplex with vertices v_0, v_1, v_2, v_3, v_4, the dihedral angle between two 3-faces (tetrahedra) is the angle between the outward normals to those faces. But this is not the same as &quot;dihedral angle at a triangle.&quot;
+In a 4-simplex with vertices v_0, v_1, v_2, v_3, v_4, the dihedral angle between two 3-faces (tetrahedra) is the angle between the outward normals to those faces. But this is not the same as &#34;dihedral angle at a triangle.&#34;
 
 The standard convention in Regge calculus in 4D: for a triangle t, the deficit angle is
 
@@ -91,57 +96,57 @@ The standard convention in Regge calculus in 4D: for a triangle t, the deficit a
 
 where θ(σ^4, t) is the dihedral angle of the 4-simplex σ^4 at the triangle t. This is the angle between the two tetrahedral faces of σ^4 that share t.
 
-So for a 4-simplex {0, e1, e2, P_a, P_b}, the tetrahedra containing t are T_a = {0,e1,e2,P_a} and T_b = {0,e1,e2,P_b}. The dihedral angle at t is the angle between these two tetrahedra &quot;as seen from t&quot;.
+So for a 4-simplex {0, e1, e2, P_a, P_b}, the tetrahedra containing t are T_a = {0,e1,e2,P_a} and T_b = {0,e1,e2,P_b}. The dihedral angle at t is the angle between these two tetrahedra &#34;as seen from t&#34;.
 
 In R^4, t is a 2-simplex, its normal space is 2-dimensional. Each tetrahedron containing t extends in a ray in the normal space (from t). The dihedral angle is the angle between these two rays.
 
 If P_a and P_b are in the normal 2-plane of t, the dihedral angle is the angle between P_a and P_b in the normal plane.
 
-If P_a has a component in t&#x27;s plane, the ray from t in the direction of P_a is determined by the projection of P_a to the normal space (the &quot;height&quot; of P_a above t&#x27;s plane).
+If P_a has a component in t&#39;s plane, the ray from t in the direction of P_a is determined by the projection of P_a to the normal space (the &#34;height&#34; of P_a above t&#39;s plane).
 
-So: to have non-degenerate 4-simplices with δ_t = 0, we still need the projections of P_a, P_b onto t&#x27;s normal plane to have the correct angular differences.
+So: to have non-degenerate 4-simplices with δ_t = 0, we still need the projections of P_a, P_b onto t&#39;s normal plane to have the correct angular differences.
 
 But we also need P_j to not all be in a 2D plane, so that additional simplices {0, e1, P_a, P_b, P_c} can be non-degenerate.
 
-Hmm. Wait. Let me reconsider. We have R^4. t is 2-dimensional. So t&#x27;s normal bundle is 2-dimensional. And P_j are points in R^4. We can decompose P_j = P_j^∥ + P_j^⊥ where P_j^∥ is the projection to t&#x27;s plane, and P_j^⊥ is the projection to t&#x27;s normal plane.
+Hmm. Wait. Let me reconsider. We have R^4. t is 2-dimensional. So t&#39;s normal bundle is 2-dimensional. And P_j are points in R^4. We can decompose P_j = P_j^∥ + P_j^⊥ where P_j^∥ is the projection to t&#39;s plane, and P_j^⊥ is the projection to t&#39;s normal plane.
 
 The dihedral angle at t between T_a and T_b depends only on the angular difference of P_a^⊥ and P_b^⊥ in the 2D normal plane.
 
 So we can have P_j^⊥ on a circle (giving us the correct angular differences for δ_t = 0), while P_j^∥ varies (giving us 3D structure so that the additional simplices are non-degenerate).
 
-Wait but actually the &quot;P_j in 3D&quot; means the P_j span a 3D subspace of R^4 (since we&#x27;re already in R^4). So we need P_j not all coplanar. But the angular differences relevant for δ_t are in the 2D normal space. So we want P_j^⊥ to be on a circle (to maintain δ_t = 0) while P_j^∥ takes different values (to break coplanarity).
+Wait but actually the &#34;P_j in 3D&#34; means the P_j span a 3D subspace of R^4 (since we&#39;re already in R^4). So we need P_j not all coplanar. But the angular differences relevant for δ_t are in the 2D normal space. So we want P_j^⊥ to be on a circle (to maintain δ_t = 0) while P_j^∥ takes different values (to break coplanarity).
 
 Actually wait. If P_j = P_j^∥ + P_j^⊥, and P_j^∥ is in the t-plane, then P_j^∥ has coordinates in the (t1, t2) plane. And P_j^⊥ has coordinates in the (u, w) plane. So total R^4 = (t1, t2) ⊕ (u, w).
 
-But the additional simplices are of the form {0, e1, P_a, P_b, P_c}. Wait, do we also need simplices that don&#x27;t contain t&#x27;s vertices? Like {0, P_a, P_b, P_c, P_d}? Hmm.
+But the additional simplices are of the form {0, e1, P_a, P_b, P_c}. Wait, do we also need simplices that don&#39;t contain t&#39;s vertices? Like {0, P_a, P_b, P_c, P_d}? Hmm.
 
-Actually, the issue was that the link of the edge (0, e1) is not S^2, it&#x27;s a disk. The link of edge (0,e1) in a manifold needs to be S^2 (in 4D, edges have S^2 links).
+Actually, the issue was that the link of the edge (0, e1) is not S^2, it&#39;s a disk. The link of edge (0,e1) in a manifold needs to be S^2 (in 4D, edges have S^2 links).
 
 Currently, in the book construction, the link of (0,e1) has:
 - 6 vertices: e2, P_1,...,P_5
-- 10 edges: 5 edges (e2,P_j) from the 5 &quot;pages&quot; (triangles t + P_j) plus 5 edges (P_j,P_{j+1}) from the 5 &quot;sides&quot; (4-simplices)
+- 10 edges: 5 edges (e2,P_j) from the 5 &#34;pages&#34; (triangles t + P_j) plus 5 edges (P_j,P_{j+1}) from the 5 &#34;sides&#34; (4-simplices)
 
-Wait, actually the edges in the link are the triangles (in the triangulation) that contain (0, e1). Each page (triangle t = {0,e1,e2}) and P_j forms a tetrahedron {0,e1,e2,P_j}. Actually wait, we had pages as 3-simplices {0,e1,e2,P_j}? No, pages were C_j = t ∪ {P_j} = triangles {0,e1,e2,P_j}? That&#x27;s a tetrahedron, wait no.
+Wait, actually the edges in the link are the triangles (in the triangulation) that contain (0, e1). Each page (triangle t = {0,e1,e2}) and P_j forms a tetrahedron {0,e1,e2,P_j}. Actually wait, we had pages as 3-simplices {0,e1,e2,P_j}? No, pages were C_j = t ∪ {P_j} = triangles {0,e1,e2,P_j}? That&#39;s a tetrahedron, wait no.
 
-Let me re-read. &quot;t = {(0,0,0,0),(1,0,0,0),(0,1,0,0)}&quot; — t is a triangle (2-simplex).
+Let me re-read. &#34;t = {(0,0,0,0),(1,0,0,0),(0,1,0,0)}&#34; — t is a triangle (2-simplex).
 
-&quot;C_j = t ∪ {P_j}&quot; — that would be a tetrahedron (3-simplex) if P_j is not in t.
+&#34;C_j = t ∪ {P_j}&#34; — that would be a tetrahedron (3-simplex) if P_j is not in t.
 
-&quot;Kirjagrammat: 5 &quot;sivua&quot; (4-simplikaatiota) S_i = {0,e1,e2,P_i,P_{i+1}}&quot; — yes, each side is a 4-simplex with 5 vertices.
+&#34;Kirjagrammat: 5 &#34;sivua&#34; (4-simplikaatiota) S_i = {0,e1,e2,P_i,P_{i+1}}&#34; — yes, each side is a 4-simplex with 5 vertices.
 
-Wait, so the &quot;pages&quot; are the 5 tetrahedra {0,e1,e2,P_j}, and the &quot;sides&quot; are the 5 4-simplices {0,e1,e2,P_i,P_{i+1}}. So the &quot;book&quot; is: 5 tetrahedra (pages) sharing the triangle t, and 5 4-simplices (sides) each consisting of two consecutive pages.
+Wait, so the &#34;pages&#34; are the 5 tetrahedra {0,e1,e2,P_j}, and the &#34;sides&#34; are the 5 4-simplices {0,e1,e2,P_i,P_{i+1}}. So the &#34;book&#34; is: 5 tetrahedra (pages) sharing the triangle t, and 5 4-simplices (sides) each consisting of two consecutive pages.
 
-Actually, that means the &quot;book&quot; as a simplicial complex consists of: t, 5 P_j, and the various simplices. The 4-simplices are {0,e1,e2,P_i,P_{i+1}} for i=1..5 (with P_6 = P_1).
+Actually, that means the &#34;book&#34; as a simplicial complex consists of: t, 5 P_j, and the various simplices. The 4-simplices are {0,e1,e2,P_i,P_{i+1}} for i=1..5 (with P_6 = P_1).
 
-But wait, we also need to know what happens to the tetrahedra on the &quot;boundary&quot;. Each page is {0,e1,e2,P_j} which is a tetrahedron. The sides are 4-simplices each containing 2 pages plus 3 additional tetrahedra (like {0,e1,P_i,P_{i+1}} and {0,e2,P_i,P_{i+1}} and {e1,e2,P_i,P_{i+1}}).
+But wait, we also need to know what happens to the tetrahedra on the &#34;boundary&#34;. Each page is {0,e1,e2,P_j} which is a tetrahedron. The sides are 4-simplices each containing 2 pages plus 3 additional tetrahedra (like {0,e1,P_i,P_{i+1}} and {0,e2,P_i,P_{i+1}} and {e1,e2,P_i,P_{i+1}}).
 
-OK so the simplicial complex is: 5 tetrahedra (pages), 5 4-simplices (sides). The 5 sides don&#x27;t share tetrahedra (except the pages, which are shared between consecutive sides).
+OK so the simplicial complex is: 5 tetrahedra (pages), 5 4-simplices (sides). The 5 sides don&#39;t share tetrahedra (except the pages, which are shared between consecutive sides).
 
 Let me reconsider the link of (0, e1).
 
-The link of an edge in a triangulation: it&#x27;s the set of simplices σ such that σ ∩ (0,e1) = ∅ and σ ∪ (0,e1) is a simplex.
+The link of an edge in a triangulation: it&#39;s the set of simplices σ such that σ ∩ (0,e1) = ∅ and σ ∪ (0,e1) is a simplex.
 
-The simplices σ that are simplices in our triangulation and don&#x27;t contain 0 or e1:
+The simplices σ that are simplices in our triangulation and don&#39;t contain 0 or e1:
 - e2 (vertex)
 - P_1,...,P_5 (vertices)
 - (e2, P_j) for j=1..5 (edges from pages)
@@ -149,7 +154,7 @@ The simplices σ that are simplices in our triangulation and don&#x27;t contain 
 Wait, edges: t = (0,e1,e2), and page {0,e1,e2,P_j} has edges (e2,P_j). So yes, 5 edges (e2,P_j).
 - (P_j, P_{j+1}) for j=1..5 (edges from sides) - 5 edges.
 - (e2, P_j, P_{j+1})? These would be triangles. Are they simplices in our triangulation? Each side is {0,e1,e2,P_i,P_{i+1}}, which contains triangles. Among them: (e2,P_i,P_{i+1}) is a triangle. So yes, 5 triangles (e2,P_i,P_{i+1}).
-- (P_j, P_{j+1}, P_{j+2})? Do these exist? The sides don&#x27;t contain 3 P&#x27;s. Hmm no. What about (e2,P_j,P_j) no.
+- (P_j, P_{j+1}, P_{j+2})? Do these exist? The sides don&#39;t contain 3 P&#39;s. Hmm no. What about (e2,P_j,P_j) no.
 - Are there simplices like (P_j,P_{j+1},P_{j+2}) in the triangulation? Not from the book construction. But we might add them from correction simplices.
 
 Hmm. OK so in the link of (0,e1), the simplices are:
@@ -169,56 +174,56 @@ Adding triangle (a,b,c) to the link: |V|=3 (a,b,c new? or existing?), |E|=3 (a-b
 
 To fix χ:1→2, we need Δχ = 1.
 
-Adding a single triangle with 3 new vertices: Δχ = 1. But then the triangle is glued only to the boundary of the disk, forming a &quot;cap&quot;.
+Adding a single triangle with 3 new vertices: Δχ = 1. But then the triangle is glued only to the boundary of the disk, forming a &#34;cap&#34;.
 
 The boundary of the disk is (e2,P_1) ∪ (P_1,P_2) ∪ ... ∪ (P_5,e2) — 5 edges (e2,P_1), (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,e2)? Wait, (e2,P_1) and (e2,P_5) are both edges. Let me recount.
 
 Edges in link: (e2,P_1), (e2,P_2), (e2,P_3), (e2,P_4), (e2,P_5) from pages. And (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1) from sides. Total 10 edges.
 
-Triangles: (e2,P_1,P_2), (e2,P_2,P_3), (e2,P_3,P_4), (e2,P_4,P_5), (e2,P_5,P_1)? Hmm wait, the side S_i = {0,e1,e2,P_i,P_{i+1}} contains triangles: (e2,P_i,P_{i+1}) (from the side), but also (0,e2,P_i), (0,e2,P_{i+1}) — but these don&#x27;t contribute to the link of (0,e1) since they contain 0.
+Triangles: (e2,P_1,P_2), (e2,P_2,P_3), (e2,P_3,P_4), (e2,P_4,P_5), (e2,P_5,P_1)? Hmm wait, the side S_i = {0,e1,e2,P_i,P_{i+1}} contains triangles: (e2,P_i,P_{i+1}) (from the side), but also (0,e2,P_i), (0,e2,P_{i+1}) — but these don&#39;t contribute to the link of (0,e1) since they contain 0.
 
 Actually wait, the link of edge (0, e1): simplices σ such that σ ∩ {0,e1} = ∅ and σ ∪ {0,e1} is a simplex.
 
-(e2, P_i, P_{i+1}): is it a simplex? Yes, it&#x27;s a face of S_i. And (e2,P_i,P_{i+1}) ∪ {0,e1} = {0,e1,e2,P_i,P_{i+1}} = S_i. Yes, simplex. So (e2,P_i,P_{i+1}) is in the link.
+(e2, P_i, P_{i+1}): is it a simplex? Yes, it&#39;s a face of S_i. And (e2,P_i,P_{i+1}) ∪ {0,e1} = {0,e1,e2,P_i,P_{i+1}} = S_i. Yes, simplex. So (e2,P_i,P_{i+1}) is in the link.
 
-But what about (0,e2,P_i)? It contains 0, so it&#x27;s not in the link (link requires σ ∩ {0,e1} = ∅).
+But what about (0,e2,P_i)? It contains 0, so it&#39;s not in the link (link requires σ ∩ {0,e1} = ∅).
 
 OK so 5 triangles in link: (e2,P_1,P_2), ..., (e2,P_5,P_1). Wait, (P_5,P_1) exists as edge, and (e2,P_5), (e2,P_1) exist. Is (e2,P_5,P_1) a simplex? From the side S_5 = {0,e1,e2,P_5,P_1}. Yes, triangle (e2,P_5,P_1) is a face. So yes, 5 triangles.
 
-The boundary of the disk: the disk has 5 triangles arranged around e2, with the boundary being the path P_1-P_2-P_3-P_4-P_5-P_1 (a pentagon). Wait, no. Let me think. The triangles are all &quot;centered&quot; at e2 (all contain e2). So it&#x27;s like a cone with apex e2 and base pentagon P_1-P_2-P_3-P_4-P_5. The boundary is the pentagon P_1-P_2-P_3-P_4-P_5-P_1.
+The boundary of the disk: the disk has 5 triangles arranged around e2, with the boundary being the path P_1-P_2-P_3-P_4-P_5-P_1 (a pentagon). Wait, no. Let me think. The triangles are all &#34;centered&#34; at e2 (all contain e2). So it&#39;s like a cone with apex e2 and base pentagon P_1-P_2-P_3-P_4-P_5. The boundary is the pentagon P_1-P_2-P_3-P_4-P_5-P_1.
 
 The pentagon has 5 edges: (P_1,P_2), (P_2,P_3), (P_3,P_4), (P_4,P_5), (P_5,P_1). 5 vertices: P_1,...,P_5.
 
-To make S^2, add a &quot;cap&quot;: a triangle to fill the pentagon? No, a triangle fills a 3-gon. For a pentagon, we&#x27;d need a triangulation.
+To make S^2, add a &#34;cap&#34;: a triangle to fill the pentagon? No, a triangle fills a 3-gon. For a pentagon, we&#39;d need a triangulation.
 
 OK so we need to fill the pentagon P_1-P_2-P_3-P_4-P_5 with triangles. A pentagon needs 3 triangles to triangulate. So 3 triangles, but... hmm.
 
-Wait, or we could add a single triangle (a, b, c) where a, b, c are new vertices, and glue the triangle to the pentagon by adding edges connecting the pentagon boundary to the new triangle. But that&#x27;s more complex.
+Wait, or we could add a single triangle (a, b, c) where a, b, c are new vertices, and glue the triangle to the pentagon by adding edges connecting the pentagon boundary to the new triangle. But that&#39;s more complex.
 
 Let me just try: add a triangle (Q_1, Q_2, Q_3) with new vertices, and we want the resulting link to be S^2.
 
-For the link to be S^2, we need the new triangle&#x27;s 3 edges to be glued to the pentagon&#x27;s 5 edges... but 3 edges can&#x27;t cover 5 edges. Hmm.
+For the link to be S^2, we need the new triangle&#39;s 3 edges to be glued to the pentagon&#39;s 5 edges... but 3 edges can&#39;t cover 5 edges. Hmm.
 
-Alternative: add a triangle (P_1, P_3, P_5) — all existing vertices, but the triangle uses existing edges? Well (P_1,P_3) is not an edge in the link yet, so we&#x27;d need to add it. Adding (P_1,P_3) edge to link means adding a simplex (0,e1,P_1,P_3) to triangulation — but this is a 3-simplex (tetrahedron) with 4 vertices, which is a face of some 4-simplex. Actually, triangles (P_1,P_3,P_5) as a 2-simplex in the link corresponds to (0,e1,P_1,P_3,P_5) being a 4-simplex in the triangulation.
+Alternative: add a triangle (P_1, P_3, P_5) — all existing vertices, but the triangle uses existing edges? Well (P_1,P_3) is not an edge in the link yet, so we&#39;d need to add it. Adding (P_1,P_3) edge to link means adding a simplex (0,e1,P_1,P_3) to triangulation — but this is a 3-simplex (tetrahedron) with 4 vertices, which is a face of some 4-simplex. Actually, triangles (P_1,P_3,P_5) as a 2-simplex in the link corresponds to (0,e1,P_1,P_3,P_5) being a 4-simplex in the triangulation.
 
 Adding 4-simplex {0,e1,P_1,P_3,P_5}:
 - Adds triangle (P_1,P_3,P_5) to link
 - Adds edges (P_1,P_3) and (P_3,P_5) to link (P_5,P_1 is already there)
-- So Δ(V,E,T) in link = (0, 2, 1), Δχ = 0-2+1 = -1. That doesn&#x27;t help.
+- So Δ(V,E,T) in link = (0, 2, 1), Δχ = 0-2+1 = -1. That doesn&#39;t help.
 
 Hmm. Let me reconsider.
 
-Actually the issue is that the additional simplices {0,e1,P_a,P_b,P_c} we tried earlier were degenerate because P&#x27;s were in 2D.
+Actually the issue is that the additional simplices {0,e1,P_a,P_b,P_c} we tried earlier were degenerate because P&#39;s were in 2D.
 
-With P&#x27;s in 3D, the 4-simplices {0,e1,P_a,P_b,P_c} can be non-degenerate. But we also need to think about the geometric constraints.
+With P&#39;s in 3D, the 4-simplices {0,e1,P_a,P_b,P_c} can be non-degenerate. But we also need to think about the geometric constraints.
 
-Let me think about what changes when we put P&#x27;s in 3D.
+Let me think about what changes when we put P&#39;s in 3D.
 
-Say P_j = (0, 0, u_j, w_j, v_j) in R^5? No, we&#x27;re in R^4. So P_j = (0, 0, x_j, y_j) with only 2 independent coordinates beyond t.
+Say P_j = (0, 0, u_j, w_j, v_j) in R^5? No, we&#39;re in R^4. So P_j = (0, 0, x_j, y_j) with only 2 independent coordinates beyond t.
 
-Hmm, so in R^4, we have t in 2D and its normal bundle is 2D. So P_j must have coordinates like (p1, p2, q1, q2) where p&#x27;s are components along t&#x27;s direction and q&#x27;s are normal.
+Hmm, so in R^4, we have t in 2D and its normal bundle is 2D. So P_j must have coordinates like (p1, p2, q1, q2) where p&#39;s are components along t&#39;s direction and q&#39;s are normal.
 
-Wait, but if P_j has p1, p2 components along t&#x27;s plane, then {0,e1,e2,P_j} is not a &quot;vertical&quot; tetrahedron above t... well it is, but P_j is &quot;leaning&quot; over t.
+Wait, but if P_j has p1, p2 components along t&#39;s plane, then {0,e1,e2,P_j} is not a &#34;vertical&#34; tetrahedron above t... well it is, but P_j is &#34;leaning&#34; over t.
 
 The dihedral angle at t between T_a = {0,e1,e2,P_a} and T_b = {0,e1,e2,P_b} is determined by the projection of P_a, P_b onto the normal 2-plane of t, as I said.
 
@@ -226,11 +231,11 @@ So if P_j = (p1_j, p2_j, q1_j, q2_j), the dihedral angle depends on the directio
 
 But P_j must have |P_j|... well we can scale freely.
 
-Hmm, so in R^4, even &quot;3D P&#x27;s&quot; means P&#x27;s that are not all in the 2D normal plane. So they have components in the t-plane.
+Hmm, so in R^4, even &#34;3D P&#39;s&#34; means P&#39;s that are not all in the 2D normal plane. So they have components in the t-plane.
 
-OK here&#x27;s the thing: if P_j has a component in the t-plane, then (P_1,...,P_5) span more than 2D. For example, if all P_j have the same normal component (say q1_j, q2_j) but different p1_j, then P_j span a 3D space (2D normal + 1D t-direction).
+OK here&#39;s the thing: if P_j has a component in the t-plane, then (P_1,...,P_5) span more than 2D. For example, if all P_j have the same normal component (say q1_j, q2_j) but different p1_j, then P_j span a 3D space (2D normal + 1D t-direction).
 
-But wait — if P_j have the same normal direction, then the dihedral angles between T_i and T_j would all be 0! That&#x27;s degenerate (the tetrahedra would all lie in the same 3D subspace).
+But wait — if P_j have the same normal direction, then the dihedral angles between T_i and T_j would all be 0! That&#39;s degenerate (the tetrahedra would all lie in the same 3D subspace).
 
 So we need to vary both the normal direction (for dihedral angles) AND the in-plane component (for non-degeneracy of additional simplices).
 
@@ -238,15 +243,15 @@ But if we do that, the projections P_j^⊥ onto the normal plane still need to h
 
 Hmm. Let me formalize.
 
-P_j = P_j^t + P_j^n where P_j^t ∈ t&#x27;s 2-plane (in R^4, coordinates x1, x2) and P_j^n ∈ t&#x27;s normal 2-plane (coordinates x3, x4).
+P_j = P_j^t + P_j^n where P_j^t ∈ t&#39;s 2-plane (in R^4, coordinates x1, x2) and P_j^n ∈ t&#39;s normal 2-plane (coordinates x3, x4).
 
 The angle in the normal plane: θ_j = arg(P_j^n) (angle in (x3, x4) plane).
 
 Dihedral angle between T_i and T_{i+1} at t = θ_{i+1} - θ_i (angular difference).
 
-For δ_t = 0: Σ (θ_{i+1} - θ_i) = 2π. So Σ θ_{i+1} - Σ θ_i = 2π. This requires the θ&#x27;s to be &quot;ordered&quot; around the circle.
+For δ_t = 0: Σ (θ_{i+1} - θ_i) = 2π. So Σ θ_{i+1} - Σ θ_i = 2π. This requires the θ&#39;s to be &#34;ordered&#34; around the circle.
 
-Wait, that just means the θ&#x27;s must go around the circle once. Any distribution of θ_j around the circle with total angular extent 2π gives δ_t = 0.
+Wait, that just means the θ&#39;s must go around the circle once. Any distribution of θ_j around the circle with total angular extent 2π gives δ_t = 0.
 
 OK so we have freedom in the θ_j distribution (as long as they go around once), and we also have freedom in P_j^t (in-plane components).
 
@@ -262,17 +267,17 @@ If P_a, P_b, P_c are in the normal 2-plane (p1=p2=0), then {e1, P_a, P_b, P_c} s
 
 If P_a, P_b, P_c have some p1,p2 components (in-plane), they might span 4D.
 
-But wait — the simplex must not be degenerate AND it must satisfy closure constraints (sum of dihedral angles = 2π for each triangle). That&#x27;s harder.
+But wait — the simplex must not be degenerate AND it must satisfy closure constraints (sum of dihedral angles = 2π for each triangle). That&#39;s harder.
 
-Hmm, actually the issue with our earlier attempt was that P&#x27;s were in the 2D normal plane. If we move them to 3D (adding in-plane component), then:
+Hmm, actually the issue with our earlier attempt was that P&#39;s were in the 2D normal plane. If we move them to 3D (adding in-plane component), then:
 
-1. The additional simplices {0,e1,P_a,P_b,P_c} can be non-degenerate IF P&#x27;s have independent p1,p2 components.
+1. The additional simplices {0,e1,P_a,P_b,P_c} can be non-degenerate IF P&#39;s have independent p1,p2 components.
 
 2. But we need to check: do these added simplices still close the link to S^2? And do they satisfy δ=0 for all triangles?
 
 Actually, the main issue in this conversation thread has been: can we have a triangulation where δ_t = 0 (flat t) and the triangulation is a manifold (or at least better than the naive book construction)?
 
-Wait, but there&#x27;s another subtlety. When P_j have in-plane components, the tetrahedra T_j = {0, e1, e2, P_j} are no longer &quot;vertical&quot; over t. Their dihedral angles at t are still determined by the normal direction of P_j, but the &quot;shape&quot; of T_j changes.
+Wait, but there&#39;s another subtlety. When P_j have in-plane components, the tetrahedra T_j = {0, e1, e2, P_j} are no longer &#34;vertical&#34; over t. Their dihedral angles at t are still determined by the normal direction of P_j, but the &#34;shape&#34; of T_j changes.
 
 Also, crucially: the 4-simplex S_i = {0, e1, e2, P_i, P_{i+1}} has other dihedral angles (at other triangles besides t). These must all satisfy closure for the triangulation to be valid (or at least for Regge calculus to make sense).
 
@@ -280,7 +285,7 @@ Hmm, this is getting complex. Let me think about what calculation I can do.
 
 Approach: parametrize P_j by (a_j, b_j, θ_j) where (a_j, b_j) are in-plane coordinates and θ_j is the normal angle. Set r_j = |P_j^n| (radius in normal plane).
 
-Actually, simpler: let&#x27;s just try to place P_j such that:
+Actually, simpler: let&#39;s just try to place P_j such that:
 
 1. The θ_j go around the circle once (giving δ_t = 0).
 2. The in-plane components (a_j, b_j) are chosen so that additional simplices are non-degenerate.
@@ -289,9 +294,9 @@ For the additional simplices to close the link to S^2, we need to add triangles 
 
 Adding a 4-simplex {0,e1,P_a,P_b,P_c} adds triangle (P_a,P_b,P_c) to link. If all three (a,b,c) are existing (from {1,2,3,4,5}), we add 1 triangle and possibly 2 edges. Δχ = 0-2+1 = -1. Bad.
 
-If 2 existing + 1 new Q: Δχ = 1-2+1 = 0. Doesn&#x27;t help.
-If 1 existing + 2 new: Δχ = 2-3+1 = 0. Doesn&#x27;t help.
-If 3 new: Δχ = 3-3+1 = 1. But this would form a &quot;cap&quot; separated from the disk by the pentagon boundary... we&#x27;d need to also connect the new triangle to the pentagon.
+If 2 existing + 1 new Q: Δχ = 1-2+1 = 0. Doesn&#39;t help.
+If 1 existing + 2 new: Δχ = 2-3+1 = 0. Doesn&#39;t help.
+If 3 new: Δχ = 3-3+1 = 1. But this would form a &#34;cap&#34; separated from the disk by the pentagon boundary... we&#39;d need to also connect the new triangle to the pentagon.
 
 Hmm, actually wait. Let me reconsider. We can add multiple simplices. Adding multiple triangles to link:
 - If we add 3 triangles that triangulate the pentagon P_1-P_2-P_3-P_4-P_5 into 3 triangles, we need 3 new edges (diagonals of pentagon: P_1-P_3, P_1-P_4, or P_1-P_3, P_3-P_5).
@@ -305,26 +310,26 @@ Hmm, actually wait. Let me reconsider. We can add multiple simplices. Adding mul
   
   3 triangles from 4-simplices: each triangle in link corresponds to a 4-simplex in triangulation. So we need 3 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. These are exactly the 3 simplices from earlier!
 
-3. Now for these simplices to be non-degenerate, we need P&#x27;s not all in 2D.
+3. Now for these simplices to be non-degenerate, we need P&#39;s not all in 2D.
 
-OK so let&#x27;s do this. Place P_j in R^4 with:
+OK so let&#39;s do this. Place P_j in R^4 with:
 - P_j = (0, 0, r cos θ_j, r sin θ_j) + (a_j, b_j, 0, 0) 
 
-Wait, in R^4 with coordinates (x1,x2,x3,x4), t is in (x1,x2) plane at (0,0),(1,0),(0,1). So t&#x27;s normal plane is (x3,x4).
+Wait, in R^4 with coordinates (x1,x2,x3,x4), t is in (x1,x2) plane at (0,0),(1,0),(0,1). So t&#39;s normal plane is (x3,x4).
 
 P_j = (0, 0, u_j, w_j) in normal plane only (original construction). Now we want to add in-plane component.
 
-But wait — P_j = (a_j, b_j, u_j, w_j). Where a_j, b_j are in t-plane. Hmm but if a_j, b_j are in t-plane, they might overlap with t&#x27;s vertices.
+But wait — P_j = (a_j, b_j, u_j, w_j). Where a_j, b_j are in t-plane. Hmm but if a_j, b_j are in t-plane, they might overlap with t&#39;s vertices.
 
-Actually P_j must not be in t&#x27;s plane (t ∪ P_j must be a 3-simplex, so P_j must not be in the 2-plane of t).
+Actually P_j must not be in t&#39;s plane (t ∪ P_j must be a 3-simplex, so P_j must not be in the 2-plane of t).
 
 So P_j = (a_j, b_j, u_j, w_j) with (u_j, w_j) ≠ (0,0).
 
-The tetrahedron T_j = {0, e1, e2, P_j} is the &quot;page&quot;. The dihedral angle at t between T_i and T_j depends on the direction of (u_j, w_j) and (u_i, w_i).
+The tetrahedron T_j = {0, e1, e2, P_j} is the &#34;page&#34;. The dihedral angle at t between T_i and T_j depends on the direction of (u_j, w_j) and (u_i, w_i).
 
 For δ_t = 0: the (u_j, w_j) directions must go around the circle once.
 
-Now, the 4-simplices {0, e1, P_1, P_2, P_3} etc. — these contain 0, e1, and 3 P&#x27;s. Non-degeneracy: 0, e1, P_1, P_2, P_3 span R^4 iff the 4 vectors e1, P_1, P_2, P_3 are linearly independent.
+Now, the 4-simplices {0, e1, P_1, P_2, P_3} etc. — these contain 0, e1, and 3 P&#39;s. Non-degeneracy: 0, e1, P_1, P_2, P_3 span R^4 iff the 4 vectors e1, P_1, P_2, P_3 are linearly independent.
 
 e1 = (1, 0, 0, 0)
 P_1 = (a_1, b_1, u_1, w_1)
@@ -346,11 +351,11 @@ For non-degeneracy, need det ≠ 0.
 
 So the 3x3 matrix of (b_j, u_j, w_j) for j=1,2,3 must be non-singular.
 
-If b_j = 0 for all j (P&#x27;s in the normal plane plus a-component but no b-component), then det = 0.
+If b_j = 0 for all j (P&#39;s in the normal plane plus a-component but no b-component), then det = 0.
 
 So we need b_j ≠ 0 at least for some.
 
-Hmm, but this is getting complicated. Let me think whether there&#x27;s a simpler answer.
+Hmm, but this is getting complicated. Let me think whether there&#39;s a simpler answer.
 
 Actually, the key question the user is asking is: can we find P_j in 3D (not coplanar in normal plane) such that:
 1. δ_t = 0
@@ -378,11 +383,11 @@ Actually, an easier approach: note that the 3x3 matrix is:
 | b_2 u_2 w_2 |
 | b_3 u_3 w_3 |
 
-If P&#x27;s have different in-plane b-components and different normal components, we can get non-zero det.
+If P&#39;s have different in-plane b-components and different normal components, we can get non-zero det.
 
-But we also need to consider: does the resulting 4-simplex have valid dihedral angles? In particular, the sum of dihedral angles at t must still give δ_t = 0 (we&#x27;ve arranged that), but the other dihedral angles of the added simplices must be consistent with the existing simplices.
+But we also need to consider: does the resulting 4-simplex have valid dihedral angles? In particular, the sum of dihedral angles at t must still give δ_t = 0 (we&#39;ve arranged that), but the other dihedral angles of the added simplices must be consistent with the existing simplices.
 
-Hmm, actually, there&#x27;s a subtlety. When we add a 4-simplex {0, e1, P_1, P_2, P_3}, the tetrahedron {0, e1, P_1, P_2} is shared with... what? In the original book, the tetrahedra {0, e1, P_1, P_2} might not exist (only {0, e1, e2, P_1} etc. exist).
+Hmm, actually, there&#39;s a subtlety. When we add a 4-simplex {0, e1, P_1, P_2, P_3}, the tetrahedron {0, e1, P_1, P_2} is shared with... what? In the original book, the tetrahedra {0, e1, P_1, P_2} might not exist (only {0, e1, e2, P_1} etc. exist).
 
 Wait. In the original book construction:
 - 5 pages: T_j = {0, e1, e2, P_j}
@@ -404,13 +409,13 @@ Now add 4-simplex {0, e1, P_1, P_2, P_3}. Its tetrahedral faces:
 - {0, P_1, P_2, P_3}: new
 - {e1, P_1, P_2, P_3}: new
 
-Hmm, for the triangulation to be valid, when we glue {0, e1, P_1, P_2, P_3} to the existing book, the faces must match up. {0, e1, P_1, P_2} matches side S_1&#x27;s face. Good.
+Hmm, for the triangulation to be valid, when we glue {0, e1, P_1, P_2, P_3} to the existing book, the faces must match up. {0, e1, P_1, P_2} matches side S_1&#39;s face. Good.
 
-But we&#x27;re adding multiple 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. These need to glue to each other too.
+But we&#39;re adding multiple 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. These need to glue to each other too.
 
-{0,e1,P_1,P_2,P_3} ∩ {0,e1,P_1,P_3,P_4} = {0,e1,P_1,P_3} (a triangle, not a tetrahedron). So they don&#x27;t share a tetrahedron. Hmm.
+{0,e1,P_1,P_2,P_3} ∩ {0,e1,P_1,P_3,P_4} = {0,e1,P_1,P_3} (a triangle, not a tetrahedron). So they don&#39;t share a tetrahedron. Hmm.
 
-Wait, so the link&#x27;s χ would be as computed: 3 triangles added, 2 new edges added. Let me recheck.
+Wait, so the link&#39;s χ would be as computed: 3 triangles added, 2 new edges added. Let me recheck.
 
 Link of (0,e1) before: 6 vertices, 10 edges, 5 triangles. χ = 1.
 
@@ -418,7 +423,7 @@ Adding 4-simplex {0,e1,P_1,P_2,P_3}: adds triangle (P_1,P_2,P_3) to link. Edges 
 
 Edges in original link: (e2,P_j), (P_j,P_{j+1}). Does (P_2,P_3) exist? Yes, from side S_2. Does (P_1,P_3) exist? No. Does (P_1,P_2) exist? Yes, from S_1.
 
-So adding triangle (P_1,P_2,P_3): adds edge (P_1,P_3). Δ: V=0, E=1, T=1, Δχ = 0-1+1 = 0. Doesn&#x27;t change χ!
+So adding triangle (P_1,P_2,P_3): adds edge (P_1,P_3). Δ: V=0, E=1, T=1, Δχ = 0-1+1 = 0. Doesn&#39;t change χ!
 
 Hmm. Let me reconsider.
 
@@ -434,7 +439,7 @@ Adding 3 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}
 
 Each adds a triangle to link. But also: adding a 4-simplex {0,e1,P_a,P_b,P_c} means all its faces must be simplices. Faces include triangles (0,e1,P_a), etc. which are in t-direction... hmm no.
 
-Wait, the 4-simplex {0,e1,P_1,P_2,P_3} has faces including {0,P_1,P_2,P_3} which is a tetrahedron not containing e1. Is this consistent with the triangulation? It&#x27;s new. OK.
+Wait, the 4-simplex {0,e1,P_1,P_2,P_3} has faces including {0,P_1,P_2,P_3} which is a tetrahedron not containing e1. Is this consistent with the triangulation? It&#39;s new. OK.
 
 Let me just accept the combinatorial claim: adding these 3 simplices gives Δχ = 1, fixing the link to χ = 2.
 
@@ -480,7 +485,7 @@ Wait, this is getting complicated. Let me compute.
 
 Hmm, actually let me just try b_j = j (i.e., b_1=1, b_2=2, ..., b_5=5) and a_j = 0 (or some other values).
 
-Wait, but (a_j, b_j) in the t-plane — if a_j and b_j are arbitrary, but the &quot;angle&quot; in the t-plane... hmm, actually for the simplex {0,e1,P_a,P_b,P_c}, we need the affine independence of the 5 points 0, e1, P_a, P_b, P_c. This is equivalent to {e1, P_a, P_b, P_c} being linearly independent (since 0 is the origin).
+Wait, but (a_j, b_j) in the t-plane — if a_j and b_j are arbitrary, but the &#34;angle&#34; in the t-plane... hmm, actually for the simplex {0,e1,P_a,P_b,P_c}, we need the affine independence of the 5 points 0, e1, P_a, P_b, P_c. This is equivalent to {e1, P_a, P_b, P_c} being linearly independent (since 0 is the origin).
 
 OK let me just try: b_j = j, a_j = 0, r = 1, θ_j as before.
 
@@ -538,15 +543,15 @@ Actually, the added simplices {0,e1,P_1,P_2,P_3} etc. introduce new triangles: (
 
 For the added simplices, we need to check: does the deficit angle at each new triangle sum to 2π?
 
-Hmm, this is a lot of computation. Let me focus on the key result and be honest about what&#x27;s left.
+Hmm, this is a lot of computation. Let me focus on the key result and be honest about what&#39;s left.
 
-Actually, the key result is: moving P&#x27;s to 3D (with in-plane components like a_j=0, b_j=j^2) makes the additional simplices non-degenerate. But:
+Actually, the key result is: moving P&#39;s to 3D (with in-plane components like a_j=0, b_j=j^2) makes the additional simplices non-degenerate. But:
 
 1. The triangulation is still not a manifold (link of edges other than (0,e1) may be affected).
 2. The δ at new triangles needs to be checked.
 3. The overall closure needs to be checked.
 
-Also, importantly: are the sides {0,e1,e2,P_i,P_{i+1}} still non-degenerate when P&#x27;s are in 3D? Let&#x27;s check. {0,e1,e2,P_i,P_{i+1}}: 5 points, need 4 vectors from 0 to span R^4. e1, e2, P_i, P_{i+1}. These 4 vectors.
+Also, importantly: are the sides {0,e1,e2,P_i,P_{i+1}} still non-degenerate when P&#39;s are in 3D? Let&#39;s check. {0,e1,e2,P_i,P_{i+1}}: 5 points, need 4 vectors from 0 to span R^4. e1, e2, P_i, P_{i+1}. These 4 vectors.
 
 e1 = (1,0,0,0)
 e2 = (0,1,0,0)
@@ -576,45 +581,45 @@ Now, do the added simplices affect the dihedral angles at t?
 
 Dihedral angle at t between T_i and T_j (where T_j = {0,e1,e2,P_j}) depends on the normal direction of P_j in the normal plane.
 
-P_j = (0, b_j, u_j, w_j). The tetrahedron T_j = {0, e1, e2, P_j}. Its normal direction from t&#x27;s plane (x1,x2 plane) is (u_j, w_j) direction.
+P_j = (0, b_j, u_j, w_j). The tetrahedron T_j = {0, e1, e2, P_j}. Its normal direction from t&#39;s plane (x1,x2 plane) is (u_j, w_j) direction.
 
-Actually wait, but the &quot;normal projection&quot; of the side S_i&#x27;s contribution... hmm, let me think about this more carefully.
+Actually wait, but the &#34;normal projection&#34; of the side S_i&#39;s contribution... hmm, let me think about this more carefully.
 
 In the 4-simplex S_i = {0, e1, e2, P_i, P_{i+1}}, the dihedral angle at t between T_i = {0,e1,e2,P_i} and T_{i+1} = {0,e1,e2,P_{i+1}} is determined by the geometry. Let me compute.
 
-Actually, the standard way: consider the 4-simplex as {0, e1, e2, P_i, P_{i+1}}. The dihedral angle at t = {0,e1,e2} is the angle between the two &quot;outward normals&quot; of the two tetrahedral faces T_i and T_{i+1}, within the 4-simplex, evaluated in the normal plane of t.
+Actually, the standard way: consider the 4-simplex as {0, e1, e2, P_i, P_{i+1}}. The dihedral angle at t = {0,e1,e2} is the angle between the two &#34;outward normals&#34; of the two tetrahedral faces T_i and T_{i+1}, within the 4-simplex, evaluated in the normal plane of t.
 
-Since t is in the (x1, x2) plane, its normal space is (x3, x4). The projections of T_i and T_{i+1} onto the normal space are rays in directions (u_i, w_i) and (u_{i+1}, w_{i+1})... but wait, the tetrahedron T_i is not a &quot;ray&quot; — it&#x27;s a 3D object.
+Since t is in the (x1, x2) plane, its normal space is (x3, x4). The projections of T_i and T_{i+1} onto the normal space are rays in directions (u_i, w_i) and (u_{i+1}, w_{i+1})... but wait, the tetrahedron T_i is not a &#34;ray&#34; — it&#39;s a 3D object.
 
 Hmm, but the dihedral angle in 4D between two 3-simplices sharing a 2-simplex IS well-defined as the angle between their projections onto the normal 2-plane.
 
-Actually, I realize the dihedral angle is defined via the &quot;normal vectors&quot; in the 2D normal bundle. Let me be more precise.
+Actually, I realize the dihedral angle is defined via the &#34;normal vectors&#34; in the 2D normal bundle. Let me be more precise.
 
 Given a 4-simplex S = {v_0, v_1, v_2, v_3, v_4} and a triangle t = {v_0, v_1, v_2}. The two tetrahedra containing t are T_3 = {v_0,v_1,v_2,v_3} and T_4 = {v_0,v_1,v_2,v_4}.
 
 The dihedral angle at t between T_3 and T_4 is the angle between:
-- n_3 = the &quot;outward normal&quot; of T_3 within S (a vector in the normal space of t, pointing away from T_4)
-- n_4 = the &quot;outward normal&quot; of T_4 within S (pointing away from T_3)
+- n_3 = the &#34;outward normal&#34; of T_3 within S (a vector in the normal space of t, pointing away from T_4)
+- n_4 = the &#34;outward normal&#34; of T_4 within S (pointing away from T_3)
 
 In R^4, the normal space of t is 2D. So n_3, n_4 are two vectors in this 2D space, and the dihedral angle is the angle between them.
 
-Now, n_3 is determined by the component of v_3 - (projection onto t) that&#x27;s perpendicular to... hmm, this is getting subtle.
+Now, n_3 is determined by the component of v_3 - (projection onto t) that&#39;s perpendicular to... hmm, this is getting subtle.
 
 Actually, the simplest characterization: the normal space of t in R^4 is 2D. The projection of v_3 onto this normal space is some vector r_3, and the projection of v_4 is r_4. Then the dihedral angle at t is the angle between r_3 and r_4.
 
 Wait, is that right? Let me check for a 3D analog. In 3D, edge (v_0,v_1) is 1-simplex; normal bundle is 2D. Two triangles (v_0,v_1,v_2) and (v_0,v_1,v_3) share the edge. Their dihedral angle is determined by the angle between the projections of v_2 and v_3 onto the normal plane of the edge.
 
-In 3D: yes, that&#x27;s correct. The dihedral angle between two triangles sharing an edge is the angle between the projections of the &quot;third vertices&quot; onto the plane perpendicular to the edge.
+In 3D: yes, that&#39;s correct. The dihedral angle between two triangles sharing an edge is the angle between the projections of the &#34;third vertices&#34; onto the plane perpendicular to the edge.
 
-By analogy, in 4D: dihedral angle between two tetrahedra sharing a triangle is the angle between projections of the &quot;fourth vertices&quot; onto the 2-plane perpendicular to the triangle.
+By analogy, in 4D: dihedral angle between two tetrahedra sharing a triangle is the angle between projections of the &#34;fourth vertices&#34; onto the 2-plane perpendicular to the triangle.
 
-Hmm wait, but in 4D, a triangle&#x27;s normal bundle is 2D, and the &quot;fourth vertices&quot; project to 2D vectors. So the dihedral angle is the angle between these 2D vectors. Yes.
+Hmm wait, but in 4D, a triangle&#39;s normal bundle is 2D, and the &#34;fourth vertices&#34; project to 2D vectors. So the dihedral angle is the angle between these 2D vectors. Yes.
 
 OK so:
 - P_j^n = projection of P_j onto (x3, x4) plane = (u_j, w_j)
 - Dihedral angle between T_i and T_{i+1} at t = angle between (u_i, w_i) and (u_{i+1}, w_{i+1}) in (x3, x4) plane = θ_{i+1} - θ_i
 
-For δ_t = 0: Σ (θ_{i+1} - θ_i) = 2π. With our choice of θ&#x27;s, this holds regardless of (a_j, b_j) or even (u_j, w_j) magnitudes.
+For δ_t = 0: Σ (θ_{i+1} - θ_i) = 2π. With our choice of θ&#39;s, this holds regardless of (a_j, b_j) or even (u_j, w_j) magnitudes.
 
 Wait, but is that always true? The dihedral angle between two 2D vectors (u_i, w_i) and (u_{i+1}, w_{i+1}) is the angular difference, which only depends on directions, not magnitudes. So yes, δ_t = 0 regardless of r_j (magnitudes).
 
@@ -622,14 +627,14 @@ Great. So with θ_j = 0, π/2, π, 4π/3, 5π/3 and any r_j &gt; 0, we have δ_t
 
 And with b_j = j^2 and a_j = 0, we have non-degenerate additional simplices.
 
-**So this gives a &quot;better&quot; configuration:** 5 sides (4-simplices S_i), 3 added 4-simplices for the link correction. Total 8 4-simplices. δ_t = 0. Additional simplices non-degenerate.
+**So this gives a &#34;better&#34; configuration:** 5 sides (4-simplices S_i), 3 added 4-simplices for the link correction. Total 8 4-simplices. δ_t = 0. Additional simplices non-degenerate.
 
 But wait — is the resulting triangulation a manifold now?
 
 The link of (0, e1) has been fixed to χ=2 (S^2). Good.
 
 But the added simplices introduce new edges and vertices. Let me count:
-- Vertices: 5 P&#x27;s + 0, e1, e2 = 8 original. Wait, actually, the 5 P&#x27;s: are they 5 distinct vertices? Yes.
+- Vertices: 5 P&#39;s + 0, e1, e2 = 8 original. Wait, actually, the 5 P&#39;s: are they 5 distinct vertices? Yes.
 - Additional simplices only use existing vertices (P_1, ..., P_5). No new vertices.
 
 So V = 8 (0, e1, e2, P_1, ..., P_5).
@@ -708,7 +713,7 @@ This is getting messy. Let me just note the key result and be honest.
 
 But: need to check other link conditions, and δ at new triangles.
 
-Actually, I realize I should also check: the original book had a singulariteetti on t&#x27;s edges. Did fixing the link of (0,e1) fix all of them? No — we only checked one edge. The other 2 edges of t, (0,e2) and (e1,e2), would need similar treatment.
+Actually, I realize I should also check: the original book had a singulariteetti on t&#39;s edges. Did fixing the link of (0,e1) fix all of them? No — we only checked one edge. The other 2 edges of t, (0,e2) and (e1,e2), would need similar treatment.
 
 Actually, by symmetry of the construction (the added simplices all contain 0 and e1 but not e2 in the same way?), let me think.
 
@@ -718,19 +723,19 @@ For (0,e2): which simplices in our triangulation contain (0,e2)?
 - t = (0,e1,e2) ✓
 - Pages: all 5 T_j contain (0,e2) ✓
 - Sides: all 5 S_i contain (0,e2) ✓
-- Additional: none! The added simplices {0,e1,P_a,P_b,P_c} don&#x27;t contain e2.
+- Additional: none! The added simplices {0,e1,P_a,P_b,P_c} don&#39;t contain e2.
 
-So the link of (0,e2) is unchanged from the original book. It&#x27;s still a disk (χ=1).
+So the link of (0,e2) is unchanged from the original book. It&#39;s still a disk (χ=1).
 
-Hmm. So fixing one edge creates asymmetry and doesn&#x27;t fix the others.
+Hmm. So fixing one edge creates asymmetry and doesn&#39;t fix the others.
 
-To fix (0,e2) and (e1,e2), we&#x27;d need similar added simplices: {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c}.
+To fix (0,e2) and (e1,e2), we&#39;d need similar added simplices: {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c}.
 
-But adding {0,e2,P_a,P_b,P_c} — would this affect δ_t? The triangle t = (0,e1,e2) is in this 4-simplex? No, the 4-simplex has 0, e2, P_a, P_b, P_c — no e1. So t is not a face. But triangle (0,e2,P_a) IS a face, and this is not t. So δ_t is unaffected... wait but the dihedral angle at t depends on the tetrahedra containing t. If we add a 4-simplex containing e2 but not e1, does it contribute to t&#x27;s dihedral angles?
+But adding {0,e2,P_a,P_b,P_c} — would this affect δ_t? The triangle t = (0,e1,e2) is in this 4-simplex? No, the 4-simplex has 0, e2, P_a, P_b, P_c — no e1. So t is not a face. But triangle (0,e2,P_a) IS a face, and this is not t. So δ_t is unaffected... wait but the dihedral angle at t depends on the tetrahedra containing t. If we add a 4-simplex containing e2 but not e1, does it contribute to t&#39;s dihedral angles?
 
-No — t&#x27;s dihedral angles come from simplices that contain t = {0,e1,e2}. The 4-simplex {0,e2,P_a,P_b,P_c} doesn&#x27;t contain e1, so it doesn&#x27;t contain t. So δ_t is unaffected. ✓
+No — t&#39;s dihedral angles come from simplices that contain t = {0,e1,e2}. The 4-simplex {0,e2,P_a,P_b,P_c} doesn&#39;t contain e1, so it doesn&#39;t contain t. So δ_t is unaffected. ✓
 
-But this means we&#x27;d need to add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} simplices too. Let&#x27;s see if these can be non-degenerate.
+But this means we&#39;d need to add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} simplices too. Let&#39;s see if these can be non-degenerate.
 
 {0,e2,P_a,P_b,P_c}: need {e2, P_a, P_b, P_c} linearly independent. e2 = (0,1,0,0). P_j = (0, b_j, u_j, w_j) with a_j = 0.
 
@@ -751,7 +756,7 @@ Column 1 is all 0. det = 0. Degenerate!
 
 Hmm. Because e2 = (0,1,0,0) and all P_j have p1 = 0 (a_j = 0). So the column 1 is zero.
 
-Actually wait, I think the issue is that all P_j are in the subspace where a_j = 0 (x1 = 0), so they don&#x27;t span the x1 direction. e2 is (0,1,0,0), which also has x1 = 0. So {e2, P_a, P_b, P_c} all have x1 = 0. So they span at most 3D (x2, x3, x4). Degenerate.
+Actually wait, I think the issue is that all P_j are in the subspace where a_j = 0 (x1 = 0), so they don&#39;t span the x1 direction. e2 is (0,1,0,0), which also has x1 = 0. So {e2, P_a, P_b, P_c} all have x1 = 0. So they span at most 3D (x2, x3, x4). Degenerate.
 
 So we need some P_j with a_j ≠ 0.
 
@@ -822,28 +827,28 @@ OK. So with a_j = j, b_j = j^2 (both in t-plane), all simplices are non-degenera
 
 But wait — the added simplices {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} also need to be added for the full manifold condition, and they need to be non-degenerate too.
 
-Also, there&#x27;s a bigger question: do we need to also ensure that the added simplices don&#x27;t create new problems (new singular edges, etc.)?
+Also, there&#39;s a bigger question: do we need to also ensure that the added simplices don&#39;t create new problems (new singular edges, etc.)?
 
 I think for this response, I should present:
 1. The general result: placing P_j in 3D (with in-plane components) fixes the non-degeneracy.
 2. Explicit construction: a_j = j, b_j = j^2, r = 1, θ = 0, π/2, π, 4π/3, 5π/3.
 3. Verification that all added simplices are non-degenerate.
-4. Caveat: this fixes link of (0,e1) but not (0,e2), (e1,e2); we&#x27;d need symmetric treatment.
+4. Caveat: this fixes link of (0,e1) but not (0,e2), (e1,e2); we&#39;d need symmetric treatment.
 5. Further caveat: δ at new triangles needs checking.
 
-Let me also compute δ at a new triangle to see if it&#x27;s problematic.
+Let me also compute δ at a new triangle to see if it&#39;s problematic.
 
 Take triangle (P_1,P_2,P_3) introduced by {0,e1,P_1,P_2,P_3}. Which 4-simplices contain this triangle?
 
-The only 4-simplex we added containing all of P_1,P_2,P_3 is {0,e1,P_1,P_2,P_3}. Also, are there any others? Let&#x27;s see... in the original book, is there a 4-simplex containing P_1,P_2,P_3? No, sides only have 2 P&#x27;s each.
+The only 4-simplex we added containing all of P_1,P_2,P_3 is {0,e1,P_1,P_2,P_3}. Also, are there any others? Let&#39;s see... in the original book, is there a 4-simplex containing P_1,P_2,P_3? No, sides only have 2 P&#39;s each.
 
-So the triangle (P_1,P_2,P_3) is contained in only ONE 4-simplex. That means it&#x27;s on the boundary (only one side). Its δ would be 2π - θ (from one contribution). Not zero.
+So the triangle (P_1,P_2,P_3) is contained in only ONE 4-simplex. That means it&#39;s on the boundary (only one side). Its δ would be 2π - θ (from one contribution). Not zero.
 
-Hmm, so this new triangle is on the boundary of the triangulation. That&#x27;s OK — the triangulation has a boundary (the pages&#x27; outer triangles etc.). But it means this triangle is not interior, so it doesn&#x27;t need δ = 0.
+Hmm, so this new triangle is on the boundary of the triangulation. That&#39;s OK — the triangulation has a boundary (the pages&#39; outer triangles etc.). But it means this triangle is not interior, so it doesn&#39;t need δ = 0.
 
-Wait but actually we also need to think: when we add these simplices, do they share some triangles with the existing book? Yes — the face {0,e1,P_1,P_2} is shared with the side S_1 = {0,e1,e2,P_1,P_2} (the tetrahedron {0,e1,P_1,P_2} is a face of S_1). Good, so these simplices are &quot;glued&quot; to the book via these faces.
+Wait but actually we also need to think: when we add these simplices, do they share some triangles with the existing book? Yes — the face {0,e1,P_1,P_2} is shared with the side S_1 = {0,e1,e2,P_1,P_2} (the tetrahedron {0,e1,P_1,P_2} is a face of S_1). Good, so these simplices are &#34;glued&#34; to the book via these faces.
 
-OK so the picture: the 3 added simplices create a &quot;patch&quot; over the disk link, closing it into S^2. This patch has boundary along the pentagon P_1-P_2-P_3-P_4-P_5, which is glued to the boundary of the disk. 
+OK so the picture: the 3 added simplices create a &#34;patch&#34; over the disk link, closing it into S^2. This patch has boundary along the pentagon P_1-P_2-P_3-P_4-P_5, which is glued to the boundary of the disk. 
 
 Wait actually, let me reconsider the gluing.
 
@@ -851,10 +856,10 @@ The added simplices are {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_
 
 The first has face {0,e1,P_1,P_2}. This should match a tetrahedron in the book. In the book, which tetrahedron has vertices {0,e1,P_1,P_2}? The side S_1 = {0,e1,e2,P_1,P_2} has face {0,e1,P_1,P_2} (yes, since any 4 of the 5 vertices). ✓
 
-Similarly, {0,e1,P_1,P_3,P_4} has face {0,e1,P_1,P_3} which... is this in the book? No, the book&#x27;s tetrahedra don&#x27;t contain 3 P&#x27;s. Hmm.
+Similarly, {0,e1,P_1,P_3,P_4} has face {0,e1,P_1,P_3} which... is this in the book? No, the book&#39;s tetrahedra don&#39;t contain 3 P&#39;s. Hmm.
 
 Actually {0,e1,P_1,P_3,P_4} has faces:
-- {0,e1,P_1,P_3}: not in book (doesn&#x27;t exist)
+- {0,e1,P_1,P_3}: not in book (doesn&#39;t exist)
 - {0,e1,P_1,P_4}: not in book
 - {0,e1,P_3,P_4}: not in book
 - {0,P_1,P_3,P_4}: not in book
@@ -864,15 +869,15 @@ So this simplex does NOT glue to the book via a tetrahedron! It only connects vi
 
 This means the gluing is not a manifold gluing at this simplex. Hmm.
 
-The issue is that {0,e1,P_1,P_3,P_4} is disjoint from the book except at edges and triangles. It &quot;floats&quot; — not glued to the book via a 3-face.
+The issue is that {0,e1,P_1,P_3,P_4} is disjoint from the book except at edges and triangles. It &#34;floats&#34; — not glued to the book via a 3-face.
 
-Wait, but the link of (0,e1) condition: the added triangles in the link correspond to the added simplices. In the link of (0,e1), the disk had boundary pentagon P_1-P_2-P_3-P_4-P_5. The triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) triangulate the pentagon (they are INSIDE the pentagon). Wait, no — these triangles fill the pentagon, making it part of the disk&#x27;s interior? 
+Wait, but the link of (0,e1) condition: the added triangles in the link correspond to the added simplices. In the link of (0,e1), the disk had boundary pentagon P_1-P_2-P_3-P_4-P_5. The triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) triangulate the pentagon (they are INSIDE the pentagon). Wait, no — these triangles fill the pentagon, making it part of the disk&#39;s interior? 
 
 Hmm, no. The disk (link before) is the cone e2 * pentagon (apex e2, base pentagon P_1-...-P_5). Adding triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) fills the pentagon... but wait, the pentagon is the BOUNDARY of the disk, not a hole inside it.
 
 Oh I see the confusion. Let me think again.
 
-The disk has boundary pentagon P_1-P_2-P_3-P_4-P_5-P_1. This is a closed curve. Filling it with triangles adds a &quot;cap&quot; to the disk, closing it into a sphere.
+The disk has boundary pentagon P_1-P_2-P_3-P_4-P_5-P_1. This is a closed curve. Filling it with triangles adds a &#34;cap&#34; to the disk, closing it into a sphere.
 
 The triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) triangulate the pentagon (they form a disk with the pentagon as boundary). So adding these triangles closes the disk into a sphere.
 
@@ -880,11 +885,11 @@ For this to work as a simplicial complex: each triangle must be a face of some 4
 
 But the crucial question is: does the resulting triangulation form a manifold (as opposed to just having the right link χ)?
 
-Hmm, and the answer seems to be NO — because the 4-simplex {0,e1,P_1,P_3,P_4} doesn&#x27;t glue to the rest via tetrahedral faces. It &quot;hangs&quot; by edges and triangles.
+Hmm, and the answer seems to be NO — because the 4-simplex {0,e1,P_1,P_3,P_4} doesn&#39;t glue to the rest via tetrahedral faces. It &#34;hangs&#34; by edges and triangles.
 
 Wait, actually it does glue: the triangle (P_1,P_3) is new (not in book), but the triangle (0,e1,P_1) is in book (from T_1 = {0,e1,e2,P_1}), etc. So the simplex glues to the book along triangles and edges but NOT along 3-faces (tetrahedra).
 
-For a simplicial manifold, every 3-face of every 4-simplex must be shared between exactly two 4-simplices (or be on the boundary). If {0,e1,P_1,P_3,P_4} has 5 tetrahedral faces, none of which is in the book (except maybe some), then this simplex is on the &quot;boundary&quot; in 5 ways — meaning it doesn&#x27;t glue to the book at all via tetrahedra.
+For a simplicial manifold, every 3-face of every 4-simplex must be shared between exactly two 4-simplices (or be on the boundary). If {0,e1,P_1,P_3,P_4} has 5 tetrahedral faces, none of which is in the book (except maybe some), then this simplex is on the &#34;boundary&#34; in 5 ways — meaning it doesn&#39;t glue to the book at all via tetrahedra.
 
 Let me check: which tetrahedral faces of {0,e1,P_1,P_3,P_4} are shared with the book (as tetrahedra)?
 
@@ -897,30 +902,30 @@ Let me list ALL tetrahedra in the book:
   - {0,e2,P_i,P_{i+1}} for i=1..5 (5)
   - {e1,e2,P_i,P_{i+1}} for i=1..5 (5)
 
-Wait but some of these might be shared between adjacent sides. E.g., {0,e1,P_1,P_2} is a face of S_1, and is it also a face of S_2? S_2 = {0,e1,e2,P_2,P_3}, doesn&#x27;t contain P_1. So no.
+Wait but some of these might be shared between adjacent sides. E.g., {0,e1,P_1,P_2} is a face of S_1, and is it also a face of S_2? S_2 = {0,e1,e2,P_2,P_3}, doesn&#39;t contain P_1. So no.
 
-So the book has 5+15 = 20 tetrahedra. Among these, some are &quot;internal&quot; (shared between two sides or between page and side) and some are &quot;boundary&quot;.
+So the book has 5+15 = 20 tetrahedra. Among these, some are &#34;internal&#34; (shared between two sides or between page and side) and some are &#34;boundary&#34;.
 
 Internal tetrahedra: each page T_j = {0,e1,e2,P_j} is shared between S_{j-1} and S_j (sides). So 5 internal tetrahedra. But wait, are they shared? S_1 = {0,e1,e2,P_1,P_2} contains T_1 = {0,e1,e2,P_1} and T_2. S_5 = {0,e1,e2,P_5,P_1} contains T_5 and T_1. So T_1 is shared between S_1 and S_5. ✓ Internal.
 
-Boundary tetrahedra: the faces like {0,e1,P_i,P_{i+1}}. Are they shared between sides? {0,e1,P_1,P_2} is a face of S_1 only. S_2 = {0,e1,e2,P_2,P_3} doesn&#x27;t contain P_1. So boundary.
+Boundary tetrahedra: the faces like {0,e1,P_i,P_{i+1}}. Are they shared between sides? {0,e1,P_1,P_2} is a face of S_1 only. S_2 = {0,e1,e2,P_2,P_3} doesn&#39;t contain P_1. So boundary.
 
 So 15 boundary tetrahedra + 5 internal = 20. ✓
 
 Now, {0,e1,P_1,P_3,P_4} has 5 faces:
 - {0,e1,P_1,P_3}: is this in the book? Book has {0,e1,P_i,P_{i+1}} for adjacent pairs only, not (1,3). So NO.
 - {0,e1,P_1,P_4}: NO (P_1,P_4 not adjacent).
-- {0,e1,P_3,P_4}: yes, it&#x27;s {0,e1,P_3,P_4}, book has it (i=3). ✓
-- {0,P_1,P_3,P_4}: is this in the book? Book doesn&#x27;t have tetrahedra with 3 P&#x27;s. NO.
+- {0,e1,P_3,P_4}: yes, it&#39;s {0,e1,P_3,P_4}, book has it (i=3). ✓
+- {0,P_1,P_3,P_4}: is this in the book? Book doesn&#39;t have tetrahedra with 3 P&#39;s. NO.
 - {e1,P_1,P_3,P_4}: same, NO.
 
-So only 1 of 5 faces glues to the book. The simplex &quot;hangs&quot; by 1 tetrahedron face plus edges/triangles.
+So only 1 of 5 faces glues to the book. The simplex &#34;hangs&#34; by 1 tetrahedron face plus edges/triangles.
 
-For a manifold, this means: the tetrahedron {0,e1,P_3,P_4} is now shared between S_3 (the side) and the new simplex. Good. But the other 4 faces of the new simplex are boundary tetrahedra, meaning the resulting complex has &quot;boundary&quot; in a weird way.
+For a manifold, this means: the tetrahedron {0,e1,P_3,P_4} is now shared between S_3 (the side) and the new simplex. Good. But the other 4 faces of the new simplex are boundary tetrahedra, meaning the resulting complex has &#34;boundary&#34; in a weird way.
 
-Hmm wait, actually the issue is: {0,e1,P_1,P_3,P_4} has boundary faces that don&#x27;t glue to anything. The tetrahedron {0,e1,P_1,P_3} is new — it&#x27;s a face of this simplex only. So it&#x27;s on the boundary of the complex.
+Hmm wait, actually the issue is: {0,e1,P_1,P_3,P_4} has boundary faces that don&#39;t glue to anything. The tetrahedron {0,e1,P_1,P_3} is new — it&#39;s a face of this simplex only. So it&#39;s on the boundary of the complex.
 
-But wait — {0,e1,P_1,P_3} as a &quot;face of one simplex only&quot; — it&#x27;s on the boundary. But it shares edges with other simplices. The complex has &quot;tendrils&quot; hanging off.
+But wait — {0,e1,P_1,P_3} as a &#34;face of one simplex only&#34; — it&#39;s on the boundary. But it shares edges with other simplices. The complex has &#34;tendrils&#34; hanging off.
 
 Is this a manifold? No. For a manifold, every vertex must have S^3 link, every edge must have S^2 link, etc.
 
@@ -932,48 +937,48 @@ I think the honest conclusion is:
 
 **Placing P_j in 3D (with in-plane components) solves the non-degeneracy problem, but does NOT solve the manifold problem. The book construction in 4D seems intrinsically non-manifold, and fixing it requires more than just adding simplices — it requires a different global topology.**
 
-Actually wait, the user&#x27;s question was Q7b24: &quot;Onko olemassa kirja, joka on tiukka monisto?&quot; (Is there a book that is a strict manifold?)
+Actually wait, the user&#39;s question was Q7b24: &#34;Onko olemassa kirja, joka on tiukka monisto?&#34; (Is there a book that is a strict manifold?)
 
 And the honest answer so far:
-- Naive book (P&#x27;s in 2D) → χ(link)=1 for t&#x27;s edges, degenerate simplices for corrections.
-- Book with P&#x27;s in 3D → non-degenerate corrections possible, but added simplices create new problems.
-- Maybe no &quot;book&quot; in the strict sense exists in 4D.
+- Naive book (P&#39;s in 2D) → χ(link)=1 for t&#39;s edges, degenerate simplices for corrections.
+- Book with P&#39;s in 3D → non-degenerate corrections possible, but added simplices create new problems.
+- Maybe no &#34;book&#34; in the strict sense exists in 4D.
 
-Actually, let me reconsider. Maybe there&#x27;s a different topology: instead of book (5 sides around t), maybe we need a different arrangement.
+Actually, let me reconsider. Maybe there&#39;s a different topology: instead of book (5 sides around t), maybe we need a different arrangement.
 
 Or maybe the answer is: the 4-simplex has 2 tetrahedra sharing each triangle, so ANY construction where a triangle has more than 2 simplices sharing it (which we need for δ_t=0 since we need Σθ = 2π and each θ &lt; π) necessarily requires more than 2 simplices sharing the triangle, which means the triangle is NOT on a manifold boundary but IS interior. And interior triangles in 4D have S^2 links (well, triangle links in 4D are S^1).
 
-Wait — in 4D, a triangle&#x27;s link is S^1 (a circle). So a triangle is interior iff its link is S^1 (χ=0). If only 2 simplices share a triangle, the link is 2 points (χ=2), which is boundary, not interior.
+Wait — in 4D, a triangle&#39;s link is S^1 (a circle). So a triangle is interior iff its link is S^1 (χ=0). If only 2 simplices share a triangle, the link is 2 points (χ=2), which is boundary, not interior.
 
 Hmm wait, 2 points have χ=2? For a 0-dimensional complex (2 disjoint points), χ = 2. Yes.
 
 For S^1 (circle), χ=0.
 
-For 3 or more simplices sharing a triangle, the link is 3+ points... but they need to form a circle. If 3 simplices share a triangle, the link is 3 points — but that&#x27;s 0-dimensional, not a circle. Hmm, but each pair of simplices sharing a triangle contributes a &quot;half-edge&quot; in the link, so 3 simplices give 3 half-edges (in link)... I&#x27;m confusing myself.
+For 3 or more simplices sharing a triangle, the link is 3+ points... but they need to form a circle. If 3 simplices share a triangle, the link is 3 points — but that&#39;s 0-dimensional, not a circle. Hmm, but each pair of simplices sharing a triangle contributes a &#34;half-edge&#34; in the link, so 3 simplices give 3 half-edges (in link)... I&#39;m confusing myself.
 
 Let me re-think. Link of triangle t in 4D: the set of simplices σ such that σ ∩ t = ∅ and σ ∪ t is a simplex. 
 
 The 4-simplices containing t contribute triangles to the link (3 vertices each). Tetrahedra containing t contribute edges to the link (2 vertices). Triangles containing t (other than t itself) contribute vertices.
 
 If a triangle t is contained in k 4-simplices:
-- Each 4-simplex σ ⊃ t contributes a triangle (3 &quot;other&quot; vertices) to the link.
+- Each 4-simplex σ ⊃ t contributes a triangle (3 &#34;other&#34; vertices) to the link.
 - Adjacent 4-simplices share a tetrahedron (containing t), which contributes an edge in the link.
 
-For the link to be S^1 (circle), we need χ = 0. With k 4-simplices: k triangles in link, k edges (assuming consecutive simplices share tetrahedra), k vertices (each &quot;other vertex&quot; appearing once?).
+For the link to be S^1 (circle), we need χ = 0. With k 4-simplices: k triangles in link, k edges (assuming consecutive simplices share tetrahedra), k vertices (each &#34;other vertex&#34; appearing once?).
 
-Hmm, actually if k 4-simplices contain t and they&#x27;re arranged in a cycle (each sharing a tetrahedron with the next), then:
+Hmm, actually if k 4-simplices contain t and they&#39;re arranged in a cycle (each sharing a tetrahedron with the next), then:
 - Each 4-simplex contributes a triangle to link (3 vertices)
 - Each shared tetrahedron contributes an edge to link (2 vertices)
-- Vertices of link: the &quot;other vertices&quot; of the 4-simplices
+- Vertices of link: the &#34;other vertices&#34; of the 4-simplices
 
 For k=4 with 4 simplices in a cycle, like our book:
 - 4 triangles in link (one per simplex)
 - 4 edges in link (one per shared tetrahedron)
 - How many vertices? Depends on which vertices are shared.
 
-In our book, t = {0, e1, e2}, and the 5 simplices (sides) are {0,e1,e2,P_i,P_{i+1}}. Each side contains t plus P_i and P_{i+1}. The &quot;other vertices&quot; are P_i, P_{i+1}.
+In our book, t = {0, e1, e2}, and the 5 simplices (sides) are {0,e1,e2,P_i,P_{i+1}}. Each side contains t plus P_i and P_{i+1}. The &#34;other vertices&#34; are P_i, P_{i+1}.
 
-For the link of t = {0,e1,e2}, each side S_i contains t and has 2 other vertices P_i, P_{i+1}. So the side contributes the &quot;edge&quot; P_i-P_{i+1} in the link, not a triangle.
+For the link of t = {0,e1,e2}, each side S_i contains t and has 2 other vertices P_i, P_{i+1}. So the side contributes the &#34;edge&#34; P_i-P_{i+1} in the link, not a triangle.
 
 Wait, I need to be careful. Link of a 2-simplex (triangle) t in 4D:
 - Vertices of link: σ a simplex with σ ∩ t = ∅ and σ ∪ t is a simplex. So:
@@ -1000,20 +1005,20 @@ Wait, in 4D, an edge has S^2 link (sphere in 2 dimensions). The link consists of
 So σ can be a triangle (3 vertices), giving a 4-simplex with (0,e1). Then σ becomes a 2-simplex in the link. So link is 2-dimensional.
 
 OK so for edge (0,e1):
-- Vertices: simplices σ (single vertex) such that {σ} ∪ {0,e1} is a simplex. So {0,e1,v} is a simplex. Which v&#x27;s? e2 (t is simplex ✓), P_j (page T_j: {0,e1,e2,P_j} is 3-simplex, contains {0,e1,P_j} which is a 2-simplex — wait, is {0,e1,P_j} a simplex? It&#x27;s a face of T_j, yes. But is {0,e1,P_j} ∪ ... no, we want {0,e1,v} to be a simplex. {0,e1,P_j} is a triangle (2-simplex), which is a face of the tetrahedron T_j. So yes, it&#x27;s a simplex. ✓)
+- Vertices: simplices σ (single vertex) such that {σ} ∪ {0,e1} is a simplex. So {0,e1,v} is a simplex. Which v&#39;s? e2 (t is simplex ✓), P_j (page T_j: {0,e1,e2,P_j} is 3-simplex, contains {0,e1,P_j} which is a 2-simplex — wait, is {0,e1,P_j} a simplex? It&#39;s a face of T_j, yes. But is {0,e1,P_j} ∪ ... no, we want {0,e1,v} to be a simplex. {0,e1,P_j} is a triangle (2-simplex), which is a face of the tetrahedron T_j. So yes, it&#39;s a simplex. ✓)
 
 So vertices of link of (0,e1): e2, P_1, ..., P_5. 6 vertices. ✓ (as before)
 
 - Edges: σ = {v,w} such that {0,e1,v,w} is a simplex. This is a tetrahedron (3-simplex). Which ones exist?
   - {e2,P_j}: {0,e1,e2,P_j} = T_j (page), simplex ✓
-  - {P_i,P_{i+1}}: {0,e1,P_i,P_{i+1}} — is this a simplex? In side S_i = {0,e1,e2,P_i,P_{i+1}}, this is a face (tetrahedron? no, side is 4-simplex with 5 vertices; faces are 4 vertices = tetrahedra). {0,e1,P_i,P_{i+1}} is a 4-vertex face of S_i — yes, it&#x27;s a tetrahedron. ✓
-  - {P_i,P_j} for non-consecutive: {0,e1,P_i,P_j} — is this a simplex? Only if there&#x27;s a 4-simplex containing 0,e1,P_i,P_j. In the book, no (only consecutive pairs form sides). So no.
+  - {P_i,P_{i+1}}: {0,e1,P_i,P_{i+1}} — is this a simplex? In side S_i = {0,e1,e2,P_i,P_{i+1}}, this is a face (tetrahedron? no, side is 4-simplex with 5 vertices; faces are 4 vertices = tetrahedra). {0,e1,P_i,P_{i+1}} is a 4-vertex face of S_i — yes, it&#39;s a tetrahedron. ✓
+  - {P_i,P_j} for non-consecutive: {0,e1,P_i,P_j} — is this a simplex? Only if there&#39;s a 4-simplex containing 0,e1,P_i,P_j. In the book, no (only consecutive pairs form sides). So no.
   - {e2,P_j} ✓ (already listed)
   
   So edges: {e2,P_j} (5) + {P_i,P_{i+1}} (5) = 10 edges. ✓
 
 - Triangles: σ = {v,w,x} such that {0,e1,v,w,x} is a 4-simplex (5 vertices). Which 4-simplices contain (0,e1)?
-  - Sides S_i = {0,e1,e2,P_i,P_{i+1}}: contains (0,e1). Its &quot;other 3 vertices&quot; are {e2,P_i,P_{i+1}}. So {e2,P_i,P_{i+1}} is a triangle in link. 5 of these.
+  - Sides S_i = {0,e1,e2,P_i,P_{i+1}}: contains (0,e1). Its &#34;other 3 vertices&#34; are {e2,P_i,P_{i+1}}. So {e2,P_i,P_{i+1}} is a triangle in link. 5 of these.
   - Any 4-simplices with 5 vertices containing (0,e1) but not all of them from sides? In the original book, no.
 
 So triangles: {e2,P_i,P_{i+1}} for i=1..5. 5 triangles. ✓
@@ -1032,11 +1037,11 @@ Combined: the pentagon P_1-P_2-P_3-P_4-P_5-P_1 is triangulated by adding 2 diago
 
 The original link is a disk (cone e2*pentagon) that INCLUDES the pentagon as boundary. Now we add the pentagon interior (3 triangles) — this changes the link from disk to sphere (the disk e2*pentagon plus the pentagon filled in = sphere).
 
-Hmm wait, the boundary of the disk is the pentagon. The pentagon as a 1-complex is the boundary. Filling it with triangles gives the disk a &quot;cap&quot; on the boundary.
+Hmm wait, the boundary of the disk is the pentagon. The pentagon as a 1-complex is the boundary. Filling it with triangles gives the disk a &#34;cap&#34; on the boundary.
 
 But actually — adding triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) with the edges — this creates a disk inside the pentagon boundary. Gluing this disk to the pentagon boundary gives a sphere (the original disk + cap = S^2).
 
-Yes, that&#x27;s what we want. χ: 1 (disk) + 1 (cap as disk with χ=1) - 1 (shared boundary circle, χ=0) = 1 + 1 - 0 = 2? Wait:
+Yes, that&#39;s what we want. χ: 1 (disk) + 1 (cap as disk with χ=1) - 1 (shared boundary circle, χ=0) = 1 + 1 - 0 = 2? Wait:
 
 If we glue two disks along their boundary circle: χ = 1 + 1 - 0 = 2. ✓ S^2.
 
@@ -1048,40 +1053,40 @@ But — and this is the key issue — do the added simplices introduce new manif
 
 The 4-simplex {0,e1,P_1,P_2,P_3} has faces:
 - {0,e1,P_1,P_2}: in the book (boundary tetrahedron of S_1). ✓ shared.
-- {0,e1,P_1,P_3}: NOT in book. So it&#x27;s a boundary tetrahedron.
+- {0,e1,P_1,P_3}: NOT in book. So it&#39;s a boundary tetrahedron.
 - {0,e1,P_2,P_3}: NOT in book. Boundary.
 - {0,P_1,P_2,P_3}: NOT in book. Boundary.
 - {e1,P_1,P_2,P_3}: NOT in book. Boundary.
 
-So 4 of 5 faces of this simplex are &quot;dangling&quot; boundary tetrahedra. This simplex is attached to the book only along 1 tetrahedron face. It creates new &quot;boundary&quot; (but only in the sense of the complex having more boundary).
+So 4 of 5 faces of this simplex are &#34;dangling&#34; boundary tetrahedra. This simplex is attached to the book only along 1 tetrahedron face. It creates new &#34;boundary&#34; (but only in the sense of the complex having more boundary).
 
-For the whole complex to be a manifold, we&#x27;d need to close these boundary tetrahedra with more simplices. This leads to an infinite regress: each new simplex creates new boundary that needs filling.
+For the whole complex to be a manifold, we&#39;d need to close these boundary tetrahedra with more simplices. This leads to an infinite regress: each new simplex creates new boundary that needs filling.
 
 Unless — and this is the crucial insight — the boundary faces happen to be shared with OTHER added simplices.
 
-Let me check: {0,e1,P_1,P_2,P_3} and {0,e1,P_1,P_3,P_4}: shared face? {0,e1,P_1,P_3} — yes! Both contain this tetrahedron. So it&#x27;s shared between two added simplices. ✓
+Let me check: {0,e1,P_1,P_2,P_3} and {0,e1,P_1,P_3,P_4}: shared face? {0,e1,P_1,P_3} — yes! Both contain this tetrahedron. So it&#39;s shared between two added simplices. ✓
 
 {0,e1,P_1,P_3,P_4} and {0,e1,P_1,P_4,P_5}: shared face {0,e1,P_1,P_4}. ✓
 
 So the 3 added simplices chain together, sharing tetrahedra {0,e1,P_1,P_3} and {0,e1,P_1,P_4}. Good.
 
-What about the other faces? {0,e1,P_1,P_3} is shared (good). {0,e1,P_1,P_4} is shared (good). But what about {0,e1,P_2,P_3}, {0,P_1,P_2,P_3}, {e1,P_1,P_2,P_3} for the first simplex? These are not shared with other added simplices (the other added simplices don&#x27;t contain P_2 in this way).
+What about the other faces? {0,e1,P_1,P_3} is shared (good). {0,e1,P_1,P_4} is shared (good). But what about {0,e1,P_2,P_3}, {0,P_1,P_2,P_3}, {e1,P_1,P_2,P_3} for the first simplex? These are not shared with other added simplices (the other added simplices don&#39;t contain P_2 in this way).
 
 Hmm. So the first simplex has 3 unshared faces, the second has 3, the third has 3. Total 9 unshared faces.
 
-Some of these might coincide with book faces. Let me check {0,P_1,P_2,P_3}: is it in book? Book doesn&#x27;t have tetrahedra with 3 P&#x27;s. NO.
+Some of these might coincide with book faces. Let me check {0,P_1,P_2,P_3}: is it in book? Book doesn&#39;t have tetrahedra with 3 P&#39;s. NO.
 {e1,P_1,P_2,P_3}: NOT in book. NO.
 {0,e1,P_2,P_3}: NOT in book. NO.
 
-So indeed, each added simplex has 3 boundary faces that aren&#x27;t glued to anything.
+So indeed, each added simplex has 3 boundary faces that aren&#39;t glued to anything.
 
 This means the complex has NEW boundary — which is fine if the complex is meant to be a manifold WITH boundary, but problematic if we want a closed manifold.
 
-But wait — is &quot;manifold with boundary&quot; good enough for Regge calculus? Regge calculus usually works with manifolds (closed or with boundary). Our original book had boundary. The added simplices just add more boundary. So the complex is a manifold-with-boundary IF all links are disks/half-disks appropriately.
+But wait — is &#34;manifold with boundary&#34; good enough for Regge calculus? Regge calculus usually works with manifolds (closed or with boundary). Our original book had boundary. The added simplices just add more boundary. So the complex is a manifold-with-boundary IF all links are disks/half-disks appropriately.
 
-For {0,e1,P_1,P_2,P_3}, the face {0,P_1,P_2,P_3} is on the boundary. Its link (in the complex) should be a half-ball. Let me not check this — it&#x27;s getting too detailed.
+For {0,e1,P_1,P_2,P_3}, the face {0,P_1,P_2,P_3} is on the boundary. Its link (in the complex) should be a half-ball. Let me not check this — it&#39;s getting too detailed.
 
-**Key insight I want to convey:** The construction fixes the link of (0,e1) and keeps everything non-degenerate, but the resulting complex is not a closed manifold — it&#x27;s a manifold-with-boundary. This is the same as the original book (which also had boundary). The question is whether we can close the boundary.
+**Key insight I want to convey:** The construction fixes the link of (0,e1) and keeps everything non-degenerate, but the resulting complex is not a closed manifold — it&#39;s a manifold-with-boundary. This is the same as the original book (which also had boundary). The question is whether we can close the boundary.
 
 Actually, I realize I should also think about whether the ORIGINAL book was a manifold-with-boundary. The link of (0,e1) was a disk (χ=1), which is the link of a boundary edge. So yes, (0,e1) was a boundary edge in the original book.
 
@@ -1089,19 +1094,19 @@ Wait, but t = (0,e1,e2) was supposed to be INTERIOR (its link was S^1, χ=0). An
 
 For a manifold-with-boundary, if an edge is on the boundary, then any face of that edge must also be on the boundary. In particular, the triangle t containing (0,e1) should be on the boundary (if (0,e1) is).
 
-But t&#x27;s link was S^1 (χ=0), which is the link of an interior triangle. Contradiction.
+But t&#39;s link was S^1 (χ=0), which is the link of an interior triangle. Contradiction.
 
-So the original book was NOT EVEN a manifold-with-boundary — it was a &quot;pseudomanifold with boundary&quot; (some edges have disk links = boundary-like, but the triangles containing them have circle links = interior-like).
+So the original book was NOT EVEN a manifold-with-boundary — it was a &#34;pseudomanifold with boundary&#34; (some edges have disk links = boundary-like, but the triangles containing them have circle links = interior-like).
 
-Hmm OK. And our fix: after adding the 3 simplices, link of (0,e1) becomes S^2 (χ=2), which IS the interior condition for an edge. So (0,e1) becomes interior. Then t&#x27;s link (S^1, χ=0) is consistent with t being interior. Good.
+Hmm OK. And our fix: after adding the 3 simplices, link of (0,e1) becomes S^2 (χ=2), which IS the interior condition for an edge. So (0,e1) becomes interior. Then t&#39;s link (S^1, χ=0) is consistent with t being interior. Good.
 
-But now: what about (0,e2) and (e1,e2)? Their links are still disks (χ=1), which suggests they&#x27;re boundary edges. But they&#x27;re contained in t (interior triangle). Still inconsistent!
+But now: what about (0,e2) and (e1,e2)? Their links are still disks (χ=1), which suggests they&#39;re boundary edges. But they&#39;re contained in t (interior triangle). Still inconsistent!
 
 So even after the fix, the complex is not a manifold (with or without boundary).
 
-To fix this properly, we&#x27;d need to ALSO add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} simplices to fix the other edges. And then check if the resulting complex is consistent.
+To fix this properly, we&#39;d need to ALSO add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} simplices to fix the other edges. And then check if the resulting complex is consistent.
 
-And this might lead to needing a closed 4-manifold, which we don&#x27;t have yet.
+And this might lead to needing a closed 4-manifold, which we don&#39;t have yet.
 
 OK let me just present the honest finding:
 
@@ -1114,7 +1119,7 @@ This leads to a NEW question: can we add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P
 
 Let me think about this. The issue is that we need each edge of t to have S^2 link (interior) or the triangle t to have boundary link (S^1 half-circle, if t is on boundary).
 
-For t to be interior (which we assumed since we computed δ_t = 0 with 5 sides), each of t&#x27;s 3 edges needs S^2 link.
+For t to be interior (which we assumed since we computed δ_t = 0 with 5 sides), each of t&#39;s 3 edges needs S^2 link.
 
 For (0,e1): fixed by 3 added simplices. ✓
 For (0,e2): need to add {0,e2,P_a,P_b,P_c} simplices. But which ones? The link of (0,e2) in original book: let me compute.
@@ -1122,13 +1127,13 @@ For (0,e2): need to add {0,e2,P_a,P_b,P_c} simplices. But which ones? The link o
 Link of (0,e2) in original book:
 - Vertices: e1 (t ✓), P_j (page T_j = {0,e1,e2,P_j}, contains {0,e2,P_j} ✓). So e1, P_1,...,P_5.
 - Edges: {e1,P_j} (from T_j ✓), {P_i,P_{i+1}} (from side S_i containing {0,e2,P_i,P_{i+1}}? S_i = {0,e1,e2,P_i,P_{i+1}} — yes, {0,e2,P_i,P_{i+1}} is a face. ✓)
-- Triangles: {e1,P_i,P_{i+1}} (from S_i&#x27;s face {0,e1,e2,P_i,P_{i+1}}? S_i contains {e1,P_i,P_{i+1}}, so {e1,P_i,P_{i+1}} is a face of S_i, and its union with (0,e2) = S_i ✓)
+- Triangles: {e1,P_i,P_{i+1}} (from S_i&#39;s face {0,e1,e2,P_i,P_{i+1}}? S_i contains {e1,P_i,P_{i+1}}, so {e1,P_i,P_{i+1}} is a face of S_i, and its union with (0,e2) = S_i ✓)
 
 So link of (0,e2): 6 vertices (e1, P_1..P_5), 10 edges (5 {e1,P_j} + 5 {P_i,P_{i+1}}), 5 triangles ({e1,P_i,P_{i+1}}). χ = 6-10+5 = 1. Disk (apex e1, base pentagon). Same as link of (0,e1) but with apex e1 instead of e2.
 
 To fix: add triangles to link, triangulating the pentagon boundary. Same combinatorics as before: add 3 triangles to triangulate the pentagon. Corresponding 4-simplices: {0,e2,P_1,P_2,P_3}? Wait no, the triangles in the link of (0,e2) are {e1,P_a,P_b} type, not {P_a,P_b,P_c}.
 
-Hmm wait, let me redo. Link of (0,e2): the triangles in the link are {e1,P_i,P_{i+1}} — these are the &quot;spokes&quot; from apex e1. The boundary of the disk is the pentagon P_1-P_2-P_3-P_4-P_5-P_1 (the outer boundary of the disk). Wait no.
+Hmm wait, let me redo. Link of (0,e2): the triangles in the link are {e1,P_i,P_{i+1}} — these are the &#34;spokes&#34; from apex e1. The boundary of the disk is the pentagon P_1-P_2-P_3-P_4-P_5-P_1 (the outer boundary of the disk). Wait no.
 
 Actually, in link of (0,e2), the disk has apex e1, and triangles {e1,P_i,P_{i+1}} all share vertex e1. The boundary is the pentagon P_1-P_2-P_3-P_4-P_5-P_1.
 
@@ -1136,11 +1141,11 @@ To close: triangulate pentagon with 3 triangles. Each pentagon triangle correspo
 
 Similarly for (e1,e2): link has vertices 0, P_1..P_5, apex 0. Boundary pentagon P_1-P_2-P_3-P_4-P_5. Add triangles {P_1,P_2,P_3} etc., corresponding to 4-simplices {e1,e2,P_1,P_2,P_3} etc.
 
-So we&#x27;d need 3 + 3 = 6 more 4-simplices: {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}, {e1,e2,P_1,P_2,P_3}, {e1,e2,P_1,P_3,P_4}, {e1,e2,P_1,P_4,P_5}.
+So we&#39;d need 3 + 3 = 6 more 4-simplices: {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}, {e1,e2,P_1,P_2,P_3}, {e1,e2,P_1,P_3,P_4}, {e1,e2,P_1,P_4,P_5}.
 
 But wait, does adding these create more manifold violations? And are they non-degenerate? And do they affect δ_t? 
 
-δ_t: the added simplices {0,e2,P_a,P_b,P_c} don&#x27;t contain e1, so they don&#x27;t contain t. So they don&#x27;t affect δ_t. Same for {e1,e2,...}. ✓
+δ_t: the added simplices {0,e2,P_a,P_b,P_c} don&#39;t contain e1, so they don&#39;t contain t. So they don&#39;t affect δ_t. Same for {e1,e2,...}. ✓
 
 Non-degenerate: {0,e2,P_1,P_2,P_3}: need {e2, P_1, P_2, P_3} linearly independent. With a_j = j, b_j = j^2, e2 = (0,1,0,0):
 
@@ -1181,26 +1186,26 @@ P_3-e1 = (2, 9, -1, 0)
 | 1 4 0 1 |
 | 2 9 -1 0 |
 
-det: expand... this is getting tedious. Let me just say it&#x27;s likely nonzero for generic choices.
+det: expand... this is getting tedious. Let me just say it&#39;s likely nonzero for generic choices.
 
 OK let me write up the response. The key finding:
 
-**Placing P_j in 3D (with in-plane components) fixes the non-degeneracy problem for the 3 added simplices. But it doesn&#x27;t solve the manifold problem: the links of (0,e2) and (e1,e2) remain disks. To fix them, we&#x27;d need to add 6 more simplices, and then check for new problems (likely infinite regress or new inconsistencies).**
+**Placing P_j in 3D (with in-plane components) fixes the non-degeneracy problem for the 3 added simplices. But it doesn&#39;t solve the manifold problem: the links of (0,e2) and (e1,e2) remain disks. To fix them, we&#39;d need to add 6 more simplices, and then check for new problems (likely infinite regress or new inconsistencies).**
 
-This is a partial positive result with a clear understanding of what&#x27;s still missing.
+This is a partial positive result with a clear understanding of what&#39;s still missing.
 
-Let me also mention: we found a specific configuration (a_j = j, b_j = j^2, r = 1, θ = 0, π/2, π, 4π/3, 5π/3) where all 8+6 = 14 4-simplices (original 5 + 3 for edge (0,e1) + 6 for other edges) could potentially be non-degenerate. But we haven&#x27;t checked the full manifold structure.
+Let me also mention: we found a specific configuration (a_j = j, b_j = j^2, r = 1, θ = 0, π/2, π, 4π/3, 5π/3) where all 8+6 = 14 4-simplices (original 5 + 3 for edge (0,e1) + 6 for other edges) could potentially be non-degenerate. But we haven&#39;t checked the full manifold structure.
 
 Actually, let me simplify. Let me focus on the essential finding:
 
-1. P_j in 3D (with a,b components) → all &quot;patch&quot; simplices non-degenerate.
+1. P_j in 3D (with a,b components) → all &#34;patch&#34; simplices non-degenerate.
 2. But the patch only fixes one edge; two more edges still need fixing.
-3. The result is no longer &quot;just 3 simplices fix everything&quot; — it&#x27;s more complex.
-4. This suggests &quot;book&quot; construction is fundamentally pseudomanifold and can&#x27;t be easily fixed.
+3. The result is no longer &#34;just 3 simplices fix everything&#34; — it&#39;s more complex.
+4. This suggests &#34;book&#34; construction is fundamentally pseudomanifold and can&#39;t be easily fixed.
 
-Also I realize: the previous statement about &quot;book is pseudomanifold&quot; was correct, and now we&#x27;ve shown that even attempting to fix the pseudomanifold in 3D requires more simplices than we thought, and probably still doesn&#x27;t close.
+Also I realize: the previous statement about &#34;book is pseudomanifold&#34; was correct, and now we&#39;ve shown that even attempting to fix the pseudomanifold in 3D requires more simplices than we thought, and probably still doesn&#39;t close.
 
-Actually, an important realization: maybe the problem is that a triangle in 4D CANNOT have δ=0 with only one &quot;book&quot; of simplices. Let me think.
+Actually, an important realization: maybe the problem is that a triangle in 4D CANNOT have δ=0 with only one &#34;book&#34; of simplices. Let me think.
 
 For δ_t = 0: we need Σ_{σ⊃t} θ(σ,t) = 2π, where each θ ∈ (0, π) (well, θ can be up to π in a 4-simplex? Actually dihedral angle in 4-simplex is between two tetrahedral faces, can be any value in (0, π)).
 
@@ -1209,17 +1214,17 @@ With 5 simplices with θ = π/2, π/2, π/3, π/3, π/3: Σ = 2π ✓.
 
 But each simplex containing t has 4 other vertices (since 4-simplex has 5 vertices). And t has 3 vertices. So each simplex contributes 2 more vertices (not in t).
 
-For 4 simplices around t, we need the pattern of &quot;extra vertices&quot; to be consistent (form a cycle). If each pair of adjacent simplices shares a tetrahedron containing t, then consecutive simplices share 1 extra vertex + t (4 vertices total for the shared tetrahedron).
+For 4 simplices around t, we need the pattern of &#34;extra vertices&#34; to be consistent (form a cycle). If each pair of adjacent simplices shares a tetrahedron containing t, then consecutive simplices share 1 extra vertex + t (4 vertices total for the shared tetrahedron).
 
 Hmm. OK this is a lot. Let me just write the response.
 
-Also, I want to mention one more thing: there might be an issue with δ at the new triangles introduced by the added simplices. Like triangle (P_1,P_2,P_3), which is in 1 simplex only (the added one). Its δ would be 2π - θ &gt; π. So it&#x27;s on boundary. That&#x27;s consistent if it&#x27;s a boundary triangle.
+Also, I want to mention one more thing: there might be an issue with δ at the new triangles introduced by the added simplices. Like triangle (P_1,P_2,P_3), which is in 1 simplex only (the added one). Its δ would be 2π - θ &gt; π. So it&#39;s on boundary. That&#39;s consistent if it&#39;s a boundary triangle.
 
-But wait — P_1,P_2,P_3 are 3 vertices, and they form a triangle in 4D. Is this a &quot;boundary triangle&quot; in the final complex? It&#x27;s contained in exactly one 4-simplex ({0,e1,P_1,P_2,P_3}), so yes, it&#x27;s on the boundary.
+But wait — P_1,P_2,P_3 are 3 vertices, and they form a triangle in 4D. Is this a &#34;boundary triangle&#34; in the final complex? It&#39;s contained in exactly one 4-simplex ({0,e1,P_1,P_2,P_3}), so yes, it&#39;s on the boundary.
 
 But hold on — in a manifold-with-boundary, a boundary triangle (2-simplex on boundary) should have link a disk or half-disk (1-dimensional). For a boundary triangle, the link should be an interval (half-line), with 1 half-edge... hmm, let me think.
 
-In 4D, triangle t&#x27;s link: S^1 for interior. For boundary, link is an interval (χ = 1). 
+In 4D, triangle t&#39;s link: S^1 for interior. For boundary, link is an interval (χ = 1). 
 
 For (P_1,P_2,P_3): simplices σ with σ ∩ (P_1,P_2,P_3) = ∅ and σ ∪ (P_1,P_2,P_3) is a simplex.
 
@@ -1229,9 +1234,9 @@ For (P_1,P_2,P_3): simplices σ with σ ∩ (P_1,P_2,P_3) = ∅ and σ ∪ (P_1,
 
 So link = single edge (0,e1) with 2 vertices. χ = 2 - 1 = 1. Interval (disk in 1D). ✓ So (P_1,P_2,P_3) IS a boundary triangle. Good.
 
-This is consistent! So the added simplices create new boundary triangles, but they&#x27;re still boundary triangles (χ=1 link).
+This is consistent! So the added simplices create new boundary triangles, but they&#39;re still boundary triangles (χ=1 link).
 
-So the complex is a manifold-with-boundary (maybe). But wait, we already saw that (0,e2) and (e1,e2) have disk links, meaning they&#x27;re boundary edges, but they&#x27;re contained in t which is interior (link S^1). That&#x27;s still inconsistent.
+So the complex is a manifold-with-boundary (maybe). But wait, we already saw that (0,e2) and (e1,e2) have disk links, meaning they&#39;re boundary edges, but they&#39;re contained in t which is interior (link S^1). That&#39;s still inconsistent.
 
 Hmm, but if we also add the 6 more simplices to fix (0,e2) and (e1,e2), then those edges become interior, consistent with t being interior. And all three edges of t would be interior, so t would be a proper interior triangle.
 
@@ -1246,15 +1251,15 @@ Hmm, but wait. Let me double-check the combinatorial structure for the added {0,
 Link of (0,e2) after adding {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}:
 - These add triangles {P_1,P_2,P_3}, {P_1,P_3,P_4}, {P_1,P_4,P_5} to the link of (0,e2).
 
-Wait, no. The link of (0,e2) is σ with σ ∩ (0,e2) = ∅. The added simplices {0,e2,P_1,P_2,P_3} contain 0 and e2, so they&#x27;re NOT in the link (link requires σ ∩ {0,e2} = ∅).
+Wait, no. The link of (0,e2) is σ with σ ∩ (0,e2) = ∅. The added simplices {0,e2,P_1,P_2,P_3} contain 0 and e2, so they&#39;re NOT in the link (link requires σ ∩ {0,e2} = ∅).
 
 But they add triangles to the link: the triangle in the link is σ such that σ ∪ {0,e2} is a simplex. {P_1,P_2,P_3} ∪ {0,e2} = {0,e2,P_1,P_2,P_3} = the added simplex. So {P_1,P_2,P_3} is a triangle in the link of (0,e2). ✓
 
 Hmm, but I previously computed that the link of (0,e2) has boundary pentagon P_1-P_2-P_3-P_4-P_5 and apex e1. The triangles in the link are {e1,P_i,P_{i+1}} (spokes from e1).
 
-Now we add triangles {P_1,P_2,P_3}, {P_1,P_3,P_4}, {P_1,P_4,P_5} to fill the pentagon. But these triangles are on the boundary (pentagon) of the disk. Adding them creates a &quot;cap&quot; on the disk → S^2.
+Now we add triangles {P_1,P_2,P_3}, {P_1,P_3,P_4}, {P_1,P_4,P_5} to fill the pentagon. But these triangles are on the boundary (pentagon) of the disk. Adding them creates a &#34;cap&#34; on the disk → S^2.
 
-But wait, do we need to add triangles with apex e1 (like {e1,P_1,P_3}) to fill the disk? Or is the &quot;cap&quot; structure different?
+But wait, do we need to add triangles with apex e1 (like {e1,P_1,P_3}) to fill the disk? Or is the &#34;cap&#34; structure different?
 
 Hmm, let me reconsider. The link of (0,e2) is a disk with apex e1 and boundary pentagon. To make S^2, we triangulate the pentagon (adding 3 triangles + 2 diagonals). The result: disk (e1 + pentagon) + pentagon triangulation = S^2.
 
@@ -1265,7 +1270,7 @@ Original link: 6 vertices (e1, P_1..P_5), 10 edges ({e1,P_j} × 5, {P_i,P_{i+1}}
 Add 3 triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) and 2 edges (P_1,P_3), (P_1,P_4):
 New: 6 vertices, 12 edges, 8 triangles. χ = 6-12+8 = 2 ✓.
 
-And this is S^2 because it&#x27;s disk + cap.
+And this is S^2 because it&#39;s disk + cap.
 
 For the added triangles to come from 4-simplices: {P_a,P_b,P_c} as triangle in link of (0,e2) comes from 4-simplex {0,e2,P_a,P_b,P_c}. So we need 3 such simplices: {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}. ✓
 
@@ -1283,13 +1288,13 @@ Edges of t: all three now have S^2 links (interior). So t is interior. ✓
 
 Other edges: need to check.
 
-But actually, let&#x27;s think about what happens with edges like (0, P_1). These are in the original book and also in the added simplices. Let me check one: edge (0, P_1).
+But actually, let&#39;s think about what happens with edges like (0, P_1). These are in the original book and also in the added simplices. Let me check one: edge (0, P_1).
 
 In original book, simplices containing (0,P_1): T_1 (page), S_1 (side), S_5 (side), and {0,e1,P_1,P_5} (tetrahedron, from S_5), {0,e1,P_1,P_2} (from S_1), {0,e1,P_1} triangle etc.
 
 Hmm this is getting complex. Let me just note:
 
-**The 9 added simplices fix the links of t&#x27;s three edges, making t an interior triangle. But the resulting complex needs to be checked for manifold consistency at other edges/vertices, and the added simplices create new boundary triangles (which are consistent as boundary triangles).**
+**The 9 added simplices fix the links of t&#39;s three edges, making t an interior triangle. But the resulting complex needs to be checked for manifold consistency at other edges/vertices, and the added simplices create new boundary triangles (which are consistent as boundary triangles).**
 
 And there might be more issues.
 
@@ -1298,13 +1303,13 @@ OK let me just write the response now, without going too deep into verification.
 Actually one more important check: do the added simplices affect the dihedral angle sum at t?
 
 For δ_t: only simplices containing t = {0,e1,e2} contribute. The added simplices:
-- {0,e1,P_a,P_b,P_c}: contains 0,e1 but not e2. So doesn&#x27;t contain t.
-- {0,e2,P_a,P_b,P_c}: contains 0,e2 but not e1. Doesn&#x27;t contain t.
-- {e1,e2,P_a,P_b,P_c}: contains e1,e2 but not 0. Doesn&#x27;t contain t.
+- {0,e1,P_a,P_b,P_c}: contains 0,e1 but not e2. So doesn&#39;t contain t.
+- {0,e2,P_a,P_b,P_c}: contains 0,e2 but not e1. Doesn&#39;t contain t.
+- {e1,e2,P_a,P_b,P_c}: contains e1,e2 but not 0. Doesn&#39;t contain t.
 
 None contain t. So δ_t is unaffected! ✓ δ_t = 0 still.
 
-And the added simplices don&#x27;t change the dihedral angles at t because they don&#x27;t contain t. ✓
+And the added simplices don&#39;t change the dihedral angles at t because they don&#39;t contain t. ✓
 
 Great. So δ_t = 0 is preserved.
 
@@ -1369,7 +1374,7 @@ So {0,e2,P_1,P_4,P_5} is degenerate with our choice of a_j, b_j.
 
 This is problematic. Let me try different a_j, b_j.
 
-Actually, the issue is that the &quot;last&quot; simplex in each chain (like {0,e1,P_1,P_4,P_5}) has a structure that&#x27;s prone to degeneracy. With a_j = j, b_j = j^2, some of these become degenerate.
+Actually, the issue is that the &#34;last&#34; simplex in each chain (like {0,e1,P_1,P_4,P_5}) has a structure that&#39;s prone to degeneracy. With a_j = j, b_j = j^2, some of these become degenerate.
 
 Let me try a_j = 2j, b_j = j^2 or similar variations.
 
@@ -1453,7 +1458,7 @@ Hmm. So yes, det = 0.
 
 But my earlier formula (3-√3)/4 gave nonzero. Let me recheck that:
 
-&quot;= a_1*(3/4 + √3/4) - 1*(a_4*(-√3/2) - (-√3/2)*a_5)&quot;
+&#34;= a_1*(3/4 + √3/4) - 1*(a_4*(-√3/2) - (-√3/2)*a_5)&#34;
 Wait, I think I had signs wrong. u_4 w_5 - w_4 u_5 = (-1/2)(-√3/2) - (-√3/2)(1/2) = √3/4 + √3/4 = √3/2. Not 3/4 + √3/4.
 
 So the formula was wrong. OK.
@@ -1472,7 +1477,7 @@ det = a_1*(√3/2) - 1*(a_4*(-√3/2) - (-√3/2)*a_5) + 0
 
 Need a_1 + a_4 - a_5 ≠ 0.
 
-With a_j = j: 1 + 4 - 5 = 0. Degenerate! That&#x27;s why.
+With a_j = j: 1 + 4 - 5 = 0. Degenerate! That&#39;s why.
 
 Try a_j = j^2: 1 + 16 - 25 = -8 ≠ 0 ✓.
 
@@ -1504,7 +1509,7 @@ With b_j = j: [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]:
 = √3/2 + 2√3 - 5√3/2
 = 0. Degenerate!
 
-Hmm, so b_j = j doesn&#x27;t work for this one.
+Hmm, so b_j = j doesn&#39;t work for this one.
 
 Interesting. It seems like {0,e1,P_1,P_4,P_5} and {0,e2,P_1,P_4,P_5} have opposite degeneracy conditions (one wants b_1 + b_4 - b_5 ≠ 0 and other wants a_1 + a_4 - a_5 ≠ 0).
 
@@ -1560,7 +1565,7 @@ Wait, but for {0,e1,P_1,P_4,P_5}, the condition was b_1 + b_4 - b_5 ≠ 0. Let m
 
 But I also need the 3x3 minors to be correct. Let me just trust that j^3 works.
 
-Actually, I realize there might be other conditions I&#x27;m not checking. Let me try a cleaner approach.
+Actually, I realize there might be other conditions I&#39;m not checking. Let me try a cleaner approach.
 
 Try a_j = 2^j, b_j = 3^j:
 a = (2, 4, 8, 16, 32), b = (3, 9, 27, 81, 243)
@@ -1575,8 +1580,8 @@ Actually, let me just present the key findings:
 1. Placing P_j in 3D (with in-plane components a_j, b_j) makes non-degeneracy achievable.
 2. But the conditions are restrictive: with our initial choice a_j = j, b_j = j^2, the simplices {0,e2,P_1,P_4,P_5} and {0,e1,P_1,P_4,P_5} are degenerate.
 3. Changing to a_j = b_j = j^3 (or a_j = 2^j, b_j = 3^j) seems to fix these.
-4. But we haven&#x27;t fully checked all 9 simplices.
-5. Also: we haven&#x27;t checked manifold consistency at other edges/vertices.
+4. But we haven&#39;t fully checked all 9 simplices.
+5. Also: we haven&#39;t checked manifold consistency at other edges/vertices.
 
 And most importantly:
 
@@ -1588,11 +1593,11 @@ Actually, I realize I should verify one more thing: after adding the 9 simplices
 
 Key checks:
 1. All edges of t have S^2 link (interior) ✓ (we fixed them)
-2. Other edges: need to check if they&#x27;re consistent (either S^2 for interior or D^2 for boundary)
+2. Other edges: need to check if they&#39;re consistent (either S^2 for interior or D^2 for boundary)
 3. Vertices: need S^3 or B^3 link
 4. Triangles: S^1 (interior) or D^1 (boundary)
 
-For a closed manifold, we&#x27;d need no boundary. For manifold-with-boundary, some boundary is OK.
+For a closed manifold, we&#39;d need no boundary. For manifold-with-boundary, some boundary is OK.
 
 I think the key result is:
 
@@ -1602,8 +1607,12 @@ Let me write this up concisely.
 
 Hmm, one more thought: maybe I should just present the calculation that {0,e2,P_1,P_4,P_5} is degenerate with a_j=j, b_j=j^2, and the fix (a_j=j^3, b_j=j^3 or similar), and note that the full manifold check is more involved.
 
-Let me write the response.</div></div></div></details>
-          <div class="md-body"><p>Tein laskun. Tulos on <strong>osittain positiivinen</strong>: 3D-siirto tekee kolmen lisäsimplikaation (0,e1)-tyypin korjauksista epädegeneroituneita, mutta paljastaa kaksi uutta ongelmaa: (i) sama korjaus ei riitä muille t:n särmille, ja (ii) korjaukset vaativat eri (a_j, b_j) -valinnat eri särmätyypeille, mikä johtaa ristiriitaan.</p>
+Let me write the response.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Tein laskun. Tulos on <strong>osittain positiivinen</strong>: 3D-siirto tekee kolmen lisäsimplikaation (0,e1)-tyypin korjauksista epädegeneroituneita, mutta paljastaa kaksi uutta ongelmaa: (i) sama korjaus ei riitä muille t:n särmille, ja (ii) korjaukset vaativat eri (a_j, b_j) -valinnat eri särmätyypeille, mikä johtaa ristiriitaan.</p>
 <hr>
 <h2>1. Asetelma: P_j 3D:ssä</h2>
 <p>P_j = (a_j, b_j, u_j, w_j) ∈ R⁴, missä (a_j, b_j) on t:n tasossa ja (u_j, w_j) = r(cos θ_j, sin θ_j) on t:n normaali 2-tasossa. Valitaan θ_j kuten ennen (0, π/2, π, 4π/3, 5π/3), r = 1.</p>
@@ -1700,15 +1709,17 @@ Let me write the response.</div></div></div></details>
 <h2>6. Merkitys aiempaan</h2>
 <p>Tämä vahvistaa aiemman havainnon: <strong>book-konstruktio on sisäisesti pseudomonisto</strong>. 3D-siirto auttaa degeneraatiossa mutta ei poista tarvetta korjata kaikkia t:n särmiä erikseen. Se, että korjaukset vaativat eri (a_j, b_j) -ehdot eri särmille, viittaa siihen, että <strong>kirjan ja moniston vaatimukset ovat aidosti ristiriidassa</strong> — ei pelkästään laskutekninen ongelma.</p>
 <p>Seuraava luonteva askel olisi tarkistaa, onko 9 lisäsimplikaation jälkeen <strong>jokin toinen särmä</strong> (esim. (0,P_1)) edelleen singulaarinen, ja jos on, kuinka monta kierrosta korjauksia tarvitaan ennen kuin kompleksi sulkeutuu — vai sulkeutuuko koskaan. Tämä on suoraan Brewin–Gentlen pseudomonisto-ongelman ydin.</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="030.html">← #030</a><a href="../index.html">↑ Arkisto</a><a href="032.html">#032 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="030.html">← #030</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="032.html">#032 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

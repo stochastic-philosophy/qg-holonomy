@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#039 Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,79 +24,99 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/039.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#039 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 16:58</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi</h1>
-          <p class="sub" style="margin-bottom:8px">Koodipohjainen analyysi paljasti kahdeksan flat-kolmiota ja korjasi aiemman arvion Regge-toiminnon arvosta.</p>
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/039.md">clean/039.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 16:58</span></div>
-          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">📎 039-konsolituloste_01.md</span></div>
-          <div class="md-body"><p>Ajoin koodin ja liitteenä konsoliin tullut tuloste.</p></div>
-          <details class="fold"><summary><span>🖥️ Konsolituloste: 038-koodi-konsolituloste.md</span><span style="font-weight:400;font-size:0.8rem">(43 riviä)</span></summary><div class="fold-body"><div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">Työkirja: <a href="../notebooks/qg_038_regge_action_full_spectrum.ipynb">qg_038_regge_action_full_spectrum.ipynb</a> · Koodivuoro <a href="038.html">#038</a> · <a href="../artifacts/038-koodi-konsolituloste.md">Avaa raakatiedosto</a></div><pre style="margin:0;max-height:460px;overflow:auto"><code>Distinct triangles: 40
-[&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;]: δ=+5.2226, A=107.533, δA=+561.61, n=3
-[&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;]: δ=+5.2226, A=107.533, δA=+561.61, n=3
-[&#x27;A&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=+5.3607, A=82.121, δA=+440.23, n=3
-[&#x27;B&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=+5.3607, A=82.121, δA=+440.23, n=3
-[&#x27;A&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;]: δ=+5.4747, A=43.225, δA=+236.65, n=3
-[&#x27;B&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;]: δ=+5.4747, A=43.225, δA=+236.65, n=3
-[&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=+1.7040, A=115.459, δA=+196.74, n=3
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;]: δ=+1.0170, A=124.502, δA=+126.62, n=3
-[&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;]: δ=+1.4102, A=63.551, δA=+89.62, n=3
-[&#x27;B&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;]: δ=+4.0330, A=21.679, δA=+87.43, n=3
-[&#x27;A&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;]: δ=+4.0330, A=21.679, δA=+87.43, n=3
-[&#x27;P1&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;]: δ=+3.7070, A=20.273, δA=+75.15, n=3
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;]: δ=-1.0104, A=63.504, δA=-64.17, n=4
-[&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;]: δ=-1.7711, A=23.108, δA=-40.93, n=4
-[&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;]: δ=-1.7711, A=23.108, δA=-40.93, n=4
-[&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P3&#x27;]: δ=+2.8495, A=13.509, δA=+38.50, n=4
-[&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P3&#x27;]: δ=+2.8495, A=13.509, δA=+38.50, n=4
-[&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;]: δ=+0.8940, A=32.004, δA=+28.61, n=4
-[&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;]: δ=+0.8940, A=32.004, δA=+28.61, n=4
-[&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;]: δ=+2.3587, A=6.403, δA=+15.10, n=3
-[&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;]: δ=+2.3587, A=6.403, δA=+15.10, n=3
-[&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P2&#x27;]: δ=+2.8081, A=4.031, δA=+11.32, n=3
-[&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P2&#x27;]: δ=+2.8081, A=4.031, δA=+11.32, n=3
-[&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;]: δ=+0.1639, A=54.999, δA=+9.02, n=4
-[&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;]: δ=+0.1639, A=54.999, δA=+9.02, n=4
-[&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P1&#x27;]: δ=+5.8953, A=0.707, δA=+4.17, n=5
-[&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P1&#x27;]: δ=+5.8953, A=0.707, δA=+4.17, n=5
-[&#x27;O&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;]: δ=+0.1004, A=19.919, δA=+2.00, n=3
-[&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P2&#x27;]: δ=+0.3486, A=5.723, δA=+1.99, n=3
-[&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;]: δ=+0.0380, A=45.615, δA=+1.73, n=4
-[&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;]: δ=+0.0440, A=39.353, δA=+1.73, n=3
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;]: δ=-0.0115, A=0.866, δA=-0.01, n=5
-[&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;]: δ=+0.0000, A=88.038, δA=+0.00, n=3
-[&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=-0.0000, A=76.555, δA=-0.00, n=3
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;]: δ=+0.0000, A=26.509, δA=+0.00, n=4
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;]: δ=+0.0000, A=0.500, δA=+0.00, n=5
-[&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000, A=62.502, δA=+0.00, n=3
-[&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;]: δ=+0.0000, A=19.799, δA=+0.00, n=4
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;]: δ=+0.0000, A=7.533, δA=+0.00, n=3
-[&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000, A=62.502, δA=+0.00, n=3
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#039 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 16:58</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi</h1>
+<p class="sub" style="margin-bottom:8px">Koodipohjainen analyysi paljasti kahdeksan flat-kolmiota ja korjasi aiemman arvion Regge-toiminnon arvosta.</p>  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/039.md">clean/039.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 16:58</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 039-konsolituloste_01.md</span>  </div>
+  <div class="md-body"><p>Ajoin koodin ja liitteenä konsoliin tullut tuloste.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Konsolituloste: 038-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(43 riviä)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Työkirja: <a href="../notebooks/qg_038_regge_action_full_spectrum.ipynb">qg_038_regge_action_full_spectrum.ipynb</a>
+ · Koodivuoro <a href="038.html">#038</a>        · <a href="../artifacts/038-koodi-konsolituloste.md">Avaa raakatiedosto</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>Distinct triangles: 40
+[&#39;A&#39;, &#39;P1&#39;, &#39;P5&#39;]: δ=+5.2226, A=107.533, δA=+561.61, n=3
+[&#39;B&#39;, &#39;P1&#39;, &#39;P5&#39;]: δ=+5.2226, A=107.533, δA=+561.61, n=3
+[&#39;A&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=+5.3607, A=82.121, δA=+440.23, n=3
+[&#39;B&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=+5.3607, A=82.121, δA=+440.23, n=3
+[&#39;A&#39;, &#39;P3&#39;, &#39;P4&#39;]: δ=+5.4747, A=43.225, δA=+236.65, n=3
+[&#39;B&#39;, &#39;P3&#39;, &#39;P4&#39;]: δ=+5.4747, A=43.225, δA=+236.65, n=3
+[&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=+1.7040, A=115.459, δA=+196.74, n=3
+[&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;]: δ=+1.0170, A=124.502, δA=+126.62, n=3
+[&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;]: δ=+1.4102, A=63.551, δA=+89.62, n=3
+[&#39;B&#39;, &#39;P2&#39;, &#39;P3&#39;]: δ=+4.0330, A=21.679, δA=+87.43, n=3
+[&#39;A&#39;, &#39;P2&#39;, &#39;P3&#39;]: δ=+4.0330, A=21.679, δA=+87.43, n=3
+[&#39;P1&#39;, &#39;P2&#39;, &#39;P3&#39;]: δ=+3.7070, A=20.273, δA=+75.15, n=3
+[&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;]: δ=-1.0104, A=63.504, δA=-64.17, n=4
+[&#39;B&#39;, &#39;P1&#39;, &#39;P3&#39;]: δ=-1.7711, A=23.108, δA=-40.93, n=4
+[&#39;A&#39;, &#39;P1&#39;, &#39;P3&#39;]: δ=-1.7711, A=23.108, δA=-40.93, n=4
+[&#39;B&#39;, &#39;O&#39;, &#39;P3&#39;]: δ=+2.8495, A=13.509, δA=+38.50, n=4
+[&#39;A&#39;, &#39;O&#39;, &#39;P3&#39;]: δ=+2.8495, A=13.509, δA=+38.50, n=4
+[&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;]: δ=+0.8940, A=32.004, δA=+28.61, n=4
+[&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;]: δ=+0.8940, A=32.004, δA=+28.61, n=4
+[&#39;A&#39;, &#39;P1&#39;, &#39;P2&#39;]: δ=+2.3587, A=6.403, δA=+15.10, n=3
+[&#39;B&#39;, &#39;P1&#39;, &#39;P2&#39;]: δ=+2.3587, A=6.403, δA=+15.10, n=3
+[&#39;A&#39;, &#39;O&#39;, &#39;P2&#39;]: δ=+2.8081, A=4.031, δA=+11.32, n=3
+[&#39;B&#39;, &#39;O&#39;, &#39;P2&#39;]: δ=+2.8081, A=4.031, δA=+11.32, n=3
+[&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;]: δ=+0.1639, A=54.999, δA=+9.02, n=4
+[&#39;B&#39;, &#39;P1&#39;, &#39;P4&#39;]: δ=+0.1639, A=54.999, δA=+9.02, n=4
+[&#39;A&#39;, &#39;O&#39;, &#39;P1&#39;]: δ=+5.8953, A=0.707, δA=+4.17, n=5
+[&#39;B&#39;, &#39;O&#39;, &#39;P1&#39;]: δ=+5.8953, A=0.707, δA=+4.17, n=5
+[&#39;O&#39;, &#39;P2&#39;, &#39;P3&#39;]: δ=+0.1004, A=19.919, δA=+2.00, n=3
+[&#39;O&#39;, &#39;P1&#39;, &#39;P2&#39;]: δ=+0.3486, A=5.723, δA=+1.99, n=3
+[&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;]: δ=+0.0380, A=45.615, δA=+1.73, n=4
+[&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;]: δ=+0.0440, A=39.353, δA=+1.73, n=3
+[&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;]: δ=-0.0115, A=0.866, δA=-0.01, n=5
+[&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;]: δ=+0.0000, A=88.038, δA=+0.00, n=3
+[&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=-0.0000, A=76.555, δA=-0.00, n=3
+[&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;]: δ=+0.0000, A=26.509, δA=+0.00, n=4
+[&#39;A&#39;, &#39;B&#39;, &#39;O&#39;]: δ=+0.0000, A=0.500, δA=+0.00, n=5
+[&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000, A=62.502, δA=+0.00, n=3
+[&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;]: δ=+0.0000, A=19.799, δA=+0.00, n=4
+[&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;]: δ=+0.0000, A=7.533, δA=+0.00, n=3
+[&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000, A=62.502, δA=+0.00, n=3
 
 S_Regge = 3214.8268
-</code></pre></div></details>
-        </section>
+</code></pre>
+    </div>
+  </details>
+</section>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 16:58</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 12.8 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 12.802265827 s</div><div class="thinking-text">The user ran the code and got results. Let me analyze the output carefully.
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 16:58</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 12.8 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 12.802265827 s</div>
+        <div class="thinking-text">The user ran the code and got results. Let me analyze the output carefully.
 
 Total S_Regge = 3214.8268
 
@@ -110,34 +130,34 @@ Flat triangles (δ ≈ 0):
 - (A,B,P2): δ=0
 - (B,O,P5): δ=0
 
-Wait, that&#x27;s 8 flat triangles, not 3! My earlier manual calculation was quite wrong.
+Wait, that&#39;s 8 flat triangles, not 3! My earlier manual calculation was quite wrong.
 
 Let me list the flat ones (δ ≈ 0):
-1. [&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;]: δ=+0.0000
-2. [&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=-0.0000
-3. [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;]: δ=+0.0000
-4. [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;]: δ=+0.0000 (= t)
-5. [&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000
-6. [&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;]: δ=+0.0000
-7. [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;]: δ=+0.0000
-8. [&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000
+1. [&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;]: δ=+0.0000
+2. [&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=-0.0000
+3. [&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;]: δ=+0.0000
+4. [&#39;A&#39;, &#39;B&#39;, &#39;O&#39;]: δ=+0.0000 (= t)
+5. [&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000
+6. [&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;]: δ=+0.0000
+7. [&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;]: δ=+0.0000
+8. [&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000
 
-That&#x27;s 8 flat triangles! And they include several new ones: (O,P1,P5), (O,P4,P5), (A,O,P5), (O,P1,P3), (B,O,P5).
+That&#39;s 8 flat triangles! And they include several new ones: (O,P1,P5), (O,P4,P5), (A,O,P5), (O,P1,P3), (B,O,P5).
 
 Also very small:
-- [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;]: δ=-0.0115 (nearly flat)
-- [&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;]: δ=+0.0380
-- [&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;]: δ=+0.0440
-- [&#x27;O&#x27;, &#x27;P2&#x27;, &#x27;P3&#x27;]: δ=+0.1004
+- [&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;]: δ=-0.0115 (nearly flat)
+- [&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;]: δ=+0.0380
+- [&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;]: δ=+0.0440
+- [&#39;O&#39;, &#39;P2&#39;, &#39;P3&#39;]: δ=+0.1004
 
-So there&#x27;s a whole spectrum of nearly-flat triangles.
+So there&#39;s a whole spectrum of nearly-flat triangles.
 
 The pattern: the flat ones seem to be those containing P5 or specific pairs:
 - P5 pairs: (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5) - all contain P5 and O (or O and P5 with something)
-- (A,B,P2), (A,B,P3), (A,B,O) - &quot;AB-type&quot; with P2, P3, O
+- (A,B,P2), (A,B,P3), (A,B,O) - &#34;AB-type&#34; with P2, P3, O
 - (O,P1,P3) - contains P1, P3 with O
 
-Hmm, let me look at what&#x27;s common:
+Hmm, let me look at what&#39;s common:
 - The flat ones contain: {A,B,O}, {A,B,P2}, {A,B,P3}, {O,P1,P5}, {O,P4,P5}, {O,P1,P3}, {A,O,P5}, {B,O,P5}
 
 Pattern seems to involve combos with O and specific configurations... 
@@ -151,7 +171,7 @@ So the flat ones are more numerous than I thought. My earlier manual calculation
 
 Key finding: 8 flat triangles out of 40, not 3.
 
-Also interesting: the symmetry is broken - (A,O,P5) and (B,O,P5) are both flat but (A,O,P2), (B,O,P2) are +2.81. So there&#x27;s structure.
+Also interesting: the symmetry is broken - (A,O,P5) and (B,O,P5) are both flat but (A,O,P2), (B,O,P2) are +2.81. So there&#39;s structure.
 
 Let me also note the largest contributions:
 - (A,P1,P5): δ=+5.22, A=107.5 → +561.61
@@ -161,7 +181,7 @@ Let me also note the largest contributions:
 - (A,P3,P4): +5.47, A=43 → +236
 - (B,P3,P4): same
 
-These all have δ &gt; 5 (close to 2π!), which means the projection has almost no angle between projections - probably because the two &quot;other vertices&quot; project to nearly the same point.
+These all have δ &gt; 5 (close to 2π!), which means the projection has almost no angle between projections - probably because the two &#34;other vertices&#34; project to nearly the same point.
 
 The total S = 3214.83.
 
@@ -178,20 +198,20 @@ Let me think about what to say:
 7. Nearly-flat: (A,B,P1) at -0.0115, (O,P1,P4) at +0.038, (O,P3,P4) at +0.044, (O,P2,P3) at +0.10.
 8. Spectral structure: many small δ, some large (up to 5.5).
 
-What&#x27;s important to note:
+What&#39;s important to note:
 - The result is positive and large: 3214.83
 - 8 flat triangles (a rich flatness structure, not just 3)
 - The largest contributions are all +5-range (nearly 2π)
 
 The pattern of flat triangles is interesting. Let me see:
-- Flat: t=(A,B,O), (A,B,P2), (A,B,P3) - &quot;AB-family&quot;
-- Flat: (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5), (O,P1,P3) - &quot;O-family&quot;
+- Flat: t=(A,B,O), (A,B,P2), (A,B,P3) - &#34;AB-family&#34;
+- Flat: (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5), (O,P1,P3) - &#34;O-family&#34;
 
-Conjecture: flat triangles are those of the form (X,Y,Z) where the &quot;third vertex&quot; from some 4-simplex projects to specific positions. But more investigation needed.
+Conjecture: flat triangles are those of the form (X,Y,Z) where the &#34;third vertex&#34; from some 4-simplex projects to specific positions. But more investigation needed.
 
-Wait, one more pattern observation: the flat &quot;O-family&quot; triangles all have O and P5 in them except (O,P1,P3). What&#x27;s special about P5? Its position is P5 = (125,125,1/2,-√3/2). So it&#x27;s &quot;extreme&quot; in the sense that a5=b5=125.
+Wait, one more pattern observation: the flat &#34;O-family&#34; triangles all have O and P5 in them except (O,P1,P3). What&#39;s special about P5? Its position is P5 = (125,125,1/2,-√3/2). So it&#39;s &#34;extreme&#34; in the sense that a5=b5=125.
 
-Actually the flat &quot;O-family&quot; pattern: (O, Pi, Pj) where δ=0. Looking at this:
+Actually the flat &#34;O-family&#34; pattern: (O, Pi, Pj) where δ=0. Looking at this:
 - (O,P1,P5): δ=0
 - (O,P4,P5): δ=0
 - (O,P1,P3): δ=0
@@ -218,15 +238,15 @@ Options:
 I think the most interesting is to understand the pattern. Let me see:
 
 8 flat triangles out of 40. They seem to come in two families:
-- &quot;AB-family&quot;: (A,B,{O,P2,P3}) - 3 triangles
-- &quot;O-family&quot;: (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5), (O,P1,P3) - 5 triangles
+- &#34;AB-family&#34;: (A,B,{O,P2,P3}) - 3 triangles
+- &#34;O-family&#34;: (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5), (O,P1,P3) - 5 triangles
 
-Wait, (A,O,P5) and (B,O,P5) - these are &quot;AO&quot; or &quot;BO&quot; type, not exactly O-type.
+Wait, (A,O,P5) and (B,O,P5) - these are &#34;AO&#34; or &#34;BO&#34; type, not exactly O-type.
 
 Let me categorize more carefully:
-- (A,B,O), (A,B,P2), (A,B,P3): these are &quot;both A and B&quot; type
-- (O,P1,P5), (O,P4,P5), (O,P1,P3): these are &quot;O with two P&#x27;s&quot;
-- (A,O,P5), (B,O,P5): these are &quot;one of A/B, O, one P&quot;
+- (A,B,O), (A,B,P2), (A,B,P3): these are &#34;both A and B&#34; type
+- (O,P1,P5), (O,P4,P5), (O,P1,P3): these are &#34;O with two P&#39;s&#34;
+- (A,O,P5), (B,O,P5): these are &#34;one of A/B, O, one P&#34;
 
 Hmm, patterns overlap.
 
@@ -252,7 +272,7 @@ Actually let me count P5 in flat triangles:
 
 So 4 out of 8 flat triangles contain P5.
 
-Is P5 special? P5 has a5=b5=125 (the largest of any P_j), and φ5=5π/3=300° (or -60°). Maybe being &quot;extreme&quot; geometrically helps flatness.
+Is P5 special? P5 has a5=b5=125 (the largest of any P_j), and φ5=5π/3=300° (or -60°). Maybe being &#34;extreme&#34; geometrically helps flatness.
 
 OK, I think the key points to communicate:
 
@@ -262,7 +282,7 @@ OK, I think the key points to communicate:
 4. The flat triangle pattern is intricate: 8 out of 40.
 5. Now we can compare with a reference (symmetric 4-simplex).
 
-Next steps I&#x27;d propose:
+Next steps I&#39;d propose:
 
 Option A: Check if S_Regge is stationary (Regge equations of motion)
 Option B: Compare with symmetric 4-simplex value 36.47 (per simplex) → 14*36.47 = 510.66. Our value 3214.83 is ~6.3× larger.
@@ -275,7 +295,7 @@ I think Option B is immediate and informative. Let me do it:
 - Symmetric per simplex: 36.47 (for a single 4-simplex)
 - Ratio: ~6.3
 
-Wait, but the &quot;36.47&quot; was for a single symmetric 4-simplex with one dihedral angle per triangle (θ=arccos(1/4)), δ=2π-θ. Let me recompute:
+Wait, but the &#34;36.47&#34; was for a single symmetric 4-simplex with one dihedral angle per triangle (θ=arccos(1/4)), δ=2π-θ. Let me recompute:
 - θ=arccos(1/4)≈1.318 rad
 - δ = 2π - 1.318 = 4.965 rad (not 3.647!)
 - Actually wait, I previously computed δ = 2π - 2θ but that was wrong!
@@ -283,13 +303,13 @@ Wait, but the &quot;36.47&quot; was for a single symmetric 4-simplex with one di
 - Hmm, but in a single 4-simplex, the triangle is shared by exactly 2 tetrahedra, so δ = 2π - θ where θ is the dihedral angle between those 2 tetrahedra
 - For a regular 4-simplex, the dihedral angle is θ=arccos(1/4)≈1.318
 - So δ = 2π - 1.318 = 4.965 rad for a single 4-simplex
-- For a &quot;closed&quot; triangulation of S⁴ with 5 tetrahedra per triangle (like in a 5-simplex boundary), you&#x27;d need 2π/θ ≈ 4.77 simplices per triangle
+- For a &#34;closed&#34; triangulation of S⁴ with 5 tetrahedra per triangle (like in a 5-simplex boundary), you&#39;d need 2π/θ ≈ 4.77 simplices per triangle
 
 Wait but a single 4-simplex boundary is S³, not S⁴. To get flat S⁴ you need many simplices.
 
 Anyway, in our case, per-simplex contribution is ~230 which is large.
 
-Let me also compare: if we assume each triangle has A~40, then δA~40*1 = 40 per triangle. 40 triangles * 40 = 1600. Our value 3214.83 is about 2x that. So it&#x27;s on the larger side.
+Let me also compare: if we assume each triangle has A~40, then δA~40*1 = 40 per triangle. 40 triangles * 40 = 1600. Our value 3214.83 is about 2x that. So it&#39;s on the larger side.
 
 Actually more carefully: sum of A across 40 triangles = let me estimate
 Rough total area: 0.5+7.5+26.5+63.5+124.5+0.7+4+13.5+32+62.5+5.7+19.9+39.5+115.6+88+19.8+45.6+6.4+21.7+43.2+82.1+107.5+23.1+55+20.3+63.5+115.5 ≈ let me add:
@@ -313,21 +333,21 @@ Total ≈ 447.9 + 334.1 + 339 + 339 + 199.3 = 1659.3
 
 So S/A_total = 3214.83/1659.3 ≈ 1.94
 
-That means average δ weighted by area is ~1.94 rad. That&#x27;s large.
+That means average δ weighted by area is ~1.94 rad. That&#39;s large.
 
-Hmm interesting. So δ&#x27;s average is quite positive.
+Hmm interesting. So δ&#39;s average is quite positive.
 
 Let me also note the largest δ single contributions:
 (A,P1,P5): δ=5.22 - close to 2π=6.283
-So projections of &quot;other vertices&quot; are nearly parallel (angle near 0)? But δ=2π-θ where θ is the angle... if δ=5.22, then θ=2π-5.22=1.06. Hmm, that&#x27;s about 61°. So it&#x27;s not that the projections are parallel.
+So projections of &#34;other vertices&#34; are nearly parallel (angle near 0)? But δ=2π-θ where θ is the angle... if δ=5.22, then θ=2π-5.22=1.06. Hmm, that&#39;s about 61°. So it&#39;s not that the projections are parallel.
 
-Wait: δ=2π - Σθ. If there are 3 simplices, then Σθ = 2π - 5.22 = 1.06 rad = 61°. So the three dihedral angles sum to only 61° - they&#x27;re small.
+Wait: δ=2π - Σθ. If there are 3 simplices, then Σθ = 2π - 5.22 = 1.06 rad = 61°. So the three dihedral angles sum to only 61° - they&#39;re small.
 
 If there are 4 simplices, Σθ = 2π - 5.22 = 1.06 too.
 
 Actually from output: (A,P1,P5) has n=3. So 3 simplices, angles sum to 61° - each about 20° on average.
 
-Hmm OK. So the large positive δ values correspond to small angle sums. That makes sense - the geometry is &quot;spiky&quot;.
+Hmm OK. So the large positive δ values correspond to small angle sums. That makes sense - the geometry is &#34;spiky&#34;.
 
 OK let me now write up the response.
 
@@ -338,8 +358,12 @@ Response structure:
 4. Compare to reference
 5. Next steps
 
-Let me not over-elaborate. Focus on the key numbers and interesting patterns.</div></div></div></details>
-          <div class="md-body"><p>Koodi ajoi onnistuneesti. Tulos on selvä, ja se pakottaa <strong>korjaamaan aiemman käsin lasketun kuvan</strong>: flatteja kolmioita on <strong>8, ei 3</strong>. Lisäksi niiden rakenne paljastaa uuden kuvion, jota en ollut nähnyt.</p>
+Let me not over-elaborate. Focus on the key numbers and interesting patterns.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Koodi ajoi onnistuneesti. Tulos on selvä, ja se pakottaa <strong>korjaamaan aiemman käsin lasketun kuvan</strong>: flatteja kolmioita on <strong>8, ei 3</strong>. Lisäksi niiden rakenne paljastaa uuden kuvion, jota en ollut nähnyt.</p>
 <hr>
 <h2>1. Kokonaistulos</h2>
 <p>\[
@@ -503,15 +527,17 @@ Aiemmin todettiin, että \(\delta_t\) ei skaalaa \(\ell\):n mukana 4D:ssä. Siks
 <p>Suosittelen <strong>(Q7b30⁸⁗)</strong>: testaa, säilyvätkö 8 flat kolmiota, kun (a_j, b_j) -valintaa muutetaan hieman. Tämä on nopea lasku Colabissa (muuta yksi a_j tai b_j kerrallaan, aja koodi uudelleen) ja se antaa suoraan vastauksen siihen, onko flatness rakenteellista vai sattumaa.</p>
 <p>Vaihtoehtoisesti <strong>(Q7b30⁸‴)</strong> on kiinnostava, jos haluaa optimoida — mutta se vaatii scipy.optimize -ajon ja on epäselvää, löytyykö globaalia minimiä.</p>
 <p>Kumpi — (⁗) herkkyystesti vai (‴) optimointi?</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="038.html">← #038</a><a href="../index.html">↑ Arkisto</a><a href="040.html">#040 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="038.html">← #038</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="040.html">#040 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

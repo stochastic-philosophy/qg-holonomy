@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#040 Python-koodi (a_j, b_j)-herkkyystestille — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,36 +24,41 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/040.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#040 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 17:03</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Python-koodi (a_j, b_j)-herkkyystestille</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/040.md">clean/040.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 17:03</span></div>
-          
-          <div class="md-body"><p>Tehdään ehdottamasi koodimuutos. Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#040 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 17:03</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Python-koodi (a_j, b_j)-herkkyystestille</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/040.md">clean/040.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 17:03</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 45.5 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 45.464465305 s</div><div class="thinking-text">The user wants me to write a code that tests different (a_j, b_j) choices to see if the 8 flat triangles persist. This is a sensitivity test.
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 17:03</span></div>
+  <div class="md-body"><p>Tehdään ehdottamasi koodimuutos. Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?</p></div>
+</section>
+
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 17:03</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 45.5 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 45.464465305 s</div>
+        <div class="thinking-text">The user wants me to write a code that tests different (a_j, b_j) choices to see if the 8 flat triangles persist. This is a sensitivity test.
 
 Let me think about this. The current choice is a_j = b_j = j³. We want to perturb one at a time and see what happens to the flat triangles.
 
@@ -76,7 +81,7 @@ Approach: perturb one (a_j, b_j) at a time, or use random perturbations, and che
 
 Important consideration: changing (a_j, b_j) changes the geometry of the 4-simplices, and might make some of them degenerate. Need to check that too.
 
-Also, the dihedral angle around t depends only on φ_j (angles in the normal plane), so δ_t = 0 should be preserved regardless of (a_j, b_j). Good - that&#x27;s a structural fact.
+Also, the dihedral angle around t depends only on φ_j (angles in the normal plane), so δ_t = 0 should be preserved regardless of (a_j, b_j). Good - that&#39;s a structural fact.
 
 For the other 7 flat triangles, we need to check if they remain flat under perturbation.
 
@@ -93,24 +98,24 @@ phi = [0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3]
 
 def build_V(a_vals, b_vals):
     V = {
-        &#x27;O&#x27;: np.array([0., 0., 0., 0.]),
-        &#x27;A&#x27;: np.array([1., 0., 0., 0.]),
-        &#x27;B&#x27;: np.array([0., 1., 0., 0.]),
+        &#39;O&#39;: np.array([0., 0., 0., 0.]),
+        &#39;A&#39;: np.array([1., 0., 0., 0.]),
+        &#39;B&#39;: np.array([0., 1., 0., 0.]),
     }
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
+        V[f&#39;P{j+1}&#39;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
     return V
 
 simplices = [
-    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;],
-    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
-    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;],
-    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
-    [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
-    [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
-    [&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
-    [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;], [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;],
-    [&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;],
+    [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;], [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;],
+    [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;], [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;],
+    [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;],
+    [&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;], [&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;],
+    [&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;],
+    [&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;], [&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;],
+    [&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;],
+    [&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;], [&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;],
+    [&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;],
 ]
 
 def dihedral(V, tri, extra):
@@ -164,41 +169,41 @@ def analyze(a_vals, b_vals):
 base_a = [1, 8, 27, 64, 125]
 base_b = [1, 8, 27, 64, 125]
 
-print(&quot;=== Base (a_j = b_j = j^3) ===&quot;)
+print(&#34;=== Base (a_j = b_j = j^3) ===&#34;)
 degen, flat = analyze(base_a, base_b)
-print(f&quot;Degenerate simplices: {len(degen)}&quot;)
-print(f&quot;Flat triangles: {len(flat)}&quot;)
+print(f&#34;Degenerate simplices: {len(degen)}&#34;)
+print(f&#34;Flat triangles: {len(flat)}&#34;)
 for t in flat:
-    print(f&quot;  {t}&quot;)
+    print(f&#34;  {t}&#34;)
 
 # Perturb one at a time
-print(&quot;\n=== Perturbations ===&quot;)
+print(&#34;\n=== Perturbations ===&#34;)
 for idx in range(5):
-    for name, delta_val in [(&#x27;a&#x27;, 0.01), (&#x27;b&#x27;, 0.01)]:
+    for name, delta_val in [(&#39;a&#39;, 0.01), (&#39;b&#39;, 0.01)]:
         a_vals = list(base_a)
         b_vals = list(base_b)
-        if name == &#x27;a&#x27;:
+        if name == &#39;a&#39;:
             a_vals[idx] *= (1 + delta_val)
         else:
             b_vals[idx] *= (1 + delta_val)
         degen, flat = analyze(a_vals, b_vals)
         flat_names = [t[0] for t in flat]
-        print(f&quot;P{idx+1} {name}*={1+delta_val}: degen={len(degen)}, flat={len(flat)}&quot;)
+        print(f&#34;P{idx+1} {name}*={1+delta_val}: degen={len(degen)}, flat={len(flat)}&#34;)
         # Show which original flats survive
-        orig_flats = [(&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;), 
-                      (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-                      (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;)]
+        orig_flats = [(&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;), 
+                      (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
+                      (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;)]
         for of in orig_flats:
             of_sorted = tuple(sorted(of))
             # Check if still flat
             still = any(tuple(sorted(t[0])) == of_sorted for t in flat)
             if not still:
-                print(f&quot;    LOST: {of}&quot;)
+                print(f&#34;    LOST: {of}&#34;)
 ```
 
-Hmm, wait. Let me think about what &quot;flatness preservation&quot; means here. 
+Hmm, wait. Let me think about what &#34;flatness preservation&#34; means here. 
 
-Key insight: δ_t for triangle t=(O,A,B) depends ONLY on φ_j (angles in normal plane) - not on (a_j, b_j). So t will always remain flat. That&#x27;s a structural fact.
+Key insight: δ_t for triangle t=(O,A,B) depends ONLY on φ_j (angles in normal plane) - not on (a_j, b_j). So t will always remain flat. That&#39;s a structural fact.
 
 For the other 7 flat triangles, they depend on (a_j, b_j). Let me think about which depend on what.
 
@@ -210,7 +215,7 @@ Let me use a few different perturbation levels: 1%, 5%, 10%, and random.
 
 Also for the degenerate check, I need to be careful - what if the simplex becomes degenerate for some perturbation? That would make the dihedral angle undefined (division by zero or complex).
 
-Actually there&#x27;s another important subtlety. When a simplex becomes degenerate, the &quot;flatness&quot; of a triangle can change in an unexpected way. Need to flag this.
+Actually there&#39;s another important subtlety. When a simplex becomes degenerate, the &#34;flatness&#34; of a triangle can change in an unexpected way. Need to flag this.
 
 Let me also think about the natural parametrization. The choice a_j = b_j = j³ has specific values. Instead of multiplying, let me try different powers, e.g., a_j = j^p for various p, or random values.
 
@@ -218,9 +223,9 @@ Actually, a cleaner test: try a_j = b_j = j^p for p = 2, 2.5, 3, 3.5, 4. Then al
 
 Let me write a comprehensive code.
 
-Also, the user&#x27;s message says &quot;Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?&quot; - Can you write the code that runs those necessary different (a_j, b_j) choices?
+Also, the user&#39;s message says &#34;Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?&#34; - Can you write the code that runs those necessary different (a_j, b_j) choices?
 
-So they want me to write the code. They&#x27;ll run it. Let me make it thorough and clear.
+So they want me to write the code. They&#39;ll run it. Let me make it thorough and clear.
 
 Let me structure the code:
 
@@ -237,9 +242,9 @@ Let me also add output that tracks which specific triangles remain flat under ea
 
 Actually, one key thing: with j³ scaling, the simplexes involving large j (P4, P5) have large coordinates (64, 125). Perturbing by 1% changes a_j by 0.01*125 = 1.25, which is significant relative to the normal plane components (which are O(1)). This could drastically change geometry.
 
-The key question is: are the flat triangles flat &quot;robustly&quot; or do they depend on the exact (j³, j³) values?
+The key question is: are the flat triangles flat &#34;robustly&#34; or do they depend on the exact (j³, j³) values?
 
-Let me think about what the &quot;structural&quot; flats are. From the console output:
+Let me think about what the &#34;structural&#34; flats are. From the console output:
 
 1. (A,B,O) = t - this is structural, depends only on φ_j
 2. (A,B,P2) - ?
@@ -257,19 +262,19 @@ Symmetry: A ↔ B with (x,y) → (y,x). This maps P_j to P_j (since a_j = b_j). 
 Check: (A,O,P5) and (B,O,P5) both flat - consistent.
 (A,B,P2) and (A,B,P3) both flat - these are symmetric already.
 
-For (O,P1,P3), (O,P1,P5), (O,P4,P5) - these don&#x27;t have A/B, so symmetry doesn&#x27;t apply directly.
+For (O,P1,P3), (O,P1,P5), (O,P4,P5) - these don&#39;t have A/B, so symmetry doesn&#39;t apply directly.
 
 Let me think about the parametrization more carefully. 
 
-Actually, the key realization is: for the dihedral angle around a triangle T (like (A,B,P2)), we project all &quot;extra&quot; vertices to T^⊥ (2D plane). The projection depends on (a_j, b_j) for all relevant vertices.
+Actually, the key realization is: for the dihedral angle around a triangle T (like (A,B,P2)), we project all &#34;extra&#34; vertices to T^⊥ (2D plane). The projection depends on (a_j, b_j) for all relevant vertices.
 
 For triangle (A,B,P2), T^⊥ = {(x,y,z,w) : x=y=0} roughly (since A=(1,0,0,0), B=(0,1,0,0), so A-B and A-O are in x,y plane... wait, T is (A, B, P2). Let me think.
 
 T = (A,B,P2) where A=(1,0,0,0), B=(0,1,0,0), P2=(8,8,0,1).
 
-T&#x27;s span: from A, vectors (B-A) = (-1,1,0,0), (P2-A) = (7,8,0,1). These span a 2D plane in 4D. T^⊥ is 2D.
+T&#39;s span: from A, vectors (B-A) = (-1,1,0,0), (P2-A) = (7,8,0,1). These span a 2D plane in 4D. T^⊥ is 2D.
 
-The dihedral angle at T involves projections of the two &quot;extra&quot; vertices (one per simplex containing T). The extra vertices are O, P1, P3 (for the 3 simplices).
+The dihedral angle at T involves projections of the two &#34;extra&#34; vertices (one per simplex containing T). The extra vertices are O, P1, P3 (for the 3 simplices).
 
 Projecting O=(0,0,0,0) to T^⊥, P1=(1,1,1,0) to T^⊥, P3=(27,27,-1,0) to T^⊥.
 
@@ -287,7 +292,7 @@ Orthogonality conditions:
 
 So v = (t, t, s, -15t) for arbitrary t, s. Basis: (1,1,0,-15) and (0,0,1,0).
 
-Projection of O=(0,0,0,0): trivial, it&#x27;s the origin. But for angular relationships, need differences.
+Projection of O=(0,0,0,0): trivial, it&#39;s the origin. But for angular relationships, need differences.
 
 Actually, for dihedral angle, we project (extra1 - v1) and (extra2 - v1) to T^⊥, then take angle between them. Let me use v1 = A = (1,0,0,0).
 
@@ -300,7 +305,7 @@ Hmm this is getting complicated. Let me just trust the code.
 
 Let me think about what makes P2 special vs P1, P3, P4, P5.
 
-Actually, thinking about it differently: the flatness at (A,B,P_j) comes from the &quot;cycle structure&quot;. If P_j is such that the dihedral angles sum to 2π exactly, it depends on the ratios of a_j, b_j to other values.
+Actually, thinking about it differently: the flatness at (A,B,P_j) comes from the &#34;cycle structure&#34;. If P_j is such that the dihedral angles sum to 2π exactly, it depends on the ratios of a_j, b_j to other values.
 
 Note that for (A,B,P_j), the 3 simplices are S_j, S_{j+1}, C_{j-1} (using indices mod 5). The simplices involve P_{j-1}, P_{j+1}.
 
@@ -321,9 +326,9 @@ P2: neighbors 1 and 27, ratio 27
 P3: neighbors 8 and 64, ratio 8
 
 Hmm, or maybe:
-- P2&#x27;s a_j=8, neighbors a: 1 and 27. (8-1)/(27-8) = 7/19 ≈ 0.37
-- P3&#x27;s a_j=27, neighbors 8 and 64. (27-8)/(64-27) = 19/37 ≈ 0.51
-- P4&#x27;s a_j=64, neighbors 27 and 125. (64-27)/(125-64) = 37/61 ≈ 0.61
+- P2&#39;s a_j=8, neighbors a: 1 and 27. (8-1)/(27-8) = 7/19 ≈ 0.37
+- P3&#39;s a_j=27, neighbors 8 and 64. (27-8)/(64-27) = 19/37 ≈ 0.51
+- P4&#39;s a_j=64, neighbors 27 and 125. (64-27)/(125-64) = 37/61 ≈ 0.61
 
 Not obvious.
 
@@ -338,7 +343,7 @@ Key features I want in the code:
 4. Test suite: base, single perturbations, power law variations, random
 5. Report structured results
 
-Let me write it. I&#x27;ll aim for clarity and completeness.
+Let me write it. I&#39;ll aim for clarity and completeness.
 
 ```python
 import numpy as np
@@ -348,25 +353,25 @@ s3 = np.sqrt(3)
 phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 def build_V(a_vals, b_vals):
     V = {
-        &#x27;O&#x27;: np.array([0., 0., 0., 0.]),
-        &#x27;A&#x27;: np.array([1., 0., 0., 0.]),
-        &#x27;B&#x27;: np.array([0., 1., 0., 0.]),
+        &#39;O&#39;: np.array([0., 0., 0., 0.]),
+        &#39;A&#39;: np.array([1., 0., 0., 0.]),
+        &#39;B&#39;: np.array([0., 1., 0., 0.]),
     }
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
+        V[f&#39;P{j+1}&#39;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
     return V
 
 def dihedral(V, tri, extra):
@@ -424,101 +429,101 @@ def analyze(a_vals, b_vals, tol=1e-6):
 def report(label, a_vals, b_vals, reference_flats=None):
     degen, flat, invalid = analyze(a_vals, b_vals)
     flat_set = set(f[0] for f in flat)
-    print(f&quot;\n--- {label} ---&quot;)
-    print(f&quot;  Degenerate simplices: {len(degen)} {[simplices[i] for i in degen] if degen else &#x27;&#x27;}&quot;)
-    print(f&quot;  Invalid triangles: {len(invalid)}&quot;)
-    print(f&quot;  Flat triangles: {len(flat)}&quot;)
+    print(f&#34;\n--- {label} ---&#34;)
+    print(f&#34;  Degenerate simplices: {len(degen)} {[simplices[i] for i in degen] if degen else &#39;&#39;}&#34;)
+    print(f&#34;  Invalid triangles: {len(invalid)}&#34;)
+    print(f&#34;  Flat triangles: {len(flat)}&#34;)
     for tl, d in flat:
-        print(f&quot;    {tl}  (δ={d:.2e})&quot;)
+        print(f&#34;    {tl}  (δ={d:.2e})&#34;)
     if reference_flats is not None:
         lost = reference_flats - flat_set
         gained = flat_set - reference_flats
         if lost:
-            print(f&quot;  LOST vs base: {sorted(lost)}&quot;)
+            print(f&#34;  LOST vs base: {sorted(lost)}&#34;)
         if gained:
-            print(f&quot;  GAINED vs base: {sorted(gained)}&quot;)
+            print(f&#34;  GAINED vs base: {sorted(gained)}&#34;)
     return flat_set
 
 # === Base ===
 base_a = np.array([1., 8., 27., 64., 125.])
 base_b = np.array([1., 8., 27., 64., 125.])
 
-print(&quot;=&quot;*70)
-print(&quot;BASE CASE: a_j = b_j = j³&quot;)
-print(&quot;=&quot;*70)
-base_flats = report(&quot;Base (j³, j³)&quot;, base_a, base_b)
+print(&#34;=&#34;*70)
+print(&#34;BASE CASE: a_j = b_j = j³&#34;)
+print(&#34;=&#34;*70)
+base_flats = report(&#34;Base (j³, j³)&#34;, base_a, base_b)
 base_flat_set = base_flats
 
 # === Single perturbations ===
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;SINGLE PERTURBATIONS&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;SINGLE PERTURBATIONS&#34;)
+print(&#34;=&#34;*70)
 
 for idx in range(5):
     for label, modify in [
-        (f&#x27;P{idx+1} a*1.01&#x27;, lambda a, b, i=idx: (np.where(np.arange(5)==i, a*1.01, a), b)),
-        (f&#x27;P{idx+1} a*0.99&#x27;, lambda a, b, i=idx: (np.where(np.arange(5)==i, a*0.99, a), b)),
-        (f&#x27;P{idx+1} b*1.01&#x27;, lambda a, b, i=idx: (a, np.where(np.arange(5)==i, b*1.01, b))),
-        (f&#x27;P{idx+1} b*0.99&#x27;, lambda a, b, i=idx: (a, np.where(np.arange(5)==i, b*0.99, b))),
+        (f&#39;P{idx+1} a*1.01&#39;, lambda a, b, i=idx: (np.where(np.arange(5)==i, a*1.01, a), b)),
+        (f&#39;P{idx+1} a*0.99&#39;, lambda a, b, i=idx: (np.where(np.arange(5)==i, a*0.99, a), b)),
+        (f&#39;P{idx+1} b*1.01&#39;, lambda a, b, i=idx: (a, np.where(np.arange(5)==i, b*1.01, b))),
+        (f&#39;P{idx+1} b*0.99&#39;, lambda a, b, i=idx: (a, np.where(np.arange(5)==i, b*0.99, b))),
     ]:
         a_mod, b_mod = modify(base_a, base_b)
         report(label, a_mod, b_mod, base_flat_set)
 
 # === Power law variations ===
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;POWER LAW VARIATIONS: a_j = b_j = j^p&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;POWER LAW VARIATIONS: a_j = b_j = j^p&#34;)
+print(&#34;=&#34;*70)
 
 for p in [2.0, 2.5, 3.0, 3.5, 4.0]:
     a_vals = np.array([j**p for j in range(1, 6)])
     b_vals = a_vals.copy()
-    report(f&quot;j^{p}&quot;, a_vals, b_vals, base_flat_set)
+    report(f&#34;j^{p}&#34;, a_vals, b_vals, base_flat_set)
 
 # === Random symmetric perturbations ===
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;RANDOM PERTURBATIONS (a_j = b_j = j³ * (1 + ε_j))&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;RANDOM PERTURBATIONS (a_j = b_j = j³ * (1 + ε_j))&#34;)
+print(&#34;=&#34;*70)
 
 rng = np.random.default_rng(42)
 for trial in range(5):
     eps = rng.uniform(-0.1, 0.1, size=5)
     a_vals = base_a * (1 + eps)
     b_vals = base_b * (1 + eps)
-    report(f&quot;Random trial {trial+1}: ε={np.round(eps,3)}&quot;, a_vals, b_vals, base_flat_set)
+    report(f&#34;Random trial {trial+1}: ε={np.round(eps,3)}&#34;, a_vals, b_vals, base_flat_set)
 
 # === Asymmetric perturbations ===
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;ASYMMETRIC PERTURBATIONS (a_j ≠ b_j)&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;ASYMMETRIC PERTURBATIONS (a_j ≠ b_j)&#34;)
+print(&#34;=&#34;*70)
 
 rng = np.random.default_rng(123)
 for trial in range(5):
     a_vals = base_a * (1 + rng.uniform(-0.05, 0.05, size=5))
     b_vals = base_b * (1 + rng.uniform(-0.05, 0.05, size=5))
-    report(f&quot;Asym trial {trial+1}&quot;, a_vals, b_vals, base_flat_set)
+    report(f&#34;Asym trial {trial+1}&#34;, a_vals, b_vals, base_flat_set)
 ```
 
-This should be a comprehensive test. Let me also add a summary at the end that checks which flats are &quot;robust&quot; (persist through all perturbations).
+This should be a comprehensive test. Let me also add a summary at the end that checks which flats are &#34;robust&#34; (persist through all perturbations).
 
 Actually let me think about the analysis of which flats are structural.
 
 For t = (A,B,O), the dihedral angles depend only on φ_j (angles in the normal 2-plane), not on (a_j, b_j). So t is ALWAYS flat regardless of (a_j, b_j). This is structural.
 
-For the other 7, they depend on (a_j, b_j). Testing perturbed versions will tell us if they&#x27;re at special points or on flat manifolds.
+For the other 7, they depend on (a_j, b_j). Testing perturbed versions will tell us if they&#39;re at special points or on flat manifolds.
 
-Let me also think about what &quot;lost/gained&quot; means for interpretation:
+Let me also think about what &#34;lost/gained&#34; means for interpretation:
 - LOST = the flat triangle is no longer flat after perturbation → it was at a special point
 - GAINED = a new flat triangle appeared → accidental flatness
 
-Let me refine the code. I&#x27;ll also add aggregate stats.
+Let me refine the code. I&#39;ll also add aggregate stats.
 
-Actually let me also think about the tol parameter. If base flats have δ ~ 1e-16, and perturbation makes them δ ~ 1e-4, then they&#x27;re truly lost. But if perturbation makes δ ~ 1e-10, they might still be &quot;approximately flat&quot; - could be flat for structural reasons we don&#x27;t fully understand.
+Actually let me also think about the tol parameter. If base flats have δ ~ 1e-16, and perturbation makes them δ ~ 1e-4, then they&#39;re truly lost. But if perturbation makes δ ~ 1e-10, they might still be &#34;approximately flat&#34; - could be flat for structural reasons we don&#39;t fully understand.
 
 Let me add tolerance levels: report flat with multiple tolerances.
 
-Let me write the final version now. I&#x27;ll keep it clean and clear.
+Let me write the final version now. I&#39;ll keep it clean and clear.
 
-Also, I want to note: when I say the flat triangle is &quot;lost&quot; - it means the specific triangle is no longer flat. But maybe a NEARBY triangle is now flat? No, that doesn&#x27;t quite make sense with the code structure.
+Also, I want to note: when I say the flat triangle is &#34;lost&#34; - it means the specific triangle is no longer flat. But maybe a NEARBY triangle is now flat? No, that doesn&#39;t quite make sense with the code structure.
 
 OK let me finalize the code. I want to:
 1. Keep it self-contained
@@ -547,30 +552,30 @@ def main():
         total_trials += 1
         for f in flats:
             flat_counter[f] += 1
-    print(&quot;\n&quot; + &quot;=&quot;*70)
-    print(&quot;SUMMARY: how often each triangle is flat across all trials&quot;)
-    print(&quot;=&quot;*70)
+    print(&#34;\n&#34; + &#34;=&#34;*70)
+    print(&#34;SUMMARY: how often each triangle is flat across all trials&#34;)
+    print(&#34;=&#34;*70)
     for tri, count in flat_counter.most_common():
         pct = 100*count/total_trials
-        print(f&quot;  {tri}: {count}/{total_trials} ({pct:.1f}%)&quot;)
+        print(f&#34;  {tri}: {count}/{total_trials} ({pct:.1f}%)&#34;)
 ```
 
 This would give a comprehensive view.
 
 Let me finalize.
 
-One issue: for very small perturbations (1%), some &quot;flat&quot; triangles might still be within tolerance. Using tol=1e-6 might be too tight or too loose. Let me use multiple tolerances or a relative one.
+One issue: for very small perturbations (1%), some &#34;flat&#34; triangles might still be within tolerance. Using tol=1e-6 might be too tight or too loose. Let me use multiple tolerances or a relative one.
 
 Actually, the base case gave δ ~ 1e-16 (essentially numerical zero). Perturbed versions might give:
 - If structurally flat (depends only on φ_j): δ ~ 1e-16 always
-- If &quot;accidentally flat&quot; at base: δ ~ perturbation magnitude somewhere
-- If &quot;generically flat along a manifold&quot;: δ ~ 0 (small perturbation stays on manifold)
+- If &#34;accidentally flat&#34; at base: δ ~ perturbation magnitude somewhere
+- If &#34;generically flat along a manifold&#34;: δ ~ 0 (small perturbation stays on manifold)
 
-Let me use tol = 1e-6 as the &quot;flat&quot; threshold and also report the actual δ values to see how they scale.
+Let me use tol = 1e-6 as the &#34;flat&#34; threshold and also report the actual δ values to see how they scale.
 
 Hmm, actually if the flatness manifold has positive dimension, small perturbations should keep δ ~ 0 (within tolerance). If flatness is isolated, small perturbations make δ nonzero.
 
-Let me try tol=1e-4 for &quot;approximately flat&quot; and 1e-8 for &quot;essentially flat&quot;.
+Let me try tol=1e-4 for &#34;approximately flat&#34; and 1e-8 for &#34;essentially flat&#34;.
 
 OK let me just write the code cleanly.
 
@@ -578,7 +583,7 @@ Also, one more important thing: the code should handle edge cases. If a simplex 
 
 Let me finalize.
 
-Actually thinking more carefully - I want to add an &quot;almost flat&quot; category, e.g. |δ| &lt; 0.01, to catch near-flat cases.
+Actually thinking more carefully - I want to add an &#34;almost flat&#34; category, e.g. |δ| &lt; 0.01, to catch near-flat cases.
 
 Also, thinking about the perturbation scale: with (j³, j³), the values are [1, 8, 27, 64, 125]. A 1% perturbation on 125 is 1.25, on 1 is 0.01. This is very asymmetric - perturbing P1 by 1% barely moves it, but perturbing P5 by 1% moves it a lot. This might create issues with the ratio of perturbation to coordinate magnitude.
 
@@ -601,21 +606,21 @@ s3 = np.sqrt(3)
 phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 def build_V(a_vals, b_vals):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]), &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]), &#39;A&#39;: np.array([1.,0.,0.,0.]), &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
+        V[f&#39;P{j+1}&#39;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
     return V
 
 def dihedral(V, tri, extra):
@@ -667,81 +672,81 @@ def run_test(label, a_vals, b_vals, results_list, base_flat_set):
     results_list.append((label, set(flats_dict.keys())))
     lost = base_flat_set - set(flats_dict.keys())
     gained = set(flats_dict.keys()) - base_flat_set
-    print(f&quot;[{label}]&quot;)
-    print(f&quot;  degenerate: {len(degen)}, flat: {len(flats_dict)}, lost: {len(lost)}, gained: {len(gained)}&quot;)
+    print(f&#34;[{label}]&#34;)
+    print(f&#34;  degenerate: {len(degen)}, flat: {len(flats_dict)}, lost: {len(lost)}, gained: {len(gained)}&#34;)
     if lost:
-        print(f&quot;  LOST: {sorted(lost)}&quot;)
+        print(f&#34;  LOST: {sorted(lost)}&#34;)
     if gained:
-        print(f&quot;  GAINED: {sorted(gained)}&quot;)
+        print(f&#34;  GAINED: {sorted(gained)}&#34;)
 
 # Base
 base_a = np.array([1., 8., 27., 64., 125.])
 base_b = np.array([1., 8., 27., 64., 125.])
 
-print(&quot;=&quot;*70)
-print(&quot;BASE&quot;)
-print(&quot;=&quot;*70)
+print(&#34;=&#34;*70)
+print(&#34;BASE&#34;)
+print(&#34;=&#34;*70)
 degen, base_flats = analyze(base_a, base_b)
 base_flat_set = set(base_flats.keys())
-print(f&quot;Degenerate: {len(degen)}&quot;)
-print(f&quot;Flat: {len(base_flats)}&quot;)
+print(f&#34;Degenerate: {len(degen)}&#34;)
+print(f&#34;Flat: {len(base_flats)}&#34;)
 for tl, d in sorted(base_flats.items()):
-    print(f&quot;  {tl}  δ={d:.2e}&quot;)
+    print(f&#34;  {tl}  δ={d:.2e}&#34;)
 
 results = []
-results.append((&quot;BASE&quot;, base_flat_set))
+results.append((&#34;BASE&#34;, base_flat_set))
 
 # Perturbations
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;PERTURBATIONS&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;PERTURBATIONS&#34;)
+print(&#34;=&#34;*70)
 
 for i in range(5):
     for scale in [1.01, 1.05, 1.10, 0.99, 0.95, 0.90]:
         a_mod = base_a.copy(); a_mod[i] *= scale
-        run_test(f&quot;P{i+1}_a×{scale}&quot;, a_mod, base_b, results, base_flat_set)
+        run_test(f&#34;P{i+1}_a×{scale}&#34;, a_mod, base_b, results, base_flat_set)
     for scale in [1.01, 1.05, 1.10, 0.99, 0.95, 0.90]:
         b_mod = base_b.copy(); b_mod[i] *= scale
-        run_test(f&quot;P{i+1}_b×{scale}&quot;, base_a, b_mod, results, base_flat_set)
+        run_test(f&#34;P{i+1}_b×{scale}&#34;, base_a, b_mod, results, base_flat_set)
 
 # Power laws
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;POWER LAWS a_j = b_j = j^p&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;POWER LAWS a_j = b_j = j^p&#34;)
+print(&#34;=&#34;*70)
 for p in [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]:
     a_vals = np.array([j**p for j in range(1, 6)])
-    run_test(f&quot;j^{p}&quot;, a_vals, a_vals.copy(), results, base_flat_set)
+    run_test(f&#34;j^{p}&#34;, a_vals, a_vals.copy(), results, base_flat_set)
 
 # Random
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;RANDOM PERTURBATIONS&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;RANDOM PERTURBATIONS&#34;)
+print(&#34;=&#34;*70)
 rng = np.random.default_rng(42)
 for trial in range(10):
     eps = rng.uniform(-0.05, 0.05, size=5)
-    run_test(f&quot;rand{trial+1}&quot;, base_a*(1+eps), base_b*(1+eps), results, base_flat_set)
+    run_test(f&#34;rand{trial+1}&#34;, base_a*(1+eps), base_b*(1+eps), results, base_flat_set)
 
 # Summary
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;SUMMARY: frequency of each flat across all trials&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;SUMMARY: frequency of each flat across all trials&#34;)
+print(&#34;=&#34;*70)
 counter = Counter()
 for _, fl in results:
     for f in fl:
         counter[f] += 1
 N = len(results)
 for tri, count in counter.most_common():
-    print(f&quot;  {tri}: {count}/{N} = {100*count/N:.1f}%&quot;)
+    print(f&#34;  {tri}: {count}/{N} = {100*count/N:.1f}%&#34;)
 ```
 
 Wait, I should think about this. The perturbation test is quite complex. Let me think about what could be revealed.
 
 Key hypotheses:
-- H1: Only t=(A,B,O) is structurally flat (depends only on φ_j). All others are accidental → they&#x27;d be lost with any perturbation.
-- H2: Multiple triangles are structurally flat (depend on some symmetry we haven&#x27;t seen) → they&#x27;d persist.
-- H3: Flats lie on manifolds → small perturbations keep them flat, large don&#x27;t.
+- H1: Only t=(A,B,O) is structurally flat (depends only on φ_j). All others are accidental → they&#39;d be lost with any perturbation.
+- H2: Multiple triangles are structurally flat (depend on some symmetry we haven&#39;t seen) → they&#39;d persist.
+- H3: Flats lie on manifolds → small perturbations keep them flat, large don&#39;t.
 
-For H1, if true, we&#x27;d expect:
+For H1, if true, we&#39;d expect:
 - Base: 8 flats
 - Small perturbation: 1 flat (just t)
 - Larger perturbation: 1 flat
@@ -755,11 +760,11 @@ Let me code this clearly. Also I want to think about what tolerance to use.
 
 The base case gave δ ~ 1e-16 (numerical zero). Perturbed cases might give δ ~ 1e-10 (structurally zero but numerically noisy), or 1e-4 or bigger.
 
-Let me use tol=1e-8 for &quot;essentially flat&quot;, and also report δ values to see magnitude. Actually let me just use tol=1e-6, and separately report δ values for tracked triangles.
+Let me use tol=1e-8 for &#34;essentially flat&#34;, and also report δ values to see magnitude. Actually let me just use tol=1e-6, and separately report δ values for tracked triangles.
 
-Hmm, let me simplify. I&#x27;ll use tol=1e-6 and report. If the test is inconclusive (some δ near tolerance), can refine.
+Hmm, let me simplify. I&#39;ll use tol=1e-6 and report. If the test is inconclusive (some δ near tolerance), can refine.
 
-OK let me finalize the code. I&#x27;ll present it in one block.
+OK let me finalize the code. I&#39;ll present it in one block.
 
 Also, let me think about what happens to (A,B,P2) and (A,B,P3) under perturbation. Earlier I claimed exact algebraic proofs for these. Let me check if the argument extends.
 
@@ -767,7 +772,7 @@ For (A,B,P2): 3 simplices involving P2. Their extra vertices are (0,P1), (0,P3),
 
 Wait actually looking at the output again:
 ```
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;]: δ=+0.0000, A=7.533, δA=+0.00, n=3
+[&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;]: δ=+0.0000, A=7.533, δA=+0.00, n=3
 ```
 
 So 3 simplices contain (A,B,P2). The earlier analysis said S1, S2, C1 or something. Let me check which simplices contain A,B,P2:
@@ -780,7 +785,7 @@ So 3 simplices: S1, S2, C1. Extra vertices:
 - From S2: (O, P3)
 - From C1: (P1, P3)
 
-So the three pairs are (O,P1), (O,P3), (P1,P3). This matches my earlier analysis but with P1, P3 instead of other P&#x27;s.
+So the three pairs are (O,P1), (O,P3), (P1,P3). This matches my earlier analysis but with P1, P3 instead of other P&#39;s.
 
 Wait, let me re-check the earlier analysis. In Q7b30′ I claimed (A,B,P2) flat involves P1, P3. Yes, matches.
 
@@ -802,7 +807,7 @@ That should be enough to answer the question.
 
 Let me also include an interpretation at the end and note what to look for.
 
-Also I realize I should be careful about what &quot;stayed flat&quot; means. If we perturb by 1% and δ becomes 1e-4, is that &quot;still flat&quot; or &quot;lost&quot;? I&#x27;ll use tol=1e-6 and report actual δ for the original 8 flats, so we can see the trend.
+Also I realize I should be careful about what &#34;stayed flat&#34; means. If we perturb by 1% and δ becomes 1e-4, is that &#34;still flat&#34; or &#34;lost&#34;? I&#39;ll use tol=1e-6 and report actual δ for the original 8 flats, so we can see the trend.
 
 Let me add code to specifically track the original 8 flats and report their δ values across all trials.
 
@@ -817,29 +822,29 @@ s3 = np.sqrt(3)
 phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 # The 8 original flats from base run
 ORIG_FLATS = [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;),
 ]
 ORIG_FLATS = [tuple(sorted(t)) for t in ORIG_FLATS]
 
 def build_V(a_vals, b_vals):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]), &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]), &#39;A&#39;: np.array([1.,0.,0.,0.]), &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
+        V[f&#39;P{j+1}&#39;] = np.array([a_vals[j], b_vals[j], np.cos(phi[j]), np.sin(phi[j])])
     return V
 
 def dihedral(V, tri, extra):
@@ -897,92 +902,92 @@ log = []
 base_a = np.array([1., 8., 27., 64., 125.])
 base_b = np.array([1., 8., 27., 64., 125.])
 
-print(&quot;=&quot;*70)
-print(&quot;BASE&quot;)
-print(&quot;=&quot;*70)
-trial(&quot;BASE&quot;, base_a, base_b, log)
+print(&#34;=&#34;*70)
+print(&#34;BASE&#34;)
+print(&#34;=&#34;*70)
+trial(&#34;BASE&#34;, base_a, base_b, log)
 degen_base, flats_base, _ = log[0]
-print(f&quot;Degenerate: {degen_base}, Flat: {len(flats_base)}&quot;)
+print(f&#34;Degenerate: {degen_base}, Flat: {len(flats_base)}&#34;)
 for tl in ORIG_FLATS:
     V = build_V(base_a, base_b)
     d = delta_of(V, tl)
-    print(f&quot;  {tl}: δ={d:.3e}&quot;)
+    print(f&#34;  {tl}: δ={d:.3e}&#34;)
 
 # Perturbations of a single coordinate
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;SINGLE-COORDINATE PERTURBATIONS&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;SINGLE-COORDINATE PERTURBATIONS&#34;)
+print(&#34;=&#34;*70)
 
 for i in range(5):
     for scale in [1.05, 0.95]:
         a_mod = base_a.copy(); a_mod[i] *= scale
-        trial(f&quot;P{i+1}_a*{scale}&quot;, a_mod, base_b, log)
+        trial(f&#34;P{i+1}_a*{scale}&#34;, a_mod, base_b, log)
 
-print(&quot;\nDelta values for ORIGINAL 8 FLATS under single-coordinate perturbations:&quot;)
-print(f&quot;{&#x27;trial&#x27;:&lt;20}&quot;, end=&quot;&quot;)
+print(&#34;\nDelta values for ORIGINAL 8 FLATS under single-coordinate perturbations:&#34;)
+print(f&#34;{&#39;trial&#39;:&lt;20}&#34;, end=&#34;&#34;)
 for tl in ORIG_FLATS:
-    print(f&quot;{&#x27;/&#x27;.join(tl):&lt;15}&quot;, end=&quot;&quot;)
+    print(f&#34;{&#39;/&#39;.join(tl):&lt;15}&#34;, end=&#34;&#34;)
 print()
 
 for label, _, _, deltas in log:
-    if &#x27;a*&#x27; in label or &#x27;b*&#x27; in label:
-        print(f&quot;{label:&lt;20}&quot;, end=&quot;&quot;)
+    if &#39;a*&#39; in label or &#39;b*&#39; in label:
+        print(f&#34;{label:&lt;20}&#34;, end=&#34;&#34;)
         for tl in ORIG_FLATS:
             d = deltas[tl]
             if d is None:
-                print(f&quot;{&#x27;None&#x27;:&lt;15}&quot;, end=&quot;&quot;)
+                print(f&#34;{&#39;None&#39;:&lt;15}&#34;, end=&#34;&#34;)
             else:
-                print(f&quot;{d:+.2e}  &quot;, end=&quot;&quot;)
+                print(f&#34;{d:+.2e}  &#34;, end=&#34;&#34;)
         print()
 
 # Power laws
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;POWER LAWS j^p&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;POWER LAWS j^p&#34;)
+print(&#34;=&#34;*70)
 for p in [2.0, 2.5, 3.0, 3.5, 4.0]:
     a_vals = np.array([j**p for j in range(1, 6)])
-    trial(f&quot;j^{p}&quot;, a_vals, a_vals.copy(), log)
+    trial(f&#34;j^{p}&#34;, a_vals, a_vals.copy(), log)
 
 for label, degen, flats, deltas in log:
-    if label.startswith(&quot;j^&quot;):
-        print(f&quot;\n{label}: degen={degen}, flats={len(flats)}&quot;)
+    if label.startswith(&#34;j^&#34;):
+        print(f&#34;\n{label}: degen={degen}, flats={len(flats)}&#34;)
         for tl in ORIG_FLATS:
             d = deltas[tl]
-            print(f&quot;  {tl}: δ={d:+.3e}&quot; if d is not None else f&quot;  {tl}: None&quot;)
+            print(f&#34;  {tl}: δ={d:+.3e}&#34; if d is not None else f&#34;  {tl}: None&#34;)
 
 # Random
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;RANDOM PERTURBATIONS (symmetric)&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;RANDOM PERTURBATIONS (symmetric)&#34;)
+print(&#34;=&#34;*70)
 rng = np.random.default_rng(42)
 for k in range(5):
     eps = rng.uniform(-0.05, 0.05, size=5)
-    trial(f&quot;rand{k+1}&quot;, base_a*(1+eps), base_b*(1+eps), log)
+    trial(f&#34;rand{k+1}&#34;, base_a*(1+eps), base_b*(1+eps), log)
 
 # Summary
-print(&quot;\n&quot; + &quot;=&quot;*70)
-print(&quot;SUMMARY: how often each original flat survived (|δ| &lt; 1e-6)&quot;)
-print(&quot;=&quot;*70)
+print(&#34;\n&#34; + &#34;=&#34;*70)
+print(&#34;SUMMARY: how often each original flat survived (|δ| &lt; 1e-6)&#34;)
+print(&#34;=&#34;*70)
 counter = Counter()
 for label, degen, flats, deltas in log:
     for tl in flats:
         counter[tl] += 1
 N = len(log)
 for tl in ORIG_FLATS:
-    print(f&quot;  {tl}: {counter[tl]}/{N} = {100*counter[tl]/N:.1f}%&quot;)
-print(&quot;\nOther flats (gained):&quot;)
+    print(f&#34;  {tl}: {counter[tl]}/{N} = {100*counter[tl]/N:.1f}%&#34;)
+print(&#34;\nOther flats (gained):&#34;)
 for tl, c in counter.most_common():
     if tl not in ORIG_FLATS:
-        print(f&quot;  {tl}: {c}/{N} = {100*c/N:.1f}%&quot;)
+        print(f&#34;  {tl}: {c}/{N} = {100*c/N:.1f}%&#34;)
 ```
 
 This should work. Let me clean up and present it as the answer.
 
-Wait, one issue. The code has a base case in `log` which makes &quot;base&quot; one of the trials. So if P1_a*1.05 is perturbed, we compare to base. That&#x27;s fine.
+Wait, one issue. The code has a base case in `log` which makes &#34;base&#34; one of the trials. So if P1_a*1.05 is perturbed, we compare to base. That&#39;s fine.
 
-Let me also think about whether to include interpretation. The user said &quot;Tehdään ehdottamasi koodimuutos&quot; - let&#x27;s do the suggested code change. And &quot;Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?&quot; - Can you write that code where those necessary different (a_j, b_j) choices are run?
+Let me also think about whether to include interpretation. The user said &#34;Tehdään ehdottamasi koodimuutos&#34; - let&#39;s do the suggested code change. And &#34;Voitko kirjoittaa kyseisen koodin, jossa ajetaan nuo tarvittavat eri (a_j, b_j) -valinnat?&#34; - Can you write that code where those necessary different (a_j, b_j) choices are run?
 
-So they want the code. They&#x27;ll run it and come back with results. I should provide a clean code and interpretation of what to look for.
+So they want the code. They&#39;ll run it and come back with results. I should provide a clean code and interpretation of what to look for.
 
 Let me finalize with a concise but complete code.
 
@@ -996,7 +1001,7 @@ Final code structure:
 5. Test suite (base, single perturbations, power laws, random)
 6. Summary
 
-Let me also think: should I report δ values for ORIG_FLATS at all perturbation levels? That&#x27;s the most informative output.
+Let me also think: should I report δ values for ORIG_FLATS at all perturbation levels? That&#39;s the most informative output.
 
 And at the end, classify each original flat as:
 - STRUCTURAL: δ stays &lt; 1e-15 for all perturbations
@@ -1008,7 +1013,7 @@ Actually a simpler classification:
 - Count how many keep δ &lt; 0.01 (nearly flat)
 - Report
 
-OK let me finalize. Here&#x27;s what I&#x27;ll provide:
+OK let me finalize. Here&#39;s what I&#39;ll provide:
 
 1. Clean code
 2. Explanation of what it tests
@@ -1016,13 +1021,13 @@ OK let me finalize. Here&#x27;s what I&#x27;ll provide:
 
 Let me write the code more carefully now.
 
-Actually there&#x27;s one more thing to consider. The user&#x27;s base run gave exactly δ=0 for the 8 flats. What tolerance was used? In the original code they presumably used tol=some value. Let me use tol=1e-6 in the perturbation analysis.
+Actually there&#39;s one more thing to consider. The user&#39;s base run gave exactly δ=0 for the 8 flats. What tolerance was used? In the original code they presumably used tol=some value. Let me use tol=1e-6 in the perturbation analysis.
 
 Also I realize a potential problem: after perturbation, some simplices might become degenerate, which means delta_of returns None for some triangles. Need to handle this gracefully. My code does that.
 
 Let me finalize.
 
-One more thing: I realize we should test something like &quot;a_j = b_j = j³ * (1 + small*random)&quot; AND &quot;a_j = j³, b_j = j³ * (1 + small*random)&quot; separately - symmetric and asymmetric. My code has random symmetric. Let me add asymmetric too.
+One more thing: I realize we should test something like &#34;a_j = b_j = j³ * (1 + small*random)&#34; AND &#34;a_j = j³, b_j = j³ * (1 + small*random)&#34; separately - symmetric and asymmetric. My code has random symmetric. Let me add asymmetric too.
 
 OK final code:
 
@@ -1036,30 +1041,30 @@ s3 = np.sqrt(3)
 phi = np.array([0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 
 # The 8 flats from base run
 ORIG_FLATS = sorted(tuple(sorted(t)) for t in [
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;O&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;P1&#x27;,&#x27;P5&#x27;), (&#x27;O&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;), (&#x27;B&#x27;,&#x27;O&#x27;,&#x27;P5&#x27;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;O&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;P1&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;P1&#39;,&#39;P5&#39;), (&#39;O&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;O&#39;,&#39;P5&#39;), (&#39;B&#39;,&#39;O&#39;,&#39;P5&#39;),
 ])
 
 def build_V(a_vals, b_vals):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]),
-         &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]),
+         &#39;A&#39;: np.array([1.,0.,0.,0.]),
+         &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for j in range(5):
-        V[f&#x27;P{j+1}&#x27;] = np.array([a_vals[j], b_vals[j],
+        V[f&#39;P{j+1}&#39;] = np.array([a_vals[j], b_vals[j],
                                   np.cos(phi[j]), np.sin(phi[j])])
     return V
 
@@ -1112,95 +1117,95 @@ def trial(label, a_vals, b_vals, tol=1e-6):
 base_a = np.array([1., 8., 27., 64., 125.])
 base_b = np.array([1., 8., 27., 64., 125.])
 
-print(&quot;=&quot;*80)
-print(&quot;BASE CASE (verification)&quot;)
-print(&quot;=&quot;*80)
-trial(&quot;BASE&quot;, base_a, base_b)
+print(&#34;=&#34;*80)
+print(&#34;BASE CASE (verification)&#34;)
+print(&#34;=&#34;*80)
+trial(&#34;BASE&#34;, base_a, base_b)
 _, _, bf, bd = log[0]
-print(f&quot;Flat count: {len(bf)} (expected 8)&quot;)
+print(f&#34;Flat count: {len(bf)} (expected 8)&#34;)
 for tl in ORIG_FLATS:
-    print(f&quot;  {tl}: δ={bd[tl]:.3e}&quot;)
+    print(f&#34;  {tl}: δ={bd[tl]:.3e}&#34;)
 
 # Single-coordinate perturbations
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;SINGLE-COORDINATE PERTURBATIONS&quot;)
-print(&quot;=&quot;*80)
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;SINGLE-COORDINATE PERTURBATIONS&#34;)
+print(&#34;=&#34;*80)
 
 for i in range(5):
     for scale in [1.01, 1.05, 1.10, 0.99, 0.95, 0.90]:
         a_mod = base_a.copy(); a_mod[i] *= scale
-        trial(f&quot;P{i+1}_a×{scale}&quot;, a_mod, base_b)
+        trial(f&#34;P{i+1}_a×{scale}&#34;, a_mod, base_b)
     for scale in [1.01, 1.05, 1.10, 0.99, 0.95, 0.90]:
         b_mod = base_b.copy(); b_mod[i] *= scale
-        trial(f&quot;P{i+1}_b×{scale}&quot;, base_a, b_mod)
+        trial(f&#34;P{i+1}_b×{scale}&#34;, base_a, b_mod)
 
 # Print delta tracking table
-print(&quot;\nTracking of original 8 flats (δ value):&quot;)
-print(f&quot;{&#x27;trial&#x27;:&lt;16}&quot;, end=&quot;&quot;)
+print(&#34;\nTracking of original 8 flats (δ value):&#34;)
+print(f&#34;{&#39;trial&#39;:&lt;16}&#34;, end=&#34;&#34;)
 for tl in ORIG_FLATS:
-    print(f&quot;{&#x27;/&#x27;.join(tl):&lt;14}&quot;, end=&quot;&quot;)
+    print(f&#34;{&#39;/&#39;.join(tl):&lt;14}&#34;, end=&#34;&#34;)
 print()
 
 for label, _, _, deltas in log:
-    if &#x27;×&#x27; in label:
-        print(f&quot;{label:&lt;16}&quot;, end=&quot;&quot;)
+    if &#39;×&#39; in label:
+        print(f&#34;{label:&lt;16}&#34;, end=&#34;&#34;)
         for tl in ORIG_FLATS:
             d = deltas[tl]
             if d is None:
-                print(f&quot;{&#x27;None&#x27;:&lt;14}&quot;, end=&quot;&quot;)
+                print(f&#34;{&#39;None&#39;:&lt;14}&#34;, end=&#34;&#34;)
             elif abs(d) &lt; 1e-10:
-                print(f&quot;{&#x27;~0&#x27;:&lt;14}&quot;, end=&quot;&quot;)
+                print(f&#34;{&#39;~0&#39;:&lt;14}&#34;, end=&#34;&#34;)
             elif abs(d) &lt; 1e-6:
-                print(f&quot;{&#x27;&lt;1e-6&#x27;:&lt;14}&quot;, end=&quot;&quot;)
+                print(f&#34;{&#39;&lt;1e-6&#39;:&lt;14}&#34;, end=&#34;&#34;)
             else:
-                print(f&quot;{d:+.2e}  &quot;, end=&quot;&quot;)
+                print(f&#34;{d:+.2e}  &#34;, end=&#34;&#34;)
         print()
 
 # Power laws
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;POWER LAW VARIATIONS: a_j = b_j = j^p&quot;)
-print(&quot;=&quot;*80)
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;POWER LAW VARIATIONS: a_j = b_j = j^p&#34;)
+print(&#34;=&#34;*80)
 for p in [1.5, 2.0, 2.5, 3.0, 3.5, 4.0, 5.0]:
     a_vals = np.array([j**p for j in range(1, 6)])
-    trial(f&quot;j^{p}&quot;, a_vals, a_vals.copy())
+    trial(f&#34;j^{p}&#34;, a_vals, a_vals.copy())
 
 for label, degen, flats, deltas in log:
-    if label.startswith(&quot;j^&quot;):
-        print(f&quot;\n{label}: degen={degen}, flats={len(flats)}&quot;)
+    if label.startswith(&#34;j^&#34;):
+        print(f&#34;\n{label}: degen={degen}, flats={len(flats)}&#34;)
         for tl in ORIG_FLATS:
             d = deltas[tl]
             if d is None:
-                print(f&quot;  {tl}: None (degenerate)&quot;)
+                print(f&#34;  {tl}: None (degenerate)&#34;)
             else:
-                print(f&quot;  {tl}: δ={d:+.3e}&quot;)
+                print(f&#34;  {tl}: δ={d:+.3e}&#34;)
 
 # Random perturbations (symmetric)
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;RANDOM PERTURBATIONS (symmetric: a_j = b_j, both multiplied by same factor)&quot;)
-print(&quot;=&quot;*80)
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;RANDOM PERTURBATIONS (symmetric: a_j = b_j, both multiplied by same factor)&#34;)
+print(&#34;=&#34;*80)
 rng = np.random.default_rng(42)
 for k in range(10):
     eps = rng.uniform(-0.05, 0.05, size=5)
-    trial(f&quot;rand_sym{k+1}&quot;, base_a*(1+eps), base_b*(1+eps))
+    trial(f&#34;rand_sym{k+1}&#34;, base_a*(1+eps), base_b*(1+eps))
 
 for label, degen, flats, deltas in log:
-    if label.startswith(&quot;rand_sym&quot;):
-        print(f&quot;{label}: degen={degen}, flats={len(flats)}&quot;)
+    if label.startswith(&#34;rand_sym&#34;):
+        print(f&#34;{label}: degen={degen}, flats={len(flats)}&#34;)
 
 # Random asymmetric
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;RANDOM PERTURBATIONS (asymmetric: a_j and b_j differ)&quot;)
-print(&quot;=&quot;*80)
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;RANDOM PERTURBATIONS (asymmetric: a_j and b_j differ)&#34;)
+print(&#34;=&#34;*80)
 rng = np.random.default_rng(123)
 for k in range(10):
     eps_a = rng.uniform(-0.05, 0.05, size=5)
     eps_b = rng.uniform(-0.05, 0.05, size=5)
-    trial(f&quot;rand_asym{k+1}&quot;, base_a*(1+eps_a), base_b*(1+eps_b))
+    trial(f&#34;rand_asym{k+1}&#34;, base_a*(1+eps_a), base_b*(1+eps_b))
 
 # Summary
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;SUMMARY: how often each ORIGINAL flat survives (|δ| &lt; 1e-6)&quot;)
-print(&quot;=&quot;*80)
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;SUMMARY: how often each ORIGINAL flat survives (|δ| &lt; 1e-6)&#34;)
+print(&#34;=&#34;*80)
 N = len(log)
 count_orig = Counter()
 for label, degen, flats, deltas in log:
@@ -1210,9 +1215,9 @@ for label, degen, flats, deltas in log:
             count_orig[tl] += 1
 
 for tl in ORIG_FLATS:
-    print(f&quot;  {tl}: {count_orig[tl]}/{N} = {100*count_orig[tl]/N:.1f}%&quot;)
+    print(f&#34;  {tl}: {count_orig[tl]}/{N} = {100*count_orig[tl]/N:.1f}%&#34;)
 
-print(&quot;\nNew flats that appeared (not in original 8):&quot;)
+print(&#34;\nNew flats that appeared (not in original 8):&#34;)
 new_counter = Counter()
 for label, degen, flats, deltas in log:
     for tl in flats:
@@ -1220,14 +1225,14 @@ for label, degen, flats, deltas in log:
             new_counter[tl] += 1
 if new_counter:
     for tl, c in new_counter.most_common(15):
-        print(f&quot;  {tl}: {c}/{N}&quot;)
+        print(f&#34;  {tl}: {c}/{N}&#34;)
 else:
-    print(&quot;  (none)&quot;)
+    print(&#34;  (none)&#34;)
 
-print(&quot;\n&quot; + &quot;=&quot;*80)
-print(&quot;INTERPRETATION GUIDE&quot;)
-print(&quot;=&quot;*80)
-print(&quot;&quot;&quot;
+print(&#34;\n&#34; + &#34;=&#34;*80)
+print(&#34;INTERPRETATION GUIDE&#34;)
+print(&#34;=&#34;*80)
+print(&#34;&#34;&#34;
 Key questions the results answer:
 
 1. Is t=(A,B,O) structural?
@@ -1246,20 +1251,20 @@ Key questions the results answer:
 4. Do new flats appear under perturbation?
    - If yes: flat configurations are dense
    - If no: flat configurations are isolated special points
-&quot;&quot;&quot;)
+&#34;&#34;&#34;)
 ```
 
 OK I think this is good. Let me present it.
 
-Wait let me think again about whether &quot;rand_sym&quot; trials might have issues. If eps is different per j, then a_j and b_j are both multiplied by (1+eps_j), which preserves a_j = b_j symmetry but breaks the j³ scaling. Good.
+Wait let me think again about whether &#34;rand_sym&#34; trials might have issues. If eps is different per j, then a_j and b_j are both multiplied by (1+eps_j), which preserves a_j = b_j symmetry but breaks the j³ scaling. Good.
 
-For &quot;rand_asym&quot; trials, a_j and b_j get different perturbation, breaking symmetry. Good.
+For &#34;rand_asym&#34; trials, a_j and b_j get different perturbation, breaking symmetry. Good.
 
 Let me also add one more category: what if some simplices become degenerate under perturbation? That would make some δ undefined. My code handles it by returning None.
 
 One more check on the ORIG_FLATS ordering. In the base output:
 ```
-[&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;]: δ=+0.0000, A=26.509, δA=+0.00, n=4
+[&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;]: δ=+0.0000, A=26.509, δA=+0.00, n=4
 ```
 Wait this says n=4 for (A,B,P3), but earlier I said only 3 simplices. Hmm, let me recount. Simplices containing A,B,P3:
 - S2 = (O,A,B,P2,P3) ✓
@@ -1283,15 +1288,15 @@ OK good, the code is consistent.
 Let me also double-check the ORIG_FLATS list against the console output:
 
 From console:
-- [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;]: δ=-0.0115, n=5 — NOT flat
-- [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;]: δ=+0.0000, n=3 — FLAT
-- [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;]: δ=+0.0000, n=4 — FLAT  
-- [&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;]: δ=+0.0000, n=5 — FLAT
-- [&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;]: δ=+0.0000, n=4 — FLAT
-- [&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;]: δ=+0.0000, n=3 — FLAT
-- [&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;]: δ=-0.0000, n=3 — FLAT
-- [&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000, n=3 — FLAT
-- [&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;]: δ=+0.0000, n=3 — FLAT
+- [&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;]: δ=-0.0115, n=5 — NOT flat
+- [&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;]: δ=+0.0000, n=3 — FLAT
+- [&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;]: δ=+0.0000, n=4 — FLAT  
+- [&#39;A&#39;, &#39;B&#39;, &#39;O&#39;]: δ=+0.0000, n=5 — FLAT
+- [&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;]: δ=+0.0000, n=4 — FLAT
+- [&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;]: δ=+0.0000, n=3 — FLAT
+- [&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;]: δ=-0.0000, n=3 — FLAT
+- [&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000, n=3 — FLAT
+- [&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;]: δ=+0.0000, n=3 — FLAT
 
 So 8 flats: (A,B,O), (A,B,P2), (A,B,P3), (O,P1,P3), (O,P1,P5), (O,P4,P5), (A,O,P5), (B,O,P5). ✓ matches my ORIG_FLATS list.
 
@@ -1301,13 +1306,13 @@ Now let me also add: since the perturbation might leave some simplices degenerat
 
 One more issue: some perturbations might make a_j or b_j negative (e.g., *0.90 for a_j=1 would give 0.9, still positive). So no issue.
 
-Actually wait, if we scale a_j = 1 by 0.90, that&#x27;s 0.9, fine. If we scale a_j = 8 by 0.90, that&#x27;s 7.2, fine. All positive. Good.
+Actually wait, if we scale a_j = 1 by 0.90, that&#39;s 0.9, fine. If we scale a_j = 8 by 0.90, that&#39;s 7.2, fine. All positive. Good.
 
 But wait, what if I scale by larger factors like 0.1? Then a_j=1 becomes 0.1, still positive. But then P1 might be very close to origin, causing degenerate simplices. Let me use reasonable scales - 0.9 to 1.1 is safe.
 
 OK let me finalize.
 
-Actually, one more important test: does perturbing change the &quot;n&quot; (number of simplices containing each triangle)? No, because the simplices are combinatorial, not geometric. The set of simplices containing each triangle is fixed by the triangulation. So n stays the same.
+Actually, one more important test: does perturbing change the &#34;n&#34; (number of simplices containing each triangle)? No, because the simplices are combinatorial, not geometric. The set of simplices containing each triangle is fixed by the triangulation. So n stays the same.
 
 But the dihedral angles change, so δ changes.
 
@@ -1329,18 +1334,22 @@ def all_flats(V, tol=1e-6):
 
 Better. Let me finalize with this fix.
 
-OK let me write the final answer. The user wants the code. I&#x27;ll provide it with a brief explanation of what to look for.
+OK let me write the final answer. The user wants the code. I&#39;ll provide it with a brief explanation of what to look for.
 
 I should also note that they should report back the results so we can interpret them. And that the results will tell us whether the flatness is structural.
 
-Let me also think about the &quot;interpretation guide&quot; - I want to give concise guidance on what would indicate what.
+Let me also think about the &#34;interpretation guide&#34; - I want to give concise guidance on what would indicate what.
 
-Also, since the user is Finnish, let me keep comments brief. Code comments can be in Finnish or English - I&#x27;ll use English for broader compatibility but include Finnish explanations in the text.
+Also, since the user is Finnish, let me keep comments brief. Code comments can be in Finnish or English - I&#39;ll use English for broader compatibility but include Finnish explanations in the text.
 
-Actually looking back at my previous responses, I&#x27;ve been using Finnish for prose and English for code comments. Let me continue that pattern.
+Actually looking back at my previous responses, I&#39;ve been using Finnish for prose and English for code comments. Let me continue that pattern.
 
-Let me finalize.</div></div></div></details>
-          <div class="md-body"><p>Kirjoitan koodin, joka testaa herkkyyttä: perturboi yhtä (a_j, b_j) -koordinaattia kerrallaan, kokeilee eri potenssilakeja ja satunnaisia muunnelmia. Koodi kertoo, mitkä 8 flat-kolmiosta säilyvät ja mitkä katoavat.</p>
+Let me finalize.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Kirjoitan koodin, joka testaa herkkyyttä: perturboi yhtä (a_j, b_j) -koordinaattia kerrallaan, kokeilee eri potenssilakeja ja satunnaisia muunnelmia. Koodi kertoo, mitkä 8 flat-kolmiosta säilyvät ja mitkä katoavat.</p>
 <pre><code class="language-python">import numpy as np
 from itertools import combinations
 from collections import Counter
@@ -1557,15 +1566,24 @@ Sen dihedral-kulmat riippuvat vain \(\varphi_j\):stä (normaalin 2-tason kulmist
 <p><strong>5. Huomaa erityisesti \(P_1\) ja \(P_5\):</strong><br>
 Ne olivat epäsymmetrisiä jo base-ajossa. Jos niiden perturbaatiot tuhoavat eniten flat-kolmiota, se vahvistaa että \(P_1\)/\(P_5\):n erityisasema on geometrinen eikä kombinatorinen.</p>
 <p>Aja koodi ja palaa tulosten kanssa — sitten voidaan lukea, mitkä 8 flat-kolmiosta ovat aidosti rakenteellisia ja mitkä \(j^3\)-valinnan sattumaa.</p></div>
-          <div class="colab-box"><div><strong>📓 Colab-työkirja:</strong> <code>qg_039_ab_coordinate_sensitivity.ipynb</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_039_ab_coordinate_sensitivity.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a><a class="badge" href="../notebooks/qg_039_ab_coordinate_sensitivity.ipynb">Lataa .ipynb</a><a class="badge ok" href="041.html">Tulosten analyysi → #041</a></div></div>
-          
-        </section>
 
-        <nav class="pager"><a href="039.html">← #039</a><a href="../index.html">↑ Arkisto</a><a href="041.html">#041 →</a></nav>
-        
+  <div class="colab-box">
+    <div><strong>📓 Colab-työkirja:</strong> <code>qg_039_ab_coordinate_sensitivity.ipynb</code></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_039_ab_coordinate_sensitivity.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a>
+      <a class="badge" href="../notebooks/qg_039_ab_coordinate_sensitivity.ipynb">Lataa .ipynb</a>
+<a class="badge ok" href="041.html">Tulosten analyysi → #041</a>    </div>
+  </div>
+
+</section>
+
+<nav class="pager">
+<a href="039.html">← #039</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="041.html">#041 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

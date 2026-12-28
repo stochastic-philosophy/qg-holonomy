@@ -4,81 +4,57 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Päätöspuu — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="assets/favicon.png">
-<link rel="stylesheet" href="assets/style.css">
-
+<link rel="icon" href="assets/favicon.png"><link rel="stylesheet" href="assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
     <a class="brand" href="index.html"><img src="assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="index.html">Arkisto</a>
       <a href="tree.html" class="active">Päätöspuu</a>
       <a href="sources.html">Lähteet</a>
-      <a href="memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="llms.txt">llms.txt</a>
+<a href="memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="en/tree.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-<style>
-.view-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-.mermaid-card { padding: 16px 18px; margin-bottom: 20px; }
-.mermaid-toolbar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
-  padding-bottom: 12px; margin-bottom: 12px; border-bottom: 1px solid var(--border);
-}
-.mermaid-legend { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.mermaid-controls { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-.mermaid-viewport {
-  width: 100%; overflow: auto; max-height: 78vh; padding: 12px; border-radius: 12px;
-  background: rgba(5, 8, 17, 0.72); border: 1px solid var(--border);
-}
-#mermaid-mount { width: 100%; display: block; text-align: center; }
-#mermaid-mount svg {
-  display: block; margin: 0 auto;
-  height: auto !important;
-  transition: width 0.15s ease;
-}
-#mermaid-mount.fit-mode svg {
-  width: 100% !important;
-  max-width: 100% !important;
-}
-#mermaid-mount .node { cursor: pointer; }
-#mermaid-mount .node:hover rect, #mermaid-mount .node:hover polygon { filter: brightness(1.18); }
-</style>
 
-    <div class="hero">
-      <h1>Päätöspuu</h1>
-      <p class="sub">Tutkimushaarat, kumotut oletukset ja avoimet paluupisteet. <a href="memory/DECISION_TREE.md">Koneluettava DECISION_TREE.md</a></p>
-      <div class="view-tabs">
-        <button class="filter-btn view-btn active" onclick="setTreeView('both', this)">Kaavio + Kortit</button>
-        <button class="filter-btn view-btn" onclick="setTreeView('graph', this)">Vain kaavio</button>
-        <button class="filter-btn view-btn" onclick="setTreeView('cards', this)">Vain kortit</button>
-      </div>
+<div class="hero">
+  <h1>Päätöspuu</h1>
+  <p class="sub">Tutkimushaarat, kumotut oletukset ja avoimet paluupisteet. <a href="memory/DECISION_TREE.md">Koneluettava DECISION_TREE.md</a></p>
+  <div class="view-tabs">
+    <button class="filter-btn view-btn active" onclick="setTreeView('both', this)">Kaavio + Kortit</button>
+    <button class="filter-btn view-btn" onclick="setTreeView('graph', this)">Vain kaavio</button>
+    <button class="filter-btn view-btn" onclick="setTreeView('cards', this)">Vain kortit</button>
+  </div>
+</div>
+
+<section id="tree-graph-section" class="card mermaid-card">
+  <div class="mermaid-toolbar">
+    <div class="mermaid-legend">
+      <span class="badge accent">Solmu = haarautuma</span>
+      <span class="badge ok">✓ Valittu</span>
+      <span class="badge open">◇ Avoin paluupiste</span>
+      <span class="badge warn">↻ Kumottu</span>
+      <span class="badge dead">✕ Hylätty</span>
     </div>
-    
-        <section id="tree-graph-section" class="card mermaid-card">
-          <div class="mermaid-toolbar">
-            <div class="mermaid-legend">
-              <span class="badge accent">Solmu = haarautuma</span>
-              <span class="badge ok">✓ Valittu</span>
-              <span class="badge open">◇ Avoin paluupiste</span>
-              <span class="badge warn">↻ Kumottu</span>
-              <span class="badge dead">✕ Hylätty</span>
-            </div>
-            <div class="mermaid-controls">
-              <button class="filter-btn dir-btn active" onclick="setTreeDir('TD', this)">Pysty (TD)</button>
-              <button class="filter-btn dir-btn" onclick="setTreeDir('LR', this)">Vaaka (LR)</button>
-              <button class="filter-btn" onclick="stepZoom(-15)">−</button>
-              <button class="filter-btn" id="zoom-label" onclick="resetZoom()">100%</button>
-              <button class="filter-btn" onclick="stepZoom(15)">+</button>
-            </div>
-          </div>
-          <div class="mermaid-viewport"><div id="mermaid-mount">Ladataan kaaviota…</div></div>
-          <div style="margin-top:8px;font-size:0.8rem;color:var(--muted)">Vinkki: klikkaa kaavion solmuja avataksesi vastaavan merkinnän.</div>
-          <script type="text/plain" id="mermaid-src">  classDef decision fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc,font-weight:600;
+    <div class="mermaid-controls">
+      <button class="filter-btn dir-btn active" onclick="setTreeDir('TD', this)">Pysty (TD)</button>
+      <button class="filter-btn dir-btn" onclick="setTreeDir('LR', this)">Vaaka (LR)</button>
+      <button class="filter-btn" onclick="stepZoom(-15)">−</button>
+      <button class="filter-btn" id="zoom-label" data-fit-label="Sovita" onclick="resetZoom()">Sovita</button>
+      <button class="filter-btn" onclick="stepZoom(15)">+</button>
+    </div>
+  </div>
+  <div class="mermaid-viewport">
+    <div id="mermaid-mount" data-err-label="Mermaid-renderöintivirhe:">Ladataan kaaviota…</div>
+  </div>
+  <div style="margin-top:8px;font-size:0.8rem;color:var(--muted)">Vinkki: klikkaa kaavion solmuja avataksesi vastaavan merkinnän.</div>
+  <script type="text/plain" id="mermaid-src">  classDef decision fill:#0f172a,stroke:#38bdf8,stroke-width:2px,color:#f8fafc,font-weight:600;
   classDef chosen fill:#064e3b,stroke:#34d399,stroke-width:2px,color:#ecfdf5;
   classDef unexplored fill:#2e1065,stroke:#a78bfa,stroke-width:1.5px,stroke-dasharray:5 4,color:#f5f3ff;
   classDef dead_end fill:#450a0a,stroke:#f87171,stroke-width:1.5px,color:#fef2f2;
@@ -215,137 +191,396 @@
   N12 -.-> B12_1
   B12_2("◇ N3: Kytke 21D-minimi<br/>EPRL-amplitudin<br/>vaiheeseen (e^(iγS_R…"):::unexplored
   N12 -.-> B12_2</script>
-        </section>
-        
-    <section id="tree-cards-section">
-      <div class="filter-bar">
-        <button class="filter-btn active" onclick="filterTree('all', this)">Kaikki</button>
-        <button class="filter-btn" onclick="filterTree('chosen', this)">Valitut</button>
-        <button class="filter-btn" onclick="filterTree('unexplored', this)">Avoimet paluupisteet</button>
-        <button class="filter-btn" onclick="filterTree('dead_end', this)">Hylätyt</button>
-        <button class="filter-btn" onclick="filterTree('superseded', this)">Kumotut</button>
+</section>
+
+<section id="tree-cards-section">
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterTree('all', this)">Kaikki</button>
+    <button class="filter-btn" onclick="filterTree('chosen', this)">Valitut</button>
+    <button class="filter-btn" onclick="filterTree('unexplored', this)">Avoimet paluupisteet</button>
+    <button class="filter-btn" onclick="filterTree('dead_end', this)">Hylätyt</button>
+    <button class="filter-btn" onclick="filterTree('superseded', this)">Kumotut</button>
+  </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/009.html">#009</a></span>
       </div>
-      <div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/009.html">#009</a></span></div><h3 style="margin:0 0 8px">Tutkimusohjelma (6 suuntaa)</h3><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>1:</strong> Relationaalinen metriikka ja geometrinen vaihe (QRF)</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>2:</strong> Epälineaarisuus relationaalisena koostumuksena</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>3:</strong> Kvanttikello metriikan lähteenä (Page–Wootters + Zych–Brukner)</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>4:</strong> Constraint ja osasysteemien aika</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>5:</strong> Vaiheiden yhteensopivuus ja holonomia → kaarevuus · <a href="entries/010.html">→ #010</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>6:</strong> Kubitti ja Minkowskin kartio → signatuuriongelma</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/015.html">#015</a></span></div><h3 style="margin:0 0 8px">Q4f: Projisoidun holonomian epäunitäärisyys</h3><div class="branch-item" data-status="dead_end"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>proj:</strong> Naivi projektio P U_loop P (ei ei-triviaalia τ:ta) · <a href="entries/015.html">→ #015</a></span><span class="badge dead">Hylätty / este</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Ainoa unitaarinen ratkaisu τ = nπ on triviaali globaali faasi</div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>C:</strong> Dressattu holonomia (polaarihajotelma) → LQG-analogia · <a href="entries/016.html">→ #016</a></span><span class="badge ok">Valittu</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Paljasti paikallisen gauge-symmetrian tarpeen → Z₂ (018) → ISO(2,1) (019)</div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/018.html">#018</a></span></div><h3 style="margin:0 0 8px">2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio</h3><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7a:</strong> Miten δ_v kvantittuu 2+1D:ssä (Turaev–Viro / quantum groups)?</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b:</strong> Siirtymä 3+1D:hen (4-simplikaatio, Ashtekar, EPRL) · <a href="entries/019.html">→ #019</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7c:</strong> Silta ISO(2,1)-holonomian ja kubittimallin korrelaatioetäisyyden välillä</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/021.html">#021</a></span></div><h3 style="margin:0 0 8px">EPRL-amplitudin asymptotiikka (S = γ Σ j δ)</h3><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>A (Q7b3′):</strong> Prefaktorin N_σ ja Hessian determinantin lasku säännölliselle 4-simplikaatiolle</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="dead_end"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>B (Q7b4′/Q7b5′):</strong> Itse-duaali raja γ → i (tuleeko δ_t:stä eksakti?) · <a href="entries/022.html">→ #022</a></span><span class="badge dead">Hylätty / este</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Rikkoo unitaarisuuden: eksponentiaalinen kasvu e^(±S_0), ei Regge-vaihetta</div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b10:</strong> Onko δ_t operaattori kinemaattisesti vs. fysikaalisesti? · <a href="entries/023.html">→ #023</a></span><span class="badge ok">Valittu</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/027.html">#027</a></span></div><h3 style="margin:0 0 8px">(4,0)-kirja: ensimmäinen eksakti 4D flat-kolmio</h3><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>A (Q7b24):</strong> Sekatapauksen (2,3)-kirja (2 × π/2 + 3 × π/3 = 2π) · <a href="entries/029.html">→ #029</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>B (Q7b25):</strong> Kaksi flat-kolmiota: kahden 4-simplikaation kirjan liimaaminen yhteen</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b26:</strong> Täysin flat 4D-triangulaatio (Brewin–Gentle)</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b27:</strong> Flat EPRL -raja (kaikki δ_t = 0)</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/030.html">#030</a></span></div><h3 style="margin:0 0 8px">Q7b24: Naivi paikallinen korjaus degeneroituu 2-tasossa</h3><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>A:</strong> P_j:t 3D:ssä: (a_j, b_j)-siirto purkaa degeneraation → 9 korjausta · <a href="entries/031.html">→ #031</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>B:</strong> Täysin eri konstruktio: rakenna suoraan 4-pallon monistotriangulaatio</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>C:</strong> Hyväksy pseudomonisto sellaisenaan</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/032.html">#032</a></span></div><h3 style="margin:0 0 8px">Suljettu 14 simplikaation 4-kompleksi (χ = 2)</h3><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b28/29:</strong> Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 046) · <a href="entries/049.html">→ #049</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b30:</strong> Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038) · <a href="entries/038.html">→ #038</a></span><span class="badge ok">Valittu</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Käsinlasku (033–036) kumottiin Colab-ajolla (038): 8/40 flat, ei 3/40</div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b31:</strong> Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatiota) mahdollinen?</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/038.html">#038</a></span></div><h3 style="margin:0 0 8px">Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83</h3><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b30⁸⁗:</strong> (a_j, b_j)-herkkyystesti 88/88 (039) → φ-perturbaatiot 72 ajoa (040) · <a href="entries/040.html">→ #040</a></span><span class="badge ok">Valittu</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>Q7b30⁸⁵:</strong> Kontinuontirajan skaalaus ℓ_e → 0</span><span class="badge open">Avoin paluupiste</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/040.html">#040</a></span></div><h3 style="margin:0 0 8px">Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota</h3><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>A+B:</strong> Tunnista uudet flatit + 1D/2D-skannaus (044–045) → 3 hierarkiatasoa · <a href="entries/045.html">→ #045</a></span><span class="badge ok">Valittu</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/049.html">#049</a></span></div><h3 style="margin:0 0 8px">Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴</h3><div class="branch-item" data-status="dead_end"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>D (Λ=0):</strong> Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-prisma, P₄=P₅) · <a href="entries/051.html">→ #051</a></span><span class="badge dead">Hylätty / este</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">S⁴:llä ei ole Ricci-flat-metriikkaa</div></div><div class="branch-item" data-status="dead_end"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>E (S_Λ):</strong> Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta → karkaa / satula · <a href="entries/052.html">→ #052</a></span><span class="badge dead">Hylätty / este</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Pyöreä S⁴ on S_Λ:n satula konformimoodin takia</div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>F (V₄ vakio):</strong> Kanoninen kiinteän 4-tilavuuden minimointi (15D) · <a href="entries/055.html">→ #055</a></span><span class="badge ok">Valittu</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/057.html">#057</a></span></div><h3 style="margin:0 0 8px">15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)</h3><div class="branch-item" data-status="superseded"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>15D naive:</strong> Projisoitu Hessian ilman −λH_V-termiä (virheellinen satuladiagnoosi) · <a href="entries/057.html">→ #057</a></span><span class="badge warn">Kumottu / korvattu</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Korjattu Lagrangen Hessianilla kohdassa 052</div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>I–J (20D):</strong> Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), Z₂ × Z₂, flat = 8 · <a href="entries/058.html">→ #058</a></span><span class="badge ok">Valittu</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/061.html">#061</a></span></div><h3 style="margin:0 0 8px">20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi</h3><div class="branch-item" data-status="superseded"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>20D (ℓ=1):</strong> Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin · <a href="entries/061.html">→ #061</a></span><span class="badge warn">Kumottu / korvattu</span></div><div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 055</div></div><div class="branch-item" data-status="chosen"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>L–M (21D):</strong> Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.59, index 0 minimi · <a href="entries/062.html">→ #062</a></span><span class="badge ok">Valittu</span></div></div></div><div class="card tree-node"><div class="role-label"><span>Haarautumiskohta <a href="entries/056.html">#056</a></span></div><h3 style="margin:0 0 8px">21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)</h3><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>N1:</strong> Analysoi 056-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>N2:</strong> Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin</span><span class="badge open">Avoin paluupiste</span></div></div><div class="branch-item" data-status="unexplored"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>N3:</strong> Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))</span><span class="badge open">Avoin paluupiste</span></div></div></div>
-    </section>
-    
-<script>
-function filterTree(st, btn) {
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.branch-item').forEach(el => {
-    el.style.display = (st === 'all' || el.dataset.status === st) ? '' : 'none';
-  });
-}
-</script>
-
-<script type="module">
-import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs';
-
-mermaid.initialize({
-  startOnLoad: false,
-  theme: 'dark',
-  securityLevel: 'loose',
-  themeVariables: {
-    fontSize: '13px',
-    fontFamily: 'Inter, system-ui, sans-serif'
-  },
-  flowchart: {
-    useMaxWidth: true,
-    curve: 'basis',
-    htmlLabels: true,
-    nodeSpacing: 18,
-    rankSpacing: 34,
-    padding: 10
-  }
-});
-
-let currentDir = 'TD';
-let currentZoom = 100; // 100% = sovitettu marginaaleihin
-let fitMode = true;
-let renderSeq = 0;
-
-async function renderMermaidTree() {
-  const srcEl = document.getElementById('mermaid-src');
-  const mount = document.getElementById('mermaid-mount');
-  if (!srcEl || !mount) return;
-  const body = srcEl.textContent.trim();
-  if (!body) return;
-  const code = `flowchart ${currentDir}
-${body}`;
-  renderSeq += 1;
-  try {
-    const { svg, bindFunctions } = await mermaid.render(`dt-svg-${renderSeq}`, code);
-    mount.innerHTML = svg;
-    if (bindFunctions) bindFunctions(mount);
-    applyZoom();
-  } catch (err) {
-    mount.innerHTML = `<pre style="color:#f87171;text-align:left">Mermaid-renderöintivirhe: ${err}</pre>`;
-  }
-}
-
-function applyZoom() {
-  const mount = document.getElementById('mermaid-mount');
-  const viewport = document.querySelector('.mermaid-viewport');
-  const svg = document.querySelector('#mermaid-mount svg');
-  const lbl = document.getElementById('zoom-label');
-  if (!mount || !svg) return;
-
-  if (fitMode) {
-    mount.classList.add('fit-mode');
-    svg.style.width = '';
-    svg.style.maxWidth = '';
-    if (lbl) lbl.textContent = 'Sovita';
-    return;
-  }
-
-  mount.classList.remove('fit-mode');
-  const availW = Math.max(320, (viewport ? viewport.clientWidth : 900) - 28);
-  const targetW = Math.round(availW * (currentZoom / 100));
-  svg.style.maxWidth = 'none';
-  svg.style.width = targetW + 'px';
-  if (lbl) lbl.textContent = currentZoom + '%';
-}
-
-window.setTreeDir = function(dir, btn) {
-  currentDir = dir;
-  fitMode = true;
-  currentZoom = 100;
-  document.querySelectorAll('.dir-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  renderMermaidTree();
-};
-
-window.stepZoom = function(delta) {
-  if (fitMode) {
-    fitMode = false;
-    currentZoom = 100;
-  }
-  currentZoom = Math.min(260, Math.max(50, currentZoom + delta));
-  if (currentZoom === 100) fitMode = true;
-  applyZoom();
-};
-
-window.resetZoom = function() {
-  fitMode = true;
-  currentZoom = 100;
-  applyZoom();
-};
-
-window.setTreeView = function(mode, btn) {
-  document.querySelectorAll('.view-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
-  const graphSec = document.getElementById('tree-graph-section');
-  const cardsSec = document.getElementById('tree-cards-section');
-  if (graphSec) graphSec.style.display = (mode === 'cards') ? 'none' : '';
-  if (cardsSec) cardsSec.style.display = (mode === 'graph') ? 'none' : '';
-};
-
-document.addEventListener('DOMContentLoaded', renderMermaidTree);
-</script>
-
+      <h3 style="margin:0 0 8px">Tutkimusohjelma (6 suuntaa)</h3>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>1:</strong> Relationaalinen metriikka ja geometrinen vaihe (QRF)
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>2:</strong> Epälineaarisuus relationaalisena koostumuksena
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>3:</strong> Kvanttikello metriikan lähteenä (Page–Wootters + Zych–Brukner)
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>4:</strong> Constraint ja osasysteemien aika
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>5:</strong> Vaiheiden yhteensopivuus ja holonomia → kaarevuus
+ · <a href="entries/010.html">→ #010</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>6:</strong> Kubitti ja Minkowskin kartio → signatuuriongelma
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/015.html">#015</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Q4f: Projisoidun holonomian epäunitäärisyys</h3>
+      <div class="branch-item" data-status="dead_end">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>proj:</strong> Naivi projektio P U_loop P (ei ei-triviaalia τ:ta)
+ · <a href="entries/015.html">→ #015</a>          </span>
+          <span class="badge dead">Hylätty / este</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Ainoa unitaarinen ratkaisu τ = nπ on triviaali globaali faasi</div>      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>C:</strong> Dressattu holonomia (polaarihajotelma) → LQG-analogia
+ · <a href="entries/016.html">→ #016</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Paljasti paikallisen gauge-symmetrian tarpeen → Z₂ (018) → ISO(2,1) (019)</div>      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/018.html">#018</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio</h3>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7a:</strong> Miten δ_v kvantittuu 2+1D:ssä (Turaev–Viro / quantum groups)?
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b:</strong> Siirtymä 3+1D:hen (4-simplikaatio, Ashtekar, EPRL)
+ · <a href="entries/019.html">→ #019</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7c:</strong> Silta ISO(2,1)-holonomian ja kubittimallin korrelaatioetäisyyden välillä
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/021.html">#021</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">EPRL-amplitudin asymptotiikka (S = γ Σ j δ)</h3>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>A (Q7b3′):</strong> Prefaktorin N_σ ja Hessian determinantin lasku säännölliselle 4-simplikaatiolle
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="dead_end">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>B (Q7b4′/Q7b5′):</strong> Itse-duaali raja γ → i (tuleeko δ_t:stä eksakti?)
+ · <a href="entries/022.html">→ #022</a>          </span>
+          <span class="badge dead">Hylätty / este</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Rikkoo unitaarisuuden: eksponentiaalinen kasvu e^(±S_0), ei Regge-vaihetta</div>      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b10:</strong> Onko δ_t operaattori kinemaattisesti vs. fysikaalisesti?
+ · <a href="entries/023.html">→ #023</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/027.html">#027</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">(4,0)-kirja: ensimmäinen eksakti 4D flat-kolmio</h3>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>A (Q7b24):</strong> Sekatapauksen (2,3)-kirja (2 × π/2 + 3 × π/3 = 2π)
+ · <a href="entries/029.html">→ #029</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>B (Q7b25):</strong> Kaksi flat-kolmiota: kahden 4-simplikaation kirjan liimaaminen yhteen
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b26:</strong> Täysin flat 4D-triangulaatio (Brewin–Gentle)
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b27:</strong> Flat EPRL -raja (kaikki δ_t = 0)
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/030.html">#030</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Q7b24: Naivi paikallinen korjaus degeneroituu 2-tasossa</h3>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>A:</strong> P_j:t 3D:ssä: (a_j, b_j)-siirto purkaa degeneraation → 9 korjausta
+ · <a href="entries/031.html">→ #031</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>B:</strong> Täysin eri konstruktio: rakenna suoraan 4-pallon monistotriangulaatio
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>C:</strong> Hyväksy pseudomonisto sellaisenaan
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/032.html">#032</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Suljettu 14 simplikaation 4-kompleksi (χ = 2)</h3>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b28/29:</strong> Topologiaverifiointi: Betti [1,0,0,0,1] ja kaikki 8 kärkilinkkiä S³ (ratkaistu 046)
+ · <a href="entries/049.html">→ #049</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b30:</strong> Muiden 39 kolmion δ-arvot (käsinlasku 033–037 → Colab 038)
+ · <a href="entries/038.html">→ #038</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Käsinlasku (033–036) kumottiin Colab-ajolla (038): 8/40 flat, ei 3/40</div>      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b31:</strong> Onko pienempi suljettu konfiguraatio (&lt; 14 simplikaatiota) mahdollinen?
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/038.html">#038</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Colab-ajo 1: 8/40 flat-kolmiota ja S_Regge = 3214.83</h3>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b30⁸⁗:</strong> (a_j, b_j)-herkkyystesti 88/88 (039) → φ-perturbaatiot 72 ajoa (040)
+ · <a href="entries/040.html">→ #040</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>Q7b30⁸⁵:</strong> Kontinuontirajan skaalaus ℓ_e → 0
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/040.html">#040</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Colab-ajo 3: Topologinen flatness ja 2 uutta flat-kolmiota</h3>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>A+B:</strong> Tunnista uudet flatit + 1D/2D-skannaus (044–045) → 3 hierarkiatasoa
+ · <a href="entries/045.html">→ #045</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/049.html">#049</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">Topologiaverifiointi (C): Kompleksi on eksaktisti S⁴</h3>
+      <div class="branch-item" data-status="dead_end">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>D (Λ=0):</strong> Vapaa Regge-minimointi (Λ = 0) → degeneraatiot (3D-prisma, P₄=P₅)
+ · <a href="entries/051.html">→ #051</a>          </span>
+          <span class="badge dead">Hylätty / este</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">S⁴:llä ei ole Ricci-flat-metriikkaa</div>      </div>
+      <div class="branch-item" data-status="dead_end">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>E (S_Λ):</strong> Λ-laajennettu S_Regge − 2ΛV₄ ilman tilavuusrajoitetta → karkaa / satula
+ · <a href="entries/052.html">→ #052</a>          </span>
+          <span class="badge dead">Hylätty / este</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Pyöreä S⁴ on S_Λ:n satula konformimoodin takia</div>      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>F (V₄ vakio):</strong> Kanoninen kiinteän 4-tilavuuden minimointi (15D)
+ · <a href="entries/055.html">→ #055</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/057.html">#057</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">15D-Hessian ja yksikköympyrärajoite (x₃² + x₄² = 1)</h3>
+      <div class="branch-item" data-status="superseded">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>15D naive:</strong> Projisoitu Hessian ilman −λH_V-termiä (virheellinen satuladiagnoosi)
+ · <a href="entries/057.html">→ #057</a>          </span>
+          <span class="badge warn">Kumottu / korvattu</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Korjattu Lagrangen Hessianilla kohdassa 052</div>      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>I–J (20D):</strong> Lagrangen Hessian + 20D-vapautus → S = 332.86 (−51 %), Z₂ × Z₂, flat = 8
+ · <a href="entries/058.html">→ #058</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/061.html">#061</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">20D V₄-skaalaustesti (α = 0.6471 ≠ 0.5) — OAB-ankkurointi</h3>
+      <div class="branch-item" data-status="superseded">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>20D (ℓ=1):</strong> Kiinteä |OA| = |OB| = 1 rikkoo skaalainvarianssin
+ · <a href="entries/061.html">→ #061</a>          </span>
+          <span class="badge warn">Kumottu / korvattu</span>
+        </div>
+<div style="font-size:0.84rem;color:var(--muted);margin-top:4px">Ankkurointiartefakti korjattiin vapauttamalla ℓ kohdassa 055</div>      </div>
+      <div class="branch-item" data-status="chosen">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>L–M (21D):</strong> Skaalainvariantti 21D (vapaa ℓ) → α = 0.5000, S = 220.59, index 0 minimi
+ · <a href="entries/062.html">→ #062</a>          </span>
+          <span class="badge ok">Valittu</span>
+        </div>
+      </div>
+    </div>
+    <div class="card tree-node">
+      <div class="role-label">
+        <span>Haarautumiskohta <a href="entries/056.html">#056</a></span>
+      </div>
+      <h3 style="margin:0 0 8px">21D globaali minimi verifioitu (30× multi-start, Hessian 20 pos / 0 neg)</h3>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>N1:</strong> Analysoi 056-tuloste loppuun (muut lokaalit minimit ja 4-polytooppivertailu)
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>N2:</strong> Vapauta ∠AOB (22D) tai siirry täyteen 25D särmäpituusformalismiin
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+      <div class="branch-item" data-status="unexplored">
+        <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap">
+          <span>
+            <strong>N3:</strong> Kytke 21D-minimi EPRL-amplitudin vaiheeseen (e^(iγS_Regge))
+          </span>
+          <span class="badge open">Avoin paluupiste</span>
+        </div>
+      </div>
+    </div>
+</section>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="assets/site.js" defer></script>
+<script type="module" src="assets/tree_mermaid.js"></script>
 </body>
 </html>

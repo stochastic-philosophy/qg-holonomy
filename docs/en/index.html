@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Research Archive — Quantum Gravity — Holonomy and 4D Regge Calculus</title>
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Quantum Gravity — Holonomy and 4D Regge Calculus</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=en">← Portal</a>
+      <a href="index.html" class="active">Archive</a>
+      <a href="tree.html">Decision Tree</a>
+      <a href="sources.html">Sources</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a href="../index.html">FI</a><a class="active" href="#">EN</a>
+      </span>
+    </nav>
+  </header>
+<div class="lang-notice">
+  <span>🌐 English view of the original Finnish research archive (0/64 full dialogues translated; overview, titles &amp; decision tree in English).</span>
+  <a class="badge accent" href="../index.html">Original Finnish →</a>
+</div>
+
+<div class="hero">
+  <h1>Quantum Gravity — Holonomy and 4D Regge Calculus</h1>
+<p class="sub">Holonomy → curvature → closed 4-complex and 21D self-similarity</p><p style="margin:0 0 14px;font-size:0.93rem">An iterative, AI-assisted (DeepSeek + Gemini) research log numerically verified in Google Colab. Motivated by Penrose&#39;s idea to &#34;gravitize quantum mechanics&#34;, it investigates how far geometric phase (holonomy) between quantum systems carries toward the curvature of general relativity.</p>  <div class="stats">
+    <span class="stat"><strong>64</strong> turns</span>
+    <span class="stat"><strong>2</strong> sessions</span>
+    <span class="stat"><strong>15</strong> unique sources</span>
+    <span class="stat"><strong>17</strong> Colab notebooks</span>
+    <a class="stat" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener">GitHub Repo ↗</a>
+  </div>
+  <div class="hero-actions">
+    <button type="button" class="copy-btn" data-copied-label="✓ Copied to clipboard!" data-fail-label="⚠ Copy from preview" onclick="copyBootstrapPrompt(this)">📋 Copy DeepSeek Bootstrap Prompt</button>
+    <a class="ghost-btn" href="#current-state" onclick="openCurrentStateSection()">📄 Read CURRENT_STATE</a>
+    <a class="ghost-btn" href="tree.html">🌿 Decision Tree</a>
+  </div>
+</div>
+
+<section id="current-state" class="card">
+  <div class="state-header">
+    <div>
+      <div class="role-label" style="margin-bottom:2px"><span>Bootstrap Memory &amp; Current Status</span></div>
+      <h2 style="margin:0;font-size:1.18rem">CURRENT_STATE &amp; Starting a New DeepSeek Session</h2>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+      <button type="button" class="copy-btn" data-copied-label="✓ Copied to clipboard!" data-fail-label="⚠ Copy from preview" onclick="copyBootstrapPrompt(this)">📋 Copy DeepSeek Bootstrap Prompt</button>
+<a class="ghost-btn" href="../memory/CURRENT_STATE.md">Raw CURRENT_STATE</a>      <a class="ghost-btn" href="../memory/BOOTSTRAP_PROMPT_en.md">Prompt .md</a>
+    </div>
+  </div>
+  <details id="current-state-fold" class="fold">
+    <summary><span>📄 Read full CURRENT_STATE (rendered with mathematical notation)</span><span style="font-size:0.8rem">Open</span></summary>
+    <div class="fold-body md-body"><h1>CURRENT_STATE — Kvanttigravitaatiotutkimus (001–056)</h1>
+<p><strong>Tarkoitus:</strong> Tämä tiedosto on uuden keskustelun käynnistysmuisti. Se sisältää verifioidun tilannekuvan, aktiivisen 4D-kompleksin tarkan määritelmän, kumotut väitteet sekä välittömät seuraavat askeleet.
+<strong>Päivitetty:</strong> Vaiheen <code>056</code> jälkeen
+<strong>Koko arkiston hakemisto:</strong> <code>https://stochastic-philosophy.github.io/qg-holonomy/llms.txt</code>
+<strong>Päätöspuu:</strong> <code>https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md</code></p>
+<hr>
+<h2>1. Työskentelyperiaatteet (jatka samalla linjalla)</h2>
+<ol>
+<li><strong>Erota aina kolme tasoa:</strong> (i) standardi tunnettu fysiikka (GR, LQG, Regge, spin foam), (ii) tässä ketjussa eksplisiittisesti laskettu/verifioitu tulos, (iii) avoin kysymys.</li>
+<li><strong>Kaikki 40 kolmion laskut ja optimoinnit Colabissa:</strong> Ei käsinlaskua koko kompleksille; koodi → konsolituloste → analyysi.</li>
+<li><strong>Säilytä falsifioiva ote:</strong> Paljasta ja pura parametrisointiartefaktit systemaattisesti; negatiiviset tulokset ovat arvokkaita rakennetuloksia.</li>
+</ol>
+<hr>
+<h2>2. Teoreettinen kaari lyhyesti (001–041)</h2>
+<ul>
+<li><strong>Lähtökohta ja gauge-siirtymä (<code>001–019</code>):</strong> Massattomien hiukkasten invariantista massasta ja kubittien holonomia-toymalleista siirryttiin paikalliseen gauge-rakenteeseen ($\mathbb{Z}_2$ → 2+1D $ISO(2,1)$-Chern–Simons), jossa $U_v = R(\delta_v)$ ja $S_{\rm CS} = S_{\rm Regge}$ eksaktisti.</li>
+<li><strong>3+1D ja EPRL (<code>020–028</code>):</strong> 3+1D:ssä $\delta_t$ on kinemaattinen operaattori mutta ei fysikaalinen observaabeli (Hamiltonin constraint). EPRL-asymptotiikassa $S = \gamma\sum_f j_f\delta_f$ on semiclassical; $\gamma \to i$ rikkoo unitaarisuuden. Ensimmäinen eksakti 4D flat-kolmio saatiin $(4,0)$-kirjalla (<code>028</code>).</li>
+<li><strong>Suljettu 14 simplikaation 4-kompleksi (<code>029–041</code>):</strong> $(2,3)$-sekakirja + 3D-siirto $(a_j, b_j)$ + 9 korjaussimplikaatiota. Colab-verifiointi (<code>038–040</code>, työkirjat <code>qg_038</code>–<code>qg_040</code>) osoitti peruskonfiguraatiolla $S_{\rm Regge} = 3214.83$ ja <strong>8/40 flat-kolmiota</strong>, joiden flatness on täysin riippumaton $(a_j, b_j)$-koordinaateista (88/88) ja pääosin topologisesti suojattu $\varphi$-perturbaatioilta (72 ajoa).</li>
+</ul>
+<hr>
+<h2>3. Aktiivinen 4D-kompleksi — Eksaktisti verifioitu $S^4$ (<code>046</code>)</h2>
+<ul>
+<li><strong>f-vektori ja topologia (<code>046</code>, notebook <code>qg_046</code>):</strong> $V=8, E=25, F=40, T=35, S=14 \implies \chi = 2$.</li>
+<li><strong>Eksaktit todistukset:</strong> $\partial_k \circ \partial_{k+1} = 0$, jokainen 35 tetraedrista tasan 2 simplikaatiossa, Betti-luvut <strong>$[1, 0, 0, 0, 1]$</strong>, Poincarén duaalisuus, yhtenäinen, <strong>kaikki 8 kärkilinkkiä $S^3$</strong> ja <strong>kaikki 40 kolmiolinkkiä $S^1$</strong> $\implies$ <strong>kompleksi on eksaktisti $S^4$</strong>.</li>
+</ul>
+<h3>14 kpl 4-simplikaatioita (eksakti lista koodia varten)</h3>
+<pre><code class="language-python">simplices = [
+    # 5 kirjasivua kolmion t=(O,A,B) ympärillä
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    # 9 korjaussimplikaatiota (3 per t:n särmä)
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
+]
+</code></pre>
+<h3>Skaalainvariantti 21D-parametrisaatio (<code>055–056</code>)</h3>
+<ul>
+<li><code>O = (0, 0, 0, 0)</code>, <code>A = (ell, 0, 0, 0)</code>, <code>B = (0, ell, 0, 0)</code> (vapaa skaalaparametri $\ell &gt; 0$).</li>
+<li><code>P1..P5</code> vapaat 4D-koordinaatit ($5 \times 4 = 20$ vapausastetta) $\implies$ yhteensä <strong>21 vapausastetta</strong> (joista 1 on $SO(2)$-kiertogauge $(x_3, x_4)$-tasossa).</li>
+</ul>
+<hr>
+<h2>4. Colab-verifioidut tulokset (<code>044–056</code>)</h2>
+<ol>
+<li><strong>Flatness-maisema $(\varphi_1, \varphi_3)$-avaruudessa (<code>044–045</code>, notebooks <code>qg_044</code>–<code>qg_045</code>):</strong>
+   * <code>phi1 - 0.5</code> ja <code>phi3 + 0.5</code> aktivoivat täsmälleen samat 4 uutta flatia (<code>(A,O,P4)</code>, <code>(B,O,P4)</code>, <code>(O,P1,P4)</code>, <code>(O,P3,P4)</code>).
+   * Kaksi universaalia 1D-rajaa (<code>-0.44919</code> ja <code>+0.50174</code>) ja 2D-flatnessin 3 hierarkiatasoa: 2 aina flat, 15 2D-aluetta/puolitasoa, 1D-viiva <code>(P1,P3,P4)</code> ja 3 tangenssipistettä.</li>
+<li><strong>Regge-stationaarisuus ja kanoninen volyymirajoite (<code>047–052</code>, notebooks <code>qg_047</code>–<code>qg_052</code>):</strong>
+   * $\Lambda = 0$ pakenee degeneraatteihin ($S^4$:llä ei ole Ricci-flat-metriikkaa).
+   * Rajaamaton $S_\Lambda = S_{\rm Regge} - 2\Lambda V_4$ pakenee äärettömyyteen (pyöreä $S^4$ on $S_\Lambda$:n satula).
+   * Kiinteän 4-tilavuuden formulaatiossa ($\min S_{\rm Regge}$ ehdolla $\sum V_4 = V_{\rm target}$) 15D-yksikköympyrärajoite ($x_3^2+x_4^2=1$) oli artefakti; vapauttaminen <strong>20D:hen</strong> pudotti $S$:n $-51\%$ ($676.78 \to 332.86$) ja paljasti emergentti $Z_2 \times Z_2$-symmetrian.</li>
+<li><strong>LÄPIMURTO — 21D skaalainvariantti globaali minimi (<code>055–056</code>, notebooks <code>qg_055</code>–<code>qg_056</code>):</strong>
+   * Vapauttamalla OAB-kolmion ankkurointi ($\ell$ vapaaksi) saavutettiin <strong>täydellinen 4D-itsesimilaarisuus</strong> viiden numeron tarkkuudella:<ul>
+<li>$S_{\rm Regge} \propto V_4^{\alpha}$, <strong>$\alpha = 0.5000$</strong> ($S/\sqrt{V_4} = 52.821652$)</li>
+<li>$\ell \propto V_4^{\beta}$, <strong>$\beta = 0.2500$</strong> ($\ell/V_4^{1/4} = 1.356874$)</li>
+<li><strong>$\Lambda_{\rm eff}\sqrt{V_4} = 13.205413$</strong> (vakio kaikilla $V_4$:llä, $\text{std/mean} = 0.0000$; noin $1.98\times$ sileän $S^4$:n $3\pi/\sqrt{2} \approx 6.664$)</li>
+<li><strong>30× multi-start ja Lagrangen Hessian (<code>056</code>):</strong> 15/30 starttia konvergoi globaaliin minimiin ($V_4 = 17.440436$):</li>
+<li><strong>$S_{\rm Regge} = 220.592452$</strong>, <strong>$\ell = 2.772865$</strong>, $\Lambda_{\rm eff} = 3.162083$</li>
+<li><strong>KKT-residuaali:</strong> $\|\nabla S - \lambda\nabla V\| = 3.8555 \times 10^{-6}$</li>
+<li><strong>Tangentti-Hessian:</strong> <strong>20 pos / 0 neg</strong> (+ 1 $SO(2)$-nollamoodi $-4.84 \times 10^{-15}$) $\implies$ <strong>AITO LOKAALIMINIMI (index 0)</strong>.</li>
+<li><strong>Geometria:</strong> 12 uniikkia särmäpituutta (<code>min = 2.2950</code>, <code>max = 3.9214</code>, <code>max/min = 1.7087</code>), emergentti <strong>$Z_2 \times Z_2$</strong>-symmetria ($P_2 \leftrightarrow P_5$, $P_3 \leftrightarrow P_4$ sekä $x_1 = x_2 \Rightarrow A \leftrightarrow B$).</li>
+<li><strong>Pysyvä <code>flat = 8</code> -rakenne:</strong> kaikki 6/6 $AB$-särmän kolmiota <code>(A,B,O), (A,B,P1..P5)</code> + <code>(O,P1,P3), (O,P1,P4)</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>5. Kumotut ja korjatut väitteet (ÄLÄ palaa näihin)</h2>
+<ul>
+<li><strong>KUMOTTU (<code>034–036</code> → <code>038</code>):</strong> Käsinlasku väitti flat-kolmioita olevan 3/40. Oikea arvo peruskonfiguraatiolla on <strong>8/40</strong>.</li>
+<li><strong>KORJATTU (<code>051</code> → <code>052</code>):</strong> 15D-Hessianin satuladiagnoosi johtui puuttuvasta $-\lambda H_V$-termistä; oikea Lagrangen Hessian on $H_L = H_S - \lambda H_V$.</li>
+<li><strong>KORJATTU (<code>052–054</code> → <code>055</code>):</strong> 20D-skaalauspoikkeama ($\alpha = 0.6471$) ja korkeampi toiminto ($S = 332.86$) olivat kiinteän $|OA|=|OB|=1$-ankkuroinnin artefakteja. 21D antaa $\alpha = 0.5000$ ja $S = 220.5925$.</li>
+</ul>
+<hr>
+<h2>6. Välittömät seuraavat askeleet (jatka tästä)</h2>
+<ul>
+<li><strong>(N1) Analysoi <code>056</code>-konsolituloste:</strong> Käy läpi 30× multi-startin muut lokaalit minimit ($S = 220.65 \dots 231.84$), 12 särmäpituuden geometria sekä 4-polytooppivertailu.</li>
+<li><strong>(N2) Vapauta loput upotusrajoitteet (22D / täysi 25D särmäpituusformalismi):</strong> Testaa, pysyykö 21D-globaaliminimi ($S/\sqrt{V_4} = 52.8217$, <code>flat = 8</code>) minimina myös silloin, kun $A$:n ja $B$:n välinen kulma ($\angle AOB = 90^\circ$) vapautetaan tai siirrytään suoraan 25 särmäpituuteen (ilman $\mathbb{R}^4$-upotusrajoitetta).</li>
+<li><strong>(N3) Yhteys kvanttiamplitudiin (EPRL):</strong> Arvioi, mitä 21D-minimin $S_{\rm Regge}$- ja <code>flat = 8</code> -rakenne merkitsee EPRL-amplitudin vaiheen ($e^{i\gamma S_{\rm Regge}}$) ja semiclassical-dominanssin kannalta.</li>
+</ul></div>
+  </details>
+  <details class="fold" style="margin-bottom:0">
+    <summary><span>🚀 Preview copyable bootstrap prompt (last 5 active turns)</span><span style="font-size:0.8rem">Show</span></summary>
+    <div class="fold-body"><pre class="prompt-preview"><code>Let&#39;s continue the research project: Quantum Gravity — Holonomy and 4D Regge Calculus.
+The full external research memory and log are published in this GitHub Pages archive (original primary logs in Finnish, English overview available).
+
+Please read these bootstrap files first:
+- Current state (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
+- Decision tree (DECISION_TREE): https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Full archive directory (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
+- Machine-readable index (index.json): https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
+- Web source index (15 unique sources): https://stochastic-philosophy.github.io/qg-holonomy/memory/sources.json
+
+Curated summaries:
+- Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/028-yhteenveto(Deepseek).md
+- Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
+- Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
+
+Most recent 5 research turns (clean .md files):
+- [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
+- [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
+- [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
+- [#063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi (2026-12-21 10:49): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
+- [#064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa (2026-12-21 11:25): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md
+
+After reading the bootstrap memory:
+1. Confirm briefly which files you were able to open directly from the archive.
+2. Maintain strict epistemic separation between (i) established literature, (ii) explicitly derived/verified results in this log, and (iii) open questions or conjectures.
+3. Briefly summarize the current state and propose the best-justified next step based on the open branches in CURRENT_STATE and DECISION_TREE.</code></pre></div>
+  </details>
+  <script type="text/plain" id="bootstrap-prompt-src">Let's continue the research project: Quantum Gravity — Holonomy and 4D Regge Calculus.
+The full external research memory and log are published in this GitHub Pages archive (original primary logs in Finnish, English overview available).
+
+Please read these bootstrap files first:
+- Current state (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
+- Decision tree (DECISION_TREE): https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Full archive directory (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
+- Machine-readable index (index.json): https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
+- Web source index (15 unique sources): https://stochastic-philosophy.github.io/qg-holonomy/memory/sources.json
+
+Curated summaries:
+- Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/028-yhteenveto(Deepseek).md
+- Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
+- Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
+
+Most recent 5 research turns (clean .md files):
+- [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
+- [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
+- [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
+- [#063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi (2026-12-21 10:49): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
+- [#064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa (2026-12-21 11:25): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md
+
+After reading the bootstrap memory:
+1. Confirm briefly which files you were able to open directly from the archive.
+2. Maintain strict epistemic separation between (i) established literature, (ii) explicitly derived/verified results in this log, and (iii) open questions or conjectures.
+3. Briefly summarize the current state and propose the best-justified next step based on the open branches in CURRENT_STATE and DECISION_TREE.</script>
+</section>
+
+<div class="card" style="padding:14px 18px">
+  <div class="role-label"><span>Curated Summaries</span></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/028-yhteenveto_Deepseek_.html">📑 Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme</a>
+    <a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/041-yhteenveto_Gemini_Neon_4_.html">📑 Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne</a>
+    <a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/056-yhteenveto_Gemini_Neon_4_.html">📑 Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto</a>
+  </div>
+</div>
+
+<div class="controls">
+  <input class="search-input" id="q" type="search" placeholder="Search titles, turn numbers, or summaries..." oninput="applyFilters()">
+  <label class="toggle-lbl"><input type="checkbox" id="showMeta" checked onchange="applyFilters()"> Show meta messages (2)</label>
+</div>
+
+<h2 class="phase-title">Session 1: QG 01 (001–041) Holonomia → 4D (2026-12-17 12:15 → 2026-12-20 15:27)</h2>
+<div class="entry-list">
+  <a class="entry-row" data-meta="0" data-q="001 kahden massattoman hiukkasen invariantti massa (keskustelu i)  kahden massattoman hiukkasen invariantti massa (keskustelu i) " href="entries/001.html">
+    <span class="entry-num">#001</span>
+    <span>
+      <span class="entry-title">Kahden massattoman hiukkasen invariantti massa (keskustelu I)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="002 systeemin kollektiiviset ja relationaaliset suureet  systeemin kollektiiviset ja relationaaliset suureet " href="entries/002.html">
+    <span class="entry-num">#002</span>
+    <span>
+      <span class="entry-title">Systeemin kollektiiviset ja relationaaliset suureet</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="003 kolmen hiukkasen muuttuvat etäisyydet ja suunnat  kolmen hiukkasen muuttuvat etäisyydet ja suunnat " href="entries/003.html">
+    <span class="entry-num">#003</span>
+    <span>
+      <span class="entry-title">Kolmen hiukkasen muuttuvat etäisyydet ja suunnat</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="004 comoving-koordinaatit ja geodeettinen poikkeama  comoving-koordinaatit ja geodeettinen poikkeama " href="entries/004.html">
+    <span class="entry-num">#004</span>
+    <span>
+      <span class="entry-title">Comoving-koordinaatit ja geodeettinen poikkeama</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="005 aika-avaruuden itsevuorovaikutus ja epälineaarisuus  aika-avaruuden itsevuorovaikutus ja epälineaarisuus " href="entries/005.html">
+    <span class="entry-num">#005</span>
+    <span>
+      <span class="entry-title">Aika-avaruuden itsevuorovaikutus ja epälineaarisuus</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="006 compton-taajuus, penrosen kello ja colab-reunaehdot  compton-taajuus, penrosen kello ja colab-reunaehdot " href="entries/006.html">
+    <span class="entry-num">#006</span>
+    <span>
+      <span class="entry-title">Compton-taajuus, Penrosen kello ja Colab-reunaehdot</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="007 kvanttimekaniikan ja gravitaation välisten yhteyksien tutkimusohjelman analyysi tutkimusohjelma pyrkii johtamaan aika-avaruuden geometriset rakenteet kvanttimekaanisista vaiheista ja suhteellisista proper-ajoista. kvanttimekaniikan ja gravitaation välisten yhteyksien tutkimusohjelman analyysi tutkimusohjelma pyrkii johtamaan aika-avaruuden geometriset rakenteet kvanttimekaanisista vaiheista ja suhteellisista proper-ajoista." href="entries/007.html">
+    <span class="entry-num">#007</span>
+    <span>
+      <span class="entry-title">Kvanttimekaniikan ja gravitaation välisten yhteyksien tutkimusohjelman analyysi</span>
+<span class="entry-summary">Tutkimusohjelma pyrkii johtamaan aika-avaruuden geometriset rakenteet kvanttimekaanisista vaiheista ja suhteellisista proper-ajoista.</span>    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="008 roolin selvennys: tutkimusohjelma, ei valmis teoria  roolin selvennys: tutkimusohjelma, ei valmis teoria " href="entries/008.html">
+    <span class="entry-num">#008</span>
+    <span>
+      <span class="entry-title">Roolin selvennys: tutkimusohjelma, ei valmis teoria</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="009 vertaisarviointimoodin purku ja tutkimusohjelma  vertaisarviointimoodin purku ja tutkimusohjelma " href="entries/009.html">
+    <span class="entry-num">#009</span>
+    <span>
+      <span class="entry-title">Vertaisarviointimoodin purku ja tutkimusohjelma</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="010 vaihtoehto 5: kolmen kubitin holonomia-toymalli  vaihtoehto 5: kolmen kubitin holonomia-toymalli " href="entries/010.html">
+    <span class="entry-num">#010</span>
+    <span>
+      <span class="entry-title">Vaihtoehto 5: Kolmen kubitin holonomia-toymalli</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="011 constraint-avaruus ja korrelaatioetäisyys  constraint-avaruus ja korrelaatioetäisyys " href="entries/011.html">
+    <span class="entry-num">#011</span>
+    <span>
+      <span class="entry-title">Constraint-avaruus ja korrelaatioetäisyys</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="012 q4: kärkikaarevuus ei synny kolmiossa → tetraedri  q4: kärkikaarevuus ei synny kolmiossa → tetraedri " href="entries/012.html">
+    <span class="entry-num">#012</span>
+    <span>
+      <span class="entry-title">Q4: Kärkikaarevuus ei synny kolmiossa → tetraedri</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="013 neljän kubitin tetraedri, dispenoidi ja metriikkaongelma  neljän kubitin tetraedri, dispenoidi ja metriikkaongelma " href="entries/013.html">
+    <span class="entry-num">#013</span>
+    <span>
+      <span class="entry-title">Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="014 holonomia kärjen 1 ympäri ja projektion normivuoto  holonomia kärjen 1 ympäri ja projektion normivuoto " href="entries/014.html">
+    <span class="entry-num">#014</span>
+    <span>
+      <span class="entry-title">Holonomia kärjen 1 ympäri ja projektion normivuoto</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="015 q4f: ei ei-triviaalia τ:ta unitaariselle projektiolle  q4f: ei ei-triviaalia τ:ta unitaariselle projektiolle " href="entries/015.html">
+    <span class="entry-num">#015</span>
+    <span>
+      <span class="entry-title">Q4f: Ei ei-triviaalia τ:ta unitaariselle projektiolle</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="016 dressattu holonomia ja lqg-analogian katkeaminen  dressattu holonomia ja lqg-analogian katkeaminen " href="entries/016.html">
+    <span class="entry-num">#016</span>
+    <span>
+      <span class="entry-title">Dressattu holonomia ja LQG-analogian katkeaminen</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="017 z₂-hilagauge-teoria ja paikallinen gauge-symmetria  z₂-hilagauge-teoria ja paikallinen gauge-symmetria " href="entries/017.html">
+    <span class="entry-num">#017</span>
+    <span>
+      <span class="entry-title">Z₂-hilagauge-teoria ja paikallinen gauge-symmetria</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="018 2+1d iso(2,1)-holonomia ja eksakti regge-reduktio  2+1d iso(2,1)-holonomia ja eksakti regge-reduktio " href="entries/018.html">
+    <span class="entry-num">#018</span>
+    <span>
+      <span class="entry-title">2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="019 q7b: siirtymä 3+1d:hen ja 4-simplikaation regge-toiminto  q7b: siirtymä 3+1d:hen ja 4-simplikaation regge-toiminto " href="entries/019.html">
+    <span class="entry-num">#019</span>
+    <span>
+      <span class="entry-title">Q7b: Siirtymä 3+1D:hen ja 4-simplikaation Regge-toiminto</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="020 ashtekar-muuttujat, spin-verkko ja su(2)-trace-kaava  ashtekar-muuttujat, spin-verkko ja su(2)-trace-kaava " href="entries/020.html">
+    <span class="entry-num">#020</span>
+    <span>
+      <span class="entry-title">Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="021 eprl-amplitudin asymptotiikka ja regge-vaihe  eprl-amplitudin asymptotiikka ja regge-vaihe " href="entries/021.html">
+    <span class="entry-num">#021</span>
+    <span>
+      <span class="entry-title">EPRL-amplitudin asymptotiikka ja Regge-vaihe</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="022 raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys  raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys " href="entries/022.html">
+    <span class="entry-num">#022</span>
+    <span>
+      <span class="entry-title">Raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="023 q7b10: δ_t kinemaattisena operaattorina (weyl-analogia)  q7b10: δ_t kinemaattisena operaattorina (weyl-analogia) " href="entries/023.html">
+    <span class="entry-num">#023</span>
+    <span>
+      <span class="entry-title">Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="024 q7b11: relationaalinen δ(k) ja triangulaatioriippuvuus  q7b11: relationaalinen δ(k) ja triangulaatioriippuvuus " href="entries/024.html">
+    <span class="entry-num">#024</span>
+    <span>
+      <span class="entry-title">Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="025 q7b16: 4d-jatkuvuusraja — dihedral-kulma ei skaalaa  q7b16: 4d-jatkuvuusraja — dihedral-kulma ei skaalaa " href="entries/025.html">
+    <span class="entry-num">#025</span>
+    <span>
+      <span class="entry-title">Q7b16: 4D-jatkuvuusraja — dihedral-kulma ei skaalaa</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="026 q7b20: oikea 4-simplikaatio ja paikallinen δ_t = 0  q7b20: oikea 4-simplikaatio ja paikallinen δ_t = 0 " href="entries/026.html">
+    <span class="entry-num">#026</span>
+    <span>
+      <span class="entry-title">Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="027 (4,0)-kirja: ensimmäinen eksplisiittinen flat-kolmio  (4,0)-kirja: ensimmäinen eksplisiittinen flat-kolmio " href="entries/027.html">
+    <span class="entry-num">#027</span>
+    <span>
+      <span class="entry-title">(4,0)-kirja: ensimmäinen eksplisiittinen flat-kolmio</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="028 yhteenveto i (001–028)  yhteenveto i (001–028) " href="entries/028.html">
+    <span class="entry-num">#028</span>
+    <span>
+      <span class="entry-title">Yhteenveto I (001–028)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="029 q7b24: (2,3)-sekakirja ja pseudomonistostatus (χ = 1)  q7b24: (2,3)-sekakirja ja pseudomonistostatus (χ = 1) " href="entries/029.html">
+    <span class="entry-num">#029</span>
+    <span>
+      <span class="entry-title">Q7b24: (2,3)-sekakirja ja pseudomonistostatus (χ = 1)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="030 naivi korjaus: degeneroituneet 4-simplikaatiot 2-tasossa  naivi korjaus: degeneroituneet 4-simplikaatiot 2-tasossa " href="entries/030.html">
+    <span class="entry-num">#030</span>
+    <span>
+      <span class="entry-title">Naivi korjaus: degeneroituneet 4-simplikaatiot 2-tasossa</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="031 3d-siirto (a_j, b_j) = j³ purkaa degeneraation  3d-siirto (a_j, b_j) = j³ purkaa degeneraation " href="entries/031.html">
+    <span class="entry-num">#031</span>
+    <span>
+      <span class="entry-title">3D-siirto (a_j, b_j) = j³ purkaa degeneraation</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="032 suljettu 14 simplikaation 4-kompleksi (χ = 2, 9 korjausta)  suljettu 14 simplikaation 4-kompleksi (χ = 2, 9 korjausta) " href="entries/032.html">
+    <span class="entry-num">#032</span>
+    <span>
+      <span class="entry-title">Suljettu 14 simplikaation 4-kompleksi (χ = 2, 9 korjausta)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="033 q7b30: muiden kolmioiden δ_t ja p₁:n epäsymmetria  q7b30: muiden kolmioiden δ_t ja p₁:n epäsymmetria " href="entries/033.html">
+    <span class="entry-num">#033</span>
+    <span>
+      <span class="entry-title">Q7b30: Muiden kolmioiden δ_T ja P₁:n epäsymmetria</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="034 j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu  j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu " href="entries/034.html">
+    <span class="entry-num">#034</span>
+    <span>
+      <span class="entry-title">j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="035 j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja  j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja " href="entries/035.html">
+    <span class="entry-num">#035</span>
+    <span>
+      <span class="entry-title">j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="036 40 kolmion luokittelu käsin (kumottu kohdassa 040)  40 kolmion luokittelu käsin (kumottu kohdassa 040) " href="entries/036.html">
+    <span class="entry-num">#036</span>
+    <span>
+      <span class="entry-title">40 kolmion luokittelu käsin (kumottu kohdassa 040)</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="037 kaikkien 40 kolmion pinta-alat ja karkea s_regge-arvio  kaikkien 40 kolmion pinta-alat ja karkea s_regge-arvio " href="entries/037.html">
+    <span class="entry-num">#037</span>
+    <span>
+      <span class="entry-title">Kaikkien 40 kolmion pinta-alat ja karkea S_Regge-arvio</span>
+    </span>
+    <span class="badges">
+    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="038 käsinlaskun virhe ja python-koodi 40 kolmiolle  käsinlaskun virhe ja python-koodi 40 kolmiolle " href="entries/038.html">
+    <span class="entry-num">#038</span>
+    <span>
+      <span class="entry-title">Käsinlaskun virhe ja Python-koodi 40 kolmiolle</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="039 regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi koodipohjainen analyysi paljasti kahdeksan flat-kolmiota ja korjasi aiemman arvion regge-toiminnon arvosta. regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi koodipohjainen analyysi paljasti kahdeksan flat-kolmiota ja korjasi aiemman arvion regge-toiminnon arvosta." href="entries/039.html">
+    <span class="entry-num">#039</span>
+    <span>
+      <span class="entry-title">Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi</span>
+<span class="entry-summary">Koodipohjainen analyysi paljasti kahdeksan flat-kolmiota ja korjasi aiemman arvion Regge-toiminnon arvosta.</span>    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="040 python-koodi (a_j, b_j)-herkkyystestille  python-koodi (a_j, b_j)-herkkyystestille " href="entries/040.html">
+    <span class="entry-num">#040</span>
+    <span>
+      <span class="entry-title">Python-koodi (a_j, b_j)-herkkyystestille</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="041 geometrisen flatness-ilmiön topologinen luonne ja kulmarakenteiden analyysi flatness osoittautui topologiseksi ominaisuudeksi, joka riippuu ensisijaisesti (2,3)-kirjan dihedral-kulmien erityisrakenteesta. geometrisen flatness-ilmiön topologinen luonne ja kulmarakenteiden analyysi flatness osoittautui topologiseksi ominaisuudeksi, joka riippuu ensisijaisesti (2,3)-kirjan dihedral-kulmien erityisrakenteesta." href="entries/041.html">
+    <span class="entry-num">#041</span>
+    <span>
+      <span class="entry-title">Geometrisen flatness-ilmiön topologinen luonne ja kulmarakenteiden analyysi</span>
+<span class="entry-summary">Flatness osoittautui topologiseksi ominaisuudeksi, joka riippuu ensisijaisesti (2,3)-kirjan dihedral-kulmien erityisrakenteesta.</span>    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="042 flat-kolmioiden robustisuus ja geometriset rajoitteet perturbaatioanalyysissä analyysi osoitti, että tietyt kolmiot ovat identtisesti flat-rakenteisia, kun taas toiset säilyvät vakaina vain tietyissä rajoissa. flat-kolmioiden robustisuus ja geometriset rajoitteet perturbaatioanalyysissä analyysi osoitti, että tietyt kolmiot ovat identtisesti flat-rakenteisia, kun taas toiset säilyvät vakaina vain tietyissä rajoissa." href="entries/042.html">
+    <span class="entry-num">#042</span>
+    <span>
+      <span class="entry-title">Flat-kolmioiden robustisuus ja geometriset rajoitteet perturbaatioanalyysissä</span>
+<span class="entry-summary">Analyysi osoitti, että tietyt kolmiot ovat identtisesti flat-rakenteisia, kun taas toiset säilyvät vakaina vain tietyissä rajoissa.</span>    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+</div>
+<h2 class="phase-title">Session 2: QG 02 (042–056) S⁴ &amp; 21D Regge (2026-12-19 21:17 → 2026-12-21 11:26)</h2>
+<div class="entry-list">
+  <a class="entry-row is-meta" data-meta="1" data-q="043 uuden keskustelun aloitus ja github pages -muistin testaus (keskustelu ii)  uuden keskustelun aloitus ja github pages -muistin testaus (keskustelu ii) " href="entries/043.html">
+    <span class="entry-num">#043</span>
+    <span>
+      <span class="entry-title">Uuden keskustelun aloitus ja GitHub Pages -muistin testaus (keskustelu II)</span>
+    </span>
+    <span class="badges">
+<span class="badge">🔗 2</span><span class="badge warn">Meta</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="044 tilannekuvan varmistus ja jatkosuunnitelma a → b → c → d (keskustelu ii)  tilannekuvan varmistus ja jatkosuunnitelma a → b → c → d (keskustelu ii) " href="entries/044.html">
+    <span class="entry-num">#044</span>
+    <span>
+      <span class="entry-title">Tilannekuvan varmistus ja jatkosuunnitelma A → B → C → D (keskustelu II)</span>
+    </span>
+    <span class="badges">
+<span class="badge">🔗 14</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="045 python-koodi (a+b): kaksi perturbaatiota ja φ₁-skannaus [-1, +1]  python-koodi (a+b): kaksi perturbaatiota ja φ₁-skannaus [-1, +1] " href="entries/045.html">
+    <span class="entry-num">#045</span>
+    <span>
+      <span class="entry-title">Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1]</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="046 analyysi (a+b): sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio  analyysi (a+b): sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio " href="entries/046.html">
+    <span class="entry-num">#046</span>
+    <span>
+      <span class="entry-title">Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio</span>
+    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="047 python-koodi (a2+b): tarkat 1d-transitiot, siirtosymmetria ja 2d-skannaus  python-koodi (a2+b): tarkat 1d-transitiot, siirtosymmetria ja 2d-skannaus " href="entries/047.html">
+    <span class="entry-num">#047</span>
+    <span>
+      <span class="entry-title">Python-koodi (A2+B): Tarkat 1D-transitiot, siirtosymmetria ja 2D-skannaus</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="048 analyysi (a2+b): universaalit rajat (−0.449, +0.502) ja 2d-flatnessin 3 hierarkiatasoa  analyysi (a2+b): universaalit rajat (−0.449, +0.502) ja 2d-flatnessin 3 hierarkiatasoa " href="entries/048.html">
+    <span class="entry-num">#048</span>
+    <span>
+      <span class="entry-title">Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa</span>
+    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="049 python-koodi (c): 14-simplikaation 4-kompleksin topologiaverifiointi  python-koodi (c): 14-simplikaation 4-kompleksin topologiaverifiointi " href="entries/049.html">
+    <span class="entry-num">#049</span>
+    <span>
+      <span class="entry-title">Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="050 analyysi (c): kompleksi verifioitu s⁴:ksi + koodi (d): regge-stationaarisuus  analyysi (c): kompleksi verifioitu s⁴:ksi + koodi (d): regge-stationaarisuus " href="entries/050.html">
+    <span class="entry-num">#050</span>
+    <span>
+      <span class="entry-title">Analyysi (C): Kompleksi verifioitu S⁴:ksi + Koodi (D): Regge-stationaarisuus</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="051 analyysi (d): perustaso ei stationaarinen; λ=0 pakenee degeneraatteihin  analyysi (d): perustaso ei stationaarinen; λ=0 pakenee degeneraatteihin " href="entries/051.html">
+    <span class="entry-num">#051</span>
+    <span>
+      <span class="entry-title">Analyysi (D): Perustaso ei stationaarinen; Λ=0 pakenee degeneraatteihin</span>
+    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="052 python-koodi (e): λ-laajennettu regge-toiminto (rajaamaton versio)  python-koodi (e): λ-laajennettu regge-toiminto (rajaamaton versio) " href="entries/052.html">
+    <span class="entry-num">#052</span>
+    <span>
+      <span class="entry-title">Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio)</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="053 analyysi (e): rajoittamaton −2λv₄ karkaa + koodi (e-fix): rajattu λ-versio  analyysi (e): rajoittamaton −2λv₄ karkaa + koodi (e-fix): rajattu λ-versio " href="entries/053.html">
+    <span class="entry-num">#053</span>
+    <span>
+      <span class="entry-title">Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="054 analyysi (e-fix): pyöreä s⁴ on s_λ:n satula + koodi (f): volyymirajoitettu minimointi  analyysi (e-fix): pyöreä s⁴ on s_λ:n satula + koodi (f): volyymirajoitettu minimointi " href="entries/054.html">
+    <span class="entry-num">#054</span>
+    <span>
+      <span class="entry-title">Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="055 analyysi (f): s ∝ v₄ itsesimilaari perhe ja flat=8-lokaaliminimi + koodi (g): geometrian karakterisointi  analyysi (f): s ∝ v₄ itsesimilaari perhe ja flat=8-lokaaliminimi + koodi (g): geometrian karakterisointi " href="entries/055.html">
+    <span class="entry-num">#055</span>
+    <span>
+      <span class="entry-title">Analyysi (F): S ∝ V₄ itsesimilaari perhe ja flat=8-lokaaliminimi + Koodi (G): Geometrian karakterisointi</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="056 analyysi (g): emergentti z₂-symmetria (2 5)(3 4) ja 6/6 ab-flat + koodi (h): hessian ja automorfismit  analyysi (g): emergentti z₂-symmetria (2 5)(3 4) ja 6/6 ab-flat + koodi (h): hessian ja automorfismit " href="entries/056.html">
+    <span class="entry-num">#056</span>
+    <span>
+      <span class="entry-title">Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="057 analyysi (h): molemmat 15d-pisteet satuloita ilman λh_v-termiä + koodi (i): lagrangen hessian ja 20d  analyysi (h): molemmat 15d-pisteet satuloita ilman λh_v-termiä + koodi (i): lagrangen hessian ja 20d " href="entries/057.html">
+    <span class="entry-num">#057</span>
+    <span>
+      <span class="entry-title">Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="058 analyysi (i): λh_v korjasi 15d-diagnoosin; 20d pudotti s:n −51 % + koodi (j): 20d-verifiointi  analyysi (i): λh_v korjasi 15d-diagnoosin; 20d pudotti s:n −51 % + koodi (j): 20d-verifiointi " href="entries/058.html">
+    <span class="entry-num">#058</span>
+    <span>
+      <span class="entry-title">Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="059 analyysi (j): aito 20d-minimi ja emergentti z₂×z₂-symmetria + koodi (k): v₄-skaalaustesti  analyysi (j): aito 20d-minimi ja emergentti z₂×z₂-symmetria + koodi (k): v₄-skaalaustesti " href="entries/059.html">
+    <span class="entry-num">#059</span>
+    <span>
+      <span class="entry-title">Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row is-meta" data-meta="1" data-q="060 konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä tutkija pyytää puuttuvaa konsolitulostetta skaalausanalyysin suorittamiseksi ja tulosten varmentamiseksi. konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä tutkija pyytää puuttuvaa konsolitulostetta skaalausanalyysin suorittamiseksi ja tulosten varmentamiseksi." href="entries/060.html">
+    <span class="entry-num">#060</span>
+    <span>
+      <span class="entry-title">Konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä</span>
+<span class="entry-summary">Tutkija pyytää puuttuvaa konsolitulostetta skaalausanalyysin suorittamiseksi ja tulosten varmentamiseksi.</span>    </span>
+    <span class="badges">
+<span class="badge warn">Meta</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="061 analyysi (k): α ≠ 0.5 paljasti oab-ankkuroinnin + koodi (l): skaalainvariantti 21d (vapaa ℓ)  analyysi (k): α ≠ 0.5 paljasti oab-ankkuroinnin + koodi (l): skaalainvariantti 21d (vapaa ℓ) " href="entries/061.html">
+    <span class="entry-num">#061</span>
+    <span>
+      <span class="entry-title">Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ)</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="062 analyysi (l): läpimurto — täydellinen 21d itsesimilaarisuus + koodi (m): 21d-karakterisointi (30× multi-start)  analyysi (l): läpimurto — täydellinen 21d itsesimilaarisuus + koodi (m): 21d-karakterisointi (30× multi-start) " href="entries/062.html">
+    <span class="entry-num">#062</span>
+    <span>
+      <span class="entry-title">Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start)</span>
+    </span>
+    <span class="badges">
+<span class="badge accent">📓 Colab</span><span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="063 globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi tutkimus vahvistaa globaalin minimin ja osoittaa, että flat-8-konfiguraatio on dynaaminen geometrinen ominaisuus eikä vakio. globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi tutkimus vahvistaa globaalin minimin ja osoittaa, että flat-8-konfiguraatio on dynaaminen geometrinen ominaisuus eikä vakio." href="entries/063.html">
+    <span class="entry-num">#063</span>
+    <span>
+      <span class="entry-title">Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi</span>
+<span class="entry-summary">Tutkimus vahvistaa globaalin minimin ja osoittaa, että flat-8-konfiguraatio on dynaaminen geometrinen ominaisuus eikä vakio.</span>    </span>
+    <span class="badges">
+<span class="badge ok">🖥️ Output</span>    </span>
+  </a>
+  <a class="entry-row" data-meta="0" data-q="064 algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa koodin hash-virhe korjattiin ja klusterointi yhtenäistettiin käyttämällä uudelleen laskettua s-arvoa tulosten luotettavuuden varmistamiseksi. algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa koodin hash-virhe korjattiin ja klusterointi yhtenäistettiin käyttämällä uudelleen laskettua s-arvoa tulosten luotettavuuden varmistamiseksi." href="entries/064.html">
+    <span class="entry-num">#064</span>
+    <span>
+      <span class="entry-title">Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa</span>
+<span class="entry-summary">Koodin hash-virhe korjattiin ja klusterointi yhtenäistettiin käyttämällä uudelleen laskettua S-arvoa tulosten luotettavuuden varmistamiseksi.</span>    </span>
+    <span class="badges">
+    </span>
+  </a>
+</div>
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Content CC BY 4.0 · Code MIT · Generated 2026-12-28 17:55
+  </footer>
+</div>
+<script src="../assets/site.js" defer></script>
+</body>
+</html>

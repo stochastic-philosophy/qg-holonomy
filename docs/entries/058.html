@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#058 Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,31 +24,41 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/058.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#058 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-20 01:07</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/058.md">clean/058.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-20 01:07</span></div>
-          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">📎 054-koodi-konsolituloste.md</span></div>
-          <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
-          <details class="fold"><summary><span>🖥️ Konsolituloste: 052-koodi-konsolituloste.md</span><span style="font-weight:400;font-size:0.8rem">(92 riviä)</span></summary><div class="fold-body"><div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">Työkirja: <a href="../notebooks/qg_052_lagrangian_hessian_and_20d.ipynb">qg_052_lagrangian_hessian_and_20d.ipynb</a> · Koodivuoro <a href="057.html">#057</a> · <a href="../artifacts/052-koodi-konsolituloste.md">Avaa raakatiedosto</a></div><pre style="margin:0;max-height:460px;overflow:auto"><code>==============================================================================
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#058 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-20 01:07</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/058.md">clean/058.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-20 01:07</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 054-koodi-konsolituloste.md</span>  </div>
+  <div class="md-body"><p>Liitteenä konsolituloste.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Konsolituloste: 052-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(92 riviä)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Työkirja: <a href="../notebooks/qg_052_lagrangian_hessian_and_20d.ipynb">qg_052_lagrangian_hessian_and_20d.ipynb</a>
+ · Koodivuoro <a href="057.html">#057</a>        · <a href="../artifacts/052-koodi-konsolituloste.md">Avaa raakatiedosto</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>==============================================================================
 (I) PROPER LAGRANGIAN HESSIAN + 20D GENERALIZATION
 ==============================================================================
 
@@ -63,8 +73,8 @@
   λ      = +3.8488e+01
   ||∇S - λ∇V|| = 1.4413e-03   (should be small if at critical point)
   Tangent eigs (14):  pos=14, neg=0, index=0
-  Smallest 5 eigs: [&#x27;+2.42e-02&#x27;, &#x27;+2.95e-01&#x27;, &#x27;+8.61e-01&#x27;, &#x27;+1.25e+00&#x27;, &#x27;+6.20e+00&#x27;]
-  Largest 3 eigs:  [&#x27;+1.43e+02&#x27;, &#x27;+1.85e+02&#x27;, &#x27;+4.55e+02&#x27;]
+  Smallest 5 eigs: [&#39;+2.42e-02&#39;, &#39;+2.95e-01&#39;, &#39;+8.61e-01&#39;, &#39;+1.25e+00&#39;, &#39;+6.20e+00&#39;]
+  Largest 3 eigs:  [&#39;+1.43e+02&#39;, &#39;+1.85e+02&#39;, &#39;+4.55e+02&#39;]
   → TRUE LOCAL MINIMUM (constrained)
 
   --- FLAT_RICH ---
@@ -73,8 +83,8 @@
   λ      = +4.3566e+01
   ||∇S - λ∇V|| = 2.7589e-03   (should be small if at critical point)
   Tangent eigs (14):  pos=13, neg=1, index=1
-  Smallest 5 eigs: [&#x27;-3.73e-02&#x27;, &#x27;+2.91e-01&#x27;, &#x27;+3.02e-01&#x27;, &#x27;+3.64e-01&#x27;, &#x27;+2.64e+00&#x27;]
-  Largest 3 eigs:  [&#x27;+2.73e+02&#x27;, &#x27;+2.93e+02&#x27;, &#x27;+4.50e+02&#x27;]
+  Smallest 5 eigs: [&#39;-3.73e-02&#39;, &#39;+2.91e-01&#39;, &#39;+3.02e-01&#39;, &#39;+3.64e-01&#39;, &#39;+2.64e+00&#39;]
+  Largest 3 eigs:  [&#39;+2.73e+02&#39;, &#39;+2.93e+02&#39;, &#39;+4.50e+02&#39;]
   → SADDLE (index 1)
 
 ==============================================================================
@@ -93,8 +103,8 @@
   λ      = +1.4191e+01
   ||∇S - λ∇V|| = 1.0024e+02   (should be small if at critical point)
   Tangent eigs (19):  pos=15, neg=4, index=4
-  Smallest 5 eigs: [&#x27;-1.88e+01&#x27;, &#x27;-8.84e-01&#x27;, &#x27;-3.16e-01&#x27;, &#x27;-9.31e-02&#x27;, &#x27;+2.95e-01&#x27;]
-  Largest 3 eigs:  [&#x27;+1.41e+02&#x27;, &#x27;+1.43e+02&#x27;, &#x27;+1.96e+02&#x27;]
+  Smallest 5 eigs: [&#39;-1.88e+01&#39;, &#39;-8.84e-01&#39;, &#39;-3.16e-01&#39;, &#39;-9.31e-02&#39;, &#39;+2.95e-01&#39;]
+  Largest 3 eigs:  [&#39;+1.41e+02&#39;, &#39;+1.43e+02&#39;, &#39;+1.96e+02&#39;]
   → HIGH-ORDER SADDLE (index 4)
 
   --- FLAT_RICH_20D ---
@@ -103,8 +113,8 @@
   λ      = +1.7439e+01
   ||∇S - λ∇V|| = 5.5488e+01   (should be small if at critical point)
   Tangent eigs (19):  pos=16, neg=3, index=3
-  Smallest 5 eigs: [&#x27;-8.89e-01&#x27;, &#x27;-3.36e-01&#x27;, &#x27;-8.50e-02&#x27;, &#x27;+3.61e-01&#x27;, &#x27;+5.75e-01&#x27;]
-  Largest 3 eigs:  [&#x27;+1.55e+02&#x27;, &#x27;+1.83e+02&#x27;, &#x27;+2.05e+02&#x27;]
+  Smallest 5 eigs: [&#39;-8.89e-01&#39;, &#39;-3.36e-01&#39;, &#39;-8.50e-02&#39;, &#39;+3.61e-01&#39;, &#39;+5.75e-01&#39;]
+  Largest 3 eigs:  [&#39;+1.55e+02&#39;, &#39;+1.83e+02&#39;, &#39;+2.05e+02&#39;]
   → HIGH-ORDER SADDLE (index 3)
 
 ==============================================================================
@@ -132,40 +142,50 @@
   λ      = +1.2375e+01
   ||∇S - λ∇V|| = 8.4095e-03   (should be small if at critical point)
   Tangent eigs (19):  pos=19, neg=0, index=0
-  Smallest 5 eigs: [&#x27;+3.67e-04&#x27;, &#x27;+2.59e-01&#x27;, &#x27;+3.31e-01&#x27;, &#x27;+2.36e+00&#x27;, &#x27;+3.45e+00&#x27;]
-  Largest 3 eigs:  [&#x27;+2.02e+01&#x27;, &#x27;+2.31e+01&#x27;, &#x27;+2.52e+01&#x27;]
+  Smallest 5 eigs: [&#39;+3.67e-04&#39;, &#39;+2.59e-01&#39;, &#39;+3.31e-01&#39;, &#39;+2.36e+00&#39;, &#39;+3.45e+00&#39;]
+  Largest 3 eigs:  [&#39;+2.02e+01&#39;, &#39;+2.31e+01&#39;, &#39;+2.52e+01&#39;]
   → TRUE LOCAL MINIMUM (constrained)
   Z2 symmetry check: max edge diff = 2.0103e-03
 
 ==============================================================================
 DONE -- copy the full console output for analysis
 ==============================================================================
-</code></pre></div></details>
-        </section>
+</code></pre>
+    </div>
+  </details>
+</section>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-20 01:07</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 59.8 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 59.779460383 s</div><div class="thinking-text">The user has given me results from the 20D generalization. Let me analyze:
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-20 01:07</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 59.8 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 59.779460383 s</div>
+        <div class="thinking-text">The user has given me results from the 20D generalization. Let me analyze:
 
 1. **Lagrangian Hessian fix**: GLOBAL_MIN is now confirmed as TRUE LOCAL MINIMUM in 15D! FLAT_RICH is a saddle (index 1). So the λH_V term indeed fixed the diagnosis.
 
 2. **20D generalization**: 
    - 15D critical points are NOT 20D critical (KKT residuals 100 and 55)
-   - 20D Hessians show they&#x27;re high-order saddles in 20D
-   - But then 20D multi-start found NEW minima with S ≈ 332-342, MUCH lower than 15D&#x27;s 676
+   - 20D Hessians show they&#39;re high-order saddles in 20D
+   - But then 20D multi-start found NEW minima with S ≈ 332-342, MUCH lower than 15D&#39;s 676
 
-3. **20D results**: Many starts converge to S≈333-342 with different flat counts (2, 3, 4, 5, 8, 12). Best is S=332.86, flat=8, but &quot;success=False&quot; for all starts!
+3. **20D results**: Many starts converge to S≈333-342 with different flat counts (2, 3, 4, 5, 8, 12). Best is S=332.86, flat=8, but &#34;success=False&#34; for all starts!
 
-4. **Best 20D analysis**: KKT residual = 8.4e-3 (small but not super tight). Hessian has 19 pos, 0 neg, but smallest eigen is 3.67e-4 (essentially zero, so it&#x27;s barely a minimum, possibly at edge of being a saddle). Z2 symmetry max edge diff = 2e-3 — much larger than 15D&#x27;s 4e-5, so symmetry is only approximate in 20D.
+4. **Best 20D analysis**: KKT residual = 8.4e-3 (small but not super tight). Hessian has 19 pos, 0 neg, but smallest eigen is 3.67e-4 (essentially zero, so it&#39;s barely a minimum, possibly at edge of being a saddle). Z2 symmetry max edge diff = 2e-3 — much larger than 15D&#39;s 4e-5, so symmetry is only approximate in 20D.
 
-5. **Concerning**: All trust-constr runs say success=False. This means the optimizer didn&#x27;t fully converge — likely hit maxiter. The S values are suspiciously similar (332-342) for many starts, suggesting they all converge to something close, but not tight.
+5. **Concerning**: All trust-constr runs say success=False. This means the optimizer didn&#39;t fully converge — likely hit maxiter. The S values are suspiciously similar (332-342) for many starts, suggesting they all converge to something close, but not tight.
 
-6. **Important observation**: flat=12 in one start! That&#x27;s new. In 15D we never saw more than 8 flats.
+6. **Important observation**: flat=12 in one start! That&#39;s new. In 15D we never saw more than 8 flats.
 
 Key questions/concerns:
 - All starts say `success=False` — need to understand why (maxiter? gtol?)
-- The 15D &quot;GLOBAL_MIN&quot; is confirmed as a true 15D minimum, S=676.78
-- The 20D minima S=333 are HALF of 15D. That&#x27;s a huge drop — what changed?
+- The 15D &#34;GLOBAL_MIN&#34; is confirmed as a true 15D minimum, S=676.78
+- The 20D minima S=333 are HALF of 15D. That&#39;s a huge drop — what changed?
 - 20D minima might be at the boundary (z-component not on unit circle) — check if |(x₃,x₄)| ≠ 1
 - Or could be genuinely different geometry
 
@@ -176,9 +196,9 @@ Let me think about what to recommend:
    - Check if parameters are physically sensible (no vertex collision, |P_j| finite)
    - Compute 4-volume distribution to see if any simplex is nearly degenerate
 
-2. **Check the &quot;unit circle&quot; constraint violation**:
+2. **Check the &#34;unit circle&#34; constraint violation**:
    - 15D had x₃²+x₄²=1 for all P_j
-   - 20D may have moved off the circle — this is the &quot;degree of freedom&quot; that gave the improvement
+   - 20D may have moved off the circle — this is the &#34;degree of freedom&#34; that gave the improvement
    - Check |(x₃,x₄)| for each P_j in 20D solution
 
 3. **Compare 15D vs 20D minima**:
@@ -193,15 +213,15 @@ Let me think about what to recommend:
 Let me suggest a targeted follow-up:
 
 **Analysis needed**:
-- Check the 20D solution&#x27;s geometry (vertices, |(x₃,x₄)|, edge lengths)
+- Check the 20D solution&#39;s geometry (vertices, |(x₃,x₄)|, edge lengths)
 - Tighten convergence: use better starting points, tighter tolerances
-- Question whether the &quot;unit circle&quot; constraint was physically meaningful
+- Question whether the &#34;unit circle&#34; constraint was physically meaningful
 
 **Key physical question**: Does |(x₃,x₄)| = 1 for P_j mean something? In the original construction, P_j = (a_j, b_j, cos φ_j, sin φ_j), which puts P_j at distance 1 from the (x₁,x₂)-plane in the (x₃,x₄)-plane. This is an artificial choice — the true 4D coordinates should be free.
 
 So 20D is more physical, and the S=333 solution is the more meaningful minimum.
 
-But wait — let me check: 15D at V_4 = 17.44 gave S = 676.78 (global min). 20D at V_4 = 17.44 gave S = 333 (best). So 20D is HALF. That&#x27;s suspicious — but could be genuine if the 15D constraint forced higher dihedral angles.
+But wait — let me check: 15D at V_4 = 17.44 gave S = 676.78 (global min). 20D at V_4 = 17.44 gave S = 333 (best). So 20D is HALF. That&#39;s suspicious — but could be genuine if the 15D constraint forced higher dihedral angles.
 
 Actually, from the 047-052 progression:
 - Baseline: S = 3214.83, flat = 8
@@ -213,16 +233,16 @@ So we have progressive improvement. Each step allows more freedom and S drops.
 
 **Should we recommend 25D?**
 
-In the 25D edge-length formalism, we&#x27;d have 25 edge lengths as parameters (matching 25 edges of the complex), subject to triangle inequalities and Cayley-Menger determinants for 4-simplex volumes. This is the standard Regge formulation and is most general for a fixed complex topology.
+In the 25D edge-length formalism, we&#39;d have 25 edge lengths as parameters (matching 25 edges of the complex), subject to triangle inequalities and Cayley-Menger determinants for 4-simplex volumes. This is the standard Regge formulation and is most general for a fixed complex topology.
 
 Actually 20D is quite general — for 5 vertices in 4D with O, A, B fixed, 20 DOFs is exactly correct. 25D edge-length formalism has constraints (triangle inequalities etc.) which may or may not be useful.
 
-So 20D is already the &quot;natural&quot; parametrization for this problem.
+So 20D is already the &#34;natural&#34; parametrization for this problem.
 
 **What next?**
 
 1. Verify the 20D minimum is genuine (tighter convergence, checks)
-2. Characterize the 20D geometry — is it &quot;nicer&quot; than 15D?
+2. Characterize the 20D geometry — is it &#34;nicer&#34; than 15D?
 3. Check symmetry structure — is Z2 symmetry restored better in 20D?
 4. Check flat count in 20D — is flat=8 or flat=12 stable?
 5. Question the physical significance — what does the (x₃,x₄) freedom mean?
@@ -244,27 +264,27 @@ Let me write a comprehensive verification code:
 
 Let me draft the code carefully. Key concerns:
 - The `success=False` in all 20D runs needs to be understood
-- The best is at start 1 with S=332.86, flat=8, but &quot;success=False&quot;
+- The best is at start 1 with S=332.86, flat=8, but &#34;success=False&#34;
 
 For convergence issues, use:
 - trust-constr with tighter tolerances
 - Or try SLSQP in 20D
 - Multiple methods to cross-check
 
-Also, the 15D &quot;GLOBAL_MIN&quot; being a true minimum at S=676.78 vs 20D minimum at S=333 — the 20D is 51% lower. This is a big drop. What happened?
+Also, the 15D &#34;GLOBAL_MIN&#34; being a true minimum at S=676.78 vs 20D minimum at S=333 — the 20D is 51% lower. This is a big drop. What happened?
 
-I think what happened: 15D forces |(x₃,x₄)| = 1 for P_j. In 20D, this can be different. If for P_j the &quot;height&quot; (in x₃,x₄ plane) is c_j ≠ 1, then:
+I think what happened: 15D forces |(x₃,x₄)| = 1 for P_j. In 20D, this can be different. If for P_j the &#34;height&#34; (in x₃,x₄ plane) is c_j ≠ 1, then:
 - Triangles containing P_j have different areas
 - Dihedral angles change
 - The total S changes
 
 So the 20D solution is geometrically different from 15D. The constraint |P_j| = 1 in (x₃,x₄) plane was indeed a strong restriction.
 
-Interesting: the O, A, B vertices are at (0,0,0,0), (1,0,0,0), (0,1,0,0). They&#x27;re all in the (x₁,x₂)-plane with x₃=x₄=0. So distance from O to any P_j is √(a_j² + b_j² + c_j²) where c_j = |(x₃,x₄)| for P_j.
+Interesting: the O, A, B vertices are at (0,0,0,0), (1,0,0,0), (0,1,0,0). They&#39;re all in the (x₁,x₂)-plane with x₃=x₄=0. So distance from O to any P_j is √(a_j² + b_j² + c_j²) where c_j = |(x₃,x₄)| for P_j.
 
 At baseline, c_j = 1 for all j. In 20D optimum, c_j varies.
 
-This means the 20D minimum is a real geometric configuration that wasn&#x27;t accessible in 15D.
+This means the 20D minimum is a real geometric configuration that wasn&#39;t accessible in 15D.
 
 Let me structure the response:
 
@@ -285,34 +305,34 @@ Let me write the (J) code:
 Parts:
 - [1] Re-converge the 20D minima with multiple methods (SLSQP, trust-constr with higher maxiter, maybe BFGS-penalty)
 - [2] Check the geometry: |(x₃,x₄)|, edge lengths, 4-volumes
-- [3] Compare 15D GLOBAL_MIN to 20D BEST — what&#x27;s different?
+- [3] Compare 15D GLOBAL_MIN to 20D BEST — what&#39;s different?
 - [4] Test Z2 symmetry restoration with tighter convergence
 - [5] Investigate the flat=12 case
 - [6] Check if any simplex is nearly degenerate
 
 Let me also think about the physical meaning:
-- 15D parameterization: P_j = (a_j, b_j, cos φ_j, sin φ_j) — this is quite specific, putting P_j in a &quot;tube&quot; at unit distance from (x₁,x₂) plane
+- 15D parameterization: P_j = (a_j, b_j, cos φ_j, sin φ_j) — this is quite specific, putting P_j in a &#34;tube&#34; at unit distance from (x₁,x₂) plane
 - 20D: P_j = (x1_j, x2_j, x3_j, x4_j) — fully general
-- The 15D constraint may have been physically motivated: it came from the &quot;meridian&quot; interpretation where φ_j is the angle in the (x₃,x₄) plane
+- The 15D constraint may have been physically motivated: it came from the &#34;meridian&#34; interpretation where φ_j is the angle in the (x₃,x₄) plane
 - But actually, in the original construction from 029-032, the P_j were placed with (x₃,x₄) = (cos φ_j, sin φ_j) — this was arbitrary
 
 So 20D is genuinely more general. The fact that S drops 51% suggests the 15D constraint was significant.
 
-But wait — could the 20D minimum be &quot;cheating&quot; by moving to some degenerate geometry? Let me check:
+But wait — could the 20D minimum be &#34;cheating&#34; by moving to some degenerate geometry? Let me check:
 - min4V = 2.257e-1 (baseline 3.608e-2) — actually LARGER than baseline! Good, no degeneracy
 - flat = 8 — same as baseline
 - V = 17.44 — same constraint
 
-Wait, min4V = 2.257e-1 is 6x larger than baseline 3.608e-2. That&#x27;s actually MORE regular geometry. Very interesting!
+Wait, min4V = 2.257e-1 is 6x larger than baseline 3.608e-2. That&#39;s actually MORE regular geometry. Very interesting!
 
-And the min4V values across 20D starts: 9.4e-2, 2.3e-1, 6.5e-2, 8.1e-2, 1.9e-1, 6.5e-3, 1.4e-2, 1.1e-1, 2.2e-1, 5.9e-2 — most are 6-22x baseline. So 20D finds much more &quot;regular&quot; geometries.
+And the min4V values across 20D starts: 9.4e-2, 2.3e-1, 6.5e-2, 8.1e-2, 1.9e-1, 6.5e-3, 1.4e-2, 1.1e-1, 2.2e-1, 5.9e-2 — most are 6-22x baseline. So 20D finds much more &#34;regular&#34; geometries.
 
-This makes sense: 15D&#x27;s constraint was forcing irregular geometries. 20D is more natural.
+This makes sense: 15D&#39;s constraint was forcing irregular geometries. 20D is more natural.
 
 Best 20D: S=332.86, flat=8, min4V=2.257e-1. This is:
 - S: 90% below baseline (3214)
 - flat: 8 (same as baseline)
-- min4V: 6x baseline → more &quot;regular&quot; geometry
+- min4V: 6x baseline → more &#34;regular&#34; geometry
 - Z2 symmetry: approximate (2e-3)
 
 So 20D found a much better minimum that preserves flat count and has more regular geometry!
@@ -342,7 +362,7 @@ But BEST 20D says success=False from trust-constr. However the KKT residual is s
 
 The Hessian check (19 pos, 0 neg) is consistent with true minimum. But smallest eigen 3.67e-4 is suspiciously small — could be near-zero mode (gauge-like). Actually this could be a soft mode or gauge direction. Let me note this.
 
-OK let me write (J) code. I&#x27;ll focus on:
+OK let me write (J) code. I&#39;ll focus on:
 
 1. Tighter convergence (BFGS / SLSQP alternatives)
 2. Geometry characterization
@@ -365,7 +385,7 @@ Structure:
 - [5] Check Z2 symmetry restoration
 - [6] Soft-mode analysis (smallest Hessian eigenvector)
 
-Actually let me also check: is there a &quot;trivial&quot; gauge direction that could explain small eigenvalues? No — the complex has no gauge invariance in this parametrization. So small eigenvalue is meaningful.
+Actually let me also check: is there a &#34;trivial&#34; gauge direction that could explain small eigenvalues? No — the complex has no gauge invariance in this parametrization. So small eigenvalue is meaningful.
 
 Wait, 3.67e-4 could be due to:
 - Near-flat direction (continuous degeneracy)
@@ -376,7 +396,7 @@ Let me include in the code: check the smallest eigenvector and understand what i
 
 Let me also think about: is 332 the true minimum, or does further optimization find even lower?
 
-For the flat=12 case, we should check if it&#x27;s a true min or a saddle.
+For the flat=12 case, we should check if it&#39;s a true min or a saddle.
 
 OK, let me write (J):
 
@@ -409,7 +429,7 @@ Let me write the code carefully. I want to also address:
 
 Actually let me just check what makes sense. Let me write the code now:
 
-For (J) I&#x27;ll do:
+For (J) I&#39;ll do:
 
 ```python
 # =============================================================
@@ -427,25 +447,25 @@ Sections:
 
 Let me write the code:
 
-Also, an important point: the &quot;success=False&quot; from trust-constr with 300 maxiter. Let me increase maxiter to 2000 and use tighter tolerance.
+Also, an important point: the &#34;success=False&#34; from trust-constr with 300 maxiter. Let me increase maxiter to 2000 and use tighter tolerance.
 
 Actually one more thing — let me check what makes S drop. Is it because the (x₃,x₄) plane positions changed? Or are a,b also different?
 
 From the 054 output:
 - 15D GLOBAL_MIN: a=(14.31, 12.79, 13.98, 13.98, 12.79), b same
-- 20D BEST: didn&#x27;t print a,b values
+- 20D BEST: didn&#39;t print a,b values
 
 So I need to print the 20D best parameters. Let me include this in the analysis.
 
 Let me also add:
-- Check if |(x₃,x₄)| is same for all P_j (that would mean it&#x27;s a uniform rescale)
-- If it&#x27;s different per P_j, that&#x27;s the geometry being truly 4D (not effectively 3D)
+- Check if |(x₃,x₄)| is same for all P_j (that would mean it&#39;s a uniform rescale)
+- If it&#39;s different per P_j, that&#39;s the geometry being truly 4D (not effectively 3D)
 
-I&#x27;ll write the code now.
+I&#39;ll write the code now.
 
 Actually I want to be careful about being too verbose. Let me structure clearly:
 
-Analysis of 054: 4 key points + what&#x27;s next
+Analysis of 054: 4 key points + what&#39;s next
 Then the (J) code
 
 Let me make the response focused and the code well-organized.
@@ -455,13 +475,13 @@ Actually, one more consideration. Let me check the flat=12 case more carefully:
 start 9: S=  336.7726, flat=12, min4V=5.945e-02, success=False
 ```
 
-flat=12 at S=336.77 — very close to best (332.86). This is interesting. If it converges to a genuine min with 12 flats, that&#x27;s a major finding: the 20D space has a phase with 12 flat triangles.
+flat=12 at S=336.77 — very close to best (332.86). This is interesting. If it converges to a genuine min with 12 flats, that&#39;s a major finding: the 20D space has a phase with 12 flat triangles.
 
 Let me write the code accordingly.
 
 For Z2 symmetry check on 20D best: got max edge diff = 2.0e-3. In 15D this was 4e-5. So 20D symmetry is much less exact. This suggests either:
 - 20D minimum breaks Z2 (spontaneously)
-- Or convergence isn&#x27;t tight enough
+- Or convergence isn&#39;t tight enough
 - Or 20D has slightly different geometric structure
 
 Re-optimizing with tighter tolerance would clarify.
@@ -489,12 +509,12 @@ b_base   = np.array([1.0, 8.0, 27.0, 64.0, 125.0])
 phi_base = np.array([0.0, np.pi/2, np.pi, 4*np.pi/3, 5*np.pi/3])
 
 simplices = [
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P5&#x27;,&#x27;P1&#x27;),
-    (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;A&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;O&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
-    (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P2&#x27;,&#x27;P3&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P3&#x27;,&#x27;P4&#x27;), (&#x27;A&#x27;,&#x27;B&#x27;,&#x27;P1&#x27;,&#x27;P4&#x27;,&#x27;P5&#x27;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P2&#39;,&#39;P3&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;B&#39;,&#39;P5&#39;,&#39;P1&#39;),
+    (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;A&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;O&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
+    (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P2&#39;,&#39;P3&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P3&#39;,&#39;P4&#39;), (&#39;A&#39;,&#39;B&#39;,&#39;P1&#39;,&#39;P4&#39;,&#39;P5&#39;),
 ]
 triangles = sorted(set(tuple(sorted(t)) for s in simplices for t in combinations(s, 3)))
 
@@ -543,10 +563,10 @@ def simplex_4volumes(V):
     return np.array([simplex_4volume(V, s) for s in simplices])
 
 def vertices_20d(p):
-    V = {&#x27;O&#x27;: np.array([0.,0.,0.,0.]), &#x27;A&#x27;: np.array([1.,0.,0.,0.]),
-         &#x27;B&#x27;: np.array([0.,1.,0.,0.])}
+    V = {&#39;O&#39;: np.array([0.,0.,0.,0.]), &#39;A&#39;: np.array([1.,0.,0.,0.]),
+         &#39;B&#39;: np.array([0.,1.,0.,0.])}
     for i in range(5):
-        V[f&#x27;P{i+1}&#x27;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
+        V[f&#39;P{i+1}&#39;] = np.array([p[4*i], p[4*i+1], p[4*i+2], p[4*i+3]])
     return V
 
 def S_20d(p):
@@ -577,7 +597,7 @@ def S_and_flat_20d(p):
 
 # ---------- setup ----------
 # Re-optimize from 054 results. Need to recover x0 vectors.
-# We know 054 gave specific starts; we&#x27;ll recreate them.
+# We know 054 gave specific starts; we&#39;ll recreate them.
 
 V4_base = V_20d(np.array([a_base[0], b_base[0], 1, 0,
                           a_base[1], b_base[1], 0, 1,
@@ -594,12 +614,12 @@ p20_global_15d = np.array([
     12.78678, 12.78681, np.cos(5.65677), np.sin(5.65677),
 ])
 
-# From 054, best 20D was start 1. We don&#x27;t have its params stored,
-# but start 0-4 gave S≈333-342. Let&#x27;s re-optimize from these.
+# From 054, best 20D was start 1. We don&#39;t have its params stored,
+# but start 0-4 gave S≈333-342. Let&#39;s re-optimize from these.
 
-print(&quot;=&quot;*78)
-print(&quot;(J) 20D MINIMUM VERIFICATION AND CHARACTERIZATION&quot;)
-print(&quot;=&quot;*78)
+print(&#34;=&#34;*78)
+print(&#34;(J) 20D MINIMUM VERIFICATION AND CHARACTERIZATION&#34;)
+print(&#34;=&#34;*78)
 
 def V_constraint(V_target):
     def f(x):
@@ -612,7 +632,7 @@ for i in range(5):
     bounds_20d += [(-500, 500), (-500, 500), (-500, 500), (-500, 500)]
 
 # ---------- [1] Re-optimize with multiple methods ----------
-print(&quot;\n[1] Re-optimize 20D best with MULTIPLE methods&quot;)
+print(&#34;\n[1] Re-optimize 20D best with MULTIPLE methods&#34;)
 
 # Reconstruct starts from 054
 rng = np.random.default_rng(777)
@@ -646,15 +666,15 @@ for k in range(3):
 
 # Try multiple methods with tighter tolerances
 methods = [
-    (&#x27;SLSQP_tight&#x27;, &#x27;SLSQP&#x27;, {&#x27;maxiter&#x27;: 1000, &#x27;ftol&#x27;: 1e-12}),
-    (&#x27;trust-constr_tight&#x27;, &#x27;trust-constr&#x27;, {&#x27;maxiter&#x27;: 2000, &#x27;gtol&#x27;: 1e-10, &#x27;xtol&#x27;: 1e-10}),
+    (&#39;SLSQP_tight&#39;, &#39;SLSQP&#39;, {&#39;maxiter&#39;: 1000, &#39;ftol&#39;: 1e-12}),
+    (&#39;trust-constr_tight&#39;, &#39;trust-constr&#39;, {&#39;maxiter&#39;: 2000, &#39;gtol&#39;: 1e-10, &#39;xtol&#39;: 1e-10}),
 ]
 
 refined_20d = {}
-cons = {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: V_constraint(V4_base)}
+cons = {&#39;type&#39;: &#39;eq&#39;, &#39;fun&#39;: V_constraint(V4_base)}
 
 for method_name, method, opts in methods:
-    print(f&quot;\n  === {method_name} ===&quot;)
+    print(f&#34;\n  === {method_name} ===&#34;)
     for k, x0 in enumerate(starts_20d):
         try:
             res = minimize(S_20d, x0, method=method, bounds=bounds_20d,
@@ -663,34 +683,34 @@ for method_name, method, opts in methods:
             V_val = V_20d(res.x)
             S_chk, fc, flats = S_and_flat_20d(res.x)
             V4s = simplex_4volumes(vertices_20d(res.x))
-            print(f&quot;    start {k}: S={S_val:10.4f}, flat={fc:2d}, &quot;
-                  f&quot;min4V={V4s.min():.3e}, success={res.success}&quot;)
-            key = f&quot;{method_name}_s{k}&quot;
-            refined_20d[key] = {&#x27;x&#x27;: res.x.copy(), &#x27;S&#x27;: S_val, &#x27;flat&#x27;: fc,
-                                &#x27;flats&#x27;: flats, &#x27;V4s&#x27;: V4s, &#x27;success&#x27;: res.success}
+            print(f&#34;    start {k}: S={S_val:10.4f}, flat={fc:2d}, &#34;
+                  f&#34;min4V={V4s.min():.3e}, success={res.success}&#34;)
+            key = f&#34;{method_name}_s{k}&#34;
+            refined_20d[key] = {&#39;x&#39;: res.x.copy(), &#39;S&#39;: S_val, &#39;flat&#39;: fc,
+                                &#39;flats&#39;: flats, &#39;V4s&#39;: V4s, &#39;success&#39;: res.success}
         except Exception as e:
-            print(f&quot;    start {k}: FAILED ({type(e).__name__}: {str(e)[:60]})&quot;)
+            print(f&#34;    start {k}: FAILED ({type(e).__name__}: {str(e)[:60]})&#34;)
 
 # ---------- [2] Analyze the best 20D result ----------
 all_20d = list(refined_20d.values())
 if all_20d:
-    best = min(all_20d, key=lambda r: r[&#x27;S&#x27;])
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-    print(f&quot;[2] BEST 20D RESULT: S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
-    x = best[&#x27;x&#x27;]
+    best = min(all_20d, key=lambda r: r[&#39;S&#39;])
+    print(f&#34;\n{&#39;=&#39;*78}&#34;)
+    print(f&#34;[2] BEST 20D RESULT: S={best[&#39;S&#39;]:.4f}, flat={best[&#39;flat&#39;]}&#34;)
+    print(f&#34;{&#39;=&#39;*78}&#34;)
+    x = best[&#39;x&#39;]
     V = vertices_20d(x)
     
-    print(f&quot;\n  Parameters (x1, x2, x3, x4) per P_j:&quot;)
-    print(f&quot;  {&#x27;vertex&#x27;:&gt;6s} {&#x27;x1&#x27;:&gt;10s} {&#x27;x2&#x27;:&gt;10s} {&#x27;x3&#x27;:&gt;10s} {&#x27;x4&#x27;:&gt;10s} &quot;
-          f&quot;{&#x27;|(x3,x4)|&#x27;:&gt;10s} {&#x27;|(x1,x2)|&#x27;:&gt;10s}&quot;)
+    print(f&#34;\n  Parameters (x1, x2, x3, x4) per P_j:&#34;)
+    print(f&#34;  {&#39;vertex&#39;:&gt;6s} {&#39;x1&#39;:&gt;10s} {&#39;x2&#39;:&gt;10s} {&#39;x3&#39;:&gt;10s} {&#39;x4&#39;:&gt;10s} &#34;
+          f&#34;{&#39;|(x3,x4)|&#39;:&gt;10s} {&#39;|(x1,x2)|&#39;:&gt;10s}&#34;)
     for i in range(5):
         x1, x2, x3, x4 = x[4*i], x[4*i+1], x[4*i+2], x[4*i+3]
-        print(f&quot;  P{i+1:d}     {x1:10.4f} {x2:10.4f} {x3:10.4f} {x4:10.4f} &quot;
-              f&quot;{np.hypot(x3,x4):10.4f} {np.hypot(x1,x2):10.4f}&quot;)
+        print(f&#34;  P{i+1:d}     {x1:10.4f} {x2:10.4f} {x3:10.4f} {x4:10.4f} &#34;
+              f&#34;{np.hypot(x3,x4):10.4f} {np.hypot(x1,x2):10.4f}&#34;)
     
-    print(f&quot;\n  |(x3,x4)| values: {[round(float(np.hypot(x[4*i+2], x[4*i+3])), 4) for i in range(5)]}&quot;)
-    print(f&quot;  If all ~1: 15D-consistent; if varying: 20D geometry&quot;)
+    print(f&#34;\n  |(x3,x4)| values: {[round(float(np.hypot(x[4*i+2], x[4*i+3])), 4) for i in range(5)]}&#34;)
+    print(f&#34;  If all ~1: 15D-consistent; if varying: 20D geometry&#34;)
     
     # Edge lengths
     edge_set = set()
@@ -698,19 +718,19 @@ if all_20d:
         for e in combinations(s, 2):
             edge_set.add(tuple(sorted(e)))
     lengths = np.array([np.linalg.norm(V[e[0]] - V[e[1]]) for e in edge_set])
-    print(f&quot;\n  Edge lengths: min={lengths.min():.4f}, max={lengths.max():.4f}, &quot;
-          f&quot;mean={lengths.mean():.4f}, std={lengths.std():.4f}&quot;)
-    print(f&quot;  max/min = {lengths.max()/lengths.min():.2f}&quot;)
+    print(f&#34;\n  Edge lengths: min={lengths.min():.4f}, max={lengths.max():.4f}, &#34;
+          f&#34;mean={lengths.mean():.4f}, std={lengths.std():.4f}&#34;)
+    print(f&#34;  max/min = {lengths.max()/lengths.min():.2f}&#34;)
     
     # 4-volumes
-    V4s = best[&#x27;V4s&#x27;]
-    print(f&quot;\n  4-volumes: min={V4s.min():.5f}, max={V4s.max():.5f}, &quot;
-          f&quot;mean={V4s.mean():.5f}, std={V4s.std():.5f}&quot;)
-    print(f&quot;  sorted: {[round(float(x), 4) for x in np.sort(V4s)]}&quot;)
+    V4s = best[&#39;V4s&#39;]
+    print(f&#34;\n  4-volumes: min={V4s.min():.5f}, max={V4s.max():.5f}, &#34;
+          f&#34;mean={V4s.mean():.5f}, std={V4s.std():.5f}&#34;)
+    print(f&#34;  sorted: {[round(float(x), 4) for x in np.sort(V4s)]}&#34;)
     
-    print(f&quot;\n  Flat triangles ({best[&#x27;flat&#x27;]}):&quot;)
-    for ft in sorted(best[&#x27;flats&#x27;]):
-        print(f&quot;    {ft}&quot;)
+    print(f&#34;\n  Flat triangles ({best[&#39;flat&#39;]}):&#34;)
+    for ft in sorted(best[&#39;flats&#39;]):
+        print(f&#34;    {ft}&#34;)
 
     # KKT check
     def num_grad(f, p, eps=1e-5):
@@ -723,17 +743,17 @@ if all_20d:
     gS = num_grad(S_20d, x); gV = num_grad(V_20d, x)
     lam = np.dot(gS, gV) / np.dot(gV, gV)
     kkt = np.linalg.norm(gS - lam*gV)
-    print(f&quot;\n  KKT: ||∇S - λ∇V|| = {kkt:.4e}, λ = {lam:.4f}&quot;)
+    print(f&#34;\n  KKT: ||∇S - λ∇V|| = {kkt:.4e}, λ = {lam:.4f}&#34;)
 
     # Z2 symmetry
     perm = {1:1, 2:5, 3:4, 4:3, 5:2}
     def remap(v):
-        if v in [&#x27;O&#x27;,&#x27;A&#x27;,&#x27;B&#x27;]: return v
-        return f&#x27;P{perm[int(v[1:])]}&#x27;
+        if v in [&#39;O&#39;,&#39;A&#39;,&#39;B&#39;]: return v
+        return f&#39;P{perm[int(v[1:])]}&#39;
     max_diff = max(abs(np.linalg.norm(V[e[0]]-V[e[1]]) -
                        np.linalg.norm(V[remap(e[0])]-V[remap(e[1])]))
                    for e in edge_set)
-    print(f&quot;  Z2 symmetry: max edge diff = {max_diff:.4e}&quot;)
+    print(f&#34;  Z2 symmetry: max edge diff = {max_diff:.4e}&#34;)
 
     # Smallest eigenvector
     def num_hess(f, p, eps=1e-5):
@@ -765,56 +785,56 @@ if all_20d:
     eigs = eigs[idx]; evecs = evecs[:, idx]
     
     # drop constraint mode (smallest |eig| but check)
-    print(f&quot;\n  Tangent eigenvalues ({len(eigs)}):&quot;)
-    print(f&quot;  pos={sum(1 for e in eigs if e &gt; 1e-4)}, &quot;
-          f&quot;neg={sum(1 for e in eigs if e &lt; -1e-4)}&quot;)
-    print(f&quot;  Smallest 5: {[f&#x27;{e:+.3e}&#x27; for e in eigs[:5]]}&quot;)
-    print(f&quot;  Largest 3:  {[f&#x27;{e:+.3e}&#x27; for e in eigs[-3:]]}&quot;)
+    print(f&#34;\n  Tangent eigenvalues ({len(eigs)}):&#34;)
+    print(f&#34;  pos={sum(1 for e in eigs if e &gt; 1e-4)}, &#34;
+          f&#34;neg={sum(1 for e in eigs if e &lt; -1e-4)}&#34;)
+    print(f&#34;  Smallest 5: {[f&#39;{e:+.3e}&#39; for e in eigs[:5]]}&#34;)
+    print(f&#34;  Largest 3:  {[f&#39;{e:+.3e}&#39; for e in eigs[-3:]]}&#34;)
     
     # Smallest non-constraint eigenvector
     for i in range(len(eigs)):
         if abs(eigs[i]) &gt; 1e-4:
             vmin = evecs[:, i]
-            print(f&quot;\n  Smallest nontrivial eig: {eigs[i]:+.3e}&quot;)
-            print(f&quot;  Eigenvector (per P_j):&quot;)
+            print(f&#34;\n  Smallest nontrivial eig: {eigs[i]:+.3e}&#34;)
+            print(f&#34;  Eigenvector (per P_j):&#34;)
             for j in range(5):
-                print(f&quot;    P{j+1}: {[f&#x27;{vmin[4*j+k]:+.3f}&#x27; for k in range(4)]}&quot;)
+                print(f&#34;    P{j+1}: {[f&#39;{vmin[4*j+k]:+.3f}&#39; for k in range(4)]}&#34;)
             break
 
     # ---------- [3] Compare to 15D GLOBAL_MIN ----------
-    print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-    print(&quot;[3] 15D GLOBAL_MIN vs 20D BEST&quot;)
-    print(f&quot;{&#x27;=&#x27;*78}&quot;)
+    print(f&#34;\n{&#39;=&#39;*78}&#34;)
+    print(&#34;[3] 15D GLOBAL_MIN vs 20D BEST&#34;)
+    print(f&#34;{&#39;=&#39;*78}&#34;)
     # 15D GLOBAL_MIN: S=676.78, flat=2, a=(14.31,12.79,13.98,13.98,12.79)
-    print(f&quot;  15D GLOBAL_MIN: S=676.78, flat=2&quot;)
-    print(f&quot;  20D BEST:       S={best[&#x27;S&#x27;]:.4f}, flat={best[&#x27;flat&#x27;]}&quot;)
-    print(f&quot;  Drop:            {(676.78 - best[&#x27;S&#x27;])/676.78 * 100:.1f}%&quot;)
+    print(f&#34;  15D GLOBAL_MIN: S=676.78, flat=2&#34;)
+    print(f&#34;  20D BEST:       S={best[&#39;S&#39;]:.4f}, flat={best[&#39;flat&#39;]}&#34;)
+    print(f&#34;  Drop:            {(676.78 - best[&#39;S&#39;])/676.78 * 100:.1f}%&#34;)
     
     # ---------- [4] Flat=12 case ----------
-    flat12 = [r for r in all_20d if r[&#x27;flat&#x27;] &gt;= 10]
+    flat12 = [r for r in all_20d if r[&#39;flat&#39;] &gt;= 10]
     if flat12:
-        f12 = min(flat12, key=lambda r: r[&#x27;S&#x27;])
-        print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-        print(f&quot;[4] FLAT-RICH 20D RESULT: S={f12[&#x27;S&#x27;]:.4f}, flat={f12[&#x27;flat&#x27;]}&quot;)
-        print(f&quot;{&#x27;=&#x27;*78}&quot;)
-        x12 = f12[&#x27;x&#x27;]
+        f12 = min(flat12, key=lambda r: r[&#39;S&#39;])
+        print(f&#34;\n{&#39;=&#39;*78}&#34;)
+        print(f&#34;[4] FLAT-RICH 20D RESULT: S={f12[&#39;S&#39;]:.4f}, flat={f12[&#39;flat&#39;]}&#34;)
+        print(f&#34;{&#39;=&#39;*78}&#34;)
+        x12 = f12[&#39;x&#39;]
         V12 = vertices_20d(x12)
         V4s12 = simplex_4volumes(V12)
-        print(f&quot;  min4V = {V4s12.min():.3e}&quot;)
-        print(f&quot;  flat triangles ({f12[&#x27;flat&#x27;]}):&quot;)
-        for ft in sorted(f12[&#x27;flats&#x27;]):
-            print(f&quot;    {ft}&quot;)
+        print(f&#34;  min4V = {V4s12.min():.3e}&#34;)
+        print(f&#34;  flat triangles ({f12[&#39;flat&#39;]}):&#34;)
+        for ft in sorted(f12[&#39;flats&#39;]):
+            print(f&#34;    {ft}&#34;)
     else:
-        print(f&quot;\n[4] No flat&gt;=10 results found in current run&quot;)
+        print(f&#34;\n[4] No flat&gt;=10 results found in current run&#34;)
 
-print(f&quot;\n{&#x27;=&#x27;*78}&quot;)
-print(&quot;DONE -- copy the full console output for analysis&quot;)
-print(f&quot;{&#x27;=&#x27;*78}&quot;)
+print(f&#34;\n{&#39;=&#39;*78}&#34;)
+print(&#34;DONE -- copy the full console output for analysis&#34;)
+print(f&#34;{&#39;=&#39;*78}&#34;)
 ```
 
 Hmm, this is quite long. Let me try to trim while keeping the key analyses.
 
-Actually the code above is quite comprehensive. Let me think about what&#x27;s most important:
+Actually the code above is quite comprehensive. Let me think about what&#39;s most important:
 
 1. **Re-optimize tightly** — the success=False needs to be fixed or explained
 2. **|(x₃,x₄)| check** — this is the key question about what the 20D freedom did
@@ -825,20 +845,20 @@ Actually the code above is quite comprehensive. Let me think about what&#x27;s m
 Let me also think about the interpretation. The user needs to understand:
 - Why does S drop 51%? (because the (x₃,x₄) freedom was hiding better geometry)
 - Is the 15D constraint physical? (yes, it came from parametrization P_j = (a_j, b_j, cos φ, sin φ), which puts P_j on a unit circle in the (x₃,x₄) plane)
-- What does |(x₃,x₄)| ≠ 1 mean physically? (P_j is at different &quot;heights&quot; in the 4D space, not all at height 1)
+- What does |(x₃,x₄)| ≠ 1 mean physically? (P_j is at different &#34;heights&#34; in the 4D space, not all at height 1)
 
 Actually let me reconsider the physical interpretation. In the original construction:
 - O = (0,0,0,0)
 - A = (1,0,0,0), B = (0,1,0,0)
 - P_j = (a_j, b_j, cos φ_j, sin φ_j)
 
-The (x₃,x₄) part is on the unit circle. Why? In 029-032, this was chosen to move the P_j vertices away from the (a_j, b_j) plane where they&#x27;d be degenerate with O, A, B.
+The (x₃,x₄) part is on the unit circle. Why? In 029-032, this was chosen to move the P_j vertices away from the (a_j, b_j) plane where they&#39;d be degenerate with O, A, B.
 
 But the (x₃,x₄) = (cos φ, sin φ) choice forces |(x₃,x₄)| = 1 exactly. This is arbitrary.
 
 In 20D, |(x₃,x₄)| can vary per vertex. This is more general.
 
-If in the 20D minimum, all |(x₃,x₄)| = c (same value), then it&#x27;s like a uniform scale in the (x₃,x₄) plane. If they&#x27;re different, the geometry is truly 4D-irregular.
+If in the 20D minimum, all |(x₃,x₄)| = c (same value), then it&#39;s like a uniform scale in the (x₃,x₄) plane. If they&#39;re different, the geometry is truly 4D-irregular.
 
 OK, let me finalize the response. Key points:
 
@@ -862,16 +882,16 @@ Then I should keep the response reasonably tight.
 
 Let me finalize the code. The one issue I noticed — I need to make sure the 15D GLOBAL_MIN is reproduced (S=676.78), and then get the 20D results properly.
 
-Actually, let me think about the &quot;success=False&quot; issue more carefully:
+Actually, let me think about the &#34;success=False&#34; issue more carefully:
 - trust-constr with maxiter=300 in 054 — likely hit maxiter
 - Need to increase maxiter significantly (2000+)
 - gtol, xtol should be tighter (1e-10 or 1e-12)
 
-Also, the flat=12 case in 054 was start 9. I don&#x27;t know its x-vector. But I can re-generate it by running the same seed and conditions.
+Also, the flat=12 case in 054 was start 9. I don&#39;t know its x-vector. But I can re-generate it by running the same seed and conditions.
 
 Actually, better approach: just re-run the multi-start with tight tolerances and collect results. Let me be careful about reconstruction.
 
-Hmm, but 054&#x27;s start 1 gave the best S=332.86. I want to preserve that. The x vector wasn&#x27;t printed. So I need to recover it. Either:
+Hmm, but 054&#39;s start 1 gave the best S=332.86. I want to preserve that. The x vector wasn&#39;t printed. So I need to recover it. Either:
 - Re-optimize from 15D GLOBAL_MIN converted (which was start 0, gave S=334.28)
 - Or re-generate the random seed 777 sequence
 
@@ -879,17 +899,17 @@ Both should work. Let me use both approaches.
 
 Wait, but start 1 was flat_rich 15D converted, which gave S=332.86. And start 0 was GLOBAL_MIN 15D converted, giving S=334.28. So the flat_rich 15D point, when allowed 20D freedom, gives a LOWER minimum than GLOBAL_MIN 15D!
 
-That&#x27;s very interesting: the 15D index-1 saddle (FLAT_RICH) becomes a better 20D starting point than the 15D minimum (GLOBAL_MIN).
+That&#39;s very interesting: the 15D index-1 saddle (FLAT_RICH) becomes a better 20D starting point than the 15D minimum (GLOBAL_MIN).
 
 Let me include this in the analysis and code.
 
-OK let me finalize. I&#x27;ll trim the code a bit and make it comprehensive.
+OK let me finalize. I&#39;ll trim the code a bit and make it comprehensive.
 
-Actually one more concern: the code with num_hess 20x20 is O(20^2) ~ 400 evaluations of S_20d per Hessian. That&#x27;s fine. And 15D num_hess is 15^2 ~ 225 evals. All manageable.
+Actually one more concern: the code with num_hess 20x20 is O(20^2) ~ 400 evaluations of S_20d per Hessian. That&#39;s fine. And 15D num_hess is 15^2 ~ 225 evals. All manageable.
 
 But the multi-start with trust-constr takes a while. Let me limit to 5 starts per method.
 
-Actually let me not run too many starts. Better: take the 5 &quot;good&quot; starts from 054 (S&lt;350) and re-optimize each with 2 methods and tighter tolerance. And also try the 2 previous 15D points converted to 20D.
+Actually let me not run too many starts. Better: take the 5 &#34;good&#34; starts from 054 (S&lt;350) and re-optimize each with 2 methods and tighter tolerance. And also try the 2 previous 15D points converted to 20D.
 
 Total: 5 x 2 = 10 optimization runs. Should be fast.
 
@@ -898,16 +918,16 @@ Let me finalize:
 ```python
 # Best starts from 054 (approximate reconstruction)
 starts = [
-    (&quot;15D_GLOBAL&quot;, p20_global_15d),
-    (&quot;15D_FLATRICH&quot;, p20_flat_15d),
+    (&#34;15D_GLOBAL&#34;, p20_global_15d),
+    (&#34;15D_FLATRICH&#34;, p20_flat_15d),
     # starts 2-4 from rng(777) random sequence
-    (&quot;rand_0&quot;, ...),
-    (&quot;rand_1&quot;, ...),
-    (&quot;rand_2&quot;, ...),
+    (&#34;rand_0&#34;, ...),
+    (&#34;rand_1&#34;, ...),
+    (&#34;rand_2&#34;, ...),
 ]
 ```
 
-Hmm, actually the flat=12 case was start 9, not in 0-4. So I&#x27;ll miss it. But the user should know about it, and might want to explore it separately.
+Hmm, actually the flat=12 case was start 9, not in 0-4. So I&#39;ll miss it. But the user should know about it, and might want to explore it separately.
 
 Alternative approach: run multi-start with 10-15 starts, tight tolerances, trust-constr, and check if flat=12 reappears.
 
@@ -928,7 +948,7 @@ Let me finalize the code:
 # - [4] Compare 15D vs 20D
 ```
 
-Actually, let me simplify. I&#x27;ll do:
+Actually, let me simplify. I&#39;ll do:
 - 2 starts (15D GLOBAL, 15D FLATRICH) + 8 random (with a fresh seed)
 - Tight trust-constr (maxiter=2000, gtol=1e-10)
 - Characterize results
@@ -952,13 +972,13 @@ OK final code plan:
 # [3] flat=12 case: multi-start with tight tolerance, look for flat&gt;=10
 ```
 
-I&#x27;ll keep the code as-is above but maybe trim. Let me just go with it.
+I&#39;ll keep the code as-is above but maybe trim. Let me just go with it.
 
-Let me count the length... it&#x27;s substantial but that&#x27;s expected for this analysis.
+Let me count the length... it&#39;s substantial but that&#39;s expected for this analysis.
 
-Actually let me streamline: I&#x27;ll skip the &quot;compare 15D vs 20D&quot; section details since 20D parameters will show |(x3,x4)| values, and that&#x27;s the key comparison.
+Actually let me streamline: I&#39;ll skip the &#34;compare 15D vs 20D&#34; section details since 20D parameters will show |(x3,x4)| values, and that&#39;s the key comparison.
 
-Final code I&#x27;ll use:
+Final code I&#39;ll use:
 
 Hmm, thinking more, let me make the code shorter and more focused. Key sections:
 
@@ -972,12 +992,16 @@ Let me trim aggressively:
 # (J) 20D minimum verification
 ```
 
-Let me just go with what I have but trim comments. Actually it&#x27;s fine, comprehensive is good.
+Let me just go with what I have but trim comments. Actually it&#39;s fine, comprehensive is good.
 
-One thing I want to add: check if the 20D result is &quot;on the unit circle&quot; for any P_j — i.e., if |(x₃,x₄)| = 1 for some P_j but not others. That would be very informative.
+One thing I want to add: check if the 20D result is &#34;on the unit circle&#34; for any P_j — i.e., if |(x₃,x₄)| = 1 for some P_j but not others. That would be very informative.
 
-OK let me write the final response.</div></div></div></details>
-          <div class="md-body"><h1>Konsolitulosteen analyysi — λH_V korjasi diagnoosin, ja 20D vapautti geometrian</h1>
+OK let me write the final response.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Konsolitulosteen analyysi — λH_V korjasi diagnoosin, ja 20D vapautti geometrian</h1>
 <p>Neljä keskeistä löydöstä, joista jokainen muuttaa kuvaa.</p>
 <h2>1. 15D-diagnoosi kääntyi</h2>
 <p>Kun lisäsin oikean Lagrangen Hessian <code>H_L = H_S − λH_V</code>, tulos muuttui:</p>
@@ -1401,15 +1425,24 @@ print(&quot;=&quot;*78)
 <li><strong>25D edge-length formalism</strong>: jos haluat vapauttaa vielä enemmän (25 särmän pituudet parametreina), mutta 20D on jo luonnollinen parametrisaatio tälle kompleksille</li>
 </ul>
 <p>Kun olet ajanut tämän, kopioi konsolituloste takaisin — analysoin tulokset ja ehdotan seuraavaa askelta.</p></div>
-          <div class="colab-box"><div><strong>📓 Colab-työkirja:</strong> <code>qg_053_20d_minimum_verification.ipynb</code></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_053_20d_minimum_verification.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a><a class="badge" href="../notebooks/qg_053_20d_minimum_verification.ipynb">Lataa .ipynb</a><a class="badge ok" href="059.html">Tulosten analyysi → #059</a></div></div>
-          
-        </section>
 
-        <nav class="pager"><a href="057.html">← #057</a><a href="../index.html">↑ Arkisto</a><a href="059.html">#059 →</a></nav>
-        
+  <div class="colab-box">
+    <div><strong>📓 Colab-työkirja:</strong> <code>qg_053_20d_minimum_verification.ipynb</code></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <a class="badge accent" href="https://colab.research.google.com/github/stochastic-philosophy/qg-holonomy/blob/main/docs/notebooks/qg_053_20d_minimum_verification.ipynb" target="_blank" rel="noopener">Avaa Colabissa</a>
+      <a class="badge" href="../notebooks/qg_053_20d_minimum_verification.ipynb">Lataa .ipynb</a>
+<a class="badge ok" href="059.html">Tulosten analyysi → #059</a>    </div>
+  </div>
+
+</section>
+
+<nav class="pager">
+<a href="057.html">← #057</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="059.html">#059 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

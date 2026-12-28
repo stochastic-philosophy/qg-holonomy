@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#046 Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,44 +24,54 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/046.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#046 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:31</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/046.md">clean/046.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:31</span></div>
-          <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap"><span class="badge">📎 046-koodi-konsolituloste.md</span></div>
-          <div class="md-body"><p>Liiteenä tulokset.</p></div>
-          <details class="fold"><summary><span>🖥️ Konsolituloste: 044-koodi-konsolituloste.md</span><span style="font-weight:400;font-size:0.8rem">(117 riviä)</span></summary><div class="fold-body"><div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">Työkirja: <a href="../notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb">qg_044_two_perturbations_and_phi1_scan.ipynb</a> · Koodivuoro <a href="045.html">#045</a> · <a href="../artifacts/044-koodi-konsolituloste.md">Avaa raakatiedosto</a></div><pre style="margin:0;max-height:460px;overflow:auto"><code>Triangles reconstructed: 40 (expected 40)
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#046 · QG 02 (042–056) S⁴ &amp; 21D Regge</span><span>2026-12-19 22:31</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/046.md">clean/046.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 22:31</span></div>
+  <div style="margin-bottom:10px;display:flex;gap:6px;flex-wrap:wrap">
+<span class="badge">📎 046-koodi-konsolituloste.md</span>  </div>
+  <div class="md-body"><p>Liiteenä tulokset.</p></div>
+  <details class="fold">
+    <summary>
+      <span>🖥️ Konsolituloste: 044-koodi-konsolituloste.md</span>
+      <span style="font-weight:400;font-size:0.8rem">(117 riviä)</span>
+    </summary>
+    <div class="fold-body">
+      <div style="margin-bottom:8px;font-size:0.84rem;color:var(--muted)">
+        Työkirja: <a href="../notebooks/qg_044_two_perturbations_and_phi1_scan.ipynb">qg_044_two_perturbations_and_phi1_scan.ipynb</a>
+ · Koodivuoro <a href="045.html">#045</a>        · <a href="../artifacts/044-koodi-konsolituloste.md">Avaa raakatiedosto</a>
+      </div>
+      <pre style="margin:0;max-height:460px;overflow:auto"><code>Triangles reconstructed: 40 (expected 40)
 
 ========================================================================
 BASELINE  (default parameters)
 ========================================================================
 Flat triangles found: 8 (expected 8)
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)  δ = 0.000e+00
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)  δ = 0.000e+00
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)  δ = 0.000e+00
-  (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)  δ = -8.882e-16
-  (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)  δ = -8.882e-16
-  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)  δ = 0.000e+00
-  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)  δ = 2.665e-15
-  (&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)  δ = 1.865e-14
+  (&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)  δ = 0.000e+00
+  (&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)  δ = 0.000e+00
+  (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)  δ = 0.000e+00
+  (&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)  δ = -8.882e-16
+  (&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)  δ = -8.882e-16
+  (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)  δ = 0.000e+00
+  (&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)  δ = 2.665e-15
+  (&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)  δ = 1.865e-14
 Match CURRENT_STATE 8-list: True
 
 ========================================================================
@@ -71,30 +81,30 @@ Match CURRENT_STATE 8-list: True
 --- phi1 - 0.5 ---
   total flats: 10   new: 4   lost: 2
   NEW flats:
-    + (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 8.881784e-16
-    + (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 8.881784e-16
-    + (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   δ = 0.000000e+00
-    + (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   δ = -3.552714e-15
+    + (&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)   δ = 8.881784e-16
+    + (&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)   δ = 8.881784e-16
+    + (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)   δ = 0.000000e+00
+    + (&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)   δ = -3.552714e-15
   LOST flats:
-    - (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -1.253909e-01
-    - (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02
+    - (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)   δ = -1.253909e-01
+    - (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)   δ = 4.862878e-02
   suspicious triangles:
-    (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -1.253909e-01   flat? False
-    (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02   flat? False
+    (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)   δ = -1.253909e-01   flat? False
+    (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)   δ = 4.862878e-02   flat? False
 
 --- phi3 + 0.5 ---
   total flats: 10   new: 4   lost: 2
   NEW flats:
-    + (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 1.776357e-15
-    + (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   δ = 1.776357e-15
-    + (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   δ = 0.000000e+00
-    + (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   δ = 3.552714e-15
+    + (&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)   δ = 1.776357e-15
+    + (&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)   δ = 1.776357e-15
+    + (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)   δ = 0.000000e+00
+    + (&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)   δ = 3.552714e-15
   LOST flats:
-    - (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -3.315370e-01
-    - (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02
+    - (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)   δ = -3.315370e-01
+    - (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)   δ = 4.862878e-02
   suspicious triangles:
-    (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)   δ = -3.315370e-01   flat? False
-    (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)   δ = 4.862878e-02   flat? False
+    (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)   δ = -3.315370e-01   flat? False
+    (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)   δ = 4.862878e-02   flat? False
 
 ========================================================================
 (B)  SCAN phi_1 in [-1, +1]   (N=401)
@@ -104,73 +114,83 @@ NaNs (degenerate configs): 0
 --- per-triangle classification ---
 triangle                         min|δ|    @phi1*  flat_pts  status
 -----------------------------------------------------------------------------------------------
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)              0.000e+00   +0.7000        99  INTERVALS: [+0.5050,+1.0000]
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)              0.000e+00   -0.9850       401  ALWAYS_FLAT
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)              0.000e+00   -0.3950       288  INTERVALS: [-0.4400,+1.0000]
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)              0.000e+00   +0.6650        99  INTERVALS: [+0.5050,+1.0000]
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)              0.000e+00   +0.5200        99  INTERVALS: [+0.5050,+1.0000]
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)             0.000e+00   -0.4450       290  INTERVALS: [-0.4500,+1.0000]
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             0.000e+00   -1.0000       211  INTERVALS: [-1.0000,-0.4500], [+0.5000,+1.0000]
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)             0.000e+00   -0.8150       301  INTERVALS: [-1.0000,+0.5000]
-(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             3.553e-15   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
-(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)             1.865e-14   -1.0000       301  INTERVALS: [-1.0000,+0.5000]
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            0.000e+00   -0.4450         2  INTERVALS: [-0.4500,-0.4400]
-(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            5.329e-15   +0.5050         1  INTERVALS: [+0.5000,+0.5050]
+(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)               0.000e+00   -0.9950       401  ALWAYS_FLAT
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)              0.000e+00   +0.7000        99  INTERVALS: [+0.5050,+1.0000]
+(&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)              0.000e+00   -0.9850       401  ALWAYS_FLAT
+(&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)              0.000e+00   -0.3950       288  INTERVALS: [-0.4400,+1.0000]
+(&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)              0.000e+00   +0.6650        99  INTERVALS: [+0.5050,+1.0000]
+(&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)              0.000e+00   +0.5200        99  INTERVALS: [+0.5050,+1.0000]
+(&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
+(&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)              0.000e+00   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)              0.000e+00   -0.9900       301  INTERVALS: [-1.0000,+0.5000]
+(&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)             0.000e+00   -0.4450       290  INTERVALS: [-0.4500,+1.0000]
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)             0.000e+00   -1.0000       211  INTERVALS: [-1.0000,-0.4500], [+0.5000,+1.0000]
+(&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)             0.000e+00   -0.8150       301  INTERVALS: [-1.0000,+0.5000]
+(&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)             3.553e-15   -1.0000       111  INTERVALS: [-1.0000,-0.4500]
+(&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)             1.865e-14   -1.0000       301  INTERVALS: [-1.0000,+0.5000]
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)            0.000e+00   -0.4450         2  INTERVALS: [-0.4500,-0.4400]
+(&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)            5.329e-15   +0.5050         1  INTERVALS: [+0.5000,+0.5050]
 
 --- refined local minima (|δ|_grid &lt; 1e-2) ---
 triangle                          phi1*   |δ(phi1*)|
 -------------------------------------------------------
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;O&#x27;)               -0.995406   0.0000e+00
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)              +0.697639   4.4409e-15
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P2&#x27;)              -0.979234   0.0000e+00
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;)              -0.397358   0.0000e+00
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)              +0.669307   0.0000e+00
-(&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)              +0.522444   1.7764e-15
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              -0.992715   0.0000e+00
-(&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              -0.992379   0.0000e+00
-(&#x27;A&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             +0.044470   5.7892e-10
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)              -0.992715   0.0000e+00
-(&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P5&#x27;)              -0.992379   0.0000e+00
-(&#x27;B&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             +0.044470   5.7892e-10
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;)             -0.435000   0.0000e+00
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)             -0.996008   0.0000e+00
-(&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P5&#x27;)             -0.812223   1.7764e-15
-(&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)             -0.990000   3.5527e-15
-(&#x27;O&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)             -0.990000   1.8652e-14
-(&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)            -0.445035   0.0000e+00
-(&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)            +0.504388   1.7764e-15
+(&#39;A&#39;, &#39;B&#39;, &#39;O&#39;)               -0.995406   0.0000e+00
+(&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)              +0.697639   4.4409e-15
+(&#39;A&#39;, &#39;B&#39;, &#39;P2&#39;)              -0.979234   0.0000e+00
+(&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;)              -0.397358   0.0000e+00
+(&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)              +0.669307   0.0000e+00
+(&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)              +0.522444   1.7764e-15
+(&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)              -0.992715   0.0000e+00
+(&#39;A&#39;, &#39;O&#39;, &#39;P5&#39;)              -0.992379   0.0000e+00
+(&#39;A&#39;, &#39;P1&#39;, &#39;P4&#39;)             +0.044470   5.7892e-10
+(&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)              -0.992715   0.0000e+00
+(&#39;B&#39;, &#39;O&#39;, &#39;P5&#39;)              -0.992379   0.0000e+00
+(&#39;B&#39;, &#39;P1&#39;, &#39;P4&#39;)             +0.044470   5.7892e-10
+(&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;)             -0.435000   0.0000e+00
+(&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)             -0.996008   0.0000e+00
+(&#39;O&#39;, &#39;P1&#39;, &#39;P5&#39;)             -0.812223   1.7764e-15
+(&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)             -0.990000   3.5527e-15
+(&#39;O&#39;, &#39;P4&#39;, &#39;P5&#39;)             -0.990000   1.8652e-14
+(&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)            -0.445035   0.0000e+00
+(&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)            +0.504388   1.7764e-15
 
 --- explicit tracking of (A,B,P3) and (O,P1,P3) ---
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4400,+1.0000]
+  (&#39;A&#39;, &#39;B&#39;, &#39;P3&#39;): flat intervals = [-0.4400,+1.0000]
     around -0.4400: δ = -1.719e-02 → +7.017e-14
     around +1.0000: δ = +0.000e+00 → +0.000e+00
-  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P3&#x27;): flat intervals = [-0.4500,+1.0000]
+  (&#39;O&#39;, &#39;P1&#39;, &#39;P3&#39;): flat intervals = [-0.4500,+1.0000]
     around -0.4500: δ = +4.454e-02 → +0.000e+00
     around +1.0000: δ = +0.000e+00 → +0.000e+00
 
 --- triangles that become flat somewhere in [-1,+1] but are NOT in baseline 8 ---
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P1&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.7000
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P4&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.6650
-  (&#x27;A&#x27;, &#x27;B&#x27;, &#x27;P5&#x27;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.5200
-  (&#x27;A&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  (&#x27;B&#x27;, &#x27;O&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  (&#x27;O&#x27;, &#x27;P1&#x27;, &#x27;P4&#x27;)   flat_pts=211/401   min|δ|=0.000e+00 @ phi1=-1.0000
-  (&#x27;O&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   flat_pts=111/401   min|δ|=3.553e-15 @ phi1=-1.0000
-  (&#x27;P1&#x27;, &#x27;P3&#x27;, &#x27;P4&#x27;)   flat_pts=2/401   min|δ|=0.000e+00 @ phi1=-0.4450
-  (&#x27;P1&#x27;, &#x27;P4&#x27;, &#x27;P5&#x27;)   flat_pts=1/401   min|δ|=5.329e-15 @ phi1=+0.5050
+  (&#39;A&#39;, &#39;B&#39;, &#39;P1&#39;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.7000
+  (&#39;A&#39;, &#39;B&#39;, &#39;P4&#39;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.6650
+  (&#39;A&#39;, &#39;B&#39;, &#39;P5&#39;)   flat_pts=99/401   min|δ|=0.000e+00 @ phi1=+0.5200
+  (&#39;A&#39;, &#39;O&#39;, &#39;P4&#39;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#39;B&#39;, &#39;O&#39;, &#39;P4&#39;)   flat_pts=111/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#39;O&#39;, &#39;P1&#39;, &#39;P4&#39;)   flat_pts=211/401   min|δ|=0.000e+00 @ phi1=-1.0000
+  (&#39;O&#39;, &#39;P3&#39;, &#39;P4&#39;)   flat_pts=111/401   min|δ|=3.553e-15 @ phi1=-1.0000
+  (&#39;P1&#39;, &#39;P3&#39;, &#39;P4&#39;)   flat_pts=2/401   min|δ|=0.000e+00 @ phi1=-0.4450
+  (&#39;P1&#39;, &#39;P4&#39;, &#39;P5&#39;)   flat_pts=1/401   min|δ|=5.329e-15 @ phi1=+0.5050
 
 [DONE] copy the console output into the chat for analysis.
-</code></pre></div></details>
-        </section>
+</code></pre>
+    </div>
+  </details>
+</section>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:31</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 131.1 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 131.084374661 s</div><div class="thinking-text">The user ran the code and got results. Let me analyze carefully.
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 22:31</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 131.1 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 131.084374661 s</div>
+        <div class="thinking-text">The user ran the code and got results. Let me analyze carefully.
 
 Baseline confirmed 8 flats. Good.
 
@@ -180,7 +200,7 @@ Wait but δ values differ:
 - phi1-0.5: (A,B,P3) δ = -0.125, (O,P1,P3) δ = +0.0486
 - phi3+0.5: (A,B,P3) δ = -0.332, (O,P1,P3) δ = +0.0486
 
-Interesting - (O,P1,P3) has the same δ in both perturbations! That&#x27;s suspicious. Let me look at the scan.
+Interesting - (O,P1,P3) has the same δ in both perturbations! That&#39;s suspicious. Let me look at the scan.
 
 Scan results are very revealing! Let me look at intervals:
 
@@ -238,7 +258,7 @@ New flat triangles found in scan:
 - (P1,P3,P4): flat on [-0.45, -0.44] (2 pts, tiny interval!)
 - (P1,P4,P5): flat on [+0.5, +0.505] (1 pt, tiny interval!)
 
-The two triangles (P1,P3,P4) and (P1,P4,P5) are flat only at isolated points (within tolerance). These are likely &quot;touch&quot; events - either real isolated flat points or numerically near-flat.
+The two triangles (P1,P3,P4) and (P1,P4,P5) are flat only at isolated points (within tolerance). These are likely &#34;touch&#34; events - either real isolated flat points or numerically near-flat.
 
 Wait, refined minima shows:
 - (P1,P3,P4) at φ₁ = -0.445035, |δ| = 0.0000e+00 - truly flat!
@@ -249,36 +269,36 @@ These are isolated flat points (touching events).
 Interesting new observation: (A,P1,P4) and (B,P1,P4) have refined minima:
 - at φ₁ = +0.044470, |δ| = 5.7892e-10
 
-But they didn&#x27;t show up as INTERVALS or as &quot;becoming flat&quot; - they showed up in the &quot;refined minima&quot; list because |δ|_grid &lt; 1e-2 at some point. And indeed, |δ| goes down to 5.79e-10 at φ₁ = +0.0445, but this is not zero - so they are &quot;kissing zero&quot; but not exactly flat. Very close though! 5.79e-10 is way below tolerance 1e-6. Hmm, wait, the tolerance FLAT_THR = 1e-6 and 5.79e-10 &lt; 1e-6, so if the grid had a point at 0.0445 they would be classified as flat. But the grid was 401 pts spanning -1 to +1 with spacing 0.005, so 0.0445 is between grid points.
+But they didn&#39;t show up as INTERVALS or as &#34;becoming flat&#34; - they showed up in the &#34;refined minima&#34; list because |δ|_grid &lt; 1e-2 at some point. And indeed, |δ| goes down to 5.79e-10 at φ₁ = +0.0445, but this is not zero - so they are &#34;kissing zero&#34; but not exactly flat. Very close though! 5.79e-10 is way below tolerance 1e-6. Hmm, wait, the tolerance FLAT_THR = 1e-6 and 5.79e-10 &lt; 1e-6, so if the grid had a point at 0.0445 they would be classified as flat. But the grid was 401 pts spanning -1 to +1 with spacing 0.005, so 0.0445 is between grid points.
 
-Wait, the classification showed flat_pts = 0 for (A,P1,P4)? No, it&#x27;s not in the list at all! Let me re-check. The list of &quot;triangles that become flat somewhere&quot; includes... hmm, (A,P1,P4) and (B,P1,P4) are NOT in that list. But they ARE in the refined minima list. That means at the grid points, |δ| is never &lt; 1e-6 (which is why they&#x27;re not in the classification list as flat), but the refined minimum goes down to 5.79e-10.
+Wait, the classification showed flat_pts = 0 for (A,P1,P4)? No, it&#39;s not in the list at all! Let me re-check. The list of &#34;triangles that become flat somewhere&#34; includes... hmm, (A,P1,P4) and (B,P1,P4) are NOT in that list. But they ARE in the refined minima list. That means at the grid points, |δ| is never &lt; 1e-6 (which is why they&#39;re not in the classification list as flat), but the refined minimum goes down to 5.79e-10.
 
-So these are triangles that get very close to flat but don&#x27;t quite reach it on the grid, and the true minimum is 5.79e-10 which is &lt; 1e-6!
+So these are triangles that get very close to flat but don&#39;t quite reach it on the grid, and the true minimum is 5.79e-10 which is &lt; 1e-6!
 
 Hmm, but 5.79e-10 is not exactly zero like the other cases (which are 0.000e+00 or ~1e-15). This might be:
 1. A genuine near-flat configuration (could be exact flatness with a slight numerical issue)
-2. A real minimum that doesn&#x27;t quite reach zero
+2. A real minimum that doesn&#39;t quite reach zero
 
-The value 5.79e-10 is suspicious - too close to zero to be a &quot;real&quot; non-zero minimum in floating point. But it&#x27;s not as clean as the other cases. It&#x27;s worth investigating.
+The value 5.79e-10 is suspicious - too close to zero to be a &#34;real&#34; non-zero minimum in floating point. But it&#39;s not as clean as the other cases. It&#39;s worth investigating.
 
 Actually wait - looking at the min|δ| column in the classification list:
-- (A,P1,P4) and (B,P1,P4) don&#x27;t appear in classification list because flat_pts = 0 (never &lt; 1e-6 on grid).
+- (A,P1,P4) and (B,P1,P4) don&#39;t appear in classification list because flat_pts = 0 (never &lt; 1e-6 on grid).
 
-But refined minima shows 5.79e-10 &lt; 1e-6, so if refined, they&#x27;d be flat! This is an interesting near-flat case.
+But refined minima shows 5.79e-10 &lt; 1e-6, so if refined, they&#39;d be flat! This is an interesting near-flat case.
 
 Wait, actually let me re-check the refined minima list. The condition for the loop is `if av[j] &gt;= 1e-2: continue`. So any triangle with min|δ|_grid &lt; 1e-2 (but not necessarily &lt; 1e-6) enters the refined loop. So (A,P1,P4) and (B,P1,P4) had grid min &lt; 1e-2 but not &lt; 1e-6, and the refined scan shows they actually touch ~5.79e-10.
 
-That&#x27;s a NEW finding! Two more triangles &quot;touch&quot; flatness at isolated points around φ₁ = +0.0445.
+That&#39;s a NEW finding! Two more triangles &#34;touch&#34; flatness at isolated points around φ₁ = +0.0445.
 
 Wait, let me re-read: refined minima condition is `if av[j] &gt;= 1e-2: continue`. So if grid min is between 1e-6 and 1e-2, they enter refined loop but were classified with flat_pts=0.
 
 OK so (A,P1,P4) and (B,P1,P4): grid min between 1e-6 and 1e-2, refined min = 5.79e-10. Very interesting near-flat case!
 
-Hmm, 5.79e-10 is quite precisely zero-ish. But why 5.79e-10 instead of exactly 0 like the others? Because minimize_scalar has xatol=1e-9, so the returned x might not be the exact root. The function is |δ|, and near a minimum it&#x27;s V-shaped (if δ crosses zero), so bounded minimization can have error ~xatol.
+Hmm, 5.79e-10 is quite precisely zero-ish. But why 5.79e-10 instead of exactly 0 like the others? Because minimize_scalar has xatol=1e-9, so the returned x might not be the exact root. The function is |δ|, and near a minimum it&#39;s V-shaped (if δ crosses zero), so bounded minimization can have error ~xatol.
 
 Actually 5.79e-10 is very small - could well be exact flatness with slight numerical error. Worth flagging as possible flat.
 
-Let me also note: for (A,P1,P4), is it possible that there&#x27;s a genuine flat condition that wasn&#x27;t captured because the grid resolution wasn&#x27;t fine enough? The minimum is 5.79e-10 which is &lt; 1e-6 (FLAT_THR). So at the exact point, it IS flat by our criterion. But it&#x27;s a single isolated point (a &quot;touch&quot; event).
+Let me also note: for (A,P1,P4), is it possible that there&#39;s a genuine flat condition that wasn&#39;t captured because the grid resolution wasn&#39;t fine enough? The minimum is 5.79e-10 which is &lt; 1e-6 (FLAT_THR). So at the exact point, it IS flat by our criterion. But it&#39;s a single isolated point (a &#34;touch&#34; event).
 
 So the total picture for φ₁ scan:
 - ALWAYS flat (all 401 pts): 3 triangles - (A,B,O), (A,B,P2), and... wait, only 2!
@@ -326,11 +346,11 @@ These boundaries cluster around -0.45/-0.44 and +0.50/+0.505. Very close!
 
 The pair (-0.45, -0.44) - difference 0.01. And (+0.5, +0.505) - difference 0.005. These are within grid resolution (0.005).
 
-So it looks like there&#x27;s a critical value around -0.445 and +0.5025.
+So it looks like there&#39;s a critical value around -0.445 and +0.5025.
 
 What are these values? Let me think about the geometry. The flatness condition likely involves φ₁ + φ₃ = const or similar. Baseline φ₃ = π. If φ₁ = -π/... hmm, -0.445 ≈ -π/7. Hmm. Or -φ₃/... Let me think.
 
-Actually maybe the flatness condition is something like φ₁ + φ_j = 2π/n. Or maybe the flat triangles have some specific &quot;sum&quot; constraint.
+Actually maybe the flatness condition is something like φ₁ + φ_j = 2π/n. Or maybe the flat triangles have some specific &#34;sum&#34; constraint.
 
 Wait, the phases are: φ₁ = 0, φ₂ = π/2, φ₃ = π, φ₄ = 4π/3, φ₅ = 5π/3.
 
@@ -343,49 +363,49 @@ Actually, let me consider the flatness condition for e.g. (A,B,P3). The triangle
 
 Hmm, so P3 has w=0 when φ₃ = π. The triangle (A,B,P3) is flat in baseline. When does it stop being flat?
 
-If we vary φ₁ (which is P1&#x27;s angle), P3 stays at (27, 27, -1, 0). But wait, P1&#x27;s angle changes, and the flatness of (A,B,P3) depends on P1? That can&#x27;t be - P1 is not in the triangle (A,B,P3).
+If we vary φ₁ (which is P1&#39;s angle), P3 stays at (27, 27, -1, 0). But wait, P1&#39;s angle changes, and the flatness of (A,B,P3) depends on P1? That can&#39;t be - P1 is not in the triangle (A,B,P3).
 
 Wait, but the flatness δ_t for a triangle t = 2π - sum of dihedral angles of 4-simplices containing t. The 4-simplices containing (A,B,P3) are:
 - (O,A,B,P2,P3): contains (A,B,P3)
 - (O,A,B,P3,P4): contains (A,B,P3)
-- (O,A,P1,P2,P3): contains (A,B,P3) - wait no, contains (A,P1,P2,P3) which contains (A,B,P3)? No, it doesn&#x27;t contain B.
+- (O,A,P1,P2,P3): contains (A,B,P3) - wait no, contains (A,P1,P2,P3) which contains (A,B,P3)? No, it doesn&#39;t contain B.
 
 Let me re-check. Triangle (A,B,P3) is contained in 4-simplices that have both A, B, and P3:
 - (O,A,B,P2,P3): yes
 - (O,A,B,P3,P4): yes
 - (A,B,P1,P2,P3): yes
 - (A,B,P1,P3,P4): yes
-- (A,B,P1,P4,P5): no (doesn&#x27;t have P3)
+- (A,B,P1,P4,P5): no (doesn&#39;t have P3)
 
-So 4 simplices contain (A,B,P3). Each contributes a dihedral angle at the &quot;opposite edge&quot; to (A,B,P3).
+So 4 simplices contain (A,B,P3). Each contributes a dihedral angle at the &#34;opposite edge&#34; to (A,B,P3).
 
-For (O,A,B,P2,P3): opposite vertices are O and P2. The dihedral angle is at edge OP2... no wait, dihedral angle of a 4-simplex at a triangle: In 4D, a triangle&#x27;s dihedral angle is between the two tetrahedra sharing the triangle inside the 4-simplex. The 4-simplex has two tetrahedra containing (A,B,P3): (A,B,P3,O) and (A,B,P3,P2). The dihedral angle is between these two tetrahedra.
+For (O,A,B,P2,P3): opposite vertices are O and P2. The dihedral angle is at edge OP2... no wait, dihedral angle of a 4-simplex at a triangle: In 4D, a triangle&#39;s dihedral angle is between the two tetrahedra sharing the triangle inside the 4-simplex. The 4-simplex has two tetrahedra containing (A,B,P3): (A,B,P3,O) and (A,B,P3,P2). The dihedral angle is between these two tetrahedra.
 
-OK anyway, the important thing is that the flatness DOES depend on φ₁ through the simplices containing P1 as an &quot;extra&quot; vertex. When φ₁ = 0 (baseline), (A,B,P3) is flat. When φ₁ &lt; -0.44, it&#x27;s not flat. When φ₁ &gt; -0.44, it&#x27;s flat again.
+OK anyway, the important thing is that the flatness DOES depend on φ₁ through the simplices containing P1 as an &#34;extra&#34; vertex. When φ₁ = 0 (baseline), (A,B,P3) is flat. When φ₁ &lt; -0.44, it&#39;s not flat. When φ₁ &gt; -0.44, it&#39;s flat again.
 
-Interesting - so the flatness depends on φ₁ smoothly, and at φ₁ ≈ -0.44 there&#x27;s a transition. This suggests the dihedral sum varies smoothly with φ₁ and crosses 2π at -0.44.
+Interesting - so the flatness depends on φ₁ smoothly, and at φ₁ ≈ -0.44 there&#39;s a transition. This suggests the dihedral sum varies smoothly with φ₁ and crosses 2π at -0.44.
 
-So: flatness locus in φ₁-space is genuinely a manifold. For (A,B,P3), it&#x27;s the half-line φ₁ ∈ [-0.44, ∞) (at least within [-1, 1]). At the boundary, δ goes through zero smoothly.
+So: flatness locus in φ₁-space is genuinely a manifold. For (A,B,P3), it&#39;s the half-line φ₁ ∈ [-0.44, ∞) (at least within [-1, 1]). At the boundary, δ goes through zero smoothly.
 
-But wait, on the &quot;not flat&quot; side (φ₁ &lt; -0.44), δ ≠ 0. So (A,B,P3) is &quot;flat only for φ₁ ≥ -0.44&quot;. What happens at φ₁ → -∞? δ might stay small but not zero, or grow.
+But wait, on the &#34;not flat&#34; side (φ₁ &lt; -0.44), δ ≠ 0. So (A,B,P3) is &#34;flat only for φ₁ ≥ -0.44&#34;. What happens at φ₁ → -∞? δ might stay small but not zero, or grow.
 
 Actually for a single triangle, the flatness locus is a 1D submanifold (in the full φ-space), which intersects the φ₁-axis at specific points/intervals.
 
-For (A,B,P3), the flat locus is φ₁ ∈ [-0.44, ∞). That&#x27;s a HALF-LINE. That&#x27;s interesting - why is it not a closed interval?
+For (A,B,P3), the flat locus is φ₁ ∈ [-0.44, ∞). That&#39;s a HALF-LINE. That&#39;s interesting - why is it not a closed interval?
 
-Actually, at the boundary -0.44, δ crosses zero. If δ goes negative on one side and positive on the other, or if it&#x27;s tangent... looking at the output:
+Actually, at the boundary -0.44, δ crosses zero. If δ goes negative on one side and positive on the other, or if it&#39;s tangent... looking at the output:
 ```
 around -0.4400: δ = -1.719e-02 → +7.017e-14
 ```
-So at φ₁ = -0.44 grid point, δ = 7.017e-14 ≈ 0 (flat). One grid step below (φ₁ = -0.445), δ = -1.719e-02. So δ goes from -0.017 to 0 in one step. So δ crosses through zero at exactly -0.44 (or very close). Actually it seems δ is exactly zero AT -0.44 and negative just below. So the flatness is &quot;closed&quot; at -0.44 on the low side.
+So at φ₁ = -0.44 grid point, δ = 7.017e-14 ≈ 0 (flat). One grid step below (φ₁ = -0.445), δ = -1.719e-02. So δ goes from -0.017 to 0 in one step. So δ crosses through zero at exactly -0.44 (or very close). Actually it seems δ is exactly zero AT -0.44 and negative just below. So the flatness is &#34;closed&#34; at -0.44 on the low side.
 
 For (O,P1,P3): similar. At -0.45: δ = 0, at -0.455: δ = +0.0445. So crossing at -0.45.
 
 These two boundaries (-0.44 and -0.45) differ by 0.01 which is 2 grid steps. Interesting - so they might actually be the SAME root but with different numerical precision, OR they might be distinct roots.
 
-Hmm. Actually since these are two different triangles, they likely have distinct flatness loci. But the fact that they&#x27;re close (-0.44 vs -0.45) suggests the flatness conditions are related.
+Hmm. Actually since these are two different triangles, they likely have distinct flatness loci. But the fact that they&#39;re close (-0.44 vs -0.45) suggests the flatness conditions are related.
 
-Let me look at the &quot;new&quot; triangles near these boundaries:
+Let me look at the &#34;new&#34; triangles near these boundaries:
 - (A,O,P4): flat on [-1.0, -0.45] (boundary at -0.45)
 - (B,O,P4): flat on [-1.0, -0.45]
 - (O,P1,P4): flat on [-1.0, -0.45] and [+0.5, +1.0]
@@ -401,11 +421,11 @@ And at +0.5, (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5) go out of flat (moving up)
 
 At +0.505, (A,B,P1), (A,B,P4), (A,B,P5) go into flat, and (P1,P4,P5) touches flat.
 
-So there&#x27;s a nice pairing: at each boundary, some triangles lose flatness and others gain flatness simultaneously. This is VERY suggestive of the &quot;monodromy&quot;/&quot;singularity crossing&quot; picture - the total number of flat triangles stays roughly conserved, or at least the flatness condition is shared.
+So there&#39;s a nice pairing: at each boundary, some triangles lose flatness and others gain flatness simultaneously. This is VERY suggestive of the &#34;monodromy&#34;/&#34;singularity crossing&#34; picture - the total number of flat triangles stays roughly conserved, or at least the flatness condition is shared.
 
 Total flat triangles at various φ₁ values:
 - φ₁ = 0 (baseline): 8
-- φ₁ = -0.7: let me count. Let&#x27;s see which are flat:
+- φ₁ = -0.7: let me count. Let&#39;s see which are flat:
   - (A,B,O): always
   - (A,B,P2): always
   - (A,B,P3): flat if φ₁ ≥ -0.44, so no
@@ -478,7 +498,7 @@ Wait, in the transition from -0.7 to 0 (baseline):
 - Net: -1, from 10 to 9? But baseline is 8.
 
 Hmm, let me recheck. Between -0.5 and 0:
-- φ₁ passes -0.45: (O,P1,P3) becomes flat (moving up), (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) become non-flat... wait (O,P1,P4) is flat on [-1.0, -0.45] AND [+0.5, +1.0], so between -0.45 and +0.5 it&#x27;s NOT flat. So at -0.45 (moving up), (O,P1,P4) goes from flat to non-flat.
+- φ₁ passes -0.45: (O,P1,P3) becomes flat (moving up), (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) become non-flat... wait (O,P1,P4) is flat on [-1.0, -0.45] AND [+0.5, +1.0], so between -0.45 and +0.5 it&#39;s NOT flat. So at -0.45 (moving up), (O,P1,P4) goes from flat to non-flat.
   
   Losses at -0.45: (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) = 4 losses
   Gains at -0.45: (O,P1,P3) = 1 gain
@@ -509,7 +529,7 @@ Hmm, let me recheck. Between -0.5 and 0:
 
   Count: (A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5) = 8 flats
 
-So at φ₁ = -0.4, we have 8 flats. Wait, at -0.5 we had 10, at -0.4 we have 8, so net -2. But I computed -3 + 1 = -2 above. Yes, matches (-4 losses, +1... wait I said +1 for (O,P1,P3), that&#x27;s 4-1=3 losses... let me recheck.
+So at φ₁ = -0.4, we have 8 flats. Wait, at -0.5 we had 10, at -0.4 we have 8, so net -2. But I computed -3 + 1 = -2 above. Yes, matches (-4 losses, +1... wait I said +1 for (O,P1,P3), that&#39;s 4-1=3 losses... let me recheck.
 
 At -0.5: (O,P1,P3) is flat? φ₁ = -0.5 &lt; -0.45, so NO, not flat.
 At -0.4: (O,P1,P3) is flat? -0.4 &gt; -0.45, YES flat.
@@ -548,14 +568,14 @@ At -0.4, count: 8 flats as above.
 
 Difference: 10 - 8 = 2, so 2 losses net. But I said 4 losses + 1 gain = 3 losses.
 
-Let me re-examine (O,P1,P4). At -0.5: yes flat. At -0.4: no flat? Wait, &quot;flat on [-1.0, -0.45] and [+0.5, +1.0]&quot;. At -0.4, it&#x27;s neither ≤ -0.45 nor ≥ 0.5, so not flat. Correct.
+Let me re-examine (O,P1,P4). At -0.5: yes flat. At -0.4: no flat? Wait, &#34;flat on [-1.0, -0.45] and [+0.5, +1.0]&#34;. At -0.4, it&#39;s neither ≤ -0.45 nor ≥ 0.5, so not flat. Correct.
 
 (O,P3,P4): ≤ -0.45. At -0.5 yes, at -0.4 no. Lost.
 
 (A,O,P4): ≤ -0.45. At -0.5 yes, at -0.4 no. Lost.
 (B,O,P4): same. Lost.
 
-That&#x27;s 4 losses.
+That&#39;s 4 losses.
 
 (O,P1,P3): ≥ -0.45. At -0.5 no, at -0.4 yes. Gain.
 
@@ -570,15 +590,15 @@ OK so at φ₁ = -0.4, we have 8 flats, same count as baseline φ₁ = 0.
 And at φ₁ = -0.5 we have 10 flats.
 At φ₁ = -0.44/-0.45 we have transitions.
 
-Wait, but between -0.5 and -0.4 we pass through -0.45 and -0.44. Let&#x27;s see:
-- At -0.45 exactly: (O,P1,P3) becomes flat (its boundary). (A,O,P4), (B,O,P4), (O,P3,P4) cease to be flat (their boundary is ≤ -0.45, so at -0.45 they&#x27;re flat, but just above they&#x27;re not).
+Wait, but between -0.5 and -0.4 we pass through -0.45 and -0.44. Let&#39;s see:
+- At -0.45 exactly: (O,P1,P3) becomes flat (its boundary). (A,O,P4), (B,O,P4), (O,P3,P4) cease to be flat (their boundary is ≤ -0.45, so at -0.45 they&#39;re flat, but just above they&#39;re not).
   
-Hmm, interval definitions: &quot;flat on [-1.0, -0.45]&quot; means closed interval? Or is -0.45 the last flat point?
+Hmm, interval definitions: &#34;flat on [-1.0, -0.45]&#34; means closed interval? Or is -0.45 the last flat point?
 
 For (A,O,P4): flat on [-1.0, -0.45]. So at φ₁ = -0.45, flat. At -0.45+ε, not flat.
 For (O,P1,P3): flat on [-0.45, +1.0]. So at φ₁ = -0.45, flat. At -0.45-ε, not flat.
 
-So at exactly φ₁ = -0.45, both (A,O,P4) and (O,P1,P3) are flat, giving an &quot;extra&quot; flat triangle.
+So at exactly φ₁ = -0.45, both (A,O,P4) and (O,P1,P3) are flat, giving an &#34;extra&#34; flat triangle.
 
 But close to -0.45 (just above), we lose (A,O,P4), (B,O,P4), (O,P1,P4), (O,P3,P4) and gain (O,P1,P3). Net -3.
 
@@ -598,7 +618,7 @@ Now going from 0 to +0.5: no transitions until 0.5. So still 8 flats.
 
 At +0.5: (A,O,P5), (B,O,P5), (O,P1,P5), (O,P4,P5) go out of flat (boundary ≤ 0.5). (O,P1,P4) enters flat (its second interval [+0.5, +1.0]). Net: -4 + 1 = -3.
 
-Wait but (O,P1,P4) enters flat, that&#x27;s +1 gain.
+Wait but (O,P1,P4) enters flat, that&#39;s +1 gain.
 
 So at +0.5+: 8 - 4 + 1 = 5 flats? Let me count at φ₁ = +0.6:
 
@@ -622,7 +642,7 @@ Count: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,
 
 Hmm, but at 0.6 I said 8, and going from +0.5+ (starting point) I need to check the transition at +0.505.
 
-At +0.5+: (A,B,P1), (A,B,P4), (A,B,P5) are NOT flat yet (they need ≥ 0.505). (P1,P4,P5) not flat yet. So we need to see what&#x27;s flat just above 0.5.
+At +0.5+: (A,B,P1), (A,B,P4), (A,B,P5) are NOT flat yet (they need ≥ 0.505). (P1,P4,P5) not flat yet. So we need to see what&#39;s flat just above 0.5.
 
 Let me check at φ₁ = +0.501:
 
@@ -648,15 +668,15 @@ So at φ₁ = +0.501 we have 5 flats!
 
 But wait, at φ₁ = +0.5 exactly: (A,O,P5) is flat (≤ 0.5), but (O,P1,P4) is also flat (≥ 0.5). And (A,B,P1) is NOT flat (needs ≥ 0.505).
 
-At 0.5: 8 flats (same as baseline). At 0.501: 5 flats. At 0.505: (A,B,P1), (A,B,P4), (A,B,P5) come back? Wait no, they need ≥ 0.505. So at 0.505 they&#x27;d be flat? Actually the interval was &quot;≥ 0.505&quot; meaning starting at grid point 0.505. But the exact root might be at 0.5044 or similar (from refined minima).
+At 0.5: 8 flats (same as baseline). At 0.501: 5 flats. At 0.505: (A,B,P1), (A,B,P4), (A,B,P5) come back? Wait no, they need ≥ 0.505. So at 0.505 they&#39;d be flat? Actually the interval was &#34;≥ 0.505&#34; meaning starting at grid point 0.505. But the exact root might be at 0.5044 or similar (from refined minima).
 
-From refined minima: (A,B,P5) at φ₁ = 0.5224, |δ| = 1.78e-15. Hmm, that&#x27;s the minimum, but the grid showed flat_pts starting at 0.505. So there might be TWO crossings - the boundary of the interval is not necessarily the exact root.
+From refined minima: (A,B,P5) at φ₁ = 0.5224, |δ| = 1.78e-15. Hmm, that&#39;s the minimum, but the grid showed flat_pts starting at 0.505. So there might be TWO crossings - the boundary of the interval is not necessarily the exact root.
 
-Hmm actually wait, the &quot;INTERVALS: [+0.505, +1.0]&quot; for (A,B,P1) means the grid points from 0.505 to 1.0 inclusive are flat. The exact root might be slightly below 0.505.
+Hmm actually wait, the &#34;INTERVALS: [+0.505, +1.0]&#34; for (A,B,P1) means the grid points from 0.505 to 1.0 inclusive are flat. The exact root might be slightly below 0.505.
 
 So at 0.505: (A,B,P1), (A,B,P4), (A,B,P5) are flat (+3), and 5+3 = 8 flats.
 
-But wait, at 0.501 we had 5 flats and (A,B,P1) etc were not flat. From 0.501 to 0.505 there&#x27;s a gap. Let me check at 0.502:
+But wait, at 0.501 we had 5 flats and (A,B,P1) etc were not flat. From 0.501 to 0.505 there&#39;s a gap. Let me check at 0.502:
 
 At 0.502, (A,B,P1) requires ≥ 0.505, so NOT flat. And 0.502 ≥ 0.5 so (O,P1,P4) is flat. Still 5 flats.
 
@@ -664,7 +684,7 @@ Between 0.5 and 0.505: (A,B,P1), (A,B,P4), (A,B,P5) are not flat. (O,P1,P4) is f
 
 At 0.505 (or slightly below): gain 3 flats (A,B,P1, P4, P5). From 5 to 8.
 
-But wait, these 3 flats: (A,B,P1), (A,B,P4), (A,B,P5) all have the same boundary condition ≥ 0.505? That&#x27;s a coincidence but possible.
+But wait, these 3 flats: (A,B,P1), (A,B,P4), (A,B,P5) all have the same boundary condition ≥ 0.505? That&#39;s a coincidence but possible.
 
 Hmm, refined minima shows different values:
 - (A,B,P1): 0.6976
@@ -673,15 +693,15 @@ Hmm, refined minima shows different values:
 
 These are grid minimum points, not roots. The actual flatness condition depends on the whole interval.
 
-Actually wait - if the interval is [+0.505, +1.0], that means ALL points from 0.505 to 1.0 are flat. That&#x27;s a half-line-like interval. Why would δ stay exactly zero across an interval?
+Actually wait - if the interval is [+0.505, +1.0], that means ALL points from 0.505 to 1.0 are flat. That&#39;s a half-line-like interval. Why would δ stay exactly zero across an interval?
 
-Because the flatness condition is a topological/geometric constraint that&#x27;s satisfied identically in that region! Like (A,B,O) is ALWAYS flat regardless of φ₁.
+Because the flatness condition is a topological/geometric constraint that&#39;s satisfied identically in that region! Like (A,B,O) is ALWAYS flat regardless of φ₁.
 
 So (A,B,P1) is flat whenever φ₁ ≥ 0.505 (up to 1.0, our scan range). Similarly (A,B,P3) is flat whenever φ₁ ≥ -0.44.
 
 This is a highly structured result! The flatness condition for each triangle is a STEP FUNCTION (or half-line) in φ₁.
 
-So the &quot;flatness manifold&quot; is 0-dimensional in this restricted sense - or more precisely, the flatness locus in φ₁-space is a collection of intervals.
+So the &#34;flatness manifold&#34; is 0-dimensional in this restricted sense - or more precisely, the flatness locus in φ₁-space is a collection of intervals.
 
 OK so summary for analysis:
 
@@ -692,11 +712,11 @@ OK so summary for analysis:
    - Lost: (A,B,P3), (O,P1,P3)
    - BUT δ values differ between the two perturbations for (A,B,P3) (-0.125 vs -0.332)
 
-   This suggests the two perturbations reach the same flatness configuration by different paths, but the &quot;off-flat&quot; δ values are different.
+   This suggests the two perturbations reach the same flatness configuration by different paths, but the &#34;off-flat&#34; δ values are different.
 
-   Wait, why does φ₃+0.5 give the same 4 new flats? If φ₁ = 0 is unchanged, why does (A,O,P4) become flat? That&#x27;s puzzling unless the flatness depends on φ₁ + φ₃ combination.
+   Wait, why does φ₃+0.5 give the same 4 new flats? If φ₁ = 0 is unchanged, why does (A,O,P4) become flat? That&#39;s puzzling unless the flatness depends on φ₁ + φ₃ combination.
 
-   Hmm, but δ for (O,P1,P3) is IDENTICAL in both perturbations: 4.862878e-02. That&#x27;s a strong coincidence!
+   Hmm, but δ for (O,P1,P3) is IDENTICAL in both perturbations: 4.862878e-02. That&#39;s a strong coincidence!
 
    Actually this makes sense if the flatness of (O,P1,P3) depends only on φ₁ + φ₃ (sum), and both perturbations change this sum by +0.5 or -0.5... no wait, φ₁-0.5 and φ₃+0.5 both change (φ₁ + φ₃) by ±0.5 but in opposite directions.
 
@@ -704,7 +724,7 @@ OK so summary for analysis:
 
    Actually let me look at the baseline: (O,P1,P3) flat at φ₁ = 0, φ₃ = π. Perturbed to φ₁ = -0.5: δ = +0.0486. Perturbed to φ₃ = π+0.5: δ = +0.0486. Same value!
 
-   So the flatness depends on |φ₁ - φ₃ + const| or something. But that can&#x27;t be exactly right either.
+   So the flatness depends on |φ₁ - φ₃ + const| or something. But that can&#39;t be exactly right either.
 
    Actually, maybe (O,P1,P3) flatness depends on the sum φ₁ + φ₃ - c = 0, and both perturbations shift this sum by the same amount... wait no. φ₁ = 0, φ₃ = π. φ₁ + φ₃ = π ≈ 3.14159.
    
@@ -721,12 +741,12 @@ OK so summary for analysis:
    
    Same! So flatness depends on |φ₁ - φ₃ + π|!
 
-   That&#x27;s a symmetric dependence. Let me verify:
+   That&#39;s a symmetric dependence. Let me verify:
    - Baseline: φ₁ = 0, φ₃ = π. |φ₁ - φ₃ + π| = |0 - π + π| = 0. Flat ✓
    - φ₁ = -0.5: |-0.5 - π + π| = 0.5. Not flat (δ = 0.0486)
    - φ₃ = π + 0.5: |0 - (π+0.5) + π| = 0.5. Not flat (δ = 0.0486) ✓
 
-   Same value 0.5 in both cases → same δ value! That&#x27;s the symmetry.
+   Same value 0.5 in both cases → same δ value! That&#39;s the symmetry.
 
    So flatness of (O,P1,P3) depends on |φ₁ - φ₃ + π|. At baseline, this is 0 (flat). When we perturb either φ₁ or φ₃ by ±0.5, this |·| becomes 0.5 (same for both perturbations).
 
@@ -742,7 +762,7 @@ OK so summary for analysis:
 
    These give the same δ despite different configurations. Coincidence? Maybe.
 
-   Actually let me think again. (O,P1,P3) flat on [φ₁ ≥ -0.45] (with φ₃ = π). That means flat when φ₁ ≥ -0.45. At φ₁ = -0.5, we&#x27;re 0.05 below the flat region.
+   Actually let me think again. (O,P1,P3) flat on [φ₁ ≥ -0.45] (with φ₃ = π). That means flat when φ₁ ≥ -0.45. At φ₁ = -0.5, we&#39;re 0.05 below the flat region.
 
    Now if we change φ₃ to π + 0.5, maybe the flat region shifts. If flat region is φ₁ ≥ -0.45 + (φ₃ - π) * f, then:
    - At φ₃ = π: flat when φ₁ ≥ -0.45
@@ -772,10 +792,10 @@ OK so summary for analysis:
    
    (A,O,P4): involves P4 not P1 or P3 directly. Hmm.
    
-   Actually (A,O,P4) has vertices A, O, P4. But its flatness changes when we perturb φ₁ or φ₃? That&#x27;s strange unless the flatness depends on the simplex structure.
+   Actually (A,O,P4) has vertices A, O, P4. But its flatness changes when we perturb φ₁ or φ₃? That&#39;s strange unless the flatness depends on the simplex structure.
    
    Wait, (A,O,P4) is contained in simplices: which simplices contain A, O, P4?
-   - (O,A,B,P2,P3): doesn&#x27;t have P4
+   - (O,A,B,P2,P3): doesn&#39;t have P4
    - (O,A,B,P3,P4): yes ✓
    - (O,A,B,P4,P5): yes ✓
    - (O,A,P1,P2,P3): no P4
@@ -784,11 +804,11 @@ OK so summary for analysis:
    
    Hmm, so (A,O,P4) is contained in 4 simplices, some of which have P1 (φ₁) and P3 (φ₃). So changing φ₁ or φ₃ can affect these dihedral angles even for triangle (A,O,P4).
 
-   OK, so the dependence is more complex than just &quot;flatness depends on angles in the triangle&quot;. The dihedral angles in 4-simplices depend on ALL vertex positions.
+   OK, so the dependence is more complex than just &#34;flatness depends on angles in the triangle&#34;. The dihedral angles in 4-simplices depend on ALL vertex positions.
 
    Anyway, the key finding is:
    
-   1. Both perturbations give the same 4 new and 2 lost triangles. This might indicate a &quot;monodromy&quot; structure.
+   1. Both perturbations give the same 4 new and 2 lost triangles. This might indicate a &#34;monodromy&#34; structure.
    
    2. The δ of (O,P1,P3) is identical in both perturbations (0.0486), suggesting it depends on φ₁ - φ₃.
 
@@ -801,53 +821,53 @@ OK so summary for analysis:
    - Sharp boundaries around -0.45/-0.44 and +0.50/+0.505
    - The total flat count is NOT conserved through transitions
 
-Let me look at the &quot;touch&quot; triangles more carefully:
+Let me look at the &#34;touch&#34; triangles more carefully:
 - (P1,P3,P4): flat on [-0.45, -0.44] (2 grid points). Refined minimum at -0.445, |δ| = 0. This is an isolated touch.
 - (P1,P4,P5): flat on [+0.50, +0.505] (1 grid point). Refined minimum at 0.5044, |δ| = 1.78e-15. Isolated touch.
 
 Both touch events occur at the same boundaries where other triangles transition (-0.45 and +0.50).
 
-This suggests these &quot;touch&quot; triangles might be exact at the boundary points, but their flatness locus is 0-dimensional in φ₁ (a single point) rather than 1-dimensional (interval).
+This suggests these &#34;touch&#34; triangles might be exact at the boundary points, but their flatness locus is 0-dimensional in φ₁ (a single point) rather than 1-dimensional (interval).
 
 For (P1,P3,P4) at φ₁ ≈ -0.445: touching flat. For φ₁ slightly above or below, not flat.
 
 For (P1,P4,P5) at φ₁ ≈ 0.504: touching flat.
 
-These are interesting because they&#x27;re &quot;special&quot; configurations where additional flatness appears only momentarily.
+These are interesting because they&#39;re &#34;special&#34; configurations where additional flatness appears only momentarily.
 
 And also: (A,P1,P4) and (B,P1,P4) at φ₁ ≈ +0.0445, |δ| = 5.79e-10. These are almost flat but not quite. Very close to flat, could be exact flat at some finely-tuned point.
 
-Hmm actually 5.79e-10 &lt; FLAT_THR = 1e-6, so by our criterion, at the exact minimum point, these ARE flat. But the grid didn&#x27;t have a point close enough to capture them.
+Hmm actually 5.79e-10 &lt; FLAT_THR = 1e-6, so by our criterion, at the exact minimum point, these ARE flat. But the grid didn&#39;t have a point close enough to capture them.
 
 Wait but the classification showed 0 flat_pts for (A,P1,P4) and (B,P1,P4). Because the grid min |δ| was &gt; 1e-6.
 
 Let me think: grid spacing is 0.005. If the exact minimum is at 0.0445 with |δ| = 5.79e-10, and the nearest grid points are 0.045 and 0.040, then at those points |δ| might be &gt; 1e-6.
 
-Actually, since the refined minimum has |δ| = 5.79e-10, and this is real (not just noise), we might have &quot;kissing&quot; behavior: |δ| touches 0 tangentially at φ₁ = 0.0445.
+Actually, since the refined minimum has |δ| = 5.79e-10, and this is real (not just noise), we might have &#34;kissing&#34; behavior: |δ| touches 0 tangentially at φ₁ = 0.0445.
 
-Or: |δ| is V-shaped and crosses zero at 0.0445. In that case, small deviations from 0.0445 give small |δ|. E.g., |δ(0.040)| might be ~ 0.0045 * slope. If slope ~ 1, then |δ(0.040)| ≈ 0.0045 &gt;&gt; 1e-6. So the grid wouldn&#x27;t capture it.
+Or: |δ| is V-shaped and crosses zero at 0.0445. In that case, small deviations from 0.0445 give small |δ|. E.g., |δ(0.040)| might be ~ 0.0045 * slope. If slope ~ 1, then |δ(0.040)| ≈ 0.0045 &gt;&gt; 1e-6. So the grid wouldn&#39;t capture it.
 
-Hmm, but 5.79e-10 at the minimum suggests it&#x27;s very close to zero. If it&#x27;s a V-shape crossing, the minimum should be exactly 0 (or close to machine precision). 5.79e-10 is small but not machine precision.
+Hmm, but 5.79e-10 at the minimum suggests it&#39;s very close to zero. If it&#39;s a V-shape crossing, the minimum should be exactly 0 (or close to machine precision). 5.79e-10 is small but not machine precision.
 
 Possible interpretations:
-(a) Tangential touch: |δ| reaches minimum 5.79e-10 but doesn&#x27;t cross zero. This would be unusual - such a small non-zero minimum usually indicates a crossing with slight numeric error.
+(a) Tangential touch: |δ| reaches minimum 5.79e-10 but doesn&#39;t cross zero. This would be unusual - such a small non-zero minimum usually indicates a crossing with slight numeric error.
 (b) V-crossing with slight numeric error: the true root is at φ₁ ≈ 0.0445 but the minimizer had error ~1e-5 which gives |δ| ~ 5.79e-10 * slope. Hmm, if slope is ~1, then 5.79e-10 * slope = |δ| at minimizer, and this is 5.79e-10, so slope ~ 1. And the true root is at φ₁_true = 0.0445 ± 5.79e-10.
 
-So (b) is plausible: exact flat at φ₁ ≈ 0.0445, but minimizer didn&#x27;t converge perfectly.
+So (b) is plausible: exact flat at φ₁ ≈ 0.0445, but minimizer didn&#39;t converge perfectly.
 
 But wait, if slope were 1 and the minimizer had xatol=1e-9, then |δ| at minimizer would be ~ 1e-9. We got 5.79e-10, which is consistent.
 
-Hmm but the other flat &quot;touches&quot; had |δ| = 0 exactly or 1e-15. So (A,P1,P4) is different - only 5.79e-10.
+Hmm but the other flat &#34;touches&#34; had |δ| = 0 exactly or 1e-15. So (A,P1,P4) is different - only 5.79e-10.
 
 Actually, the minimize_scalar with xatol=1e-9 and bounded might have slightly different convergence. And if |δ| has a sharper V-shape (larger slope), the minimizer error is more visible.
 
-Let me flag this as &quot;possibly flat&quot; and recommend a finer scan.
+Let me flag this as &#34;possibly flat&#34; and recommend a finer scan.
 
-Actually, I should look at the |δ| values more carefully. The other flat points give 0 or ~1e-15 (machine precision). 5.79e-10 is &quot;almost machine precision&quot; but not quite.
+Actually, I should look at the |δ| values more carefully. The other flat points give 0 or ~1e-15 (machine precision). 5.79e-10 is &#34;almost machine precision&#34; but not quite.
 
 Wait, could there be a genuine near-zero but non-zero minimum? Like |δ| = 5.79e-10 * something? That would be unusual.
 
-I&#x27;ll flag this as needing verification with a very fine grid around φ₁ = 0.0445.
+I&#39;ll flag this as needing verification with a very fine grid around φ₁ = 0.0445.
 
 Now, let me also consider: what are the actual root values? Looking at the transitions:
 - -0.45 (grid boundary for (O,P1,P3), (A,O,P4), etc.)
@@ -863,15 +883,15 @@ Actually looking at the refined minima:
 - (O,P1,P3): refined min at -0.435
 - (A,B,P3): refined min at -0.397 (but this is the minimum |δ| on the interval, not the boundary)
 
-Hmm, the refined minima list is for the minimum |δ| on the whole interval, which for interval-flat triangles gives the &quot;center&quot; or some point in the flat interval.
+Hmm, the refined minima list is for the minimum |δ| on the whole interval, which for interval-flat triangles gives the &#34;center&#34; or some point in the flat interval.
 
-For (O,P1,P3): flat on [-0.45, +1.0]. The refined min is at -0.435 with |δ| = 0. That&#x27;s inside the flat interval, so trivially 0. The actual root (boundary) is at -0.45 (grid).
+For (O,P1,P3): flat on [-0.45, +1.0]. The refined min is at -0.435 with |δ| = 0. That&#39;s inside the flat interval, so trivially 0. The actual root (boundary) is at -0.45 (grid).
 
 For (A,B,P3): flat on [-0.44, +1.0]. Refined min at -0.397. Again inside the flat interval.
 
-So the refined minima for interval-flat triangles are just the &quot;most central&quot; flat point, not the boundary. The actual roots need a different analysis.
+So the refined minima for interval-flat triangles are just the &#34;most central&#34; flat point, not the boundary. The actual roots need a different analysis.
 
-To find the actual roots, I should look for the boundary where |δ| transitions from 0 to non-zero. This is what the &quot;around X&quot; outputs show:
+To find the actual roots, I should look for the boundary where |δ| transitions from 0 to non-zero. This is what the &#34;around X&#34; outputs show:
 - (A,B,P3) around -0.44: δ = -1.719e-2 → +7.017e-14. So at grid point -0.445, δ = -0.0172; at -0.44, δ = 7.02e-14 ≈ 0.
 
 So the root is very close to -0.44 (the grid point where δ ≈ 0). More precisely, the root is at the first grid point where |δ| &lt; 1e-6, which is -0.44. The true root might be slightly different but very close.
@@ -886,7 +906,7 @@ Hmm, interesting. Let me think about what -0.445 might correspond to geometrical
 
 Similarly +0.5/+0.505 ≈ +0.159 π ≈ π/6 - 0.024? Or +0.5025 ≈ +0.16 π.
 
-Hmm, actually let me consider: if the root is exactly -π/7? No, that&#x27;s -0.449. -0.44 is more like -0.140 π.
+Hmm, actually let me consider: if the root is exactly -π/7? No, that&#39;s -0.449. -0.44 is more like -0.140 π.
 
 Let me consider: maybe the root is where φ₁ = φ₄ - π or something. φ₄ = 4π/3 ≈ 4.189. φ₄ - π ≈ 1.047. Not -0.44.
 
@@ -905,7 +925,7 @@ Let me also verify: at φ₁ = -0.45, we pass the boundary where (A,O,P4) etc tr
 (A,O,P4): flat on [-1.0, -0.45]. So at -0.45 flat, at -0.45+ε not flat.
 (O,P1,P3): flat on [-0.45, +1.0]. So at -0.45 flat, at -0.45-ε not flat.
 
-So at exactly -0.45, BOTH are flat (one just before transitioning out, the other just after transitioning in). This creates a &quot;crossing&quot; where both are simultaneously flat.
+So at exactly -0.45, BOTH are flat (one just before transitioning out, the other just after transitioning in). This creates a &#34;crossing&#34; where both are simultaneously flat.
 
 But the exact root values might not coincide exactly. Let me look at finer detail.
 
@@ -917,20 +937,20 @@ So at φ₁ = -0.45 (exactly): 10+ flats!
 At φ₁ = -0.44: (A,B,P3) is flat, (O,P1,P3) flat, others not. Maybe 7-8 flats?
 At φ₁ = -0.40: 8 flats.
 
-Hmm, actually the &quot;boundary values&quot; are numerical artifacts. The true structure is that each triangle&#x27;s flatness locus is a half-line (or union of half-lines), and multiple half-lines might share endpoints.
+Hmm, actually the &#34;boundary values&#34; are numerical artifacts. The true structure is that each triangle&#39;s flatness locus is a half-line (or union of half-lines), and multiple half-lines might share endpoints.
 
-OK enough analysis. Let me also address the fact that in perturbation (A) we got 4 new flats but the scan showed 9 new + 2 touches. The perturbations were at φ₁ = -0.5 and φ₃ = π + 0.5 (not φ₁-varying). So the scan (φ₁-only) doesn&#x27;t capture the φ₃+0.5 case.
+OK enough analysis. Let me also address the fact that in perturbation (A) we got 4 new flats but the scan showed 9 new + 2 touches. The perturbations were at φ₁ = -0.5 and φ₃ = π + 0.5 (not φ₁-varying). So the scan (φ₁-only) doesn&#39;t capture the φ₃+0.5 case.
 
 Interesting note: φ₃+0.5 gives the same 4 new flats as φ₁-0.5. This suggests some kind of symmetry or monodromy.
 
 Actually, we should think about whether this makes sense geometrically. Both perturbations change a DIFFERENT angle by 0.5 (one decreases φ₁, one increases φ₃). Despite this, the same 4 triangles become flat and same 2 lose flatness.
 
 This could mean:
-1. There&#x27;s a symmetry between φ₁ and φ₃
+1. There&#39;s a symmetry between φ₁ and φ₃
 2. The flatness depends on some combination like φ₁ - φ₃
-3. There&#x27;s a &quot;phase transition&quot; where the set of flat triangles jumps discontinuously
+3. There&#39;s a &#34;phase transition&#34; where the set of flat triangles jumps discontinuously
 
-Let me check the &quot;flatness depends on φ₁ - φ₃&quot; hypothesis again for the new flats:
+Let me check the &#34;flatness depends on φ₁ - φ₃&#34; hypothesis again for the new flats:
 - (A,O,P4): gained in both. If it depends on φ₁ - φ₃, then in pert 1: (-0.5) - π = -π - 0.5. In pert 2: 0 - (π+0.5) = -π - 0.5. Same! And indeed the same triangle becomes flat. ✓
 - (B,O,P4): same argument ✓
 - (O,P1,P4): pert 1: -π - 0.5; pert 2: -π - 0.5 ✓
@@ -940,49 +960,49 @@ And lost:
 - (A,B,P3): lost in both. But δ differs (-0.125 vs -0.332). If (A,B,P3) flatness depended only on φ₁ - φ₃, δ would be the same. So (A,B,P3) has a DIFFERENT dependence.
 - (O,P1,P3): lost in both with SAME δ (0.0486). So this one depends on φ₁ - φ₃. ✓
 
-Interesting! So there are at least two different &quot;types&quot; of flatness dependence.
+Interesting! So there are at least two different &#34;types&#34; of flatness dependence.
 
-(A,B,P3) depends on some other combination. Let me think... (A,B,P3) involves vertex P3 with φ₃, and doesn&#x27;t involve P1 directly. So changing φ₁ shouldn&#x27;t affect its flatness directly (unless through simplices).
+(A,B,P3) depends on some other combination. Let me think... (A,B,P3) involves vertex P3 with φ₃, and doesn&#39;t involve P1 directly. So changing φ₁ shouldn&#39;t affect its flatness directly (unless through simplices).
 
 Actually (A,B,P3) is contained in 4-simplices: (O,A,B,P2,P3), (O,A,B,P3,P4), (A,B,P1,P2,P3), (A,B,P1,P3,P4). Two of these contain P1.
 
-In (A,B,P1,P2,P3), the dihedral angle at (A,B,P3) depends on P1&#x27;s position (i.e., φ₁). So changing φ₁ affects this angle. Similarly for (A,B,P1,P3,P4).
+In (A,B,P1,P2,P3), the dihedral angle at (A,B,P3) depends on P1&#39;s position (i.e., φ₁). So changing φ₁ affects this angle. Similarly for (A,B,P1,P3,P4).
 
 But changing φ₃ affects the position of P3, which affects the dihedral angles in all containing simplices.
 
 So δ_{A,B,P3} depends on both φ₁ and φ₃ in complex ways. In pert 1 (φ₁ = -0.5, φ₃ = π) we get δ = -0.125. In pert 2 (φ₁ = 0, φ₃ = π + 0.5) we get δ = -0.332. Different δ, as expected.
 
-Whereas (O,P1,P3) involves both P1 and P3, and its flatness depends on their &quot;relative configuration&quot; - likely on φ₁ - φ₃.
+Whereas (O,P1,P3) involves both P1 and P3, and its flatness depends on their &#34;relative configuration&#34; - likely on φ₁ - φ₃.
 
-OK that&#x27;s a nice insight. Let me also address whether there&#x27;s a &quot;critical φ₁ value&quot; for (A,P1,P4) that might be a genuine flat point.
+OK that&#39;s a nice insight. Let me also address whether there&#39;s a &#34;critical φ₁ value&#34; for (A,P1,P4) that might be a genuine flat point.
 
-Actually, let me note: (A,P1,P4) and (B,P1,P4) both have refined min at +0.044470 with |δ| = 5.79e-10. These are the &quot;kissing&quot; triangles.
+Actually, let me note: (A,P1,P4) and (B,P1,P4) both have refined min at +0.044470 with |δ| = 5.79e-10. These are the &#34;kissing&#34; triangles.
 
-But wait, 5.79e-10 is BELOW FLAT_THR = 1e-6. So if we consider them &quot;flat&quot; at this point, they&#x27;d be 2 more flat triangles at φ₁ = 0.0445.
+But wait, 5.79e-10 is BELOW FLAT_THR = 1e-6. So if we consider them &#34;flat&#34; at this point, they&#39;d be 2 more flat triangles at φ₁ = 0.0445.
 
 If these are genuinely flat, then the flat count at φ₁ = 0.0445 (near baseline) would be 8 + 2 = 10?
 
-Wait, but at φ₁ = 0 (baseline), are (A,P1,P4) and (B,P1,P4) flat? Let me check. The scan says their min|δ| on grid is between 1e-6 and 1e-2 (since they&#x27;re in refined list but not in classification flat list). At φ₁ = 0, they&#x27;re probably not flat.
+Wait, but at φ₁ = 0 (baseline), are (A,P1,P4) and (B,P1,P4) flat? Let me check. The scan says their min|δ| on grid is between 1e-6 and 1e-2 (since they&#39;re in refined list but not in classification flat list). At φ₁ = 0, they&#39;re probably not flat.
 
 At φ₁ = 0.0445, |δ| = 5.79e-10 (very close to flat).
 At φ₁ = 0, |δ| = ? (probably small but not zero).
 
-So these triangles &quot;touch&quot; flatness at φ₁ ≈ 0.0445 but are not flat at baseline.
+So these triangles &#34;touch&#34; flatness at φ₁ ≈ 0.0445 but are not flat at baseline.
 
 Wait, this is confusing. Let me re-examine the classification. (A,P1,P4) has flat_pts = 0 (not flat at any grid point). But refined min at 0.0445 gives |δ| = 5.79e-10 (flat by criterion).
 
 So on a fine grid, it WOULD be flat at 0.0445. The grid was too coarse to catch it.
 
-So (A,P1,P4) and (B,P1,P4) are &quot;almost flat&quot; triangles that briefly touch flatness at φ₁ = 0.0445.
+So (A,P1,P4) and (B,P1,P4) are &#34;almost flat&#34; triangles that briefly touch flatness at φ₁ = 0.0445.
 
-This is another kind of &quot;touch&quot; event. So we have:
+This is another kind of &#34;touch&#34; event. So we have:
 - Isolated touches at φ₁ ≈ 0.0445: (A,P1,P4), (B,P1,P4) [maybe flat, |δ| = 5.79e-10]
 - Isolated touches at φ₁ ≈ -0.445: (P1,P3,P4) [|δ| = 0]
 - Isolated touches at φ₁ ≈ 0.504: (P1,P4,P5) [|δ| = 1.78e-15]
 
-Hmm, 3 classes of &quot;touch&quot; events. The (P1,P3,P4) and (P1,P4,P5) touches are at the SAME boundaries where other triangles transition (-0.45, +0.50). The (A,P1,P4) touches are at 0.0445 - a different location.
+Hmm, 3 classes of &#34;touch&#34; events. The (P1,P3,P4) and (P1,P4,P5) touches are at the SAME boundaries where other triangles transition (-0.45, +0.50). The (A,P1,P4) touches are at 0.0445 - a different location.
 
-Interesting. So the &quot;monodromy&quot; structure is more complex than just &quot;transitions at shared boundaries&quot;.
+Interesting. So the &#34;monodromy&#34; structure is more complex than just &#34;transitions at shared boundaries&#34;.
 
 OK, at this point I have a good understanding. Let me also make some predictions/next steps.
 
@@ -1003,7 +1023,7 @@ Great results! Let me organize:
    - 19/40 triangles are flat somewhere in [-1, +1]
    - Most flatness loci are INTERVALS (1D manifolds in φ₁), not isolated points
    - Only (P1,P3,P4) and (P1,P4,P5) are isolated touches (in the classification)
-   - Additional &quot;kissing&quot; triangles at φ₁ ≈ 0.0445: (A,P1,P4), (B,P1,P4) with |δ| = 5.79e-10
+   - Additional &#34;kissing&#34; triangles at φ₁ ≈ 0.0445: (A,P1,P4), (B,P1,P4) with |δ| = 5.79e-10
    - **Sharp transition boundaries** cluster around: -0.45/-0.44 and +0.50/+0.505
    - At each boundary, multiple triangles transition — suggesting shared geometric structure
    - **Key pairing**: at -0.45, 4 flats are lost and 1 gained (net -3); at -0.44, 1 gained; at +0.50, 4 lost and 1 gained; at +0.505, 3 gained
@@ -1034,7 +1054,7 @@ At φ₁ = 0.6:
 
 Total: 8 flats. ✓
 
-At φ₁ = 0.6, we have 8 flats: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4). And note: these are quite different from baseline! Six involve only A, B, and P&#x27;s; only 2 involve O.
+At φ₁ = 0.6, we have 8 flats: (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5), (O,P1,P3), (O,P1,P4). And note: these are quite different from baseline! Six involve only A, B, and P&#39;s; only 2 involve O.
 
 Interesting comparison:
 - Baseline (φ₁ = 0): (A,B,O), (A,B,P2), (A,B,P3), (A,O,P5), (B,O,P5), (O,P1,P3), (O,P1,P5), (O,P4,P5)
@@ -1044,7 +1064,7 @@ Both have 8 flats but different configurations.
 
 OK, I have a comprehensive understanding now. Let me write the analysis.
 
-Also worth noting: at φ₁ = 0.6, ALL 5 (A,B,Pj) triangles are flat! That&#x27;s a &quot;generically flat&quot; configuration. Interesting.
+Also worth noting: at φ₁ = 0.6, ALL 5 (A,B,Pj) triangles are flat! That&#39;s a &#34;generically flat&#34; configuration. Interesting.
 
 At φ₁ = -0.5, the flats are: (A,B,O), (A,B,P2), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5) = 10. So 10 flats.
 
@@ -1069,7 +1089,7 @@ So we have this interesting structure:
 - φ₁ = +0.6: 8 flats
 - φ₁ = +1.0: 8 flats
 
-The &quot;10 flat&quot; configuration is only at φ₁ &lt; -0.45 (roughly). Because for φ₁ &lt; -0.45, all the ≤ -0.45 conditions are satisfied.
+The &#34;10 flat&#34; configuration is only at φ₁ &lt; -0.45 (roughly). Because for φ₁ &lt; -0.45, all the ≤ -0.45 conditions are satisfied.
 
 Actually let me check at φ₁ = -0.9:
 - (A,B,O): ✓
@@ -1095,13 +1115,13 @@ And there are transition zones:
 - φ₁ ∈ (-0.45, -0.44): transition from 10-flat to 8-flat
 - φ₁ ∈ (+0.5, +0.505): transition from 8-flat to another 8-flat
 
-This is a remarkable structure! The flatness pattern changes discretely as φ₁ varies, with specific &quot;phase transitions&quot; at critical values.
+This is a remarkable structure! The flatness pattern changes discretely as φ₁ varies, with specific &#34;phase transitions&#34; at critical values.
 
-And at the transition points, we get &quot;extra&quot; flatness: at φ₁ = -0.445 (approximately), (P1,P3,P4) is flat transiently, adding to the count.
+And at the transition points, we get &#34;extra&#34; flatness: at φ₁ = -0.445 (approximately), (P1,P3,P4) is flat transiently, adding to the count.
 
 At φ₁ = +0.5025 (approximately), (P1,P4,P5) is flat transiently.
 
-And at φ₁ ≈ +0.0445, (A,P1,P4) and (B,P1,P4) &quot;kiss&quot; flatness but don&#x27;t quite achieve it (or achieve it at exactly one point).
+And at φ₁ ≈ +0.0445, (A,P1,P4) and (B,P1,P4) &#34;kiss&#34; flatness but don&#39;t quite achieve it (or achieve it at exactly one point).
 
 Interesting. Let me think about what the geometry might be.
 
@@ -1109,7 +1129,7 @@ At φ₁ ≈ -0.445: this might be where φ₁ + φ₃ - something = 0. φ₁ + 
 
 Hmm, -3.586 ≈ -π + 0.444? Or -π - 0.44? 
 
-Or perhaps it&#x27;s about P1 being coplanar with something: the &quot;4-simplex degeneracy&quot; where certain vertices become coplanar.
+Or perhaps it&#39;s about P1 being coplanar with something: the &#34;4-simplex degeneracy&#34; where certain vertices become coplanar.
 
 Actually, looking at the geometry: P1 = (a₁, b₁, cos φ₁, sin φ₁) = (1, 1, cos φ₁, sin φ₁). As φ₁ varies, P1 moves on a circle in the (3,4) plane.
 
@@ -1129,9 +1149,9 @@ Hmm. Let me not speculate too much. The key findings:
 
 2. The flatness loci are unions of intervals. Boundaries are sharp. The exact values need to be found with finer scan or root-finding.
 
-3. There&#x27;s a symmetry between φ₁-0.5 and φ₃+0.5 perturbations for the lost/added triangles. But δ values differ for some.
+3. There&#39;s a symmetry between φ₁-0.5 and φ₃+0.5 perturbations for the lost/added triangles. But δ values differ for some.
 
-4. (A,P1,P4) and (B,P1,P4) &quot;kiss&quot; flatness at φ₁ ≈ 0.0445 - likely near-coplanar configuration. Need finer check.
+4. (A,P1,P4) and (B,P1,P4) &#34;kiss&#34; flatness at φ₁ ≈ 0.0445 - likely near-coplanar configuration. Need finer check.
 
 5. The critical values -0.445 and +0.5025 need precise determination. Could be algebraic (like -π/7, etc.) or geometric (coplanarity).
 
@@ -1139,7 +1159,7 @@ Hmm. Let me not speculate too much. The key findings:
 
 1. **Refine boundary values** with root-finding (brentq or similar) for each transition. This gives exact φ₁* values where flatness transitions.
 
-2. **Check (A,P1,P4) and (B,P1,P4)** at φ₁ = 0.0445 with very fine scan to determine if it&#x27;s a genuine flat point or just near-flat.
+2. **Check (A,P1,P4) and (B,P1,P4)** at φ₁ = 0.0445 with very fine scan to determine if it&#39;s a genuine flat point or just near-flat.
 
 3. **Scan φ₃** (similar to φ₁ scan) to test the φ₁ - φ₃ hypothesis and find critical φ₃ values.
 
@@ -1149,9 +1169,9 @@ Hmm. Let me not speculate too much. The key findings:
 
 Let me structure the analysis for the user.
 
-Also, one more observation: the transition at φ₁ ≈ -0.445 gives &quot;extra&quot; flatness (P1,P3,P4). Similarly at +0.5025, (P1,P4,P5) appears. These are &quot;topological events&quot; where a triangle briefly becomes flat.
+Also, one more observation: the transition at φ₁ ≈ -0.445 gives &#34;extra&#34; flatness (P1,P3,P4). Similarly at +0.5025, (P1,P4,P5) appears. These are &#34;topological events&#34; where a triangle briefly becomes flat.
 
-This is reminiscent of a &quot;phase diagram&quot; where the flatness structure changes discontinuously. Interesting.
+This is reminiscent of a &#34;phase diagram&#34; where the flatness structure changes discontinuously. Interesting.
 
 For the specific boundaries:
 - -0.445: Let me check if this is -π/7 ≈ -0.449 or -π/2 + 0.5 or something
@@ -1165,22 +1185,22 @@ So the critical values are likely roots of some transcendental equation involvin
 
 OK let me write the analysis.
 
-One more thing: the fact that all 5 (A,B,Pj) triangles are flat at φ₁ = 0.6 (specifically, all 5 are flat when φ₁ ≥ 0.505, since they&#x27;re all ≥ 0.505 or ≥ -0.44). This is interesting - &quot;maximally flat&quot; configuration.
+One more thing: the fact that all 5 (A,B,Pj) triangles are flat at φ₁ = 0.6 (specifically, all 5 are flat when φ₁ ≥ 0.505, since they&#39;re all ≥ 0.505 or ≥ -0.44). This is interesting - &#34;maximally flat&#34; configuration.
 
 But wait, (A,B,P2) is always flat, (A,B,O) is always flat, (A,B,P3) is flat at ≥ -0.44. So (A,B,P1), (A,B,P4), (A,B,P5) at ≥ 0.505. So at φ₁ = 0.6, all 5 (A,B,Pj) are flat. Plus (A,B,O) always flat. So 6 flats all involving the edge AB!
 
-That&#x27;s a special structure - all triangles containing edge AB are flat when φ₁ ≥ 0.505. Interesting.
+That&#39;s a special structure - all triangles containing edge AB are flat when φ₁ ≥ 0.505. Interesting.
 
 At baseline (φ₁ = 0): AB-flats are (A,B,O), (A,B,P2), (A,B,P3). Only 3 of 6.
 
 At φ₁ = 0.6: AB-flats are (A,B,O), (A,B,P1), (A,B,P2), (A,B,P3), (A,B,P4), (A,B,P5). All 6!
 
-So there&#x27;s a &quot;maximal flatness along AB&quot; configuration. Similarly at the lower end (φ₁ ≤ -0.45), maybe there&#x27;s a &quot;maximal flatness along OP4 or something&quot;?
+So there&#39;s a &#34;maximal flatness along AB&#34; configuration. Similarly at the lower end (φ₁ ≤ -0.45), maybe there&#39;s a &#34;maximal flatness along OP4 or something&#34;?
 
 At φ₁ = -0.5, flats are 10. Let me see which ones:
 (A,B,O), (A,B,P2), (A,O,P4), (A,O,P5), (B,O,P4), (B,O,P5), (O,P1,P4), (O,P1,P5), (O,P3,P4), (O,P4,P5)
 
-Let me group by &quot;main edge&quot;:
+Let me group by &#34;main edge&#34;:
 - AB: (A,B,O), (A,B,P2) — 2
 - AO: (A,O,P4), (A,O,P5) — 2
 - BO: (B,O,P4), (B,O,P5) — 2
@@ -1188,7 +1208,7 @@ Let me group by &quot;main edge&quot;:
 - OP3: (O,P3,P4) — 1
 - OP4: (O,P4,P5) — 1
 
-Hmm, looks like there&#x27;s some pattern. (O,P4,P5) and (O,P3,P4) - all involving P4 or P5. And (A,O,P4), (B,O,P4) - same.
+Hmm, looks like there&#39;s some pattern. (O,P4,P5) and (O,P3,P4) - all involving P4 or P5. And (A,O,P4), (B,O,P4) - same.
 
 Actually, it looks like when φ₁ ≤ -0.45, MANY triangles involving P4 and P5 become flat. Meanwhile, P1/P3 triangles become non-flat (except (A,B,P2) which is always flat).
 
@@ -1203,49 +1223,49 @@ So at high φ₁, all AB-containing triangles are flat. Plus 2 OP1 triangles.
 
 At low φ₁ (≤ -0.45): AB flats only (A,B,O), (A,B,P2). Not P1, P3, P4, P5. But P4/P5 triangles with A, B, O, P1, P3 are flat.
 
-So there&#x27;s a &quot;phase transition&quot; in flatness pattern.
+So there&#39;s a &#34;phase transition&#34; in flatness pattern.
 
 OK, I think I have enough for a comprehensive analysis. Let me write it up.
 
-Actually one more thing to check: the &quot;MAXIMAL&quot; configurations:
+Actually one more thing to check: the &#34;MAXIMAL&#34; configurations:
 - At φ₁ = -0.5: 10 flats (max?)
 - At φ₁ = +0.6: 8 flats
 - At φ₁ = 0: 8 flats
 
 So 10 seems to be the maximum in this scan. But maybe with other φ values (φ₃ ≠ π), we could get more.
 
-Let me look at the perturbation (A) results again: both gave 10 total flats. So 10 might be a &quot;natural&quot; max.
+Let me look at the perturbation (A) results again: both gave 10 total flats. So 10 might be a &#34;natural&#34; max.
 
 Actually at φ₁ = -0.5 we have 10 flats; at φ₃ = π + 0.5, we ALSO have 10 flats (from perturbation A). These give the same 10 flats? Let me check.
 
 Pert 1 (φ₁ = -0.5): 10 flats.
 Pert 2 (φ₃ = π + 0.5): 10 flats.
 
-Are they the same 10? From the (A) output, both have the SAME new flats and same lost relative to baseline. So both give the same 10 flats! That&#x27;s remarkable - two different configurations give the same flatness set.
+Are they the same 10? From the (A) output, both have the SAME new flats and same lost relative to baseline. So both give the same 10 flats! That&#39;s remarkable - two different configurations give the same flatness set.
 
-This suggests there&#x27;s a &quot;universal&quot; set of 10 flats that appears in these two perturbations, arising from different phase paths.
+This suggests there&#39;s a &#34;universal&#34; set of 10 flats that appears in these two perturbations, arising from different phase paths.
 
-Hmm, this could indicate that there&#x27;s a &quot;maximal flatness configuration&quot; that&#x27;s reached via different paths.
+Hmm, this could indicate that there&#39;s a &#34;maximal flatness configuration&#34; that&#39;s reached via different paths.
 
-OK, I think I&#x27;ll write the analysis. Let me be organized and highlight the key findings.
+OK, I think I&#39;ll write the analysis. Let me be organized and highlight the key findings.
 
-One more thing to check - the &quot;kissing&quot; behavior at φ₁ ≈ 0.0445. The refined minimum |δ| = 5.79e-10. This is curious.
+One more thing to check - the &#34;kissing&#34; behavior at φ₁ ≈ 0.0445. The refined minimum |δ| = 5.79e-10. This is curious.
 
 Note that 5.79e-10 is way below the FLAT_THR = 1e-6. So if this point exists exactly, the triangle IS flat there (by our definition).
 
-But the grid didn&#x27;t capture it. So we need a finer scan around φ₁ = 0.0445 to see if it&#x27;s a genuine crossing or a tangential touch.
+But the grid didn&#39;t capture it. So we need a finer scan around φ₁ = 0.0445 to see if it&#39;s a genuine crossing or a tangential touch.
 
-If tangential: |δ| dips to 5.79e-10 at 0.0445 but doesn&#x27;t reach 0. But 5.79e-10 is essentially 0 in floating point (machine precision is ~1e-16 for float64, but the calculation involves ~1e10 quantities like j³ = 125, so relative precision might be different).
+If tangential: |δ| dips to 5.79e-10 at 0.0445 but doesn&#39;t reach 0. But 5.79e-10 is essentially 0 in floating point (machine precision is ~1e-16 for float64, but the calculation involves ~1e10 quantities like j³ = 125, so relative precision might be different).
 
-Actually, a_j = j³ up to 125, so coordinates go up to ~125. |δ| being 5.79e-10 while coordinates are ~125 means relative precision is 5.79e-10/125 ~ 5e-12. That&#x27;s 12 digits of precision. Very tight but not machine precision.
+Actually, a_j = j³ up to 125, so coordinates go up to ~125. |δ| being 5.79e-10 while coordinates are ~125 means relative precision is 5.79e-10/125 ~ 5e-12. That&#39;s 12 digits of precision. Very tight but not machine precision.
 
 Hmm, could be a real crossing with slight numerical error, or a genuine small tangent.
 
-I&#x27;ll flag it for further analysis.
+I&#39;ll flag it for further analysis.
 
 Alright, let me write up the analysis.
 
-Also let me think about the (P1,P3,P4) touch at φ₁ ≈ -0.445. It&#x27;s flat on [-0.45, -0.44] (2 pts). Refined min at -0.445035 with |δ| = 0. So genuine flat at φ₁ ≈ -0.445.
+Also let me think about the (P1,P3,P4) touch at φ₁ ≈ -0.445. It&#39;s flat on [-0.45, -0.44] (2 pts). Refined min at -0.445035 with |δ| = 0. So genuine flat at φ₁ ≈ -0.445.
 
 Similarly (P1,P4,P5) at 0.5044 with |δ| = 1.78e-15. Essentially machine precision.
 
@@ -1253,14 +1273,14 @@ These are genuine flat points but appear only in a narrow window.
 
 So the picture:
 - Most triangles have half-line or interval flatness
-- A few have isolated &quot;touch&quot; points (0-dimensional flatness)
-- The touch points coincide (roughly) with boundary points of other triangles&#x27; flatness intervals
+- A few have isolated &#34;touch&#34; points (0-dimensional flatness)
+- The touch points coincide (roughly) with boundary points of other triangles&#39; flatness intervals
 
-This suggests a &quot;singular intersection&quot; structure - at certain φ₁ values, extra triangles become flat momentarily, exactly where other triangles transition.
+This suggests a &#34;singular intersection&#34; structure - at certain φ₁ values, extra triangles become flat momentarily, exactly where other triangles transition.
 
 I think the analysis is complete. Let me structure it.
 
-Format: Finnish (user&#x27;s language). Use markdown. Substantial analysis.
+Format: Finnish (user&#39;s language). Use markdown. Substantial analysis.
 
 Let me draft:
 
@@ -1341,11 +1361,11 @@ Perturbation φ₁ - 0.5: f = g(-0.5 - π + π) = g(-0.5). Same as above! Not fl
 
 Both give g(-0.5) which is the same value. So δ is the same! ✓
 
-OK so the hypothesis works. The flatness locus is NOT symmetric around 0; it&#x27;s asymmetric. But the perturbations are symmetric because they both push φ₁ - φ₃ + π to the same value (-0.5).
+OK so the hypothesis works. The flatness locus is NOT symmetric around 0; it&#39;s asymmetric. But the perturbations are symmetric because they both push φ₁ - φ₃ + π to the same value (-0.5).
 
 Great, so (O,P1,P3) flatness depends on φ₁ - φ₃, and the scan is consistent with this.
 
-Actually, let me verify: if flatness depends on φ₁ - φ₃, then the scan (varying φ₁ with φ₃ = π) should have a flatness interval that&#x27;s independent of φ₃ (just shifted when φ₃ varies).
+Actually, let me verify: if flatness depends on φ₁ - φ₃, then the scan (varying φ₁ with φ₃ = π) should have a flatness interval that&#39;s independent of φ₃ (just shifted when φ₃ varies).
 
 At baseline (φ₃ = π), flat on [-0.45, +1.0].
 If we now perturb φ₃ to π + 0.5, the flatness condition shifts to φ₁ - (π + 0.5) ∈ [-0.45, +1.0], i.e., φ₁ ∈ [-0.45 + π + 0.5, +1.0 + π + 0.5] = [π + 0.05, π + 1.5] = [3.19, 4.64].
@@ -1362,13 +1382,13 @@ Let me check: (A,B,P3) flat on φ₁ ∈ [-0.44, +1.0] (with φ₃ = π). If it 
 
 At φ₁ = 0 (baseline with pert), 0 not in [3.20, 4.64], so not flat ✓.
 
-But this doesn&#x27;t predict the δ value. δ(-0.5, π) vs δ(0, π + 0.5): if flatness depends on φ₁ - φ₃, these give δ(-π - 0.5) vs δ(-π - 0.5) = same. But observed -0.125 vs -0.332, different.
+But this doesn&#39;t predict the δ value. δ(-0.5, π) vs δ(0, π + 0.5): if flatness depends on φ₁ - φ₃, these give δ(-π - 0.5) vs δ(-π - 0.5) = same. But observed -0.125 vs -0.332, different.
 
 So (A,B,P3) flatness depends on something else.
 
 Maybe it depends on φ₁ + c*φ₃ for some c ≠ -1, or on some nonlinear combination.
 
-Alternatively, maybe (A,B,P3) flatness depends on φ₁ alone (not φ₃), but the perturbation φ₃ = π + 0.5 changes the flatness through the full geometry in a way that&#x27;s not just &quot;translation&quot;.
+Alternatively, maybe (A,B,P3) flatness depends on φ₁ alone (not φ₃), but the perturbation φ₃ = π + 0.5 changes the flatness through the full geometry in a way that&#39;s not just &#34;translation&#34;.
 
 Hmm actually let me think again. In the φ₁ scan, we vary φ₁ (φ₃ = π fixed). (A,B,P3) flat on [-0.44, +1.0].
 
@@ -1376,7 +1396,7 @@ Now if we perturb φ₃ to π + 0.5 (φ₁ = 0 fixed), we get δ = -0.332 (not f
 
 If flatness depends only on φ₁, and (A,B,P3) flat on [-0.44, +1.0] in φ₁, then at φ₁ = 0 it should be flat (since 0 ∈ [-0.44, +1.0]). But we perturbed φ₃ and got not flat. Contradiction!
 
-Unless φ₃ = π + 0.5 changes something else. But wait, in the scan with φ₃ = π, at φ₁ = 0, (A,B,P3) IS flat. In perturbation 2 with φ₁ = 0, φ₃ = π + 0.5, it&#x27;s NOT flat. So changing φ₃ alone makes it go from flat to not-flat.
+Unless φ₃ = π + 0.5 changes something else. But wait, in the scan with φ₃ = π, at φ₁ = 0, (A,B,P3) IS flat. In perturbation 2 with φ₁ = 0, φ₃ = π + 0.5, it&#39;s NOT flat. So changing φ₃ alone makes it go from flat to not-flat.
 
 So (A,B,P3) flatness depends on φ₃ TOO, not just φ₁.
 
@@ -1415,14 +1435,14 @@ Now let me write the comprehensive analysis.
 
 For the recommendations:
 
-1. **Refined root-finding**: use brentq or bisection on |δ| for each triangle&#x27;s transition to find exact boundaries
+1. **Refined root-finding**: use brentq or bisection on |δ| for each triangle&#39;s transition to find exact boundaries
 2. **φ₃-scan**: analogous to φ₁-scan, to map the φ₃-dependence
 3. **2D φ₁-φ₃ scan**: to map out the full 2D flatness structure (which triangles are flat where)
 4. **Verification (C)**: topology check - Betti numbers, link topology
-5. **Check &quot;kissing&quot; at φ₁ = 0.0445** with very fine grid
+5. **Check &#34;kissing&#34; at φ₁ = 0.0445** with very fine grid
 6. **Analyze the max-flatness configurations**: 10 flats at φ₁ ≤ -0.45
 
-The 2D scan would be very informative. It would reveal the &quot;flatness surfaces&quot; in (φ₁, φ₃) space. With 19 triangles, we&#x27;d get 19 surfaces/curves.
+The 2D scan would be very informative. It would reveal the &#34;flatness surfaces&#34; in (φ₁, φ₃) space. With 19 triangles, we&#39;d get 19 surfaces/curves.
 
 Alright, I think this is a good analysis. Let me write it up in Finnish.
 
@@ -1436,8 +1456,12 @@ Let me structure:
 ### 4. Kriittiset pisteet ja symmetriat
 ### 5. Suositukset jatkosta
 
-Let me write.</div></div></div></details>
-          <div class="md-body"><h1>Konsolitulosteen analyysi — (A) ja (B) valmiit</h1>
+Let me write.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><h1>Konsolitulosteen analyysi — (A) ja (B) valmiit</h1>
 <p>Tulokset ovat erinomaisia ja paljastavat rakenteen, joka menee selvästi pidemmälle kuin <code>CURRENT_STATE</code>:n karkea kuva. Käyn läpi osioittain ja ehdotan konkreettisia jatkoaskelia.</p>
 <h2>1. Baseline vahvistettu</h2>
 <p>8/8 flat-kolmiota, täsmälleen <code>CURRENT_STATE</code>:n lista, kaikki δ ≈ 0 (suurin poikkeama 1.87e-14). Tämä vahvistaa, että geometria ja koodi on rekonstruoitu oikein.</p>
@@ -1577,15 +1601,17 @@ Let me write.</div></div></div></details>
 <li><strong>"Vaihekaavio"</strong> on selkeä: 10 → 8 → 8 flat-kolmiota φ₁:n funktiona</li>
 </ol>
 <p>Seuraavaksi ehdotan <strong>kriittisten pisteiden tarkkaa root-finding -ajoa</strong> (nopea, suoraan jatkoa tälle) ja sen jälkeen <strong>2D-skannausta (φ₁, φ₃)</strong> — se ratkaisee monisto-hypoteesin kertaheitolla. Kirjoitanko nämä kaksi Colab-koodia?</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="045.html">← #045</a><a href="../index.html">↑ Arkisto</a><a href="047.html">#047 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="045.html">← #045</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="047.html">#047 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

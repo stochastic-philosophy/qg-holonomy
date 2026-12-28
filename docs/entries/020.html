@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#020 Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,38 +24,43 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/020.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#020 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:46</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/020.md">clean/020.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:46</span></div>
-          
-          <div class="md-body"><p>Tehdään ensin A.</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#020 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:46</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/020.md">clean/020.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:46</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 23.5 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 23.456491377 s</div><div class="thinking-text">The user wants me to do the Ashtekar route: SU(2) Ashtekar variables, spin networks, holonomy around a triangle in 4-simplex, and check whether the holonomy angle gives δ_t in some limit.
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:46</span></div>
+  <div class="md-body"><p>Tehdään ensin A.</p></div>
+</section>
 
-Let me think about what&#x27;s actually tractable here. The Ashtekar formalism:
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:46</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 23.5 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 23.456491377 s</div>
+        <div class="thinking-text">The user wants me to do the Ashtekar route: SU(2) Ashtekar variables, spin networks, holonomy around a triangle in 4-simplex, and check whether the holonomy angle gives δ_t in some limit.
+
+Let me think about what&#39;s actually tractable here. The Ashtekar formalism:
 - Configuration variable: SU(2) connection A_a^i
 - Conjugate momentum: densitized triad E^a_i
 - Constraints: Gauss G_i, diffeomorphism D_a, Hamiltonian H
@@ -63,7 +68,7 @@ Let me think about what&#x27;s actually tractable here. The Ashtekar formalism:
 - Area operator: eigenvalues 8πγℓ_P² √(j(j+1))
 - Spin networks: graphs with SU(2) reps on edges, intertwiners at vertices
 
-The key question I want to address: given a 4-simplex with edges labelled by SU(2) spins j_e, and intertwiners at vertices (4-valent for 4-simplex vertices, since each vertex has 4 edges), what is the &quot;holonomy around a triangle&quot; and does it give δ_t?
+The key question I want to address: given a 4-simplex with edges labelled by SU(2) spins j_e, and intertwiners at vertices (4-valent for 4-simplex vertices, since each vertex has 4 edges), what is the &#34;holonomy around a triangle&#34; and does it give δ_t?
 
 Actually, let me be careful. In the spin foam / Barrett-Crane / EPRL framework:
 - 4-simplex has 5 vertices, 10 edges, 10 triangles, 5 tetrahedra
@@ -71,7 +76,7 @@ Actually, let me be careful. In the spin foam / Barrett-Crane / EPRL framework:
 - Each tetrahedron gets an intertwiner
 - The 4-simplex amplitude is a 15j symbol (for BC) or EPRL vertex amplitude
 
-The &quot;holonomy around a triangle t&quot; would be a product of group elements along the dual loop to triangle t. In the spin foam picture, triangle t is dual to an edge in the dual 2-complex (which is a 4-simplex in the dual, so triangles ↔ dual edges). The holonomy around triangle t corresponds to the &quot;rotation&quot; of the dual edge, which in the Regge limit gives the deficit angle.
+The &#34;holonomy around a triangle t&#34; would be a product of group elements along the dual loop to triangle t. In the spin foam picture, triangle t is dual to an edge in the dual 2-complex (which is a 4-simplex in the dual, so triangles ↔ dual edges). The holonomy around triangle t corresponds to the &#34;rotation&#34; of the dual edge, which in the Regge limit gives the deficit angle.
 
 Let me try to make this concrete.
 
@@ -93,16 +98,16 @@ Let me try to make this concrete.
 - Each vertex has 4 edges (4-valent)
 - Intertwiners at vertices: 4-valent intertwiners, labelled by an intermediate spin (for SU(2), 4-valent intertwiner space is spanned by coupling schemes, dimension = min(j_1,j_2,j_3,j_4)+1 roughly)
 
-Now, the question about &quot;holonomy around a triangle&quot;. In the spin foam picture, each triangle t (2-simplex) has a dual edge e* in the dual cell complex. The holonomy along the dual edge e* is the group element g_e ∈ SU(2). The Regge deficit angle is related to this.
+Now, the question about &#34;holonomy around a triangle&#34;. In the spin foam picture, each triangle t (2-simplex) has a dual edge e* in the dual cell complex. The holonomy along the dual edge e* is the group element g_e ∈ SU(2). The Regge deficit angle is related to this.
 
 Actually wait. In the spin foam picture for 4D gravity (EPRL/BC), the data is:
 - 10 faces (triangles) of 4-simplex, each gets a spin j_f
 - 5 tetrahedra (vertices of dual), each gets an intertwiner
 - 10 edges of dual (dual to triangles), each gets a group element g_e (or in the integrated version, these are summed)
 
-The &quot;deficit angle&quot; in Regge calculus is at each triangle: δ_t = 2π - Σ_h θ_{t,h} where h runs over tetrahedra containing t.
+The &#34;deficit angle&#34; in Regge calculus is at each triangle: δ_t = 2π - Σ_h θ_{t,h} where h runs over tetrahedra containing t.
 
-In the spin foam, the &quot;rotation&quot; associated to triangle t is the product of group elements around the dual loop to t. This dual loop goes through all tetrahedra containing t. The product g_1 g_2 g_3 g_4 (for 4 tetrahedra containing t) is the holonomy around t. Its trace (in representation j_t) gives information about the deficit angle.
+In the spin foam, the &#34;rotation&#34; associated to triangle t is the product of group elements around the dual loop to t. This dual loop goes through all tetrahedra containing t. The product g_1 g_2 g_3 g_4 (for 4 tetrahedra containing t) is the holonomy around t. Its trace (in representation j_t) gives information about the deficit angle.
 
 Specifically, in the asymptotic limit j → ∞ (large spins), the EPRL/BC amplitude reduces to the Regge action with δ_t determined by the holonomy.
 
@@ -120,21 +125,21 @@ In a 4-simplex:
 
 Each triangle is contained in how many tetrahedra? A tetrahedron contains 4 triangles. 5 tetrahedra × 4 triangles / 10 triangles = 2. So each triangle is in exactly 2 tetrahedra.
 
-Hmm, that&#x27;s for a single 4-simplex. In a larger triangulation, each triangle is shared by multiple tetrahedra. In Regge calculus, the deficit angle at t requires going around all tetrahedra sharing t, which in a general triangulation is many.
+Hmm, that&#39;s for a single 4-simplex. In a larger triangulation, each triangle is shared by multiple tetrahedra. In Regge calculus, the deficit angle at t requires going around all tetrahedra sharing t, which in a general triangulation is many.
 
-For a 4-simplex alone, each triangle is in only 2 tetrahedra, so the &quot;loop around t&quot; is just: go through tetrahedron 1, then tetrahedron 2, then back. That&#x27;s a 2-step loop. The holonomy is g_1 g_2.
+For a 4-simplex alone, each triangle is in only 2 tetrahedra, so the &#34;loop around t&#34; is just: go through tetrahedron 1, then tetrahedron 2, then back. That&#39;s a 2-step loop. The holonomy is g_1 g_2.
 
-Actually, this is getting complicated. Let me think about what&#x27;s actually calculable and informative.
+Actually, this is getting complicated. Let me think about what&#39;s actually calculable and informative.
 
 **Alternative approach: directly compute the SU(2) holonomy for a simple configuration**
 
-Let me consider a very simple case: flat space with a single conical singularity. In 2D, a cone with deficit angle δ has holonomy R(δ) around the apex. In 4D, the analogous object is a &quot;straight cosmic string&quot; — a 2D surface of deficit angle δ (the string worldsheet is 2D, but the deficit is in the 2D transverse space).
+Let me consider a very simple case: flat space with a single conical singularity. In 2D, a cone with deficit angle δ has holonomy R(δ) around the apex. In 4D, the analogous object is a &#34;straight cosmic string&#34; — a 2D surface of deficit angle δ (the string worldsheet is 2D, but the deficit is in the 2D transverse space).
 
 In Ashtekar variables, the holonomy of the connection around a loop enclosing the cosmic string is:
 h = exp(i δ σ_3 / 2) (in an appropriate gauge)
 where δ is the deficit angle.
 
-This is standard and doesn&#x27;t require the full 4-simplex machinery.
+This is standard and doesn&#39;t require the full 4-simplex machinery.
 
 For a general 4-simplex triangulation, the holonomy around triangle t (dual to a loop in the dual complex) is a product of group elements. In the semiclassical limit, it reduces to the deficit angle.
 
@@ -172,7 +177,7 @@ sin((2j+1)δ/2)/sin(δ/2) ≈ [(2j+1)δ/2 - ((2j+1)δ/2)³/6] / [δ/2 - (δ/2)³
 = (2j+1) [1 - (4j² + 4j)δ²/24]
 = (2j+1) [1 - j(j+1)δ²/6]
 
-So the &quot;deficit angle&quot; can be extracted from the trace:
+So the &#34;deficit angle&#34; can be extracted from the trace:
 δ² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
 
 But this is just the leading behavior. For finite δ, there are corrections.
@@ -181,17 +186,17 @@ Actually, the cleaner statement is: in the semiclassical limit, the Regge action
 
 Let me organize what I can actually compute and present.
 
-**What I&#x27;ll present:**
+**What I&#39;ll present:**
 
 1. Ashtekar variables setup (brief)
 2. Spin network on 4-simplex 1-skeleton
 3. Holonomy around a triangle (in the dual complex)
 4. Semiclassical limit: δ_t from trace
 5. The key issue: SU(2) holonomy is a group element, not a number
-6. Comparison with 2+1D: what&#x27;s the analog?
+6. Comparison with 2+1D: what&#39;s the analog?
 7. New open questions
 
-Let me also think about whether the &quot;holonomy around triangle&quot; in the spin foam sense is well-defined.
+Let me also think about whether the &#34;holonomy around triangle&#34; in the spin foam sense is well-defined.
 
 In the spin foam for 4D gravity:
 - Faces f (dual to triangles t) carry spins j_f
@@ -205,7 +210,7 @@ Actually, I need to be more careful. In the dual 2-complex:
 - Edges (tetrahedra)
 - Faces (triangles)
 
-Wait, that&#x27;s not right either. Let me think again.
+Wait, that&#39;s not right either. Let me think again.
 
 The dual of a triangulation:
 - Vertex ↔ 4-simplex
@@ -214,13 +219,13 @@ The dual of a triangulation:
 - 3-cell ↔ edge (of primal)
 - 4-cell ↔ vertex (of primal)
 
-So the dual complex is also a 4-dimensional complex. The &quot;face&quot; in the dual (triangle) corresponds to... hmm, this is getting confusing because in 4D, the dual of a triangle (2-simplex) is a 2-cell (also a &quot;face&quot; in the dual complex, but codimension 2).
+So the dual complex is also a 4-dimensional complex. The &#34;face&#34; in the dual (triangle) corresponds to... hmm, this is getting confusing because in 4D, the dual of a triangle (2-simplex) is a 2-cell (also a &#34;face&#34; in the dual complex, but codimension 2).
 
 Let me just say: for a triangle t in the primal triangulation, the dual object t* is a 2-cell in the dual complex. Its boundary ∂t* is a 1-cycle (loop) in the dual complex. The holonomy around t is the product of group elements along ∂t*.
 
-In a 4-simplex, triangle t has 2 tetrahedra sharing it (as computed above). Each tetrahedron corresponds to an edge in the dual. So the dual loop ∂t* passes through 2 dual-edges. That&#x27;s a 2-step loop: g_e1 g_e2.
+In a 4-simplex, triangle t has 2 tetrahedra sharing it (as computed above). Each tetrahedron corresponds to an edge in the dual. So the dual loop ∂t* passes through 2 dual-edges. That&#39;s a 2-step loop: g_e1 g_e2.
 
-Hmm, but that doesn&#x27;t seem right for Regge calculus where δ_t = 2π - Σ_h θ_{t,h}. In a 4-simplex with only 2 tetrahedra, we&#x27;d have δ_t = 2π - (θ_1 + θ_2) where θ_1, θ_2 are the dihedral angles at t in the two tetrahedra. That&#x27;s a non-trivial deficit only if θ_1 + θ_2 ≠ 2π.
+Hmm, but that doesn&#39;t seem right for Regge calculus where δ_t = 2π - Σ_h θ_{t,h}. In a 4-simplex with only 2 tetrahedra, we&#39;d have δ_t = 2π - (θ_1 + θ_2) where θ_1, θ_2 are the dihedral angles at t in the two tetrahedra. That&#39;s a non-trivial deficit only if θ_1 + θ_2 ≠ 2π.
 
 In flat space, in a 4-simplex, the dihedral angles satisfy sum = 2π for each triangle (if flat). So δ_t = 0. For curved configurations, δ_t ≠ 0.
 
@@ -228,26 +233,26 @@ OK so the picture is: the dual loop to triangle t is a short loop (through the 2
 
 But wait, in a general triangulation, a triangle can be shared by many tetrahedra. The 4-simplex is a special case where every triangle is shared by exactly 2 tetrahedra (since 5 tetrahedra × 4 faces per tetrahedron / 10 faces = 2). In a more general triangulation, more tetrahedra can share a triangle.
 
-For a 4-simplex, the &quot;holonomy around triangle&quot; is just g_1 g_2 (two steps). This is too short to give a non-trivial deficit angle in the usual sense — the deficit angle is a property of the full loop around all tetrahedra, and with only 2 tetrahedra the loop closes in one &quot;jump&quot;.
+For a 4-simplex, the &#34;holonomy around triangle&#34; is just g_1 g_2 (two steps). This is too short to give a non-trivial deficit angle in the usual sense — the deficit angle is a property of the full loop around all tetrahedra, and with only 2 tetrahedra the loop closes in one &#34;jump&#34;.
 
-Hmm, but actually, in the spin foam picture, the group elements are not &quot;parallel transport along a path in 4D&quot; — they are &quot;parallel transport along dual edges&quot;. The dual edges go from one 4-simplex to another through a tetrahedron. So for a single 4-simplex, the dual loop around a triangle doesn&#x27;t close within the 4-simplex — it goes out to neighboring 4-simplices.
+Hmm, but actually, in the spin foam picture, the group elements are not &#34;parallel transport along a path in 4D&#34; — they are &#34;parallel transport along dual edges&#34;. The dual edges go from one 4-simplex to another through a tetrahedron. So for a single 4-simplex, the dual loop around a triangle doesn&#39;t close within the 4-simplex — it goes out to neighboring 4-simplices.
 
-This is the key point: **the holonomy around a triangle is a global object that requires many 4-simplices to close.** A single 4-simplex doesn&#x27;t contain a closed dual loop around any of its triangles.
+This is the key point: **the holonomy around a triangle is a global object that requires many 4-simplices to close.** A single 4-simplex doesn&#39;t contain a closed dual loop around any of its triangles.
 
-So the 4-simplex analogue of &quot;holonomy around vertex in 3D&quot; is not well-defined for a single 4-simplex. We need at least a triangulation where the dual loop closes.
+So the 4-simplex analogue of &#34;holonomy around vertex in 3D&#34; is not well-defined for a single 4-simplex. We need at least a triangulation where the dual loop closes.
 
-Let me think about the minimal example: a &quot;cap&quot; of 3-4 tetrahedra sharing a triangle. In 4D, around a triangle, the normal bundle is 2D, so we need a full circle of tetrahedra.
+Let me think about the minimal example: a &#34;cap&#34; of 3-4 tetrahedra sharing a triangle. In 4D, around a triangle, the normal bundle is 2D, so we need a full circle of tetrahedra.
 
 The minimal nontrivial example might be: two 4-simplices glued along a tetrahedron. Then a triangle in the shared tetrahedron is shared by 2 tetrahedra (one from each 4-simplex), and the dual loop around it goes: tetrahedron in simplex 1 → tetrahedron in simplex 2 → back. So 2 steps.
 
-But to get a &quot;full circle&quot; we&#x27;d need more.
+But to get a &#34;full circle&#34; we&#39;d need more.
 
-Hmm, this is getting complicated. Let me step back and think about what&#x27;s actually the right framing.
+Hmm, this is getting complicated. Let me step back and think about what&#39;s actually the right framing.
 
 **Key insight:** In the spin foam / LQG framework, the natural objects are:
 - Holonomies along paths in 4D (or along dual edges)
 - Area operators on triangles (dual to edges)
-- The &quot;deficit angle&quot; is a property of a loop around a triangle
+- The &#34;deficit angle&#34; is a property of a loop around a triangle
 
 The loop around a triangle in 4D requires going through all tetrahedra containing that triangle. In a general triangulation, this can be many tetrahedra. The holonomy is a product of many SU(2) elements.
 
@@ -257,21 +262,21 @@ Inverting: δ_t ≈ sqrt(6 [1 - Tr_j(h)/(2j+1)] / (j(j+1))).
 
 This is the concrete formula.
 
-But this is just a formula, not a &quot;result&quot; of a new calculation. It&#x27;s standard semiclassical analysis.
+But this is just a formula, not a &#34;result&#34; of a new calculation. It&#39;s standard semiclassical analysis.
 
 Let me think about what NEW insight I can offer in this step.
 
-The new thing might be: **the holonomy around a triangle in the spin foam is a product of SU(2) elements, and the deficit angle is extracted via the trace. But the SU(2) holonomy has 3 parameters, while δ_t is 1. The other 2 parameters (the &quot;axis&quot; of rotation) are determined by the geometry (they correspond to the normal to the triangle). In the semiclassical limit, the axis is fixed by the coherent state, and only δ_t remains as a &quot;fluctuation&quot;.**
+The new thing might be: **the holonomy around a triangle in the spin foam is a product of SU(2) elements, and the deficit angle is extracted via the trace. But the SU(2) holonomy has 3 parameters, while δ_t is 1. The other 2 parameters (the &#34;axis&#34; of rotation) are determined by the geometry (they correspond to the normal to the triangle). In the semiclassical limit, the axis is fixed by the coherent state, and only δ_t remains as a &#34;fluctuation&#34;.**
 
-This is actually the key point of the EPRL/BC asymptotics: the group element h_γ in the semiclassical limit concentrates on a specific axis (determined by the coherent state), and the &quot;phase&quot; along that axis is δ_t.
+This is actually the key point of the EPRL/BC asymptotics: the group element h_γ in the semiclassical limit concentrates on a specific axis (determined by the coherent state), and the &#34;phase&#34; along that axis is δ_t.
 
-So the answer to &quot;how is δ_t extracted from SU(2) holonomy&quot; is:
+So the answer to &#34;how is δ_t extracted from SU(2) holonomy&#34; is:
 1. Compute the SU(2) holonomy h_γ around the dual loop to triangle t.
-2. In the semiclassical limit (large spins, coherent states), h_γ concentrates on a U(1) subgroup with axis n_t (determined by the triangle&#x27;s normal).
-3. The &quot;phase&quot; along that axis is δ_t: h_γ ≈ exp(i δ_t n_t · σ/2).
+2. In the semiclassical limit (large spins, coherent states), h_γ concentrates on a U(1) subgroup with axis n_t (determined by the triangle&#39;s normal).
+3. The &#34;phase&#34; along that axis is δ_t: h_γ ≈ exp(i δ_t n_t · σ/2).
 4. The trace in representation j_t gives δ_t via the formula above.
 
-The &quot;simpleksinen raja&quot; I mentioned before is exactly this: the holonomy is in a U(1) subgroup of SU(2).
+The &#34;simpleksinen raja&#34; I mentioned before is exactly this: the holonomy is in a U(1) subgroup of SU(2).
 
 OK let me organize this into a clear presentation.
 
@@ -279,22 +284,22 @@ Actually, let me also think about the 2+1D vs 3+1D comparison more carefully.
 
 2+1D: ISO(2,1) holonomy around vertex = R(δ_v) (rotation, exact). The group is non-compact, and the holonomy is exactly a rotation by δ_v (plus translation = 0 for torsion-free).
 
-3+1D: SU(2) (or SL(2,C)) holonomy around triangle. In the semiclassical limit, ≈ exp(i δ_t n_t · σ/2). The group is compact (SU(2)) or complex (SL(2,C)), and the holonomy is NOT exactly a rotation by δ_t — it has &quot;quantum fluctuations&quot; in the axis and magnitude.
+3+1D: SU(2) (or SL(2,C)) holonomy around triangle. In the semiclassical limit, ≈ exp(i δ_t n_t · σ/2). The group is compact (SU(2)) or complex (SL(2,C)), and the holonomy is NOT exactly a rotation by δ_t — it has &#34;quantum fluctuations&#34; in the axis and magnitude.
 
 The key difference: 
 - 2+1D: holonomy = rotation by δ_v (exact, 1-parameter)
 - 3+1D: holonomy = SU(2) element (3-parameter), semiclassically ≈ rotation by δ_t (1-parameter) along fixed axis n_t
 
-So the &quot;deficit angle&quot; in 3+1D is a semiclassical approximation, not an exact property of the holonomy.
+So the &#34;deficit angle&#34; in 3+1D is a semiclassical approximation, not an exact property of the holonomy.
 
 This is the new open question: **is there an exact notion of deficit angle in the quantum theory, or only semiclassically?**
 
-OK let me also mention the Ponzano-Regge (3D) case which is the &quot;toy model&quot; where everything works exactly:
+OK let me also mention the Ponzano-Regge (3D) case which is the &#34;toy model&#34; where everything works exactly:
 - 3D: SU(2) holonomy around edge = R(δ_e) (exact, because 3D gravity is topological and the holonomy is always a rotation in a plane)
 - 3D Regge action: S = Σ_e δ_e L_e
 - Ponzano-Regge: 6j symbol asymptotics give this exactly
 
-In 3D, the SU(2) holonomy is a rotation (element of a maximal torus), because there&#x27;s only one &quot;plane&quot; of rotation. In 4D, the SL(2,C) holonomy is a general group element (rotation + boost), and the deficit angle is only one of 6 parameters.
+In 3D, the SU(2) holonomy is a rotation (element of a maximal torus), because there&#39;s only one &#34;plane&#34; of rotation. In 4D, the SL(2,C) holonomy is a general group element (rotation + boost), and the deficit angle is only one of 6 parameters.
 
 Let me write this up.
 
@@ -312,7 +317,7 @@ Let me also try to compute something concrete for the 4-simplex.
 
 For the 4-simplex, the spin foam amplitude is the EPRL 15j symbol (or BC 15j). The semiclassical limit (large spins) gives exp(i S_Regge) (with appropriate boundary terms). This is the key result of Barrett-Crane, EPRL, etc.
 
-But this is not a new calculation — it&#x27;s a well-known result. What&#x27;s the &quot;new&quot; thing I can add?
+But this is not a new calculation — it&#39;s a well-known result. What&#39;s the &#34;new&#34; thing I can add?
 
 Maybe: **the specific 4-simplex 15j symbol, with the holonomy around a triangle t, and the extraction of δ_t.** Let me try to write this concretely.
 
@@ -343,7 +348,7 @@ In a dual 4-simplex:
 - 5 tetrahedra (dual to primal vertices)
 - 1 4-simplex (dual to primal 4-simplex)
 
-Wait, that&#x27;s the same structure. Let me redo.
+Wait, that&#39;s the same structure. Let me redo.
 
 Primal 4-simplex Δ⁴ has:
 - 5 vertices (0-simplices)
@@ -378,31 +383,31 @@ Let me structure my response:
    - (Q7b3) What is the axis of rotation in the quantum theory?
    - (Q7b4) How does this compare to Regge action?
 
-Let me write this out now. I&#x27;ll be honest about what&#x27;s a well-known result vs. what&#x27;s a new calculation.
+Let me write this out now. I&#39;ll be honest about what&#39;s a well-known result vs. what&#39;s a new calculation.
 
-Actually, let me try one concrete calculation that might be genuinely informative: the &quot;simplest&quot; nontrivial case, which is a single 4-simplex with all spins equal to j and all intertwiners equal (symmetric). Compute the trace of the holonomy around a triangle and extract δ_t.
+Actually, let me try one concrete calculation that might be genuinely informative: the &#34;simplest&#34; nontrivial case, which is a single 4-simplex with all spins equal to j and all intertwiners equal (symmetric). Compute the trace of the holonomy around a triangle and extract δ_t.
 
-Hmm, but for a single 4-simplex, the &quot;holonomy around a triangle&quot; is not well-defined because the dual loop doesn&#x27;t close (it goes out to neighboring 4-simplices). 
+Hmm, but for a single 4-simplex, the &#34;holonomy around a triangle&#34; is not well-defined because the dual loop doesn&#39;t close (it goes out to neighboring 4-simplices). 
 
 Wait, maybe it does close in a certain sense. Let me think again.
 
-In the spin foam picture, the holonomy along a dual edge e* is the group element g_e ∈ SU(2). The holonomy around a dual loop is a product of g_e&#x27;s. For a single 4-simplex, the dual edges go from the dual vertex (tetrahedron) to another dual vertex (another tetrahedron). The dual vertices are the 5 tetrahedra of the primal 4-simplex. So the dual edges connect tetrahedra.
+In the spin foam picture, the holonomy along a dual edge e* is the group element g_e ∈ SU(2). The holonomy around a dual loop is a product of g_e&#39;s. For a single 4-simplex, the dual edges go from the dual vertex (tetrahedron) to another dual vertex (another tetrahedron). The dual vertices are the 5 tetrahedra of the primal 4-simplex. So the dual edges connect tetrahedra.
 
-A triangle t is dual to a dual edge e*. The &quot;loop around e*&quot; in the dual is a loop in the dual triangles/tetrahedra that contains e*. In a single 4-simplex, the dual is a 4-simplex, and the loop around an edge of a 4-simplex doesn&#x27;t close within the 4-simplex (it goes to neighboring 4-simplices in the full dual complex).
+A triangle t is dual to a dual edge e*. The &#34;loop around e*&#34; in the dual is a loop in the dual triangles/tetrahedra that contains e*. In a single 4-simplex, the dual is a 4-simplex, and the loop around an edge of a 4-simplex doesn&#39;t close within the 4-simplex (it goes to neighboring 4-simplices in the full dual complex).
 
 So indeed, a single 4-simplex is not enough. We need at least a triangulation where a triangle is shared by enough tetrahedra that the dual loop closes.
 
-Minimum: a &quot;book&quot; of 3 tetrahedra around a triangle (in 4D, a triangle has 2D normal space, so we need a full circle of tetrahedra — at least 3 for a non-degenerate loop).
+Minimum: a &#34;book&#34; of 3 tetrahedra around a triangle (in 4D, a triangle has 2D normal space, so we need a full circle of tetrahedra — at least 3 for a non-degenerate loop).
 
-Actually, in 4D, around a 2-simplex (triangle), the normal space is 2D. Tetrahedra around it form a circle (like pages of a book). To close the circle, you need at least 3 tetrahedra (like a triangle of pages), or more generally, the tetrahedra around a triangle form a &quot;link&quot; which is a 1-sphere (circle) in 4D.
+Actually, in 4D, around a 2-simplex (triangle), the normal space is 2D. Tetrahedra around it form a circle (like pages of a book). To close the circle, you need at least 3 tetrahedra (like a triangle of pages), or more generally, the tetrahedra around a triangle form a &#34;link&#34; which is a 1-sphere (circle) in 4D.
 
-But in a single 4-simplex, each triangle is only in 2 tetrahedra. So the &quot;book&quot; has only 2 pages, which doesn&#x27;t close (2 pages form a line, not a circle). To get a closed book, we need at least 3 tetrahedra around each triangle, which requires gluing multiple 4-simplices.
+But in a single 4-simplex, each triangle is only in 2 tetrahedra. So the &#34;book&#34; has only 2 pages, which doesn&#39;t close (2 pages form a line, not a circle). To get a closed book, we need at least 3 tetrahedra around each triangle, which requires gluing multiple 4-simplices.
 
 So: **the holonomy around a triangle is not defined for a single 4-simplex. It requires a triangulation where each triangle is shared by at least 3 tetrahedra.**
 
 This is an important structural point. Let me include it.
 
-OK, let me now write the response. I&#x27;ll present:
+OK, let me now write the response. I&#39;ll present:
 
 1. Ashtekar framework (brief)
 2. Spin network on a triangulation (not just 4-simplex)
@@ -412,7 +417,7 @@ OK, let me now write the response. I&#x27;ll present:
 6. Comparison with 2+1D
 7. New open questions
 
-I&#x27;ll try to be concrete with the trace formula and the semiclassical extraction.
+I&#39;ll try to be concrete with the trace formula and the semiclassical extraction.
 
 Let me write the trace formula more carefully.
 
@@ -428,13 +433,13 @@ Solving for δ_t:
 
 This is the extraction formula.
 
-For a general SU(2) element (not pure rotation around a fixed axis), the trace in representation j depends on the conjugacy class (the angle θ) only, not on the axis. So the trace formula still works, but θ is the &quot;total rotation angle&quot; which may not equal δ_t if the holonomy is not a pure rotation.
+For a general SU(2) element (not pure rotation around a fixed axis), the trace in representation j depends on the conjugacy class (the angle θ) only, not on the axis. So the trace formula still works, but θ is the &#34;total rotation angle&#34; which may not equal δ_t if the holonomy is not a pure rotation.
 
-Actually, every SU(2) element is conjugate to a rotation around some axis, so Tr_j(h) depends only on the conjugacy class, which is parametrized by θ ∈ [0, π]. So the trace formula gives θ, and if the holonomy is &quot;geometrically&quot; a rotation by δ_t around the triangle&#x27;s normal, then θ = δ_t. But in general, θ may include &quot;quantum fluctuations&quot;.
+Actually, every SU(2) element is conjugate to a rotation around some axis, so Tr_j(h) depends only on the conjugacy class, which is parametrized by θ ∈ [0, π]. So the trace formula gives θ, and if the holonomy is &#34;geometrically&#34; a rotation by δ_t around the triangle&#39;s normal, then θ = δ_t. But in general, θ may include &#34;quantum fluctuations&#34;.
 
-OK let me write this up. I&#x27;ll also discuss the coherent state picture: in the semiclassical limit, the holonomy concentrates on a specific SU(2) element determined by the classical geometry, and θ = δ_t.
+OK let me write this up. I&#39;ll also discuss the coherent state picture: in the semiclassical limit, the holonomy concentrates on a specific SU(2) element determined by the classical geometry, and θ = δ_t.
 
-Let me also mention the EPRL/BC asymptotics result: the 15j symbol asymptotics give exp(i Σ_t j_t δ_t) (with appropriate normalization), which is the Regge action. This is the &quot;dynamical&quot; result: the spin foam amplitude reproduces the Regge action.
+Let me also mention the EPRL/BC asymptotics result: the 15j symbol asymptotics give exp(i Σ_t j_t δ_t) (with appropriate normalization), which is the Regge action. This is the &#34;dynamical&#34; result: the spin foam amplitude reproduces the Regge action.
 
 So the full picture:
 - Kinematics: spin network on 4-simplex, holonomy around triangle
@@ -443,10 +448,14 @@ So the full picture:
 
 OK let me write this.
 
-One more thing: I should be honest about what&#x27;s a &quot;well-known result&quot; vs. what&#x27;s a &quot;new calculation here&quot;. The EPRL asymptotics is well-known (Barrett et al. 2009, etc.). The trace formula is standard SU(2) representation theory. What&#x27;s new in this step is: putting it together in the context of our ketju (chain) and identifying the specific open question about exact vs semiclassical δ_t.
+One more thing: I should be honest about what&#39;s a &#34;well-known result&#34; vs. what&#39;s a &#34;new calculation here&#34;. The EPRL asymptotics is well-known (Barrett et al. 2009, etc.). The trace formula is standard SU(2) representation theory. What&#39;s new in this step is: putting it together in the context of our ketju (chain) and identifying the specific open question about exact vs semiclassical δ_t.
 
-Let me write.</div></div></div></details>
-          <div class="md-body"><p>Tein Ashtekar-reitin laskun. Tulos on osittain positiivinen: <strong>spin-verkko antaa 3+1D:ssä holonomian kolmion ympäri, ja semiclassical-rajassa siitä saadaan \(\delta_t\) trace-kaavan kautta.</strong> Mutta paljastuu kaksi uutta rakenteellista ongelmaa, joita 2+1D:ssä ei ollut: (i) holonomia on 3-parametrinen SU(2)-alkio, ei 1-parametrinen kulma, ja (ii) yksittäinen 4-simplikaatio ei riitä — tarvitaan triangulaatio, jossa kolmion ympäri kiertävä duaalisilmukka sulkeutuu.</p>
+Let me write.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Tein Ashtekar-reitin laskun. Tulos on osittain positiivinen: <strong>spin-verkko antaa 3+1D:ssä holonomian kolmion ympäri, ja semiclassical-rajassa siitä saadaan \(\delta_t\) trace-kaavan kautta.</strong> Mutta paljastuu kaksi uutta rakenteellista ongelmaa, joita 2+1D:ssä ei ollut: (i) holonomia on 3-parametrinen SU(2)-alkio, ei 1-parametrinen kulma, ja (ii) yksittäinen 4-simplikaatio ei riitä — tarvitaan triangulaatio, jossa kolmion ympäri kiertävä duaalisilmukka sulkeutuu.</p>
 <hr>
 <h2>1. Ashtekar-muuttujat lyhyesti</h2>
 <p>Kanoniaaliset muuttujat:</p>
@@ -588,15 +597,17 @@ Kirjoita 15j-symboli, ota \(j\to\infty\)-raja ja näytä, että vaihe on \(\sum_
 Yritä ymmärtää, onko \(\delta_t\):llä eksakti kvanttivastine vai onko se välttämättä semiclassical-käsite. Tämä on syvempi mutta ei välttämättä laskettavissa oleva kysymys — se koskee LQG:n tulkintaa.</p>
 <p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettinen ja se antaa ensimmäisen eksplisiittisen yhteyden \(\delta_t\):n ja kvanttiamplitudin välillä. Se myös paljastaa, mitkä \(\gamma\)-riippuvuudet ja normalisaatiot tulevat mukaan.</p>
 <p>Kumpi — (A) EPRL-asymptotiikka vai (B) käsitteellinen analyysi?</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="019.html">← #019</a><a href="../index.html">↑ Arkisto</a><a href="021.html">#021 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="019.html">← #019</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="021.html">#021 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>#013 Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
-<link rel="icon" href="../assets/favicon.png">
-<link rel="stylesheet" href="../assets/style.css">
+<link rel="icon" href="../assets/favicon.png"><link rel="stylesheet" href="../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
@@ -24,41 +24,46 @@
   <header class="topbar">
     <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
     <nav class="nav">
-      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=fi">← Portaali</a>
       <a href="../index.html" class="active">Arkisto</a>
       <a href="../tree.html">Päätöspuu</a>
       <a href="../sources.html">Lähteet</a>
-      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
-      <a href="../llms.txt">llms.txt</a>
+<a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a class="active" href="#">FI</a><a href="../en/entries/013.html">EN</a>
+      </span>
     </nav>
   </header>
-  
-        <div class="hero" style="padding:20px 24px">
-          <div class="role-label"><span>#013 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:17</span></div>
-          <h1 style="font-size:1.45rem;margin-bottom:6px">Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma</h1>
-          
-          <div style="display:flex;gap:8px;flex-wrap:wrap">
-            <a class="badge" href="../memory/clean/013.md">clean/013.md</a>
-            
-            
-          </div>
-        </div>
 
-        <section class="card prompt-card">
-          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:17</span></div>
-          
-          <div class="md-body"><p>Tehdään tetraedrilasku seuraavaksi.</p></div>
-          
-        </section>
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#013 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:17</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../memory/clean/013.md">clean/013.md</a>
+  </div>
+</div>
 
-        <section class="card answer-card">
-          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:17</span></div>
-          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 59.5 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 59.489995217 s</div><div class="thinking-text">We need answer in Finnish. Need do tetrahedron calculation. Need be accurate. Need compute model 4 qubits Hamiltonian H = ω/2 sum σz + J sum_{i&lt;j} σ·σ. Constraint H|Ψ&gt;=0. Need identify null space. Use total spin decomposition. Need compute for relevant J/ω. Need compute correlation distances for null states, triangle angles, deficit angles, compare local candidates and holonomy. Need be careful.
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:17</span></div>
+  <div class="md-body"><p>Tehdään tetraedrilasku seuraavaksi.</p></div>
+</section>
 
-Let&#x27;s derive.
+<section class="card answer-card">
+  <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:17</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 59.5 s)</span>
+      <span style="font-size:0.8rem">Avaa</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Vaihe 1 · 59.489995217 s</div>
+        <div class="thinking-text">We need answer in Finnish. Need do tetrahedron calculation. Need be accurate. Need compute model 4 qubits Hamiltonian H = ω/2 sum σz + J sum_{i&lt;j} σ·σ. Constraint H|Ψ&gt;=0. Need identify null space. Use total spin decomposition. Need compute for relevant J/ω. Need compute correlation distances for null states, triangle angles, deficit angles, compare local candidates and holonomy. Need be careful.
+
+Let&#39;s derive.
 
 For N=4 spin-1/2, total S can be 2,1,0. Relation:
-sum_{i&lt;j} σ_i·σ_j = 2(S(S+1) - N*3/4?) Let&#x27;s derive. σ=2s. σ_i·σ_j=4 s_i·s_j. Sum s_i·s_j = 1/2(S^2 - sum s_i^2) =1/2(S(S+1)-N*3/4). Multiply 4: sum σ_i·σ_j = 2(S(S+1)-3) for N=4. Yes:
+sum_{i&lt;j} σ_i·σ_j = 2(S(S+1) - N*3/4?) Let&#39;s derive. σ=2s. σ_i·σ_j=4 s_i·s_j. Sum s_i·s_j = 1/2(S^2 - sum s_i^2) =1/2(S(S+1)-N*3/4). Multiply 4: sum σ_i·σ_j = 2(S(S+1)-3) for N=4. Yes:
 S=2: S(S+1)=6 -&gt; 2(3)=6.
 S=1: 2 -&gt;2(-1)=-2.
 S=0:0 -&gt;2(-3)=-6.
@@ -72,7 +77,7 @@ S=2: term 6J, m ∈ {-2,-1,0,1,2}; J/ω = -m/6. So positive J ratios: m=-1 -&gt;
 S=1: term -2J, m ∈{-1,0,1}; ω m -2J=0 -&gt; J/ω = m/2. Positive: m=1 -&gt;1/2; m=0 -&gt; J=0; m=-1 -&gt; -1/2.
 S=0: term -6J, m=0 -&gt; J=0.
 
-Thus for J&gt;0 interesting ratios: 1/6,1/3 (S=2 m=-1,-2), 1/2 (S=1 m=1). Need null space multiplicity. For N=4, multiplicities of total spin irreps: S=2 appears once (dim 5); S=1 appears 3 times (3 copies dim3 each? Actually decomposition of (1/2)^⊗4 = 5 ⊕ 3⊕3⊕3 ⊕ 1⊕1? Let&#x27;s check dimensions: 16 =5 +3*3 +2*1 =5+9+2=16. So S=1 multiplicity 3, S=0 multiplicity 2. Yes.
+Thus for J&gt;0 interesting ratios: 1/6,1/3 (S=2 m=-1,-2), 1/2 (S=1 m=1). Need null space multiplicity. For N=4, multiplicities of total spin irreps: S=2 appears once (dim 5); S=1 appears 3 times (3 copies dim3 each? Actually decomposition of (1/2)^⊗4 = 5 ⊕ 3⊕3⊕3 ⊕ 1⊕1? Let&#39;s check dimensions: 16 =5 +3*3 +2*1 =5+9+2=16. So S=1 multiplicity 3, S=0 multiplicity 2. Yes.
 
 At J/ω=1/6: S=2,m=-1 sector, multiplicity 1. Null space 1-dimensional (within S=2 m=-1). State is symmetric Dicke state with one up? m=-1 means total S_z=-1: with 4 spins, N_up = (m + N/2?) S_z = (n_up - n_down)/2 = n_up -2. So m=-1 =&gt; n_up=1. So state is symmetric single-up Dicke |D_1^4&gt; = (1/2) sum_i |↑ at i, rest ↓&gt;. 1-dim.
 
@@ -80,13 +85,13 @@ At J/ω=1/3: S=2,m=-2 -&gt; n_up=0, all down |↓↓↓↓&gt;. 1-dim.
 
 At J/ω=1/2: S=1,m=1 -&gt; n_up = m+2 =3. S=1 multiplicity 3; m=1 subspace dimension? Each S=1 copy has m=1 one state, so 3-dimensional null space. Need choose basis. Could compute correlations. Since S=1,m=1 and N=4 with 3 up 1 down. The subspace of total spin S=1, M=1 within 3-up-1-down configurations dimension 3 (since total 4 choose 1 down =4, minus S=2 symmetric one =3). Need basis. We can compute correlation matrices for states in this 3-dim null space. But to compute geometry maybe choose basis states. Need account degeneracy: again Q1.
 
-Need tetrahedron triangles: four vertices; six edges d_ij from C_ij. Need each triangle (choose 3 vertices) angles. Deficit at vertex i: sum of angles at i over the 3 triangular faces incident to i; δ_i = 2π - sum angles. Need sign? For tetrahedron in 3D embedded, each face Euclidean triangle sum π, total angles at each vertex maybe? For regular tetrahedron face angles all 60°, three faces incident at vertex -&gt; sum 180°=π, deficit 2π-π=π. That&#x27;s large. Wait Regge deficit angle at vertex = 2π - sum face angles around vertex. For regular tetrahedron, sum = 3*60=180°=π, deficit = π. Yes.
+Need tetrahedron triangles: four vertices; six edges d_ij from C_ij. Need each triangle (choose 3 vertices) angles. Deficit at vertex i: sum of angles at i over the 3 triangular faces incident to i; δ_i = 2π - sum angles. Need sign? For tetrahedron in 3D embedded, each face Euclidean triangle sum π, total angles at each vertex maybe? For regular tetrahedron face angles all 60°, three faces incident at vertex -&gt; sum 180°=π, deficit 2π-π=π. That&#39;s large. Wait Regge deficit angle at vertex = 2π - sum face angles around vertex. For regular tetrahedron, sum = 3*60=180°=π, deficit = π. Yes.
 
-But our &quot;edge lengths&quot; from correlations may not form a tetrahedron embedded in Euclidean 3D? Need check. Could be degenerate. Need compute.
+But our &#34;edge lengths&#34; from correlations may not form a tetrahedron embedded in Euclidean 3D? Need check. Could be degenerate. Need compute.
 
 We need answer in Finnish. Need perhaps say this is toy model. Need compute for null states.
 
-Let&#x27;s compute correlations C_ij = &lt;σ_i·σ_j&gt; for states.
+Let&#39;s compute correlations C_ij = &lt;σ_i·σ_j&gt; for states.
 
 General formula for spin-1/2 permutation operator: σ_i·σ_j = 2 P_ij -1? Check: For two qubits, P_ij = (1+σ·σ)/2? Actually swap operator P = (1 + σ·σ)/2. Eigenvalues: triplet symmetric P=+1, σ·σ=+1 -&gt; (1+1)/2=1. singlet antisym P=-1, σ·σ=-3 -&gt; (1-3)/2=-1. Yes P=(1+σ·σ)/2. So C_ij = 2 &lt;P_ij&gt; -1. Good.
 
@@ -98,11 +103,11 @@ Now J/ω=1/2: S=1,m=1, 3-up 1-down subspace. Need choose a basis of S=1 states. 
 
 We can pick a specific state to compute geometry. But null space degenerate; Q1. We can compute for a convenient basis state, e.g. |ψ&gt; = (|1&gt; - |2&gt;)/√2? Is that pure S=1? Need check any vector orthogonal to symmetric vector in span{|k&gt;} is S=1? For N=4, the one-down subspace (3 up) decomposes S=2 (symmetric, 1) ⊕ S=1 (3). Yes any orthogonal vector is S=1. So |ψ_12&gt;=(|1&gt;-|2&gt;)/√2 is S=1,M=1. Good. But note one-down means down at site 1 or 2. Need compute C_ij = &lt;σ_i·σ_j&gt;. Since state is superposition of two configurations. We can compute via P_ij expectation. For computational basis with up/down, P_ij swaps bits at i,j. C=2P-1.
 
-State |ψ&gt; = (|D1&gt; - |D2&gt;)/√2, where |Dk&gt; = down at k, up elsewhere. Let&#x27;s label bits: down = ↓ =0? Up=↑=1. |D1&gt; = |↓↑↑↑&gt; = |0 1 1 1&gt;. |D2&gt;=|↑↓↑↑&gt; = |1 0 1 1&gt;. Orthogonal. Expect P_ij.
+State |ψ&gt; = (|D1&gt; - |D2&gt;)/√2, where |Dk&gt; = down at k, up elsewhere. Let&#39;s label bits: down = ↓ =0? Up=↑=1. |D1&gt; = |↓↑↑↑&gt; = |0 1 1 1&gt;. |D2&gt;=|↑↓↑↑&gt; = |1 0 1 1&gt;. Orthogonal. Expect P_ij.
 
 P_ij swaps bits i,j. For each basis vector, if bits at i,j same, P leaves it -&gt; eigenvalue +1; if different, swaps to another configuration. Since |D1&gt;,|D2&gt; differ only sites 1,2. For pairs involving 1,2:
 - Pair (1,2): In |D1&gt;, bits 1=0,2=1 different; swap -&gt; |1 0 1 1&gt;=|D2&gt;. In |D2&gt;, swap -&gt; |D1&gt;. So P_12 swaps |D1&gt; and |D2&gt;. Then P_12 |ψ&gt; = P (|D1&gt;-|D2&gt;)/√2 = (|D2&gt;-|D1&gt;)/√2 = -|ψ&gt;. So &lt;P_12&gt;=-1, C_12=-3. Good singlet pair.
-- Pair (1,3): For |D1&gt;: bits 1=0,3=1 different; swap -&gt; down at 3? |↑↑↓↑&gt; = |D3&gt; not in subspace. For |D2&gt;: bits 1=1,3=1 same -&gt; unchanged |D2&gt;. Cross terms? &lt;D1|P|D2&gt; maybe? Need compute expectation with ψ. P_13 |D1&gt;=|D3&gt;, orthogonal to D1,D2. P_13 |D2&gt;=|D2&gt;. So P_13 |ψ&gt; = (|D3&gt; - |D2&gt;)/√2. Inner product &lt;ψ|...&gt; = 1/2 [&lt;D1|D3&gt; - &lt;D1|D2&gt; - &lt;D2|D3&gt; + &lt;D2|D2&gt;] = 1/2 [0-0-0+1]=1/2. Wait signs: ψ=(D1-D2)/√2. &lt;ψ|Pψ&gt; = 1/2 (D1-D2)† (D3-D2) = 1/2(0 -0 -0 +1?) Let&#x27;s do: &lt;D1|D3&gt;=0; &lt;D1|-D2&gt;=0; &lt;-D2|D3&gt;=0; &lt;-D2|-D2&gt;=+1. So 1/2. Thus &lt;P_13&gt;=1/2, C_13=2*(1/2)-1=0. Similarly pair (1,4) C=0, pair (2,3) C=0, pair (2,4) C=0. Pair (3,4): both D1,D2 have bits 3=1,4=1 same -&gt; P=+1; C=1. Check. So correlations: C12=-3, C34=1, all other four cross pairs C=0. Sum C? S=1: sum C = -2. -3+1+0*4=-2 yes.
+- Pair (1,3): For |D1&gt;: bits 1=0,3=1 different; swap -&gt; down at 3? |↑↑↓↑&gt; = |D3&gt; not in subspace. For |D2&gt;: bits 1=1,3=1 same -&gt; unchanged |D2&gt;. Cross terms? &lt;D1|P|D2&gt; maybe? Need compute expectation with ψ. P_13 |D1&gt;=|D3&gt;, orthogonal to D1,D2. P_13 |D2&gt;=|D2&gt;. So P_13 |ψ&gt; = (|D3&gt; - |D2&gt;)/√2. Inner product &lt;ψ|...&gt; = 1/2 [&lt;D1|D3&gt; - &lt;D1|D2&gt; - &lt;D2|D3&gt; + &lt;D2|D2&gt;] = 1/2 [0-0-0+1]=1/2. Wait signs: ψ=(D1-D2)/√2. &lt;ψ|Pψ&gt; = 1/2 (D1-D2)† (D3-D2) = 1/2(0 -0 -0 +1?) Let&#39;s do: &lt;D1|D3&gt;=0; &lt;D1|-D2&gt;=0; &lt;-D2|D3&gt;=0; &lt;-D2|-D2&gt;=+1. So 1/2. Thus &lt;P_13&gt;=1/2, C_13=2*(1/2)-1=0. Similarly pair (1,4) C=0, pair (2,3) C=0, pair (2,4) C=0. Pair (3,4): both D1,D2 have bits 3=1,4=1 same -&gt; P=+1; C=1. Check. So correlations: C12=-3, C34=1, all other four cross pairs C=0. Sum C? S=1: sum C = -2. -3+1+0*4=-2 yes.
 
 Then distances with d=-1/κ ln((C+3)/6):
 C=-3 -&gt; infinity.
@@ -111,7 +116,7 @@ C=0 -&gt; -1/κ ln(3/6)= -ln(1/2)/κ = ln2/κ = M. So edges:
 d12=∞, d34=L, d13=d14=d23=d24=M=ln2/κ.
 Triangle inequality fails for any triangle containing edge 12 because ∞ &gt; M+M. So geometry degenerate. Not a tetrahedron. This basis state has pair singlet =&gt; infinite distance. Not useful. Maybe superpositions within null space avoid C=-3? Need examine general S=1,M=1 state. Could choose state with correlations not -3. Need find generic state in 3-dim subspace. Maybe some superpositions yield finite all C. Need compute general. The null space 3D. A generic vector has no pair exactly singlet. Need compute correlations as functions of parameters. We can choose a symmetric-looking state perhaps |ψ&gt; = (2|D1&gt; - |D2&gt;-|D3&gt;-|D4&gt;?) But must orthogonal to symmetric. Need convenient basis.
 
-Need compute geometry for generic S=1 M=1 state. Let&#x27;s parameterize in one-down basis |k&gt;, k=1..4, with down at k. The symmetric vector |S&gt;=(1/2)∑|k&gt; is S=2. S=1 subspace is orthogonal: coefficients a_k with ∑ a_k=0, ∑|a_k|^2=1. State |ψ&gt;=∑ a_k |k&gt;. Need compute C_ij.
+Need compute geometry for generic S=1 M=1 state. Let&#39;s parameterize in one-down basis |k&gt;, k=1..4, with down at k. The symmetric vector |S&gt;=(1/2)∑|k&gt; is S=2. S=1 subspace is orthogonal: coefficients a_k with ∑ a_k=0, ∑|a_k|^2=1. State |ψ&gt;=∑ a_k |k&gt;. Need compute C_ij.
 
 We can derive P_ij action on |k&gt;. Swapping sites i,j. If down at k:
 - If k not in {i,j}: bits at i,j both up, P leaves |k&gt;.
@@ -126,17 +131,17 @@ P_ij = 1 - |a_i|^2 - |a_j|^2 + 2 Re(a_i^* a_j).
 Then C_ij = 2P_ij -1 = 1 - 2|a_i|^2 -2|a_j|^2 +4 Re(a_i^* a_j). Check for a=(1/√2,-1/√2,0,0): pair 12: 1-1-1+4(-1/2)=1-2-2? Wait compute: |a1|²=1/2, |a2|²=1/2, Re a1* a2 = -1/2. Then 1 -1 -1 +4(-1/2)=1-2-2=-3 yes. Pair 34: a3=a4=0 -&gt;1. Pair 13: 1-2*(1/2)-0+0=0. Good.
 
 So for generic complex a with ∑ a=0. Need choose simple real symmetric maybe a = (1/2,1/2,-1/2,-1/2)? Sum 0, norm 1. This is state (|D1&gt;+|D2&gt;-|D3&gt;-|D4&gt;)/2. Compute correlations:
-a=(1/2,1/2,-1/2,-1/2). All |a|²=1/4. For any pair, Re(a_i a_j)= sign_i sign_j *1/4. C_ij=1 -2*(1/4)-2*(1/4)+4*(±1/4)=1-1 ±1 = ±1? Wait 1 -0.5-0.5=0; plus ±1. If same sign: +1; opposite sign: -1. So C: within {1,2}: +1; within {3,4}: +1; cross: -1. Sum: pairs: 12 +1,34 +1, four cross -1 -&gt; total 2-4=-2 correct S=1. Distances: C=1 -&gt; L=ln(3/2)/κ. C=-1 -&gt; d=-1/κ ln((2)/6)= -ln(1/3)/κ=ln3/κ = N. So edges: d12=d34=L, cross edges=N=ln3/κ. Does tetrahedron with opposite edges L and four cross N exist? Need check triangle: triangle 123 has edges d12=L, d13=d23=N. Since N &gt; L? ln3≈1.0986, ln1.5≈0.4055. N≈2.71 L. Triangle inequality L + N &gt; N yes L&gt;0; N+N&gt;L yes. Fine. It&#x27;s a disphenoid (isosceles tetrahedron) with two opposite short edges L and four long edges N. Need compute face angles. Each face e.g. 123: sides: opposite vertex 1? Edges: 12=L, 13=N, 23=N. Isosceles with base L and equal sides N. Angle at vertex 3 (between edges 31=N and 32=N) opposite base L: cos θ_3 = (N²+N²-L²)/(2 N²)=1 - L²/(2N²). Since L/N=0.4055/1.0986=0.369. cos≈1-0.068=0.932 -&gt; θ≈0.371 rad (21.3°). Angles at 1,2: (π-θ_3)/2≈1.385 rad (79.35°). Let&#x27;s calculate. There are four faces. For tetrahedron with opposite edges: at vertex 1, incident faces: 123,124,134? Need sum angles at vertex 1. Need identify which angles are &quot;base&quot; vs &quot;apex&quot;. In face 123, edges at vertex 1: d12=L, d13=N, opposite edge d23=N. Angle at vertex 1 opposite d23=N? Wait in triangle 123, side opposite vertex 1 is d23=N. So angle at 1 is one of equal? Let&#x27;s compute: sides adjacent to vertex 1: d12=L, d13=N; opposite d23=N. Since opposite side N equals adjacent d13=N, angles opposite equal sides: angle at 1 (opposite d23=N) equals angle at 3? Wait angle at 3 opposite d12=L (small). Actually if sides d23=N (opposite angle 1), d13=N (opposite angle 2), d12=L (opposite angle 3). So angles at 1 and 2 are equal large; angle at 3 small. Yes.
+a=(1/2,1/2,-1/2,-1/2). All |a|²=1/4. For any pair, Re(a_i a_j)= sign_i sign_j *1/4. C_ij=1 -2*(1/4)-2*(1/4)+4*(±1/4)=1-1 ±1 = ±1? Wait 1 -0.5-0.5=0; plus ±1. If same sign: +1; opposite sign: -1. So C: within {1,2}: +1; within {3,4}: +1; cross: -1. Sum: pairs: 12 +1,34 +1, four cross -1 -&gt; total 2-4=-2 correct S=1. Distances: C=1 -&gt; L=ln(3/2)/κ. C=-1 -&gt; d=-1/κ ln((2)/6)= -ln(1/3)/κ=ln3/κ = N. So edges: d12=d34=L, cross edges=N=ln3/κ. Does tetrahedron with opposite edges L and four cross N exist? Need check triangle: triangle 123 has edges d12=L, d13=d23=N. Since N &gt; L? ln3≈1.0986, ln1.5≈0.4055. N≈2.71 L. Triangle inequality L + N &gt; N yes L&gt;0; N+N&gt;L yes. Fine. It&#39;s a disphenoid (isosceles tetrahedron) with two opposite short edges L and four long edges N. Need compute face angles. Each face e.g. 123: sides: opposite vertex 1? Edges: 12=L, 13=N, 23=N. Isosceles with base L and equal sides N. Angle at vertex 3 (between edges 31=N and 32=N) opposite base L: cos θ_3 = (N²+N²-L²)/(2 N²)=1 - L²/(2N²). Since L/N=0.4055/1.0986=0.369. cos≈1-0.068=0.932 -&gt; θ≈0.371 rad (21.3°). Angles at 1,2: (π-θ_3)/2≈1.385 rad (79.35°). Let&#39;s calculate. There are four faces. For tetrahedron with opposite edges: at vertex 1, incident faces: 123,124,134? Need sum angles at vertex 1. Need identify which angles are &#34;base&#34; vs &#34;apex&#34;. In face 123, edges at vertex 1: d12=L, d13=N, opposite edge d23=N. Angle at vertex 1 opposite d23=N? Wait in triangle 123, side opposite vertex 1 is d23=N. So angle at 1 is one of equal? Let&#39;s compute: sides adjacent to vertex 1: d12=L, d13=N; opposite d23=N. Since opposite side N equals adjacent d13=N, angles opposite equal sides: angle at 1 (opposite d23=N) equals angle at 3? Wait angle at 3 opposite d12=L (small). Actually if sides d23=N (opposite angle 1), d13=N (opposite angle 2), d12=L (opposite angle 3). So angles at 1 and 2 are equal large; angle at 3 small. Yes.
 
-At vertex 1, incident faces: 123: angle at 1 large (≈79.35°). 124: edges d12=L, d14=N, d24=N -&gt; angle at 1 large. 134: edges d13=N, d14=N, d34=L -&gt; here vertex 1 is opposite d34=L? Wait triangle 134 sides: d13=N, d14=N, d34=L. Angle at vertex 1 is opposite d34=L, so small angle. Thus sum at vertex 1 = large + large + small = 2*79.35 +21.3 =180°? 158.7+21.3=180° exactly? For any tetrahedron? Actually sum = π. Because two large + small = π (since large=(π-small)/2). So sum at each vertex = π. Thus deficit δ_i = 2π - π = π again! Wait for any tetrahedron? Is sum of face angles at a vertex always? Not generally. Here due to symmetry maybe π. Let&#x27;s check vertex 3: faces 123 small at 3, 134 large? Wait 134: at 3? sides d13=N,d34=L,d14=N; opposite d14=N -&gt; angle at 3 large? Let&#x27;s systematically maybe sum = π. Because each vertex incident to one face where it&#x27;s apex of short opposite edge? Actually vertex 1 incident to face 134 where short edge is 34 opposite 1 -&gt; small. Other two faces have short edge 12 incident, so at vertex 1 large. Sum = 2 large + small = π. Similarly all vertices. So deficit π again. Interesting. Regular and disphenoid both δ=π. That means deficit not sensitive? Wait in a tetrahedron, sum of face angles at any vertex =? For Euclidean tetrahedron, not necessarily π. Example irregular maybe not. But for disphenoid with opposite equal edges maybe yes. Here δ=π. Hmm.
+At vertex 1, incident faces: 123: angle at 1 large (≈79.35°). 124: edges d12=L, d14=N, d24=N -&gt; angle at 1 large. 134: edges d13=N, d14=N, d34=L -&gt; here vertex 1 is opposite d34=L? Wait triangle 134 sides: d13=N, d14=N, d34=L. Angle at vertex 1 is opposite d34=L, so small angle. Thus sum at vertex 1 = large + large + small = 2*79.35 +21.3 =180°? 158.7+21.3=180° exactly? For any tetrahedron? Actually sum = π. Because two large + small = π (since large=(π-small)/2). So sum at each vertex = π. Thus deficit δ_i = 2π - π = π again! Wait for any tetrahedron? Is sum of face angles at a vertex always? Not generally. Here due to symmetry maybe π. Let&#39;s check vertex 3: faces 123 small at 3, 134 large? Wait 134: at 3? sides d13=N,d34=L,d14=N; opposite d14=N -&gt; angle at 3 large? Let&#39;s systematically maybe sum = π. Because each vertex incident to one face where it&#39;s apex of short opposite edge? Actually vertex 1 incident to face 134 where short edge is 34 opposite 1 -&gt; small. Other two faces have short edge 12 incident, so at vertex 1 large. Sum = 2 large + small = π. Similarly all vertices. So deficit π again. Interesting. Regular and disphenoid both δ=π. That means deficit not sensitive? Wait in a tetrahedron, sum of face angles at any vertex =? For Euclidean tetrahedron, not necessarily π. Example irregular maybe not. But for disphenoid with opposite equal edges maybe yes. Here δ=π. Hmm.
 
 Need compare local q_i for this state. Need compute &lt;σ_z^i&gt;. In one-down basis |k&gt;, site i is down if k=i, up otherwise. σz = +1 for up, -1 for down. For state a, probability down at i = |a_i|². So q_i = P_up - P_down = (1-|a_i|²) - |a_i|² = 1 - 2|a_i|². For all |a_i|²=1/4 -&gt; q_i=1/2 all. So symmetric local spin. Same δ=π as regular tetrahedron but q=1/2 vs -1/2 etc. Again local q not.
 
-But geometry not regular; deficit same. Need maybe find state with non-π deficits? Need explore generic a. Could choose a=(1/2, -1/2, 1/2, -1/2) similar. Same opposite edges pattern. Any a with two +1/2 two -1/2 gives disphenoid. What about a=(1/√2,-1/√2,0,0) gave infinity. Generic a with unequal magnitudes may yield irregular tetrahedron and non-π deficits. Need compute maybe choose a=(1/√2, -1/√6, -1/√6? sum?) Need sum zero. Need simple: a=(1/√2, -1/√2,0,0) bad. Need all nonzero but different. Example a=(1/2, -1/6? no). Let&#x27;s choose real normalized sum zero: a=(1/2, 1/6, -1/3, -1/3)? Sum 1/2+1/6-1/3-1/3 = 0. Norm: 1/4+1/36+1/9+1/9 = 9/36+1/36+4/36+4/36=18/36=1/2, not normalized. Need normalize. Choose vector v=(3,1,-2,-2); sum0; norm²=9+1+4+4=18; a=v/√18. Then |a|²: 9/18=1/2, 1/18, 4/18=2/9, 2/9. Compute C_ij formula. This might yield finite all pairs? Check C for pair involving a1 and a2: a1 a2 positive sqrt? Re a1 a2 =3/(18)=1/6? Since v1=3,v2=1 product=3/18=1/6. |a1|²=1/2, |a2|²=1/18. C12=1 -2*(1/2)-2*(1/18)+4*(1/6)=1-1-1/9+2/3= -1/9+6/9=5/9? Wait 1-1=0; -1/9+2/3= -1/9+6/9=5/9. Positive. Pair 1,3: v1=3,v3=-2 product=-6/18=-1/3. |a1|²=1/2, |a3|²=2/9. C13=1-1 -4/9 +4*(-1/3)= -4/9 -4/3 = -4/9 -12/9=-16/9? That&#x27;s less than -3? Impossible. Mist? C formula maybe check. For pair 13: 1 -2|a1|² -2|a3|² +4 Re a1* a3 =1 -2*(1/2) -2*(2/9) +4*(-1/3) =1 -1 -4/9 -4/3 = -4/9 -12/9 = -16/9 ≈ -1.777. That&#x27;s within [-3,1], okay not less than -3. Fine. C can be -1.777. Need distance finite: (C+3)/6=( -1.777+3)/6=1.222/6=0.2037 positive. Good. Pair 3,4: v3=-2,v4=-2 product 4/18=2/9; |a3|²=2/9 each. C34=1 -4/9 -4/9 +4*(2/9)=1 -8/9+8/9=1. So pair34 C=1. Pair 2,3: v2=1,v3=-2 product -2/18=-1/9; |a2|²=1/18, |a3|²=2/9. C23=1 -2/18 -4/9 +4*(-1/9)=1 -1/9 -4/9 -4/9=1 -9/9=0. Pair 2,4 similarly 0. Pair 1,4 = C13? v1=3,v4=-2 same -&gt; -16/9. Pair 1,2=5/9. So correlations:
+But geometry not regular; deficit same. Need maybe find state with non-π deficits? Need explore generic a. Could choose a=(1/2, -1/2, 1/2, -1/2) similar. Same opposite edges pattern. Any a with two +1/2 two -1/2 gives disphenoid. What about a=(1/√2,-1/√2,0,0) gave infinity. Generic a with unequal magnitudes may yield irregular tetrahedron and non-π deficits. Need compute maybe choose a=(1/√2, -1/√6, -1/√6? sum?) Need sum zero. Need simple: a=(1/√2, -1/√2,0,0) bad. Need all nonzero but different. Example a=(1/2, -1/6? no). Let&#39;s choose real normalized sum zero: a=(1/2, 1/6, -1/3, -1/3)? Sum 1/2+1/6-1/3-1/3 = 0. Norm: 1/4+1/36+1/9+1/9 = 9/36+1/36+4/36+4/36=18/36=1/2, not normalized. Need normalize. Choose vector v=(3,1,-2,-2); sum0; norm²=9+1+4+4=18; a=v/√18. Then |a|²: 9/18=1/2, 1/18, 4/18=2/9, 2/9. Compute C_ij formula. This might yield finite all pairs? Check C for pair involving a1 and a2: a1 a2 positive sqrt? Re a1 a2 =3/(18)=1/6? Since v1=3,v2=1 product=3/18=1/6. |a1|²=1/2, |a2|²=1/18. C12=1 -2*(1/2)-2*(1/18)+4*(1/6)=1-1-1/9+2/3= -1/9+6/9=5/9? Wait 1-1=0; -1/9+2/3= -1/9+6/9=5/9. Positive. Pair 1,3: v1=3,v3=-2 product=-6/18=-1/3. |a1|²=1/2, |a3|²=2/9. C13=1-1 -4/9 +4*(-1/3)= -4/9 -4/3 = -4/9 -12/9=-16/9? That&#39;s less than -3? Impossible. Mist? C formula maybe check. For pair 13: 1 -2|a1|² -2|a3|² +4 Re a1* a3 =1 -2*(1/2) -2*(2/9) +4*(-1/3) =1 -1 -4/9 -4/3 = -4/9 -12/9 = -16/9 ≈ -1.777. That&#39;s within [-3,1], okay not less than -3. Fine. C can be -1.777. Need distance finite: (C+3)/6=( -1.777+3)/6=1.222/6=0.2037 positive. Good. Pair 3,4: v3=-2,v4=-2 product 4/18=2/9; |a3|²=2/9 each. C34=1 -4/9 -4/9 +4*(2/9)=1 -8/9+8/9=1. So pair34 C=1. Pair 2,3: v2=1,v3=-2 product -2/18=-1/9; |a2|²=1/18, |a3|²=2/9. C23=1 -2/18 -4/9 +4*(-1/9)=1 -1/9 -4/9 -4/9=1 -9/9=0. Pair 2,4 similarly 0. Pair 1,4 = C13? v1=3,v4=-2 same -&gt; -16/9. Pair 1,2=5/9. So correlations:
 C12=5/9, C34=1, C13=C14=-16/9, C23=C24=0.
 Check sum: 5/9+1-32/9+0+0 = (5+9-32)/9=-18/9=-2 correct. Good. All C+3 positive? C=-16/9 -&gt; +3 =11/9 &gt;0. Good. Distances finite. This gives irregular tetrahedron. Need compute angles and deficits? Could be lengthy but possible. Need maybe not necessary if answer can show generic and note deficits depend. But user asked do tetrahedron calculation. Need provide meaningful results. We can compute for simple disphenoid and maybe generic irregular to see deficits. Need be accurate.
 
-Let&#x27;s compute distances for generic example. Let κ=1 for simplicity (scale). d_ij = -ln((C+3)/6). Use natural log.
+Let&#39;s compute distances for generic example. Let κ=1 for simplicity (scale). d_ij = -ln((C+3)/6). Use natural log.
 
 For C values:
 C12=5/9: (5/9+3)/6 = (32/9)/6=32/54=16/27. d12 = -ln(16/27)=ln(27/16)= ln(1.6875)=0.523248.
@@ -163,11 +168,11 @@ Need maybe include formula for q_i = 1-2|a_i|². Good.
 
 Need mention if using κ scale; set κ=1.
 
-Need ensure &quot;deficit&quot; sign. δ=2π - sum angles. For regular tetrahedron sum=π -&gt; δ=π. For disphenoid sum=π -&gt; δ=π. So all vertices δ=π. That seems weird: any tetrahedron? Wait is sum of face angles at vertex always π for tetrahedron? Let&#x27;s check. In a tetrahedron, at each vertex three face angles. Is sum always &lt; 2π but not π. For regular sum=π. For disphenoid with opposite edges equal maybe sum=π. For generic tetrahedron not. Our irregular failed metric; maybe other irregular could give nonπ. But for disphenoid yes.
+Need ensure &#34;deficit&#34; sign. δ=2π - sum angles. For regular tetrahedron sum=π -&gt; δ=π. For disphenoid sum=π -&gt; δ=π. So all vertices δ=π. That seems weird: any tetrahedron? Wait is sum of face angles at vertex always π for tetrahedron? Let&#39;s check. In a tetrahedron, at each vertex three face angles. Is sum always &lt; 2π but not π. For regular sum=π. For disphenoid with opposite edges equal maybe sum=π. For generic tetrahedron not. Our irregular failed metric; maybe other irregular could give nonπ. But for disphenoid yes.
 
 Need maybe compute if tetrahedron embedded in Euclidean 3D with those six lengths. Disphenoid exists. Deficit at vertex in Regge calculus for tetrahedron is 2π - sum face angles at vertex. For disphenoid sum=π. So δ=π all. That means curvature equal regular. Interesting.
 
-Need answer in Finnish. Start &quot;Tein tetraedrilaskun. Tulos: ...&quot; Mention not full Q4 solved; structural.
+Need answer in Finnish. Start &#34;Tein tetraedrilaskun. Tulos: ...&#34; Mention not full Q4 solved; structural.
 
 Need include null spectrum derivation. Good.
 
@@ -175,14 +180,18 @@ Need be concise but detailed.
 
 Need not ask further? End with next step perhaps holonomy around face. But user asked do calculation. We can end with what remains.
 
-Need ensure no false claim about holonomy. We&#x27;ll state not computed.
+Need ensure no false claim about holonomy. We&#39;ll state not computed.
 
-Let&#x27;s craft in Finnish with sections.
+Let&#39;s craft in Finnish with sections.
 
 Need maybe correct earlier: for N=4 decomposition S=1 multiplicity 3. Good.
 
-Let&#x27;s produce final.</div></div></div></details>
-          <div class="md-body"><p>Tein tetraedrilaskun. Tulos on osittain positiivinen: <strong>tetraedri saadaan muodostettua tietyille constraint-tiloille, ja kärkikohtainen deficit angle on laskettavissa.</strong> Mutta se paljastaa myös kaksi uutta ongelmaa: kandidaattietäisyys ei ole metriikka kaikille tiloille, ja deficit angle ei erota eri tiloja, vaikka paikalliset odotusarvot eroavat.</p>
+Let&#39;s produce final.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Tein tetraedrilaskun. Tulos on osittain positiivinen: <strong>tetraedri saadaan muodostettua tietyille constraint-tiloille, ja kärkikohtainen deficit angle on laskettavissa.</strong> Mutta se paljastaa myös kaksi uutta ongelmaa: kandidaattietäisyys ei ole metriikka kaikille tiloille, ja deficit angle ei erota eri tiloja, vaikka paikalliset odotusarvot eroavat.</p>
 <hr>
 <h2>1. Neljän kubitin malli</h2>
 <p>\[
@@ -333,15 +342,17 @@ Korrelaatiopohjainen \(d_{ij}\) ei sitä ole. Kandidaatteja: kellojen lukemien e
 Tarvitaan projisoitu holonomia \(PU_{23}U_{34}U_{42}P\) ja kuvaus unitaarisesta operaattorista skalaariseksi kulmaksi. Tämä on Q4b:n konkreettinen muoto tetraedrille.</p>
 <hr>
 <p>Jos haluat, seuraavaksi voi laskea <strong>holonomian kärjen ympäri</strong> dispenoidille \(a=(1/2,1/2,-1/2,-1/2)\) ja katsoa, onko sen vaihe yhteydessä \(\delta_i=\pi\):hin. Se on seuraava luonteva askel Q4:ssä.</p></div>
-          
-          
-        </section>
 
-        <nav class="pager"><a href="012.html">← #012</a><a href="../index.html">↑ Arkisto</a><a href="014.html">#014 →</a></nav>
-        
+
+</section>
+
+<nav class="pager">
+<a href="012.html">← #012</a>  <a href="../index.html">↑ Arkisto</a>
+<a href="014.html">#014 →</a></nav>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 12:04
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
   </footer>
 </div>
+<script src="../assets/site.js" defer></script>
 </body>
 </html>

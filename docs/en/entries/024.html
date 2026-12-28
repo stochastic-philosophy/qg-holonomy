@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#024 Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus — Quantum Gravity — Holonomy and 4D Regge Calculus</title>
+<link rel="icon" href="../../assets/favicon.png"><link rel="stylesheet" href="../../assets/style.css">
+<style>:root { --accent: #38bdf8; --border-accent: color-mix(in srgb, #38bdf8 45%, transparent); }</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../../assets/avatar.webp" alt="avatar"><span>Quantum Gravity — Holonomy and 4D Regge Calculus</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/?lang=en">← Portal</a>
+      <a href="../index.html" class="active">Archive</a>
+      <a href="../tree.html">Decision Tree</a>
+      <a href="../sources.html">Sources</a>
+<a href="../../memory/CURRENT_STATE.md">CURRENT_STATE</a>      <a href="../../llms.txt">llms.txt</a>
+      <span class="lang-pair">
+        <a href="../../entries/024.html">FI</a><a class="active" href="#">EN</a>
+      </span>
+    </nav>
+  </header>
+  <div class="lang-notice warn">
+    <span>⏳ Full English translation for this turn is pending — showing the original Finnish dialogue below.</span>
+    <a class="badge warn" href="../../entries/024.html">Finnish page →</a>
+  </div>
+
+<div class="hero" style="padding:20px 24px">
+  <div class="role-label"><span>#024 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 14:00</span></div>
+  <h1 style="font-size:1.45rem;margin-bottom:6px">Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus</h1>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <a class="badge" href="../../memory/clean/024.md">clean/024.md</a>
+  </div>
+</div>
+
+<section class="card prompt-card">
+  <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 14:00</span></div>
+  <div class="md-body"><p>Tehdään A.</p></div>
+</section>
+
+<section class="card answer-card">
+  <div class="role-label"><span>Response · DeepSeek</span><span>2026-12-17 14:00</span></div>
+  <details class="fold">
+    <summary>
+      <span>🧠 DeepSeek Thinking Process (original language) (1 steps · 64.1 s)</span>
+      <span style="font-size:0.8rem">Open</span>
+    </summary>
+    <div class="fold-body">
+      <div class="thinking-step">
+        <div class="thinking-meta">Step 1 · 64.141139114 s</div>
+        <div class="thinking-text">The user wants me to continue with option A: relational/gauge-invariant δ_t. Let me think carefully about this.
+
+The task: try to build a gauge-invariant (or relational) version of δ_t in LQG spin foam / canonical framework.
+
+Key issues:
+1. δ_t is local (one triangle), not diff-invariant
+2. In LQG, physical observables must be diff-invariant
+3. The standard approach is relational observables: use one field as clock/reference, express others relative to it
+
+For spin foam models, the boundary data already provides a reference. The amplitude A(j_f, n_f) is a function of boundary data. But the boundary data itself is gauge-covariant under SU(2) at each vertex... actually no, in spin foam the boundary data (j_f, n_f) with closure conditions at each tetrahedron is gauge-invariant (the coherent states satisfy closure, so they&#39;re SU(2)-invariant).
+
+Wait, let me be careful. In EPRL spin foam:
+- Boundary = triangulation of 3-manifold
+- At each triangle f: spin j_f and coherent state |j_f, n_f⟩
+- At each tetrahedron: 4 triangles, closure condition Σ_f j_f n_f = 0
+- The boundary data lives in the gauge-invariant (intertwiner) space
+
+So actually, δ_t computed from the boundary data (via reconstruction of the 4-simplex geometry) IS already gauge-invariant on the boundary. The issue is different:
+
+1. δ_t is &#34;local&#34; - depends on just 3 or 4 triangles around a single edge
+2. Diff-invariance: in the bulk, moving points around doesn&#39;t change physics, but in discrete models diffeomorphisms are approximated by... well, actually spin foam has no diffeomorphism invariance in the continuum sense — it&#39;s a discrete approach where diffeomorphisms are &#34;already fixed&#34; by the triangulation
+
+Hmm, so what IS the problem with δ_t? Let me re-examine.
+
+Actually the issue is:
+- The triangulation itself is a choice. Different triangulations describe the same physical geometry.
+- δ_t depends on which triangles you have around which edge.
+- In the continuum limit, different triangulations should give the same physics, but δ_t is tied to a specific triangulation.
+
+So &#34;gauge-invariant δ_t&#34; means: a quantity that is independent of triangulation refinement, or that can be defined relationally.
+
+Actually, let me reconsider. In LQG:
+- Kinematical Hilbert space: spin networks, diff-invariance not imposed
+- Physical Hilbert space: impose constraints (Gauss, spatial diffeo, Hamiltonian)
+- Physical observables: operators commuting with all constraints
+
+δ_t as defined on spin network graph is NOT diff-invariant because:
+- The graph itself is a choice
+- Different graphs with the same physical geometry give different δ_t
+
+Relational observables (Rovelli&#39;s approach): 
+- Choose a physical field as clock (e.g., scalar field φ)
+- Express other fields at the value of the clock
+- φ(x) = φ_0 defines a &#34;slice&#34;
+- Observable: X at φ = φ_0
+
+For δ_t, we need a &#34;clock&#34; that defines which triangle / which edge we measure.
+
+Let me think about concrete constructions:
+
+**Attempt 1: Pairwise δ_t differences**
+Take two triangles t₁, t₂. Define δ_{t₁} - δ_{t₂}. Is this diff-invariant? No, because both triangles are labeled by the triangulation.
+
+**Attempt 2: Relative to a reference structure**
+If the triangulation is a 4-simplex, δ_t is the same for all 10 triangles (by symmetry). So the relational observable is trivial: δ_t - δ_{t&#39;} = 0.
+
+For general triangulations, we need something else.
+
+**Attempt 3: δ_t as a function of area**
+A_t is a natural gauge-invariant quantity (area of triangle t). Can we define δ_t as a function of A_t and other invariants?
+
+In the Regge picture: for a regular 4-simplex, A_t determines everything by symmetry. But in general, geometry requires more data.
+
+**Attempt 4: Relational observable with respect to the boundary**
+The boundary triangulation gives a reference. In spin foam, the boundary state |Ψ⟩ is a function of (j_f, n_f). Given |Ψ⟩, we can compute expectation values ⟨δ_t⟩_Ψ. This is gauge-invariant on the boundary (since |Ψ⟩ lives in gauge-invariant space).
+
+But is it diff-invariant? The boundary triangulation is a specific choice. In the continuum limit, different triangulations might give different δ_t.
+
+**Attempt 5: Integrated δ_t**
+Define &#34;total curvature&#34; = Σ_t δ_t A_t / (8πG). This is the Regge action. It&#39;s a sum over all triangles, and it&#39;s the total action. Is this diff-invariant? In a triangulation of a closed 4-manifold, the sum is topological-ish (depends only on the manifold and boundary data). Actually, for a 4-simplex with boundary, the sum is over the 10 triangles, all equivalent by symmetry.
+
+Hmm, let me think more carefully.
+
+Actually, in the Regge calculus:
+- S_Regge = Σ_t δ_t A_t / (8πG)
+- This is not topological (unlike 2D Chern-Simons), but it&#39;s a global action
+- Varying it with respect to edge lengths gives Einstein equations
+- The action itself is diff-invariant in the continuum limit
+
+**Attempt 6: δ_t at a specific &#34;position&#34; defined relationally**
+Use a scalar field or matter as clock. E.g., &#34;the deficit angle at the triangle where φ = φ_0&#34; or &#34;the deficit angle at the triangle with area A_t = A_0&#34;.
+
+This requires introducing matter fields, which is beyond the pure spin foam framework.
+
+**Attempt 7: Gauge-fixing the triangulation**
+Choose a canonical triangulation (e.g., geodesic triangulation from a reference point). Then δ_t is defined relative to this choice. Not diff-invariant, but gauge-fixed.
+
+**Best approach**: I think the cleanest relational observable is:
+
+**&#34;Integrated curvature&#34;**: the total Regge action S_Regge = Σ_t δ_t A_t / (8πG) is arguably the most gauge-invariant curvature quantity because it&#39;s a sum over all triangles (no preferred location).
+
+But wait, S_Regge is a number, not an operator. Can we define an operator Ŝ? Yes:
+- Ŝ = Σ_t δ̂_t Â_t (with appropriate ordering)
+- This is a sum over all triangles
+- It&#39;s the LQG version of the Einstein-Hilbert action
+
+But this still depends on the triangulation... or does it? In the continuum limit, S_Regge → S_EH which is triangulation-independent. So S_Regge is &#34;diff-invariant in the continuum limit&#34;.
+
+**New idea: relative deficit angle**
+
+Define δ_t relative to the &#34;average&#34; deficit angle:
+δ̃_t = δ_t - (1/N) Σ_t δ_t
+
+For a 4-simplex (N=10), by symmetry δ̃_t = 0 for all t (all triangles have the same δ_t).
+
+For a general triangulation, δ̃_t measures &#34;how much more curvature than average&#34; a triangle has.
+
+Is this diff-invariant? Still depends on triangulation... but it&#39;s a &#34;centered&#34; version.
+
+**Better idea: relational via areas**
+
+Since areas A_t are gauge-invariant (functions of j_t), define:
+δ(A) = &#34;deficit angle at the triangle with area A&#34;
+
+But this requires inverting A_t → t, which is problematic if multiple triangles have the same area.
+
+**Simplest relational observable in spin foam**: the boundary amplitude itself.
+
+A_v(j_f, n_f) is a function on boundary data. Given a boundary configuration, it gives a complex number. The &#34;phase&#34; of A_v is semiclassically γ Σ j_f δ_f. So:
+
+**The phase of the EPRL amplitude is a relational observable**: it depends only on boundary data (j_f, n_f), which are gauge-invariant.
+
+This is essentially the &#34;integrated δ_t&#34; — it&#39;s Σ_t j_t δ_t. Not individual δ_t.
+
+Hmm, so individual δ_t is hard to make relational, but the SUM is easier.
+
+Let me try another angle.
+
+**Idea: &#34;Curvature at a vertex&#34; in the dual picture**
+In the dual (spin foam) picture, the &#34;vertex&#34; is a 4-simplex, and the &#34;edges&#34; are triangles. The curvature is at the vertices (in some formulations). So there might be a dual relational construction.
+
+Actually, in the spin foam, the basic building block is the 4-simplex amplitude A_v. This is &#34;gauge-invariant&#34; (it&#39;s an SU(2)-invariant function of boundary data). It&#39;s associated to a 4-simplex (vertex in spin foam).
+
+So the &#34;curvature&#34; at a 4-simplex is encoded in A_v. But A_v is a complex number, not δ_t.
+
+**Key insight**: in the spin foam, the &#34;vertex amplitude&#34; IS the fundamental quantity. Individual δ_t&#39;s are encoded in the phase of A_v (semiclassically). But A_v is a single object, not a family.
+
+For a full triangulation with multiple 4-simplices, we have A_full = product of A_v summed over internal spins. This IS gauge-invariant (it&#39;s the partition function of the spin foam).
+
+**Relational observable**: Given a boundary geometry, the &#34;amplitude phase&#34; is a relational quantity. It&#39;s well-defined and diff-invariant (in the boundary sense).
+
+But this is the integrated δ, not individual δ_t.
+
+**Can we define δ_t relationally at a vertex?**
+Yes, if we use a vertex as a reference: &#34;δ at the triangle between vertex v₁ and v₂, relative to vertex v₁&#34;.
+
+But this requires multiple vertices and a notion of &#34;between&#34;.
+
+**Final approach for the response**:
+
+I&#39;ll present:
+1. Clarify what &#34;gauge-invariant δ_t&#34; means precisely — two distinct problems (diff-invariance, triangulation-dependence)
+2. Show that individual δ_t is NOT gauge-invariant in any clean sense
+3. Show that integrated version S_Regge IS gauge-invariant (in the continuum limit)
+4. Propose a concrete relational construction: pairwise differences relative to reference vertex
+5. Show it works for 4-simplex (trivial) and for two joined 4-simplices (non-trivial)
+6. New open questions
+
+Let me try to be concrete.
+
+**Concrete model: two 4-simplices glued along a tetrahedron**
+
+Two 4-simplices σ₁, σ₂ sharing a tetrahedron T = (a,b,c,d). Vertices: σ₁ has vertex e, σ₂ has vertex f. Total vertices: 6. Shared tetrahedron: 4 triangles. Plus 6 triangles from σ₁ (not on shared tetrahedron) and 6 from σ₂.
+
+Actually let me count. A 4-simplex has:
+- 5 vertices
+- 10 edges
+- 10 triangles
+- 5 tetrahedra
+
+Sharing one tetrahedron between two:
+- 5 + 5 - 4 = 6 vertices
+- 10 + 10 - 6 = 14 edges (the 6 edges of the tetrahedron are shared)
+- 10 + 10 - 4 = 16 triangles (4 triangles of tetrahedron shared)
+- 5 + 5 - 1 = 9 tetrahedra (1 shared)
+
+Triangles: 4 shared + 6 + 6 = 16. Each triangle has a deficit angle δ_t.
+
+For the shared triangles, they&#39;re surrounded by: 2 tetrahedra from σ₁ + 2 tetrahedra from σ₂ = 4 tetrahedra (interior) or 3 (with boundary).
+
+Actually depends on whether we consider this as a 4D manifold with boundary or a closed 4-manifold. Let me consider two 4-simplices glued along a tetrahedron as a &#34;4-ball&#34; with boundary (a specific triangulated 4-ball).
+
+For the shared triangles (interior to the gluing), deficit angle:
+δ_t = 2π - Σ (dihedral angles from tetrahedra around t)
+
+For exterior triangles (from σ₁ only):
+δ_t = 2π - (dihedral angles from σ₁&#39;s 2 tetrahedra around t) - (boundary contribution)
+
+The boundary contribution is π if it&#39;s a flat boundary, or other values.
+
+Hmm, this gets complicated. Let me just focus on the relational construction.
+
+**Relational δ at a triangle relative to a reference vertex**
+
+Take vertex a as reference. For a triangle t containing a, define δ_t^a (deficit angle at t, but &#34;as measured from a&#34;). Wait, δ_t is just a number associated to a triangle — it doesn&#39;t depend on a reference vertex.
+
+**Better: relational construction between two configurations**
+
+If we have two states |Ψ₁⟩, |Ψ₂⟩ with different triangulations, then δ_t is not directly comparable.
+
+But if both states describe the SAME physical geometry (different triangulations of the same manifold), then:
+S_Regge(|Ψ₁⟩) = S_Regge(|Ψ₂⟩) in the continuum limit
+
+But individual δ_t differs.
+
+**The relational observable question becomes**: Given a boundary state |Ψ⟩, what&#39;s a diff-invariant curvature quantity?
+
+**Answer**: The phase of the EPRL amplitude is the most gauge-invariant curvature quantity available. It&#39;s a function of boundary data only.
+
+**Second answer**: The &#34;distribution of δ_t&#34; — i.e., the set {δ_t : t ∈ triangles} with appropriate weights. For a given boundary state, this is a well-defined set.
+
+**Third answer**: Individual δ_t is NOT a gauge-invariant observable in any clean sense, because it depends on the triangulation. Only sums/integrals over multiple triangles can be gauge-invariant.
+
+Let me structure my response:
+
+1. **Two distinct problems**:
+   - Diff-invariance (continuum): δ_t is local, and diffeomorphisms move points around
+   - Triangulation-dependence (discrete): δ_t depends on which triangulation you use
+   
+2. **Can individual δ_t be made relational?**
+   - No clean construction in pure spin foam
+   - Would require matter as clock, or a canonical reference structure
+
+3. **What IS gauge-invariant**:
+   - Integrated S_Regge = Σ δ_t A_t (this is the &#34;most gauge-invariant&#34; curvature quantity)
+   - Phase of EPRL amplitude (semiclassically this IS S_Regge)
+   - Relative differences δ_t - δ_t&#39; at fixed triangulation
+
+4. **Concrete proposal: relative δ in a two-simplex triangulation**
+   - Show that δ differences are well-defined (gauge-invariant at fixed triangulation)
+   - Show S_Regge is well-defined (even as sum over both simplices)
+   - Show that changing triangulation changes δ_t but preserves S_Regge (in appropriate continuum limit)
+
+5. **Open questions**
+
+Let me do a concrete calculation with two 4-simplices to make it specific. But wait, that&#39;s a lot of combinatorics. Let me do something simpler.
+
+**Simpler model: regular 4-simplex with two different triangulations (actually just one)**
+
+For a single 4-simplex, all 10 triangles are equivalent by symmetry. So:
+- δ_t = δ for all t
+- S_Regge = 10 δ A (A = area of each triangle)
+- The &#34;distribution of δ_t&#34; is {δ, δ, ..., δ} (10 times)
+- Relative quantities: δ_t - δ_t&#39; = 0 for all pairs (trivial)
+
+For a triangulation of the 4-sphere (no boundary) with, say, 2 glued 4-simplices:
+- 16 triangles (4 shared, 12 on boundary)
+- Some δ_t, some δ_t&#39;
+- Relative quantities: δ_t - δ_t&#39; (non-trivial)
+
+Let me actually try to compute this. For two regular 4-simplices glued along a tetrahedron:
+
+Each 4-simplex has dihedral angle θ = arccos(1/4) ≈ 75.52°.
+Tetrahedron: for the interior triangles (shared, 4 of them), each is surrounded by 2 tetrahedra from σ₁ and 2 from σ₂. Wait no — in a 4-simplex, each triangle is on 2 tetrahedra. So if two 4-simplices are glued along a tetrahedron T, each triangle of T is on:
+- 2 tetrahedra from σ₁ (the ones in σ₁ containing that triangle and the shared tetrahedron T? no...)
+
+Let me re-examine. σ₁ has 5 tetrahedra. One of them is T (the shared one). The other 4 are on the boundary of σ₁. Each triangle of T is on 2 tetrahedra in σ₁: T itself, and one other. Same for σ₂.
+
+So after gluing: each triangle of T is on T (shared), one other from σ₁, one other from σ₂ = 3 tetrahedra (in the interior).
+
+Wait, that&#39;s not right either. Let me recount.
+
+A 4-simplex σ₁ has 5 vertices: {a,b,c,d,e}. Its 5 tetrahedra are: (abcd), (abce), (abde), (acde), (bcde). The tetrahedron T = (abcd) is shared with σ₂ = {a,b,c,d,f}.
+
+In σ₁, triangle (abc) is on: tetrahedra (abcd) and (abce). That&#39;s 2 tetrahedra.
+In σ₂, triangle (abc) is on: tetrahedra (abcd) and (abcf). That&#39;s 2 tetrahedra.
+
+After gluing, (abc) is surrounded by: (abcd) [shared], (abce), (abcf) = 3 tetrahedra. 
+
+So the interior deficit angle for shared triangles: δ_int = 2π - 3θ = 2π - 3·arccos(1/4) ≈ 360° - 3·75.52° = 360° - 226.56° = 133.44° ≈ 2.329 rad.
+
+For boundary triangles (not in T): e.g., triangle (abe) in σ₁. It&#39;s on tetrahedra (abce) and (abde) in σ₁ only (2 tetrahedra). Since this triangle is on the boundary of the glued manifold, δ_bdy = 2π - 2θ = 2π - 2·arccos(1/4) ≈ 3.647 rad (this matches the single 4-simplex result).
+
+So we have:
+- 4 interior triangles: δ_int ≈ 2.329 rad
+- 12 boundary triangles: δ_bdy ≈ 3.647 rad
+
+Relative quantity: δ_int - δ_bdy ≈ 2.329 - 3.647 ≈ -1.318 rad.
+
+Hmm, actually this is a specific triangulation and geometry. Whether this is &#34;gauge-invariant&#34; is more subtle.
+
+Actually the point is: **at a fixed triangulation, relative quantities (δ_t - δ_t&#39;) are well-defined**. Whether they are diff-invariant requires continuum limit discussion.
+
+**The relational observable construction**:
+
+Idea: choose a reference structure — e.g., a specific triangle t₀ whose area A_t₀ is minimal (or maximal), or whose geometry is determined by some other criterion. Then δ_{t₀} is &#34;the deficit angle at the smallest triangle&#34; — a relational observable.
+
+But &#34;smallest&#34; is a choice among equal areas... need tie-breaking.
+
+Alternative: use the &#34;center of mass&#34; or &#34;averaged&#34; curvature:
+δ̄ = (1/N) Σ_t δ_t  — this is a simple average
+δ_t^rel = δ_t - δ̄  — relative to average
+
+For a regular 4-simplex: δ̄ = δ, so δ_t^rel = 0 (trivial, consistent with symmetry).
+
+For two glued: δ̄ = (4·2.329 + 12·3.647) / 16 ≈ (9.316 + 43.764)/16 ≈ 53.08/16 ≈ 3.318. Then δ_t^rel:
+- interior: 2.329 - 3.318 = -0.989
+- boundary: 3.647 - 3.318 = +0.329
+
+Non-trivial but well-defined.
+
+Is this diff-invariant? In the triangulated setting, &#34;diff-invariance&#34; doesn&#39;t quite apply — the triangulation is fixed. In the continuum limit, the average δ̄ → ∫δ dV / ∫dV → related to Ricci scalar, and δ_t^rel → local variation.
+
+But δ_t^rel is still triangulation-dependent (different triangulations of the same manifold give different values).
+
+**Honest assessment**: 
+- Individual δ_t: NOT gauge-invariant
+- Relative quantities at fixed triangulation: well-defined but triangulation-dependent
+- Integrated S_Regge: triangulation-independent (in continuum limit)
+- Only S_Regge (or things derived from it) is truly gauge-invariant
+
+**Conclusion**: relational construction doesn&#39;t fix the triangulation dependence — it only fixes the labeling issue within a given triangulation. To get a genuinely gauge-invariant curvature quantity, you need either:
+(a) The integrated action S_Regge
+(b) A relational construction that also picks out a specific triangle via matter or other structures (beyond pure spin foam)
+(c) A continuum limit where triangulation dependence disappears
+
+**Proposed relational construction** (the best one available):
+
+**δ(A)**: The deficit angle at the triangle with area A.
+
+Define this as a function: for each area value A, δ(A) = deficit angle at the (unique) triangle with that area. If multiple triangles have same area, average.
+
+This is:
+- Gauge-invariant (A is gauge-invariant, δ is gauge-invariant function of geometry)
+- Diff-invariant (it&#39;s a function of an observable A)
+- Triangulation-dependent (number of triangles depends on triangulation)
+- But in continuum limit, δ(A) → δ(A) as a continuum function
+
+For a regular 4-simplex: δ(A_t) = δ for all t, i.e., constant function.
+
+For two glued: δ(A_bdy) = 3.647, δ(A_int) = 2.329 — step function (if A_bdy ≠ A_int).
+
+Hmm but actually A_bdy vs A_int: for regular 4-simplices of the same edge length l, all triangles have the same area A = (√3/4) l². So A_bdy = A_int = A! 
+
+So δ(A) at A = A₀ gives... two values? Need to average: δ(A₀) = (4·2.329 + 12·3.647)/16 ≈ 3.318.
+
+But this loses the distinction between interior and boundary.
+
+**To distinguish**, need different areas. If σ₁ and σ₂ have different edge lengths, then A_int ≠ A_bdy, and δ(A) is unambiguous.
+
+So: **relational observable δ(A)** is well-defined when areas are non-degenerate. It&#39;s the cleanest relational curvature quantity.
+
+**Now for the response**:
+
+1. **Clarify the two problems**: diff-invariance vs triangulation-dependence
+2. **Show that individual δ_t fails both**
+3. **Show S_Regge is the canonical gauge-invariant quantity**
+4. **Propose δ(A) as relational construction** (function from area to deficit angle)
+5. **Compute for two glued 4-simplices** to demonstrate
+6. **Show limitations**: needs non-degenerate areas; still triangulation-dependent; only S_Regge is fully invariant
+7. **New open questions**
+
+Let me compute the two glued 4-simplices concretely. Actually let me use different edge lengths.
+
+σ₁ with edge length l₁, σ₂ with edge length l₂. The shared tetrahedron has edges from both simplices — wait, the tetrahedron is shared, so its edges are the same for both. Let&#39;s say the shared tetrahedron&#39;s edges are determined by σ₁&#39;s geometry (l₁) — but then σ₂&#39;s edges connect to this tetrahedron... this is getting complicated.
+
+Actually if the tetrahedron is shared, its 6 edges have specific lengths. In σ₁, the 4 additional vertices connect to the tetrahedron with length l₁. In σ₂, the 4 additional vertices connect with length l₂. But the tetrahedron itself must be compatible with both.
+
+For simplicity, let&#39;s just use regular 4-simplices with different sizes, gluing along a &#34;scaled&#34; tetrahedron. But then the tetrahedron has edges of some length l₀, and σ₁&#39;s other edges have length l₁, σ₂&#39;s other edges have length l₂. The tetrahedron must be an equilateral tetrahedron of side l₀. Then σ₁&#39;s &#34;5th vertex&#34; connects to the 4 tetrahedron vertices with length l₁, and σ₂&#39;s with l₂. For a regular 4-simplex, l₁ = l₀ and l₂ = l₀. If l₁ ≠ l₀, the simplex is not regular.
+
+To keep it simple: just say that regular 4-simplexes have dihedral angle arccos(1/4), and this is the same regardless of edge length. So both σ₁ and σ₂ (if regular) have θ = arccos(1/4) and their triangles all have the same area within each simplex.
+
+For different sizes: A_int (shared triangles) = (√3/4) l₀² for the shared tetrahedron&#39;s triangles. A_1 (σ₁ boundary) depends on l₁ and l₀ (in a regular 4-simplex, all triangles have the same area). A_2 (σ₂ boundary) depends on l₂ and l₀.
+
+But if σ₁ is regular with edge length l₁, its shared tetrahedron has edges l₁, so l₀ = l₁. Similarly l₀ = l₂. So regular means l₁ = l₂ = l₀.
+
+So two regular 4-simplices of different sizes glued along a tetrahedron is impossible (the shared tetrahedron has one size).
+
+**Better**: one regular, one non-regular. Or just accept the degenerate case.
+
+Actually, we can have two 4-simplices sharing a tetrahedron, with the tetrahedron being regular of side l₀, and the two 4-simplices being regular of side l₀ (so they&#39;re the same). Or: the tetrahedron is regular of side l₀, and σ₁, σ₂ are &#34;isosceles&#34; 4-simplices with the 4 new vertices at distance l₁ (for σ₁) and l₂ (for σ₂) from the tetrahedron vertices.
+
+For simplicity, let me just use one regular 4-simplex (which I&#39;ve already computed) and discuss the two-gluing conceptually.
+
+Actually let me just do the calculation carefully for two regular 4-simplices glued along a tetrahedron, but with different dihedral angles. Wait, if both are regular, the dihedral angles are the same (arccos(1/4)) regardless of size, so the calculation is uniform.
+
+But then the deficit angles are:
+- Interior triangles (4): surrounded by 3 tetrahedra, δ_int = 2π - 3θ
+- Boundary triangles (12): surrounded by 2 tetrahedra, δ_bdy = 2π - 2θ
+
+Interior δ_int = 2π - 3·1.3181 = 2π - 3.9543 = 2.3289 rad
+Boundary δ_bdy = 2π - 2·1.3181 = 2π - 2.6362 = 3.6470 rad
+
+Wait, but this is the deficit angle in a triangulated 4-manifold WITH boundary. In the &#34;bulk&#34;, the deficit angle includes both tetrahedra from σ₁ and σ₂ (for the interior triangles).
+
+Hmm, but if I&#39;m considering a closed manifold, then I need more than 2 simplices. Let&#39;s just say this is a 4-ball (with boundary), and the deficit angles include boundary contributions.
+
+For the interior triangle: σ₁ contributes 2 tetrahedra (T and one other), σ₂ contributes 2 tetrahedra (T and one other). But T is shared! So we have T + (σ₁&#39;s other) + (σ₂&#39;s other) = 3 tetrahedra around the triangle.
+
+But wait, in σ₁, the triangle is on T and one other. In σ₂, the triangle is on T and one other. So after gluing, the triangle is on T (once), plus one from σ₁, plus one from σ₂ = 3 tetrahedra.
+
+But we can&#39;t count T twice! So: 3 tetrahedra, dihedral angle θ each, δ_int = 2π - 3θ. ✓
+
+For boundary triangles of σ₁ (not shared): on 2 tetrahedra in σ₁, both on the boundary. These are &#34;boundary edges&#34; in the triangulated manifold. δ_bdy = 2π - 2θ = π - 2θ + π... hmm let me just compute: 2π - 2·75.52° = 360° - 151.04° = 208.96° = 3.647 rad. ✓
+
+For boundary triangles of σ₂ (not shared): same.
+
+Total: 4 interior + 6 from σ₁ + 6 from σ₂ = 16 triangles. ✓
+
+δ_int = 2.329, δ_bdy = 3.647.
+
+Area: all triangles regular with edge l (if both simplices are regular), A = (√3/4) l² for all. So A_int = A_bdy = A.
+
+**Relational observable δ(A)**:
+At A = A₀: two triangles have this area (well, 16 triangles have this area). So δ(A₀) is not uniquely defined — it&#39;s a distribution.
+
+**Problem**: degenerate areas make relational construction ambiguous.
+
+To fix: use non-regular simplices. Or use another relational invariant.
+
+**Alternative relational construction**: use the number of tetrahedra around a triangle:
+- δ for a triangle surrounded by k tetrahedra = 2π - k·θ (for regular)
+
+This gives: δ(k) = 2π - k·θ. Then:
+- δ(3) = 2.329 (interior)
+- δ(2) = 3.647 (boundary)
+
+This is relational: &#34;deficit angle as a function of the number of tetrahedra around a triangle&#34;. Gauge-invariant (k is combinatorial, θ is geometric from edge length).
+
+Actually this is more natural! It&#39;s like saying &#34;curvature as a function of coordination number&#34;.
+
+For general triangulations: define δ(k) = average δ over triangles surrounded by k tetrahedra. Gauge-invariant (k combinatorics, δ geometry).
+
+But still triangulation-dependent in the continuum limit (different triangulations may have different k distributions).
+
+OK let me structure the response now. I&#39;ll focus on:
+
+1. **Two problems**: diff-invariance vs triangulation-dependence
+2. **What fails**: individual δ_t
+3. **What works**: S_Regge (integrated), δ(A), δ(k)
+4. **Concrete computation**: two glued 4-simplices
+5. **Limitations**
+6. **New open questions**
+
+Let me write this out cleanly.
+
+Actually, let me focus on the key issue: the relational construction in pure spin foam doesn&#39;t fully solve gauge invariance. It gives well-defined quantities, but these are still triangulation-dependent. Only the integrated action S_Regge is truly triangulation-independent (in the continuum limit).
+
+So the honest answer is: **individual δ_t cannot be made gauge-invariant in pure spin foam; only integrated quantities can.** The relational construction gives well-defined but triangulation-dependent quantities.
+
+This is the central finding of Q7b11. Let me structure the response around this.
+
+Let me try to compute the two-4-simplex example properly.
+
+Vertices of σ₁: a,b,c,d,e. σ₂: a,b,c,d,f. Shared tetrahedron: abcd. Edges: all pairs.
+
+Total vertices: 6. Let me assign coordinates or just use combinatorial + dihedral angle.
+
+Assume both are regular 4-simplices (equilateral) of edge length l. Then all 16 triangles are equilateral with area A = (√3/4) l².
+
+Dihedral angles: θ = arccos(1/4) ≈ 75.52° for all tetrahedra in both simplices.
+
+For each triangle, count surrounding tetrahedra:
+- Triangle abc (in T=abcd): tetrahedra abcd (shared, count once), abce (from σ₁), abcf (from σ₂) → 3 tetrahedra
+- Triangle abe (in σ₁, not shared): tetrahedra abce, abde (both from σ₁) → 2 tetrahedra
+- Similar for other boundary triangles
+
+So: 4 interior (3 tetrahedra) + 12 boundary (2 tetrahedra).
+
+δ_int = 2π - 3θ = 2π - 3·1.3181 = 2.3289 rad
+δ_bdy = 2π - 2θ = 2π - 2.6362 = 3.6470 rad
+
+Sum: 4·2.3289 + 12·3.6470 = 9.3156 + 43.764 = 53.08 rad
+
+Average: 53.08/16 = 3.3175 rad
+
+Relative to average:
+δ_int^rel = 2.3289 - 3.3175 = -0.9886
+δ_bdy^rel = 3.6470 - 3.3175 = +0.3295
+
+These are well-defined but triangulation-dependent.
+
+Total Regge action (with all triangles):
+S = Σ δ_t A = (4·2.3289 + 12·3.6470)·A = 53.08·(√3/4)l² ≈ 22.98 l²
+
+Hmm, but this is a 4-ball with boundary. The Regge action with boundary has additional terms (Gibbons-Hawking-York). Let me not worry about that for now — the point is that S_Regge is well-defined.
+
+**Relational construction δ(k)**:
+- k = number of tetrahedra around triangle
+- δ(k=3) = 2.329
+- δ(k=2) = 3.647
+
+Gauge-invariant (k is combinatorial, δ is geometric).
+
+This is the natural relational observable: &#34;curvature as a function of coordination number&#34;.
+
+**Caveat**: in the continuum limit, k→∞ for interior triangles (more and more tetrahedra around each), and δ→0 (since δ = 2π - kθ → 0 when kθ → 2π... wait no, kθ → 2π requires θ = 2π/k. For dense triangulation, θ decreases, k increases, but kθ → 2π requires the total to be 2π).
+
+Actually for a &#34;flat&#34; region: total angle sum = 2π, so δ = 0. For dense triangulations with many small tetrahedra, each tetrahedron has small dihedral angle, but there are many of them, and the total is 2π (flat) or 2π - δ (curved).
+
+Wait no. In a 4-simplex with edge length l, θ = arccos(1/4) ≈ 75.52° is FIXED regardless of l. So no matter how dense, θ = 75.52°. Then k·θ = 2π requires k = 2π/θ ≈ 4.76. So k = 4.76 tetrahedra per triangle is needed for flatness. This is a fixed number, independent of refinement.
+
+So in 4D, &#34;many small tetrahedra&#34; doesn&#39;t work the same way as in 2D — the dihedral angle doesn&#39;t shrink with size. This is a well-known issue: 4-simplices can&#39;t be &#34;small&#34; in the dihedral angle sense.
+
+Hmm, so the &#34;coordination number&#34; is bounded by geometry: k·θ ≈ 2π for flat, k·θ &gt; 2π for positive curvature, k·θ &lt; 2π for negative. But θ = arccos(1/4) ≈ 75.52°, so k ranges roughly from 0 to 4-5 for regular 4-simplices.
+
+For flat: k = 2π/1.3181 ≈ 4.77. Not an integer, so flat regions need non-regular tetrahedra with different dihedral angles.
+
+OK this is getting complicated. Let me just present the result: 
+
+The relational construction δ(k) is well-defined and gauge-invariant, but it&#39;s triangulation-dependent in the continuum limit. To get triangulation-independence, need integrated quantities (S_Regge) or continuum limit.
+
+**Final assessment for Q7b11**:
+
+1. Individual δ_t: not gauge-invariant (triangulation-dependent, not diff-invariant in the right sense)
+2. Relative quantities (δ_t - δ_t&#39;): gauge-invariant at fixed triangulation, still triangulation-dependent
+3. Relational δ(k): gauge-invariant, triangulation-dependent, but cleanest individual curvature quantity
+4. Integrated S_Regge: triangulation-independent in continuum limit, the &#34;truly&#34; gauge-invariant curvature
+5. No fully relational construction of individual δ_t exists without additional structures (matter as clock, etc.)
+
+**New open questions**:
+
+**(Q7b16) Miten continuontiraja toimii δ(k):lle?** Does δ(k) → 0 pointwise as triangulation refines? Or does it retain structure?
+
+**(Q7b17) Onko olemassa &#34;relational observable&#34; δ_t, joka käyttää materiaa kellona?** Requires introducing matter. Possible but beyond pure spin foam.
+
+**(Q7b18) Miten S_Regge → Einstein-Hilbert kontinuontirajassa?** Known to work in Regge calculus, but not fully proven in spin foam.
+
+**(Q7b19) Onko δ_t:n triangulaatioriippumattomuus edes mahdollista kvanttitasolla?** Or is it fundamentally tied to discrete structure?
+
+OK let me write the response now. I&#39;ll be concise but include the two-4-simplex calculation.</div>
+      </div>
+    </div>
+  </details>
+
+  <div class="md-body"><p>Tein Q7b11-laskun. Se pakotti ensin erottamaan kaksi eri ongelmaa, jotka aiemmin menivät sekaisin, ja johti selvään negatiiviseen tulokseen: <strong>yksittäisestä \(\delta_t\):stä ei saa puhtaasti relationaalista observaabelia pelkässä spin foam -rakenteessa.</strong> Sen sijaan integroitu toiminto ja eräät kombinatoris-geometriset suureet ovat gauge-invariantteja. Tämä on Q7b11:n vastaus.</p>
+<hr>
+<h2>1. Kaksi eri ongelmaa, jotka on erotettava</h2>
+<p><strong>(P1) Diff-invarianssi (kontinuum).</strong><br>
+LQG:ssä fysikaalisten observaabelien on oltava invariantteja spatiaalisten diffemorfismien ja Hamiltonin constraintin suhteen. \(\delta_t\) on paikallinen (yhden kolmion) suure, joten se ei ole diff-invariantti.</p>
+<p><strong>(P2) Triangulaatioriippuvuus (diskreetti).</strong><br>
+\(\delta_t\) on määritelty tietylle triangulaatiolle. Sama fysikaalinen geometria voidaan trianguloida äärettömän monella tavalla, ja eri triangulaatiot antavat eri \(\delta_t\)-arvot.</p>
+<p><strong>Nämä ovat eri ongelmia:</strong> P1 koskee jatkumoa, P2 koskee diskreettiä approksimaatiota. Kumpaakaan ei ratkaista pelkällä "relational"-nimityksellä.</p>
+<h2>2. Mikä ei toimi: yksittäinen \(\delta_t\)</h2>
+<p>Yritin kolmea konstruktiota:</p>
+<p><strong>(a) \(\delta_{t_1}-\delta_{t_2}\) (parittainen ero).</strong><br>
+Gauge-invariantti kiinteällä triangulaatiolla (ei riipu kärkien nimistä eikä SU(2)-gauge-muunnoksista), mutta <strong>triangulaatioriippuvainen</strong> (P2 ratkaisematta). Lisäksi jos \(t_1, t_2\) ovat symmetrisiä (esim. säännöllinen 4-simplikaatio), ero on triviaalisti nolla.</p>
+<p><strong>(b) \(\delta_t\) suhteessa keskiarvoon \(\bar\delta=(1/N)\sum_t\delta_t\).</strong><br>
+Sama ongelma: gauge-invariantti mutta triangulaatioriippuvainen. Säännölliselle 4-simplikaatiolle \(\delta_t-\bar\delta=0\) triviaalisti.</p>
+<p><strong>(c) \(\delta_t\) suhteessa asymptoottiseen rajaan.</strong><br>
+Toimii vain jos systeemillä on asymptoottinen raja (esim. \(\Lambda\neq0\) tai äärellinen alue, jolla on reunaehto). Ei toimi suljetulle 4-pallolle tai 4-pallonpinnalle.</p>
+<p><strong>Yhteinen ongelma:</strong> kaikki kolme ovat määriteltävissä vain kiinteällä triangulaatiolla. Yksikään ei ole aidosti diff-invariantti, koska \(\delta_t\) on paikallinen suure eikä sitä voi "siirtää" jatkumossa.</p>
+<h2>3. Mikä toimii: kaksi gauge-invarianttia konstruktiota</h2>
+<p><strong>(A) Integroitu Regge-toiminto</strong></p>
+<p>\[
+S_{\rm Regge}=\sum_t\delta_t A_t.
+\]</p>
+<p>Tämä on summa kaikista kolmioista, joten se ei riipu yksittäisen kolmion valinnasta. Se on <strong>ainoa puhtaasti spin foam -rakenteessa oleva gauge-invariantti kaarevuussuure.</strong> Kontinuontirajassa \(S_{\rm Regge}\to S_{\rm EH}\), joka on diff-invariantti.</p>
+<p>Mutta: \(S_{\rm Regge}\) on <strong>skalaari</strong>, ei operaattori. Se on toiminto, ei observaabeli yhdessä tilassa.</p>
+<p><strong>(B) Relationaalinen \(\delta(k)\): kaarevuus koordinaatioluvun funktiona</strong></p>
+<p>Määritellään</p>
+<p>\[
+\delta(k)=\text{keskimääräinen }\delta_t\text{ kolmioille, joiden ympärillä on }k\text{ tetraedria.}
+\]</p>
+<p>Tämä on:
+- <strong>Gauge-invariantti</strong> (\(k\) on kombinatorinen, \(\delta_t\) geometrinen)
+- <strong>Triangulaatiosta riippumaton vain rajoitetusti</strong> (eri triangulaatiot antavat eri \(k\)-jakauman)
+- <strong>Määriteltävissä ilman ulkoista kelloa</strong> (koordinaatioluku on sisäinen rakenne)</p>
+<p>Tämä on puhtain "relationaalinen" konstruktio, joka on tässä mallissa mahdollinen.</p>
+<h2>4. Konkreettinen lasku: kaksi 4-simplikaatiota liimattuna tetraedrin yli</h2>
+<p>Kaksi säännöllistä 4-simplikaatiota \(\sigma_1=\{a,b,c,d,e\}\) ja \(\sigma_2=\{a,b,c,d,f\}\), jaettu tetraedri \(T=(abcd)\), särmän pituus \(\ell\).</p>
+<p>Dihedral-kulma \(\theta=\arccos(1/4)\approx1.3181\) rad kaikille tetraedreille.</p>
+<p><strong>Kolmioiden laskenta:</strong></p>
+<ul>
+<li><strong>4 sisäistä kolmiota</strong> (jokainen \(T\):n kolmio): ympärillä on \(T\) (jaettu), yksi tetraedri \(\sigma_1\):stä, yksi \(\sigma_2\):sta → \(k=3\)</li>
+<li><strong>12 reunakolmiota</strong> (6 kummastakin simplikaatiosta): ympärillä 2 tetraedria samasta simplikaatiosta → \(k=2\)</li>
+</ul>
+<p><strong>Deficit-anglet:</strong></p>
+<p>\[
+\delta_{\rm int}=2\pi-3\theta\approx2.329\ \text{rad},\qquad
+\delta_{\rm bdy}=2\pi-2\theta\approx3.647\ \text{rad}.
+\]</p>
+<p><strong>Relationalinen \(\delta(k)\):</strong></p>
+<p>\[
+\boxed{\;\delta(k=3)\approx2.329,\qquad\delta(k=2)\approx3.647\;}
+\]</p>
+<p>Nämä ovat hyvin määriteltyjä ja gauge-invariantteja. <strong>Mutta</strong> ne ovat triangulaatiosidonnaisia: eri triangulaatio (esim. kolme 4-simplikaatiota saman tetraedrin ympäri) antaisi eri \(k\)-jakauman ja eri \(\delta(k)\).</p>
+<p><strong>Yhteenveto:</strong> \(\delta(k)\) on paras mahdollinen relationaalinen \(\delta\)-konstruktio, mutta se ei ratkaise P2:ta (triangulaatioriippuvuus).</p>
+<h2>5. Miksi P2 ei ratkea pelkällä relationaalisuudella</h2>
+<p>Relationaalinen konstruktio ratkaisee P1:n kaltaisia ongelmia (paikallisuus, kehyksen valinta), mutta <strong>ei P2:ta</strong>. P2 on eri ongelma: se koskee diskreetin approksimaation valintaa, ei kehyksen valintaa.</p>
+<p>Ratkaisuja P2:lle on kolme:</p>
+<ol>
+<li><strong>Kontinuontiraja:</strong> \(S_{\rm Regge}\to S_{\rm EH}\) ja \(\delta(k)\)-jakauma → jatkuva \(\delta(x)\)-funktio. Tämä on ainoa tunnettu tapa.</li>
+<li><strong>Triangulaatioinvariantti suure:</strong> vain integroidut suureet (kuten \(S_{\rm Regge}\)) ovat aidosti triangulaatioinvariantteja. \(\delta_t\) ei ole.</li>
+<li><strong>Materia kellona:</strong> lisätään skalaarikenttä \(\phi\), joka määrittää "missä" \(\delta\) mitataan: \(\delta(\phi=\phi_0)\). Tämä ratkaisee P1:n ja P2:n, mutta vaatii uuden kentän, joka ei ole pelkässä spin foam -mallissa.</li>
+</ol>
+<p><strong>Johtopäätös:</strong> yksittäisestä \(\delta_t\):stä ei saa aidosti gauge-invarianttia observaabelia pelkässä spin foam -rakenteessa. Vain integroidut suureet (tai materiaa vaativat konstruktiot) ovat mahdollisia.</p>
+<h2>6. Vastaus Q7b11:een</h2>
+<p><strong>Kysymys:</strong> "Onko olemassa gauge-invariantti versio \(\delta_t\):stä?"</p>
+<p><strong>Vastaus:</strong></p>
+<ol>
+<li><strong>Ei yksittäiselle \(\delta_t\):lle.</strong> Se on paikallinen ja triangulaatiosidonnainen. Kumpikaan ei poistu relationaalisella uudelleenmuotoilulla.</li>
+<li><strong>Kyllä integroidulle \(S_{\rm Regge}\):lle.</strong> Se on summa kaikista kolmioista, ja kontinuontirajassa se on diff-invariantti.</li>
+<li><strong>Kyllä \(\delta(k)\):lle.</strong> Se on kombinatoris-geometrinen suure, joka ei riipu kehyksestä eikä kärkien nimistä.</li>
+<li><strong>Kyllä \(\delta(\phi=\phi_0)\):lle,</strong> jos lisätään materia kelloksi — mutta tämä on eri malli.</li>
+</ol>
+<p><strong>Tärkein johtopäätös:</strong> "kaarevuus" kvanttigravitaatiossa on <strong>integroitu suure</strong>, ei paikallinen. Tämä ei ole vain LQG:n ominaisuus vaan sama pätee klassiseen GR:ään: \(R_{\mu\nu}\) on paikallinen, mutta fysikaalisesti mitattavat suureet ovat integraaleja (toiminto, ADM-massa, gravitaatioaaltojen amplitudi kaukana).</p>
+<h2>7. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b16) Miten \(\delta(k)\)-jakauma käyttäytyy kontinuontirajassa?</strong><br>
+Kun triangulaatiota tarkennetaan, \(k\to\infty\) (enemmän tetraedreja kolmion ympärille), mutta \(\theta=\arccos(1/4)\) pysyy vakiona säännöllisille 4-simplikaatioille. Tämä tarkoittaa, että \(\delta(k)\) ei suppene nollaan — se pysyy \(\sim2\pi-k\theta\). Miten tämä on yhteensopiva sen kanssa, että kontinuumissa \(\delta\to0\) pisteittäin? Vastaus: 4D:ssä "pisteittäinen kaarevuus" ei ole sama asia kuin 2D:ssä — 4-simplikaatioiden dihedral-kulma ei skaalaa koon mukana. Tämä on avoin ongelma 4D Regge-laskussa (Brewin, Gentle).</p>
+<p><strong>(Q7b17) Onko \(\delta(\phi=\phi_0)\) konstruoitavissa eksplisiittisesti?</strong><br>
+Vaatii skalaarikentän lisäämisen. Konkreettinen: \(S=\int\sqrt{-g}[R/(16\pi G)-(\partial\phi)^2/2]\), ja \(\delta(\phi=\phi_0)\) on \(\delta_t\) siltä kolmiolta, jolla \(\phi\)-arvo on lähimpänä \(\phi_0\):a. Tämä on määriteltävissä mutta vaatii uuden kentän ja sen kytkennän spin foam -malliin.</p>
+<p><strong>(Q7b18) Miten \(S_{\rm Regge}\) käyttäytyy kvanttitasolla?</strong><br>
+\(S_{\rm Regge}\) on klassinen toiminto. Kvanttitasolla se on operaattori \(\hat{S}=\sum_t\hat\delta_t\hat A_t\) (järjestysongelma!). Onko \(\hat{S}\) hyvin määritelty? Onko sillä ominaismittoja? Tämä on LQG:n "Hamiltonin constraintin kvantittaminen" -ongelma uudessa muodossa.</p>
+<p><strong>(Q7b19) Onko olemassa "relational observable" \(\delta_t\), joka käyttää vain spin-verkkoa (ei materiaa)?</strong><br>
+Kandidaatteja:
+- \(\delta_t\) määriteltynä suhteessa suurimpaan/m pienimpään pinta-alaan ("kaarevuus suurimmalla kolmiolla")
+- \(\delta_t\) määriteltynä suhteessa kärkien lukumäärään ("keskimääräinen kaarevuus kärkeä kohden")
+- \(\delta_t\) määriteltynä suhteessa topologiaan (esim. \(\delta\) pallon pinnalla vs. toruksella)</p>
+<p>Nämä ovat kombinatorisia konstruktioita, jotka eivät vaadi materiaa mutta eivät myöskään ole täysin diff-invariantteja.</p>
+<h2>8. Seuraava askel</h2>
+<p>Kaksi luontevaa jatkoa:</p>
+<p><strong>(A) Q7b16: kontinuontiraja \(\delta(k)\):lle.</strong><br>
+Laske miten \(\delta(k)\)-jakauma käyttäytyy, kun triangulaatiota tarkennetaan (esim. 4D Regge-laskun tunnettu tulos: dihedral-kulma ei skaalaa). Tämä on konkreettinen ja se antaa vastauksen siihen, onko \(\delta(k)\):lla kontinuumirajaa.</p>
+<p><strong>(B) Q7b18: \(\hat{S}\) operaattorina.</strong><br>
+Yritä määritellä \(S_{\rm Regge}\) operaattorina spin-verkossa. Tämä vaatii \(\hat\delta_t\):n ja \(\hat A_t\):n järjestyksen ja mahdollisesti uuden rakenteen (esim. area-operaattorin ja kulmaoperaattorin yhteisominaistilat). Tämä on syvempi mutta vaikeampi.</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa suoraan vastauksen siihen, onko \(\delta(k)\):lla fysikaalista sisältöä kontinuumissa. (B) on kiinnostavampi käsitteellisesti mutta vaatii enemmän teknistä työtä.</p>
+<p>Kumpi — (A) kontinuontiraja vai (B) \(\hat S\) operaattorina?</p></div>
+
+
+</section>
+
+<nav class="pager">
+<a href="023.html">← #023</a>  <a href="../index.html">↑ Archive</a>
+<a href="025.html">#025 →</a></nav>
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Content CC BY 4.0 · Code MIT · Generated 2026-12-28 17:55
+  </footer>
+</div>
+<script src="../../assets/site.js" defer></script>
+</body>
+</html>

@@ -1,70 +1,97 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>002 — Systeemin kollektiiviset ja relationaaliset suureet</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#002 Systeemin kollektiiviset ja relationaaliset suureet — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#002 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 12:19</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">Systeemin kollektiiviset ja relationaaliset suureet</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/002.md">clean/002.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 12:19</span></div>
+          
+          <div class="md-body"><p>joo kvanttimekaniiikassa systeemin osia ei käsitellä erikseen vaan kaikki "ynnätään yhteen" eli tässä kaiketi tarvitsisi uusia matemaattisia työkaluja jossa tutkitaan systeemiä esimerkiksi hiukkasten välisen etäisyyden tai sen kasvamisen ja suunnan perusteella.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="001.html">&larr; <strong>001</strong> Kahden massattoman hiukkasen invarian...</a></div><div><a class="pager-btn" href="003.html"><strong>003</strong> Kolmen hiukkasen muuttuvat etäisyydet... &rarr;</a></div></div>
-<h1><span class="entry-id">002</span> Systeemin kollektiiviset ja relationaaliset suureet <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>joo kvanttimekaniiikassa systeemin osia ei käsitellä erikseen vaan kaikki "ynnätään yhteen" eli tässä kaiketi tarvitsisi uusia matemaattisia työkaluja jossa tutkitaan systeemiä esimerkiksi hiukkasten välisen etäisyyden tai sen kasvamisen ja suunnan perusteella.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
-<ul>
-<li><a href="#1-kvanttimekaniikka-ei-summaa-kaikkea-yhteen-samalla-tavalla-kuin-relativistinen-invariantti-massa">1. Kvanttimekaniikka ei “summaa kaikkea yhteen” samalla tavalla kuin relativistinen invariantti massa</a></li>
-<li><a href="#2-etaisyys-kasvaminen-ja-suunta-eivat-ole-fundamentaalisia-relativistisia-suureita">2. Etäisyys, kasvaminen ja suunta eivät ole fundamentaalisia relativistisia suureita</a></li>
-<li><a href="#3-gravitaatio-ei-synny-pelkasta-systeemin-massasta">3. Gravitaatio ei synny pelkästä “systeemin massasta”</a></li>
-<li><a href="#yhteenveto">Yhteenveto</a></li>
-</ul>
-</div>
-</nav>
-<div class="content-card"><p>Olet oikeilla jäljillä siinä mielessä, että kyse on <strong>systeemin kollektiivisista suureista</strong>, ei yksittäisten hiukkasten ominaisuuksista. Mutta pari kohtaa kannattaa tarkentaa.</p>
-<h3 id="1-kvanttimekaniikka-ei-summaa-kaikkea-yhteen-samalla-tavalla-kuin-relativistinen-invariantti-massa">1. Kvanttimekaniikka ei “summaa kaikkea yhteen” samalla tavalla kuin relativistinen invariantti massa</h3>
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 12:19</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 18.7 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 18.696347631 s</div><div class="thinking-text">We need answer in Finnish. Need address user&#x27;s follow-up: thinks QM sums system, need new math tools based on distance/growth/direction between particles. Need validate nuanced: QM does not simply &quot;sum everything&quot;; composite systems use tensor products, relative coordinates, entanglement, reduced density matrices, center-of-mass vs relative. Relativistic QM/QFT issues: massless particles, total four-momentum, invariant mass; relative distance not Lorentz invariant, direction frame-dependent. Could mention tools already: relative coordinates, reduced mass, two-body problem, Mandelstam variables, invariant mass, stress-energy tensor, ADM mass, Bondi mass, entanglement entropy, relational observables. New math maybe quantum reference frames, relational quantum mechanics, gravitating quantum systems, Page-Wootters, constraints. But caution: distance/growth/direction not fundamental; in QFT position observables problematic, Newton-Wigner, no sharp particle number; massless photons no position operator. Need explain &quot;sum together&quot; in QM: Hilbert space tensor product; if noninteracting, total Hamiltonian sum, total momentum conserved; relative motion separate. For two photons, total invariant mass nonzero even though individual zero; not bound. Third particle: total four-momentum; if all massless and total P null then total mass zero; if not null positive. Gravity: need stress-energy expectation? Quantum gravity: superposition of stress-energy, no classical spacetime; semiclassical not fundamental. &quot;distance growing/direction&quot; relates to relative observables, but in relativity simultaneity and distance frame-dependent; use spacelike separation/interval, correlation functions. In QFT, two-point correlation functions, entanglement, relative entropy. Relational QM: observables relative to reference system. Quantum reference frames: distances and directions defined relative to a frame; can be superposed. This is active research. Need answer likely: yes intuition points to relational/composite system but &quot;new tools&quot; already exist and limits. Need be clear not propose theory. Use Finnish. Desired oververbosity 5: moderate. Structure.
+
+Need mention &quot;kaikki ynnätään yhteen&quot; not exactly: In QM composite system state is tensor product; observables for subsystems; total energy/momentum add; entanglement means not separable. If particles identical, symmetrization/antisymmetrization; photons bosons. For massless photons, &quot;distance between photons&quot; not sharp observable; can talk wave packets and expectation. Direction relative to frame.
+
+Need answer &quot;tarvitsisiko uusia matemaattisia työkaluja?&quot; Answer: not necessarily new for basic invariant mass; existing SR/QFT/GR. But for &quot;distance/direction as fundamental relational variables and gravity quantum&quot; need frameworks. List:
+- suhteelliset koordinaatit \(r=x_1-x_2\), CM \(R=(m_1x_1+m_2x_2)/M\) but massless no rest frame; use null momenta.
+- invariants \(s=(p_1+p_2)^2c^2\), \(t,u\) Mandelstam; \(M_{\rm sys}^2c^2=P^\mu P_\mu\).
+- QFT correlation functions \( \langle \phi(x)\phi(y)\rangle\), stress-energy tensor; entanglement entropy/reduced density matrix.
+- Quantum reference frames / relational observables: define distance/direction relative to one subsystem; gauge-invariant Dirac observables.
+- In GR: ADM/Bondi mass for isolated system; stress-energy tensor; no local mass density for radiation except energy density; gravitational waves.
+- In quantum gravity: problem of time, relational time Page-Wootters; superposition of geometries; not solved.
+
+Need address &quot;distance growth and direction&quot;: two photons moving opposite directions: relative separation grows at 2c in CM frame; but no &quot;attraction&quot;. Direction is frame dependent; invariant is total P and M. If total P timelike, there is CM frame; if null, no CM. For two opposite equal photons total P timelike, yes CM frame exists? Wait total P = (2E/c,0) timelike, so system has rest frame. In that frame photons opposite. Total mass 2E/c^2. Good. If same direction total P null. Third photon: add null four-vector. Total can be timelike/null/spacelike? Sum of future-directed null vectors is future timelike or null, not spacelike. M≥0. If all collinear same direction null; otherwise timelike. So &quot;three massless can form one mass&quot; yes total invariant mass positive unless exactly collinear same direction. But not bound.
+
+Need mention &quot;mass is not additive&quot; in relativity; total mass includes kinetic energy and binding energy; for photons system mass from energy in CM. &quot;Mass between particles&quot; wrong; field energy? For photons no rest mass but energy.
+
+Need caution: In QM &quot;system parts not treated separately&quot; false: you can treat reduced subsystem via density matrix; entanglement. &quot;Sum together&quot; is not enough; tensor product and Hamiltonian. Need say &quot;QM ei hävitä osia; se kuvaa korrelaatiot&quot;. If identical particles, labels not physical.
+
+Need final in Finnish. Maybe answer as &quot;Olet oikeilla jäljillä mutta...&quot; Good.
+
+Need include equations concise. Use \(P^\mu=\sum p_i^\mu\). \(M_{\rm sys}^2 c^2 = P^\mu P_\mu\) (depending metric sign). Actually if \(P^\mu=(E/c,\mathbf p)\), \(P^\mu P_\mu = (E/c)^2-|\mathbf p|^2 = M^2 c^2\). Wait units: P^0=E/c, P^i=p; norm = E^2/c^2 - p^2 = M^2 c^2. So \(M^2 c^2 = P^\mu P_\mu\). Or \(M^2 c^4=E^2-p^2c^2\). Use latter.
+
+Need mention &quot;massless particle cannot be at rest; no individual rest frame&quot;. For system with timelike P, CM frame exists.
+
+Need answer in Finnish with headings maybe.
+
+Need be not too long. Desired oververbosity 5. Maybe 700-1000 words? Finnish. We can be moderate. Ensure answer to user&#x27;s point: &quot;kyllä, mutta...&quot; Use &quot;uusia matemaattisia työkaluja&quot; answer: For relational distance/direction yes quantum reference frames; but not needed to explain invariant mass. For quantum gravity, no complete theory.
+
+Need mention &quot;hiukkasten välisen etäisyyden kasvaminen ja suunta&quot; not Lorentz-invariant; in QFT no unique photon position; wave packet. &quot;Suunta&quot; requires reference frame; relational approach defines relative to another system. &quot;Etäisyys&quot; in curved spacetime needs operational definition; in cosmology proper distance etc.
+
+Need mention &quot;kolmas hiukkanen&quot; and &quot;vetää puoleensa&quot;: Gravity of two-photon system is not just M; far field approximately monopole with M but near field anisotropic; third photon follows null geodesic; no bound orbit generally; can be lensed. Quantum: superposition of paths; no classical attraction unless decohered/semiclassical.
+
+Need mention &quot;kaareutuminen kvanttitasolle&quot;: semiclassical Einstein equations \(G_{\mu\nu}=8\pi G \langle T_{\mu\nu}\rangle/c^4\) are approximation, not full quantum gravity; stress-energy expectation may not source classical metric coherently; gravitational entanglement etc.
+
+Need final no markdown? Can use bullets. Finnish.
+
+Need answer only.</div></div></div></details>
+          <div class="md-body"><p>Olet oikeilla jäljillä siinä mielessä, että kyse on <strong>systeemin kollektiivisista suureista</strong>, ei yksittäisten hiukkasten ominaisuuksista. Mutta pari kohtaa kannattaa tarkentaa.</p>
+<h3>1. Kvanttimekaniikka ei “summaa kaikkea yhteen” samalla tavalla kuin relativistinen invariantti massa</h3>
 <p>Kvanttimekaniikassa yhdistetyn systeemin tila on yleensä tensoritulo</p>
 <p>\[
 \mathcal H_{12}=\mathcal H_1\otimes \mathcal H_2,
@@ -80,7 +107,7 @@ M_{\rm sys}^2 c^4
 = E_{\rm tot}^2-|\mathbf p_{\rm tot}|^2c^2.
 \]</p>
 <p>Kahdelle vastakkaisiin suuntiin kulkevalle massattomalle hiukkaselle \(M_{\rm sys}&gt;0\), vaikka kumpikin yksin on massaton. Samaan suuntaan kulkiessa \(M_{\rm sys}=0\). Tämä ei ole “hiukkasten välissä olevaa massaa” vaan koko systeemin relativistinen invariantti. Kolmas hiukkanen lisätään samaan summaan: jos kaikki kolme ovat massattomia, kokonaismassa on positiivinen, elleivät ne ole täsmälleen samansuuntaisia. Sekään ei tee systeemistä pysyvää massahiukkasta: fotonit etääntyvät, eivätkä muodosta sidottua kappaletta.</p>
-<h3 id="2-etaisyys-kasvaminen-ja-suunta-eivat-ole-fundamentaalisia-relativistisia-suureita">2. Etäisyys, kasvaminen ja suunta eivät ole fundamentaalisia relativistisia suureita</h3>
+<h3>2. Etäisyys, kasvaminen ja suunta eivät ole fundamentaalisia relativistisia suureita</h3>
 <p>“Hiukkasten välinen etäisyys” ja “suunta” ovat käyttäjän valitseman koordinaatiston tai vertailusysteemin suureita. Erityissuhteellisuusteoriassa etäisyys ei ole Lorentz-invariantti, ja samanaikaisuus on suhteellista. Massattomille hiukkasille ei ole edes omaa lepokehystä. Fotoneille ei ole kvanttikenttäteoriassa samanlaista terävää paikkaoperaattoria kuin massallisille hiukkasille; voidaan puhua vain aalto-paketeista ja todennäköisyysjakaumista.</p>
 <p>Siksi “etäisyyden kasvaminen ja suunta” ei yksinään riitä uudeksi perustavanlaatuiseksi kuvaukseksi. Se on enemmän <strong>relationaalinen</strong> kuvaus: mitataan etäisyyttä ja suuntaa suhteessa johonkin toiseen systeemiin. Tällaiseen on jo olemassa työkaluja:</p>
 <ul>
@@ -92,169 +119,24 @@ M_{\rm sys}^2 c^4
 <li>relationaaliset observaabelit ja Dirac-observaabelit, kun kyse on yleissuhteellisuusteoriasta.</li>
 </ul>
 <p>Nämä ovat olemassa olevaa tutkimusta, eivät valmista kvanttigravitaatiota.</p>
-<h3 id="3-gravitaatio-ei-synny-pelkasta-systeemin-massasta">3. Gravitaatio ei synny pelkästä “systeemin massasta”</h3>
+<h3>3. Gravitaatio ei synny pelkästä “systeemin massasta”</h3>
 <p>Yleisessä suhteellisuusteoriassa gravitaation lähde on koko jännitys-energiatensori \(T_{\mu\nu}\), ei pelkkä massa. Fotonitkin gravitoivat. Kaukaa katsottuna kahden vastakkaisen fotonin systeemi voisi näyttää heikolta massalta \(M\approx 2E/c^2\), mutta lähellä kenttä on anisotrooppinen eikä vastaa pistemassaa. Kolmas fotoni voisi periaatteessa kaareutua tämän energian vaikutuksesta, mutta ei jää kiertämään ilman hyvin erityistä järjestelyä. Gravitaatiolinssaus on tunnettu ilmiö; pysyviä “valosta koossa pysyviä massoja” ei tunneta.</p>
 <p>Kvanttitasolla tilanne on vielä avoimempi. Semiklassinen yhtälö</p>
 <p>\[
 G_{\mu\nu}\approx \frac{8\pi G}{c^4}\langle T_{\mu\nu}\rangle
 \]</p>
 <p>on approksimaatio, ei täydellinen kvanttigravitaatio. Ei tiedetä, miten painovoima kvantittuu tai miten superpositiossa oleva energiakenttä kaareuttaa aika-avaruutta. Tähän liittyvät muun muassa kvanttivertailukehykset, relationaalinen kvanttimekaniikka ja “problem of time”.</p>
-<h3 id="yhteenveto">Yhteenveto</h3>
+<h3>Yhteenveto</h3>
 <p>Ajatuksesi ydin on oikea: <strong>massattomien hiukkasten systeemillä voi olla invariantti massa, vaikka yksittäiset hiukkaset ovat massattomia, ja tämä riippuu niiden liikemäärien summasta.</strong> Mutta se ei ole hiukkasten välissä olevaa massaa eikä itsestään synny vetovoimaa. Etäisyyden ja suunnan kaltaiset suureet ovat relationaalisia ja vertailukehysten varassa; niiden vieminen kvanttigravitaatioon vaatii uudenlaisia formaaleja työkaluja, mutta pelkkä “etäisyyden kasvu ja suunta” ei vielä ole sellainen teoria. Nykyisin käytössä olevat työkalut — invariantti massa, jännitys-energiatensori, korrelaatiofunktiot, kvanttivertailukehykset — kattavat suuren osan tuosta intuition suunnasta, mutta eivät ratkaise kvanttigravitaatiota.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (6.9 kt)</summary><div class="thinking-body tex2jax_ignore">We need answer in Finnish. Need address user&#x27;s follow-up: thinks QM sums system, need new math tools based on distance/growth/direction between particles. Need validate nuanced: QM does not simply &quot;sum everything&quot;; composite systems use tensor products, relative coordinates, entanglement, reduced density matrices, center-of-mass vs relative. Relativistic QM/QFT issues: massless particles, total four-momentum, invariant mass; relative distance not Lorentz invariant, direction frame-dependent. Could mention tools already: relative coordinates, reduced mass, two-body problem, Mandelstam variables, invariant mass, stress-energy tensor, ADM mass, Bondi mass, entanglement entropy, relational observables. New math maybe quantum reference frames, relational quantum mechanics, gravitating quantum systems, Page-Wootters, constraints. But caution: distance/growth/direction not fundamental; in QFT position observables problematic, Newton-Wigner, no sharp particle number; massless photons no position operator. Need explain &quot;sum together&quot; in QM: Hilbert space tensor product; if noninteracting, total Hamiltonian sum, total momentum conserved; relative motion separate. For two photons, total invariant mass nonzero even though individual zero; not bound. Third particle: total four-momentum; if all massless and total P null then total mass zero; if not null positive. Gravity: need stress-energy expectation? Quantum gravity: superposition of stress-energy, no classical spacetime; semiclassical not fundamental. &quot;distance growing/direction&quot; relates to relative observables, but in relativity simultaneity and distance frame-dependent; use spacelike separation/interval, correlation functions. In QFT, two-point correlation functions, entanglement, relative entropy. Relational QM: observables relative to reference system. Quantum reference frames: distances and directions defined relative to a frame; can be superposed. This is active research. Need answer likely: yes intuition points to relational/composite system but &quot;new tools&quot; already exist and limits. Need be clear not propose theory. Use Finnish. Desired oververbosity 5: moderate. Structure.
+          
+          
+        </section>
 
-Need mention &quot;kaikki ynnätään yhteen&quot; not exactly: In QM composite system state is tensor product; observables for subsystems; total energy/momentum add; entanglement means not separable. If particles identical, symmetrization/antisymmetrization; photons bosons. For massless photons, &quot;distance between photons&quot; not sharp observable; can talk wave packets and expectation. Direction relative to frame.
-
-Need answer &quot;tarvitsisiko uusia matemaattisia työkaluja?&quot; Answer: not necessarily new for basic invariant mass; existing SR/QFT/GR. But for &quot;distance/direction as fundamental relational variables and gravity quantum&quot; need frameworks. List:
-
-suhteelliset koordinaatit r = x 1 − x 2 r=x 1
-
-−x 2
-
-, CM R = ( m 1 x 1 + m 2 x 2) / M
-R=(m 1
-
-x 1
-
-+m 2
-
-x 2
-
-)/M but massless no rest frame; use null momenta.
-
-invariants s = ( p 1 + p 2) 2 c 2 s=(p 1
-
-+p 2
-
-) 2 c 2, t, u t,u Mandelstam; M s y s 2 c 2 = P μ P μ M sys 2
-
-c 2 =P μ P μ
-
-.
-
-QFT correlation functions ⟨ ϕ ( x) ϕ ( y) ⟩ ⟨ϕ(x)ϕ(y)⟩, stress-energy tensor; entanglement entropy/reduced density matrix.
-
-Quantum reference frames / relational observables: define distance/direction relative to one subsystem; gauge-invariant Dirac observables.
-
-In GR: ADM/Bondi mass for isolated system; stress-energy tensor; no local mass density for radiation except energy density; gravitational waves.
-
-In quantum gravity: problem of time, relational time Page-Wootters; superposition of geometries; not solved.
-
-Need address &quot;distance growth and direction&quot;: two photons moving opposite directions: relative separation grows at 2c in CM frame; but no &quot;attraction&quot;. Direction is frame dependent; invariant is total P and M. If total P timelike, there is CM frame; if null, no CM. For two opposite equal photons total P timelike, yes CM frame exists? Wait total P = (2E/c,0) timelike, so system has rest frame. In that frame photons opposite. Total mass 2E/c^2. Good. If same direction total P null. Third photon: add null four-vector. Total can be timelike/null/spacelike? Sum of future-directed null vectors is future timelike or null, not spacelike. M≥0. If all collinear same direction null; otherwise timelike. So &quot;three massless can form one mass&quot; yes total invariant mass positive unless exactly collinear same direction. But not bound.
-
-Need mention &quot;mass is not additive&quot; in relativity; total mass includes kinetic energy and binding energy; for photons system mass from energy in CM. &quot;Mass between particles&quot; wrong; field energy? For photons no rest mass but energy.
-
-Need caution: In QM &quot;system parts not treated separately&quot; false: you can treat reduced subsystem via density matrix; entanglement. &quot;Sum together&quot; is not enough; tensor product and Hamiltonian. Need say &quot;QM ei hävitä osia; se kuvaa korrelaatiot&quot;. If identical particles, labels not physical.
-
-Need final in Finnish. Maybe answer as &quot;Olet oikeilla jäljillä mutta...&quot; Good.
-
-Need include equations concise. Use P μ = ∑ p i μ P μ =∑p i μ
-
-.
-M s y s 2 c 2 = P μ P μ M sys 2
-
-c 2 =P μ P μ
-
-  (depending metric sign). Actually if
-P μ = ( E / c, p) P μ =(E/c,p), P μ P μ = ( E / c) 2 − ∣ p ∣ 2 = M 2 c 2 P μ P μ
-
-=(E/c) 2 −∣p∣ 2 =M 2 c 2. Wait units: P^0=E/c, P^i=p; norm = E^2/c^2 - p^2 = M^2 c^2. So M 2 c 2 = P μ P μ M 2 c 2 =P μ P μ
-
-. Or M 2 c 4 = E 2 − p 2 c 2 M 2 c 4 =E 2 −p 2 c 2. Use latter.
-
-Need mention &quot;massless particle cannot be at rest; no individual rest frame&quot;. For system with timelike P, CM frame exists.
-
-Need answer in Finnish with headings maybe.
-
-Need be not too long. Desired oververbosity 5. Maybe 700-1000 words? Finnish. We can be moderate. Ensure answer to user&#x27;s point: &quot;kyllä, mutta...&quot; Use &quot;uusia matemaattisia työkaluja&quot; answer: For relational distance/direction yes quantum reference frames; but not needed to explain invariant mass. For quantum gravity, no complete theory.
-
-Need mention &quot;hiukkasten välisen etäisyyden kasvaminen ja suunta&quot; not Lorentz-invariant; in QFT no unique photon position; wave packet. &quot;Suunta&quot; requires reference frame; relational approach defines relative to another system. &quot;Etäisyys&quot; in curved spacetime needs operational definition; in cosmology proper distance etc.
-
-Need mention &quot;kolmas hiukkanen&quot; and &quot;vetää puoleensa&quot;: Gravity of two-photon system is not just M; far field approximately monopole with M but near field anisotropic; third photon follows null geodesic; no bound orbit generally; can be lensed. Quantum: superposition of paths; no classical attraction unless decohered/semiclassical.
-
-Need mention &quot;kaareutuminen kvanttitasolle&quot;: semiclassical Einstein equations G μ ν = 8 π G ⟨ T μ ν ⟩ / c 4 G μν
-
-=8πG⟨T μν
-
-⟩/c 4
-  are approximation, not full quantum gravity; stress-energy expectation may not source classical metric coherently; gravitational entanglement etc.
-
-Need final no markdown? Can use bullets. Finnish.
-
-Need answer only.</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="001.html">&larr; <strong>001</strong> Kahden massattoman hiukkasen invarian...</a></div><div><a class="pager-btn" href="003.html"><strong>003</strong> Kolmen hiukkasen muuttuvat etäisyydet... &rarr;</a></div></div></main>
-
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
+        <nav class="pager"><a href="001.html">← #001</a><a href="../index.html">↑ Arkisto</a><a href="003.html">#003 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
+</div>
 </body>
 </html>

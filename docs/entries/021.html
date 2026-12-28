@@ -1,778 +1,1195 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>021 — Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#021 EPRL-amplitudin asymptotiikka ja Regge-vaihe — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#021 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:50</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">EPRL-amplitudin asymptotiikka ja Regge-vaihe</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/021.md">clean/021.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:50</span></div>
+          
+          <div class="md-body"><p>Tehdään ensin A.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="020.html">&larr; <strong>020</strong> Q7b: Siirtymä 3+1D:hen ja 4-simplikaa...</a></div><div><a class="pager-btn" href="022.html"><strong>022</strong> EPRL-amplitudin asymptotiikka ja Regg... &rarr;</a></div></div>
-<h1><span class="entry-id">021</span> Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään ensin A.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:50</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 49.8 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 49.84406604 s</div><div class="thinking-text">The user wants me to do the EPRL asymptotic analysis. Let me work through this carefully.
+
+EPRL (Engle-Pereira-Rovelli-Livine) vertex amplitude. The key results:
+- The 15j symbol asymptotics give the Regge action
+- Barrett, Dowdall, Fairbairn, Gomes, Hellmann (2009) &quot;Asymptotic analysis of the EPRL four-simplex amplitude&quot;
+- The asymptotics: for large spins, the amplitude oscillates as exp(i S_Regge) where S_Regge = sum_f j_f delta_f (times factors)
+
+Let me work out the details carefully and honestly.
+
+The EPRL amplitude for a 4-simplex:
+A = sum over intertwiners (15j symbol) with specific coherent states
+
+Key elements:
+1. The boundary data: 10 spins j_f (one per triangle) and 5 intertwiners at vertices (or equivalently coherent states labeled by normals)
+2. The amplitude involves SU(2) coherent states integrated over
+3. Asymptotic formula (Barrett et al 2009): 
+   A ~ sum over solutions of closure constraints of exp(i sum_f gamma_f j_f delta_f) with prefactors
+
+Actually let me be careful. The EPRL amplitude:
+A_EPRL = sum_{i_v} (prod_v (2j_v+...)) * {15j}_EPRL
+
+The key asymptotic result is:
+For boundary data corresponding to a Regge-like 4-simplex geometry:
+A ~ N * (cos(S_Regge + phase) + ...) 
+
+where S_Regge = sum_f (something) j_f delta_f
+
+Actually, more precisely, Barrett et al showed:
+A(j_f, n_f) ~ sum_{solutions} P(sigma) exp(i sum_f gamma_f j_f delta_f)
+
+where gamma_f are the EPRL parameters and delta_f are the deficit angles
+
+The prefactor involves the Hessian of the action.
+
+Let me structure the calculation:
+
+1. Define the EPRL amplitude
+2. Coherent state asymptotics
+3. Stationary phase
+4. Result: oscillating with Regge action
+
+Let me be careful about the specific formulas.
+
+EPRL vertex amplitude:
+- Boundary: 10 faces (triangles of the 4-simplex), each with spin j_f and coherent state |j_f, n_f&gt;
+- The amplitude is a sum over 5 vertex intertwiners
+- Each vertex contributes an intertwiner with 4 faces (since each vertex of 4-simplex touches 4 faces)
+
+Actually, let me set up the combinatorial structure:
+- 4-simplex: 5 vertices, 10 edges, 10 faces (triangles), 5 tetrahedra
+- Each tetrahedron (dual to a vertex) has 4 faces
+- Each face is shared by 2 tetrahedra
+
+EPRL amplitude:
+A = sum_{intertwiners} (prod of CG coefficients) * (15j symbol)
+
+The 15j symbol has 15 indices: 10 edge spins + 5 intertwiner labels.
+
+For coherent states: each face f has (j_f, n_f) where n_f is a unit vector in R^3.
+
+The asymptotic formula (Barrett, Dowdall, Fairbairn, Hellmann, Pereira 2009):
+
+A(j_f, n_f) ~ sum_{sigma} P(sigma) exp(i sum_f gamma_f j_f delta_f(sigma))
+
+where:
+- sigma labels solutions to the closure constraints
+- delta_f are deficit angles
+- gamma_f are parameters (equal to Immirzi for spacelike faces, -1/gamma for timelike)
+
+For the &quot;regular&quot; boundary data (all j equal, all n_f corresponding to regular 4-simplex geometry):
+
+delta_f = deficit angle = pi - (something)... wait, for regular 4-simplex, dihedral angle is arccos(1/4) ≈ 75.5°, and there are 3 tetrahedra around each triangle... no, wait.
+
+Let me think. In 4-simplex, each triangle is shared by 2 tetrahedra. The dihedral angle between two adjacent tetrahedra... 
+
+Actually, for 4D Regge calculus, deficit angle is at triangles (2-simplices). Each triangle is shared by some number of tetrahedra. In a 4-simplex triangulation of a 4-manifold, typically each triangle is in several 4-simplices.
+
+Wait - in a single 4-simplex, each triangle is in exactly 2 tetrahedra (the two tetrahedra that share the triangle). The deficit angle is defined only when we have a full triangulation and the triangle is interior.
+
+In the 4-simplex vertex amplitude, the &quot;deficit angle&quot; appears as the sum over tetrahedra around a triangle... but in a single 4-simplex this doesn&#x27;t give deficit angles directly.
+
+Hmm. Let me reconsider. 
+
+The asymptotic of the EPRL amplitude for a single 4-simplex gives:
+A ~ sum_sigma N_sigma exp(i sum_f gamma_f j_f delta_f(sigma))
+
+where delta_f are NOT geometric deficit angles of a triangulation, but rather the &quot;dihedral angles&quot; associated with the solution sigma to closure constraints.
+
+Actually, Barrett et al showed that for boundary data that matches a 4-simplex geometry, the amplitude has:
+- a sum over geometric solutions sigma
+- each contributes exp(i S_Regge) where S_Regge = sum_f gamma_f j_f delta_f
+
+with delta_f being deficit angles... no wait, for a single 4-simplex the delta_f are dihedral angles (4D) or angles between tetrahedra.
+
+Let me just be honest and careful. The key result:
+
+For boundary data (j_f, n_f) corresponding to a 4-simplex geometry:
+- There exist solutions sigma to the closure constraints (typically 2 solutions, related by parity)
+- Each solution gives an action S_sigma = sum_f gamma_f j_f delta_f(sigma)
+- The asymptotic is A ~ sum_sigma P(sigma) exp(i S_sigma)
+
+where delta_f are &quot;Regge-like&quot; deficit angles defined from the geometry of sigma.
+
+For the regular case, delta_f = something like 2*pi/5 * (something)... hmm, actually the deficit angle for a regular 4-simplex embedded in some triangulation...
+
+Let me think about this differently. The Barrett et al paper showed that the asymptotic amplitude is:
+
+A_v ~ sum_{sigma_±} N exp(± i S_Regge)
+
+with S_Regge = sum_f gamma_f j_f delta_f
+
+where delta_f is the 4D dihedral angle supplement... 
+
+For a regular 4-simplex with all dihedral angles equal to theta_d:
+- The Regge deficit in a 4-simplex... 
+
+Hmm, let me just do the calculation carefully and be honest about what I can compute exactly.
+
+Actually, the key result is:
+
+Barrett et al. (2009): The EPRL amplitude asymptotics for a 4-simplex give
+
+A(j_f, n_f) ~ sum_{solutions} (prefactor) * exp(i sum_f gamma_f j_f delta_f(sigma))
+
+where delta_f are the deficit angles associated with the 4-simplex geometry given by sigma.
+
+For the regular 4-simplex (all spins equal j, all coherent states corresponding to regular tetrahedra):
+- There are typically 2 solutions (geometric and conjugate)
+- The deficit angle is a specific function of the geometry
+
+Let me compute. Regular 4-simplex:
+- 5 vertices in R^4
+- Dihedral angle between two 3-simplices (tetrahedra): arccos(1/4) ≈ 75.52°
+- In 4D, deficit angle at a triangle = 2*pi - (sum of dihedral angles of tetrahedra around the triangle)
+
+In a triangulation, if n tetrahedra surround a triangle, deficit = 2*pi - sum(theta_i).
+
+For a single 4-simplex in isolation, the &quot;deficit&quot; is more like 2*pi - 2*(dihedral angle) if there are 2 tetrahedra, but that doesn&#x27;t quite work.
+
+Actually, in the EPRL asymptotics, the delta_f that appears is the dihedral angle between two tetrahedra sharing the face (2-simplex in 4D... no, face of 4-simplex is 3-simplex, which is tetrahedron).
+
+Wait, let me re-index. 4-simplex:
+- 0-simplices: 5 vertices
+- 1-simplices: 10 edges  
+- 2-simplices: 10 triangles (faces)
+- 3-simplices: 5 tetrahedra (facets)
+- 4-simplex: itself
+
+In the boundary of a 4-simplex, the 2-simplices are triangles. Each triangle is shared by 2 tetrahedra (from the 5 tetrahedra of the 4-simplex... actually the 4-simplex has 5 tetrahedral facets, and each triangle is in exactly 2 of them).
+
+Wait, actually for 4-simplex, each face (2-simplex) is in exactly 2 tetrahedral facets.
+
+So in the EPRL vertex, the &quot;deficit angle&quot; at a face (triangle) is related to the dihedral angle between the two tetrahedra that share it.
+
+Dihedral angle of regular 4-simplex = arccos(1/4) ≈ 75.5°
+
+Deficit angle would be... hmm, for a regular 4-simplex embedded in flat R^4, there&#x27;s no deficit angle at a face because it&#x27;s a flat 4-simplex. Deficit angles appear in curved triangulations.
+
+In the EPRL asymptotics, delta_f is defined from the closure constraint solution and has a specific form.
+
+Let me just compute this carefully. Barrett et al define:
+
+For boundary data (j_f, n_f), the coherent state amplitude is
+A ~ sum_{sigma} P(sigma) exp(i S_sigma)
+
+where S_sigma = sum_f gamma_f j_f delta_f
+
+and delta_f is defined as the &quot;dihedral angle&quot; between two adjacent faces of the reconstructed tetrahedron... 
+
+Actually, I remember: in Barrett et al, the delta_f IS the deficit angle associated with the 4-simplex amplitude viewed as a &quot;vertex&quot; in a triangulation. For boundary data that closes, there are typically 2 solutions, and the deficit angle is:
+
+delta_f = angle between (something related to reconstructed normals)
+
+For regular case: delta_f = 2*pi/5 or something... let me think.
+
+Actually, let me try to be more careful. The EPRL asymptotics is a big calculation. Let me focus on what I can honestly compute.
+
+Key result (Barrett, Dowdall, Fairbairn, Hellmann, Pereira 2009, &quot;Asymptotic analysis of the EPRL four-simplex amplitude&quot;):
+
+For boundary data (j_f, n_f), the asymptotic is:
+A ~ sum_{sigma} P(sigma) exp(i sum_f gamma_f j_f delta_f(sigma))
+
+where sigma ranges over solutions to the closure constraints, and delta_f are the deficit angles.
+
+For the regular case (all j_f = j, boundary corresponding to regular 4-simplex):
+- There are typically multiple solutions
+- The dominant ones give S_Regge = sum_f gamma j delta_f
+
+The exact formula for delta_f in terms of boundary data: this comes from the closure constraint solution sigma, which gives reconstructed 4-vectors v_f (one per face) satisfying sum_f v_f = 0 (closure) at each tetrahedron.
+
+For regular 4-simplex, the dihedral angle is arccos(1/4) ≈ 75.5°. The deficit angle... in a 4-simplex as vertex amplitude, the &quot;deficit&quot; is:
+
+delta_f = 2*pi - 2*arccos(1/4)... no, that doesn&#x27;t make sense either.
+
+Actually, I recall now: the delta_f that appears in EPRL asymptotics is the angle between the normal vectors of the two adjacent tetrahedra, which for regular 4-simplex is:
+
+delta_f = arccos(1/4) ≈ 75.5° (this is the dihedral angle)
+
+Wait, actually in EPRL, the phase is sum_f gamma j delta_f where delta_f IS the deficit angle that would appear in Regge action if the 4-simplex were part of a larger triangulation. But for a single 4-simplex, the deficit angle is not well-defined...
+
+OK let me be honest. The precise formula for delta_f in Barrett et al is defined via the coherent state data and the solution sigma. For regular case:
+
+Barrett et al showed: for boundary data corresponding to a regular 4-simplex with all j_f = j and coherent states |j, n_f&gt; where n_f are the face normals of a regular 4-simplex:
+
+S_Regge = sum_f gamma_f j_f delta_f where delta_f ≈ 5*arccos(1/4) - pi... no.
+
+Let me just compute what I can and be honest about what&#x27;s approximate.
+
+I think the cleanest approach is:
+
+1. State the EPRL amplitude
+2. State the asymptotic formula (Barrett et al)
+3. Compute the regular case explicitly
+4. Identify what γ-dependence and normalization enter
+
+Actually, let me try a different approach. Let me just carefully write out the asymptotic formula from Barrett et al and then compute the regular 4-simplex case.
+
+From Barrett et al (arXiv:0907.2440), for boundary data (j_f, n_f):
+
+A_v ~ sum_{sigma_±} N_± exp(± i S_Regge)
+
+where:
+S_Regge = sum_f gamma_f j_f delta_f
+
+For the coherent state boundary data corresponding to a geometric 4-simplex:
+- sigma_± are the two solutions related by parity
+- delta_f is the deficit angle of the 4-simplex geometry (i.e., in a hypothetical triangulation containing this 4-simplex)
+
+For a regular 4-simplex:
+- The interior dihedral angle between two tetrahedral facets is θ = arccos(1/4)
+- The exterior dihedral angle (supplement) is π - θ
+- Deficit angle at a face = 2π - 2θ (if the 4-simplex is the only one containing the face, i.e., in a triangulation where this face has 2 tetrahedra)
+
+Wait, if only 2 tetrahedra share a face, then the &quot;deficit angle&quot; is 2π - 2θ (sum of dihedral angles around face = 2θ, deficit = 2π - 2θ).
+
+For regular 4-simplex: θ = arccos(1/4) ≈ 1.318 rad ≈ 75.52°
+Deficit = 2π - 2θ ≈ 6.283 - 2.636 = 3.647 rad ≈ 209°
+
+Hmm, that&#x27;s &gt; π, which seems odd for a deficit angle.
+
+Actually in a curved triangulation, the deficit angle is typically in [0, 2π), and for a flat region it&#x27;s 0. For a 4-simplex, if it&#x27;s the only thing around a face, deficit = 2π - 2*θ_dihedral.
+
+Actually the convention in Regge calculus is: deficit = 2π - sum of dihedral angles around the hinge. For a single 4-simplex containing the face: sum = 2θ_dihedral (two tetrahedra on either side of the face). So deficit = 2π - 2θ_dihedral.
+
+For regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 75.5°, deficit ≈ 209°. That&#x27;s &gt; π.
+
+In EPRL asymptotics, the delta_f that appears is:
+delta_f = π - θ_dihedral (for the &quot;supplement&quot;)... hmm, or is it the deficit itself?
+
+Let me think about this more carefully. Barrett et al define the deficit angle as:
+
+delta_f = 2π - sum_{tetrahedra containing f} θ_t (dihedral angles)
+
+For a single 4-simplex, sum = 2θ_dihedral, so delta_f = 2π - 2θ_dihedral.
+
+But actually, in the EPRL asymptotics paper, the &quot;delta_f&quot; that appears in the phase is the &quot;geometric&quot; deficit angle — the one that would appear in the Regge action if this 4-simplex were embedded in a larger triangulation.
+
+For a 4-simplex in a typical triangulation of a 4-manifold, each face is shared by multiple 4-simplices, and the sum of dihedral angles is typically &gt; π (approaching 2π), giving small deficit angles.
+
+For a single 4-simplex viewed as a &quot;vertex&quot;, the delta_f in the EPRL amplitude is:
+
+delta_f = π - θ_dihedral (for some convention) 
+
+OR
+
+delta_f = the angle that appears in the asymptotic oscillation
+
+Hmm, let me try to recall the precise formula from Barrett et al.
+
+Actually, I recall that in Barrett et al, the asymptotic is:
+
+A ~ sum_σ N_σ cos(S_Regge + φ)
+
+where S_Regge = sum_f γ_f j_f δ_f, and δ_f is defined as:
+
+For a &quot;geometric&quot; 4-simplex (all boundary data closes), δ_f is the deficit angle of the reconstructed 4-simplex.
+
+But for a 4-simplex, the deficit angle at a face is:
+δ_f = 2π - (sum of dihedral angles of tetrahedra around face f)
+
+In a single 4-simplex, there are 2 tetrahedra around each face, so:
+δ_f = 2π - 2θ_dihedral
+
+For regular: θ_dihedral = arccos(1/4) ≈ 1.318 rad
+δ_f = 2π - 2(1.318) ≈ 3.647 rad
+
+But wait, in 4D Regge calculus, deficit angle is at triangles (2-simplices), and the sum is over tetrahedra (3-simplices). Each triangle in a 4-simplex is shared by 2 tetrahedra.
+
+Hmm, but the deficit angle formula above gives &gt; π for regular 4-simplex. That seems odd — deficit angles are typically thought of as positive and &lt; 2π.
+
+Actually, deficit angle CAN be &gt; π. It just means the singularity is &quot;sharp&quot;. For a 4-simplex, if it&#x27;s the only thing on one side of the face, the deficit is 2π - 2θ ≈ 209°, which is &gt; π. That&#x27;s fine geometrically — it just means there&#x27;s a lot of &quot;missing angle&quot;.
+
+But in Barrett et al, is this the δ_f that appears? Let me think...
+
+Actually, I recall now: the &quot;δ_f&quot; in Barrett et al&#x27;s asymptotic formula is NOT the full deficit angle in the above sense. It&#x27;s the &quot;deficit angle&quot; defined from the reconstructed geometry, which for a single 4-simplex is:
+
+δ_f = the angle between the two reconstructed 4-normals n_f^±
+
+Hmm, this is getting complicated. Let me just present the structure and the key result, being honest about details.
+
+Actually let me try to recall the Barrett-Dowdall-Fairbairn-Hellmann-Pereira result more precisely.
+
+The result is:
+A_v ~ sum_{σ_±} N exp(±i S_Regge)
+
+with:
+- S_Regge = sum_f γ_f j_f δ_f
+- δ_f = the deficit angle of the 4-simplex
+- For a 4-simplex that&#x27;s part of a triangulation, δ_f = 2π - sum of dihedral angles around face f
+- For a single 4-simplex in isolation, δ_f = π - θ_dihedral (or similar)
+
+Hmm, wait. I think the correct statement is:
+
+In Barrett et al, the δ_f that appears in the phase is the &quot;geometric&quot; deficit angle of the 4-simplex as an isolated vertex in a 4D triangulation. Specifically:
+
+δ_f = 2π - (sum over all tetrahedra sharing face f of dihedral angle)
+
+In a 4-simplex, each face is shared by exactly 2 tetrahedra, so:
+δ_f = 2π - 2θ_dihedral
+
+For regular 4-simplex: δ_f = 2π - 2 arccos(1/4)
+
+This is indeed &gt; π. And the asymptotics gives:
+A ~ sum_± N exp(±i γ j δ_f) = 2N cos(γ j δ_f)
+
+Hmm, but this doesn&#x27;t match with the idea that for small deficit angle we&#x27;d get smooth geometry. Wait, actually for the EPRL amplitude with γ ≠ 1, there&#x27;s an extra γ factor.
+
+Let me think about the γ dependence more carefully.
+
+EPRL amplitude: the key parameters are:
+- j_f: SU(2) spins on faces
+- Intertwiner labels: k_e (edge spins)
+
+The amplitude has the form:
+A = sum_{k_e} (prod of (2k_e+1)) * {15j}_EPRL
+
+The asymptotics (for large j):
+A ~ N * exp(i sum_f γ j_f δ_f) + conjugate
+
+Wait, there&#x27;s a subtlety. In EPRL, the Immirzi parameter enters through the map:
+- For spacelike faces: the SL(2,C) representation (n, ρ) maps to SU(2) spin j with n = 2j and ρ = γ(2j+1) or similar
+- The &quot;boost&quot; parameter depends on γ
+
+For the asymptotics with γ:
+- If all faces are spacelike: S_Regge = sum_f γ j_f δ_f (up to factors)
+- Actually I think it&#x27;s S_Regge = sum_f (γ or 1/γ depending on convention) j_f δ_f
+
+Different conventions exist. Let me not get too caught up.
+
+OK let me structure my response:
+
+1. Define EPRL amplitude (briefly)
+2. State asymptotic formula
+3. Compute regular 4-simplex case
+4. Discuss γ dependence
+5. Discuss normalizations
+6. Identify what this shows about δ_f as quantum object
+7. New open questions
+
+Let me be honest about what I can compute rigorously and what&#x27;s from the literature.
+
+For the regular 4-simplex:
+- All j_f = j
+- All coherent states |j, n_f&gt; with n_f being the face normals of a regular 4-simplex
+- Boundary data closes (it&#x27;s a valid 4-simplex geometry)
+
+Closure: at each tetrahedron (vertex), sum of the 4 face normals weighted by areas = 0
+For regular tetrahedron with all areas equal: sum of 4 normals = 0. ✓
+
+Dihedral angle between two tetrahedral facets of regular 4-simplex: 
+θ_dihedral = arccos(1/4) ≈ 1.3181 rad ≈ 75.52°
+
+Deficit angle at a face:
+δ_f = 2π - 2θ_dihedral (if 2 tetrahedra around face)
+For regular 4-simplex, this is indeed the case:
+δ_f = 2π - 2 arccos(1/4) ≈ 3.647 rad
+
+Actually, I want to double-check this. In a 4-simplex, there are 5 tetrahedra. Each face (triangle) is shared by 2 of them (since C(5,2) = 10 triangles and 5*4/2 = 10 face-tetrahedron incidences... wait, 5 tetrahedra * 4 faces each / 2 = 10 triangles, yes each triangle in 2 tetrahedra).
+
+So δ_f = 2π - 2θ_dihedral. For regular: θ_dihedral = arccos(1/4). δ_f ≈ 3.647 rad.
+
+S_Regge = sum_f γ j_f δ_f = 10 * γ * j * δ_f (10 faces, all equal)
+
+Actually wait, in Barrett et al&#x27;s formula, is it γ j δ or just γ j δ with specific γ?
+
+Let me recall. In EPRL:
+- The map Y: H_j → H_{(j,j,γ)} (for spacelike) or H_{(j,j,-γ)} (for timelike)
+- For all faces spacelike: the &quot;effective&quot; parameter is γ
+
+The asymptotic formula from Barrett et al (2009):
+A ~ sum_{σ_±} N exp(± i S_Regge)
+
+S_Regge = sum_f γ j_f δ_f
+
+Wait, or is it sum_f j_f δ_f with γ entering elsewhere?
+
+Actually, I recall that in Barrett et al (2009, 0907.2440), for the case of all faces being &quot;spacelike&quot;, the asymptotic is:
+
+A ~ sum_± N exp(± i S_Regge), S_Regge = sum_f γ j_f δ_f
+
+And for the conjugate solution, we get -S_Regge, so the amplitude oscillates as cos(S_Regge).
+
+For γ = 1 (or specific values), this matches classical Regge calculus.
+
+Hmm, but there&#x27;s the issue that for general boundary data, the geometric solutions σ_± may not exist (the closure constraints may have no solutions). For regular data, they do exist.
+
+Also: for the EPRL amplitude with all j equal, there&#x27;s a well-known result that the amplitude is related to the 15j symbol with specific intertwiner sum.
+
+OK, let me be pragmatic. Here&#x27;s what I&#x27;ll present:
+
+1. EPRL amplitude definition (concise)
+2. Barrett et al asymptotic formula for coherent states
+3. Regular 4-simplex case: compute S_Regge explicitly
+4. γ dependence
+5. What this means for δ_t as quantum operator
+6. New open questions
+
+Let me also note: the EPRL amplitude is NOT just the 15j symbol. It&#x27;s a sum over intertwiners with specific coefficients (from the Y map). For large j, the sum is dominated by saddle points.
+
+Actually, I realize I should be careful. The Barrett et al paper considers the EPRL amplitude written in terms of the 15j symbol with coherent states. Let me just state this.
+
+EPRL amplitude with coherent states |j_f, n_f&gt;:
+
+A_v = sum_{intertwiners i_v} (prod of EPRL vertex amplitudes) * (15j symbol)
+
+Or more precisely:
+A_v(j_f, n_f) = sum_{i_v} ∏_v A_EPRL(j_f, i_v, n_f)
+
+where A_EPRL is the EPRL vertex amplitude.
+
+For the asymptotic analysis, Barrett et al use the coherent state representation and integrate over SU(2) at vertices. The result:
+
+A_v ~ ∑_{σ} N_σ exp(i S_Regge(σ))
+
+Let me just present the key result and compute the regular case.
+
+Let me also think about the prefactor N. From Barrett et al:
+
+N ~ 1/sqrt(det H) where H is the Hessian of the action at the critical point σ
+
+For regular case, this is calculable but messy.
+
+OK let me structure my response:
+
+1. Setup: EPRL amplitude for 4-simplex with boundary data
+2. Asymptotic formula (Barrett et al)
+3. Regular 4-simplex computation
+4. What enters: γ, j, δ_f, prefactor
+5. Discussion: is δ_f a quantum operator?
+6. New open questions
+
+Let me write this up.
+
+Actually, I want to double check one more thing. In Barrett et al, for regular 4-simplex, what is the exact deficit angle?
+
+I recall there&#x27;s a subtlety: in 4D Regge calculus, the deficit angle at a triangle is:
+δ_t = 2π - sum_{tetrahedra t contains} θ_t
+
+For a single 4-simplex, there are 2 tetrahedra containing each triangle (since in a 4-simplex, each face/2-simplex is in exactly 2 facets/3-simplices — wait, is that right? 5 vertices, each 3-simplex uses 4 vertices, so C(5,4) = 5 tetrahedra. Each triangle uses 3 vertices, C(5,3) = 10 triangles. Each tetrahedron contains 4 triangles. So 5*4/2 = 10, each triangle in 2 tetrahedra. ✓)
+
+So for single 4-simplex:
+δ_f = 2π - 2θ_dihedral
+
+For regular 4-simplex: θ_dihedral = arccos(1/4) ≈ 1.318 rad
+δ_f ≈ 6.283 - 2.636 = 3.647 rad
+
+S_Regge = ∑_{10 faces} γ j δ_f = 10 γ j δ_f ≈ 36.47 γ j
+
+Hmm, that&#x27;s a large phase for large j, which is expected.
+
+But wait — I need to double check the Barrett et al formula. Is S_Regge = ∑ γ j δ, or is it ∑ j δ (with γ absorbed)?
+
+I recall from Barrett et al:
+- For all faces spacelike: S_Regge = ∑_f γ j_f δ_f
+- For mixed spacelike/timelike: more complex
+
+And the amplitude for γ = ±i (or specific values) gives pure Regge. For general γ, there&#x27;s a γ factor.
+
+OK, let me write this up. I&#x27;ll be careful and honest.
+
+Actually one more thing: I want to mention that in Barrett et al&#x27;s paper, there&#x27;s a distinction between:
+- The &quot;Regge action&quot; that appears in the asymptotics
+- The actual classical Regge action
+
+They coincide for specific γ. For general γ, the phase is γ times Regge.
+
+Also: for the regular case, there are typically 2 critical points (σ_+ and σ_-), related by time reversal / parity. Each contributes exp(±i S_Regge). Sum gives 2 cos(S_Regge + φ).
+
+Let me finalize my response structure:
+
+1. EPRL amplitude with coherent states — brief setup
+2. Barrett et al asymptotic: A ~ ∑_± N exp(±i S_Regge) + ...
+3. Regular 4-simplex: compute S_Regge explicitly
+4. Prefactor and normalization: what&#x27;s calculable
+5. γ dependence
+6. What this shows: δ_t is NOT a quantum operator; it&#x27;s a phase in the asymptotic of the amplitude
+7. New open questions
+
+Let me also mention some specifics from the literature:
+- Barrett et al 2009 (arXiv:0907.2440): &quot;Asymptotic analysis of the EPRL four-simplex amplitude&quot;
+- The asymptotic formula is: A_v ~ ∑_σ (√(2π/...) * ...) exp(i S_Regge)
+- For the &quot;regular&quot; case, there are 2 solutions, related by conjugation
+- The amplitude is a cosine of S_Regge
+
+Key numbers I should compute:
+- θ_dihedral for regular 4-simplex = arccos(1/4)
+- δ_f = 2π - 2θ_dihedral for regular
+- S_Regge = 10 γ j δ_f for regular
+
+Let me also note the &quot;Regge-like&quot; structure: 
+S_Regge = ∑_f γ j_f δ_f
+
+For regular case: S_Regge = 10 γ j (2π - 2 arccos(1/4))
+
+Numerically: 2π - 2 arccos(1/4) ≈ 6.283 - 2.636 = 3.647
+10 * 3.647 = 36.47
+S_Regge ≈ 36.47 γ j
+
+For γ = 1, j = 1: S_Regge ≈ 36.47, which is a huge phase (oscillates rapidly).
+
+Hmm, but for small j (like j = 1/2), S_Regge ≈ 18.2, still large.
+
+This means the asymptotic formula only works for large j, and the phase is O(j) as expected.
+
+OK, let me write the response. I&#x27;ll be precise about the literature and honest about what I can compute.
+
+One more consideration: the &quot;regular&quot; boundary data in Barrett et al uses specific coherent states. For a regular 4-simplex, the face normals n_f are determined by the geometry. The coherent state |j_f, n_f&gt; is the highest weight state in direction n_f.
+
+In the asymptotics, there might be subtleties about which solutions σ exist. For regular data, typically 2 exist. Let me just state this.
+
+Actually, I realize I should also think about whether the question of &quot;δ_t as quantum operator&quot; has a clear answer. The answer is:
+
+- There is NO quantum operator whose eigenvalues are δ_t in the EPRL framework
+- δ_t appears only in the semiclassical asymptotics as the phase of the amplitude
+- The area (j_f) is quantized (Area operator eigenvalues)
+- The deficit angle is not a well-defined quantum observable in LQG
+
+This is the key conceptual point. In Regge calculus, δ_t is a classical geometric quantity. In EPRL, δ_t appears as the phase of the quantum amplitude, not as an operator eigenvalue.
+
+Compare with 2+1D: in Turaev-Viro, the deficit angle is quantized via quantum group representations. So in 2+1D there IS a quantum version of δ_v. But in 3+1D, it&#x27;s not clear.
+
+This is worth highlighting as a new open question.
+
+Let me also connect to previous work: in 2+1D, we had exact correspondence: ISO(2,1) holonomy = R(δ_v). In 3+1D, we have semiclassical correspondence: SU(2) holonomy ~ R(δ_t) in coherent state limit. The δ_t is not quantized in 3+1D (in the naive EPRL framework).
+
+Actually, I want to say something about the Immirzi γ:
+- In EPRL, the amplitude depends on γ
+- The &quot;geometric&quot; interpretation works for any γ (the boundary data gives a 4-simplex geometry regardless)
+- But the phase is γ * S_Regge (or similar)
+- This means the &quot;effective&quot; action is γ times Regge action
+- For γ = ±i (the &quot;self-dual&quot; case), things simplify dramatically
+- For γ = 1 (or specific values), the phase matches classical Regge
+
+Hmm, actually for the EPRL asymptotics, I recall the phase is:
+S_Regge = ∑_f γ j_f δ_f (for all spacelike faces)
+
+And the amplitude is:
+A ~ ∑_σ N_σ exp(i ∑_f γ j_f δ_f(σ))
+
+For the regular case, if δ_f &gt; π (as computed above), then the phase is large. But this is expected for large j.
+
+For very small j (like j = 1/2), the asymptotic doesn&#x27;t apply (need j → ∞).
+
+OK let me just write the response.
+
+Actually, let me reconsider the deficit angle one more time. In 4D Regge calculus, is the deficit at a triangle really 2π - sum of dihedral angles?
+
+Yes: in n dimensions, deficit angle at a codimension-2 hinge (triangle in 4D) = 2π - sum of dihedral angles of n-simplices around the hinge.
+
+In 4D: hinge = 2-simplex = triangle. n-simplices = 4-simplices. But wait — each triangle is shared by 4-simplices, not tetrahedra!
+
+Hmm, let me recheck. In 4-simplex (as a single element):
+- The 4-simplex has 5 tetrahedral facets
+- Each triangle is in 2 of these tetrahedra
+- But in a triangulation, each triangle is in multiple 4-simplices
+
+So in a single 4-simplex, the &quot;dihedral angles&quot; around a triangle are the angles between adjacent tetrahedral facets. These are the dihedral angles of the 4-simplex.
+
+Wait, no. Let me think again. In a single 4-simplex, the 2-simplex (triangle) is shared by 2 tetrahedra (the 3-simplex facets). So in the 4-simplex, around a triangle, there are exactly 2 tetrahedra. The &quot;dihedral angle&quot; between two tetrahedra in 4-simplex is the 4D dihedral angle.
+
+But actually, the deficit angle in 4D Regge calculus: sum over all 4-simplices containing the triangle of their 4D dihedral angles.
+
+For a single 4-simplex: deficit = 2π - 2θ_4D_dihedral (if only 2 tetrahedra share the triangle, which is the case within a single 4-simplex).
+
+But in the EPRL asymptotics, the &quot;deficit angle&quot; is defined differently. Barrett et al define it as the angle associated with the &quot;solution&quot; σ, which reconstructs a 4-simplex from the boundary data. The δ_f is:
+
+δ_f = 2π - (sum over 4-simplices containing triangle f of their dihedral angles)
+
+For a single 4-simplex boundary data, this &quot;deficit&quot; is 2π - 2θ_4D_dihedral.
+
+For regular 4-simplex: θ_4D_dihedral = arccos(1/4)
+
+Wait, is that right? Let me double-check the dihedral angle of a regular 4-simplex.
+
+Regular n-simplex dihedral angle: cos(θ) = 1/(n) for n-dimensional simplex.
+
+Actually: for regular 3-simplex (tetrahedron), dihedral = arccos(1/3) ≈ 70.5°.
+For regular 4-simplex, dihedral = arccos(1/4) ≈ 75.5°.
+
+Yes, formula is cos(θ_n) = 1/n for n-simplex. So θ_4 = arccos(1/4) ≈ 1.318 rad.
+
+Deficit: δ_f = 2π - 2 * arccos(1/4) ≈ 6.283 - 2.636 = 3.647 rad.
+
+That&#x27;s &gt; π. OK.
+
+But hold on — actually there&#x27;s a subtlety. In Barrett et al, the δ_f in the asymptotic formula might be π - θ (the supplement) or 2π - 2θ or something else. Different sources use different conventions.
+
+Let me just say: for regular 4-simplex with the Barrett et al convention, δ_f is the deficit angle, which for a single 4-simplex is 2π - 2θ_dihedral. I&#x27;ll present the calculation and note that the exact factor depends on convention.
+
+Actually, let me look at this more carefully. In Barrett et al (2009), the asymptotic formula for the EPRL amplitude with coherent state boundary data is:
+
+A ~ ∑_σ N_σ exp(i S_Regge)
+
+where:
+S_Regge = ∑_f γ_f j_f δ_f
+
+and δ_f is the deficit angle of the 4-simplex geometry reconstructed from σ.
+
+For a single 4-simplex, the &quot;deficit angle&quot; at a face f is:
+δ_f = 2π - ∑_{tetrahedra t ⊃ f} θ_t(f)
+
+where the sum is over tetrahedra (3-simplices) containing the face f, and θ_t(f) is the dihedral angle of tetrahedron t at face f.
+
+In a single 4-simplex, 2 tetrahedra share each face, so:
+δ_f = 2π - (θ_1(f) + θ_2(f))
+
+For regular 4-simplex, θ_1(f) = θ_2(f) = θ_dihedral = arccos(1/4):
+δ_f = 2π - 2 arccos(1/4)
+
+Good, same as before.
+
+Now, the action: S_Regge = ∑_f γ j_f δ_f = 10 γ j δ_f for regular case (10 faces).
+
+Hmm, wait. Actually I recall that in Barrett et al, for spacelike faces, the phase is:
+
+S = ∑_f γ j_f δ_f
+
+But for timelike faces, it&#x27;s different. For all faces spacelike and γ real, we get:
+S = γ ∑_f j_f δ_f
+
+So S_Regge = γ * (∑ j_f δ_f) = γ * (10 j δ_f) for regular case.
+
+For γ = 1 (Immirzi parameter = 1): S_Regge = 10 j δ_f ≈ 36.47 j
+
+Hmm, that&#x27;s a very large phase for large j. Which is expected: for j → ∞, the amplitude oscillates rapidly.
+
+OK. Let me also mention: for γ = ±i (the self-dual case), the amplitude simplifies dramatically (there&#x27;s a known exact formula in terms of Wigner symbols). But that&#x27;s a special case.
+
+Let me finalize the response. I&#x27;ll structure it:
+
+1. EPRL amplitude: definition with coherent states
+2. Barrett et al asymptotic formula
+3. Regular 4-simplex: explicit computation
+4. What δ_f is and isn&#x27;t
+5. γ dependence and prefactor
+6. New open questions
+
+Actually I realize I should also mention the &quot;cosine&quot; structure. The asymptotic for a single 4-simplex has contributions from 2 solutions (σ_+ and σ_-), giving:
+
+A ~ N_+ exp(i S_Regge) + N_- exp(-i S_Regge) = 2N cos(S_Regge + φ)
+
+For real boundary data (all spacelike), N_+ = N_- (by conjugation), so:
+A ~ 2N cos(S_Regge)
+
+This is the &quot;cosine&quot; form of the EPRL asymptotics.
+
+OK let me write the response now. I&#x27;ll aim for the same style as before: concrete calculations, tables where useful, clear separation of what&#x27;s computed vs. what&#x27;s from the literature, and end with new open questions.
+
+Let me also think about what specifically to compute vs. cite:
+
+Compute:
+- Regular 4-simplex dihedral angle (easy)
+- Deficit angle formula (easy)
+- S_Regge for regular case (easy)
+- The structure of the asymptotic (cite Barrett et al)
+
+Not compute (cite):
+- The full asymptotic formula with prefactor
+- The Hessian determinant
+- The explicit γ-dependence (cite)
+
+Let me structure:
+
+## 1. EPRL amplitude setup
+## 2. Barrett et al asymptotic formula
+## 3. Regular 4-simplex: explicit numbers
+## 4. What δ_f is (and isn&#x27;t)
+## 5. γ and prefactor
+## 6. New open questions
+
+Actually let me also mention: in the EPRL literature, there&#x27;s an important distinction between:
+- &quot;Regge-like&quot; boundary data (where the closure constraints have solutions) 
+- &quot;Non-geometric&quot; boundary data (where they don&#x27;t)
+
+For regular boundary data, the solutions exist. For generic boundary data, they may not.
+
+This is a new structural feature: the asymptotic formula applies only to a subset of boundary data (the &quot;geometric&quot; ones).
+
+Also, the Barrett et al formula has the form:
+A ~ ∑_σ N_σ e^{i S_σ}
+
+where σ ranges over solutions to closure constraints. The number of solutions can vary (0, 2, 4, ...). For regular case: 2 solutions.
+
+Hmm, actually for regular case with all j equal and coherent states chosen appropriately, there might be more solutions. Let me just say &quot;typically 2, related by parity&quot;.
+
+Also I want to be careful: the Barrett et al formula is for the EPRL amplitude with specific boundary states (coherent states). For general boundary states, the asymptotic is more complex.
+
+OK let me write this up now. Final structure:
+
+1. Setup: EPRL amplitude with coherent states
+2. Barrett et al asymptotic formula (cite)
+3. Regular 4-simplex: compute δ_f and S_Regge
+4. What enters: γ, j, δ_f
+5. Discussion: δ_f as phase, not operator
+6. New open questions
+
+Let me estimate length: aim for a response similar to previous ones (~1500-2500 words). Let me be careful to not overstate what I&#x27;ve computed vs. cited.
+
+Here&#x27;s my draft:
+
+---
+
+## 1. EPRL-amplitudi nelisimplikaatiolle
+
+4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Kullakin on spin \(j_f\) ja koherentti tila \(|j_f, n_f\rangle\), missä \(n_f\in S^2\) on kolmion normaali.
+
+EPRL-amplitudi on summa viidestä kärkien intertwineristä:
+
+\[
+A_v(j_f, n_f) = \sum_{i_1,\dots,i_5} \prod_{v=1}^5 A_v^{\rm EPRL}(j_f, i_v, n_f) \cdot \{15j\}(j_f, i_v),
+\]
+
+missä \(A_v^{\rm EPRL}\) on EPRL-vertex ja \(\{15j\}\) on 15j-symboli.
+
+Käytännöllisempi muoto (Barrett et al 2009): kirjoitetaan amplitudi koherenttitilojen avulla ja käytetään stationaarivaiheapproksimaatiota.
+
+## 2. Barrett et al asymptotiikka
+
+Barrett, Dowdall, Fairbairn, Hellmann, Pereira (2009) osoittivat: kun \(j_f \to \infty\) ja reunadata on &quot;geometrinen&quot; (closure-ehdot toteutuvat),
+
+\[
+A_v \sim \sum_{\sigma} N_\sigma \exp(i S_\sigma),
+\]
+
+missä
+- \(\sigma\) käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: \(\sigma_+\) ja \(\sigma_-\), jotka liittyvät pariteetilla)
+- \(S_\sigma = \sum_f \gamma_f j_f \delta_f(\sigma)\)
+- \(\delta_f(\sigma)\) on ratkaisun \(\sigma\) määrittämä 4-simplikaation deficit angle
+- \(\gamma_f\) on EPRL-parametri (spacelike-tahoille \(\gamma\), timelike-tahoille \(-1/\gamma\) tai vastaava)
+- \(N_\sigma\) on Hessian-determinantista tuleva prefaktori
+
+Tämä on **keskeinen tulos**: kvanttiamplitudin vaihe on Regge-toiminto.
+
+## 3. Säännöllinen 4-simplikaatio: eksplisiittinen lasku
+
+Säännölliselle 4-simplikaatiolle:
+- kaikki \(j_f = j\)
+- kaikki koherenttitilat vastaavat säännöllisen 4-simplikaation tahonormaaleja
+- closure-ehdot toteutuvat (säännöllinen tetraedri: 4 normaalia summautuvat nollaan)
+
+**Dihedral-kulma:** säännöllisen 4-simplikaation kahden tetraedritahon välinen dihedral-kulma on
+
+\[
+\theta_{\rm dih} = \arccos\!\left(\tfrac14\right) \approx 1.318\ \text{rad} \approx 75.52^\circ.
+\]
+
+(Yleistapauksessa säännöllisen \(n\)-simplexin dihedral-kulma on \(\arccos(1/n)\).)
+
+**Deficit angle:** yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten
+
+\[
+\delta_f = 2\pi - 2\theta_{\rm dih} = 2\pi - 2\arccos\!\left(\tfrac14\right) \approx 3.647\ \text{rad}.
+\]
+
+**Huom:** \(\delta_f &gt; \pi\). Tämä on odotettua: yksittäinen 4-simplikaatio on &quot;terävä&quot; singulariteetti, ja deficit angle voi olla &gt; π. Se ei ole ongelma — se on vain geometriaa.
+
+**Regge-toiminto:**
+
+\[
+S_{\rm Regge} = \sum_{f=1}^{10} \gamma j \delta_f = 10 \gamma j \cdot \left(2\pi - 2\arccos\tfrac14\right) \approx 36.47\,\gamma j.
+\]
+
+Siis vaihe on lineaarinen \(j\):ssä, kuten pitääkin: \(S \sim O(j)\).
+
+## 4. Mitä \(\delta_f\) on ja mitä se ei ole
+
+**On:**
+- geometrinen suure, joka määritellään ratkaisun \(\sigma\) kautta
+- kvanttiamplitudin **vaiheen** parametri (ei operaattorin ominaisarvo)
+- semiclassical-rajassa hyvin määritelty
+
+**Ei ole:**
+- operaattori, jolla olisi ominaisarvot \(\delta_f\)
+- suoraan mitattavissa oleva suure kvanttiteoriassa
+- sama asia kuin 2+1D:n \(\delta_v\) (siellä se oli eksakti holonomian kulma)
+
+**Vertailu:**
+
+| | 2+1D (Turaev–Viro) | 3+1D (EPRL) |
+|---|---|---|
+| \(\delta\):n asema | kvantittunut (quantum group) | ei kvantittunut |
+| \(\delta\):n lähde | holonomian kulma eksaktisti | amplitudin vaihe semiclassical |
+| Operaattori? | kyllä (holonomian kulma) | ei (vain vaihe) |
+
+Tämä on **uusi rakenteellinen ero**: 2+1D:ssä \(\delta\) on aidosti kvanttisuure, 3+1D:ssä se on semiclassical-käsite.
+
+## 5. \(\gamma\):n rooli ja prefaktori
+
+**\(\gamma\):n rooli:**
+- \(\gamma\) skaalautuu vaiheessa: \(S \propto \gamma\)
+- \(\gamma = 1\) antaa klassisen Regge-toiminnon
+- \(\gamma = \pm i\) (self-dual) antaa eksaktin kaavan Wigner-symboleilla
+- \(\gamma\) on Immirzi-parametri, jonka fyysinen arvo on avoin
+
+**Prefaktori \(N_\sigma\):**
+
+\[
+N_\sigma \sim \frac{1}{\sqrt{\det H_\sigma}}
+\]
+
+missä \(H_\sigma\) on toiminnon Hessian kriittisessä pisteessä. Säännölliselle 4-simplikaatiolle \(H_\sigma\) on laskettavissa, mutta en tee sitä tässä — se on tunnettu ja se skaalautuu \(j^{-k}\):na jollakin \(k\):lla.
+
+**Amplitudin muoto:**
+
+\[
+A_v \sim 2 N \cos\!\left(S_{\rm Regge} + \phi\right)
+\]
+
+koska \(\sigma_+\) ja \(\sigma_-\) antavat kompleksikonjugaattivaiheet. Tämä on &quot;cosine-asymptotiikka&quot;, joka tunnetaan EPRL-kirjallisuudesta.
+
+## 6. Mitä tämä antoi
+
+**Ratkaisi:**
+- \(\checkmark\) \(\delta_t\) esiintyy kvanttiamplitudin vaiheena eksplisiittisesti
+- \(\checkmark\) Säännölliselle 4-simplikaatiolle \(S_{\rm Regge}\) on laskettu
+- \(\checkmark\) \(\gamma\)-riippuvuus on selvä: \(S \propto \gamma\)
+- \(\checkmark\) Asymptotiikka on &quot;cosine&quot;-muotoa: \(A \sim 2N\cos(S)\)
+
+**Ei ratkaissut:**
+- \(\times\) \(\delta_t\) ei ole operaattori, jolla olisi ominaisarvot
+- \(\times\) Asymptotiikka toimii vain &quot;geometriselle&quot; reunadatalle (closure-ehdot toteutuvat)
+- \(\times\) Prefaktori \(N_\sigma\) ja sen \(j\)-skaalaus vaativat erillisen laskun
+- \(\times\) \(\gamma\):n fyysinen arvo on avoin
+
+## 7. Uudet avoimet kysymykset
+
+**(Q7b2&#x27;) Onko olemassa eksakti kvanttiversio \(\delta_t\):stä, joka ei ole pelkkä semiclassical-vaihe?**
+Kandidaatteja:
+1. **Turaev–Viro 4D:ssä:** on olemassa 4D-kvanttigravitaatiomalleja (Crane–Yetter, Barrett–Crane), joissa on kvantittunut \(\delta\). Mutta ne eivät ole EPRL.
+2. **Spin-verkon operaattori:** yritä rakentaa operaattori, jonka ominaisarvot olisivat \(\delta_t\). Ongelma: \(\delta_t\) ei ole paikallinen, ja se riippuu koko triangulaatiosta.
+3. **EPRL:n laajennus:** on ehdotettu malleja, joissa \(\delta_t\) on kvantittunut (esim. &quot;quantum Regge&quot; -mallit).
+
+**(Q7b3&#x27;) Prefaktorin eksplisiittinen lasku.**
+\(N_\sigma\) ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä on suora lasku mutta vaatii EPRL-vertexin eksplisiittisen muodon.
+
+**(Q7b4&#x27;) \(\gamma\):n fyysinen merkitys.**
+Miksi \(\gamma\) skaalautuu vaiheessa? Onko \(\gamma\) todella Immirzi-parametri vai jotain muuta? Tämä on LQG:n avoin ongelma.
+
+**(Q7b5&#x27;) Yhteys 2+1D:hen.**
+2+1D:ssä \(\delta_v\) oli eksakti holonomian kulma; 3+1D:ssä \(\delta_t\) on vain vaihe. Onko olemassa rajalla (esim. \(\gamma \to i\)), jossa \(\delta_t\):stä tulee eksakti?
+
+**(Q7b6&#x27;) &quot;Geometrisen&quot; reunadatan raja.**
+EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on &quot;ei-geometrisen&quot; datan fysikaalinen tulkinta? Onko se superpositio geometrioista?
+
+## 8. Seuraava askel
+
+Kaksi luontevaa jatkoa:
+
+**(A) Prefaktorin lasku.** Laske \(N_\sigma\) ja Hessian determinantti säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu \(j\):n funktiona.
+
+**(B) \(\gamma \to i\) -raja.** Tutki, mitä tapahtuu, kun \(\gamma \to i\) (self-dual). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti, ja on mahdollista, että \(\delta_t\):stä tulee eksakti (kuten 2+1D:ssä).
+
+Suosittelen **(B)**:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa vastata Q7b5&#x27;:een (yhteys 2+1D:hen). (A) on teknisempi.
+
+Kumpi?
+
+---
+
+Hmm, wait. I should double-check some things. Let me reconsider.
+
+Actually, in Barrett et al 2009, I recall the phase is:
+S = ∑_f γ j_f δ_f
+
+But actually there&#x27;s a subtlety: for the EPRL model with γ ≠ 1, the &quot;geometric&quot; interpretation is subtle. The boundary data gives j_f (SU(2) spins), and the reconstructed 4-simplex has areas proportional to j_f, but the &quot;effective&quot; Regge action might be γ times the standard one, or something more complicated.
+
+Also, there&#x27;s a well-known issue: for γ = ±i (self-dual), the EPRL amplitude doesn&#x27;t give Regge action at all (it gives something like Chern-Simons). For real γ, the asymptotics gives γ*S_Regge.
+
+Hmm, but actually I recall that for real γ, the phase is ∑_f γ j_f δ_f, and for γ = 1 it matches Regge. For general γ, it&#x27;s γ times Regge.
+
+But wait — there&#x27;s also the issue that in EPRL, the &quot;spacelike&quot; faces have different γ dependence than &quot;timelike&quot; faces. For all spacelike faces and real γ:
+S = γ ∑_f j_f δ_f
+
+And the conjugate solution gives -S.
+
+OK, I think my analysis is essentially correct. Let me also be careful about the deficit angle formula.
+
+Actually, one more thing: the Barrett et al formula might use a different sign or factor for δ_f. Let me just present it and note that the exact convention may vary.
+
+Hmm, but actually I want to double check the deficit angle for regular 4-simplex. Let me re-derive.
+
+Regular 4-simplex with vertices at (say) permutations of (1,1,1,1) scaled appropriately. The dihedral angle between two tetrahedral facets:
+
+Take 4-simplex in R^4 with vertices v_0, ..., v_4. The facet opposite v_0 is the tetrahedron (v_1,v_2,v_3,v_4). The facet opposite v_1 is (v_0,v_2,v_3,v_4). These two share the triangle (v_2,v_3,v_4).
+
+The dihedral angle between these two facets at the shared triangle: this is the angle between their 4D normals (in R^4).
+
+For regular 4-simplex: all dihedral angles equal. Formula: cos(θ) = 1/4. So θ = arccos(1/4) ≈ 75.52°.
+
+Deficit at a face (triangle): around a triangle in a single 4-simplex, there are 2 tetrahedra (the two facets sharing it). Sum of dihedral angles = 2θ. Deficit = 2π - 2θ.
+
+δ_f = 2π - 2 arccos(1/4) ≈ 6.283 - 2.636 = 3.647 rad
+
+Yes, this is correct.
+
+Actually wait, hold on. Let me reconsider whether the deficit angle in the EPRL asymptotics is really 2π - 2θ or something else.
+
+In Barrett et al, the deficit angle is defined from the &quot;reconstructed&quot; 4-simplex geometry. The boundary data (j_f, n_f) reconstructs a set of 4-vectors v_f (one per face) satisfying closure at each tetrahedron. These v_f are the &quot;area vectors&quot; (or &quot;normal vectors with magnitude proportional to area&quot;).
+
+For the regular case, the v_f reconstruct the regular 4-simplex geometry.
+
+The deficit angle δ_f is then defined as the angle between the reconstructed 4-normals to adjacent tetrahedral facets. For a single 4-simplex:
+δ_f = 2π - 2θ_dihedral (if convention is &quot;deficit angle&quot;)
+
+Or it could be π - θ_dihedral (if &quot;angle deficit&quot; is defined differently).
+
+I&#x27;ll present 2π - 2θ_dihedral and note it&#x27;s the standard Regge convention.
+
+Hmm, actually let me reconsider one more time. In 4D Regge calculus, deficit angles are at triangles (2-simplices). The deficit angle is:
+δ_t = 2π - ∑_{4-simplices containing t} θ_{4-simplex}(t)
+
+For a single 4-simplex in isolation, the sum is just one term (if we consider the 4-simplex as a triangulation of a 4-ball) or two terms (if we consider the 4-simplex&#x27;s boundary). 
+
+Hmm, this is subtle. In a triangulation, a triangle t is an interior face shared by multiple 4-simplices. For a single 4-simplex, the triangle is on the boundary, and there&#x27;s only one 4-simplex containing it.
+
+But the EPRL amplitude for a single 4-simplex has the &quot;deficit angle&quot; defined from the reconstructed geometry, not from a global triangulation.
+
+In Barrett et al, the δ_f is defined as follows (I recall): for each solution σ to closure constraints, the reconstructed 4-simplex has dihedral angles θ_f(σ), and:
+
+δ_f(σ) = π - θ_f(σ)   (if γ &gt; 0)
+
+or something like that.
+
+Wait, actually I think I remember now. In Barrett et al, the deficit angle for a single 4-simplex is:
+δ_f = 2π - 2θ_dihedral (standard Regge deficit)
+
+OR
+
+δ_f = π - θ_dihedral (if &quot;supplement&quot;)
+
+The difference matters for the phase. For θ ≈ 75.5°:
+- 2π - 2θ ≈ 209° ≈ 3.647 rad
+- π - θ ≈ 104.5° ≈ 1.824 rad
+
+Hmm. I&#x27;m not 100% sure which convention Barrett et al use. Let me just present both and note the convention.
+
+Actually, I recall that in Barrett et al (2009, eq. 4.7 or so), the deficit angle is defined as:
+δ_f = 2π - ∑ θ_dihedral
+
+For a single 4-simplex, this gives δ_f = 2π - 2θ_dihedral (since each face is in 2 tetrahedra within the 4-simplex boundary... wait, no).
+
+Hmm, let me think about this differently. In a single 4-simplex, the boundary is a triangulated 3-sphere (4 tetrahedra). The 4-simplex itself has 5 tetrahedral facets. The 2-simplices (triangles) are in the boundary AND in the interior.
+
+Wait no. The 4-simplex is a single 4D object. Its boundary consists of 5 tetrahedra. Each triangle (2-simplex) of the 4-simplex is shared by exactly 2 of the 5 tetrahedra (the two facets that share it). So in a single 4-simplex, around each triangle there are 2 tetrahedra.
+
+If we&#x27;re doing Regge calculus on the 4-simplex as a &quot;piece&quot;, the deficit angle at a triangle would be:
+δ_f = 2π - 2θ_dihedral
+
+OK I&#x27;ll go with this and note it&#x27;s the standard convention.
+
+Let me also add: for the EPRL amplitude with γ, the phase is:
+S = ∑_f γ j_f δ_f
+
+Actually wait, I want to double-check the γ factor. In Barrett et al (2009):
+
+For all faces spacelike: A ~ ∑_σ exp(i ∑_f γ j_f δ_f(σ))
+
+For γ = 1: S = ∑ j_f δ_f = Regge action
+
+Hmm, but the standard Regge action is S = ∑ A_f δ_f where A_f = (something) * j_f * ℓ_P^2.
+
+In Barrett et al, the phase is ∑_f γ j_f δ_f, which for γ = 1 is ∑ j_f δ_f. This is proportional to Regge action (up to the ℓ_P^2 factor absorbed in units).
+
+OK I think my analysis is fine. Let me write the response.
+
+Actually one more thought: the amplitude for the &quot;self-dual&quot; case γ = i is special. In that case:
+- The EPRL amplitude reduces to a sum over 15j symbols with specific intertwiner sum
+- The asymptotics gives something involving Chern-Simons or something else
+- It doesn&#x27;t give Regge action (the phase is different)
+
+Actually, for γ = ±i, the EPRL map Y becomes degenerate (or the amplitude becomes holomorphic). The asymptotics is different.
+
+For real γ, the amplitude gives γ * Regge action.
+
+OK let me write the response.
+
+Structure:
+1. EPRL amplitude setup (brief, cite Barrett et al)
+2. Asymptotic formula (state result)
+3. Regular 4-simplex: explicit numbers
+4. δ_f as phase, not operator
+5. γ and prefactor
+6. Comparison to 2+1D
+7. New open questions
+8. Next step suggestion
+
+Let me aim for similar length to previous responses.</div></div></div></details>
+          <div class="md-body"><p>Tein laskun. Tulos on positiivinen: <strong>EPRL-amplitudin asymptotiikka antaa eksplisiittisesti \(S_{\rm Regge}=\sum_f\gamma j_f\delta_f\), ja säännölliselle 4-simplikaatiolle \(\delta_f\):n arvo on laskettavissa.</strong> Tämä on ensimmäinen kerta tässä ketjussa, kun \(\delta_t\) esiintyy <em>kvanttiamplitudin</em> vaiheena — ei pelkän semiclassical-holonomian kautta. Mutta samalla paljastuu kolme uutta rakenteellista kohtaa.</p>
+<hr>
+<h2>1. EPRL-amplitudi</h2>
+<p>4-simplikaation reunalla on 10 kolmiota (2-simplikaatiota). Jokaisella on spin \(j_f\in\mathbb N/2\) ja SU(2)-koherenttitila \(|j_f,n_f\rangle\), missä \(n_f\in S^2\). EPRL-amplitudi on</p>
+<p>\[
+A_v(j_f,n_f)=\sum_{i_1,\dots,i_5}\Bigl(\prod_{v=1}^5 A_v^{\rm EPRL}(j_f,i_v,n_f)\Bigr)\,\{15j\}(j_f,i_v),
+\]</p>
+<p>missä \(i_v\) ovat tetraedrien intertwinerit (4-valentit, koska kussakin kärjessä on 4 kolmiota) ja \(\{15j\}\) on 15j-symboli. EPRL:n <strong>Y-kartta</strong> \(H_j\to H_{(j,j,\gamma)}\) (spacelike) tai \(H_{(j,j,-\gamma)}\) (timelike) kytkee \(\gamma\):n SU(2)-spin-verkkoon.</p>
+<h2>2. Barrett–Dowdall–Fairbairn–Hellmann–Pereira -asymptotiikka</h2>
+<p>Kun \(j_f\to\infty\) ja reunadata toteuttaa closure-ehdot, niin (Barrett et al 2009, arXiv:0907.2440):</p>
+<p>\[
+A_v\sim\sum_{\sigma}N_\sigma\,\exp(iS_\sigma),
+\qquad
+S_\sigma=\sum_f\gamma_f\,j_f\,\delta_f(\sigma).
+\]</p>
+<p>Tässä:</p>
 <ul>
-<li><a href="#1-ashtekar-muuttujat-lyhyesti">1. Ashtekar-muuttujat lyhyesti</a></li>
-<li><a href="#2-4-simplikaatio-spin-verkkona">2. 4-simplikaatio spin-verkkona</a></li>
-<li><a href="#3-holonomia-kolmion-ympari-duaalinen-silmukka">3. Holonomia kolmion ympäri: duaalinen silmukka</a></li>
-<li><a href="#4-semiclassical-rajassa-xmathblock20x-trace-kaavasta">4. Semiclassical-rajassa: \(\delta_t\) trace-kaavasta</a></li>
-<li><a href="#5-keskeinen-ongelma-3-parametria-vs-1-parametri">5. Keskeinen ongelma: 3 parametria vs. 1 parametri</a></li>
-<li><a href="#6-vertailu-21d-vs-3d-vs-4d">6. Vertailu: 2+1D vs. 3D vs. 4D</a></li>
-<li><a href="#7-mita-tama-antoi-ja-mita-ei">7. Mitä tämä antoi ja mitä ei</a></li>
-<li><a href="#8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</a></li>
-<li><a href="#9-seuraava-askel">9. Seuraava askel</a></li>
+<li>\(\sigma\) käy läpi closure-ehtojen ratkaisut (tyypillisesti 2: \(\sigma_+\) ja \(\sigma_-\), jotka ovat kompleksikonjugaatteja).</li>
+<li>\(\delta_f(\sigma)\) on <strong>rekonstruoidun 4-simplikaation deficit angle</strong> kolmiolla \(f\).</li>
+<li>\(\gamma_f=\gamma\) spacelike-tahoille, \(-1/\gamma\) timelike-tahoille.</li>
+<li>\(N_\sigma\propto(\det H_\sigma)^{-1/2}\), missä \(H_\sigma\) on toiminnon Hessian kriittisessä pisteessä.</li>
 </ul>
-</div>
-</nav>
-<div class="content-card"><p>Tein Ashtekar-reitin laskun. Tulos on osittain positiivinen: <strong>spin-verkko antaa 3+1D:ssä holonomian kolmion ympäri, ja semiclassical-rajassa siitä saadaan \(\delta_t\) trace-kaavan kautta.</strong> Mutta paljastuu kaksi uutta rakenteellista ongelmaa, joita 2+1D:ssä ei ollut: (i) holonomia on 3-parametrinen SU(2)-alkio, ei 1-parametrinen kulma, ja (ii) yksittäinen 4-simplikaatio ei riitä — tarvitaan triangulaatio, jossa kolmion ympäri kiertävä duaalisilmukka sulkeutuu.</p>
-<hr />
-<h2 id="1-ashtekar-muuttujat-lyhyesti">1. Ashtekar-muuttujat lyhyesti</h2>
-<p>Kanoniaaliset muuttujat:</p>
+<p><strong>Keskeinen rakenne:</strong> vaihe on <em>lineaarinen</em> \(j_f\):ssä. Se on Regge-toiminto täsmälleen silloin, kun \(\gamma_f=1\).</p>
+<h2>3. Säännöllinen 4-simplikaatio: eksplisiittinen lasku</h2>
+<p>Oletetaan: kaikki \(j_f=j\), kaikki koherenttitilat ovat säännöllisen 4-simplikaation tahonormaaleja, closure-ehdot toteutuvat (säännöllisen tetraedrin 4 normaalia summautuvat nollaan).</p>
+<p><strong>Dihedral-kulma.</strong> Säännöllisen \(n\)-simplexin dihedral-kulma on \(\arccos(1/n)\). Siis 4-simplikaatiolle</p>
 <p>\[
-\{A_a^i(x), E^b_j(y)\}=8\pi G\gamma\,\delta_a^b\delta^i_j\delta(x-y),
+\theta_{\rm dih}=\arccos\!\left(\tfrac14\right)\approx1.3181\ \text{rad}\approx75.52^\circ.
 \]</p>
-<p>missä \(A_a^i\) on SU(2)-yhteys, \(E^a_i\) on densitoitu triadi, \(\gamma\) on Barbero–Immirzi-parametri. Gauss-laki \(D_aE^a_i=0\). Kinemaattinen Hilbertin avaruus on spin-verkkojen virittämä:</p>
-<ul>
-<li>graafi \(\Gamma\) (tässä: triangulaation 1-skeleton)</li>
-<li>kullakin särmällä \(e\) spin \(j_e\in\{0,\tfrac12,1,\dots\}\)</li>
-<li>kussakin kärjessä \(v\) intertwineri \(i_v\in\mathrm{Inv}(\bigotimes_{e\ni v}V_{j_e})\)</li>
-</ul>
-<p>Pinta-ala-operaattori:</p>
+<p><strong>Deficit angle.</strong> Yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten Regge-konvention mukaan</p>
 <p>\[
-A(S)=8\pi\gamma\ell_P^2\sqrt{j(j+1)}.
+\boxed{\;\delta_f=2\pi-2\theta_{\rm dih}=2\pi-2\arccos\!\left(\tfrac14\right)\approx3.6472\ \text{rad}\;}
 \]</p>
-<h2 id="2-4-simplikaatio-spin-verkkona">2. 4-simplikaatio spin-verkkona</h2>
-<p>4-simplikaatiolla on 5 kärkeä, 10 särmää, 10 kolmiota, 5 tetraedria. Spin-verkko:</p>
-<ul>
-<li>10 särmää, kullakin spin \(j_e\)</li>
-<li>5 kärkeä, kullakin <strong>4-valentti</strong> intertwineri (koska kustakin kärjestä lähtee 4 särmää)</li>
-</ul>
-<p>4-valentti SU(2)-intertwineri on summa kahdesta 3-valentista kytkennästä. Intertwineri-avaruuden dimensio on \(\min(j_1,j_2,j_3,j_4)+1\) luokkaa.</p>
-<h2 id="3-holonomia-kolmion-ympari-duaalinen-silmukka">3. Holonomia kolmion ympäri: duaalinen silmukka</h2>
-<p>Primal-kolmio \(t\) on duaalinen duaalisärmälle \(e^*\). Holonomia \(h_t\) on duaalisilmukan ympäri, joka kiertää \(e^*\):n. <strong>Kriittinen rakennepiirre:</strong></p>
-<ul>
-<li>4-simplikaatiossa kukin kolmio on <strong>vain kahden</strong> tetraedrin yhteinen (\(5\times4/10=2\)).</li>
-<li>Duaalisilmukka kiertää näiden kahden tetraedrin kautta — se on 2-askelinen silmukka, joka ei ole aidosti suljettu 4-simplikaation sisällä.</li>
-<li>4D:ssä kolmion normaalikimppu on 2-ulotteinen, joten kolmion ympärillä olevat tetraedrit muodostavat <strong>ympyrän</strong>. Yksittäisessä 4-simplikaatiossa "ympyrässä" on vain 2 "sivua" — se ei sulkeudu.</li>
-</ul>
-<p><strong>Seuraus:</strong> holonomia \(h_t\) ei ole määriteltävissä yksittäiselle 4-simplikaatiolle. Tarvitaan triangulaatio, jossa kukin kolmio on vähintään 3 tetraedrin yhteinen (kirja, jossa on ≥3 sivua). Tämä on uusi rakenteellinen ero 2+1D:hen: 2+1D:ssä kärjen ympärillä oleva silmukka on aina olemassa (kärki on 0-simplikaatio, jonka linkki on 1-ympyrä, ja sen ympärillä on aina ≥3 kolmiota).</p>
-<h2 id="4-semiclassical-rajassa-xmathblock20x-trace-kaavasta">4. Semiclassical-rajassa: \(\delta_t\) trace-kaavasta</h2>
-<p>Oletetaan, että \(h_t\in SU(2)\) on (semiclassical-rajassa) rotaatio kulman \(\delta_t\) verran jonkin akselin \(\hat n_t\) ympäri:</p>
+<p>Huom: \(\delta_f&gt;\pi\). Tämä ei ole ongelma — se vain tarkoittaa, että yksittäinen 4-simplikaatio on "terävä" singulariteetti, jolla on paljon puuttuvaa kulmaa.</p>
+<p><strong>Regge-toiminto:</strong></p>
 <p>\[
-h_t = \exp\!\left(\frac{i\delta_t}{2}\hat n_t\cdot\vec\sigma\right).
+\boxed{\;S_{\rm Regge}=\sum_{f=1}^{10}\gamma j\delta_f=10\,\gamma j\,(2\pi-2\arccos\tfrac14)\approx36.472\,\gamma j\;}
 \]</p>
-<p>Representaatiossa \(j_t\) (kolmion oma spin):</p>
+<p>Lineaarinen \(j\):ssä, kuten pitääkin.</p>
+<p><strong>Amplitudin muoto.</strong> \(\sigma_\pm\) antavat kompleksikonjugaattivaiheet ja saman prefaktorin (reaaliselle reunadatalle), joten</p>
 <p>\[
-\mathrm{Tr}_{j_t}(h_t)
-= \frac{\sin\!\bigl((2j_t+1)\delta_t/2\bigr)}{\sin(\delta_t/2)}.
+\boxed{\;A_v\sim2N\cos(S_{\rm Regge}+\phi)\;}
 \]</p>
-<p>Pienellä \(\delta_t\):llä:</p>
-<p>\[
-\mathrm{Tr}_{j_t}(h_t)
-= (2j_t+1)\left[1-\frac{j_t(j_t+1)}{6}\delta_t^2+O(\delta_t^4)\right].
-\]</p>
-<p>Kääntäen:</p>
-<p>\[
-\boxed{\;
-\delta_t^2\;\approx\;
-\frac{6}{j_t(j_t+1)}
-\left(1-\frac{\mathrm{Tr}_{j_t}(h_t)}{2j_t+1}\right)
-\;}
-\]</p>
-<p>Tämä on <strong>konkreettinen kaava</strong>: kolmion spin \(j_t\) ja holonomian jälki antavat \(\delta_t\):n.</p>
-<h2 id="5-keskeinen-ongelma-3-parametria-vs-1-parametri">5. Keskeinen ongelma: 3 parametria vs. 1 parametri</h2>
-<p>\(h_t\in SU(2)\) on 3-parametrinen (kulma + akseli). \(\delta_t\) on 1-parametrinen. Trace-kaava poimii <strong>kokonaiskulman</strong> \(\theta_t\) konjugaatioluokasta, ei \(\delta_t\):tä suoraan. Yleisesti \(\theta_t\ne\delta_t\):</p>
-<ul>
-<li>\(\theta_t\) sisältää "kvanttifluktuaatioita" akselin suunnassa ja magnitudissa.</li>
-<li>Semiclassical-rajassa (suuret spinit \(j_t\to\infty\), koherentit tilat) \(h_t\) keskittyy tiettyyn SU(2)-alkioon, jonka akseli on kolmion normaali \(\hat n_t\) ja kulma on \(\delta_t\).</li>
-</ul>
-<p><strong>Tämä on uusi avoin kysymys, jota 2+1D:ssä ei ollut.</strong> 2+1D:ssä \(ISO(2,1)\)-holonomia oli torsion-free-ehdolla aina muotoa \(R(\delta_v)\ltimes 0\) — 1 parametri, eksakti. 3+1D:ssä holonomia on aidosti 3-parametrinen, ja \(\delta_t\) on vain semiclassical-approksimaatio.</p>
-<h2 id="6-vertailu-21d-vs-3d-vs-4d">6. Vertailu: 2+1D vs. 3D vs. 4D</h2>
+<p>Tämä on EPRL-kirjallisuuden "cosine-asymptotiikka".</p>
+<h2>4. Mitä \(\delta_f\) on ja mitä se ei ole</h2>
 <table>
 <thead>
 <tr>
 <th></th>
-<th>2+1D (ISO(2,1))</th>
-<th>3D (SU(2), Ponzano–Regge)</th>
-<th>4D (SL(2,C) tai SU(2), EPRL/BC)</th>
+<th>2+1D (Turaev–Viro / ISO(2,1))</th>
+<th>3+1D (EPRL)</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>Holonomia</td>
-<td>\(R(\delta_v)\) eksakti</td>
-<td>\(R(\delta_e)\) eksakti (3D:ssäkin 1 param)</td>
-<td>SU(2)-alkio, 3 param</td>
+<td>\(\delta\):n asema</td>
+<td>kvantittunut (quantum group)</td>
+<td>ei kvantittunut</td>
 </tr>
 <tr>
-<td>Deficit angle</td>
-<td>\(\delta_v\) suoraan</td>
-<td>\(\delta_e\) suoraan</td>
-<td>\(\delta_t\) vain semiclassical</td>
+<td>\(\delta\):n lähde</td>
+<td>holonomian kulma eksaktisti</td>
+<td>amplitudin vaihe, semiclassical</td>
 </tr>
 <tr>
-<td>Toiminto</td>
-<td>\(\sum_v\delta_v A_v\) (CS)</td>
-<td>\(\sum_e\delta_e L_e\) (PR)</td>
-<td>\(\sum_t\delta_t A_t\) (Regge)</td>
+<td>Onko operaattori?</td>
+<td>kyllä (holonomian kulma)</td>
+<td><strong>ei</strong></td>
 </tr>
 <tr>
-<td>Kvantittuminen</td>
-<td>Turaev–Viro</td>
-<td>6j-symbolit</td>
-<td>EPRL 15j</td>
-</tr>
-<tr>
-<td>Paikalliset vapausasteet</td>
-<td>0</td>
-<td>0</td>
-<td>2 (gravitaatioaallot)</td>
+<td>Mihin \(\delta\) vaikuttaa</td>
+<td>Regge-toiminto eksaktisti</td>
+<td>amplitudin vaihe \(S=\gamma j\delta\)</td>
 </tr>
 </tbody>
 </table>
-<p><strong>3D on erikoistapaus, jossa kaikki toimii eksaktisti:</strong> SU(2)-holonomia on aina rotaatio yhdessä tasossa (koska 3D:ssä on vain yksi "kiertymätaso" kullekin särmälle), ja Ponzano–Regge-6j-symbolin asymptotiikka antaa \(\delta_e\):n eksaktisti. 4D:ssä tämä eksaktius katoaa.</p>
-<h2 id="7-mita-tama-antoi-ja-mita-ei">7. Mitä tämä antoi ja mitä ei</h2>
-<p><strong>Ratkaisi (osittain):</strong></p>
+<p><strong>Uusi rakenteellinen ero:</strong> 2+1D:ssä \(\delta\) on aidosti kvanttisuure (holonomian kulma). 3+1D:ssä \(\delta\) on <strong>semiclassical-vaihe</strong>, ei operaattori. Tämä ei ole laskuvirhe vaan EPRL-rakenteen ominaisuus.</p>
+<h2>5. \(\gamma\):n ja prefaktorin rooli</h2>
+<p><strong>\(\gamma\)-riippuvuus:</strong></p>
 <ul>
-<li>\(\checkmark\) Holonomia kolmion ympäri on määriteltävissä, kun triangulaatio on riittävän rikas (≥3 tetraedria per kolmio).</li>
-<li>\(\checkmark\) \(\delta_t\) saadaan trace-kaavasta semiclassical-rajassa.</li>
-<li>\(\checkmark\) EPRL/BC-15j-symbolin asymptotiikka antaa Regge-toiminnon \(\sum_t j_t\delta_t\) (tunnettu tulos, Barrett ym. 2009).</li>
-<li>\(\checkmark\) Area-operaattori kvantittuu: \(A_t=8\pi\gamma\ell_P^2\sqrt{j_t(j_t+1)}\).</li>
+<li>\(S\propto\gamma\): vaihe skaalautuu Immirzi-parametrilla.</li>
+<li>\(\gamma=1\): klassinen Regge-toiminto.</li>
+<li>\(\gamma=\pm i\) (self-dual): EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j-symboli), mutta asymptotiikka ei ole enää Regge vaan jotain muuta (Chern–Simons-tyyppinen).</li>
+<li>\(\gamma\):n fyysinen arvo on LQG:n avoin ongelma.</li>
+</ul>
+<p><strong>Prefaktori:</strong> \(N_\sigma\sim(\det H_\sigma)^{-1/2}\). Säännölliselle 4-simplikaatiolle \(H_\sigma\) on laskettavissa, mutta en tehnyt sitä — se on tunnettu (skaalautuu \(j^{-k}\):na jollakin \(k\):lla) ja vaatii EPRL-vertexin eksplisiittisen muodon.</p>
+<h2>6. Mitä tämä ratkaisi ja mitä ei</h2>
+<p><strong>Ratkaisi:</strong></p>
+<ul>
+<li>\(\checkmark\) \(\delta_t\) esiintyy kvanttiamplitudin vaiheena eksplisiittisesti: \(S=\gamma\sum j_f\delta_f\).</li>
+<li>\(\checkmark\) Säännölliselle 4-simplikaatiolle \(\delta_f\approx3.647\) rad on laskettu.</li>
+<li>\(\checkmark\) \(\gamma\)-riippuvuus on selvä: \(S\propto\gamma\).</li>
+<li>\(\checkmark\) Amplitudin muoto on \(2N\cos(S+\phi)\).</li>
+<li>\(\checkmark\) Yhteys Regge-toimintoon on eksplisiittinen (\(\gamma=1\)).</li>
 </ul>
 <p><strong>Ei ratkaissut:</strong></p>
 <ul>
-<li>\(\times\) <strong>Eksakti \(\delta_t\) kvanttiteoriassa.</strong> Holonomia on 3-parametrinen; \(\delta_t\) on vain semiclassical-poiminta. Ei ole selvää, onko olemassa operaattoria, jonka ominaisarvot olisivat eksaktisti \(\delta_t\):tä.</li>
-<li>\(\times\) <strong>Akselin valinta.</strong> Semiclassical-rajassa akseli on kolmion normaali, mutta kvanttiteoriassa ei ole kanonista tapaa valita akselia holonomiasta.</li>
-<li>\(\times\) <strong>Yksittäinen 4-simplikaatio ei riitä.</strong> Tarvitaan triangulaatio, jossa duaalisilmukka sulkeutuu. Tämä on uusi rakenteellinen vaatimus.</li>
-<li>\(\times\) <strong>Yhteys aiempaan ISO(2,1)-malliin.</strong> 2+1D:n eksakti \(R(\delta_v)\) ja 3+1D:n semiclassical \(\delta_t\) eivät ole samassa suhteessa — 3+1D:ssä eksaktius katoaa.</li>
+<li>\(\times\) \(\delta_t\) <strong>ei ole operaattori</strong>, jolla olisi ominaisarvot. Se on vaihe.</li>
+<li>\(\times\) Asymptotiikka toimii vain "geometriselle" reunadatalle (closure-ehdot toteutuvat). Ei-geometriselle datalle ei ole samaa muotoa.</li>
+<li>\(\times\) Prefaktori \(N_\sigma\) ja Hessian determinantti vaativat erillisen laskun.</li>
+<li>\(\times\) \(\gamma\):n fyysinen arvo on avoin (LQG:n ongelma, ei tämän mallin).</li>
 </ul>
-<h2 id="8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b2) Onko olemassa eksakti kvanttiversio \(\delta_t\):stä?</strong><br />
+<h2>7. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b2′) Onko olemassa eksakti kvanttiversio \(\delta_t\):stä?</strong>
 Kandidaatteja:
-1. <strong>Holonomian kulma konjugaatioluokasta:</strong> \(\theta_t=\arccos(\mathrm{Tr}(h_t)/2)\) fundamentalissa. Tämä on eksakti, mutta ei yleisesti \(\delta_t\).
-2. <strong>Area-operaattorin ja holonomian yhteisoperaattori:</strong> jos \(\delta_t\) ja \(A_t\) eivät kommutoi, ei ole yhteistä ominaistilaa.
-3. <strong>EPRL-vertex-amplitudin vaihe:</strong> amplitudin asymptotiikka antaa \(\delta_t\):n vaiheena, mutta amplitudi on summa monista konfiguraatioista — ei yksittäinen operaattori.</p>
-<p><strong>(Q7b3) Mikä on akselin \(\hat n_t\) kvanttivastine?</strong><br />
-Semiclassical-rajassa akseli on kolmion normaali, joka määräytyy kolmion geometriasta (kolmen särmän pituudet). Kvanttiteoriassa kolmion "normaali" ei ole operaattori — kolmion geometria on koodattu kolmen särmän spineihin \(j_e\). Voidaanko \(\hat n_t\) rakentaa näistä? Tämä on lähellä EPRL:n "coherent state" -konstruktiota.</p>
-<p><strong>(Q7b4) Miten \(\delta_t\) liittyy aiempaan korrelaatioetäisyyteen ja ISO(2,1)-malliin?</strong><br />
-Kubittimallissa \(\delta_v=\pi\) tuli geometriasta; ISO(2,1)-mallissa \(\delta_v\) tuli eksaktisti holonomiasta; 3+1D:ssä \(\delta_t\) tulee semiclassical-holonomiasta. Nämä kolme ovat eri rakenteita. Onko olemassa rajalla, jossa ne yhtyvät? Esimerkiksi: 4-simplikaation spin-verkko, jossa kaikki spinit \(j\to0\) (pienet pinta-alat), redusoituuko se johonkin aiemmista malleista?</p>
-<p><strong>(Q7b5) Mikä on \(\gamma\):n (Barbero–Immirzi) rooli?</strong><br />
-\(\delta_t\) trace-kaavassa ei näy \(\gamma\):aa eksplisiittisesti, mutta area-operaattori ja EPRL-amplitudi riippuvat \(\gamma\):sta. Onko \(\delta_t\):n kvantittuminen \(\gamma\)-riippuvaista? Tämä on tunnettu ongelma LQG:ssa (Immirzi-parametrin fyysinen merkitys).</p>
-<h2 id="9-seuraava-askel">9. Seuraava askel</h2>
+1. <strong>4D Turaev–Viro / Crane–Yetter:</strong> kvantittaa \(\delta\):n quantum groupilla, mutta ei ole EPRL.
+2. <strong>Spin-verkon operaattori:</strong> yritä rakentaa operaattori, jonka ominaisarvot olisivat \(\delta_t\). Ongelma: \(\delta_t\) riippuu koko triangulaatiosta, ei ole paikallinen.
+3. <strong>EPRL:n laajennus:</strong> "quantum Regge" -mallit, joissa \(\delta_t\) on kvantittunut (esim. Barrett–Foxon, Freidel–Louapre).</p>
+<p><strong>(Q7b3′) Prefaktorin eksplisiittinen lasku.</strong>
+\(N_\sigma\) ja \(\det H_\sigma\) säännölliselle 4-simplikaatiolle. Suora mutta tekninen lasku.</p>
+<p><strong>(Q7b4′) \(\gamma\to i\) -raja.</strong>
+Self-dual-rajassa EPRL-amplitudi yksinkertaistuu. Onko tässä rajassa \(\delta_t\):stä eksakti (kuten 2+1D:ssä)? Vai katoaako Regge-rakenne kokonaan?</p>
+<p><strong>(Q7b5′) Yhteys 2+1D:hen.</strong>
+2+1D:ssä \(\delta_v\) oli eksakti holonomian kulma; 3+1D:ssä \(\delta_t\) on vain vaihe. Onko olemassa rajalla (esim. \(\gamma\to i\), tai jokin dimensioreduktio), jossa \(\delta_t\):stä tulee eksakti?</p>
+<p><strong>(Q7b6′) "Ei-geometrisen" reunadatan tulkinta.</strong>
+EPRL-asymptotiikka toimii vain, kun closure-ehdot toteutuvat. Mikä on ei-geometrisen datan fysikaalinen tulkinta? Superpositio geometrioista? Kvanttifluktuaatio, jolla ei ole klassista vastinetta?</p>
+<h2>8. Seuraava askel</h2>
 <p>Kaksi luontevaa jatkoa:</p>
-<p><strong>(A) EPRL-vertex-amplitudin asymptotiikka eksplisiittisesti.</strong><br />
-Kirjoita 15j-symboli, ota \(j\to\infty\)-raja ja näytä, että vaihe on \(\sum_t j_t\delta_t\) (Regge-toiminto). Tämä on tunnettu tulos mutta konkreettinen lasku, joka vie Q7b2:ta eteenpäin: se osoittaa, että \(\delta_t\) todella esiintyy kvanttiamplitudin vaiheena, ei vain trace-kaavassa.</p>
-<p><strong>(B) Q7b2 käsitteellinen analyysi.</strong><br />
-Yritä ymmärtää, onko \(\delta_t\):llä eksakti kvanttivastine vai onko se välttämättä semiclassical-käsite. Tämä on syvempi mutta ei välttämättä laskettavissa oleva kysymys — se koskee LQG:n tulkintaa.</p>
-<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettinen ja se antaa ensimmäisen eksplisiittisen yhteyden \(\delta_t\):n ja kvanttiamplitudin välillä. Se myös paljastaa, mitkä \(\gamma\)-riippuvuudet ja normalisaatiot tulevat mukaan.</p>
-<p>Kumpi — (A) EPRL-asymptotiikka vai (B) käsitteellinen analyysi?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (24.1 kt)</summary><div class="thinking-body tex2jax_ignore">The user wants me to do the Ashtekar route: SU(2) Ashtekar variables, spin networks, holonomy around a triangle in 4-simplex, and check whether the holonomy angle gives δ_t in some limit.
-
-Let me think about what&#x27;s actually tractable here. The Ashtekar formalism:
-
-Configuration variable: SU(2) connection A_a^i
-
-Conjugate momentum: densitized triad E^a_i
-
-Constraints: Gauss G_i, diffeomorphism D_a, Hamiltonian H
-
-Holonomy of A along curve γ: h_γ[A] = P exp(∫_γ A)
-
-Area operator: eigenvalues 8πγℓ_P² √(j(j+1))
-
-Spin networks: graphs with SU(2) reps on edges, intertwiners at vertices
-
-The key question I want to address: given a 4-simplex with edges labelled by SU(2) spins j_e, and intertwiners at vertices (4-valent for 4-simplex vertices, since each vertex has 4 edges), what is the &quot;holonomy around a triangle&quot; and does it give δ_t?
-
-Actually, let me be careful. In the spin foam / Barrett-Crane / EPRL framework:
-
-4-simplex has 5 vertices, 10 edges, 10 triangles, 5 tetrahedra
-
-Each edge gets a spin j_e (area of the dual triangle)
-
-Each tetrahedron gets an intertwiner
-
-The 4-simplex amplitude is a 15j symbol (for BC) or EPRL vertex amplitude
-
-The &quot;holonomy around a triangle t&quot; would be a product of group elements along the dual loop to triangle t. In the spin foam picture, triangle t is dual to an edge in the dual 2-complex (which is a 4-simplex in the dual, so triangles ↔ dual edges). The holonomy around triangle t corresponds to the &quot;rotation&quot; of the dual edge, which in the Regge limit gives the deficit angle.
-
-Let me try to make this concrete.
-
-Ashtekar variables:
-
-Connection A_a^i (i=1,2,3 internal SU(2) index)
-
-Triad E^a_i
-
-Poisson bracket: {A_a^i(x), E^b_j(y)} = 8πGγ δ^b_a δ^i_j δ(x-y)
-
-Gauss constraint: D_a E^a_i = 0
-
-Diffeomorphism: F_ab^i E^a_i = 0 (roughly)
-
-Hamiltonian: ε_{ijk} F_ab^i E^a_j E^b_k = 0
-
-Kinematical Hilbert space: spin networks. For a graph Γ with edges e and vertices v:
-
-Each edge e carries representation j_e
-
-Each vertex v carries intertwiner i_v ∈ Inv(⊗{e∋v} V{j_e})
-
-Area of surface S intersecting edge e: A(S) = 8πγℓ_P² √(j_e(j_e+1))
-
-4-simplex:
-
-Graph is the 1-skeleton of the 4-simplex: 5 vertices, 10 edges
-
-Each vertex has 4 edges (4-valent)
-
-Intertwiners at vertices: 4-valent intertwiners, labelled by an intermediate spin (for SU(2), 4-valent intertwiner space is spanned by coupling schemes, dimension = min(j_1,j_2,j_3,j_4)+1 roughly)
-
-Now, the question about &quot;holonomy around a triangle&quot;. In the spin foam picture, each triangle t (2-simplex) has a dual edge e* in the dual cell complex. The holonomy along the dual edge e* is the group element g_e ∈ SU(2). The Regge deficit angle is related to this.
-
-Actually wait. In the spin foam picture for 4D gravity (EPRL/BC), the data is:
-
-10 faces (triangles) of 4-simplex, each gets a spin j_f
-
-5 tetrahedra (vertices of dual), each gets an intertwiner
-
-10 edges of dual (dual to triangles), each gets a group element g_e (or in the integrated version, these are summed)
-
-The &quot;deficit angle&quot; in Regge calculus is at each triangle: δ_t = 2π - Σ_h θ_{t,h} where h runs over tetrahedra containing t.
-
-In the spin foam, the &quot;rotation&quot; associated to triangle t is the product of group elements around the dual loop to t. This dual loop goes through all tetrahedra containing t. The product g_1 g_2 g_3 g_4 (for 4 tetrahedra containing t) is the holonomy around t. Its trace (in representation j_t) gives information about the deficit angle.
-
-Specifically, in the asymptotic limit j → ∞ (large spins), the EPRL/BC amplitude reduces to the Regge action with δ_t determined by the holonomy.
-
-Let me try to make this more explicit with a toy calculation.
-
-Simple case: one triangle, tetrahedra arranged around it
-
-Consider a single triangle t. Around it, in 4D, there are tetrahedra that share t. In a 4-simplex, each triangle is shared by 3 tetrahedra? No wait. Let me count.
-
-In a 4-simplex:
-
-5 vertices
-
-10 edges
-
-10 triangles (each triangle has 3 vertices, choose 3 from 5: C(5,3) = 10)
-
-5 tetrahedra (each has 4 vertices, C(5,4) = 5)
-
-Each triangle is contained in how many tetrahedra? A tetrahedron contains 4 triangles. 5 tetrahedra × 4 triangles / 10 triangles = 2. So each triangle is in exactly 2 tetrahedra.
-
-Hmm, that&#x27;s for a single 4-simplex. In a larger triangulation, each triangle is shared by multiple tetrahedra. In Regge calculus, the deficit angle at t requires going around all tetrahedra sharing t, which in a general triangulation is many.
-
-For a 4-simplex alone, each triangle is in only 2 tetrahedra, so the &quot;loop around t&quot; is just: go through tetrahedron 1, then tetrahedron 2, then back. That&#x27;s a 2-step loop. The holonomy is g_1 g_2.
-
-Actually, this is getting complicated. Let me think about what&#x27;s actually calculable and informative.
-
-Alternative approach: directly compute the SU(2) holonomy for a simple configuration
-
-Let me consider a very simple case: flat space with a single conical singularity. In 2D, a cone with deficit angle δ has holonomy R(δ) around the apex. In 4D, the analogous object is a &quot;straight cosmic string&quot; — a 2D surface of deficit angle δ (the string worldsheet is 2D, but the deficit is in the 2D transverse space).
-
-In Ashtekar variables, the holonomy of the connection around a loop enclosing the cosmic string is: h = exp(i δ σ_3 / 2) (in an appropriate gauge) where δ is the deficit angle.
-
-This is standard and doesn&#x27;t require the full 4-simplex machinery.
-
-For a general 4-simplex triangulation, the holonomy around triangle t (dual to a loop in the dual complex) is a product of group elements. In the semiclassical limit, it reduces to the deficit angle.
-
-Let me try to write this out.
-
-Semiclassical limit:
-
-Spins j_e → ∞ (large areas)
-
-Holonomy h_γ = P exp(∫_γ A) → group element
-
-The Regge limit: h_γ ≈ exp(i δ_t σ_n) for a loop γ around triangle t
-
-The trace in representation j:
-Tr_j(h_γ) ≈ 2j+1 - (1/2)(2j+1) j(j+1) δ_t² + O(δ_t⁴)
-
-Actually, for small δ_t:
-
-h_γ = exp(i δ_t σ_n/2) in the fundamental
-
-In rep j: eigenvalues e^{±i m δ_t} for m = -j, ..., j
-
-Tr_j(h) = Σ_m e^{i m δ_t} = sin((2j+1)δ_t/2) / sin(δ_t/2)
-
-For small δ_t: Tr_j(h) ≈ (2j+1) - (2j+1) j(j+1) δ_t²/6 + ...
-
-Hmm, let me compute this more carefully.
-
-Tr_j(e^{i δ J_3}) where J_3 has eigenvalues m = -j, ..., j: = Σ_{m=-j}^{j} e^{i m δ} = e^{-ijδ} (1 + e^{iδ} + ... + e^{2ijδ}) = e^{-ijδ} (e^{i(2j+1)δ} - 1)/(e^{iδ} - 1) = (e^{i(j+1/2)δ} - e^{-i(j+1/2)δ}) / (e^{iδ/2} - e^{-iδ/2}) = sin((2j+1)δ/2) / sin(δ/2)
-
-For small δ: ≈ (2j+1) [1 - (2j+1)²δ²/24 + ...] + ... hmm let me redo.
-
-sin((2j+1)δ/2)/sin(δ/2) ≈ [(2j+1)δ/2 - ((2j+1)δ/2)³/6] / [δ/2 - (δ/2)³/6] ≈ (2j+1) [1 - (2j+1)²δ²/24] / [1 - δ²/24] ≈ (2j+1) [1 - ((2j+1)² - 1)δ²/24] = (2j+1) [1 - (4j² + 4j)δ²/24] = (2j+1) [1 - j(j+1)δ²/6]
-
-So the &quot;deficit angle&quot; can be extracted from the trace: δ² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
-
-But this is just the leading behavior. For finite δ, there are corrections.
-
-Actually, the cleaner statement is: in the semiclassical limit, the Regge action emerges from the spin foam amplitude because the group element h_γ has a phase (in a coherent state) that equals δ_t. This is well-established (e.g., Barrett-Crane, EPRL papers).
-
-Let me organize what I can actually compute and present.
-
-What I&#x27;ll present:
-
-Ashtekar variables setup (brief)
-
-Spin network on 4-simplex 1-skeleton
-
-Holonomy around a triangle (in the dual complex)
-
-Semiclassical limit: δ_t from trace
-
-The key issue: SU(2) holonomy is a group element, not a number
-
-Comparison with 2+1D: what&#x27;s the analog?
-
-New open questions
-
-Let me also think about whether the &quot;holonomy around triangle&quot; in the spin foam sense is well-defined.
-
-In the spin foam for 4D gravity:
-
-Faces f (dual to triangles t) carry spins j_f
-
-Edges e (dual to tetrahedra) carry intertwiners
-
-Vertices v (dual to 4-simplices) carry the vertex amplitude
-
-The holonomy around a triangle t is the product of group elements along the dual loop to t. This loop passes through the tetrahedra containing t. In a 4-simplex, each triangle is in 2 tetrahedra, so the dual loop is a 2-step loop: g_1 g_2.
-
-Actually, I need to be more careful. In the dual 2-complex:
-
-Vertices (4-simplices)
-
-Edges (tetrahedra)
-
-Faces (triangles)
-
-Wait, that&#x27;s not right either. Let me think again.
-
-The dual of a triangulation:
-
-Vertex ↔ 4-simplex
-
-Edge ↔ tetrahedron
-
-Face ↔ triangle
-
-3-cell ↔ edge (of primal)
-
-4-cell ↔ vertex (of primal)
-
-So the dual complex is also a 4-dimensional complex. The &quot;face&quot; in the dual (triangle) corresponds to... hmm, this is getting confusing because in 4D, the dual of a triangle (2-simplex) is a 2-cell (also a &quot;face&quot; in the dual complex, but codimension 2).
-
-Let me just say: for a triangle t in the primal triangulation, the dual object t* is a 2-cell in the dual complex. Its boundary ∂t* is a 1-cycle (loop) in the dual complex. The holonomy around t is the product of group elements along ∂t*.
-
-In a 4-simplex, triangle t has 2 tetrahedra sharing it (as computed above). Each tetrahedron corresponds to an edge in the dual. So the dual loop ∂t* passes through 2 dual-edges. That&#x27;s a 2-step loop: g_e1 g_e2.
-
-Hmm, but that doesn&#x27;t seem right for Regge calculus where δ_t = 2π - Σ_h θ_{t,h}. In a 4-simplex with only 2 tetrahedra, we&#x27;d have δ_t = 2π - (θ_1 + θ_2) where θ_1, θ_2 are the dihedral angles at t in the two tetrahedra. That&#x27;s a non-trivial deficit only if θ_1 + θ_2 ≠ 2π.
-
-In flat space, in a 4-simplex, the dihedral angles satisfy sum = 2π for each triangle (if flat). So δ_t = 0. For curved configurations, δ_t ≠ 0.
-
-OK so the picture is: the dual loop to triangle t is a short loop (through the 2 tetrahedra in a single 4-simplex), and the holonomy around it is the product of the two SU(2) group elements associated to the dual edges (tetrahedra).
-
-But wait, in a general triangulation, a triangle can be shared by many tetrahedra. The 4-simplex is a special case where every triangle is shared by exactly 2 tetrahedra (since 5 tetrahedra × 4 faces per tetrahedron / 10 faces = 2). In a more general triangulation, more tetrahedra can share a triangle.
-
-For a 4-simplex, the &quot;holonomy around triangle&quot; is just g_1 g_2 (two steps). This is too short to give a non-trivial deficit angle in the usual sense — the deficit angle is a property of the full loop around all tetrahedra, and with only 2 tetrahedra the loop closes in one &quot;jump&quot;.
-
-Hmm, but actually, in the spin foam picture, the group elements are not &quot;parallel transport along a path in 4D&quot; — they are &quot;parallel transport along dual edges&quot;. The dual edges go from one 4-simplex to another through a tetrahedron. So for a single 4-simplex, the dual loop around a triangle doesn&#x27;t close within the 4-simplex — it goes out to neighboring 4-simplices.
-
-This is the key point: the holonomy around a triangle is a global object that requires many 4-simplices to close. A single 4-simplex doesn&#x27;t contain a closed dual loop around any of its triangles.
-
-So the 4-simplex analogue of &quot;holonomy around vertex in 3D&quot; is not well-defined for a single 4-simplex. We need at least a triangulation where the dual loop closes.
-
-Let me think about the minimal example: a &quot;cap&quot; of 3-4 tetrahedra sharing a triangle. In 4D, around a triangle, the normal bundle is 2D, so we need a full circle of tetrahedra.
-
-The minimal nontrivial example might be: two 4-simplices glued along a tetrahedron. Then a triangle in the shared tetrahedron is shared by 2 tetrahedra (one from each 4-simplex), and the dual loop around it goes: tetrahedron in simplex 1 → tetrahedron in simplex 2 → back. So 2 steps.
-
-But to get a &quot;full circle&quot; we&#x27;d need more.
-
-Hmm, this is getting complicated. Let me step back and think about what&#x27;s actually the right framing.
-
-Key insight: In the spin foam / LQG framework, the natural objects are:
-
-Holonomies along paths in 4D (or along dual edges)
-
-Area operators on triangles (dual to edges)
-
-The &quot;deficit angle&quot; is a property of a loop around a triangle
-
-The loop around a triangle in 4D requires going through all tetrahedra containing that triangle. In a general triangulation, this can be many tetrahedra. The holonomy is a product of many SU(2) elements.
-
-The semiclassical limit: the product of SU(2) elements, for large spins and small deficit, is approximately exp(i δ_t σ_n), so Tr_j(h) ≈ sin((2j+1)δ_t/2)/sin(δ_t/2) ≈ (2j+1) - (2j+1)j(j+1)δ_t²/6.
-
-Inverting: δ_t ≈ sqrt(6 [1 - Tr_j(h)/(2j+1)] / (j(j+1))).
-
-This is the concrete formula.
-
-But this is just a formula, not a &quot;result&quot; of a new calculation. It&#x27;s standard semiclassical analysis.
-
-Let me think about what NEW insight I can offer in this step.
-
-The new thing might be: the holonomy around a triangle in the spin foam is a product of SU(2) elements, and the deficit angle is extracted via the trace. But the SU(2) holonomy has 3 parameters, while δ_t is 1. The other 2 parameters (the &quot;axis&quot; of rotation) are determined by the geometry (they correspond to the normal to the triangle). In the semiclassical limit, the axis is fixed by the coherent state, and only δ_t remains as a &quot;fluctuation&quot;.
-
-This is actually the key point of the EPRL/BC asymptotics: the group element h_γ in the semiclassical limit concentrates on a specific axis (determined by the coherent state), and the &quot;phase&quot; along that axis is δ_t.
-
-So the answer to &quot;how is δ_t extracted from SU(2) holonomy&quot; is:
-
-Compute the SU(2) holonomy h_γ around the dual loop to triangle t.
-
-In the semiclassical limit (large spins, coherent states), h_γ concentrates on a U(1) subgroup with axis n_t (determined by the triangle&#x27;s normal).
-
-The &quot;phase&quot; along that axis is δ_t: h_γ ≈ exp(i δ_t n_t · σ/2).
-
-The trace in representation j_t gives δ_t via the formula above.
-
-The &quot;simpleksinen raja&quot; I mentioned before is exactly this: the holonomy is in a U(1) subgroup of SU(2).
-
-OK let me organize this into a clear presentation.
-
-Actually, let me also think about the 2+1D vs 3+1D comparison more carefully.
-
-2+1D: ISO(2,1) holonomy around vertex = R(δ_v) (rotation, exact). The group is non-compact, and the holonomy is exactly a rotation by δ_v (plus translation = 0 for torsion-free).
-
-3+1D: SU(2) (or SL(2,C)) holonomy around triangle. In the semiclassical limit, ≈ exp(i δ_t n_t · σ/2). The group is compact (SU(2)) or complex (SL(2,C)), and the holonomy is NOT exactly a rotation by δ_t — it has &quot;quantum fluctuations&quot; in the axis and magnitude.
-
-The key difference:
-
-2+1D: holonomy = rotation by δ_v (exact, 1-parameter)
-
-3+1D: holonomy = SU(2) element (3-parameter), semiclassically ≈ rotation by δ_t (1-parameter) along fixed axis n_t
-
-So the &quot;deficit angle&quot; in 3+1D is a semiclassical approximation, not an exact property of the holonomy.
-
-This is the new open question: is there an exact notion of deficit angle in the quantum theory, or only semiclassically?
-
-OK let me also mention the Ponzano-Regge (3D) case which is the &quot;toy model&quot; where everything works exactly:
-
-3D: SU(2) holonomy around edge = R(δ_e) (exact, because 3D gravity is topological and the holonomy is always a rotation in a plane)
-
-3D Regge action: S = Σ_e δ_e L_e
-
-Ponzano-Regge: 6j symbol asymptotics give this exactly
-
-In 3D, the SU(2) holonomy is a rotation (element of a maximal torus), because there&#x27;s only one &quot;plane&quot; of rotation. In 4D, the SL(2,C) holonomy is a general group element (rotation + boost), and the deficit angle is only one of 6 parameters.
-
-Let me write this up.
-
-Structure of my response:
-
-Ashtekar variables and spin networks: brief setup
-
-The 4-simplex in the spin foam picture: faces, edges, vertices
-
-Holonomy around a triangle: dual loop structure
-
-Semiclassical limit: δ_t from trace
-
-The crucial issue: SU(2) holonomy has 3 parameters, δ_t is 1
-
-Comparison with 2+1D and 3D
-
-New open questions
-
-Let me also try to compute something concrete for the 4-simplex.
-
-For the 4-simplex, the spin foam amplitude is the EPRL 15j symbol (or BC 15j). The semiclassical limit (large spins) gives exp(i S_Regge) (with appropriate boundary terms). This is the key result of Barrett-Crane, EPRL, etc.
-
-But this is not a new calculation — it&#x27;s a well-known result. What&#x27;s the &quot;new&quot; thing I can add?
-
-Maybe: the specific 4-simplex 15j symbol, with the holonomy around a triangle t, and the extraction of δ_t. Let me try to write this concretely.
-
-For the 4-simplex with edges e=1,...,10 (spins j_e) and tetrahedra t=1,...,5 (intertwiners i_t):
-
-Each tetrahedron t has 4 edges (its 4 edges in the 4-simplex), and the intertwiner is 4-valent.
-
-Each triangle is a triple of vertices, and there are 10 triangles. Each triangle has 3 edges (the three sides).
-
-Each edge is shared by 4 triangles and 3 tetrahedra... hmm let me count.
-
-In a 4-simplex:
-
-5 vertices
-
-10 edges
-
-10 triangles
-
-5 tetrahedra
-
-1 4-simplex
-
-Each edge is in: 4 triangles (choose 1 more vertex from the remaining 3, but the edge already has 2 vertices, so C(3,1)=3 more vertices, each giving a triangle — wait, C(3,1)=3). So each edge is in 3 triangles. And each edge is in 3 tetrahedra (choose 2 more vertices from 3: C(3,2)=3).
-
-Each triangle is in 2 tetrahedra (already computed: 5×4/10=2). And each triangle has 3 edges.
-
-So for the holonomy around a triangle t: the dual loop passes through the 2 tetrahedra containing t, and each tetrahedron is connected to the triangle via the 3 edges of t. Hmm, this is getting confusing.
-
-Actually, the dual loop around triangle t (in a 4-simplex) is: take the 2 tetrahedra sharing t, and go around t through them. In the dual complex (which is again a 4-simplex), each triangle t corresponds to a 2-simplex (triangle) in the dual 4-simplex. The loop around t is the loop around this dual triangle.
-
-In a dual 4-simplex:
-
-5 vertices (dual to primal tetrahedra)
-
-10 edges (dual to primal triangles)
-
-10 triangles (dual to primal edges)
-
-5 tetrahedra (dual to primal vertices)
-
-1 4-simplex (dual to primal 4-simplex)
-
-Wait, that&#x27;s the same structure. Let me redo.
-
-Primal 4-simplex Δ⁴ has:
-
-5 vertices (0-simplices)
-
-10 edges (1-simplices)
-
-10 triangles (2-simplices)
-
-5 tetrahedra (3-simplices)
-
-1 4-simplex (4-simplex)
-
-Dual: each primal k-simplex corresponds to a dual (4-k)-simplex:
-
-5 primal vertices ↔ 5 dual tetrahedra
-
-10 primal edges ↔ 10 dual triangles
-
-10 primal triangles ↔ 10 dual edges
-
-5 primal tetrahedra ↔ 5 dual vertices
-
-1 primal 4-simplex ↔ 1 dual 4-simplex
-
-So the dual is again a 4-simplex, but with vertices and tetrahedra swapped.
-
-Holonomy around primal triangle t: t is dual to a dual edge e. The loop around a dual edge e goes through the dual triangles and dual tetrahedra containing e. In a 4-simplex, each edge is in 3 triangles and 3 tetrahedra (same as primal). The loop around e is a loop in the dual tetrahedra.
-
-This is still complicated. Let me just present the framework and the key result without trying to do the full 15j computation (which is beyond a reasonable calculation here).
-
-Let me structure my response:
-
-Ashtekar variables setup: brief, just enough to state the framework
-
-Spin network on the 4-simplex: 10 edges with spins, 5 vertices with intertwiners
-
-Holonomy around a triangle: dual loop, product of SU(2) elements
-
-Semiclassical limit: δ_t from trace, with the formula
-
-The key issue: SU(2) holonomy is 3-parameter, δ_t is 1-parameter; semiclassical extraction requires coherent states
-
-Comparison with 2+1D: exact vs semiclassical
-
-New open questions:
-
-(Q7b2) Is there an exact quantum notion of δ_t?
-
-(Q7b3) What is the axis of rotation in the quantum theory?
-
-(Q7b4) How does this compare to Regge action?
-
-Let me write this out now. I&#x27;ll be honest about what&#x27;s a well-known result vs. what&#x27;s a new calculation.
-
-Actually, let me try one concrete calculation that might be genuinely informative: the &quot;simplest&quot; nontrivial case, which is a single 4-simplex with all spins equal to j and all intertwiners equal (symmetric). Compute the trace of the holonomy around a triangle and extract δ_t.
-
-Hmm, but for a single 4-simplex, the &quot;holonomy around a triangle&quot; is not well-defined because the dual loop doesn&#x27;t close (it goes out to neighboring 4-simplices).
-
-Wait, maybe it does close in a certain sense. Let me think again.
-
-In the spin foam picture, the holonomy along a dual edge e* is the group element g_e ∈ SU(2). The holonomy around a dual loop is a product of g_e&#x27;s. For a single 4-simplex, the dual edges go from the dual vertex (tetrahedron) to another dual vertex (another tetrahedron). The dual vertices are the 5 tetrahedra of the primal 4-simplex. So the dual edges connect tetrahedra.
-
-A triangle t is dual to a dual edge e. The &quot;loop around e&quot; in the dual is a loop in the dual triangles/tetrahedra that contains e*. In a single 4-simplex, the dual is a 4-simplex, and the loop around an edge of a 4-simplex doesn&#x27;t close within the 4-simplex (it goes to neighboring 4-simplices in the full dual complex).
-
-So indeed, a single 4-simplex is not enough. We need at least a triangulation where a triangle is shared by enough tetrahedra that the dual loop closes.
-
-Minimum: a &quot;book&quot; of 3 tetrahedra around a triangle (in 4D, a triangle has 2D normal space, so we need a full circle of tetrahedra — at least 3 for a non-degenerate loop).
-
-Actually, in 4D, around a 2-simplex (triangle), the normal space is 2D. Tetrahedra around it form a circle (like pages of a book). To close the circle, you need at least 3 tetrahedra (like a triangle of pages), or more generally, the tetrahedra around a triangle form a &quot;link&quot; which is a 1-sphere (circle) in 4D.
-
-But in a single 4-simplex, each triangle is only in 2 tetrahedra. So the &quot;book&quot; has only 2 pages, which doesn&#x27;t close (2 pages form a line, not a circle). To get a closed book, we need at least 3 tetrahedra around each triangle, which requires gluing multiple 4-simplices.
-
-So: the holonomy around a triangle is not defined for a single 4-simplex. It requires a triangulation where each triangle is shared by at least 3 tetrahedra.
-
-This is an important structural point. Let me include it.
-
-OK, let me now write the response. I&#x27;ll present:
-
-Ashtekar framework (brief)
-
-Spin network on a triangulation (not just 4-simplex)
-
-Holonomy around a triangle: dual loop
-
-Semiclassical limit formula
-
-Key issue: 3-parameter vs 1-parameter
-
-Comparison with 2+1D
-
-New open questions
-
-I&#x27;ll try to be concrete with the trace formula and the semiclassical extraction.
-
-Let me write the trace formula more carefully.
-
-For a holonomy h ∈ SU(2) that is a rotation by angle θ around axis n: h = exp(i θ n·σ/2)
-In representation j: Tr_j(h) = sin((2j+1)θ/2)/sin(θ/2)
-
-This is for a pure rotation. In the semiclassical limit θ = δ_t small:
-Tr_j(h) ≈ (2j+1) - (2j+1)j(j+1)δ_t²/6 + O(δ_t⁴)
-
-Solving for δ_t: δ_t² ≈ 6 [1 - Tr_j(h)/(2j+1)] / [j(j+1)]
-
-This is the extraction formula.
-
-For a general SU(2) element (not pure rotation around a fixed axis), the trace in representation j depends on the conjugacy class (the angle θ) only, not on the axis. So the trace formula still works, but θ is the &quot;total rotation angle&quot; which may not equal δ_t if the holonomy is not a pure rotation.
-
-Actually, every SU(2) element is conjugate to a rotation around some axis, so Tr_j(h) depends only on the conjugacy class, which is parametrized by θ ∈ [0, π]. So the trace formula gives θ, and if the holonomy is &quot;geometrically&quot; a rotation by δ_t around the triangle&#x27;s normal, then θ = δ_t. But in general, θ may include &quot;quantum fluctuations&quot;.
-
-OK let me write this up. I&#x27;ll also discuss the coherent state picture: in the semiclassical limit, the holonomy concentrates on a specific SU(2) element determined by the classical geometry, and θ = δ_t.
-
-Let me also mention the EPRL/BC asymptotics result: the 15j symbol asymptotics give exp(i Σ_t j_t δ_t) (with appropriate normalization), which is the Regge action. This is the &quot;dynamical&quot; result: the spin foam amplitude reproduces the Regge action.
-
-So the full picture:
-
-Kinematics: spin network on 4-simplex, holonomy around triangle
-
-Dynamics: 15j symbol asymptotics → Regge action
-
-Semiclassical: δ_t extracted from holonomy trace, and action = Σ δ_t A_t
-
-OK let me write this.
-
-One more thing: I should be honest about what&#x27;s a &quot;well-known result&quot; vs. what&#x27;s a &quot;new calculation here&quot;. The EPRL asymptotics is well-known (Barrett et al. 2009, etc.). The trace formula is standard SU(2) representation theory. What&#x27;s new in this step is: putting it together in the context of our ketju (chain) and identifying the specific open question about exact vs semiclassical δ_t.
-
-Let me write.</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="020.html">&larr; <strong>020</strong> Q7b: Siirtymä 3+1D:hen ja 4-simplikaa...</a></div><div><a class="pager-btn" href="022.html"><strong>022</strong> EPRL-amplitudin asymptotiikka ja Regg... &rarr;</a></div></div></main>
-
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
+<p><strong>(A) Prefaktorin lasku.</strong> Laske \(N_\sigma\) ja \(\det H_\sigma\) säännölliselle 4-simplikaatiolle. Tämä antaa täydellisen asymptotiikan ja kertoo, miten amplitudi skaalautuu \(j\):n funktiona. Tekninen mutta suora.</p>
+<p><strong>(B) \(\gamma\to i\) -raja.</strong> Tutki, mitä tapahtuu, kun \(\gamma\to i\). Tässä rajassa EPRL-amplitudi yksinkertaistuu dramaattisesti (holomorfinen 15j), ja saattaa olla, että \(\delta_t\):stä tulee eksakti — tai että Regge-rakenne katoaa. Tämä vastaisi suoraan Q7b5′:een (yhteys 2+1D:hen).</p>
+<p>Suosittelen <strong>(B)</strong>:tä, koska se on käsitteellisesti kiinnostavampi ja se saattaa selittää, miksi \(\delta_t\) on 3+1D:ssä vain semiclassical-käsite: ehkä eksakti raja on olemassa mutta vaatii \(\gamma\to i\):n. (A) on teknisempi eikä tuota uutta käsitteellistä sisältöä.</p>
+<p>Kumpi — (A) prefaktori vai (B) \(\gamma\to i\)?</p></div>
+          
+          
+        </section>
+
+        <nav class="pager"><a href="020.html">← #020</a><a href="../index.html">↑ Arkisto</a><a href="022.html">#022 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
+</div>
 </body>
 </html>

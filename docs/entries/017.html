@@ -1,1872 +1,1320 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>017 — Dressattu holonomia ja LQG-analogian katkeaminen</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#017 Z₂-hilagauge-teoria ja paikallinen gauge-symmetria — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#017 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 13:34</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">Z₂-hilagauge-teoria ja paikallinen gauge-symmetria</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/017.md">clean/017.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 13:34</span></div>
+          
+          <div class="md-body"><p>Edetään ehdotuksesi mukaan.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="016.html">&larr; <strong>016</strong> Q4f: Ei ei-triviaalia τ:ta unitaarise...</a></div><div><a class="pager-btn" href="018.html"><strong>018</strong> Z₂-hilagauge-teoria ja paikallinen ga... &rarr;</a></div></div>
-<h1><span class="entry-id">017</span> Dressattu holonomia ja LQG-analogian katkeaminen <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Edetään ensin vaihtoehtoon C.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 13:34</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 57.0 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 57.045285053 s</div><div class="thinking-text">The user wants me to proceed with the U(1) lattice gauge theory on a tetrahedron calculation. Let me work through this carefully.
+
+Setup:
+- Tetrahedron: 4 vertices, 6 edges
+- U(1) gauge field: phase θ_e ∈ [0, 2π) on each edge
+- Gauss law at each vertex: product of phases around vertex = 1
+- Physical Hilbert space: gauge-invariant states
+- Wilson loop around vertex v: W_v = product of phases around loop
+- Deficit angle δ_v = arg W_v
+
+Let me set up the notation carefully.
+
+The tetrahedron has vertices {1,2,3,4}. Edges are (ij) for 1≤i&lt;j≤4. Let me denote edge variables θ_{ij} with orientation i→j, so θ_{ji} = -θ_{ij}.
+
+Gauss law at each vertex v: sum of outgoing θ&#x27;s = 0 (mod 2π).
+- At vertex 1: θ_{12} + θ_{13} + θ_{14} = 0
+- At vertex 2: θ_{21} + θ_{23} + θ_{24} = 0, i.e., -θ_{12} + θ_{23} + θ_{24} = 0
+- At vertex 3: θ_{31} + θ_{32} + θ_{34} = 0, i.e., -θ_{13} - θ_{23} + θ_{34} = 0
+- At vertex 4: θ_{41} + θ_{42} + θ_{43} = 0, i.e., -θ_{14} - θ_{24} - θ_{34} = 0
+
+Check: sum of all 4 equations = 0 identically. So there are 3 independent Gauss laws.
+
+6 edges - 3 independent Gauss laws = 3-dimensional physical configuration space (classically).
+
+Quantum mechanically: Hilbert space L²([0,2π)^6) with gauge constraint. Physical Hilbert space = gauge-invariant functions.
+
+Dimensions: Naively continuous (infinite-dimensional Hilbert space). But we can use a discrete version (Z_N gauge theory) to make it finite.
+
+Let me use Z_N gauge theory on the tetrahedron. Edge variables θ_e ∈ {0, 2π/N, ..., 2π(N-1)/N}, or equivalently group elements g_e ∈ Z_N.
+
+For Z_N gauge theory on tetrahedron:
+- 6 edges, each with Z_N variable
+- Gauss law at 4 vertices: g_{i1} g_{i2} g_{i3} = 1 (with appropriate orientation)
+- 3 independent Gauss laws (since product around tetrahedron is trivial)
+- Physical Hilbert space dimension: N^6 / N^3 = N^3
+
+Wait, more carefully. The gauge transformations: N^4 possible but one constraint (product of all Gauss laws is automatically satisfied), so N^3 independent gauge transformations. Physical Hilbert space dimension = N^6 / N^3 = N^3.
+
+Wait, but that&#x27;s the dimension of the space of functions on configurations satisfying Gauss law. Let me reconsider.
+
+Actually for Z_N gauge theory:
+- Hilbert space before constraint: N^6 (basis = 6 edge variables each in Z_N)
+- Gauss law at vertex v: constraint operator G_v = product of edge variables at v
+- The gauge group is Z_N^4 / Z_N (one relation) = Z_N^3
+- Physical Hilbert space dimension: N^6 / N^3 = N^3
+
+For the U(1) continuum limit (or actually in U(1) proper), the physical Hilbert space is infinite-dimensional (functions on 3-dimensional space).
+
+Now, Wilson loops:
+- Around vertex 1: edges (12), (23), (13). Wilson loop W_1 = exp(i(θ_{12} + θ_{23} - θ_{13})) = exp(i(θ_{12} + θ_{23} + θ_{31})).
+- Wait, need to be careful about orientation.
+
+Let me set up: vertex 1 is surrounded by face (2,3,4). The loop around vertex 1 goes through the three edges that form triangle 234. Hmm, no.
+
+Actually the loop &quot;around vertex 1&quot; in the tetrahedron: vertex 1 is connected to vertices 2, 3, 4 by edges (12), (13), (14). The link of vertex 1 is a triangle. In the dual picture, a loop around vertex 1 (in the dual lattice) corresponds to the dual plaquette = boundary of face (234). 
+
+Hmm, let me think again. In lattice gauge theory on tetrahedron:
+- Vertices: 1,2,3,4
+- Edges: 6
+- Faces (plaquettes): 4 triangles
+
+Wilson loop around face (234) = exp(i(θ_{23} + θ_{34} + θ_{42})) where θ_{42} = -θ_{24}.
+
+For U(1) gauge theory, the Wilson loop around a plaquette is gauge-invariant.
+
+Now: the Gauss law at vertex 1 is θ_{12} + θ_{13} + θ_{14} = 0. This is a constraint on the edges emanating from vertex 1.
+
+Wait, actually let me reconsider. There&#x27;s a subtlety: in standard lattice gauge theory:
+- Gauss law at vertex v: sum of outgoing E-field = ρ_v (charge at v)
+- For pure gauge theory without matter: ρ_v = 0
+
+In the dual picture, &quot;Wilson loop around vertex v&quot; in the dual lattice = Wilson loop around the corresponding plaquette in the primal lattice.
+
+Wait no. Let me be precise.
+
+In 3+1 D lattice gauge theory on a spatial lattice (here just a tetrahedron as spatial manifold):
+- Gauge field on edges (links)
+- Gauss law at each vertex: div E = 0
+- Wilson loops are around plaquettes (faces)
+
+So the Wilson loop around face (234) is W_{234} = exp(i(θ_{23} + θ_{34} + θ_{42})).
+The Wilson loop around face (134) is W_{134} = exp(i(θ_{13} + θ_{34} - θ_{14})).
+Wait: face (134) has edges (13), (34), (41). θ_{41} = -θ_{14}. So W_{134} = exp(i(θ_{13} + θ_{34} - θ_{14})).
+
+Hmm, but the user says &quot;Wilson loop around vertex&quot; and &quot;deficit angle δ_v&quot;. Let me reconcile this with Regge calculus.
+
+In Regge calculus:
+- Deficit angle at vertex v: δ_v = 2π - sum of angles at v
+- For a tetrahedron, the sum of solid angles... actually in 3D Regge calculus, deficit angles are at vertices (codimension-3 structures) and curvature is on edges (codimension-2).
+
+Hmm, in 3D gravity, curvature is on edges (deficit angles on edges). But for a tetrahedron as a 2D surface embedded in 3D, curvature is at vertices.
+
+Let me use 2D interpretation: tetrahedron surface = sphere = 2D triangulated manifold.
+- 4 vertices, 6 edges, 4 faces
+- Vertices are where curvature lives (deficit angles)
+- Euler characteristic: V - E + F = 4 - 6 + 4 = 2 ✓ (sphere)
+
+So &quot;vertex v&quot; has deficit angle δ_v = 2π - sum of angles at v.
+
+In U(1) lattice gauge theory on this 2D triangulation:
+- Gauge field on edges (6 edges)
+- Gauss law at each vertex
+- Wilson loops around faces (4 faces)
+
+Hmm, but &quot;Wilson loop around vertex&quot; would be a loop in the dual lattice around vertex v. In the dual lattice, vertices of dual are faces of primal; dual edges are edges crossing primal edges.
+
+Actually, for 2D lattice gauge theory on surface, the natural dual picture: plaquette variables live on faces. Vertex curvature is related to the dual plaquette (which surrounds vertex v in dual lattice).
+
+Let me just be concrete. Let&#x27;s use Z_N gauge theory on tetrahedron as a 2D surface.
+
+Setup:
+- 6 edges with Z_N variables θ_e
+- 4 vertices, each with Gauss law
+- 3 independent Gauss laws (product = 1)
+
+Gauge-invariant operators: Wilson loops around faces. There are 4 faces, but only 3 independent Wilson loops (product of all 4 = product of all edges with orientations... let me check).
+
+Actually: Wilson loop around face f = product of edge phases around f. For tetrahedron, the 4 face loops satisfy: product of all 4 = product of all 6 edges squared (each edge appears in 2 faces with opposite orientations, so product = 1). So there are 3 independent Wilson loops.
+
+Actually let me verify: 
+- Face 123: θ_{12} + θ_{23} - θ_{13}
+- Face 124: θ_{12} + θ_{24} - θ_{14}
+- Face 134: θ_{13} + θ_{34} - θ_{14}
+- Face 234: θ_{23} + θ_{34} - θ_{24}
+
+Sum of face 123 + face 124 - face 134 + face 234:
+(θ_{12} + θ_{23} - θ_{13}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{23} + θ_{34} - θ_{24})
+= 2θ_{12} + 2θ_{23} - 2θ_{13} + 2θ_{14} - 2θ_{14} + 2θ_{34} - 2θ_{34} + 2θ_{24} - 2θ_{24}
+Wait, let me redo:
+= θ_{12} + θ_{23} - θ_{13} + θ_{12} + θ_{24} - θ_{14} - θ_{13} - θ_{34} + θ_{14} + θ_{23} + θ_{34} - θ_{24}
+= 2θ_{12} + 2θ_{23} - 2θ_{13} - θ_{34} + θ_{34} - θ_{24} + θ_{24} - θ_{14} + θ_{14}
+= 2θ_{12} + 2θ_{23} - 2θ_{13}
+
+Hmm, that&#x27;s not zero. Let me try with orientations differently.
+
+Actually the standard relation: sum over faces of (oriented edge sum) = 0 when edges are counted with orientation.
+
+For each edge e = (ij), it appears in two faces: (ijk) and (ijl). In face (ijk) with cyclic orientation, e appears as θ_{ij}; in face (ijl) with cyclic orientation, e appears as θ_{ji} = -θ_{ij}. So in the sum, θ_{ij} cancels.
+
+So: F_{123} + F_{124} + F_{134} + F_{234} = 0 where each F_f = sum of oriented edge phases around face f (with cyclic orientation).
+
+Let me set it up: for face (i,j,k) with i&lt;j&lt;k, define orientation as i→j→k→i. So:
+- F_{123} = θ_{12} + θ_{23} + θ_{31} = θ_{12} + θ_{23} - θ_{13}
+- F_{124} = θ_{12} + θ_{24} + θ_{41} = θ_{12} + θ_{24} - θ_{14}
+- F_{134} = θ_{13} + θ_{34} + θ_{41} = θ_{13} + θ_{34} - θ_{14}
+- F_{234} = θ_{23} + θ_{34} + θ_{42} = θ_{23} + θ_{34} - θ_{24}
+
+Sum: F_{123} + F_{124} + F_{134} + F_{234}... hmm let me just compute:
+= θ_{12}+θ_{23}-θ_{13} + θ_{12}+θ_{24}-θ_{14} + θ_{13}+θ_{34}-θ_{14} + θ_{23}+θ_{34}-θ_{24}
+= 2θ_{12} + 2θ_{23} - θ_{13}+θ_{13} + θ_{24}-θ_{24} - 2θ_{14} + 2θ_{34}
+= 2θ_{12} + 2θ_{23} - 2θ_{14} + 2θ_{34}
+
+Not zero. That&#x27;s weird.
+
+Oh, I think the issue is that I need to use consistent orientation. In 2D, all faces should be oriented consistently (e.g., all counterclockwise viewed from outside). For a tetrahedron, we can&#x27;t orient all faces as &quot;i&lt;j&lt;k&quot; — some need to be reversed.
+
+Let me try orienting outward: face (ijk) oriented so that the outward normal points away. If we place the tetrahedron in 3D with vertex 4 on top and vertices 1,2,3 in a triangle below (counterclockwise viewed from above/outside of that face):
+- Face 123: viewed from outside (below), should be oriented 1→2→3 (if 1,2,3 are counterclockwise viewed from below)
+- Face 124: outward normal points toward... this is getting complex.
+
+Alternative: use the boundary of tetrahedron as a 2-chain. The boundary of the 3-simplex [1234] is:
+∂[1234] = [234] - [134] + [124] - [123]  (using standard simplicial boundary with orientation)
+
+So if we orient consistently via boundary, then:
+F_{234} - F_{134} + F_{124} - F_{123} = 0
+
+where each F is oriented edge sum with the induced orientation.
+
+Let me compute F_{234} with orientation 2→3→4→2: θ_{23} + θ_{34} + θ_{42} = θ_{23} + θ_{34} - θ_{24}
+F_{134} with orientation 1→3→4→1: θ_{13} + θ_{34} + θ_{41} = θ_{13} + θ_{34} - θ_{14}
+F_{124} with orientation 1→2→4→1: θ_{12} + θ_{24} + θ_{41} = θ_{12} + θ_{24} - θ_{14}
+F_{123} with orientation 1→2→3→1: θ_{12} + θ_{23} + θ_{31} = θ_{12} + θ_{23} - θ_{13}
+
+F_{234} - F_{134} + F_{124} - F_{123}:
+= (θ_{23} + θ_{34} - θ_{24}) - (θ_{13} + θ_{34} - θ_{14}) + (θ_{12} + θ_{24} - θ_{14}) - (θ_{12} + θ_{23} - θ_{13})
+= θ_{23} + θ_{34} - θ_{24} - θ_{13} - θ_{34} + θ_{14} + θ_{12} + θ_{24} - θ_{14} - θ_{12} - θ_{23} + θ_{13}
+= 0 ✓
+
+Good. So with consistent orientation (all faces oriented as boundary), the sum of face loops = 0. Thus only 3 independent face loops.
+
+Now, the &quot;vertex deficit angle&quot; is a different thing. For a 2D triangulated manifold, the deficit angle at vertex v is:
+δ_v = 2π - sum of angles of faces meeting at v
+
+In terms of the U(1) gauge theory, if we think of &quot;angle&quot; as &quot;connection&quot;, then the sum of angles of faces meeting at v = 2π - (dual plaquette phase around v).
+
+Hmm, but for the U(1) gauge theory on the tetrahedron as a spatial slice, there isn&#x27;t a natural map to geometric deficit angle — the U(1) phases are abstract.
+
+Let me reframe. The question was about whether there&#x27;s a U(1) lattice gauge theory structure where &quot;deficit angle at vertex&quot; naturally appears. Let me look at this from the dual perspective.
+
+Dual picture: In the dual lattice, vertices of dual = faces of tetrahedron (4 of them), edges of dual = edges of tetrahedron (6), faces of dual = vertices of tetrahedron (4 of them).
+
+The dual plaquette corresponding to primal vertex v: surrounded by the 3 faces meeting at v. The dual plaquette phase = sum of edge phases around the boundary of dual plaquette.
+
+Actually in 2D, the relation: at each primal vertex v, the sum of face phases around it = dual plaquette phase. Let me set this up.
+
+Take vertex 1. The 3 faces meeting at 1 are: 123, 124, 134. Around vertex 1 (in the dual lattice), the plaquette phase is:
+
+D_1 = sum of edge phases around v_1 in dual lattice
+
+Hmm, actually in 2D U(1) gauge theory, there&#x27;s a nice duality: Wilson loops around primal faces ↔ &#x27;t Hooft operators at primal vertices, and vice versa.
+
+Let me approach it from the &quot;electric&quot; perspective. Actually let me just be concrete with a Z_N calculation.
+
+Z_N gauge theory on tetrahedron:
+- Hilbert space before constraint: N^6 (one Z_N variable per edge)
+- Gauge constraint at 4 vertices: 3 independent
+- Physical Hilbert space: N^3
+
+Basis of physical Hilbert space: choose 3 independent &quot;Wilson loop&quot; operators. For instance, Wilson loops around faces 123, 124, 134 (any 3 faces except one). These 3 are independent.
+
+Alternatively, choose &quot;vertex operators&quot; — the electric flux at each vertex = sum of outgoing E-fields. But by Gauss law, this is zero!
+
+Wait, that&#x27;s for pure gauge theory. Gauss law says E-flux at each vertex = 0. So no vertex operator.
+
+Hmm. Let me think again about the deficit angle interpretation.
+
+Actually I think the correct Regge-calculus correspondence is:
+- Wilson loop around face ↔ curvature at face? No, face is 2D — no curvature in 2D.
+- In 2D Regge calculus: deficit angles are at vertices.
+
+For 2D triangulated surface, curvature = deficit angle at vertex. In U(1) gauge theory on the dual lattice, &quot;Wilson loop around vertex v&quot; (in the dual) = dual plaquette around v = related to deficit angle at v.
+
+But in primal U(1) gauge theory: Wilson loops are around faces.
+
+So there&#x27;s a dual relation:
+- Primal: Wilson loop around face = gauge-invariant
+- Dual: Wilson loop around dual face = Wilson loop around primal vertex = related to curvature
+
+This dual relation is the natural correspondence.
+
+In primal picture: 
+- Edge variables θ_{ij}
+- Gauss law at vertices
+- Wilson loop around face f = exp(i sum_{e∈f} θ_e) = gauge-invariant
+
+In dual picture:
+- Face variables φ_f
+- Constraint at each dual vertex (i.e., at each face of primal)... hmm.
+
+OK let me just do the concrete computation and see what emerges.
+
+Let me use Z_N. For N large (continuum limit), or just write U(1) formulas.
+
+U(1) gauge theory on tetrahedron, 6 edges, 4 faces, 4 vertices.
+
+Gauss law at vertex v: sum_{e∋v} θ_e = 0 (mod 2π) with oriented signs.
+
+Physical Hilbert space: gauge-invariant functions.
+
+Wilson loops: 4 face loops F_1, F_2, F_3, F_4 with F_1 + F_2 + F_3 + F_4 = 0 (with proper orientation). So 3 independent.
+
+Now: &quot;vertex deficit angle&quot;. In Regge calculus on tetrahedron surface:
+- Vertices: 4, each with deficit angle δ_v
+- Sum of deficit angles: sum_v δ_v = 4π (Gauss-Bonnet)
+- For regular tetrahedron (all face angles 60°): each vertex has 3 faces × 60° = 180°, δ_v = 2π - π = π. Sum = 4π ✓
+
+So δ_v = π for regular tetrahedron.
+
+Now in U(1) gauge theory, is there a natural operator at vertex v that gives something like a &quot;phase deficit&quot;?
+
+Consider: at vertex v, the 3 faces meeting at v. Each face f has Wilson loop W_f. Hmm, but that doesn&#x27;t directly give vertex quantity.
+
+Actually the correct dual quantity: 
+- Dual plaquette around vertex v = sum of dual edge phases around v
+- In primal language: this is the product of primal edge phases emanating from v with signs
+
+For U(1) gauge theory: the &quot;dual&quot; of a Wilson loop is a &#x27;t Hooft loop, and these don&#x27;t commute.
+
+Hmm, let me reconsider. Maybe the more natural correspondence in U(1) gauge theory on a triangulated surface is:
+
+Wilson loop around face f: W_f = exp(i φ_f), where φ_f = sum of edge phases around face f.
+
+Then gauge invariance of W_f is automatic (since gauge transformations on edges don&#x27;t change closed loop phases).
+
+At vertex v, the deficit angle might correspond to sum of phases of faces meeting at v:
+δ_v^{U(1)} = sum_{f ∋ v} φ_f (with signs)
+
+But this is a combination of face Wilson loops, so it&#x27;s gauge-invariant.
+
+For tetrahedron:
+- Vertex 1: faces 123, 124, 134 meet. δ_1 = φ_{123} + φ_{124} + φ_{134} (with signs)
+- Using the boundary orientation: φ_{123} = θ_{12} + θ_{23} - θ_{13}, etc.
+- Sum: φ_{123} + φ_{124} + φ_{134} = (θ_{12}+θ_{23}-θ_{13}) + (θ_{12}+θ_{24}-θ_{14}) + (θ_{13}+θ_{34}-θ_{14}) = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Hmm, not obviously related to Gauss law at vertex 1 (θ_{12} + θ_{13} + θ_{14} = 0).
+
+Let me try a different combination. Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0.
+
+If we define δ_1 = φ_{123} + φ_{124} + φ_{134} (sum of face Wilson loops meeting at v_1, with each contributing once with proper orientation):
+
+Using proper orientation for faces: I need to be careful.
+
+Actually the correct formula: at vertex v, the &quot;angular deficit&quot; is:
+δ_v = 2π - sum of &quot;face angles&quot; at v
+
+In U(1) gauge theory on the dual lattice, this becomes:
+δ_v^{U(1)} = sum of phases around dual plaquette at v
+
+Which in primal language is:
+δ_v^{U(1)} = sum of primal edge phases around v (weighted appropriately)
+
+But primal edge phases around v = sum of outgoing θ&#x27;s = Gauss law = 0 (for pure gauge theory)!
+
+So: for pure U(1) gauge theory on tetrahedron, the &quot;geometric deficit angle&quot; at each vertex is zero — trivially, by Gauss law.
+
+Hmm, that&#x27;s degenerate. In pure gauge theory (no matter), the deficit angle at each vertex vanishes automatically.
+
+So this doesn&#x27;t give a nontrivial Regge-like structure.
+
+The issue: in pure U(1) gauge theory, Gauss law is a constraint that eliminates the &quot;curvature at vertex&quot; (or rather, forces it to zero).
+
+This is the deep parallel to GR: Einstein equation at vertex = 0 in vacuum → curvature at vertex = 0 in vacuum (in 2D, this means flat vertices).
+
+To get nontrivial deficit angles, we need matter, i.e., nonzero E-flux at vertices.
+
+Hmm, so the model with pure U(1) gauge theory on tetrahedron doesn&#x27;t give nontrivial deficit angles.
+
+But wait — that&#x27;s actually a good analogy to GR! In GR, the Einstein equation relates curvature to matter stress-energy. In vacuum (T=0), curvature vanishes (except gravitational waves).
+
+For our tetrahedron model: in pure U(1) gauge theory, Gauss law = 0 implies curvature at vertex = 0.
+
+To get nontrivial deficit angles: add matter (charges at vertices).
+
+OK so let me refine. The user wants to see if there&#x27;s a natural &quot;deficit angle&quot; from U(1) gauge theory on tetrahedron. Answer: 
+
+- For pure U(1) gauge theory: Gauss law at each vertex forces &quot;deficit angle&quot; = 0 trivially.
+- For U(1) gauge theory with charges at vertices: Gauss law at v = q_v, and &quot;deficit angle&quot; at v = q_v (up to normalization).
+
+This is actually a nice analogy: in GR, Einstein equation says curvature at v is proportional to matter density at v. In U(1) gauge theory on triangulated surface, Gauss law at v says &quot;curvature&quot; (flux) at v is proportional to charge at v.
+
+But it&#x27;s a mathematical analogy, not a derivation. Let me think about what to compute.
+
+Actually I want to reconsider the calculation. Let me think about what &quot;deficit angle&quot; means in 2D U(1) gauge theory more carefully.
+
+Take U(1) gauge field A on a 2D surface (spatial slice). At each vertex v with edges e_1, e_2, e_3 emanating, the &quot;flux&quot; through v is F_v = sum of A·dl around small loop enclosing v. This is the &quot;curvature&quot; at v in the sense of holonomy around v.
+
+But in pure gauge theory, the classical equation of motion (Gauss law constraint) is F_v = 0. So curvature is zero.
+
+Quantum mechanically, F_v is not necessarily zero pointwise (it&#x27;s an operator), but the physical states satisfy F_v = 0 as constraint.
+
+Hmm, in 2D U(1) gauge theory, the electric field is a 1-form, and Gauss law says div E = 0. On a 2D surface, this means E is determined by a scalar field (in the dual formulation) — E = *dφ for some scalar φ.
+
+But the &quot;curvature&quot; of the gauge connection is dA (a 2-form), which in 2D is a top form. Its integral around a vertex = ∮_v A = F_v.
+
+If Gauss law = 0 (no charge), then F_v = 0 for all vertices... but F_v is a 2-form integrated over a point — that&#x27;s not right.
+
+Let me be careful: in 2D, curvature F = dA is a 2-form. In a discrete triangulation:
+- A is a 1-cochain on edges (a 1-form discretized)
+- F is a 2-cochain on faces (a 2-form discretized): F_f = sum of A around face f
+
+So curvature lives on faces, not vertices. Vertex doesn&#x27;t have intrinsic curvature in 2D (it&#x27;s codimension-3).
+
+Hmm, so &quot;vertex deficit angle&quot; in Regge calculus on a 2D surface embedded in 3D is different from intrinsic curvature. In intrinsic 2D geometry:
+- Vertices can have curvature (deficit angle) — this is intrinsic curvature
+- In terms of U(1) gauge field: A is a connection on edges. Curvature dA is on faces. But &quot;deficit angle at vertex&quot; would correspond to &quot;dual&quot; curvature — related to the dual 1-form.
+
+OK there&#x27;s a duality. Let me think again.
+
+In 2D, U(1) gauge theory has a dual description: the dual of A is a scalar field σ (magnetic potential). In this dual description:
+- Wilson loop around face f: exp(i∫_f dA) = exp(i∮_{∂f} A) — gauge-invariant
+- Dual variable: electric field E on edges (dual 1-form), and E = *dσ (Hodge dual of scalar)
+
+Actually: in 2D, Gauss law div E = 0 implies E = *dσ (dual of gradient of scalar). So the dual description has a scalar field σ at each face, and E_e = σ_{f_1} - σ_{f_2} (difference across edge e).
+
+At vertex v: &quot;electric flux&quot; around v = sum of E&#x27;s = sum of (σ_{f_1} - σ_{f_2}) = 0 automatically (telescoping around vertex)... no wait, that&#x27;s Gauss law = 0.
+
+Hmm.
+
+OK let me just accept: pure U(1) gauge theory on tetrahedron has trivial &quot;vertex deficit angle&quot; (zero). The correspondence to Regge calculus requires matter.
+
+So the U(1) tetrahedron model gives:
+- Gauge-invariant operators: Wilson loops around faces (3 independent out of 4)
+- Physical Hilbert space: 3-dimensional (for Z_N, or infinite for U(1))
+- No natural &quot;vertex deficit angle&quot; operator unless matter is added
+
+This is a negative result for the vertex-deficit-angle program in the pure gauge case.
+
+But wait — there is a way to get vertex operators: they&#x27;re not gauge-invariant, but we can dress them. Or use a different correspondence.
+
+Alternatively: use the dual 2D gauge theory. Dual of U(1) gauge theory in 2D is a &quot;magnetic scalar&quot; — a boson living at vertices (dual of faces).
+
+In the dual description:
+- Dual gauge field is a scalar σ at each primal face (dual vertex)
+- Dual Gauss law at each dual vertex (primal face f): sum of σ differences = 0
+
+Hmm, this is dual to the same thing.
+
+OK let me just do the concrete calculation for the tetrahedron Z_N gauge theory and present the results clearly, including the observation that:
+
+1. Physical Hilbert space is 3-dimensional (in Z_N form, or infinite for U(1)).
+2. There are 3 independent Wilson loops (face loops).
+3. Pure gauge theory → no natural vertex-deficit angle (Gauss law = 0 at each vertex).
+4. To get a nontrivial &quot;vertex curvature&quot;, need charges (matter).
+
+And then the natural interpretation:
+
+**Analogy to GR**: 
+- In 2D Regge calculus, deficit angle at vertex v = 2π - sum of angles of faces at v
+- In U(1) gauge theory on tetrahedron, &quot;curvature&quot; = Wilson loop around face
+- These are DUAL objects (face ↔ vertex via duality)
+- Gauss law at v (pure gauge theory) = &quot;vertex curvature = 0&quot; (dual to triviality of certain combinations)
+
+Actually let me check: is the &quot;deficit angle at v&quot; dual to the &quot;Wilson loop around dual face&quot; or something?
+
+In 2D Regge calculus: deficit angle at vertex v is intrinsic curvature. In 2D U(1) gauge theory on the DUAL lattice:
+- Dual lattice has faces ↔ primal vertices
+- Dual edges cross primal edges
+- Dual gauge field: A* on dual edges (equivalently, on primal edges, just relabeled)
+
+So: &quot;deficit angle at v&quot; in primal ↔ &quot;curvature on dual face v&quot; — which is Wilson loop around dual face v = &quot;dual Wilson loop around v.&quot;
+
+Dual Wilson loop around v = exp(i sum of dual edge phases around v) = exp(i sum of primal edge phases around v with signs).
+
+For tetrahedron: around vertex v, there are 3 edges emanating. So &quot;dual Wilson loop around v&quot; = exp(i(θ_{ij} + θ_{ik} + θ_{il})) (with signs) = exp(i * Gauss law at v) = exp(0) = 1 (by Gauss law).
+
+So the &quot;dual Wilson loop&quot; is trivially 1 by Gauss law. That&#x27;s why vertex deficit angle vanishes in pure gauge theory!
+
+To get nontrivial: add charge at vertex. Then Gauss law = q_v, and &quot;dual Wilson loop&quot; = exp(i q_v), which is the &quot;curvature&quot; at vertex.
+
+This is a nice analog of Einstein equation: curvature at point = matter density at point.
+
+OK so the calculation to present:
+
+1. Setup: Z_N gauge theory on tetrahedron, or U(1).
+2. Physical Hilbert space: 3-dim for Z_N (or infinite for U(1) in some sense).
+3. Wilson loops around faces: 3 independent, generate physical Hilbert space.
+4. Gauss law at each vertex: pure gauge → 0 flux → trivial &quot;dual Wilson loop&quot; at vertex → trivial &quot;vertex curvature&quot;.
+5. With matter (charge q_v at vertex): Gauss law = q_v, dual Wilson loop = exp(i q_v) → &quot;deficit angle&quot; = q_v (up to 2π normalization).
+
+So the U(1) tetrahedron model gives a clean parallel to Einstein equation at the level of &quot;curvature = matter density&quot;, but not at the level of &quot;dynamical geometry&quot;.
+
+The &quot;dynamical geometry&quot; is missing because we haven&#x27;t yet related the U(1) connection to a metric. In GR, connection and metric are related (Levi-Civita connection is determined by metric). In U(1) gauge theory on tetrahedron, there&#x27;s no metric — just abstract phases.
+
+To connect: we could try to define &quot;length&quot; from U(1) phases... but this is precisely the &quot;distance operator&quot; problem we already encountered in the spin model.
+
+So the U(1) model doesn&#x27;t solve the distance problem either. It just gives cleaner Wilson loop structure.
+
+Let me also compute the &quot;quantum&quot; version to see what happens.
+
+For Z_N gauge theory:
+- Basis states: |θ_{12}, θ_{13}, ..., θ_{34}⟩ with θ_e ∈ Z_N
+- Dimension: N^6
+- Gauss constraint: G_v |ψ⟩ = 0 for each vertex v (3 independent)
+- Physical Hilbert space dimension: N^3
+
+Ground state (or rather, physical states) span 3-dim space.
+
+Wilson loops: W_f = exp(i φ_f) diagonal in θ basis.
+
+The &quot;dual Wilson loop&quot; around vertex v: exp(i sum of θ_e around v) = exp(i q_v). For pure gauge theory q_v = 0 (Gauss law), so dual Wilson loop = 1.
+
+Hmm so indeed trivial.
+
+Wait, but I want to double-check: is the dual Wilson loop around vertex v = exp(i sum of θ_e at v) or something else?
+
+Let me think. In 2D U(1) gauge theory:
+- Primal Wilson loop: W(C) = exp(i∮_C A) for closed curve C
+- Dual Wilson loop: dual to &#x27;t Hooft loop, defined by exp(i ∮_{C*} Ã) where Ã is dual gauge field.
+
+But in 2D, U(1) gauge theory is dual to a scalar field theory. So the dual Wilson loop = exp(i σ) where σ is the dual scalar.
+
+Actually the relation: E = *dσ (electric field on edges = dual of gradient of σ at faces).
+
+Gauss law at v: sum of E around v = 0 → sum of (σ_{f+} - σ_{f-}) around v = 0 → telescoping = 0.
+
+Wait, let me set it up more carefully.
+
+In 2D triangulation: edges e, faces f, vertices v. Each edge has two adjacent faces (or one, if on boundary).
+
+Hodge dual: *A is a 1-form on the dual lattice. E_e is defined on edges, *E_f is defined on dual edges (crossing primal edges).
+
+Gauss law: divergence of E at each vertex = 0: sum of E_e over edges emanating from v = 0.
+
+In dual description: E_e = σ_{f_+} - σ_{f_-} where f_± are faces on either side of edge e.
+
+For tetrahedron: each edge borders 2 faces. So E_e = σ_{f_+} - σ_{f_-}.
+
+Then: Gauss law at vertex v: sum of E_e over the 3 edges at v = sum of (σ differences) = telescoping? Let me check for vertex 1:
+
+Edges at 1: (12), (13), (14). 
+- Edge (12): faces 123 and 124. E_{12} = σ_{123} - σ_{124}.
+- Edge (13): faces 123 and 134. E_{13} = σ_{123} - σ_{134}.
+- Edge (14): faces 124 and 134. E_{14} = σ_{124} - σ_{134}.
+
+Sum: (σ_{123}-σ_{124}) + (σ_{123}-σ_{134}) + (σ_{124}-σ_{134}) = 2σ_{123} - 2σ_{134}
+
+Hmm not zero. So my dual setup has an orientation issue.
+
+Let me try: define E_e as the difference of dual scalar φ_f across edge e with orientation. Let edges have orientation i→j. Let faces have orientation.
+
+Hmm, this is getting fiddly. Let me just check: for a closed surface (sphere), Gauss-Bonnet / dual consistency requires certain identities.
+
+Actually let me just directly compute the &quot;dual Wilson loop around vertex v&quot; as:
+
+D_v = exp(i sum of θ_e · sign) where the sum is over edges emanating from v with appropriate signs.
+
+For vertex 1: 
+D_1 = exp(i(θ_{12} + θ_{13} + θ_{14})) — with sign convention: edges outgoing from v have + sign, edges incoming have - sign.
+
+Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0 (if we orient all edges as outgoing from vertex 1 with their &quot;own&quot; orientation).
+
+Actually Gauss law says: sum of outward fluxes = charge at v. For pure gauge, charge = 0, so sum of outgoing θ&#x27;s = 0.
+
+Therefore D_1 = exp(i * 0) = 1. Trivially.
+
+So vertex &quot;deficit angle&quot; = 0.
+
+OK so the result is:
+
+Pure U(1) gauge theory on tetrahedron: vertex deficit angles are trivially zero (by Gauss law). Face Wilson loops are nontrivial (3 independent). No metric, no distance, no vertex curvature.
+
+Add matter (charges q_v at vertices): Gauss law at v = q_v, so vertex deficit angle = q_v (up to normalization). This parallels Einstein equation: curvature at point = matter density at point.
+
+But even then, no metric (no distance), no dynamics (no Einstein-Hilbert action analog), just kinematics.
+
+Hmm. So the U(1) tetrahedron model gives clean parallel to the CONSTRAINT structure of GR (Gauss law ↔ Einstein constraint) but not to the DYNAMICS.
+
+Let me think about whether we can add dynamics. We could add a &quot;Yang-Mills&quot; action: S = sum_f F_f^2 (Kogut-Susskind Hamiltonian).
+
+Then the dynamics: H = (g^2/2) sum_e E_e^2 + (1/g^2) sum_f (1 - cos(F_f))
+
+Wait, the Kogut-Susskind Hamiltonian is:
+H = (g^2/2) sum_e E_e^2 - (1/g^2) sum_f cos(F_f) (in strong coupling limit)
+
+Or similar. This is a dynamics for the U(1) gauge theory. It doesn&#x27;t come from GR but is an internal dynamics.
+
+Hmm, so we could study the U(1) gauge theory on tetrahedron with Kogut-Susskind Hamiltonian and see what happens to &quot;vertex deficit angle&quot; dynamics. But this is a detour from the GR correspondence.
+
+Let me step back. What can the U(1) tetrahedron model give us?
+
+1. Clean Wilson loop structure (standard)
+2. Gauss law at vertices: pure gauge → zero curvature
+3. Constraint algebra: Gauss laws commute with each other, generate gauge transformations
+4. Physical Hilbert space: 3-dimensional (for Z_N)
+5. Nontrivial: comparison to Regge calculus where deficit angle is at vertex
+
+The correspondence to Regge calculus is:
+- Regge: deficit angle at vertex (intrinsic 2D curvature)
+- U(1) gauge: Gauss law at vertex (= &quot;no charge&quot; = &quot;no curvature&quot;)
+- Adding matter: Gauss law ≠ 0, deficit angle = charge
+
+So we can say: the U(1) tetrahedron model has the right CONSTRAINT STRUCTURE to support a Regge-like interpretation (Gauss law = curvature at vertex = 0 for pure gauge, = matter density for matter), but no METRIC (no distance, no angle).
+
+And: the &quot;dressage&quot; (Wilson-viiva) works naturally here — because Wilson loops ARE gauge-invariant.
+
+But: we still have the distance problem. Distance in Regge calculus is the edge length. In U(1) gauge theory, edge length is not naturally defined.
+
+So: U(1) tetrahedron model gives a cleaner home for &quot;vertex curvature&quot; but doesn&#x27;t solve the &quot;curvature → metric&quot; step.
+
+Let me think about how to present this.
+
+Actually, I realize I should also address the &quot;dressage&quot; question specifically. The user wanted to see if &quot;dressed holonomy&quot; works in a proper gauge structure. In U(1) gauge theory:
+
+- Wilson loops are automatically gauge-invariant. So &quot;dressing&quot; = making Wilson loop = trivial (it&#x27;s already invariant).
+- More generally: any gauge-variant operator (like e^{iθ_e} for one edge) needs dressing with Wilson line to become gauge-invariant: e^{iθ_e} · W(P) where P is a path.
+
+In LQG, the dressage of a matter field uses a Wilson line to make it gauge-invariant. In our U(1) tetrahedron model:
+- If we add a matter field at vertex 1, its phase ψ_1 transforms under gauge transformation at vertex 1.
+- To make gauge-invariant: ψ_1 → ψ_1 · exp(i ∫_{path} A) for any path from vertex 1 to... wherever ψ is invariant.
+
+If ψ is gauge-invariant only at one point, then dressing is impossible without another reference.
+
+Alternatively: add two matter fields at vertices 1 and 2. Then ψ_1† ψ_2 is gauge-invariant only if gauge transformation at 1 and 2 are the same — but they&#x27;re not (they&#x27;re independent). So ψ_1† ψ_2 · W(path from 1 to 2) is gauge-invariant. That&#x27;s the standard dressage.
+
+So dressage works in U(1) gauge theory on tetrahedron — standard. The issue is: it requires matter, and it requires a &quot;reference&quot; (the Wilson line between vertices provides the gauge-invariant coupling).
+
+OK let me structure the response:
+
+1. Setup: U(1) or Z_N gauge theory on tetrahedron
+2. Dimension count: physical Hilbert space
+3. Wilson loops around faces: 3 independent
+4. Gauss law at vertices: &quot;vertex curvature&quot; = 0 (pure) or = charge (with matter)
+5. Comparison to Regge: clean parallel to constraint structure
+6. Dressage: works naturally (Wilson lines)
+7. What&#x27;s missing: metric, distance, dynamics
+
+Let me compute the Z_N case concretely for small N to see.
+
+For Z_N gauge theory on tetrahedron:
+- |ψ⟩ = sum over configurations c ∈ (Z_N)^6 satisfying Gauss laws at vertices
+- Physical Hilbert space dimension = N^3
+- Actually let me verify: total states = N^6. Gauss law at 4 vertices with 3 independent constraints → N^3 dimensional physical Hilbert space. ✓
+
+For N=2 (Z_2 gauge theory on tetrahedron):
+- 2^6 = 64 total states
+- 2^3 = 8 physical states
+- Physical Hilbert space is 8-dimensional
+
+For N=2, this is the toric code on a sphere — trivial topological phase. Actually wait, is this the same as toric code?
+
+Toric code is Z_2 gauge theory on a 2D lattice. Tetrahedron is a 2-sphere (as surface). Z_2 gauge theory on a 2-sphere = trivial (no ground state degeneracy beyond 1). Actually: genus-0 surface has 2^{2g} = 1 ground state degeneracy. So for tetrahedron, ground state degeneracy = 1.
+
+But excited states exist: flux loops (Wilson loops around faces) can be nontrivial.
+
+For Z_2 on tetrahedron: 4 faces, 3 independent Wilson loops. Physical Hilbert space is 8-dim. Ground state (no flux) is unique. 7 excited states.
+
+Hmm, let me verify: in Z_2 gauge theory, gauge transformations g_v are ±1 at each vertex. Wilson loop around face f: exp(iπ sum of θ_e) — for Z_2, θ_e ∈ {0, π}, so e^{iθ_e} ∈ {+1, -1}.
+
+Ground state: all Wilson loops = +1 (no flux). 1 state.
+Excited: some loops = -1. 7 more states.
+
+Physical Hilbert space 8-dim = 1 (trivial) + 7 (nontrivial). ✓
+
+Actually wait, are there constraints among Wilson loops? For Z_2: product of all 4 Wilson loops = 1 (from boundary relation). So 4 loops with 1 constraint = 3 independent. Each can be ±1. So 2^3 = 8 states. ✓
+
+OK so for Z_2 tetrahedron:
+- 8 states, 4 loops with 1 relation
+- Ground state: all +1
+- 7 excitations
+
+This is a small, fully calculable model.
+
+Now, &quot;vertex curvature&quot; in Z_2: dual to Wilson loop around dual face = Wilson loop around vertex.
+
+Dual Wilson loop around vertex v: product of edge phases around v. For Z_2: product of edge phases around v = product of outgoing θ_e.
+
+Hmm, in Z_2, Gauss law at v: product of outgoing phases = 1 (or -1 for charge). For pure gauge theory, = 1, so dual Wilson loop = 1 (trivial).
+
+So vertex curvature is trivial by Gauss law in pure Z_2 gauge theory. Same as U(1).
+
+OK so this is the pattern: pure gauge theory = zero curvature at vertex. Need matter for nontrivial curvature.
+
+Let me think about what would be interesting to compute more explicitly.
+
+Actually, let me look at the &quot;loop&quot; structure: in Z_2 gauge theory on tetrahedron, the Wilson loops W_f (f = face) generate an algebra. Are they independent operators?
+
+W_{123} · W_{124} · W_{134} · W_{234} = 1 (boundary relation). So algebra generated by 4 W&#x27;s with 1 relation.
+
+Each W_f is hermitian with eigenvalues ±1 (in Z_2). W_f and W_g commute (diagonal in θ basis).
+
+Algebra: (Z_2)^3. 8 states. ✓
+
+So the &quot;holonomy algebra&quot; is (Z_2)^3.
+
+Hmm OK. So the algebra is: 3 independent commuting Z_2 operators generating 8-dim space.
+
+Comparison to Regge: if δ_v are &quot;vertex deficit angles&quot; and there are 4 vertices, but the constraint (Gauss-Bonnet) is sum_v δ_v = 4π, then there should be 3 independent δ_v&#x27;s. This matches the 3 independent Wilson loops (with a different index labeling).
+
+Actually for Regge tetrahedron: 4 vertices, 4 deficit angles, Gauss-Bonnet: sum = 4π → 3 independent. Same as our 3 independent Wilson loops!
+
+So there&#x27;s a correspondence:
+- 4 vertices, 4 deficit angles with sum_v δ_v = 4π → 3 independent
+- 4 faces, 4 Wilson loops with product = 1 → 3 independent
+
+But wait, these have different labels (vertices vs faces). The correspondence is via duality: vertex ↔ dual face.
+
+So: deficit angle at vertex v ↔ Wilson loop around dual face v ↔ (in primal) some combination of Wilson loops around primal faces adjacent to v.
+
+Hmm, let me try to write the &quot;vertex deficit angle&quot; in U(1) language more carefully.
+
+In Regge calculus, deficit angle at vertex v:
+δ_v = 2π - sum_{f ∋ v} θ_f^{Regge}
+
+where θ_f^{Regge} is the angle of face f at vertex v. Sum over the 3 faces meeting at v.
+
+In U(1) gauge theory, faces f have Wilson loops W_f = exp(i φ_f). The analog of &quot;angle of face f at vertex v&quot; would be... not obvious.
+
+Alternative: In U(1) gauge theory, &quot;curvature at vertex v&quot; could be defined as the dual Wilson loop D_v = exp(i sum of A around v in dual sense) = exp(i sum of θ_e at v) = exp(i * Gauss law at v) = 1.
+
+But that&#x27;s trivial. So we need to dress this or change definitions.
+
+Hmm. Let me think differently.
+
+In 2D, Gauss law at vertex v says: sum of E on edges at v = 0.
+
+In U(1) gauge theory with both electric and magnetic fields:
+- E = electric field (dual to A): E = *F (in 2D, *F is 0-form)
+- A = gauge field on edges
+- F = dA = magnetic field on faces
+- Gauss law: div E = 0 at each vertex
+- Bianchi identity: dF = 0 (automatic since F = dA)
+
+For pure gauge theory (no matter): E = *dσ for some scalar σ (dual formulation). Then div E = 0 automatically.
+
+The &quot;curvature at vertex v&quot; in GR would correspond to... in Regge, it&#x27;s deficit angle. In U(1) gauge theory, is there a corresponding quantity?
+
+I think the correspondence is:
+- GR curvature at vertex ↔ Regge deficit angle
+- In U(1) gauge theory on the DUAL lattice, curvature at dual vertex (dual face) ↔ dual Wilson loop
+- In PRIMAL U(1) gauge theory: dual Wilson loop around vertex v = exp(i * Gauss law) = 1
+
+So &quot;curvature at vertex&quot; is dual to &quot;magnetic field on face&quot; in the dual description. In the primal description, it&#x27;s the electric field on the boundary of the dual face (which is the set of edges at vertex v).
+
+Since Gauss law at v = 0 for pure gauge, curvature at v = 0.
+
+Hmm OK. So the pattern is clear.
+
+Let me now think: does the Z_N tetrahedron model give nontrivial &quot;dressing&quot;? The issue was whether there&#x27;s a canonical dressing in the U(1) framework.
+
+In U(1) gauge theory, dressing of a charged matter field at vertex v requires a Wilson line from v to another charged field or to infinity. This is standard.
+
+In tetrahedron (closed surface): a single charge at vertex v cannot be screened → physical states must have total charge = 0. So dressing is &quot;charge at v_1 + anticharge at v_2 + Wilson line from v_1 to v_2&quot;. Standard.
+
+For pure gauge theory: no dressing needed (Wilson loops are already gauge-invariant).
+
+So: the U(1) tetrahedron model has standard dressing structure. The &quot;dressage problem&quot; of the spin model doesn&#x27;t appear here because there&#x27;s proper gauge symmetry.
+
+But: the metric is still missing. U(1) gauge theory has no metric — just abstract phases. In GR, the metric is fundamental and determines the Levi-Civita connection. In U(1) gauge theory, the &quot;connection&quot; A_e is independent of any metric.
+
+So the correspondence is:
+- Gauge connection A_e ↔ Levi-Civita connection (both are connections)
+- Curvature F_f ↔ Riemann tensor (both are curvature)
+- Gauss law ↔ Einstein constraint
+- Matter charge ↔ matter stress-energy
+
+But: metric is missing. So we don&#x27;t have distance, we don&#x27;t have Levi-Civita as derived from metric, we don&#x27;t have dynamics from Einstein-Hilbert action.
+
+This is the limitation.
+
+OK let me structure the response.
+
+Actually, I realize there&#x27;s one more thing I should compute: what&#x27;s the &quot;dressed holonomy&quot; in U(1) gauge theory, explicitly?
+
+In the spin model, we had to project onto constraint surface, which broke unitarity.
+
+In U(1) gauge theory, Wilson loops are automatically gauge-invariant (no dressing needed), so unitarity is preserved.
+
+If we have a non-gauge-invariant operator (like e^{iθ_e} at one edge), we dress it: e^{iθ_e} → e^{iθ_e} · (Wilson line from e to ... reference). This is unitary and gauge-invariant.
+
+So dressing works, no unitarity breaking.
+
+But the issue is: the &quot;holonomy&quot; (Wilson loop) doesn&#x27;t correspond to &quot;deficit angle&quot; in a metric sense.
+
+Hmm. Let me think about a concrete computation.
+
+Actually the more natural thing: in U(1) gauge theory on tetrahedron, what is the &quot;dressed holonomy around vertex v&quot;? 
+
+Since vertex v is surrounded by 3 faces, we can build a &quot;dressed vertex operator&quot; as product of Wilson loops around faces meeting at v:
+
+D_v = W_{f_1} · W_{f_2} · W_{f_3}
+
+where f_1, f_2, f_3 are the faces meeting at v.
+
+For vertex 1: faces 123, 124, 134. So D_1 = W_{123} W_{124} W_{134}.
+
+Using the primal expressions: W_{123} = e^{i(θ_{12}+θ_{23}-θ_{13})}, etc.
+
+Sum of exponents: φ_{123} + φ_{124} + φ_{134} = (θ_{12}+θ_{23}-θ_{13}) + (θ_{12}+θ_{24}-θ_{14}) + (θ_{13}+θ_{34}-θ_{14}) = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Using Gauss law at vertex 1: θ_{12} + θ_{13} + θ_{14} = 0 → θ_{14} = -θ_{12} - θ_{13}
+
+So: 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2(-θ_{12} - θ_{13}) = 4θ_{12} + 2θ_{13} + θ_{23} + θ_{24} + θ_{34}
+
+Not obviously simple. Let me try using all Gauss laws.
+
+Gauss at 1: θ_{12} + θ_{13} + θ_{14} = 0
+Gauss at 2: -θ_{12} + θ_{23} + θ_{24} = 0 → θ_{23} + θ_{24} = θ_{12}
+Gauss at 3: -θ_{13} - θ_{23} + θ_{34} = 0 → θ_{34} = θ_{13} + θ_{23}
+Gauss at 4: -θ_{14} - θ_{24} - θ_{34} = 0 → redundant
+
+Sum: φ_{123} + φ_{124} + φ_{134} = 2θ_{12} + θ_{23} + θ_{24} + θ_{34} - 2θ_{14}
+
+Using θ_{23} + θ_{24} = θ_{12}: = 2θ_{12} + θ_{12} + θ_{34} - 2θ_{14} = 3θ_{12} + θ_{34} - 2θ_{14}
+
+Using θ_{34} = θ_{13} + θ_{23}: = 3θ_{12} + θ_{13} + θ_{23} - 2θ_{14}
+
+Using θ_{14} = -θ_{12} - θ_{13}: = 3θ_{12} + θ_{13} + θ_{23} + 2θ_{12} + 2θ_{13} = 5θ_{12} + 3θ_{13} + θ_{23}
+
+Hmm, this is a specific combination of edge phases. It&#x27;s gauge-invariant (since it&#x27;s a product of Wilson loops).
+
+But it&#x27;s not zero, and it&#x27;s not obviously a &quot;deficit angle.&quot;
+
+Hmm, but wait: I want the &quot;sum of face phases around v with signs&quot; that corresponds to &quot;sum of face angles at v&quot;. Let me try a different combination:
+
+At vertex 1: sum of &quot;face angles at v_1&quot; in Regge calculus = 3 × 60° = 180° = π (for regular tetrahedron).
+
+In U(1) gauge theory, &quot;face angle at v&quot; = ??? There&#x27;s no natural definition.
+
+So we&#x27;re stuck: no natural &quot;face angle&quot; in U(1) gauge theory.
+
+OK so conclusion:
+
+1. U(1) tetrahedron model: physical Hilbert space 3-dim for Z_N (or infinite for U(1)), 8 states for Z_2. Clean.
+
+2. Wilson loops: 4 faces, 3 independent. Standard gauge-invariant operators.
+
+3. Vertex curvature: dual to Wilson loop around dual face = Gauss law at v = 0 for pure gauge. To get nontrivial curvature at v, need charge at v (matter).
+
+4. Dressage: works cleanly (Wilson lines). No unitarity breaking.
+
+5. Missing: metric (distance), dynamics (Einstein-Hilbert action analog).
+
+6. Deep parallel to GR: Gauss law at v = 0 ↔ Einstein constraint R_v = 0 in vacuum. With matter: Gauss law = q_v ↔ Einstein equation R_v = 8πG T_v.
+
+But this is a KINEMATIC parallel, not a DERIVATION of GR from U(1).
+
+Now what would be a good next step?
+
+Options:
+(a) Add matter to tetrahedron model: charge q_v at each vertex, Gauss law = q_v, &quot;vertex deficit angle&quot; = q_v. Compute the spectrum of &quot;deficit angles&quot; and compare to Regge.
+
+(b) Add dynamics: Kogut-Susskind Hamiltonian, study quantum states with &quot;curvature&quot;.
+
+(c) Try to derive metric from U(1) gauge field: but this is the &quot;distance problem&quot; we&#x27;ve been stuck on.
+
+(d) Compare to real U(1) gauge theory in physics (electromagnetism): what&#x27;s the &quot;metric&quot; there? In EM, the metric is a background (Minkowski). So &quot;U(1) gauge theory doesn&#x27;t determine metric&quot; — consistent with the fact that in physics, EM lives on a fixed background.
+
+Actually (d) is interesting: in real physics, U(1) gauge theory (electromagnetism) does NOT determine the metric. The metric is independent. So trying to derive metric from U(1) gauge field is like trying to derive gravity from electromagnetism — which is why Kaluza-Klein and string theory need extra dimensions.
+
+So the U(1) tetrahedron model faces the SAME fundamental problem as any gauge theory: it doesn&#x27;t determine the metric.
+
+This is actually a deep observation for the research program: **the &quot;curvature → metric&quot; step is not naturally realized in standard gauge theories. Something more is needed — e.g., the gauge field must be a connection on the frame bundle (like in GR), or it must be related to the metric via a fundamental relation (like in Einstein-Cartan or Palatini formulation).**
+
+Hmm. That&#x27;s a research direction: use Palatini / Einstein-Cartan formulation, where connection and metric are independent, and the field equations relate them.
+
+For tetrahedron: could use &quot;teleparallel gravity&quot; formulation, where curvature = torsion, and connection = frame field. But this is a huge detour.
+
+Let me just present the U(1) tetrahedron results and then discuss what it reveals.
+
+Actually, another thought: maybe I should reconsider what &quot;vertex deficit angle&quot; means in the U(1) context.
+
+In 2D Regge calculus: 
+- Deficit angle at v: δ_v = 2π - sum of face angles at v
+- This is INTRINSIC curvature at v (scalar curvature density concentrated at v)
+
+In 2D U(1) gauge theory:
+- The gauge field A is a connection on the U(1) bundle
+- Curvature F = dA is the field strength (also called &quot;curvature&quot;)
+- At face f: F_f = sum of A around face f
+- Wilson loop W_f = exp(iF_f)
+
+So &quot;curvature&quot; in U(1) gauge theory lives on FACES, not vertices.
+
+Compare: Regge deficit angle lives on VERTICES.
+
+So the natural correspondence is: **U(1) curvature F_f ↔ Regge deficit angle δ_v** with f ↔ v via duality (face ↔ dual vertex).
+
+In dual 2D Regge calculus (dual triangulation):
+- Faces of primal = vertices of dual
+- Deficit angles at dual vertices = curvature of dual
+- These correspond to primal face areas
+
+Hmm, so the correspondence is actually:
+- Primal U(1) curvature F_f on face f ↔ Dual 2D Regge deficit angle at dual vertex = dual face f
+
+Where &quot;dual face f&quot; is the dual vertex corresponding to primal face f. Hmm, this is getting confusing.
+
+Let me try: in 2D, if the primal is a triangulation, dual is another triangulation (typically hexagons, but conceptually similar). Curvature in primal = F_f on primal face; curvature in dual = deficit angle at dual vertex.
+
+Since primal face f ↔ dual vertex f*: F_f and δ_{f*} correspond.
+
+So: **curvature in U(1) gauge theory on primal ↔ deficit angle in Regge calculus on dual.**
+
+If the tetrahedron is self-dual (it&#x27;s not, but topologically similar), then F_f ↔ δ_{f*}, i.e., the &quot;curvature at face f&quot; is the &quot;deficit angle at vertex f*.&quot;
+
+For tetrahedron: 4 faces, 4 vertices. If we identify face f with opposite vertex v (for tetrahedron, each face is opposite a unique vertex), then:
+- F_{123} ↔ deficit angle at vertex 4
+- F_{124} ↔ deficit angle at vertex 3
+- F_{134} ↔ deficit angle at vertex 2
+- F_{234} ↔ deficit angle at vertex 1
+
+With F_{123} + F_{124} + F_{134} + F_{234} = 0 (boundary relation), sum of δ_v = 0? No, sum of δ_v = 4π (Gauss-Bonnet).
+
+So the correspondence is not direct. Let me try: δ_v = 2π - (sum of face angles at v)... in U(1), face angles at v are not defined.
+
+Alternatively: δ_v = π - F_{opposite face}? For regular tetrahedron, F_{123} = 0 (no flux), δ_4 = π. So δ_4 = π - F_{123}? Then sum of δ = 4π - sum of F = 4π - 0 = 4π ✓. But if F ≠ 0, then sum of δ ≠ 4π.
+
+Hmm, so this doesn&#x27;t match either.
+
+I think the honest conclusion is: **the U(1) tetrahedron model is a valid lattice gauge theory, but it does not directly correspond to Regge calculus. The &quot;curvature at vertex&quot; analog is trivial (zero for pure gauge), and the &quot;curvature at face&quot; analog has no natural metric interpretation.**
+
+The parallels are at the level of:
+- Gauss law at vertex ↔ Einstein constraint (kinematic)
+- Wilson loop (gauge-invariant observable) ↔ holonomy (Regge)
+- Gauge algebra structure
+
+But no derivation of metric from gauge field, and no derivation of dynamics.
+
+Let me now just write the response clearly. I&#x27;ll do:
+
+1. Concrete calculation for Z_2 tetrahedron (easiest to see).
+2. General Z_N / U(1).
+3. What the parallel to GR gives.
+4. What&#x27;s missing (metric, dynamics).
+5. Next steps.
+
+Actually let me also think: could we ADD metric-like structure? E.g., assign each edge a length L_e, and relate to U(1) phase via something? But this is arbitrary, same as before.
+
+Or: could we use &quot;dual&quot; of U(1) gauge theory = &quot;magnetic&quot; scalar field on faces. Then the metric might come from the gradient of the scalar. Hmm.
+
+Actually: in 2D, U(1) gauge theory is dual to a free scalar field. The scalar lives on dual vertices = primal faces. If we say &quot;scalar field on faces&quot; → &quot;coordinates of dual vertices&quot;, then the dual triangulation has a natural &quot;coordinate&quot; from the scalar. But this is a stretch.
+
+Hmm. Let me think about what&#x27;s the most honest and helpful thing to present.
+
+I think:
+1. Compute Z_2 tetrahedron: 8 states, Wilson loops, etc.
+2. Show &quot;vertex curvature&quot; = 0 (pure gauge) or = charge (with matter).
+3. Discuss parallels to GR.
+4. Identify the missing pieces: metric, dynamics.
+5. Suggest next: add matter (charges) and compute &quot;deficit angles&quot; as charges. Or add Kogut-Susskind Hamiltonian.
+
+Let me also try to compute something nontrivial for the Z_2 case with matter. Actually, let me see if I can do a clean computation.
+
+For Z_2 gauge theory on tetrahedron with a Z_2 charge at each vertex:
+- Charge at vertex v: n_v ∈ {0, 1} (Z_2 valued)
+- Gauss law: (product of outgoing phases) × e^{iπ n_v} = 1, i.e., sum of phases + π n_v = 0 (mod 2π)
+- In Z_2: product of edge phases (outgoing from v) × (-1)^{n_v} = 1
+- Hmm, Z_2 gauge field: e^{iθ_e} ∈ {±1}. Z_2 charge: q_v ∈ {±1}.
+- Gauss law: (product of edge phases at v) × q_v = 1
+
+For total charge: sum of all q_v = 1 (on closed surface, total charge must be zero). So configurations with total charge ≠ 0 are not allowed.
+
+For tetrahedron: 4 vertices with charges, sum = 0 (in Z_2 = product = 1). So q_1 q_2 q_3 q_4 = 1. 3 independent charges.
+
+For each charge assignment (8 possible), there&#x27;s a gauge sector.
+
+Physical Hilbert space dimension: N^6 / N^3 (gauge) × (charge sector)... wait, charges are external parameters, not summed over.
+
+With fixed charges q_v, physical Hilbert space dimension: N^6 / N^3 = N^3 (same as pure gauge). But the &quot;deficit angle&quot; (dual Wilson loop) at v = q_v (nontrivial, since we set q_v).
+
+So: deficit angle at v = q_v (or π if q_v = -1, 0 if q_v = +1, for Z_2).
+
+Hmm, wait: dual Wilson loop at v = product of edge phases at v = (gauge constraint) × q_v = 1 × q_v = q_v.
+
+Actually: Gauss law says (product of edge phases at v) × q_v = 1. Wait, I need to be careful with sign convention.
+
+Standard Z_2 Gauss law: (product of σ_z at v) = q_v. If we set q_v = 1 for no charge, q_v = -1 for charge.
+
+Then: dual Wilson loop at v = product of σ_z at v = q_v.
+
+For pure gauge: q_v = 1, dual Wilson loop = 1 (trivial).
+For charge at v: q_v = -1, dual Wilson loop = -1 (nontrivial).
+
+So &quot;vertex deficit angle&quot; = &quot;charge at v&quot; in this model. This IS nontrivial when matter is added.
+
+But: this is just the gauge constraint, not a &quot;geometric&quot; deficit angle. The &quot;deficit angle&quot; is a re-interpretation, not a derivation from geometry.
+
+For the Regge comparison: δ_v = π for regular tetrahedron. In Z_2 language: δ_v = π corresponds to Wilson loop = -1. If we set q_v = -1, we get &quot;deficit angle = π&quot; — matches regular tetrahedron!
+
+So: **Z_2 gauge theory with charge at each vertex (q_v = -1 for all v) gives dual Wilson loop = -1 at each vertex, corresponding to δ_v = π (regular tetrahedron).**
+
+Sum: 4 × π = 4π ✓ (Gauss-Bonnet).
+
+Nice! This works as a &quot;Regge&quot; analogy.
+
+But: this is a pure kinematic assignment. We set q_v = -1 by hand. Nothing derives it from dynamics. And &quot;deficit angle&quot; is just a relabeling of the charge.
+
+Let me compute more concretely.
+
+For Z_2 tetrahedron with q_v = -1 at all 4 vertices:
+- Gauss law at each v: (product of σ_z at v) = -1
+- Total charge: 4 × (-1) = +1, so sum = 0 mod 2 ✓ (allowed)
+- Physical Hilbert space: N^6 / N^3 = 8 states
+- These 8 states: labeled by face Wilson loops W_f ∈ {±1}, with constraint (product of 4 W) = 1 (to be verified)
+
+Actually the constraint on Wilson loops might involve the charges. Let me check.
+
+Boundary relation: W_{123} W_{124} W_{134} W_{234} = (product of all face loops) — earlier we showed this = 1 (with proper orientation).
+
+But if charges are inserted, does this change?
+
+Hmm, the boundary relation is a purely kinematic identity of Wilson loops (from the fact that ∂² = 0 on chain complex). It doesn&#x27;t change with charges.
+
+So: 4 Wilson loops with product = 1 → 3 independent → 8 states. ✓
+
+For each state (choice of 3 independent Wilson loops), the 4th is determined.
+
+Now: does this match Regge with δ_v = π? In Regge, δ_v = π for all 4 vertices (regular tetrahedron). But we have 3 independent Wilson loops = 3 independent &quot;deficit angles&quot;. So there&#x27;s a 1-to-1 match if we identify W_f ↔ δ_{f*} (dual).
+
+For regular tetrahedron: W_f = -1 for all faces (if we interpret δ_{f*} = π as W_f = e^{iπ} = -1). Then 4 × (-1) = +1 = product constraint ✓.
+
+So: **regular tetrahedron ↔ all Wilson loops = -1 state in Z_2 gauge theory.** And this is 1 of the 8 states. ✓
+
+The other 7 states correspond to other geometries (with non-regular tetrahedron).
+
+Now: which geometry corresponds to which state?
+- W_f = (+,+,+,+): &quot;flat tetrahedron&quot; — but we can&#x27;t have flat tetrahedron in 3D! Wait, tetrahedron on sphere topologically must have sum δ_v = 4π. If all W_f = +1, then δ_{f*} = 0 for all f, so sum δ = 0 ≠ 4π. Contradiction?
+
+Hmm, but the sum rule is different for primal vs dual. Let me check.
+
+Actually: for tetrahedron, &quot;sum of deficit angles at vertices = 4π&quot; is for the primal. In dual, &quot;sum of curvature at dual vertices&quot; = 4π too (same manifold).
+
+But we&#x27;re not computing &quot;curvature at dual vertices&quot; — we&#x27;re computing Wilson loops around faces. Which is curvature on face f (primal) = curvature at dual vertex f*.
+
+So sum of Wilson loop &quot;curvatures&quot; = sum of (dual curvature) = 4π.
+
+But Wilson loops are just phases (Wilson loops = exp(i∮A)), and the &quot;sum&quot; of them isn&#x27;t necessarily 4π.
+
+Wait, in Z_2, each Wilson loop is ±1. The &quot;sum&quot; isn&#x27;t π times something.
+
+I think the correspondence &quot;sum of deficit angles = 4π&quot; doesn&#x27;t translate directly to &quot;sum of Wilson loop phases = 4π&quot; because the correspondence is only at the level of &quot;kinematics&quot;: Wilson loop is gauge-invariant observable, deficit angle is geometric quantity. Different objects.
+
+OK let me just present this carefully:
+
+1. Z_2 tetrahedron: 8 states, 4 Wilson loops with product = 1 constraint.
+2. &quot;Vertex deficit angle&quot; analog = dual Wilson loop = Gauss law at v = charge at v. For pure gauge, trivially 0.
+3. With charge q_v = -1 at each vertex: dual Wilson loop = -1 = &quot;δ_v = π&quot; (regular tetrahedron analogy).
+4. But this is a KINEMATIC assignment, not derived from dynamics.
+5. Missing: metric, dynamics.
+
+Now: could we ADD dynamics (Kogut-Susskind Hamiltonian) and see if the state with q_v = -1 is preferred?
+
+Kogut-Susskind Hamiltonian for Z_2:
+H = -J sum_f (product of σ_z around face f) - h sum_e σ_x(e)
+
+Ground state: superposition of configurations, not just Wilson loop eigenstates.
+
+Hmm, so adding dynamics gives different physics. The ground state would be some superposition.
+
+But the ground state won&#x27;t have definite &quot;deficit angles&quot; — it&#x27;s a superposition.
+
+So even with dynamics, we don&#x27;t get definite &quot;geometries.&quot;
+
+Unless we add a &quot;classical limit&quot; or some selection rule.
+
+OK, I think the presentation should be:
+
+1. Concrete Z_2 calculation.
+2. What parallels to Regge / GR exist (kinematic).
+3. What&#x27;s missing (metric, dynamics, derivation).
+4. Next steps: add matter (charge), compute &quot;deficit angle&quot; spectrum.
+
+Let me also try to see if there&#x27;s something more interesting: 
+
+In Z_2 gauge theory, the &quot;electric&quot; and &quot;magnetic&quot; sectors:
+- Electric: σ_x(e) operators
+- Magnetic: σ_z(e) around faces (Wilson loops)
+
+Commutation: [σ_x(e), W_f] = ±... nontrivial if e ∈ ∂f.
+
+This is the standard Z_2 lattice gauge theory structure.
+
+For tetrahedron: 6 edges, 4 faces. Each edge belongs to 2 faces, each face has 3 edges.
+
+Electric operators: 6 σ_x(e). Magnetic: 4 W_f. But Gauss law: 4 constraints (3 independent), so 3 independent &quot;electric&quot; operators remain at vertices... hmm no.
+
+Let me reconsider. In Z_2 gauge theory, Gauss law at v says: product of σ_z(e) at v = q_v (charge).
+
+If q_v = 1 (no charge), then product of σ_z(e) at v = 1. This is a constraint on the magnetic sector.
+
+Wait, actually in Z_2 gauge theory, Gauss law involves σ_z: G_v = ∏_{e∋v} σ_z(e). Constraint: G_v |ψ⟩ = q_v |ψ⟩.
+
+So Gauss law constrains the magnetic sector (σ_z eigenstates).
+
+For pure gauge (q_v = 1): G_v |ψ⟩ = |ψ⟩ for all v. This restricts the magnetic configurations.
+
+Physical states: superpositions of σ_z eigenstates satisfying G_v = 1.
+
+Dimension: 2^6 / 2^3 = 8. ✓ (3 independent Gauss laws)
+
+Energy eigenstates: Kogut-Susskind H = -J sum_f (∏_{e∈∂f} σ_z(e)) - h sum_e σ_x(e).
+
+Ground state: depends on J/h.
+
+For strong coupling (J &gt;&gt; h): magnetic eigenstates are favored, ground state is a magnetic eigenstate (no flux). Wilson loops W_f = +1.
+
+For weak coupling (J &lt;&lt; h): electric eigenstates favored, ground state is a superposition of many magnetic configs.
+
+In neither case is &quot;regular tetrahedron&quot; (W_f = -1 all f) the ground state.
+
+So dynamics doesn&#x27;t select &quot;regular tetrahedron&quot; in this model.
+
+OK.
+
+Let me also think: could we add a &quot;metric&quot; from some additional structure?
+
+In Regge calculus, edge lengths are the metric data. In Z_2 gauge theory, edges have &quot;phase&quot; σ_z = ±1, no length.
+
+Hmm. Unless we add a scalar field on edges to represent length. But then it&#x27;s a new field, not from gauge theory.
+
+OK, final structure:
+
+Let me also mention: in 2+1D U(1) gauge theory (i.e., 3D spacetime with 2 spatial dimensions), there&#x27;s a possibility of relating to 2+1D gravity via Chern-Simons. But this is a specific case, and it&#x27;s topological, not Regge.
+
+Actually: in 2+1D, Einstein-Hilbert gravity IS a Chern-Simons theory (with gauge group ISO(2,1) or SO(2,1) × SO(2,1)). The &quot;connection&quot; is the spin connection + frame field.
+
+In 2+1D pure gauge theory with group ISO(2,1): this IS 2+1D gravity. So &quot;U(1) gauge theory on tetrahedron&quot; could be seen as a 2+1D spacetime toy model where the 2D spatial slice is the tetrahedron and time is another direction.
+
+But ISO(2,1) ≠ U(1). The &quot;gauge group&quot; for gravity is much richer.
+
+So: if we want to see gravity emerge from lattice gauge theory, we need non-abelian gauge group (ISO(2,1) for 2+1D). U(1) is too simple.
+
+For 2+1D gravity: Pontryagin action ∫ Tr(F ∧ F) with F = dA + A², A = connection for ISO(2,1).
+
+For tetrahedron discretization: this would be &quot;ISO(2,1) gauge theory on tetrahedron&quot; — each edge has a group element g_e ∈ ISO(2,1) (rotation + translation).
+
+Then: holonomy around face = product of g_e&#x27;s = curvature + torsion.
+
+For 2+1D gravity: &quot;curvature&quot; = deficit angle at vertex (in 2D spatial slice). &quot;Torsion&quot; = ...
+
+This is the proper direction: replace U(1) by ISO(2,1) and get 2+1D gravity.
+
+For our model: this is a big step but conceptually clear.
+
+Hmm, but the user asked to proceed with the U(1) tetrahedron. Let me first do that, then point toward ISO(2,1).
+
+OK let me structure my response:
+
+## 1. Setup: Z_2 gauge theory on tetrahedron
+
+- 6 edges with Z_2 (σ_z = ±1)
+- 4 faces, each with Wilson loop W_f
+- 4 vertices with Gauss law G_v
+
+## 2. Physical Hilbert space
+
+- Before constraint: 2^6 = 64
+- 3 independent Gauss laws
+- Physical: 2^3 = 8
+
+## 3. Wilson loop algebra
+
+- 4 W_f with product = 1 (boundary)
+- 3 independent
+- Eigenvalues ±1
+
+## 4. &quot;Vertex deficit angle&quot;
+
+- Dual Wilson loop at v = product of σ_z at v = G_v = q_v
+- Pure gauge: q_v = 1 (trivial)
+- Charge q_v = -1: &quot;δ_v = π&quot; (analog to regular tetrahedron)
+
+## 5. Comparison to Regge
+
+- Regge tetrahedron: 4 vertices, 4 δ_v with sum = 4π, 3 independent
+- Z_2 tetrahedron: 4 faces, 4 W_f with product = 1, 3 independent
+- Match via duality face ↔ vertex
+
+## 6. What&#x27;s missing
+
+- No metric (edge lengths)
+- No dynamics (Kogut-Susskind doesn&#x27;t select regular tetrahedron)
+- No derivation of GR from gauge theory (needs non-abelian gauge group ISO(2,1))
+
+## 7. Next step: ISO(2,1) gauge theory for 2+1D gravity
+
+- Replace U(1) with ISO(2,1) (Poincaré group in 2+1D)
+- Edge holonomy = rotation + translation
+- Curvature around face ↔ deficit angle
+- Torsion ↔ ...
+
+Let me write this out now.</div></div></div></details>
+          <div class="md-body"><p>Tein laskun. Z_2-gauge-teoria tetraedrillä on pieni, täysin laskettavissa oleva malli, jossa on <strong>aito paikallinen gauge-symmetria ja Wilson-viivat</strong>. Tulos on, että paralleeli Regge-laskuun syntyy mutta vain kinemaattisella tasolla; dynamiikka ja metriikka puuttuvat edelleen, ja jatko osoittaa kohti ISO(2,1)-gauge-teoriaa.</p>
+<hr>
+<h2>1. Malli: Z_2-gauge-teoria tetraedrillä</h2>
 <ul>
-<li><a href="#1-lahtotiedot">1. Lähtötiedot</a></li>
-<li><a href="#2-kompressio-xmathblock9x">2. Kompressio \(A=P_W U_{\rm loop}P_W|_W\)</a></li>
-<li><a href="#3-dressattu-holonomia-ja-sen-kokonaisvaihe">3. Dressattu holonomia ja sen kokonaisvaihe</a></li>
-<li><a href="#4-ongelma-disphenoiditilan-vaihe-ei-ole-puhdas">4. Ongelma: disphenoiditilan vaihe ei ole puhdas</a></li>
-<li><a href="#5-dressaus-joka-askeleella-vs-dressaus-lopussa">5. "Dressaus joka askeleella" vs "dressaus lopussa"</a></li>
-<li><a href="#6-diagnoosi-miksi-lqg-analogia-ei-toimi">6. Diagnoosi: miksi LQG-analogia ei toimi</a></li>
-<li><a href="#7-konkreettinen-seuraava-askel-xmathblock39x-hilagauge-teoria-tetraedrilla">7. Konkreettinen seuraava askel: \(U(1)\)-hilagauge-teoria tetraedrillä</a></li>
+<li>6 särmää, kullakin Z_2-muuttuja \(\sigma_e^z\in\{\pm1\}\)</li>
+<li>4 tahkoa, kullakin Wilson-silmukka
+  \[
+  W_f=\prod_{e\in\partial f}\sigma_e^z
+  \]</li>
+<li>4 kärkeä, kussakin Gauss-laki
+  \[
+  G_v=\prod_{e\ni v}\sigma_e^z=q_v
+  \]
+  missä \(q_v\in\{\pm1\}\) on Z_2-varaus kärjessä (pure gauge: \(q_v=+1\)).</li>
 </ul>
+<p>Kärjet 1,...,4, särmät (12),(13),(14),(23),(24),(34). Riippumattomia Gauss-lakeja on 3 (tulo kaikista neljästä = 1 identtisesti suljetulla pinnalla, joten yksi on redundantti, ja suljetulla pinnalla kokonaisvaraus \(\prod_v q_v=1\)).</p>
+<h2>2. Fysikaalinen Hilbertin avaruus</h2>
+<ul>
+<li>Ennen constraintia: \(2^6=64\)</li>
+<li>3 riippumatonta Gauss-lakia</li>
+<li>Fysikaalinen avaruus: \(2^6/2^3=8\)-ulotteinen</li>
+</ul>
+<p>Tämä on pieni ja eksakti.</p>
+<h2>3. Wilson-silmukka-algebra</h2>
+<p>Neljä \(W_f\):ää (\(f=123,124,134,234\)) toteuttavat reunasuhteen (simplikaalinen \(\partial^2=0\)):</p>
+<p>\[
+W_{123}\,W_{124}\,W_{134}\,W_{234}=1.
+\]</p>
+<p>Siis 3 riippumatonta \(W_f\):ää, kukin \(\pm1\). Ne virittävät 8-ulotteisen fysikaalisen avaruuden: \(2^3=8\). ✓</p>
+<p><strong>Konkreettinen havainto:</strong> fysikaalinen avaruus on täsmälleen Wilson-silmukoiden yhteisten ominaistilojen joukko. Yksi tila on \(W_f=(+,+,+,+)\) ("ei vuota") ja 7 muuta ovat eri vuokonfiguraatioita.</p>
+<h2>4. Kärkikohtainen "deficit angle"</h2>
+<p>Duaalinen Wilson-silmukka kärjen \(v\) ympäri on määritelmällisesti</p>
+<p>\[
+D_v=\prod_{e\ni v}\sigma_e^z = G_v = q_v.
+\]</p>
+<p>Siis:</p>
+<ul>
+<li><strong>Pure gauge (\(q_v=+1\)):</strong> \(D_v=+1\), "deficit angle = 0". Kärkikaarevuus on triviaali Gauss-lain takia.</li>
+<li><strong>Varaus \(q_v=-1\):</strong> \(D_v=-1\), "deficit angle = π".</li>
+</ul>
+<p>Regge-tetraedri: jokaisessa kärjessä \(\delta_v=\pi\) (3 × 60° = 180°, \(\delta=2\pi-\pi=\pi\)). Summa \(\sum_v\delta_v=4\pi\) (Gauss–Bonnet). Tämä vastaa <strong>Z_2-tilaa, jossa \(q_v=-1\) kaikille \(v\)</strong>. Kokonaisvaraus \(\prod_v q_v=+1\) ✓.</p>
+<h2>5. Paralleeli Regge-laskuun</h2>
+<table>
+<thead>
+<tr>
+<th>Regge-tetraedri</th>
+<th>Z_2-gauge-teoria tetraedrillä</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4 kärkeä, \(\delta_v\)</td>
+<td>4 kärkeä, duaalinen \(D_v=G_v\)</td>
+</tr>
+<tr>
+<td>\(\sum_v\delta_v=4\pi\)</td>
+<td>\(\prod_v D_v=1\) (automaattinen)</td>
+</tr>
+<tr>
+<td>3 riippumatonta \(\delta_v\)</td>
+<td>3 riippumatonta Gauss-lakia</td>
+</tr>
+<tr>
+<td>4 tahkoa, "tahokulmat"</td>
+<td>4 \(W_f\), \(\prod_f W_f=1\)</td>
+</tr>
+<tr>
+<td>3 riippumatonta \(W_f\)</td>
+<td>3 riippumatonta \(W_f\)</td>
+</tr>
+</tbody>
+</table>
+<p>Kärkikohtainen deficit angle on duaalinen Wilson-silmukka, ja <strong>täsmälleen sama rakenne</strong> (4 objektia, 3 riippumatonta) löytyy sekä Regge-laskusta että Z_2-gauge-teoriasta. Yhteys on kuitenkin <strong>kinemaattinen</strong>: \(D_v\) on varaus, ei geometrinen suure.</p>
+<h2>6. Mitä tämä ratkaisi ja mitä ei</h2>
+<p><strong>Ratkaisi:</strong></p>
+<ul>
+<li>Dressausongelma (Q4f) <strong>katoaa</strong>: Wilson-silmukat ovat automaattisesti gauge-invariantteja, ei projektiota tarvita, unitaarisuus säilyy.</li>
+<li>Kärkikohtainen "kaarevuus" on olemassa ja laskettavissa: \(D_v=q_v\).</li>
+<li>Paikallinen gauge-symmetria antaa LQG:n kaltaisen rakenteen.</li>
+</ul>
+<p><strong>Ei ratkaissut:</strong></p>
+<ul>
+<li><strong>Metriikka:</strong> Z_2-gauge-teoriassa särmillä ei ole pituutta, tahoilla ei ole kulmaa. \(\delta_v=\pi\) on vain nimitys varaukselle \(q_v=-1\).</li>
+<li><strong>Dynamiikka:</strong> Kogut–Susskind-Hamiltonin
+  \[
+  H=-J\sum_f W_f - h\sum_e \sigma_e^x
+  \]
+  ei suosi "säännöllistä tetraedriä" (\(W_f=-1\) kaikille \(f\)) missään parametrirajalla. Se on vain yksi 8 tilasta.</li>
+<li><strong>Yhteys Einsteinin yhtälöihin:</strong> Gauss-laki \(G_v=q_v\) on <strong>kinemaattinen</strong> rakenne (constraint), ei dynamiikka. Einsteinin yhtälö on differentiaaliyhtälö, ei constraint.</li>
+<li><strong>Yhteys Regge-toimintaan:</strong> Regge-toiminta \(S=\sum_v\delta_v A_v\) vaatii tahojen pinta-alat \(A_v\), joita Z_2-mallissa ei ole.</li>
+</ul>
+<h2>7. Seuraava luonteva askel: ISO(2,1)-gauge-teoria</h2>
+<p>Z_2 (tai U(1)) on liian köyhä: se antaa vain "varauksen kärjessä", ei "kulmadefektiä". Se mitä Regge-laskussa tarvitaan on <strong>kiertymä</strong>, ja kiertymä vaatii <strong>ei-abelilaisen</strong> gauge-ryhmän.</p>
+<p>2+1-ulotteisessa gravitaatiossa Einstein–Hilbert-toiminta on täsmälleen <strong>ISO(2,1)-Chern–Simons-teoria</strong> (tai SO(2,1)×SO(2,1)):</p>
+<p>\[
+S=\int \mathrm{Tr}\!\left(A\wedge dA+\tfrac23 A\wedge A\wedge A\right),
+\qquad
+A\in\mathfrak{iso}(2,1).
+\]</p>
+<p>Tetraedrillä:</p>
+<ul>
+<li>kullakin särmällä \(g_e\in \mathrm{ISO}(2,1)\) (rotaatio + translaatio)</li>
+<li>kunkin tahon holonomia \(g_f=\prod_{e\in\partial f}g_e\) = kiertymä + käännös</li>
+<li><strong>kiertymäosan kulma</strong> on suoraan verrannollinen Regge-deficit-angleen \(\delta_v\) (duaalisesti)</li>
+<li>translaatio-osa = torsion</li>
+</ul>
+<p>Tämä on <strong>täsmälleen se rakenne, jota tarvitaan</strong>: paikallinen gauge-symmetria, ei-abelilainen holonomia, kulma joka redusoituu Regge-deficit-angleen, ja (2+1)D:ssä jopa dynaaminen toiminta valmiina.</p>
+<p>Se on kuitenkin <strong>eri malli</strong> kuin Z_2: siinä on jatkuva gauge-ryhmä, ja holonomia on 6-parametrinen ISO(2,1)-alkio. Lasku on raskaampi, mutta periaatteessa suora: vaihda Z_2 → ISO(2,1), laske holonomiat, poimi kiertymäkulmat, vertaa Regge-laskuun.</p>
+<h2>8. Yhteenveto Q4:stä</h2>
+<p>Z_2-tetraedri antoi:</p>
+<ul>
+<li>\(\checkmark\) paikallinen gauge-symmetria</li>
+<li>\(\checkmark\) Wilson-silmukat, dressaus, unitaarisuus</li>
+<li>\(\checkmark\) kärkikohtainen "kaarevuus" = \(q_v\)</li>
+<li>\(\checkmark\) täsmällinen vastaavuus Regge-laskun <strong>rakenteeseen</strong> (4 kohdetta, 3 riippumatonta)</li>
+<li>\(\times\) metriikka (särmäpituudet puuttuvat)</li>
+<li>\(\times\) dynamiikka (ei toimintoa, ei Einsteinin yhtälöitä)</li>
+<li>\(\times\) yhteys Regge-toimintaan (pinta-alat puuttuvat)</li>
+</ul>
+<p>Seuraava askel on siis <strong>ISO(2,1)-gauge-teoria tetraedrillä</strong>: siinä on ei-abelilainen holonomia, joka redusoituu Regge-deficit-angleen, ja 2+1D:ssä on valmis Chern–Simons-toiminta. Se on ensimmäinen malli tässä ketjussa, jossa <strong>sekä kinematiikka että dynamiikka</strong> ovat olemassa ja Regge-raja on ymmärrettävissä.</p>
+<p>Jos haluat, seuraavaksi voi laskea ISO(2,1)-holonomian yhdelle taholle ja näyttää, että sen rotaatio-osa on \(\delta_v\) ja että Chern–Simons-toiminta redusoituu Regge-toimintoon.</p></div>
+          
+          
+        </section>
+
+        <nav class="pager"><a href="016.html">← #016</a><a href="../index.html">↑ Arkisto</a><a href="018.html">#018 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
 </div>
-</nav>
-<div class="content-card"><p>Tein laskun τ=π/2-pisteessä, \(J=\omega/2\), yhden alaspin-spinin sektorissa. Tulos on osittain positiivinen: <strong>"dressattu holonomia" on olemassa ja kanoninen, mutta se ei anna puhdasta vaihetta disphenoiditilalle.</strong> Se kertoo myös, miksi LQG-analogia ei toimi sellaisenaan.</p>
-<hr />
-<h2 id="1-lahtotiedot">1. Lähtötiedot</h2>
-<p>Aiemmasta:</p>
-<p>\[
-U_{\rm loop}=U_{42}U_{34}U_{23},\qquad
-U_{\rm loop}e_1=a^9e_1,\ U_{\rm loop}e_2=a^3e_2,\ U_{\rm loop}e_3=a^5e_4,\ U_{\rm loop}e_4=a^7e_3,
-\]</p>
-<p>\(a=e^{-i\pi/4}\), \(a^3=-ia\). Constraint-avaruus \(W=u^\perp\), \(u=(1,1,1,1)\), kanta \(w_1=(e_1-e_2)/\sqrt2\), \(w_2=(e_3-e_4)/\sqrt2\), \(w_3=u_\perp\) (disphenoiditila).</p>
-<h2 id="2-kompressio-xmathblock9x">2. Kompressio \(A=P_W U_{\rm loop}P_W|_W\)</h2>
-<p>Suorat sisätulot antavat 3×3-matriisin kannassa \((w_1,w_2,w_3)\):</p>
-<p>\[
-A=\begin{pmatrix}
--\tfrac{i}{\sqrt2} &amp; 0 &amp; \tfrac12\\
-0 &amp; -\tfrac{\sqrt2}{2} &amp; -\tfrac12\\
--\tfrac{i}{2} &amp; -\tfrac12 &amp; 0
-\end{pmatrix}.
-\]</p>
-<p>Tarkistettavia lukuja:</p>
-<p>\[
-\det A=\frac{i}{2\sqrt2},\qquad
-\operatorname{Tr}A=-\frac{1+i}{\sqrt2},\qquad
-A^\dagger A\sim\{1/2,\ (3\pm\sqrt5)/4\}.
-\]</p>
-<p>Kaikki \(A^\dagger A\):n ominaisarvot positiivisia, joten \(A\) on kääntyvä ja polaarihajotelma \(V_W=\mathrm{polar}(A)=A(A^\dagger A)^{-1/2}\) on olemassa yksikäsitteisesti.</p>
-<h2 id="3-dressattu-holonomia-ja-sen-kokonaisvaihe">3. Dressattu holonomia ja sen kokonaisvaihe</h2>
-<p>Kanoninen "dressaus" = hajota \(U_{\rm loop}\) H:n eigensyytesiin, polaarihajota kussakin:</p>
-<p>\[
-U_{\rm dressed}=V_W\oplus v_u,
-\qquad
-V_W=\mathrm{polar}(A),\qquad
-v_u=\frac{\langle u,U_{\rm loop}u\rangle}{|\langle u,U_{\rm loop}u\rangle|}.
-\]</p>
-<p>Laskettuna:</p>
-<p>\[
-\langle u,U_{\rm loop}u\rangle=a^9+a^3=a+a^3=-i\sqrt2
-\quad\Rightarrow\quad
-v_u=-i.
-\]</p>
-<p>Ja determinantista:</p>
-<p>\[
-\det V_W=\frac{\det A}{|\det A|}=\frac{i/(2\sqrt2)}{1/(2\sqrt2)}=i.
-\]</p>
-<p>Siis <strong>koko \(W\)-sektorin holonomian kokonaisvaihe on \(\arg\det V_W=\pi/2\)</strong>. Tämä on kanoninen luku: determinantti on kantariippumaton, joten se ei riipu \(W\):n kantavalinnasta.</p>
-<h2 id="4-ongelma-disphenoiditilan-vaihe-ei-ole-puhdas">4. Ongelma: disphenoiditilan vaihe ei ole puhdas</h2>
-<p>Laskin myös</p>
-<p>\[
-\langle w_3,A\,w_3\rangle=\langle w_3,U_{\rm loop}w_3\rangle=0.
-\]</p>
-<p>Dispenoiditila \(w_3=(e_1+e_2-e_3-e_4)/2\) ei ole \(V_W\):n ominaisvektori, ja sen odotusarvo \(A\):n suhteen on nolla. Siksi "disphenoiditilan holonomiavaihe" ei ole suoraan luettavissa odotusarvosta.</p>
-<p>Kaksi mahdollista tulkintaa:</p>
-<ul>
-<li><strong>Kokonaisvaihe:</strong> \(\arg\det V_W=\pi/2\) on \(W\):n globaali holonomia. Se on kanoninen mutta ei liity erityisesti disphenoiditilaan.</li>
-<li><strong>Spektri:</strong> \(V_W\):n ominaisarvot jakautuvat yksikköympyrälle, ja niiden argumentit ovat yksittäisiä "kärkikohtaisia" vaiheita. En laskenut niitä käsin.</li>
-</ul>
-<p>Kumpikaan ei anna suoraa vastaavuutta Regge-laskun \(\delta_i=\pi\):hin.</p>
-<h2 id="5-dressaus-joka-askeleella-vs-dressaus-lopussa">5. "Dressaus joka askeleella" vs "dressaus lopussa"</h2>
-<p>Kokeilin myös kirjaimellista "dressausta joka askeleella":</p>
-<p>\[
-V_{ij}=\mathrm{polar}\bigl(P_W U_{ij}P_W|_W\bigr),
-\qquad
-V_{\rm loop}^{\rm step}=V_{42}V_{34}V_{23}.
-\]</p>
-<p>Tämä on unitaarinen \(W\):llä mutta <strong>ei yleisesti sama kuin \(V_W\)</strong>. Syy: polaarihajotelma ei kommutoi tulon kanssa. Eli</p>
-<p>\[
-\mathrm{polar}(ABC)\ne\mathrm{polar}(A)\,\mathrm{polar}(B)\,\mathrm{polar}(C).
-\]</p>
-<p>Kumpikaan ei ole selvästi "oikea". <strong>Tämä on itsessään diagnoosi:</strong> dressaus ei ole kanoninen LQG:n mielessä, koska meillä ei ole paikallista gauge-rakennetta, joka määräisi, missä järjestyksessä ja millä tavalla korjaukset tehdään.</p>
-<h2 id="6-diagnoosi-miksi-lqg-analogia-ei-toimi">6. Diagnoosi: miksi LQG-analogia ei toimi</h2>
-<p>LQG:ssa Wilson-viivan dressaus toimii, koska:</p>
-<ol>
-<li><strong>Paikallinen gauge-ryhmä</strong> (SU(2)) toimii jokaisessa kärjessä.</li>
-<li><strong>Gauss-laki</strong> \(\sum_e E_e=0\) generoi paikallisia gauge-muunnoksia.</li>
-<li><strong>Wilson-viiva</strong> on kovariantti: se muuntuu gauge-muunnoksissa yksinkertaisesti, ja siksi sen avulla voidaan "kuljettaa" operaattori gauge-invariantiksi.</li>
-</ol>
-<p>Meidän mallissamme:</p>
-<ol>
-<li>On vain <strong>yksi globaali constraint</strong> \(H\), ei paikallista gauge-ryhmää.</li>
-<li>\(H\) ei generoi mitään "paikallista muunnosta" kärjissä – se on koko systeemin ehto.</li>
-<li>\(U_{\rm loop}\) ei muunnu kovariantisti minkään ryhmän alla.</li>
-</ol>
-<p>Siksi "dressaus" redusoituu pelkäksi projektio+polaarihajotelmaksi, joka on kanoninen mutta ei kanna LQG:n rakennetta. <strong>Analogia katkeaa paikallisen gauge-symmetrian puutteeseen.</strong></p>
-<h2 id="7-konkreettinen-seuraava-askel-xmathblock39x-hilagauge-teoria-tetraedrilla">7. Konkreettinen seuraava askel: \(U(1)\)-hilagauge-teoria tetraedrillä</h2>
-<p>Jotta Wilson-viivan dressaus toimisi kuten LQG:ssa, tarvitaan malli, jossa on <strong>aito paikallinen gauge-rakenne</strong>. Luonnollinen askel on:</p>
-<ul>
-<li><strong>6 särmää</strong>, kullakin \(U(1)\)-vaihe \(\theta_e\in[0,2\pi)\).</li>
-<li><strong>4 kärkeä</strong>, kussakin Gauss-laki:
-  \[
-  \prod_{e\ni v} e^{i\theta_e}=1.
-  \]</li>
-<li><strong>Fysikaalinen Hilbertin avaruus</strong>: gauge-invariantit tilat.</li>
-<li><strong>Wilson-silmukka kärjen ympäri</strong>:
-  \[
-  W_v=\prod_{e\in\text{silmukka }v} e^{i\theta_e},
-  \qquad
-  \delta_v=\arg W_v.
-  \]</li>
-<li><strong>Dressaus on standardi</strong>: mikä tahansa ei-gauge-invariantti operaattori muunnetaan gauge-invariantiksi kertomalla Wilson-viivalla.</li>
-</ul>
-<p>Tämä malli on <strong>oikea hilagauge-teoria</strong>, ja siinä on:</p>
-<ul>
-<li>paikallinen gauge-symmetria (kussakin kärjessä),</li>
-<li>aidosti gauge-invariantti holonomia (Wilson-silmukka),</li>
-<li>luonnollinen "deficit angle" -tulkinta \(\delta_v\),</li>
-<li>standardi "dressing"-proseduuri.</li>
-</ul>
-<p>Se on <strong>eri malli</strong> kuin kubittispin-malli, mutta se on se rakenne, jota LQG-analogiasi vaatii. Kubittispin-malli oli askel kohti geometriaa korrelaatioista; \(U(1)\)-hilagauge-teoria on askel kohti holonomiaa kaarevuudesta.</p>
-<p>Jos haluat, seuraavaksi voi laskea <strong>\(U(1)\)-hilagauge-teorian tetraedrillä</strong>: Gauss-lain fysikaalisen avaruuden dimensio, Wilson-silmukoiden spektri ja niiden suhde tetraedrin geometriaan. Se on konkreettinen ja laskettavissa oleva seuraava askel, ja se vie Q4:n (kärkikohtainen kaarevuus) ja Q4f:n (dressatun holonomian olemassaolo) aidosti eteenpäin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (73.3 kt)</summary><div class="thinking-body tex2jax_ignore">The user wants me to develop option (C): &quot;dressed&quot; holonomy — a physical holonomy operator that includes constraint-surface-restoring correction after each step (analogous to open Wilson lines in LQG).
-
-Let me think about this carefully. In LQG, the Gauss constraint generates gauge transformations, and physical observables must be gauge-invariant. One way to build gauge-invariant quantities is to &quot;dress&quot; operators with Wilson lines or to use the group-averaging (projection onto gauge-invariant subspace).
-
-For our constraint system: we have constraint H acting on V (4-dim for the one-down-spin sector). The physical Hilbert space is W = ker H = u^⊥.
-
-The naive holonomy U_loop doesn&#x27;t preserve W. We want to &quot;dress&quot; it so that each step preserves W.
-
-Options for dressing:
-
-Project after each step: U_dressed = P U_42 P U_34 P U_23 P (Sandwich).
-
-Use a unitary in W that&#x27;s close to U_loop (polar decomposition).
-
-Use &quot;dressed&quot; edge operators: for each edge (ij), define U_ij^phys = P U_ij P + something to restore unitarity on W.
-
-Use a &quot;parallel transport&quot; defined via the constraint: project onto W at each step via a unitary U_ij^corr such that P U_ij^corr = U_ij^corr P and U_ij^corr restricts to a unitary on W.
-
-Let me think about the most natural construction. In constrained systems (e.g. Dirac quantization), physical operators are those commuting with the constraint (in operator form) or their projections. One way: use the &quot;dressed&quot; operator
-
-O_phys = lim_{T→∞} e^{-iHT} O e^{iHT} - ... no, that doesn&#x27;t work for exact constraint.
-
-Better: use the group-averaging over the constraint flow. But constraint is a single operator, not a group.
-
-Alternative: use &quot;unitary dressing&quot; via the polar decomposition. For each edge, given U_ij (unitary on V), define its &quot;compression&quot; to W: A_ij = P U_ij P|_{W}: W → W. Then polar decompose A_ij = V_ij |A_ij| with V_ij unitary on W. Then define the dressed holonomy as V_42 V_34 V_23 on W. This is a standard trick (compression + polar decomposition) to get a unitary on W.
-
-Let me actually compute this for our disphenoid state and τ=π/2. Or for general τ.
-
-Actually, let me be careful. The constraint space W is 3-dimensional. P U_ij P|_W is a 3×3 matrix. We can polar decompose it. Then compose the three.
-
-But wait: the naive P U_loop P is a product of these compressions. Let me compute.
-
-Actually, for the disphenoid state, we worked in the one-down-spin basis e_1,...,e_4 and W = u^⊥. Let me set up the calculation.
-
-Let me use a basis adapted to W: w_1 = e_1 - e_2 w_2 = e_3 - e_4 w_3 = (e_1+e_2-e_3-e_4)/2 (normalized... let me check)
-
-Actually let&#x27;s pick: w_1 = (e_1-e_2)/√2 w_2 = (e_3-e_4)/√2 w_3 = (e_1+e_2-e_3-e_4)/2
-
-Check orthogonal: ⟨w_1,w_2⟩ = (0+0-0+0)/2 = 0 ✓ ⟨w_1,w_3⟩ = (1+1)/2/√2·... let me compute: w_1 = (1,-1,0,0)/√2, w_3 = (1,1,-1,-1)/2. ⟨w_1,w_3⟩ = (1·1 + (-1)·1 + 0 + 0)/(√2·2) = 0 ✓ ⟨w_2,w_3⟩ = (0+0+(-1)(-1)+(-1)(-1))/(√2·2) = 2/(2√2) = 1/√2 ≠ 0.
-
-Let me fix w_3. Standard: w_3 = (1,1,-1,-1)/2, ⟨w_2,w_3⟩ = (0+0+1·(-1)+(-1)·(-1))/(√2·2)... wait let me redo.
-
-w_2 = (0,0,1,-1)/√2, w_3 = (1,1,-1,-1)/2.
-⟨w_2,w_3⟩ = (0·1 + 0·1 + 1·(-1) + (-1)·(-1))/(√2·2) = (-1+1)/(2√2) = 0 ✓.
-
-Sorry, I miscomputed. Let me redo: w_2 has components (0,0,1,-1)/√2. w_3 has (1,1,-1,-1)/2. Inner product: 0·1 + 0·1 + 1·(-1)/√2/2 + (-1)·(-1)/√2/2 = 0 + 0 - 1/(2√2) + 1/(2√2) = 0 ✓.
-
-OK good. So w_1, w_2, w_3 orthonormal basis of W.
-
-Now for the disphenoid state |ψ⟩ = (e_1+e_2-e_3-e_4)/2 = w_3. So |ψ⟩ = w_3.
-
-Now let me compute the &quot;compression&quot; of each edge operator U_ij to W.
-
-At τ=π/2: p=0, q=a=e^{-iπ/4}, c=a³=e^{-i3π/4}.
-
-U_ij at this point: U_ij e_i = c e_i? No wait, let me recompute. Earlier:
-
-At τ=π/2: a=e^{-iπ/4}, b=e^{i3π/4}=-a, p=(a+b)/2=0, q=(a-b)/2=a, c=e^{-i3π/4}=a³.
-
-Wait, but we said &quot;a=e^{-iπ/4}&quot; for the triplet m=0, and &quot;b=e^{i3π/2}·e^{iπ/2}=e^{i3π/4}&quot;. Let me re-examine.
-
-H_ij eigenvalues: 3/2, 1/2, -1/2, -3/2.
-U_ij = e^{-iH_ij τ}.
-
-For τ=π/2:
-
-triplet m=+1 (|↑↑⟩): eigenvalue 3/2, so U = e^{-i3π/4}
-
-triplet m=0: eigenvalue 1/2, U = e^{-iπ/4}
-
-triplet m=-1 (|↓↓⟩): eigenvalue -1/2, U = e^{+iπ/4}
-
-singlet: eigenvalue -3/2, U = e^{i3π/4}
-
-Wait I need to be careful. In my earlier notation:
-
-a = e^{-iτ/2} for triplet m=0
-
-b = e^{i3τ/2} for singlet
-
-c = e^{-i3τ/2} for triplet m=+1
-
-At τ=π/2:
-
-a = e^{-iπ/4}
-
-b = e^{i3π/4}
-
-c = e^{-i3π/4}
-
-Check: a·b = e^{-iπ/4}·e^{i3π/4} = e^{iπ/2} = i. Hmm.
-
-b/a = e^{iπ} = -1, so b = -a. ✓ c/a = e^{-i3π/4}/e^{-iπ/4} = e^{-iπ/2} = -i. So c = -ia = a·(-i) = e^{-iπ/4}·(-i)...
-
-e^{-i3π/4} vs -i·e^{-iπ/4} = e^{-iπ/2}·e^{-iπ/4} = e^{-i3π/4}. ✓ Good.
-
-At τ=π/2: p=0, q=a, and the &quot;outside&quot; phase is c=e^{-i3π/4}.
-
-U_ij = q(|i⟩⟨j|+|j⟩⟨i|) + c(sum outside) = a(|i⟩⟨j|+|j⟩⟨i|) + a³·(outside)
-
-Wait, but we need to be careful. The pair Hamiltonian has eigenstates:
-
-triplet m=0: (|↑↓⟩+|↓↑⟩)/√2
-
-singlet: (|↑↓⟩-|↓↑⟩)/√2
-
-In the one-down-spin sector (which is what we&#x27;re working in), the pair (i,j) with one down and one up: |↑_i ↓_j⟩ and |↓_i ↑_j⟩.
-
-|↑↓⟩+|↓↑⟩)/√2 = triplet m=0, eigenvalue 1/2 (since H_ij triplet m=0 = 1/2) |↑↓⟩-|↓↑⟩)/√2 = singlet, eigenvalue -3/2.
-
-U|triplet m=0⟩ = e^{-iτ/2}|triplet m=0⟩ = a|t_0⟩
-U|singlet⟩ = e^{+i3τ/2}|singlet⟩ = b|s⟩
-
-So U|↑↓⟩ = U(t_0+s)/√2 = (a·t_0 + b·s)/√2 = (a·(↑↓+↓↑)/√2 + b·(↑↓-↓↑)/√2)/√2 = ((a+b)↑↓ + (a-b)↓↑)/2 = p·|↑↓⟩ + q·|↓↑⟩
-
-where p=(a+b)/2, q=(a-b)/2. ✓ (matches earlier)
-
-Now for the &quot;outside&quot; spin configuration: if the pair (i,j) has both up or both down, but in the one-down-spin sector, this means the down spin is on some k∉{i,j}. Then H_ij on ↑↑ has eigenvalue 3/2, giving phase e^{-i3τ/2}=c. On ↓↓... but we never have ↓↓ in this sector. So c = e^{-i3τ/2}. ✓
-
-OK now at τ=π/2: p=0, q=a, c=a³.
-
-U_ij: |i⟩ → q|j⟩ + ... wait |i⟩ in one-down-spin basis means &quot;down at i, up elsewhere&quot;. So the pair (i,j): down at i, up at j → this is |↓_i ↑_j⟩ state. U maps this to q|j⟩ + p|i⟩ = 0·|i⟩ + a·|j⟩ (at τ=π/2).
-
-And if k is the down spin with k∉{i,j}: pair (i,j) is ↑↑ → c|k⟩ = a³|k⟩.
-
-So U_ij: |i⟩ → a|j⟩ (since p=0, q=a) |j⟩ → a|i⟩ |k⟩ → a³|k⟩ for k∉{i,j}
-
-Now P U_ij P as a map W→W. Let&#x27;s compute.
-
-w_1 = (e_1-e_2)/√2:
-U_23 w_1 = U_23(e_1-e_2)/√2 = (a³e_1 - a·e_3)/√2... wait, U_23: 2↔3 swap, 1→1 with phase c=a³, 4→4 with phase c=a³.
-
-U_23 e_1 = c e_1 = a³ e_1
-U_23 e_2 = a e_3
-So U_23 w_1 = (a³e_1 - a e_3)/√2.
-
-P: subtract mean. Mean = (a³ + 0 + (-a) + 0)/4 = (a³-a)/4.
-
-P U_23 w_1 = (a³e_1 - ae_3)/√2 - (a³-a)/4 · (e_1+e_2+e_3+e_4)
-
-Components: e_1: a³/√2 - (a³-a)/4 e_2: -(a³-a)/4 e_3: -a/√2 - (a³-a)/4 e_4: -(a³-a)/4
-
-Let me plug in a = e^{-iπ/4} = (1-i)/√2, a³ = e^{-i3π/4} = (-1-i)/√2.
-
-a³-a = (-1-i)/√2 - (1-i)/√2 = -2/√2 = -√2.
-(a³-a)/4 = -√2/4.
-
-e_1: a³/√2 + √2/4 = (-1-i)/(2) + √2/4 = (-1-i)/2 + √2/4 e_2: √2/4 e_3: -a/√2 + √2/4 = -(1-i)/2 + √2/4 = (-1+i)/2 + √2/4 e_4: √2/4
-
-Hmm, this is getting messy. Let me instead compute in the W basis directly.
-
-Actually, the more elegant thing: compress to W and polar decompose. Let&#x27;s denote A_ij = P U_ij P|_W.
-
-The polar decomposition of a 3×3 matrix A gives A = V |A| with V unitary.
-
-Let me try a different, cleaner approach: use the &quot;sandwich&quot; P U P directly (not polar decomposition) and see if there&#x27;s a natural &quot;dressed&quot; operator.
-
-Hmm, actually the user asked for option (C) which is &quot;dressed holonomy: define physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-So the dressing should restore the constraint at each step. Options:
-
-Sandwich/Pinching: U_dressed = P U_42 P U_34 P U_23 P acting on W. But this isn&#x27;t unitary.
-
-Polar decomposition at each step: U_ij^phys = polar decomposition of P U_ij P|_W → unitary on W. Then U_loop^phys = U_42^phys U_34^phys U_23^phys.
-
-Geometric mean / unitary compression: There&#x27;s a canonical way to &quot;compress&quot; a unitary to a subspace via the polar decomposition.
-
-Let me think about which is most natural.
-
-In LQG, the &quot;dressed&quot; holonomy is the gauge-covariant holonomy that&#x27;s path-ordered with gauge transformations at each vertex. In our constrained setting, the analogy would be:
-
-W is the gauge-invariant subspace (kernel of constraint)
-
-Physical holonomy should be a unitary on W
-
-The canonical construction: given unitary U on V and projection P onto W, the &quot;compression&quot; is PUP. If PUP is invertible on W, we can polar decompose PUP|_W = V_D |PUP|_W with V_D unitary on W. This V_D is the &quot;unitary compression&quot; of U to W.
-
-But is PUP always invertible on W? For U near identity (small τ), PUP|_W ≈ I + i·O(τ)·(effective) which is close to identity, hence invertible. So locally yes.
-
-Let me compute this for the disphenoid and τ=π/2. But at τ=π/2, p=0, the operator U_ij is a &quot;swap&quot; that maps W to itself? Let&#x27;s check: U_23 maps W to W?
-
-U_23 w_1 = (a³e_1 - ae_3)/√2 which has components. For this to be in W, need sum = 0: a³ - a = -√2 ≠ 0. So NOT in W. So P U_23 P ≠ U_23 on W, and it doesn&#x27;t preserve W.
-
-Actually let me compute P U_23 P|_W in W basis.
-
-Let me set up the matrix. W has basis w_1, w_2, w_3.
-
-At τ=π/2 with a=e^{-iπ/4}, c=a³=e^{-i3π/4}:
-
-Let me carefully compute U_23 on the w-basis vectors:
-
-U_23 e_1 = c e_1 = a³ e_1
-U_23 e_2 = a e_3 (swap 2→3 with phase q=a, plus p=0 term)
-U_23 e_3 = a e_2
-U_23 e_4 = c e_4 = a³ e_4
-
-w_1 = (e_1-e_2)/√2:
-U_23 w_1 = (a³e_1 - a e_3)/√2
-
-w_2 = (e_3-e_4)/√2:
-U_23 w_2 = (a e_2 - a³ e_4)/√2
-
-w_3 = (e_1+e_2-e_3-e_4)/2:
-U_23 w_3 = (a³e_1 + a e_3 - a e_2 - a³ e_4)/2
-
-Now project each onto W:
-
-For any vector v = v_1e_1+v_2e_2+v_3e_3+v_4e_4, Pv = v - (Σv_k)/4 · u.
-
-P U_23 w_1: sum = (a³ - a)/√2 = (a³-a)/√2.
-a³-a = e^{-i3π/4} - e^{-iπ/4} = e^{-iπ/4}(e^{-iπ/2} - 1) = e^{-iπ/4}(-i - 1) = -e^{-iπ/4}(1+i) = -e^{-iπ/4}·√2·e^{iπ/4} = -√2·1 = -√2...
-
-Wait: 1+i = √2 e^{iπ/4}. So a³-a = -e^{-iπ/4}·√2·e^{iπ/4} = -√2·e^0·... no, e^{-iπ/4}·e^{iπ/4}=1. So a³-a = -√2. ✓
-
-So sum = -√2/√2 = -1. P U_23 w_1 = (a³e_1 - a e_3)/√2 + (1/4)(e_1+e_2+e_3+e_4).
-
-Hmm let me express in W basis. Any vector in W can be written as αw_1+βw_2+γw_3.
-
-Let me compute the inner products:
-
-⟨w_1, P U_23 w_1⟩ = ⟨w_1, U_23 w_1⟩ (since w_1∈W, P preserves inner product with W) = ⟨(e_1-e_2)/√2, (a³e_1 - ae_3)/√2⟩ = (1/2)(a³·1 - 0 - 0 + 0)... wait: (e_1-e_2)·(a³e_1 - ae_3) = a³·1 + (-1)·0...
-
-Actually ⟨e_1-e_2, a³e_1 - ae_3⟩ = a³⟨e_1,e_1⟩ - a⟨e_1,e_3⟩ - a³⟨e_2,e_1⟩ + a⟨e_2,e_3⟩ = a³ - 0 - 0 + 0 = a³.
-
-So ⟨w_1, P U_23 w_1⟩ = a³/2.
-
-⟨w_2, P U_23 w_1⟩ = ⟨w_2, U_23 w_1⟩ = ⟨(e_3-e_4)/√2, (a³e_1-ae_3)/√2⟩ = (1/2)(0-0-(-a)+0) = a/2.
-
-Wait: ⟨e_3, -ae_3⟩ = -a. ⟨e_4, -ae_3⟩ = 0. So = -a/2.
-
-Hmm. ⟨(e_3-e_4), (a³e_1 - ae_3)⟩ = a³·0 - a·1 - 0 + 0 = -a. So ⟨w_2, P U_23 w_1⟩ = -a/2.
-
-⟨w_3, P U_23 w_1⟩ = ⟨(e_1+e_2-e_3-e_4)/2, (a³e_1-ae_3)/√2⟩ = (1/2√2)(a³ - 0 - 0 + a) = (a³+a)/(2√2).
-
-a³+a = e^{-i3π/4}+e^{-iπ/4} = e^{-iπ/2}(e^{-iπ/4}+e^{iπ/4}) = -i·√2·cos(π/4) = -i·√2·(1/√2)·...
-
-e^{-i3π/4} = (-1-i)/√2, e^{-iπ/4} = (1-i)/√2. Sum = (0-2i)/√2 = -i√2.
-
-So (a³+a)/(2√2) = -i√2/(2√2) = -i/2.
-
-So the matrix element ⟨w_3, A_23 w_1⟩ = -i/2 where A_23 = P U_23 P|_W.
-
-Similarly, ⟨w_1, A_23 w_2⟩ = ⟨w_1, U_23 w_2⟩ = ⟨(e_1-e_2)/√2, (ae_2-a³e_4)/√2⟩ = (1/2)(0 - a - 0 + 0) = -a/2.
-
-⟨w_2, A_23 w_2⟩ = ⟨w_2, U_23 w_2⟩ = ⟨(e_3-e_4)/√2, (ae_2-a³e_4)/√2⟩ = (1/2)(0 - 0 - 0 + a³) = a³/2.
-
-Wait: ⟨e_3-e_4, ae_2-a³e_4⟩ = 0 - 0 - 0 + a³. Actually ⟨e_3,ae_2⟩=0, ⟨e_3,-a³e_4⟩=0, ⟨-e_4,ae_2⟩=0, ⟨-e_4,-a³e_4⟩=a³. Yes.
-
-⟨w_3, A_23 w_2⟩ = ⟨w_3, U_23 w_2⟩ = ⟨(e_1+e_2-e_3-e_4)/2, (ae_2-a³e_4)/√2⟩ = (1/2√2)(0 + a - 0 + a³) = (a+a³)/(2√2) = -i/2.
-
-⟨w_1, A_23 w_3⟩ = ⟨(e_1-e_2)/√2, (a³e_1+ae_3-ae_2-a³e_4)/2⟩ = (1/2√2)(a³ - (-a) - 0 + 0) = (a³+a)/(2√2) = -i/2.
-
-Wait: ⟨e_1-e_2, a³e_1+ae_3-ae_2-a³e_4⟩ = a³ + 0 - 0 + 0 - (0 + 0 - a + 0) = a³ + a. So = (a³+a)/(2√2) = -i/2. ✓
-
-⟨w_2, A_23 w_3⟩ = ⟨(e_3-e_4)/√2, ...⟩ = (1/2√2)(0+0+a·1 - 0 - 0+0+0+a³) = (a+a³)/(2√2) = -i/2.
-
-Hmm wait: ⟨e_3, ae_3⟩ = a, ⟨-e_4, -a³e_4⟩ = a³. So total = a+a³. And ⟨w_2,·⟩ = (a+a³)/(2√2) = -i/2.
-
-Wait but w_2 = (e_3-e_4)/√2. ⟨(e_3-e_4)/√2, (a³e_1+ae_3-ae_2-a³e_4)/2⟩ = (1/2√2)(a·1 - 0 + (-1)·(-a³)) ...
-
-Let me be systematic: ⟨e_3, v⟩ = v_3, ⟨e_4, v⟩ = v_4. v = (a³e_1+ae_3-ae_2-a³e_4)/2 has v_3 = a/2, v_4 = -a³/2. So ⟨e_3-e_4, v⟩ = a/2 - (-a³/2) = (a+a³)/2. Times 1/√2 = (a+a³)/(2√2) = -i/2. ✓
-
-⟨w_3, A_23 w_3⟩ = ⟨w_3, U_23 w_3⟩ (since w_3∈W) = ⟨(e_1+e_2-e_3-e_4)/2, (a³e_1+ae_3-ae_2-a³e_4)/2⟩ = (1/4)(a³·1 + (-1)·(-a) - 1·(a)...
-
-Hmm, let me just expand: ⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ = ⟨e_1, a³e_1⟩ + ⟨e_1, ae_3⟩ + ⟨e_1, -ae_2⟩ + ⟨e_1, -a³e_4⟩
-
-⟨e_2, a³e_1⟩ + ⟨e_2, ae_3⟩ + ⟨e_2, -ae_2⟩ + ⟨e_2, -a³e_4⟩
-
-⟨e_3, a³e_1⟩ - ⟨e_3, ae_3⟩ - ⟨e_3, -ae_2⟩ - ⟨e_3, -a³e_4⟩
-
-⟨e_4, a³e_1⟩ - ⟨e_4, ae_3⟩ - ⟨e_4, -ae_2⟩ - ⟨e_4, -a³e_4⟩
-
-= a³ + 0 + 0 + 0 + 0 + 0 - a + 0 - 0 - a - 0 - 0 - 0 - 0 - 0 + a³ = 2a³ - 2a
-
-So ⟨w_3, A_23 w_3⟩ = (2a³-2a)/4 = (a³-a)/2 = -√2/2·... wait, a³-a = -√2, so = -√2/2.
-
-Hmm, that&#x27;s real. Interesting.
-
-So the matrix A_23 = P U_23 P|_W in basis (w_1,w_2,w_3) is:
-
-A_23 = [[a³/2, -a/2, -i/2],
-[-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
-
-Wait, I need to double check the off-diagonal.
-
-A_23[1,1] = ⟨w_1, A_23 w_1⟩ = a³/2
-A_23[1,2] = ⟨w_1, A_23 w_2⟩ = -a/2
-A_23[1,3] = ⟨w_1, A_23 w_3⟩ = -i/2
-A_23[2,1] = ⟨w_2, A_23 w_1⟩ = -a/2
-A_23[2,2] = ⟨w_2, A_23 w_2⟩ = a³/2
-A_23[2,3] = ⟨w_2, A_23 w_3⟩ = -i/2
-A_23[3,1] = ⟨w_3, A_23 w_1⟩ = -i/2
-A_23[3,2] = ⟨w_3, A_23 w_2⟩ = -i/2
-A_23[3,3] = ⟨w_3, A_23 w_3⟩ = (a³-a)/2
-
-Let me verify: a=e^{-iπ/4}, a³=e^{-i3π/4}, a³-a=-√2.
-
-A_23[1,1] = e^{-i3π/4}/2 = (-1-i)/(2√2)
-A_23[3,3] = -√2/2 = -1/√2
-
-Hmm. Is A_23 Hermitian?
-A_23[1,1]* = (-1+i)/(2√2) ≠ A_23[1,1]. So NOT Hermitian. But U_23 is unitary so P U_23 P|_W need not be unitary (compression of unitary is generally not unitary).
-
-Now polar decompose A_23 = V|A_23|. Or we can use a different dressing scheme.
-
-Actually, let me reconsider. The user asked to try &quot;option C: dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-The key insight from LQG: physical (gauge-invariant) observables are constructed by dressing with Wilson lines. In our constrained setting, we need a notion of &quot;dressing&quot; that makes the holonomy unitary on W.
-
-Possible constructions:
-
-(a) Polar decomposition: A_ij = V_ij |A_ij|, use V_ij on W. Then U_loop^phys = V_42 V_34 V_23. This is unitary on W by construction.
-
-(b) Sandwich with insertion of P after each edge but keeping the unitary group structure: U_loop^phys = P U_42 P U_34 P U_23 P acting on W. Not unitary.
-
-(c) Renormalize: use P U P / ||P U P|| in some sense.
-
-(d) Use the constraint flow: since H generates evolution, define dressed U_ij = e^{iHθ} U_ij e^{-iHθ} for some θ, then project. If H commutes with itself, this doesn&#x27;t change anything on W... actually e^{iHθ} acts trivially on W (since H|_W=0), so this doesn&#x27;t help.
-
-(e) BCH/perturbative dressing: In limit of small τ, perturbatively correct U_ij by adding a term proportional to H to make [U_ij^phys, H]=0. Not tractable in closed form.
-
-Let me try (a) since it&#x27;s canonical and produces a unitary.
-
-Actually, before diving into polar decomposition numerically, let me think about what the disphenoid state gives.
-
-The disphenoid state |ψ⟩ = w_3. We want ⟨ψ| U_loop^phys |ψ⟩. This is the &quot;holonomy phase&quot; for that state.
-
-For the naive U_loop: ⟨w_3, U_loop w_3⟩ = ... let me compute.
-
-U_loop = U_42 U_34 U_23. Let me compute in V basis and then project.
-
-Hmm, this is getting quite involved. Let me think about whether there&#x27;s a simpler way to see this.
-
-Actually, the polar decomposition approach requires computing A_23, A_34, A_42, taking their polar decompositions on 3-dim W, then multiplying. Doable but tedious by hand.
-
-Let me try a different, more conceptual approach first.
-
-Observation: At τ=π/2, we found p=0, so U_ij swaps the spins in pair (i,j) with phase a, and leaves the &quot;outside&quot; spin alone with phase c=a³.
-
-Actually let me reconsider. In U_ij:
-
-|i⟩ → q|j⟩ + p|i⟩ = a|j⟩ (at τ=π/2)
-
-|j⟩ → q|i⟩ + p|j⟩ = a|i⟩
-
-|k⟩ → c|k⟩ = a³|k⟩ (k outside pair)
-
-So U_ij is essentially: &quot;swap i and j, and multiply outside by a³, and swap term gets a&quot;.
-
-Equivalently: U_ij = a·(swap_ij) + a³·(identity on complement) in some sense. Actually let me think.
-
-U_ij = q(|i⟩⟨j| + |j⟩⟨i|) + p(|i⟩⟨i| + |j⟩⟨j|) + c(I - |i⟩⟨i| - |j⟩⟨j|)
-
-At τ=π/2: p=0, q=a, c=a³. So:
-U_ij = a(|i⟩⟨j| + |j⟩⟨i|) + a³(I - |i⟩⟨i| - |j⟩⟨j|)
-
-Hmm. Let me check unitarity: (a·swap + a³·proj_outside)†(...) should be I.
-
-swap†=swap, swap²=I. proj_outside is projector onto span{k: k≠i,j}. swap·proj_outside = 0 (swap acts only on i,j; proj_outside acts only on complement). So U†U = |a|²·swap² + |a³|²·proj_outside² = |a|²·I_{ij} + |a³|²·proj_outside = I_{ij} + proj_outside = I_V. ✓ (since |a|=|a³|=1)
-
-Great. So U_ij at τ=π/2 is: swap in pair with phase a, times identity with phase a³ outside.
-
-Now: if we swap all three pairs (23), (34), (42), the net permutation is a 3-cycle. Let me check:
-
-Actually U_loop = U_42 U_34 U_23 (composition right to left).
-
-On a basis state e_k (single down spin at k):
-
-e_1:
-
-U_23: e_1 → c e_1 (1 outside pair 23) = a³ e_1
-
-U_34: e_1 → c e_1 = a³ e_1
-
-U_42: e_1 → a·e_1 (since 1 outside pair 42... wait, pair 42: |4⟩⟨2|+|2⟩⟨4| term. e_1 is in the &quot;outside&quot; complement. So a³ e_1.)
-
-Hmm wait, pair 42: pair is (4,2). e_1 is outside. So U_42 e_1 = a³ e_1.
-
-But U_23 e_1 = a³ e_1, U_34 e_1 = a³ e_1, U_42 e_1 = a³ e_1. So U_loop e_1 = a^9 e_1. ✓ (matches earlier &quot;a^9&quot;)
-
-e_2:
-
-U_23: e_2 → a e_3
-
-U_34: e_3 → a e_4
-
-U_42: e_4 → a e_2 (4 is in pair 42, maps to 2)
-
-So U_loop e_2 = a·a·a·e_2 = a³ e_2. ✓
-
-e_3:
-
-U_23: e_3 → a e_2
-
-U_34: e_2 → c e_2 = a³ e_2
-
-U_42: e_2 → a e_4
-
-So U_loop e_3 = a·a³·a·e_4 = a^5 e_4. ✓
-
-e_4:
-
-U_23: e_4 → c e_4 = a³ e_4
-
-U_34: e_4 → a e_3
-
-U_42: e_3 → c e_3 = a³ e_3
-
-So U_loop e_4 = a³·a·a³·e_3 = a^7 e_3. ✓
-
-Great, so U_loop e_1 = a^9 e_1, U_loop e_2 = a³ e_2, U_loop e_3 = a^5 e_4, U_loop e_4 = a^7 e_3.
-
-Hmm wait, U_loop maps e_3↔e_4 (with phases), and fixes e_1, e_2 (with phases). So it&#x27;s a permutation of {3,4} combined with phases.
-
-Now let&#x27;s compute P U_loop P|_W.
-
-Actually, better: since we want the &quot;dressed&quot; holonomy, and the natural thing is polar decomposition of the compression, let me compute A_loop = P U_loop P|_W directly.
-
-Actually the naive P U_loop P has been computed partially. But for the polar decomposition, I need the full 3×3 matrix in W basis.
-
-Actually, let me try yet another approach. In constrained systems, the &quot;dressed&quot; operator should satisfy [U_dressed, H] = 0. One way: average over the constraint flow.
-
-For a constraint H (single operator), the &quot;group averaging&quot; over the flow e^{iHt}:
-
-⟨ψ| U_dressed |ψ⟩ = ∫dt ⟨ψ| e^{iHt} U e^{-iHt} |ψ⟩ / ∫dt ...
-
-But for a bounded operator on finite-dim space, this diverges unless we normalize. Also for discrete spectrum, ∫ e^{iHt} U e^{-iHt} dt diverges (secular growth).
-
-Hmm, group averaging is subtle. Let me think of the &quot;flow averaging&quot; differently:
-
-Define U_dressed via the &quot;Dirac bracket&quot; approach: project to W, then fix up to be unitary.
-
-OR: use the constraint to define an equivalence relation, and define &quot;physical holonomy&quot; as the induced map on equivalence classes.
-
-Actually, let me try a cleaner construction:
-
-Construction: &quot;projector-dressed holonomy&quot;
-
-U_loop^phys = P U_42 P U_34 P U_23 P acting on W (as an operator W→W).
-
-This is the natural &quot;insert P after each edge&quot;. It&#x27;s not unitary, but let me check if it has a natural interpretation.
-
-Actually, since W is 3-dim and the &quot;restoration&quot; issue is that P U_ij P doesn&#x27;t preserve W, the sandwich P U_42 P U_34 P U_23 P does map W to W (by construction, since P appears on both sides), but it may not be unitary.
-
-The &quot;unitarity deficit&quot; ||P U_loop P - U_loop^phys|| measures how much the constraint is violated.
-
-Let me just compute the full thing numerically for a concrete example.
-
-Actually, let me try another approach. Since the user asked for &quot;dressing&quot; and specifically mentioned &quot;open Wilson lines&quot;, maybe I should think of this differently:
-
-In LQG with gauge constraint, a &quot;physical&quot; gauge-invariant operator is built by inserting Wilson lines from a reference point to the operator. The &quot;dressing&quot; is a specific correction that makes the operator gauge-invariant.
-
-In our case, &quot;constraint&quot; is H=0. The analogy of Wilson line dressing would be: add a &quot;counterterm&quot; to U_ij so that it commutes with H.
-
-The standard way to do this in a constrained system: use the &quot;projector&quot; method but ensure unitarity.
-
-Proposal: Define U_ij^phys = P U_ij P + (correction) where correction is chosen to make it unitary on W.
-
-The canonical &quot;unitary compression&quot; via polar decomposition:
-
-Let A = P U P|_W. Then A = V|A| with V unitary, |A| = √(A†A) positive.
-
-Define U^phys = V (as an operator on W).
-
-This is the &quot;closest unitary to P U P on W&quot;.
-
-Let&#x27;s compute this. For A_23 at τ=π/2:
-
-A_23 = [[a³/2, -a/2, -i/2],
-[-a/2, a³/2, -i/2], [-i/2, -i/2, -√2/2]]
-
-with a=e^{-iπ/4}= (1-i)/√2, a³ = e^{-i3π/4}=(-1-i)/√2.
-
-A_23[1,1] = (-1-i)/(2√2)
-A_23[1,2] = -(1-i)/(2√2) = (-1+i)/(2√2)
-A_23[1,3] = -i/2
-A_23[2,1] = (-1+i)/(2√2)
-A_23[2,2] = (-1-i)/(2√2)
-A_23[2,3] = -i/2
-A_23[3,1] = -i/2
-A_23[3,2] = -i/2
-A_23[3,3] = -√2/2
-
-A†: A†[i,j] = A[j,i]*.
-
-A†[1,1] = A[1,1]* = (-1+i)/(2√2)
-A†[1,2] = A[2,1]* = (-1-i)/(2√2)
-A†[1,3] = A[3,1]* = i/2
-A†[2,1] = A[1,2]* = (-1-i)/(2√2)
-A†[2,2] = (-1+i)/(2√2)
-A†[2,3] = i/2
-A†[3,1] = i/2
-A†[3,2] = i/2
-A†[3,3] = -√2/2
-
-Hmm, A† ≠ A. Let me verify A†A is Hermitian: yes, by construction.
-
-A†A[1,1] = Σ_k A†[1,k]A[k,1] = A†[1,1]A[1,1] + A†[1,2]A[2,1] + A†[1,3]A[3,1] = |A[1,1]|² + |A[2,1]|² + |A[3,1]|²...
-
-Wait, A†[1,2]·A[2,1] = A[2,1]·A[2,1] = |A[2,1]|². And A†[1,3]·A[3,1] = A[3,1]·A[3,1] = |A[3,1]|².
-
-|A[1,1]|² = |(-1-i)/(2√2)|² = (1+1)/8 = 1/4 |A[2,1]|² = |(-1+i)/(2√2)|² = 2/8 = 1/4 |A[3,1]|² = |-i/2|² = 1/4
-
-Sum = 3/4. So (A†A)[1,1] = 3/4.
-
-By symmetry (1↔2), (A†A)[2,2] = 3/4.
-
-(A†A)[3,3] = |A[1,3]|² + |A[2,3]|² + |A[3,3]|² = 1/4 + 1/4 + 1/2 = 1. Hmm wait, |A[3,3]|² = |-√2/2|² = 1/2. So sum = 1/4 + 1/4 + 1/2 = 1.
-
-(A†A)[1,2] = Σ_k A†[1,k]A[k,2] = A†[1,1]A[1,2] + A†[1,2]A[2,2] + A†[1,3]A[3,2] = A[1,1]·A[1,2] + A[2,1]·A[2,2] + A[3,1]*·A[3,2]
-= [(-1+i)/(2√2)]·[(-1+i)/(2√2)] + [(-1-i)/(2√2)]·[(-1-i)/(2√2)] + [i/2]·[-i/2]
-= [(-1+i)² + (-1-i)²]/(4·2) + (i·(-i))/4
-
-(-1+i)² = 1 - 2i - 1 = -2i (-1-i)² = 1 + 2i - 1 = 2i
-Sum = 0
-
-i·(-i) = -i² = 1
-So = 0/8 + 1/4 = 1/4.
-
-Hmm wait: i·(-i) = -i² = 1, so [i/2]·[-i/2] = 1/4·1/2·2 = 1/4... let me redo: (i/2)(-i/2) = -i²/4 = 1/4.
-
-And [(-1+i)²+(-1-i)²]/(2√2·2√2) = 0/8 = 0.
-
-So (A†A)[1,2] = 0 + 1/4 = 1/4.
-
-Hmm, but is this Hermitian? (A†A)[2,1] should equal (A†A)[1,2]* = 1/4 (real). Let me trust Hermiticity.
-
-(A†A)[1,3] = Σ_k A†[1,k]A[k,3] = A[1,1]A[1,3] + A[2,1]A[2,3] + A[3,1]*A[3,3]
-= [(-1+i)/(2√2)]·[-i/2] + [(-1-i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
-= [(-1+i)(-i) + (-1-i)(-i)]/(4√2) + (i·(-√2))/4
-= [(i + 1) + (i - 1)]/(4√2)...
-
-(-1+i)(-i) = i + i² = i - 1 (-1-i)(-i) = i + i² = i - 1
-
-So sum = (i-1)+(i-1) = 2i - 2.
-
-2i-2/(4√2) = (i-1)/(2√2)
-
-And i·(-√2)/4 = -i√2/4
-
-Total: (i-1)/(2√2) - i√2/4 = (i-1)/(2√2) - i/(2√2) = (-1)/(2√2) = -1/(2√2)
-
-So (A†A)[1,3] = -1/(2√2) ≈ -0.354.
-
-(A†A)[2,3] by symmetry (1↔2): should also be -1/(2√2).
-
-Let me verify: A†[2,k]A[k,3] for k=1,2,3: A[2,1]A[1,3] + A[2,2]A[2,3] + A[2,3]*A[3,3]
-= [(-1-i)/(2√2)]·[-i/2] + [(-1+i)/(2√2)]·[-i/2] + [i/2]·[-√2/2]
-= [(-1-i)(-i) + (-1+i)(-i)]/(4√2) - i√2/4
-(-1-i)(-i) = i + i² = i - 1 (-1+i)(-i) = i - i² = i + 1
-Sum = 2i. So 2i/(4√2) = i/(2√2).
-And -i√2/4 = -i/(2√2). Sum = 0.
-
-Hmm, so (A†A)[2,3] = 0, not -1/(2√2).
-
-Let me recheck (A†A)[1,3].
-
-A†[1,1]A[1,3] = A[1,1]A[1,3] = [(-1+i)/(2√2)]·[-i/2] = [(-1+i)(-i)]/(4√2) = [i+i²]/(4√2) = [i-1]/(4√2)
-A†[1,2]A[2,3] = A[2,1]A[2,3] = [(-1-i)/(2√2)]·[-i/2] = [(-1-i)(-i)]/(4√2) = [i+i²]/(4√2) = [i-1]/(4√2)
-
-Wait, (-1-i)(-i) = i + i² = i - 1. Yes.
-
-A†[1,3]A[3,3] = A[3,1]*A[3,3] = [i/2]·[-√2/2] = -i√2/4 = -i/(2√2)
-
-Total: (i-1)/(4√2) + (i-1)/(4√2) - i/(2√2) = (i-1)/(2√2) - i/(2√2) = (-1)/(2√2). ✓
-
-Now (A†A)[2,3]:
-A†[2,1]A[1,3] = A[1,2]A[1,3] = [(-1-i)/(2√2)]·[-i/2] = [(-1-i)(-i)]/(4√2) = [i-1]/(4√2)
-A†[2,2]A[2,3] = A[2,2]A[2,3] = [(-1+i)/(2√2)]·[-i/2] = [(-1+i)(-i)]/(4√2) = [i+1]/(4√2)
-A†[2,3]A[3,3] = A[3,2]*A[3,3] = [i/2]·[-√2/2] = -i/(2√2)
-
-Total: (i-1)/(4√2) + (i+1)/(4√2) - i/(2√2) = (2i)/(4√2) - i/(2√2) = i/(2√2) - i/(2√2) = 0. ✓
-
-OK so (A†A)[2,3] = 0.
-
-This is getting messy. Let me instead compute everything numerically to avoid algebra errors. But I don&#x27;t have a calculator handy... Let me try to be more systematic.
-
-Actually, maybe there&#x27;s a cleaner path. Let me reconsider.
-
-Reconsidering the &quot;dressing&quot; question:
-
-The user asked to try option C: &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-The key feature of LQG Wilson lines: they make the operator gauge-invariant. The &quot;dressing&quot; is precisely the addition of Wilson lines to turn a non-gauge-invariant operator into a gauge-invariant one.
-
-In our case, the &quot;gauge&quot; is generated by H. So a &quot;gauge-invariant operator&quot; is one that commutes with H, equivalently one that preserves each eigenspace of H.
-
-Wait, but if U commutes with H, then U preserves W = ker H. So the natural &quot;dressing&quot; is: find U_dressed such that [U_dressed, H] = 0 and U_dressed is close to U_loop.
-
-The standard construction: U_dressed = P_phys U_loop P_phys where P_phys is the projection onto the kernel of H... no, that&#x27;s just compression, not preserving unitarity.
-
-Hmm, but in LQG, gauge invariance of an operator means it commutes with the Gauss constraint (the generator of gauge transformations), not that it&#x27;s a projection onto the gauge-invariant subspace.
-
-For a discrete constraint like H (which has discrete spectrum), &quot;commutes with H&quot; means it&#x27;s block-diagonal in H eigenspaces. The restriction to W = ker H is then unitary iff U is unitary on each eigenspace and preserves eigenspaces.
-
-So the &quot;dressed&quot; version should be: take U_loop and &quot;block-diagonalize&quot; it with respect to H, i.e., project out the parts connecting different H-eigenspaces.
-
-Formally: if H = Σ_n h_n P_n (spectral decomposition), then define
-
-U_dressed = Σ_n P_n U_loop P_n / |...| (orthogonal projection onto block-diagonal part, then unitarize each block)
-
-Or more simply: U_dressed = the unitary operator closest to U_loop that commutes with H, i.e., the &quot;polar decomposition&quot; of the block-diagonal projection.
-
-Actually, in our 4-dim space, H has specific eigenvalues. Let me check.
-
-H in one-down-spin sector: H = (1/2)Σσ_z^i + (1/2)Σσ_i·σ_j. But wait, this is the sector where total S_z = -1 (one down spin, three up). Actually in the standard convention, σ_z eigenvalues are ±1, so one down spin gives S_z = (3·1 + 1·(-1))/2 = 1. Hmm, that&#x27;s S_z = +1, not -1.
-
-Wait, I need to be careful. Let me reconsider.
-
-Earlier we defined |k⟩ as &quot;down spin at k&quot;. So |k⟩ = |↑↑↓_k↑⟩ (up except at k). Total S_z = 3·(1/2) + 1·(-1/2) = 1. So m = 1.
-
-Hmm, but earlier I said &quot;S=1, m=1 sector&quot;. Let me recheck: yes, the one-down-spin sector has m = 1 (three up, one down, total S_z = 3/2 - 1/2 = 1). ✓
-
-So H in this sector: H = ω·S_z + J·(Σσ_i·σ_j) = ω·1 + J·Σσ_i·σ_j.
-
-Wait, H = (ω/2)Σσ_z^i + J Σ_{i&lt;j} σ_i·σ_j = ω S_z + J Σσ_i·σ_j.
-
-In one-down-spin sector, S_z = 1, so H = ω + J·Σσ_i·σ_j.
-
-And Σ_{i&lt;j} σ_i·σ_j = 2(S(S+1)-3) for N=4... let me recompute.
-
-For N spin-1/2, Σ_{i&lt;j} σ_i·σ_j = 2[S(S+1) - 3N/4].
-
-For N=4: Σσ_i·σ_j = 2(S(S+1) - 3).
-
-For S=1: 2(2-3) = -2. For S=2: 2(6-3) = 6. For S=0: 2(0-3) = -6.
-
-So in one-down-spin sector (m=1):
-
-H|ψ⟩ = (ω + J·(-2))|ψ⟩ = (ω - 2J)|ψ⟩ for S=1 states
-
-H|ψ⟩ = (ω + 6J)|ψ⟩ for S=2 states (but m=1, S=2 requires also one-down-spin; that&#x27;s the |D_1^4⟩ state, S=2, m=1)
-
-Wait, but m=1 can come from S=1 or S=2. So the one-down-spin sector decomposes into S=1 (dim 3) + S=2 (dim 1) = dim 4. ✓
-
-So:
-
-S=1 states: H eigenvalue ω - 2J
-
-S=2 state: H eigenvalue ω + 6J
-
-For constraint H|ψ⟩ = 0 (in one-down-spin sector):
-
-S=1: ω - 2J = 0 → J = ω/2 ✓
-
-S=2: ω + 6J = 0 → J = -ω/6 (negative J)
-
-At J = ω/2: the constraint kills the S=2 state, leaving S=1 (dim 3). The null space is exactly the S=1 subspace, which is W = u^⊥ = ker H. ✓
-
-Great, so W = ker H = S=1 subspace, and the S=2 state |D_1^4⟩ = u/2 is NOT in W.
-
-Wait, but u = (1,1,1,1) = Σe_k. Is u proportional to |D_1^4⟩?
-
-|D_1^4⟩ = (1/2)(|↑↓↑↑⟩+|↓↑↑↑⟩+|↑↑↓↑⟩+|↑↑↑↓⟩)... hmm, but these are different from my |k⟩ basis.
-
-Actually |k⟩ = &quot;down at k, up elsewhere&quot;. So |D_1^4⟩ = (1/2)(|1⟩+|2⟩+|3⟩+|4⟩) = u/2. Yes! ✓
-
-So u/2 is the S=2, m=1 state, which has H eigenvalue ω + 6J. At J = ω/2, this eigenvalue is ω + 3ω = 4ω ≠ 0. So u is NOT in W. ✓ (as we expected)
-
-Now, &quot;block-diagonal with respect to H&quot; means: block-diagonal with respect to S=1 (W, 3-dim) and S=2 (span of u, 1-dim).
-
-The &quot;gauge-invariant&quot; part of U_loop is its restriction to the S=1 and S=2 blocks separately (no mixing).
-
-Define the &quot;dressed&quot; (block-diagonal) version:
-
-U_dressed = P_W U_loop P_W + P_u U_loop P_u (block-diagonal part)
-
-where P_u = |u⟩⟨u|/4 = projection onto span of u (S=2).
-
-This is not unitary in general (compressions of unitary to subspaces are not unitary). But it does commute with H.
-
-For the holonomy on W (the physical question), we want to further &quot;unitarize&quot; the W-block: U_dressed|_W = polar decomposition of P_W U_loop P_W|_W.
-
-Hmm, but this is exactly what we were computing. Let me try again, more carefully.
-
-Actually, I realize there might be a cleaner framing. Let me define:
-
-Dressed holonomy U_dressed such that:
-
-U_dressed commutes with H (i.e., preserves H eigenspaces)
-
-U_dressed is as close as possible to U_loop (in some norm)
-
-U_dressed is unitary
-
-These conditions can&#x27;t all be satisfied simultaneously in general. If we require (1) and (3), the closest to U_loop might be the &quot;polar-decomposed block-diagonal part&quot;:
-
-Let B = P_W U_loop P_W + P_u U_loop P_u (block-diagonal part, not unitary).
-Then U_dressed = polar decomposition of B (which is block-diagonal, so polar decomposition is block-diagonal).
-
-On W: U_dressed|_W = polar decomposition of (P_W U_loop P_W)|_W.
-On u: U_dressed|_u = u-direction phase (from polar decomposition of scalar).
-
-Let me compute the W-block polar decomposition.
-
-Actually wait. Let me reconsider. P_W U_loop P_W as a map W → W is 3×3. Its polar decomposition on W gives a unitary on W. That IS a &quot;dressed&quot; operator (it&#x27;s a unitary on W, though it doesn&#x27;t come from a unitary on V).
-
-But is this canonical? Yes, in the sense that the polar decomposition is the &quot;canonical&quot; way to extract a unitary from a non-unitary operator.
-
-However, is it &quot;gauge-invariant&quot;? The polar decomposition of A = P_W U P_W only depends on the action of U on W (restricted and compressed). If we changed U on V\W, the polar decomposition would be unchanged (since P_W kills the V\W components). So it&#x27;s &quot;physically determined&quot; by W alone. Good.
-
-So: U_loop^phys := polar(A) where A = P_W U_loop P_W|_W.
-
-Then U_loop^phys is unitary on W, and the &quot;holonomy phase&quot; for the disphenoid state w_3 would be ⟨w_3, U_loop^phys w_3⟩.
-
-But wait, there&#x27;s a subtlety. The polar decomposition of A = V|A| gives V unitary. But V = A(A†A)^{-1/2}. If A is invertible (which it should be for small τ, but maybe not at τ=π/2), V is well-defined.
-
-Let me check if A_loop = P_W U_loop P_W|_W is invertible at τ=π/2.
-
-Actually, before that, let me reconsider the whole approach. The user asked for &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-&quot;After each step&quot; suggests the dressing happens at each edge, not just at the end.
-
-So maybe the construction should be:
-
-U_ij^dressed = polar(P_W U_ij P_W|_W) (unitary on W for each edge)
-U_loop^dressed = U_42^dressed U_34^dressed U_23^dressed (unitary on W by composition)
-
-This is the &quot;dressing at each step&quot; version. Let me try this.
-
-For each edge (ij), compute A_ij = P_W U_ij P_W|_W (3×3), polar decompose to get unitary V_ij on W. Then compose.
-
-This gives a unitary on W at each step. The &quot;dressing&quot; restores the constraint at each step. Nice.
-
-Let me compute A_23 and polar decompose.
-
-Actually, at τ=π/2, we found U_ij = a·(swap_ij) + a³·(I - |i⟩⟨i| - |j⟩⟨j|).
-
-Let me reconsider this. On the one-down-spin basis:
-
-For pair (2,3):
-
-|2⟩ → a|3⟩
-
-|3⟩ → a|2⟩
-
-|1⟩ → a³|1⟩
-
-|4⟩ → a³|4⟩
-
-In W basis: w_1 = (e_1-e_2)/√2 w_2 = (e_3-e_4)/√2 w_3 = (e_1+e_2-e_3-e_4)/2
-
-A_23 = P_W U_23 P_W|_W.
-
-Actually, P_W U_23 P_W|_W = P_W U_23|_W (since P_W on right does nothing on W).
-
-⟨w_a, A_23 w_b⟩ = ⟨w_a, U_23 w_b⟩ for w_a, w_b ∈ W.
-
-Let me compute all 9 entries:
-
-U_23 w_1 = U_23(e_1-e_2)/√2 = (a³e_1 - a e_3)/√2
-U_23 w_2 = U_23(e_3-e_4)/√2 = (a e_2 - a³ e_4)/√2
-U_23 w_3 = U_23(e_1+e_2-e_3-e_4)/2 = (a³e_1 + a e_3 - a e_2 - a³ e_4)/2
-
-⟨w_1, U_23 w_1⟩ = (1/2)⟨e_1-e_2, a³e_1 - ae_3⟩ = (1/2)(a³ - 0 - 0 + 0) = a³/2
-
-⟨w_1, U_23 w_2⟩ = (1/2)⟨e_1-e_2, ae_2 - a³e_4⟩ = (1/2)(0 - a - 0 + 0) = -a/2
-
-⟨w_1, U_23 w_3⟩ = (1/(2√2))⟨e_1-e_2, a³e_1 + ae_3 - ae_2 - a³e_4⟩ = (1/(2√2))(a³ - 0 + 0 + 0 - (0 + 0 - a + 0))
-
-Wait: ⟨e_1, a³e_1+ae_3-ae_2-a³e_4⟩ = a³ ⟨e_2, ...⟩ = -a
-So ⟨e_1-e_2, ...⟩ = a³ - (-a) = a³ + a
-So = (a³+a)/(2√2) = -i√2/(2√2) = -i/2 ✓
-
-⟨w_2, U_23 w_1⟩ = (1/2)⟨e_3-e_4, a³e_1 - ae_3⟩ = (1/2)(0 - (-a) - 0 + 0) = a/2
-
-Wait: ⟨e_3, a³e_1-ae_3⟩ = -a. ⟨e_4, ...⟩ = 0. So ⟨e_3-e_4, ...⟩ = -a. Times 1/2 = -a/2.
-
-Hmm, so ⟨w_2, U_23 w_1⟩ = -a/2. And ⟨w_1, U_23 w_2⟩ = -a/2. So symmetric? Let me recheck.
-
-⟨w_1, U_23 w_2⟩ = -a/2 ⟨w_2, U_23 w_1⟩ = -a/2
-
-But these should be related by ⟨w_1, U_23 w_2⟩ = ⟨U_23† w_1, w_2⟩. Since U_23† = U_23^{-1} = e^{iH_23τ}, not equal to U_23.
-
-Actually, ⟨w_1, U_23 w_2⟩ = ⟨U_23† w_1, w_2⟩. If U_23† = U_23^{-1}, then this is ⟨e^{iH_23τ}w_1, w_2⟩.
-
-At τ=π/2, U_23^{-1} = e^{iH_23τ} = a·swap + a^{-3}·(outside) = a·swap + (a*)^3... hmm.
-
-Actually let me just trust the calculation. ⟨w_1, U_23 w_2⟩ = -a/2 and ⟨w_2, U_23 w_1⟩ = -a/2.
-
-Wait let me recompute ⟨w_2, U_23 w_1⟩.
-
-U_23 w_1 = (a³e_1 - ae_3)/√2 w_2 = (e_3-e_4)/√2
-
-⟨w_2, U_23 w_1⟩ = (1/2)⟨e_3-e_4, a³e_1-ae_3⟩ = (1/2)(⟨e_3, a³e_1⟩ + ⟨e_3, -ae_3⟩ + ⟨-e_4, a³e_1⟩ + ⟨-e_4, -ae_3⟩) = (1/2)(0 + (-a) + 0 + 0) = -a/2
-
-And ⟨w_1, U_23 w_2⟩:
-U_23 w_2 = (ae_2 - a³e_4)/√2 w_1 = (e_1-e_2)/√2 ⟨w_1, U_23 w_2⟩ = (1/2)⟨e_1-e_2, ae_2-a³e_4⟩ = (1/2)(⟨e_1,ae_2⟩ + ⟨e_1,-a³e_4⟩ + ⟨-e_2,ae_2⟩ + ⟨-e_2,-a³e_4⟩) = (1/2)(0+0+(-a)+0) = -a/2
-
-OK so both are -a/2. Fine. Not symmetric as matrix entries (they&#x27;re both -a/2, but complex conjugate check: ⟨w_1, U_23 w_2⟩* = -a*/2 = -(1+i)/(2√2), while ⟨w_2, U_23 w_1⟩ = -a/2 = -(1-i)/(2√2). So not Hermitian unless a is real. ✓ consistent with U_23 not being Hermitian.)
-
-Continuing:
-
-⟨w_2, U_23 w_2⟩ = (1/2)⟨e_3-e_4, ae_2 - a³e_4⟩ = (1/2)(0 - 0 - 0 + (-1)(-a³)) = a³/2
-
-Wait: ⟨e_3, ae_2⟩=0, ⟨e_3, -a³e_4⟩=0, ⟨-e_4, ae_2⟩=0, ⟨-e_4, -a³e_4⟩=a³.
-So = (1/2)(a³) = a³/2. ✓
-
-⟨w_2, U_23 w_3⟩ = (1/(2√2))⟨e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ ⟨e_3, v⟩ = v_3 = a ⟨e_4, v⟩ = v_4 = -a³ ⟨e_3-e_4, v⟩ = a - (-a³) = a + a³ = (a+a³)/(2√2) = -i/2 ✓
-
-⟨w_3, U_23 w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a³e_1-ae_3⟩ ⟨e_1, ·⟩ = a³, ⟨e_2, ·⟩=0, ⟨e_3, ·⟩=-a, ⟨e_4, ·⟩=0 = a³ + 0 - (-a) - 0 = a³ + a = (a³+a)/(2√2) = -i/2
-
-Wait: ⟨e_1+e_2-e_3-e_4, v⟩ where v = a³e_1-ae_3.
-v_1 = a³, v_2 = 0, v_3 = -a, v_4 = 0.
-⟨e_1+e_2-e_3-e_4, v⟩ = v_1 + v_2 - v_3 - v_4 = a³ + 0 - (-a) - 0 = a³ + a.
-Yes, = (a³+a)/(2√2) = -i/2. ✓
-
-⟨w_3, U_23 w_2⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, ae_2 - a³e_4⟩ v_1=0, v_2=a, v_3=0, v_4=-a³ = 0 + a - 0 - (-a³) = a + a³ = (a+a³)/(2√2) = -i/2 ✓
-
-⟨w_3, U_23 w_3⟩ = (1/4)⟨e_1+e_2-e_3-e_4, a³e_1+ae_3-ae_2-a³e_4⟩ v_1=a³, v_2=-a, v_3=a, v_4=-a³ = v_1 + v_2 - v_3 - v_4 = a³ + (-a) - a - (-a³) = 2a³ - 2a = (2a³-2a)/4 = (a³-a)/2 = -√2/2
-
-So the matrix A_23 (in basis w_1, w_2, w_3):
-
-A_23 = (1/2) [[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
-
-Hmm wait, let me double-check the entries:
-A[1,1] = a³/2
-A[1,2] = -a/2
-A[1,3] = -i/2
-A[2,1] = -a/2
-A[2,2] = a³/2
-A[2,3] = -i/2
-A[3,1] = -i/2
-A[3,2] = -i/2
-A[3,3] = -√2/2
-
-So A_23 = (1/2)·[[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
-
-Check: is this the right matrix? Let me verify unitarity of the &quot;compression&quot; is broken.
-
-A_23 A_23†: (not unitary expected)
-
-Let me just compute the polar decomposition V_23.
-
-Actually, let me simplify. Let&#x27;s factor out a common phase. Notice a = e^{-iπ/4}, a³ = e^{-i3π/4}. And a³ = a·(-i) = e^{-iπ/4}·(-i) = e^{-i3π/4}. ✓
-
-Let me factor a: a³ = a·(-i), -a = a·(-1), so:
-A_23 = (a/2)·[[-i, -1, ...], ...]. Hmm, -i/2 doesn&#x27;t factor nicely as a·something.
-
-Let me just compute A†A numerically-ish.
-
-Actually, this is getting very tedious. Let me step back and think about whether there&#x27;s a clean answer.
-
-Key insight attempt: At τ=π/2, the pair operator U_23 is essentially a swap. The compression to W gives A_23. If I polar decompose A_23 = V_23|A_23|, is V_23 something clean?
-
-Hmm. Actually, maybe there&#x27;s an easier way. Let me try τ small instead, where perturbation theory applies.
-
-For small τ:
-U_ij = I - i H_ij τ - (1/2)H_ij² τ² + ...
-H_ij = (ω/2)(σ_z^i + σ_z^j) + J σ_i·σ_j
-
-P U_ij P|_W = P I P - iτ P H_ij P + ...
-
-On W (which is ker H where H = ΣH_i + ΣH_ij), P H_ij P is not zero in general (only ΣH_i + ΣH_ij = 0 on W).
-
-Hmm. Let me compute P H_ij P|_W explicitly. Actually H_ij = (1/2)(σ_z^i + σ_z^j) + J σ_i·σ_j.
-
-On W: PH_ijP ≠ 0. But P H P = 0. Since H = Σ_i (1/2)σ_z^i + Σ_{i&lt;j} H_ij·... wait let me be careful.
-
-H = (ω/2)Σ_i σ_z^i + J Σ_{i&lt;j} σ_i·σ_j = Σ_i (ω/2)σ_z^i + Σ_{i&lt;j} J σ_i·σ_j.
-
-And H_ij = (ω/2)(σ_z^i + σ_z^j) + J σ_i·σ_j.
-
-So Σ_{i&lt;j} H_ij = (ω/2)·3·Σσ_z^i + J Σσ_i·σ_j = (3ω/2)Σσ_z^i + JΣσ_i·σ_j.
-
-While H = (ω/2)Σσ_z^i + JΣσ_i·σ_j.
-
-So Σ_{i&lt;j} H_ij = H + ωΣσ_z^i. Not equal to H!
-
-Hmm. So Σ_{i&lt;j} H_ij ≠ H. This is why the naive holonomy doesn&#x27;t preserve W.
-
-Hmm, this is a subtlety. In LQG, the connection is per-edge, and the holonomy of a loop is the product. The constraint (Gauss law) acts at vertices. The constraint doesn&#x27;t sum edge Hamiltonians.
-
-In our analogy, the &quot;Hamiltonian&quot; for the edge (ij) is H_ij, and the constraint is H = Σ(ω/2)σ_z^i + JΣσ_i·σ_j. These aren&#x27;t naturally related by &quot;sum over edges&quot;.
-
-So the analogy is imperfect. Maybe the &quot;dressing&quot; should be different.
-
-Alternative approach: instead of dressing to commute with H, perhaps we should think about &quot;constraint-preserving&quot; as &quot;preserving W&quot;, which is a weaker condition.
-
-An operator O preserves W if O(W) ⊆ W, i.e., if O|_W maps W to W. This doesn&#x27;t require [O,H]=0.
-
-The compression PU_ijP doesn&#x27;t preserve W (it maps W to W but the result isn&#x27;t equal to U_ij&#x27;s action on W; rather it&#x27;s &quot;the projection of the image back to W&quot;). This is fine as a map W→W, but it doesn&#x27;t preserve unitarity.
-
-Hmm. Actually wait, PU_ijP IS a map W→W by definition (P on both sides). The question is whether it&#x27;s unitary on W.
-
-Let me reconsider: PU_ijP|_W is a 3×3 matrix on W. It&#x27;s a map W→W. Is it unitary? Only if U_ij(W) ⊆ W. We showed it&#x27;s not.
-
-So PU_ijP|_W is a contraction (norm ≤ 1) that&#x27;s not unitary.
-
-Construction: The &quot;dressed&quot; unitary on W is the polar decomposition of PU_ijP|_W.
-
-Then U_loop^phys = V_42 V_34 V_23 where V_ij = polar(PU_ijP|_W) is the unitary on W closest to PU_ijP|_W.
-
-This is the &quot;dressing at each step&quot;. The final operator is unitary on W.
-
-The question is: is this &quot;canonical&quot; and does it have a nice interpretation?
-
-Hmm, the polar decomposition is canonical (given the subspace W and the operator U_ij). But whether it corresponds to &quot;dressing&quot; in LQG&#x27;s sense is unclear.
-
-Let me try yet another approach. Since this calculation is getting messy and the outcome is uncertain, maybe I should think about what &quot;dressed&quot; means more carefully and give a conceptual answer rather than getting bogged down in the computation.
-
-Conceptual approach:
-
-The user&#x27;s suggestion was &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-In LQG, the Wilson line dressing works because the gauge constraint is first-class and generates gauge transformations at each vertex. Physical observables must be gauge-invariant, which means they commute with all gauge transformations. The dressing (inserting Wilson lines) achieves this.
-
-In our toy model, the &quot;gauge&quot; is generated by H. But H is a single operator, not a local gauge group. So the analogy breaks down at the level of &quot;local gauge transformations&quot;.
-
-However, there&#x27;s a cleaner analogy: the group-averaging (Rovelli&#x27;s physical inner product). In Dirac quantization of constrained systems, the physical inner product is defined by &quot;group averaging&quot; over the gauge group. For a single constraint H, the &quot;gauge group&quot; is the flow e^{iHt}. But this flow is a one-parameter group acting on V, and its orbits are the H-eigenspaces.
-
-The &quot;dressed&quot; operator in this framework is:
-O_phys = ∫dt e^{iHt} O e^{-iHt} (projected onto W)
-
-For our finite-dim system with discrete H spectrum, this integral diverges (each H eigenspace contributes a term ∫dt = ∞). But if we normalize:
-
-O_phys = Σ_n P_n O P_n (block-diagonal projection, where P_n is projector onto H eigenspace n)
-
-For our case: H has eigenvalues 0 (on W, dim 3) and 4ω (on u, dim 1) at J=ω/2 (in the one-down-spin sector).
-
-So O_phys = P_W O P_W + P_u O P_u.
-
-For O = U_loop, this gives a block-diagonal operator, not unitary.
-
-To make it unitary on W: polar decompose P_W U_loop P_W|_W.
-
-Alternatively, to make it unitary on the whole V while commuting with H: polar decompose each block.
-
-So my proposed construction for the &quot;dressed holonomy&quot; is:
-
-U_dressed = V_W ⊕ v_u
-
-where V_W = polar(P_W U_loop P_W|_W) is unitary on W (3-dim), and v_u = phase of ⟨u, U_loop u⟩ is a phase on u (1-dim).
-
-This U_dressed is unitary on V and commutes with H. It&#x27;s the &quot;closest unitary to U_loop that preserves H eigenspaces&quot;.
-
-Let me compute V_W = polar(A) where A = P_W U_loop P_W|_W.
-
-Actually, I realize this is the same as computing the &quot;holonomy phase&quot; of the disphenoid state w_3 via the physical (projected-and-unitarized) holonomy. Let me just compute ⟨w_3, V_W w_3⟩.
-
-Let me compute A = P_W U_loop P_W|_W directly.
-
-U_loop = U_42 U_34 U_23. From before:
-U_loop e_1 = a^9 e_1
-U_loop e_2 = a³ e_2
-U_loop e_3 = a^5 e_4
-U_loop e_4 = a^7 e_3
-
-So U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
-
-Compute A w_3 for w_3 = (e_1+e_2-e_3-e_4)/2:
-
-U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2
-
-Project to W: subtract (1/4)(a^9+a³-a^5-a^7)u.
-
-a^9 + a³ - a^5 - a^7 = a³(a^6 + 1 - a^2 - a^4) = a³((a^2)³ - a^4 - a^2 + 1) = a³(a^6 - a^4 - a^2 + 1).
-
-With a = e^{-iπ/4}: a² = e^{-iπ/2} = -i, a^4 = (-i)² = -1, a^6 = (-i)³ = i.
-
-a^6 - a^4 - a^2 + 1 = i - (-1) - (-i) + 1 = i + 1 + i + 1 = 2 + 2i = 2(1+i).
-
-a³(a^6-a^4-a^2+1) = e^{-i3π/4}·2(1+i) = (-1-i)/√2 · 2(1+i) = (-1-i)(1+i)·2/√2 = (-(1+i)²)·2/√2...
-
-(1+i)² = 2i. So -(2i)·2/√2 = -4i/√2 = -2√2 i.
-
-Hmm, let me redo: a^9+a³-a^5-a^7.
-
-a^9 = e^{-i9π/4} = e^{-iπ/4} = a a³ = e^{-i3π/4} a^5 = e^{-i5π/4} = e^{i3π/4} = -a³ (since e^{i3π/4} = -e^{-iπ/4}·e^{iπ}...
-
-Actually e^{-i5π/4} = e^{i3π/4} (mod 2π). e^{i3π/4} = -e^{-iπ/4} = -a. Wait: e^{i3π/4} = (-1+i)/√2, e^{-iπ/4} = (1-i)/√2. So e^{i3π/4} = -e^{-iπ/4}? (-1+i)/√2 vs -(1-i)/√2 = (-1+i)/√2. Yes! So a^5 = e^{-i5π/4} = e^{i3π/4} = -a.
-
-a^7 = e^{-i7π/4} = e^{iπ/4} = e^{iπ/4} = (1+i)/√2. And -a³ = -e^{-i3π/4} = -(-1-i)/√2 = (1+i)/√2. So a^7 = -a³.
-
-So a^9 + a³ - a^5 - a^7 = a + a³ - (-a) - (-a³) = a + a³ + a + a³ = 2(a + a³) = 2·(-i√2) = -2i√2.
-
-Wait, earlier I computed a³+a = -i√2. Let me verify: a+a³ = (1-i)/√2 + (-1-i)/√2 = -2i/√2 = -i√2. ✓
-
-So a^9+a³-a^5-a^7 = 2(a+a³) = -2i√2.
-
-Mean: (-2i√2)/4 = -i√2/2 = -i/√2.
-
-P U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 - (-i/√2)·(e_1+e_2+e_3+e_4)/4...
-
-wait, Pv = v - (Σv_k)/4·u. Σv_k for v = U_loop w_3 = (a^9 + a³ - a^5 - a^7)/2 = -2i√2/2 = -i√2.
-
-So Pv = v - (-i√2/4)·u = v + (i√2/4)u.
-
-Components: e_1: a^9/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4 e_2: a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4 e_3: -a^7/2 + i√2/4 = -(-a³)/2 + i√2/4 = a³/2 + i√2/4 = (-1-i)/(2√2) + i√2/4 e_4: -a^5/2 + i√2/4 = -(-a)/2 + i√2/4 = a/2 + i√2/4 = (1-i)/(2√2) + i√2/4
-
-So P U_loop w_3 = (α, β, β, α) with α = (1-i)/(2√2) + i√2/4, β = (-1-i)/(2√2) + i√2/4.
-
-Now I need to express in W basis and compute the full A = P_W U_loop P_W|_W.
-
-Hmm, this is tedious. Let me compute ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ (since w_3 ∈ W, P doesn&#x27;t change inner product).
-
-⟨w_3, U_loop w_3⟩ = ⟨w_3, (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2⟩
-
-w_3 = (e_1+e_2-e_3-e_4)/2
-
-= (1/4)(a^9·1 + a³·1 + (-1)(-a^7) + (-1)(-a^5)) = (1/4)(a^9 + a³ + a^7 + a^5)
-
-a^9 = a, a^3, a^7 = -a³, a^5 = -a.
-
-= (1/4)(a + a³ - a³ - a) = 0.
-
-Oh! ⟨w_3, U_loop w_3⟩ = 0.
-
-So the naive holonomy expectation value for the disphenoid state is zero at τ=π/2.
-
-Interesting. That means the &quot;phase&quot; is not directly extractable from ⟨w_3, U_loop w_3⟩.
-
-But the full A = P_W U_loop P_W|_W has more information. Let me compute it.
-
-Actually, let me be more efficient. I&#x27;ll compute A as a 3×3 matrix on W by computing ⟨w_i, U_loop w_j⟩ for all i,j.
-
-Recall U_loop = a^9|1⟩⟨1| + a³|2⟩⟨2| + a^5|4⟩⟨3| + a^7|3⟩⟨4|.
-
-⟨w_1, U_loop w_1⟩: w_1 = (e_1-e_2)/√2
-U_loop w_1 = (a^9 e_1 - a³ e_2)/√2 ⟨w_1, U_loop w_1⟩ = (1/2)(a^9 + a³) = (a+a³)/2 = -i√2/2 = -i/√2
-
-⟨w_1, U_loop w_2⟩: w_2 = (e_3-e_4)/√2
-U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2 w_1 = (e_1-e_2)/√2 ⟨w_1, U_loop w_2⟩ = (1/2)⟨e_1-e_2, a^5 e_4 - a^7 e_3⟩ = 0 (since e_1,e_2 orthogonal to e_3,e_4)
-
-⟨w_1, U_loop w_3⟩: w_3 = (e_1+e_2-e_3-e_4)/2
-U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 ⟨w_1, ·⟩ = (1/(2√2))⟨e_1-e_2, a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(a^9 - a³) = (1/(2√2))(a - a³)
-
-a - a³ = (1-i)/√2 - (-1-i)/√2 = (1-i+1+i)/√2 = 2/√2 = √2.
-So = √2/(2√2) = 1/2.
-
-⟨w_2, U_loop w_1⟩: w_2 = (e_3-e_4)/√2
-U_loop w_1 = (a^9 e_1 - a³ e_2)/√2 ⟨w_2, ·⟩ = 0.
-
-⟨w_2, U_loop w_2⟩:
-U_loop w_2 = (a^5 e_4 - a^7 e_3)/√2 ⟨w_2, ·⟩ = (1/2)⟨e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/2)(-a^7 + a^5) = (1/2)(a^5 - a^7)
-
-a^5 = -a, a^7 = -a³. So a^5 - a^7 = -a + a³ = a³ - a = -√2.
-= -√2/2.
-
-⟨w_2, U_loop w_3⟩:
-U_loop w_3 = (a^9 e_1 + a³ e_2 - a^5 e_4 - a^7 e_3)/2 ⟨w_2, ·⟩ = (1/(2√2))⟨e_3-e_4, ·⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
-
-⟨w_3, U_loop w_1⟩: ⟨w_3, U_loop w_1⟩ = (1/(2√2))⟨e_1+e_2-e_3-e_4, a^9 e_1 - a³ e_2⟩ = (1/(2√2))(a^9 - (-a³)) = (1/(2√2))(a^9 + a³) = (a+a³)/(2√2) = -i√2/(2√2) = -i/2.
-
-⟨w_3, U_loop w_2⟩: = (1/(2√2))⟨e_1+e_2-e_3-e_4, a^5 e_4 - a^7 e_3⟩ = (1/(2√2))(-a^7 - (-a^5)) = (1/(2√2))(a^5 - a^7) = (1/(2√2))(-√2) = -1/2.
-
-⟨w_3, U_loop w_3⟩: = 0 (computed above).
-
-So A = P_W U_loop P_W|_W in basis (w_1,w_2,w_3):
-
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
-
-Let me verify: A[1,1] = -i/√2, A[1,2] = 0, A[1,3] = 1/2, A[2,1] = 0, A[2,2] = -√2/2, A[2,3] = -1/2, A[3,1] = -i/2, A[3,2] = -1/2, A[3,3] = 0.
-
-Check A[1,3]* vs A[3,1]: A[1,3]* = 1/2 (real), A[3,1] = -i/2. So not Hermitian. ✓ (U_loop isn&#x27;t Hermitian.)
-
-Now, the &quot;holonomy phase&quot; for the disphenoid state w_3 would be, in the &quot;dressed&quot; version: ⟨w_3, V w_3⟩ where V = polar(A).
-
-But wait, the disphenoid state w_3 is in W, but the &quot;physical&quot; state is a specific vector in W. The dressed holonomy V is a unitary on W, and its &quot;phase on w_3&quot; is ⟨w_3, V w_3⟩.
-
-Actually, an issue: the disphenoid state w_3 is not an eigenstate of V in general. So &quot;the phase on w_3&quot; is really ⟨w_3, V w_3⟩, which is complex of modulus ≤ 1.
-
-Hmm, this is getting complicated. Let me try a different tack.
-
-Alternative construction: &quot;Dressed&quot; via unitary correction
-
-Instead of polar decomposition, use: for each edge, define the &quot;dressed&quot; operator as the unitary on W that agrees with U_ij on W as much as possible.
-
-Formally: U_ij^dressed = V where V = argmin_{V unitary on W} ||V - P_W U_ij P_W|_W||.
-
-This is exactly the polar decomposition: V = A(A†A)^{-1/2} where A = P_W U_ij P_W|_W (assuming A invertible).
-
-Alternatively, if we want &quot;conservative&quot; dressing (minimal change), we could use:
-
-U_ij^dressed = exp(i arg(P_W U_ij P_W))... no, this doesn&#x27;t work for matrices.
-
-OK let me just compute the polar decomposition numerically and see what happens.
-
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
-
-Compute A†A:
-
-A† = [[i/√2, 0, i/2],
-[0, -√2/2, -1/2], [1/2, -1/2, 0]]
-
-A†A[1,1] = i/√2·(-i/√2) + 0·0 + i/2·(-i/2) = 1/2 + 1/4 = 3/4
-A†A[1,2] = i/√2·0 + 0·(-√2/2) + i/2·(-1/2) = -i/4
-A†A[1,3] = i/√2·(1/2) + 0·(-1/2) + i/2·0 = i/(2√2)
-
-A†A[2,1] = 0·(-i/√2) + (-√2/2)·0 + (-1/2)·(-i/2) = i/4
-A†A[2,2] = 0·0 + (-√2/2)² + (-1/2)² = 1/2 + 1/4 = 3/4
-A†A[2,3] = 0·(1/2) + (-√2/2)(-1/2) + (-1/2)·0 = √2/4
-
-A†A[3,1] = (1/2)(-i/√2) + (-1/2)·0 + 0·(-i/2) = -i/(2√2)
-A†A[3,2] = (1/2)·0 + (-1/2)(-√2/2) + 0·(-1/2) = √2/4
-A†A[3,3] = (1/2)² + (-1/2)² + 0² = 1/4 + 1/4 = 1/2
-
-So A†A = [[3/4, -i/4, i/(2√2)],
-[i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
-
-Is this Hermitian? (A†A)† = A†A should hold.
-[A†A]†[1,2] = (A†A[2,1])* = (i/4)* = -i/4. ✓ matches A†A[1,2] = -i/4.
-[A†A]†[1,3] = (A†A[3,1])* = (-i/(2√2))* = i/(2√2). ✓ [A†A]†[2,3] = (A†A[3,2])* = (√2/4)* = √2/4. ✓
-Good, Hermitian.
-
-Now, eigenvalues of A†A. Trace = 3/4 + 3/4 + 1/2 = 2.
-This is a real symmetric (Hermitian) matrix. Eigenvalues should be positive (since A is 3×3, invertible... maybe).
-
-det(A†A) = det(A)². Let me compute det(A).
-
-A = [[-i/√2, 0, 1/2],
-[0, -√2/2, -1/2], [-i/2, -1/2, 0]]
-
-det = -i/√2·[(-√2/2)(0) - (-1/2)(-1/2)] - 0·[...] + 1/2·[0·(-1/2) - (-√2/2)(-i/2)] = -i/√2·(-1/4) + 1/2·(√2/2·i/2) = i/(4√2) + 1/2·(i√2/4) = i/(4√2) + i√2/8 = i/(4√2) + i/(4√2) (since √2/8 = 1/(4√2)) = 2i/(4√2) = i/(2√2)
-
-|det(A)|² = 1/8. So det(A†A) = 1/8 &gt; 0. All eigenvalues positive. Good.
-
-Now eigenvalues of A†A. Let me denote them λ₁, λ₂, λ₃, with λ₁λ₂λ₃ = 1/8 and λ₁+λ₂+λ₃ = 2.
-
-Characteristic polynomial: λ³ - 2λ² + c₂λ - 1/8 = 0.
-
-c₂ = sum of 2×2 principal minors: c₂ = (3/4·3/4 - |-i/4|²) + (3/4·1/2 - |i/(2√2)|²) + (3/4·1/2 - |√2/4|²) = (9/16 - 1/16) + (3/8 - 1/8) + (3/8 - 2/16) = 8/16 + 2/8 + (3/8 - 1/8) = 1/2 + 1/4 + 1/4 = 1.
-
-So char poly: λ³ - 2λ² + λ - 1/8 = 0.
-
-Try λ = 1/2: 1/8 - 1/2 + 1/2 - 1/8 = 0. ✓
-
-So λ₁ = 1/2. Remaining: λ² - 3/2·λ + 1/4 = 0 (dividing λ³-2λ²+λ-1/8 by (λ-1/2): λ² - 3/2·λ + 1/4).
-
-λ = [3/2 ± √(9/4 - 1)]/2 = [3/2 ± √(5/4)]/2 = [3/2 ± √5/2]/2 = (3 ± √5)/4.
-
-So eigenvalues: 1/2, (3+√5)/4, (3-√5)/4.
-
-(3+√5)/4 ≈ 2.309, (3-√5)/4 ≈ 0.191. Sum: 1/2 + 2.309 + 0.191 = 3.0? Wait, 0.5 + 2.309 + 0.191 = 3.0, but trace should be 2.
-
-Let me recheck: (3+√5)/4 + (3-√5)/4 = 6/4 = 3/2. Plus 1/2 = 2. ✓ Good, I miscalculated.
-
-So λ = 1/2, (3+√5)/4 ≈ 2.309, (3-√5)/4 ≈ 0.191.
-
-The polar decomposition V = A(A†A)^{-1/2} has eigenvalues ±1 (since V is unitary). The singular values of A are √λ.
-
-Hmm, so A is &quot;well-conditioned&quot; (singular values from 0.437 to 1.520, ratio ~3.5). Not too bad.
-
-Now, I could compute V = A(A†A)^{-1/2} and then ⟨w_3, V w_3⟩.
-
-But this is getting computationally intense for hand calculation. Let me think about whether there&#x27;s a cleaner answer.
-
-Observation: V = polar(A) is unitary with spectrum on the unit circle. But V doesn&#x27;t have an obvious &quot;phase&quot; for w_3.
-
-Alternatively: the &quot;dressed holonomy phase&quot; for w_3 could be defined as the argument of ⟨w_3, A w_3⟩ if nonzero. But we computed ⟨w_3, A w_3⟩ = 0!
-
-Hmm, so this definition fails for w_3.
-
-Let me try a different approach. Maybe the &quot;dressing&quot; should be done differently.
-
-Wait — actually, ⟨w_3, A w_3⟩ = ⟨w_3, U_loop w_3⟩ = 0. But the matrix A is not zero and has nontrivial structure. Maybe the &quot;phase&quot; should be extracted from eigenvalues of V, or from the trace, or from some other invariant.
-
-Let me compute Tr(V) or some other invariant.
-
-Actually, maybe I should reconsider the whole construction. The user asked for &quot;dressing&quot; as in option C, and I&#x27;ve been computing a particular version (polar decomposition of compression). Maybe I should present the conceptual framework first and then say what the calculation shows.
-
-What the calculation shows (at τ=π/2, J=ω/2, disphenoid state):
-
-Naive U_loop has ⟨w_3, U_loop w_3⟩ = 0 — no direct &quot;phase&quot; for the disphenoid.
-
-Compression A = P_W U_loop P_W|_W is a 3×3 matrix on W with det = i/(2√2) ≠ 0, so invertible; polar decomposition V exists.
-
-But V is not diagonal in w_3, and ⟨w_3, V w_3⟩ is not directly interpretable as &quot;phase&quot;.
-
-The &quot;dressing at each step&quot; (polar decomposition of each A_ij) would give a different result than &quot;dressing at the end&quot; (polar decomposition of A_loop).
-
-What&#x27;s missing for a clean answer:
-
-The &quot;dressing&quot; in LQG works because the gauge constraint is a first-class constraint with a well-defined action on operators. In our toy model, the &quot;gauge&quot; (H) is a single operator without local action, and there&#x27;s no canonical way to &quot;dress&quot; a non-gauge-invariant operator to make it gauge-invariant.
-
-This suggests a deeper issue: the toy model lacks a genuine gauge symmetry, so the analogy with LQG Wilson line dressing breaks down. To get a genuine &quot;dressing&quot;, we need a model with a local gauge symmetry — e.g., a lattice gauge theory with a Gauss law constraint.
-
-Concrete suggestion: Extend the model to a Z_2 lattice gauge theory on a tetrahedron. Each edge carries a Z_2 spin (dim 2), and gauge invariance at each vertex is enforced by a Gauss law constraint. Then the Wilson loop around a vertex is automatically gauge-invariant and can be compared to the deficit angle.
-
-This would be a bigger model but would have the right structure: gauge constraint at each vertex (local), Wilson lines dressing operators, holonomy gauge-invariant.
-
-Let me plan the response:
-
-Given the complexity and the partial negative result, I should:
-
-Present the calculation I did at τ=π/2: A matrix, det, polar decomposition existence.
-
-Note that ⟨w_3, A w_3⟩ = 0, which means the naive &quot;phase&quot; extraction fails.
-
-Explain that the polar decomposition V exists but doesn&#x27;t give a clean phase for the disphenoid.
-
-Diagnose: the toy model lacks a genuine gauge symmetry, so &quot;dressing&quot; isn&#x27;t canonical.
-
-Suggest the next concrete step: Z_2 lattice gauge theory on tetrahedron, where Wilson lines are natural.
-
-Let me also verify the key numbers by re-doing them carefully, since I&#x27;ve made some algebra errors earlier.
-
-Actually, let me try to also compute the polar decomposition V and see if it has nice structure.
-
-Hmm, computing (A†A)^{-1/2} by hand is painful. Let me see if I can do it.
-
-A†A = [[3/4, -i/4, i/(2√2)],
-[i/4, 3/4, √2/4], [-i/(2√2), √2/4, 1/2]]
-
-Eigenvalues: 1/2, (3+√5)/4, (3-√5)/4.
-
-Eigenvectors... this is getting too involved.
-
-Let me instead compute Tr(A) and det(A) and see if they have nice forms.
-
-Tr(A) = -i/√2 - √2/2 + 0 = -i/√2 - √2/2
-
-Hmm, = (-i - 1)/√2·... -i/√2 - √2/2 = -i/√2 - 1/√2 = (-i-1)/√2 = -(1+i)/√2 = -e^{iπ/4}·...
-
-Actually (1+i)/√2 = e^{iπ/4}. So Tr(A) = -e^{iπ/4}.
-
-det(A) = i/(2√2) = (i)/2^(3/2) = e^{iπ/2}/2^(3/2).
-
-Hmm, these are nice-looking numbers but not obviously &quot;physically meaningful.&quot;
-
-Let me step back and think about the bigger picture.
-
-The user&#x27;s option C was: &quot;dressed holonomy — physical holonomy operator that includes constraint-surface-restoring correction after each step (like open Wilson lines in LQG)&quot;.
-
-I&#x27;ve been trying to implement this literally: define a &quot;dressed&quot; version of U_ij at each edge, then compose. The dressing I chose was &quot;polar decomposition of the compression to W&quot;.
-
-The calculation shows:
-
-At τ=π/2, the compression A_loop has nice structure but the naive phase ⟨w_3, A_loop w_3⟩ = 0.
-
-The polar decomposition V exists (A invertible) but doesn&#x27;t give a clean phase on w_3.
-
-The issue is that &quot;dressing&quot; via polar decomposition doesn&#x27;t commute with composition: polar(A_loop) ≠ polar(A_42)polar(A_34)polar(A_23) in general.
-
-So &quot;dressing after each step&quot; gives a different result than &quot;dressing at the end&quot;. Neither is clearly &quot;the right answer&quot;.
-
-Diagnosis: The toy model doesn&#x27;t have a genuine gauge structure. In LQG, the Wilson line dressing works because:
-
-There&#x27;s a local gauge group (SU(2)) at each vertex.
-
-The constraint (Gauss law) generates gauge transformations.
-
-The Wilson line is gauge-covariant and can be composed.
-
-Our toy model has:
-
-A single global constraint H.
-
-No local gauge group.
-
-The &quot;holonomy&quot; U_loop doesn&#x27;t transform covariantly under anything.
-
-Suggestion: To implement &quot;dressing&quot; properly, we need a model with genuine local gauge structure. The simplest is a Z_2 lattice gauge theory on the tetrahedron:
-
-Each edge e carries a Z_2 variable g_e ∈ {+1, -1}.
-
-Each vertex v has a Gauss law constraint: ∏_{e∋v} g_e = 1.
-
-Gauge-invariant operators are products of g_e around closed loops (Wilson loops).
-
-The deficit angle analog is the Wilson loop around a vertex.
-
-This would be a genuine gauge theory, and &quot;dressing&quot; would be the standard procedure. But it&#x27;s a different model from the qubit spin model.
-
-Alternatively, we could keep the qubit model but add a gauge structure: e.g., introduce ancilla qubits at vertices that transform under a Z_2 gauge symmetry, with the constraint H enforcing gauge invariance.
-
-Let me think about what to actually present.
-
-My plan for the response:
-
-Summary of the calculation at τ=π/2, J=ω/2:
-
-Explicit U_loop action
-
-Compression A = P_W U_loop P_W|_W (3×3 matrix)
-
-Key numbers: Tr(A) = -e^{iπ/4}, det(A) = i/(2√2)
-
-⟨w_3, A w_3⟩ = 0 (naive phase vanishes)
-
-Polar decomposition:
-
-A†A eigenvalues: 1/2, (3±√5)/4
-
-A invertible, V = polar(A) exists
-
-V unitary on W, but no clean phase for w_3
-
-Diagnosis — why dressing fails:
-
-&quot;Dressing at each step&quot; (compose polar decompositions) ≠ &quot;dressing at the end&quot; (polar decomposition of product)
-
-No canonical choice
-
-Fundamental reason: toy model lacks local gauge symmetry; H is a single global constraint, not a local Gauss law
-
-LQG analogy breaks at the level of &quot;local gauge transformation&quot;
-
-Concrete next step: Z_2 lattice gauge theory on tetrahedron
-
-6 edge qubits (or 6 classical Z_2 variables)
-
-4 Gauss law constraints (one per vertex)
-
-Physical Hilbert space: gauge-invariant states
-
-Wilson loop around vertex: gauge-invariant, natural &quot;deficit angle&quot; analog
-
-&quot;Dressing&quot; is standard: any non-gauge-invariant operator is made gauge-invariant by multiplying by a Wilson line
-
-This gives a model where the analogy with LQG actually works
-
-Connection to deficit angle:
-
-In Z_2 gauge theory, the Wilson loop eigenvalue is ±1, which is discrete (not like a continuous deficit angle)
-
-To get a continuous deficit angle, need U(1) or SU(2) gauge theory
-
-The qubit model was a step toward this but lacked the gauge structure
-
-Let me write this up carefully. I&#x27;ll be honest about the partial negative result and explain what would be needed to get a proper &quot;dressing&quot;.
-
-Actually, let me also compute a couple of things to make the answer more concrete:
-
-For J=ω/2, H in one-down-spin sector: H|_W = 0, H|_u = 4ω·u.
-
-The constraint projection P_W is explicit: P_W = I - (1/4)|u⟩⟨u| (since |u/2⟩ is unit vector, projector onto u is |u/2⟩⟨u/2|·4 = |u⟩⟨u|/4).
-
-Wait, P_u = |u⟩⟨u|/||u||² = |u⟩⟨u|/4. And P_W = I - P_u.
-
-Let me double-check the eigenvalues of H in one-down-spin sector at J=ω/2:
-
-H = (ω/2)Σσ_z + J Σσ_i·σ_j
-
-In the one-down-spin sector, Σσ_z = 3·1 + (-1) = 2 (in units where σ_z has eigenvalues ±1). Wait: three up (σ_z = +1 each) and one down (σ_z = -1). Sum = 3 - 1 = 2.
-
-So (ω/2)·2 = ω.
-
-And Σσ_i·σ_j: for S=1, this is 2(S(S+1)-3) = 2(2-3) = -2. For S=2, 2(6-3) = 6.
-
-At J = ω/2:
-
-S=1 states: H = ω + (ω/2)(-2) = ω - ω = 0. ✓ (in W)
-
-S=2 states: H = ω + (ω/2)(6) = ω + 3ω = 4ω. ✓ (u direction)
-
-Good, matches earlier.
-
-Now P_W = I - |u⟩⟨u|/4. Let me verify: u = (1,1,1,1), ||u||² = 4, so |u⟩⟨u|/4 is a rank-1 projector. ✓
-
-One more check: the &quot;dressed at each step&quot; version.
-
-If we define V_ij = polar(P_W U_ij P_W|_W), then compose V_loop = V_42 V_34 V_23. This is unitary on W. Its &quot;phase&quot; for w_3 would be ⟨w_3, V_loop w_3⟩.
-
-Let me try to compute V_23 and see if it&#x27;s manageable.
-
-Actually, let me try V_23 = polar(A_23). But A_23 is a 3×3 matrix with messy entries. Computing its polar decomposition by hand is too much work.
-
-Let me instead present the conceptual issues and the suggestion to move to lattice gauge theory.
-
-Actually, I realize I should also discuss whether the polar decomposition approach IS a valid &quot;dressing&quot; or not, and what it would mean physically.
-
-What&#x27;s the physical interpretation of &quot;dressing&quot;?
-
-In LQG, a &quot;dressed&quot; operator is one that&#x27;s gauge-invariant. Physical observables must be gauge-invariant. The dressing (Wilson lines) makes the operator gauge-invariant by &quot;transporting&quot; it to a gauge-invariant location.
-
-In our constrained model, &quot;gauge-invariant&quot; = &quot;commutes with H&quot; = &quot;preserves H eigenspaces&quot;.
-
-The polar-decomposed compression V = polar(P_W U P_W|_W) is NOT gauge-invariant on V (it doesn&#x27;t preserve u, it doesn&#x27;t preserve other H eigenspaces if any). It&#x27;s only &quot;unitary on W&quot; — a construction on the physical subspace.
-
-For a genuine &quot;dressing&quot;, we&#x27;d want an operator on V that:
-
-Commutes with H (preserves all H eigenspaces)
-
-Is unitary on V
-
-Is &quot;as close as possible&quot; to U_loop
-
-The closest such operator: for each H-eigenspace E_n, define V_n = polar(P_n U_loop P_n|_{E_n}). Then V_dressed = ⊕_n V_n.
-
-In our case: V_dressed = V_W ⊕ v_u where V_W = polar(A) on W and v_u = ⟨u, U_loop u⟩/|⟨u, U_loop u⟩| (a phase on u, if the expectation is nonzero).
-
-This IS a canonical construction and IS unitary on V and IS gauge-invariant (commutes with H).
-
-Let me compute v_u = ⟨u, U_loop u⟩/4 (normalized).
-
-⟨u, U_loop u⟩ = Σ_k ⟨e_k, U_loop e_l⟩ summed over k,l.
-
-U_loop e_1 = a^9 e_1 → contribution to ⟨u,U_loop u⟩: a^9
-U_loop e_2 = a³ e_2 → a³
-U_loop e_3 = a^5 e_4 → 0 (since ⟨e_3, e_4⟩ = 0)
-U_loop e_4 = a^7 e_3 → 0
-
-So ⟨u, U_loop u⟩ = a^9 + a³ = a + a³ = -i√2.
-
-Normalized (divide by 4): -i√2/4. Magnitude: √2/4 ≈ 0.354.
-
-Phase: -i√2/4 = (√2/4)·e^{-iπ/2} → phase = e^{-iπ/2} = -i.
-
-So v_u = -i.
-
-Then V_dressed = V_W ⊕ (-i).
-
-This is a &quot;dressed&quot; holonomy: unitary on V, commutes with H. On W: polar(A). On u: phase -i.
-
-Good. This is a canonical construction. Let me present this.
-
-But the issue remains: V_W doesn&#x27;t give a clean &quot;phase&quot; for w_3 because ⟨w_3, V_W w_3⟩ is complex of modulus &lt; 1 (since w_3 is not an eigenvector of V_W).
-
-Hmm. So even the &quot;dressed&quot; holonomy doesn&#x27;t have a clean interpretation as &quot;phase accumulated by the disphenoid state&quot;. This is because the disphenoid state is not an eigenstate of the dressed holonomy.
-
-This suggests that to extract a &quot;geometric phase&quot; we need to think about eigenvectors, not expectation values.
-
-Or: the disphenoid state w_3 is not special after all — maybe the &quot;geometric phase&quot; should be defined via some other quantity (e.g., the eigenvalues of V_W, or the phase of det(V_W)).
-
-Let me compute det(V_W) = det(A)/|det(A)| = [i/(2√2)] / [1/(2√2)] = i.
-
-So det(V_W) = i, meaning V_W has eigenvalues on the unit circle whose product is i.
-
-det(V_W) = i is a natural &quot;total holonomy phase&quot; for the W sector. It&#x27;s a global phase, not a phase for a specific state.
-
-Hmm. This is a possible &quot;deficit angle analog&quot;: the phase of det(V_W).
-
-But is this canonical? det(V_W) depends on the choice of basis in W. Changing basis by a unitary Q: A → QAQ†, det(A) → det(A)·det(Q)/det(Q)... no wait, det(QAQ†) = det(A). So det is basis-independent. ✓
-
-So det(V_W) = det(A)/|det(A)| is a canonical phase.
-
-At τ=π/2: det(V_W) = i, so the &quot;phase&quot; is π/2.
-
-Compare to the deficit angle δ_i = π (from the geometric calculation). These don&#x27;t match. Hmm.
-
-But wait, we&#x27;re comparing different things: det(V_W) is a holonomy for the full loop 23→34→42 (going around the triangle 234), not around a single vertex. In the tetrahedron, the loop 234 is the face opposite vertex 1.
-
-Hmm. Also, the &quot;deficit angle&quot; δ_i = π was computed from the tetrahedron geometry, not from holonomy.
-
-So they&#x27;re different quantities. Not surprising they differ.
-
-OK, I think I&#x27;ve done enough calculation. Let me structure the response.
-
-Actually, one more idea. The user asked for &quot;dressing at each step&quot;. Let me at least check if V_23 is nice.
-
-A_23 (from earlier):
-A_23 = (1/2)[[a³, -a, -i], [-a, a³, -i], [-i, -i, -√2]]
-
-with a = e^{-iπ/4}, a³ = -ia.
-
-Factor out a/2:
-A_23 = (a/2)[[a², -1, -i/a], [-1, a², -i/a], [-i/a, -i/a, -√2/a]]
-
-a² = -i, -i/a = -i/a = -i·(1/a) = -i·e^{iπ/4} = -i(1+i)/√2 = (1-i)/√2... hmm that&#x27;s e^{-iπ/4} = a.
-
-Wait: -i/a = -i·e^{iπ/4} = -i·(1+i)/√2 = (-i+1)/√2 = (1-i)/√2 = e^{-iπ/4} = a. So -i/a = a.
-
-So A_23 = (a/2)[[-i, -1, a], [-1, -i, a], [a, a, -√2/a]]
-
--√2/a = -√2·e^{iπ/4} = -√2·(1+i)/√2 = -(1+i) = -1-i.
-
-Hmm let me double check A_23[3,3] = -√2/2. In my factored form, (a/2)·(-√2/a) = -√2/2·a/a = -√2/2. ✓
-
-So A_23 = (a/2)·[[-i, -1, a], [-1, -i, a], [a, a, -1-i]]
-
-Hmm not particularly clean. Let me just compute its singular values.
-
-A_23†A_23:
-
-A_23† = (a/2)[[i, -1, a], [-1, i, a], [a, a*, -1+i]]
-
-since a* = e^{iπ/4}, and (-1-i)* = -1+i.
-
-Hmm actually let me just note a* = 1/a (since |a|=1).
-
-A_23†A_23 = (1/4)[[i,-1,a],[-1,i,a],[a,a,-1+i]]·[[-i,-1,a],[-1,-i,a],[a,a,-1-i]]·|a|²/4·...
-
-|a/2|² = 1/4. So A_23†A_23 = (1/4)·(matrix product).
-
-This is getting too messy. Let me just note the structure and move on.
-
-Let me finalize my plan:
-
-The response should:
-
-Present the calculation for τ=π/2: compression A_loop, polar decomposition, det(V_W) = i.
-
-Note ⟨w_3, A_loop w_3⟩ = 0 — naive phase vanishes.
-
-Present the &quot;dressed holonomy&quot; V_dressed = V_W ⊕ v_u with v_u = -i.
-
-Explain: this is a canonical &quot;dressing at the end&quot; (block-diagonalize w.r.t. H, then polar decompose each block).
-
-Note the issue: &quot;dressing at each step&quot; gives a different result, and neither has a clean interpretation for the disphenoid state.
-
-Diagnose: the toy model lacks local gauge structure, so &quot;dressing&quot; is not canonical in the LQG sense.
-
-Suggest the concrete next step: Z_2 lattice gauge theory on the tetrahedron, where Wilson lines and gauge invariance have a clean local structure.
-
-Actually, I want to reconsider whether the calculation I did gives useful insight even if the &quot;dressing&quot; doesn&#x27;t work cleanly.
-
-Key results from the calculation:
-
-A_loop has det = i/(2√2) ≠ 0, so invertible.
-
-A_loop†A_loop has eigenvalues 1/2, (3±√5)/4.
-
-V_W = polar(A_loop) is unitary on W with det(V_W) = i.
-
-⟨w_3, V_W w_3⟩ is complex with modulus &lt; 1 (not clean).
-
-The det(V_W) = i is a canonical &quot;total phase&quot; of the holonomy on W. Its argument is π/2.
-
-Is this related to the deficit angle? Not obviously. But maybe there&#x27;s a relationship between arg(det(V_W)) and the geometry.
-
-One more idea: maybe arg(det(V_W)) has an interpretation as a &quot;total deficit angle&quot; of the tetrahedron, or of the triangle 234.
-
-In Regge calculus, the total deficit over the tetrahedron is related to the Euler characteristic and the sum of angles. For a tetrahedron in flat space, sum of all 12 face angles (4 faces × 3 angles each) = 4π. The total deficit = 4π - 4π = 0 for flat tetrahedron. For curved tetrahedron, could be nonzero.
-
-Hmm, but we have δ_i = π at each vertex (from earlier), so total deficit = 4π. That&#x27;s the maximum possible (each deficit bounded by 2π)...
-
-Actually wait, our tetrahedron was &quot;flat&quot; in the sense that all triangles have angles summing to π, but each vertex has deficit π. This is NOT a flat tetrahedron — it&#x27;s a tetrahedron with maximal curvature at each vertex.
-
-For a regular tetrahedron in flat 3D space, each vertex has 3 equilateral triangles, so sum of angles = 3·60° = 180° = π, deficit = 2π - π = π. So regular tetrahedron in flat space has δ = π at each vertex!
-
-Hmm, but a regular tetrahedron in flat space is &quot;flat&quot; — it embeds in R³ without curvature. The deficit angle is about intrinsic curvature on the surface. A regular tetrahedron&#x27;s surface is intrinsically flat except at vertices. So yes, δ = π at each vertex for a regular tetrahedron. ✓
-
-OK so our &quot;disphenoid&quot; with all δ = π is like a regular tetrahedron&#x27;s surface — intrinsically flat except at vertices with maximal curvature.
-
-Interesting but maybe not directly related to det(V_W) = i.
-
-Alright, let me write the response. I&#x27;ll be concise and honest about what&#x27;s been calculated and what remains open.
-
-Let me also reconsider the algebra for A_loop. Let me re-verify the matrix entries.
-
-Actually, let me just be careful and write the final answer.
-
-Wait, one thing I should double-check: is A_loop really the right thing? P_W U_loop P_W|_W. This is a map W → W (since P_W on right ensures input is in W, P_W on left ensures output is in W).
-
-But U_loop maps V → V. In general U_loop(w) is NOT in W for w ∈ W. So P_W U_loop(w) is the projection back to W. This is A_loop(w).
-
-OK so A_loop: W → W is the compression. ✓
-
-Let me also reconsider: the &quot;physical&quot; holonomy should be a map from W to W. The naive U_loop doesn&#x27;t do this. The compression A_loop does, but isn&#x27;t unitary. The polar decomposition V_W = polar(A_loop) is unitary on W.
-
-So V_W is the &quot;dressed holonomy&quot;. det(V_W) = i is its total phase.
-
-I think this is a clean result. Let me present it.
-
-Actually, one more subtlety I want to note: P_W U_loop P_W is a compression of a unitary U_loop. The compression of a unitary is a contraction (norm ≤ 1). Its polar decomposition V_W is a unitary that&#x27;s &quot;as close as possible&quot; to the compression. But V_W is NOT equal to P_W U_loop P_W (unless U_loop preserves W).
-
-Also: the &quot;dressing at each step&quot; would be V_42 V_34 V_23 where V_ij = polar(P_W U_ij P_W|_W). This is different from V_W = polar(P_W U_loop P_W|_W) in general.
-
-Which is &quot;more physical&quot;? Neither is obviously right. This is the ambiguity.
-
-Final structure for response:
-
-Setup at τ=π/2, J=ω/2, one-down-spin sector.
-
-Explicit U_loop action.
-
-Compute compression A = P_W U_loop P_W|_W: matrix, Tr, det, eigenvalues of A†A.
-
-Compute polar decomposition V_W = polar(A): det(V_W) = i.
-
-The &quot;dressed holonomy&quot; V_dressed = V_W ⊕ v_u with v_u = -i (from ⟨u, U_loop u⟩).
-
-Note: ⟨w_3, A w_3⟩ = 0 (naive phase fails); det(V_W) = i is canonical but not directly tied to disphenoid state.
-
-Discuss &quot;dressing at each step&quot; vs &quot;at the end&quot;: different results, no canonical choice.
-
-Diagnosis: toy model lacks local gauge structure.
-
-Suggestion: Z_2 or U(1) lattice gauge theory on tetrahedron.
-
-Let me write this up.
-
-For the Z_2 lattice gauge theory suggestion, let me sketch it:
-
-6 edges, each with a Z_2 variable g_e ∈ {±1}
-
-4 vertices, each with Gauss law ∏_{e∋v} g_e = 1
-
-Gauge-invariant states: |g⟩ with product constraint
-
-Wilson loop around vertex v: W_v = ∏_{e in loop around v} g_e
-
-W_v is gauge-invariant, discrete (±1)
-
-To get continuous deficit angle: upgrade to U(1) gauge theory
-
-Then W_v = e^{iδ_v}, and δ_v is the deficit angle
-
-The U(1) lattice gauge theory on tetrahedron would be:
-
-Each edge carries a U(1) phase θ_e ∈ [0, 2π)
-
-Each vertex has Gauss law: ∏_{e∋v} e^{iθ_e} = 1
-
-Wilson loop: W_v = ∏_{e in loop around v} e^{iθ_e}
-
-Deficit angle: δ_v = arg(W_v)
-
-This is a genuine lattice gauge theory, and &quot;dressing&quot; is standard. It&#x27;s the natural analog of LQG on a finite graph.
-
-But this is a different model from the qubit spin model. The qubit spin model was an attempt to get geometry from quantum correlations; the lattice gauge theory is more directly about holonomy and curvature.
-
-I should present this as the natural next step, not as the &quot;solution&quot; to the toy model.
-
-OK let me write.
-
-Actually, hmm, I realize the response is getting very long. Let me be strategic about length.
-
-I&#x27;ll aim for:
-
-Section 1: Calculation results (compression matrix, eigenvalues, polar decomposition, dressed holonomy)
-
-Section 2: Diagnosis (why dressing doesn&#x27;t give clean phase)
-
-Section 3: Next step (lattice gauge theory)
-
-Let me write it now.</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="016.html">&larr; <strong>016</strong> Q4f: Ei ei-triviaalia τ:ta unitaarise...</a></div><div><a class="pager-btn" href="018.html"><strong>018</strong> Z₂-hilagauge-teoria ja paikallinen ga... &rarr;</a></div></div></main>
-
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>

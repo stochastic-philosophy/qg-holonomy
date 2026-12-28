@@ -6,7 +6,18 @@
 <title>Tutkimusarkisto — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
 <link rel="icon" href="assets/favicon.png">
 <link rel="stylesheet" href="assets/style.css">
-
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
 <div class="wrap">
@@ -22,6 +33,35 @@
     </nav>
   </header>
   
+<style>
+.hero-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.copy-btn {
+  display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+  padding: 8px 14px; border-radius: 10px; font-size: 0.88rem; font-weight: 600;
+  background: color-mix(in srgb, var(--accent) 18%, rgba(15, 23, 42, 0.9));
+  color: var(--text); border: 1px solid var(--border-accent);
+  transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.copy-btn:hover { transform: translateY(-1px); background: color-mix(in srgb, var(--accent) 28%, rgba(15, 23, 42, 0.9)); }
+.copy-btn.copied { border-color: var(--ok); color: var(--ok); }
+.ghost-btn {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 13px; border-radius: 10px; font-size: 0.86rem; font-weight: 500;
+  background: rgba(15, 23, 42, 0.7); color: var(--text); border: 1px solid var(--border);
+}
+.ghost-btn:hover { border-color: var(--border-accent); color: var(--accent); text-decoration: none; }
+.state-header {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+.prompt-preview {
+  margin: 0; white-space: pre-wrap; word-break: break-word;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.82rem; line-height: 1.55; color: #cbd5e1;
+  background: #050811; border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+}
+</style>
+
     <div class="hero">
       <h1>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</h1>
       <p class="sub">Holonomia → kaarevuus → suljettu 4-kompleksi ja 21D-itsesimilaarisuus</p>
@@ -33,7 +73,165 @@
         <span class="stat"><strong>17</strong> Colab-työkirjaa</span>
         <a class="stat" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener">GitHub-repo ↗</a>
       </div>
+      <div class="hero-actions">
+        <button type="button" class="copy-btn" onclick="copyBootstrapPrompt(this)">📋 Kopioi DeepSeek-käynnistysprompti</button>
+        <a class="ghost-btn" href="#current-state" onclick="openCurrentStateSection()">📄 Lue CURRENT_STATE</a>
+        <a class="ghost-btn" href="tree.html">🌿 Päätöspuu</a>
+      </div>
     </div>
+    
+    <section id="current-state" class="card">
+      <div class="state-header">
+        <div>
+          <div class="role-label" style="margin-bottom:2px"><span>Käynnistysmuisti &amp; tilannekuva</span></div>
+          <h2 style="margin:0;font-size:1.18rem">CURRENT_STATE &amp; uuden DeepSeek-session aloitus</h2>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+          <button type="button" class="copy-btn" onclick="copyBootstrapPrompt(this)">📋 Kopioi DeepSeek-käynnistysprompti</button>
+          <a class="ghost-btn" href="memory/CURRENT_STATE.md">Raaka CURRENT_STATE.md</a>
+          <a class="ghost-btn" href="memory/BOOTSTRAP_PROMPT.md">Prompti .md</a>
+        </div>
+      </div>
+      <details id="current-state-fold" class="fold">
+        <summary><span>📄 Lue koko CURRENT_STATE.md (renderöity matemaattisine kaavoineen)</span><span style="font-size:0.8rem">Avaa</span></summary>
+        <div class="fold-body md-body"><h1>CURRENT_STATE — Kvanttigravitaatiotutkimus (001–056)</h1>
+<p><strong>Tarkoitus:</strong> Tämä tiedosto on uuden keskustelun käynnistysmuisti. Se sisältää verifioidun tilannekuvan, aktiivisen 4D-kompleksin tarkan määritelmän, kumotut väitteet sekä välittömät seuraavat askeleet.
+<strong>Päivitetty:</strong> Vaiheen <code>056</code> jälkeen
+<strong>Koko arkiston hakemisto:</strong> <code>https://stochastic-philosophy.github.io/qg-holonomy/llms.txt</code>
+<strong>Päätöspuu:</strong> <code>https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md</code></p>
+<hr>
+<h2>1. Työskentelyperiaatteet (jatka samalla linjalla)</h2>
+<ol>
+<li><strong>Erota aina kolme tasoa:</strong> (i) standardi tunnettu fysiikka (GR, LQG, Regge, spin foam), (ii) tässä ketjussa eksplisiittisesti laskettu/verifioitu tulos, (iii) avoin kysymys.</li>
+<li><strong>Kaikki 40 kolmion laskut ja optimoinnit Colabissa:</strong> Ei käsinlaskua koko kompleksille; koodi → konsolituloste → analyysi.</li>
+<li><strong>Säilytä falsifioiva ote:</strong> Paljasta ja pura parametrisointiartefaktit systemaattisesti; negatiiviset tulokset ovat arvokkaita rakennetuloksia.</li>
+</ol>
+<hr>
+<h2>2. Teoreettinen kaari lyhyesti (001–041)</h2>
+<ul>
+<li><strong>Lähtökohta ja gauge-siirtymä (<code>001–019</code>):</strong> Massattomien hiukkasten invariantista massasta ja kubittien holonomia-toymalleista siirryttiin paikalliseen gauge-rakenteeseen ($\mathbb{Z}_2$ → 2+1D $ISO(2,1)$-Chern–Simons), jossa $U_v = R(\delta_v)$ ja $S_{\rm CS} = S_{\rm Regge}$ eksaktisti.</li>
+<li><strong>3+1D ja EPRL (<code>020–028</code>):</strong> 3+1D:ssä $\delta_t$ on kinemaattinen operaattori mutta ei fysikaalinen observaabeli (Hamiltonin constraint). EPRL-asymptotiikassa $S = \gamma\sum_f j_f\delta_f$ on semiclassical; $\gamma \to i$ rikkoo unitaarisuuden. Ensimmäinen eksakti 4D flat-kolmio saatiin $(4,0)$-kirjalla (<code>028</code>).</li>
+<li><strong>Suljettu 14 simplikaation 4-kompleksi (<code>029–041</code>):</strong> $(2,3)$-sekakirja + 3D-siirto $(a_j, b_j)$ + 9 korjaussimplikaatiota. Colab-verifiointi (<code>038–040</code>, työkirjat <code>qg_038</code>–<code>qg_040</code>) osoitti peruskonfiguraatiolla $S_{\rm Regge} = 3214.83$ ja <strong>8/40 flat-kolmiota</strong>, joiden flatness on täysin riippumaton $(a_j, b_j)$-koordinaateista (88/88) ja pääosin topologisesti suojattu $\varphi$-perturbaatioilta (72 ajoa).</li>
+</ul>
+<hr>
+<h2>3. Aktiivinen 4D-kompleksi — Eksaktisti verifioitu $S^4$ (<code>046</code>)</h2>
+<ul>
+<li><strong>f-vektori ja topologia (<code>046</code>, notebook <code>qg_046</code>):</strong> $V=8, E=25, F=40, T=35, S=14 \implies \chi = 2$.</li>
+<li><strong>Eksaktit todistukset:</strong> $\partial_k \circ \partial_{k+1} = 0$, jokainen 35 tetraedrista tasan 2 simplikaatiossa, Betti-luvut <strong>$[1, 0, 0, 0, 1]$</strong>, Poincarén duaalisuus, yhtenäinen, <strong>kaikki 8 kärkilinkkiä $S^3$</strong> ja <strong>kaikki 40 kolmiolinkkiä $S^1$</strong> $\implies$ <strong>kompleksi on eksaktisti $S^4$</strong>.</li>
+</ul>
+<h3>14 kpl 4-simplikaatioita (eksakti lista koodia varten)</h3>
+<pre><code class="language-python">simplices = [
+    # 5 kirjasivua kolmion t=(O,A,B) ympärillä
+    ('O','A','B','P1','P2'), ('O','A','B','P2','P3'),
+    ('O','A','B','P3','P4'), ('O','A','B','P4','P5'),
+    ('O','A','B','P5','P1'),
+    # 9 korjaussimplikaatiota (3 per t:n särmä)
+    ('O','A','P1','P2','P3'), ('O','A','P1','P3','P4'), ('O','A','P1','P4','P5'),
+    ('O','B','P1','P2','P3'), ('O','B','P1','P3','P4'), ('O','B','P1','P4','P5'),
+    ('A','B','P1','P2','P3'), ('A','B','P1','P3','P4'), ('A','B','P1','P4','P5'),
+]
+</code></pre>
+<h3>Skaalainvariantti 21D-parametrisaatio (<code>055–056</code>)</h3>
+<ul>
+<li><code>O = (0, 0, 0, 0)</code>, <code>A = (ell, 0, 0, 0)</code>, <code>B = (0, ell, 0, 0)</code> (vapaa skaalaparametri $\ell &gt; 0$).</li>
+<li><code>P1..P5</code> vapaat 4D-koordinaatit ($5 \times 4 = 20$ vapausastetta) $\implies$ yhteensä <strong>21 vapausastetta</strong> (joista 1 on $SO(2)$-kiertogauge $(x_3, x_4)$-tasossa).</li>
+</ul>
+<hr>
+<h2>4. Colab-verifioidut tulokset (<code>044–056</code>)</h2>
+<ol>
+<li><strong>Flatness-maisema $(\varphi_1, \varphi_3)$-avaruudessa (<code>044–045</code>, notebooks <code>qg_044</code>–<code>qg_045</code>):</strong>
+   * <code>phi1 - 0.5</code> ja <code>phi3 + 0.5</code> aktivoivat täsmälleen samat 4 uutta flatia (<code>(A,O,P4)</code>, <code>(B,O,P4)</code>, <code>(O,P1,P4)</code>, <code>(O,P3,P4)</code>).
+   * Kaksi universaalia 1D-rajaa (<code>-0.44919</code> ja <code>+0.50174</code>) ja 2D-flatnessin 3 hierarkiatasoa: 2 aina flat, 15 2D-aluetta/puolitasoa, 1D-viiva <code>(P1,P3,P4)</code> ja 3 tangenssipistettä.</li>
+<li><strong>Regge-stationaarisuus ja kanoninen volyymirajoite (<code>047–052</code>, notebooks <code>qg_047</code>–<code>qg_052</code>):</strong>
+   * $\Lambda = 0$ pakenee degeneraatteihin ($S^4$:llä ei ole Ricci-flat-metriikkaa).
+   * Rajaamaton $S_\Lambda = S_{\rm Regge} - 2\Lambda V_4$ pakenee äärettömyyteen (pyöreä $S^4$ on $S_\Lambda$:n satula).
+   * Kiinteän 4-tilavuuden formulaatiossa ($\min S_{\rm Regge}$ ehdolla $\sum V_4 = V_{\rm target}$) 15D-yksikköympyrärajoite ($x_3^2+x_4^2=1$) oli artefakti; vapauttaminen <strong>20D:hen</strong> pudotti $S$:n $-51\%$ ($676.78 \to 332.86$) ja paljasti emergentti $Z_2 \times Z_2$-symmetrian.</li>
+<li><strong>LÄPIMURTO — 21D skaalainvariantti globaali minimi (<code>055–056</code>, notebooks <code>qg_055</code>–<code>qg_056</code>):</strong>
+   * Vapauttamalla OAB-kolmion ankkurointi ($\ell$ vapaaksi) saavutettiin <strong>täydellinen 4D-itsesimilaarisuus</strong> viiden numeron tarkkuudella:<ul>
+<li>$S_{\rm Regge} \propto V_4^{\alpha}$, <strong>$\alpha = 0.5000$</strong> ($S/\sqrt{V_4} = 52.821652$)</li>
+<li>$\ell \propto V_4^{\beta}$, <strong>$\beta = 0.2500$</strong> ($\ell/V_4^{1/4} = 1.356874$)</li>
+<li><strong>$\Lambda_{\rm eff}\sqrt{V_4} = 13.205413$</strong> (vakio kaikilla $V_4$:llä, $\text{std/mean} = 0.0000$; noin $1.98\times$ sileän $S^4$:n $3\pi/\sqrt{2} \approx 6.664$)</li>
+<li><strong>30× multi-start ja Lagrangen Hessian (<code>056</code>):</strong> 15/30 starttia konvergoi globaaliin minimiin ($V_4 = 17.440436$):</li>
+<li><strong>$S_{\rm Regge} = 220.592452$</strong>, <strong>$\ell = 2.772865$</strong>, $\Lambda_{\rm eff} = 3.162083$</li>
+<li><strong>KKT-residuaali:</strong> $\|\nabla S - \lambda\nabla V\| = 3.8555 \times 10^{-6}$</li>
+<li><strong>Tangentti-Hessian:</strong> <strong>20 pos / 0 neg</strong> (+ 1 $SO(2)$-nollamoodi $-4.84 \times 10^{-15}$) $\implies$ <strong>AITO LOKAALIMINIMI (index 0)</strong>.</li>
+<li><strong>Geometria:</strong> 12 uniikkia särmäpituutta (<code>min = 2.2950</code>, <code>max = 3.9214</code>, <code>max/min = 1.7087</code>), emergentti <strong>$Z_2 \times Z_2$</strong>-symmetria ($P_2 \leftrightarrow P_5$, $P_3 \leftrightarrow P_4$ sekä $x_1 = x_2 \Rightarrow A \leftrightarrow B$).</li>
+<li><strong>Pysyvä <code>flat = 8</code> -rakenne:</strong> kaikki 6/6 $AB$-särmän kolmiota <code>(A,B,O), (A,B,P1..P5)</code> + <code>(O,P1,P3), (O,P1,P4)</code>.</li>
+</ul>
+</li>
+</ol>
+<hr>
+<h2>5. Kumotut ja korjatut väitteet (ÄLÄ palaa näihin)</h2>
+<ul>
+<li><strong>KUMOTTU (<code>034–036</code> → <code>038</code>):</strong> Käsinlasku väitti flat-kolmioita olevan 3/40. Oikea arvo peruskonfiguraatiolla on <strong>8/40</strong>.</li>
+<li><strong>KORJATTU (<code>051</code> → <code>052</code>):</strong> 15D-Hessianin satuladiagnoosi johtui puuttuvasta $-\lambda H_V$-termistä; oikea Lagrangen Hessian on $H_L = H_S - \lambda H_V$.</li>
+<li><strong>KORJATTU (<code>052–054</code> → <code>055</code>):</strong> 20D-skaalauspoikkeama ($\alpha = 0.6471$) ja korkeampi toiminto ($S = 332.86$) olivat kiinteän $|OA|=|OB|=1$-ankkuroinnin artefakteja. 21D antaa $\alpha = 0.5000$ ja $S = 220.5925$.</li>
+</ul>
+<hr>
+<h2>6. Välittömät seuraavat askeleet (jatka tästä)</h2>
+<ul>
+<li><strong>(N1) Analysoi <code>056</code>-konsolituloste:</strong> Käy läpi 30× multi-startin muut lokaalit minimit ($S = 220.65 \dots 231.84$), 12 särmäpituuden geometria sekä 4-polytooppivertailu.</li>
+<li><strong>(N2) Vapauta loput upotusrajoitteet (22D / täysi 25D särmäpituusformalismi):</strong> Testaa, pysyykö 21D-globaaliminimi ($S/\sqrt{V_4} = 52.8217$, <code>flat = 8</code>) minimina myös silloin, kun $A$:n ja $B$:n välinen kulma ($\angle AOB = 90^\circ$) vapautetaan tai siirrytään suoraan 25 särmäpituuteen (ilman $\mathbb{R}^4$-upotusrajoitetta).</li>
+<li><strong>(N3) Yhteys kvanttiamplitudiin (EPRL):</strong> Arvioi, mitä 21D-minimin $S_{\rm Regge}$- ja <code>flat = 8</code> -rakenne merkitsee EPRL-amplitudin vaiheen ($e^{i\gamma S_{\rm Regge}}$) ja semiclassical-dominanssin kannalta.</li>
+</ul></div>
+      </details>
+      <details class="fold" style="margin-bottom:0">
+        <summary><span>🚀 Esikatsele kopioitava käynnistysprompti (viimeiset 5 aktiivista vuoroa)</span><span style="font-size:0.8rem">Näytä</span></summary>
+        <div class="fold-body"><pre class="prompt-preview"><code>Jatketaan tutkimusprojektia: Kvanttigravitaatio — Holonomia ja 4D Regge -lasku.
+Koko projektin ulkoinen muisti ja tutkimushistoria on julkaistu GitHub Pages -arkistossa.
+
+Lue ensin seuraavat käynnistystiedostot:
+- Tilannekuva (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
+- Päätöspuu (DECISION_TREE): https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Koko arkiston hakemisto (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
+- Koneluettava indeksi (index.json): https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
+- Verkkolähdehakemisto (15 uniikkia lähdettä): https://stochastic-philosophy.github.io/qg-holonomy/memory/sources.json
+
+Kuratoidut yhteenvedot:
+- Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/028-yhteenveto(Deepseek).md
+- Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
+- Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
+
+Viimeisimmät 5 tutkimusvuoroa (puhtaat .md-tiedostot):
+- [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
+- [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
+- [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
+- [#063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi (2026-12-21 10:49): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
+- [#064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa (2026-12-21 11:25): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md
+
+Kun olet lukenut käynnistysmuistin:
+1. Vahvista lyhyesti, mitkä tiedostot pystyit avaamaan suoraan sivustolta.
+2. Pidä jatkossakin selvä ero (i) tunnetun kirjallisuuden, (ii) tässä ketjussa eksplisiittisesti johdettujen/verifioitujen tulosten ja (iii) avoimien kysymysten tai konjektuurien välillä.
+3. Tiivistä nykytila lyhyesti ja ehdota, mikä on perustelluin seuraava askel CURRENT_STATE.md:n ja DECISION_TREE.md:n avoimien haarojen pohjalta.</code></pre></div>
+      </details>
+      <script type="text/plain" id="bootstrap-prompt-src">Jatketaan tutkimusprojektia: Kvanttigravitaatio — Holonomia ja 4D Regge -lasku.
+Koko projektin ulkoinen muisti ja tutkimushistoria on julkaistu GitHub Pages -arkistossa.
+
+Lue ensin seuraavat käynnistystiedostot:
+- Tilannekuva (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
+- Päätöspuu (DECISION_TREE): https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Koko arkiston hakemisto (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
+- Koneluettava indeksi (index.json): https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
+- Verkkolähdehakemisto (15 uniikkia lähdettä): https://stochastic-philosophy.github.io/qg-holonomy/memory/sources.json
+
+Kuratoidut yhteenvedot:
+- Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/028-yhteenveto(Deepseek).md
+- Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
+- Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
+
+Viimeisimmät 5 tutkimusvuoroa (puhtaat .md-tiedostot):
+- [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
+- [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
+- [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
+- [#063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi (2026-12-21 10:49): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
+- [#064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa (2026-12-21 11:25): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md
+
+Kun olet lukenut käynnistysmuistin:
+1. Vahvista lyhyesti, mitkä tiedostot pystyit avaamaan suoraan sivustolta.
+2. Pidä jatkossakin selvä ero (i) tunnetun kirjallisuuden, (ii) tässä ketjussa eksplisiittisesti johdettujen/verifioitujen tulosten ja (iii) avoimien kysymysten tai konjektuurien välillä.
+3. Tiivistä nykytila lyhyesti ja ehdota, mikä on perustelluin seuraava askel CURRENT_STATE.md:n ja DECISION_TREE.md:n avoimien haarojen pohjalta.</script>
+    </section>
+    
     <div class="card" style="padding:14px 18px"><div class="role-label"><span>Kuratoidut yhteenvedot</span></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/028-yhteenveto_Deepseek_.html">📑 Yhteenveto: miten lähestyimme kysymystä ja mitä löysimme</a><a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/041-yhteenveto_Gemini_Neon_4_.html">📑 Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne</a><a class="badge accent" style="padding:6px 12px;font-size:0.84rem" href="summaries/056-yhteenveto_Gemini_Neon_4_.html">📑 Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto</a></div></div>
     <div class="controls">
       <input class="search-input" id="q" type="search" placeholder="Hae otsikoista, numeroista tai tiivistelmistä..." oninput="applyFilters()">
@@ -53,8 +251,48 @@ function applyFilters() {
 }
 </script>
 
+<script>
+async function copyBootstrapPrompt(btn) {
+  const src = document.getElementById('bootstrap-prompt-src');
+  if (!src) return;
+  const text = src.textContent;
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  if (btn) {
+    const orig = btn.dataset.origLabel || btn.textContent;
+    btn.dataset.origLabel = orig;
+    btn.textContent = ok ? '✓ Kopioitu leikepöydälle!' : '⚠ Kopioi esikatselusta';
+    if (ok) btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('copied');
+    }, 2400);
+  }
+}
+
+function openCurrentStateSection() {
+  const det = document.getElementById('current-state-fold');
+  if (det) det.open = true;
+}
+</script>
+
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:54
   </footer>
 </div>
 </body>

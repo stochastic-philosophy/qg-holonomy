@@ -1,357 +1,187 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>026 — Q7b16: 4D-jatkuvuusraja — dihedral-kulma ei skaalaa</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#026 Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0 — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#026 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 14:06</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/026.md">clean/026.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 14:06</span></div>
+          
+          <div class="md-body"><p>Tehdään A.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="025.html">&larr; <strong>025</strong> Q7b11: Relationaalinen δ(k) ja triang...</a></div><div><a class="pager-btn" href="027.html"><strong>027</strong> Q7b20: Oikea 4-simplikaatio ja paikal... &rarr;</a></div></div>
-<h1><span class="entry-id">026</span> Q7b16: 4D-jatkuvuusraja — dihedral-kulma ei skaalaa <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään A.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 14:06</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 25.4 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 25.409799993 s</div><div class="thinking-text">We need answer Finnish. Need do A: search irregular 4-simplex with deficit angles zero all 10 triangles? Need clarify geometry. We need provide calculation/result. We cannot run Colab, but can reason. Need be careful: 4-simplex with 5 vertices in Euclidean R4, 10 edge lengths. Dihedral angles around each triangular face: In a 4-simplex alone, each triangle is shared by exactly 2 tetrahedra (the two 3-faces containing triangle). Deficit angle δ_t = 2π - sum over tetrahedra around triangle of dihedral angle. For a single 4-simplex, sum is 2 * internal dihedral angle between two tetrahedra at triangle. Thus δ=0 iff each dihedral angle = π. Impossible for nondegenerate 4-simplex: dihedral angle between tetrahedra inside simplex is &lt; π, typically &lt; π. So single 4-simplex cannot have δ=0. Wait in Regge calculus, in 4D deficit angle is around triangles; a triangle in a triangulation is shared by multiple 4-simplices. A single 4-simplex has each triangle shared by exactly 2 tetrahedra (within same simplex), but those tetrahedra are faces of same simplex; dihedral angle between them is internal angle. δ=2π - 2θ. To be zero θ=π, degenerate flat simplex. So no nondegenerate. Therefore Q7b20: no single 4-simplex with δ_t=0 all triangles. But question was &quot;epäsäännöllisiä 4-simplikaatioita, joiden δ_t→0&quot; maybe in triangulation with multiple 4-simplices around triangle. Need compute around triangle with k 4-simplices: δ=2π - sum dihedral angles from each incident 4-simplex. Need k≥3. Need find configuration with sum=2π. For regular 4-simplex θ=arccos(1/4)=75.52°, k=5 gives 377.6° &gt;360, k=4 gives 302.1 &lt;360. Need irregular angles. Existence of k=5 with average 72° or k=4 average 90° etc. Need maybe construct &quot;flat&quot; 4D triangulation using 4-simplices around triangle. We need answer: no single simplex; need multi-simplex; known existence? We can analyze.
+
+Need perhaps answer in Finnish, concise but detailed. Need explain lasku. Need possibly derive dihedral angle formula for 4-simplex in terms of edge lengths? Could show regular and perturb. Need see if there exists irregular 4-simplex whose dihedral angles around a given triangle can be chosen to sum 2π with multiple simplices. But A requested &quot;etsi epäsäännöllinen 4-simplikaatio, jolla δ_t=0&quot;. We can say impossible for single 4-simplex; the correct object is triangulation with ≥3 4-simplices around triangle. Then give concrete construction? Maybe can construct with 5 4-simplices around a triangle with dihedral angles 72° each? Is there a 4-simplex with a dihedral angle exactly 72°? Likely yes by continuity varying edge lengths. But all triangles? Need not all; one triangle. Need check.
+
+We need produce result: For one triangle in a 4-simplex, dihedral angle between two tetrahedra can range (0,π). By varying edge lengths, can achieve 72°. Then five 4-simplices around same triangle each with dihedral angle 72° give δ=0 around that triangle. But need global consistency of edge lengths across simplices; can glue? Around a single triangle, can have five 4-simplices sharing triangle and additional vertices; not necessarily a closed 4D manifold without other constraints. But local flatness around that triangle possible. Need mention gluing constraints and other triangles.
+
+Need maybe calculate explicit irregular 4-simplex with a dihedral angle = π/2? For k=4 average 90°. Easier? Need find explicit 4-simplex with one dihedral angle 90°. Could use orthogonal simplex? Coordinates: v0=0, v1=e1, v2=e2, v3=e3, v4=e4. This is a right 4-simplex. What are dihedral angles? Need compute. In n-simplex with orthogonal edges at v0, dihedral angle between tetrahedra? For right simplex, some dihedral angles 90? Need check. For triangle (2D right triangle), angle at vertex? Dihedral in 4D around triangle between two tetrahedra. If simplex has vertices 0,e1,e2,e3,e4, consider triangle (0,e1,e2). It is shared by tetrahedra (0,e1,e2,e3) and (0,e1,e2,e4). Their normals? The hyperplanes of these tetrahedra within 4D? Actually tetrahedra are 3D faces of 4-simplex; dihedral angle between them. In coordinate basis, hyperplanes spanned by e1,e2,e3 and e1,e2,e4. Their normals in R4 are e4 and e3 respectively. Angle between normals =90°, internal dihedral? Need internal dihedral angle between faces? For simplex, internal dihedral angle is angle between inward normals? For orthogonal simplex, likely π/2. Let&#x27;s verify: 4-simplex conv(0,e1,e2,e3,e4). Face opposite e4 is tetrahedron (0,e1,e2,e3), hyperplane x4=0. Face opposite e3 is (0,e1,e2,e4), hyperplane x3=0. Triangle (0,e1,e2) is intersection. Interior of simplex has x3≥0, x4≥0, x3+x4≤1? The two faces meet at right angle? In cross-section perpendicular to triangle, coordinates (x3,x4) with region x3≥0,x4≥0,x3+x4≤1; angle at origin between axes is 90°. So internal dihedral angle = π/2. Great! So right 4-simplex has dihedral angle π/2 at triangle (0,e1,e2). Therefore four such 4-simplices around a triangle each with θ=π/2 give sum 2π, δ=0. This is explicit irregular 4-simplex (orthoscheme? right simplex). Great. Need present.
+
+But check: In a single 4-simplex, deficit δ=2π-2θ=π for θ=π/2, not zero. Need four 4-simplices around triangle. The right simplex gives θ=π/2, and four around triangle sum 2π. So local flatness around one triangle possible with k=4. Need note other triangles in the gluing may not be flat; full flat 4D triangulation requires all triangles. But this answers existence of irregular simplex with suitable angle; δ=0 requires multiple simplices.
+
+Need maybe show formula for dihedral angle in right simplex. Coordinates:
+v0=0, v1=e1, v2=e2, v3=e3, v4=e4. Triangle t=(v0,v1,v2). Two tetrahedra containing t: T3=(v0,v1,v2,v3) and T4=(v0,v1,v2,v4). Their inward normals? Face T3 is hyperplane x4=0? Wait T3 itself is a face of simplex? In 4-simplex, T3=(0,e1,e2,e3) is face opposite v4, hyperplane x4=0. T4=(0,e1,e2,e4) is face opposite v3, hyperplane x3=0. Their dihedral angle inside simplex is angle between half-spaces x3≥0 and x4≥0: π/2. In general, dihedral angle can be computed via normals. Good.
+
+Need answer Q7b20: &quot;Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden δ_t→0?&quot; For single simplex no. For multi-simplex around triangle yes locally with right simplex and k=4. But need distinguish &quot;δ_t=0&quot; for a triangle in a triangulation. Need not &quot;→0&quot;. The right simplex has θ=π/2 exactly, so four simplices around triangle give δ=0 exactly. If want &quot;→0&quot; for regular simplex as k? Regular θ=arccos(1/4), k=5 gives δ=2π-5 arccos(1/4) ≈ 6.283-6.590=-0.307 rad negative; k=4 gives 0.976 rad positive. So no integer k regular gives zero. Irregular right simplex with k=4 gives exact zero for that triangle. Good.
+
+Need perhaps mention &quot;right 4-simplex&quot; has other dihedral angles not π/2? Let&#x27;s compute maybe some are π/2, some arccos? Need if gluing four right simplices around triangle can be consistent. It shares triangle (0,e1,e2); each simplex has two extra vertices. Four simplices around it require four extra vertices? In 4D, link of triangle is a 2-sphere (circle) in 3D normal space. Around a triangle, tetrahedra (3D faces) form a circle. Each 4-simplex contributes one dihedral angle between its two tetrahedra containing triangle. So four simplices each angle π/2 gives total 2π. The link is a quadrilateral with four right angles = flat square? Wait link of triangle in 4D is a 2-sphere? Actually normal space to triangle is 2D (since 4D - 2D = 2D). Link is S^1. Each 4-simplex around triangle contributes an interval (angle) in S^1. Four right angles sum 2π: closed circle. So local flatness yes. The vertices around triangle form a cycle in normal plane. Need gluing possible combinatorially: four 4-simplices share triangle; each has two new vertices? Wait a 4-simplex containing triangle has 2 additional vertices (since 2+2=4? 4-simplex has 5 vertices; triangle 3 vertices, plus 2). Around triangle, each 4-simplex contributes an edge between two vertices in link? The link of triangle in a 4-simplex is an edge (two additional vertices) with dihedral angle. Four simplices form a cycle of four edges in link. Need 8 additional vertex occurrences; can identify to form cycle of 4 vertices? For a triangulated 4-manifold, link of triangle is a triangulated circle (cycle) with edges corresponding to 4-simplices. A 4-simplex containing triangle has link edge between its two extra vertices. Four such edges form a 4-cycle with 4 vertices. So need 4 extra vertices around triangle. Can glue four 4-simplices in a ring. But edge lengths and geometry in normal plane need consistency; right simplex link edge length? Need not detail. Local gluing possible.
+
+Need maybe state &quot;this is local flatness around one triangle; full 4D flat triangulation (all triangles δ=0) is much stronger and remains open in general.&quot; This answers.
+
+Need include &quot;dihedral angle formula&quot; maybe not needed. But desired oververbosity 5. We can give concise.
+
+Need answer in Finnish. Structure:
+- Oikaisu: yksi 4-simplikaatio ei voi antaa δ=0; δ=2π-2θ, θ&lt;π, so δ&gt;0.
+- Explicit irregular simplex: right 4-simplex coordinates; triangle (0,e1,e2); dihedral angle between faces T3 and T4 = π/2.
+- Single simplex δ=π.
+- Four such around same triangle: sum 4*(π/2)=2π -&gt; δ=0 exact.
+- Thus Q7b20 answer: yes locally, with irregular right simplex and k=4; no for single simplex; regular simplex k=4/5 doesn&#x27;t work.
+- Caveats: global triangulation all triangles flat not guaranteed; gluing constraints; this is local. Also &quot;δ→0&quot; via regular simplex no; via right simplex exact zero for one triangle.
+- New open questions? Maybe mention next: full 4D flat triangulation with all triangles zero; relation to EPRL scaling. But user asked A. We can end with what remains.
+
+Need maybe include formula for regular: δ_reg(k)=2π-k arccos(1/4). k=4 positive 0.976, k=5 negative -0.307. So no integer zero. Right simplex θ=π/2 k=4 zero. Good.
+
+Need mention &quot;right 4-simplex is irregular (edge lengths: 1 between origin and ei, sqrt2 between ei and ej)&quot;? Wait vertices 0,e1,e2,e3,e4: edges from 0 length1; edges between ei and ej length sqrt2. This is irregular? It has symmetry S4 but not all equal; yes irregular (not regular). Dihedral angle at triangle (0,e1,e2) between faces with e3 and e4 is π/2. Need compute edge lengths: 10 edges: 4 unit, 6 sqrt2. Good.
+
+Need maybe say &quot;this is orthoscheme/right simplex&quot;. Fine.
+
+Need answer &quot;Tehdään A&quot; not ask further? Could end with &quot;Seuraava askel olisi...&quot; optional.
+
+Need be accurate: In 4-simplex, triangle is shared by exactly two tetrahedra. For right simplex, triangle (0,e1,e2) is in faces opposite e3 and e4? Wait faces containing triangle: tetrahedron (0,e1,e2,e3) = face opposite e4; tetrahedron (0,e1,e2,e4)=face opposite e3. Yes. Dihedral angle between these faces inside simplex is π/2. Good.
+
+Need maybe note in Regge calculus deficit around triangle in triangulation is sum over all 4-simplices incident to triangle of dihedral angle between their two tetrahedral faces containing triangle. If k simplices, δ=2π - Σ θ_i. For one simplex, k=1? Actually each 4-simplex contributes one dihedral angle between its two tetrahedra containing triangle. In a triangulation, a triangle can be incident to multiple 4-simplices; each contributes one angle. For single simplex k=1, δ=2π-θ? Wait wait! Important: In a single 4-simplex, the triangle is shared by two tetrahedral faces within the same 4-simplex. The dihedral angle is between those two tetrahedra. In Regge deficit, sum is over all tetrahedra around triangle, i.e., all 3-faces containing triangle. In a single 4-simplex, there are exactly two tetrahedra containing triangle, so sum = θ (the dihedral angle between them), not 2θ. Wait I earlier said δ=2π-2θ. Need correct! Let&#x27;s revisit.
+
+In 2D: deficit at vertex = 2π - sum of angles of triangles around vertex. Each triangle contributes one angle. In 3D: deficit at edge = 2π - sum of dihedral angles of tetrahedra around edge. Each tetrahedron around edge contributes one dihedral angle between its two faces containing edge. In 4D: deficit at triangle = 2π - sum of dihedral angles of 4-simplices around triangle. Each 4-simplex around triangle contributes one dihedral angle between its two tetrahedral faces containing triangle. Thus for a single 4-simplex, k=1, δ=2π-θ, not 2π-2θ. Wait but a 4-simplex has two tetrahedra containing triangle, and their dihedral angle θ. The &quot;sum of dihedral angles around triangle&quot; includes that one angle. So δ=2π-θ. For regular θ=75.5°, δ=284.5° huge. But in a 4-simplex alone as a manifold with boundary? The triangle is interior? Actually a single 4-simplex has boundary; triangle is on boundary? A triangle (2-face) of a 4-simplex is on boundary (since not top-dimensional). It is not an interior triangle; in a closed triangulation, triangles are interior. In a single simplex, triangle is boundary face and deficit angle not meaningful same way. In a triangulation, each triangle is shared by k 4-simplices around it. Each 4-simplex contributes one dihedral angle between its two tetrahedra that contain triangle. So δ=2π-Σ_{simplices around t} θ_s. For regular 4-simplex, if k=5 around triangle, sum=5θ=377.6°, δ=-17.6° (negative). If k=4, sum=302.1°, δ=57.9°. No integer zero. For right simplex θ=π/2, k=4 sum=2π δ=0. Good. Need correct earlier statement &quot;single 4-simplex δ=2π-2θ&quot; in previous answer was wrong? In previous assistant said &quot;Yhdessä 4-simplikaatiossa kutakin kolmiota ympäröi 2 tetraedria, joten δ=2π-2θ&quot; That is likely wrong in Regge 4D? Let&#x27;s verify convention. In 4D Regge, deficit angle at triangle is δ_t = 2π - Σ_{σ^4⊃t} θ(σ^4,t), where θ is dihedral angle between the two tetrahedra of σ^4 meeting at t. Yes one per 4-simplex. So previous was wrong. Need in answer correct it explicitly: &quot;Korjaan aiemman: yksittäisessä 4-simplikaatiossa on yksi dihedral-kulma per kolmio, ei kaksi; δ=2π-θ, jos kolmio olisi sisäinen. Aiempi 2θ oli virhe.&quot; Good.
+
+But wait &quot;each triangle in a single 4-simplex is contained in exactly two tetrahedral faces&quot; and the dihedral angle is between them. The sum over tetrahedra around triangle would be θ? In 3D, around an edge in a tetrahedron, there are two triangular faces containing edge; deficit at edge in single tetrahedron = 2π - θ (one dihedral angle). Yes. For 4D, same.
+
+Need present correction. Good.
+
+Need answer &quot;A: etsi epäsäännöllinen 4-simplikaatio, jolla δ_t=0&quot; - but for single simplex δ=0 impossible because δ=2π-θ, θ&lt;π so δ&gt;π? Actually θ&lt;π, so δ&gt;π. Wait if θ can approach π, δ→π not 0. So single simplex cannot have δ=0 at all (δ≥π). Need multiple simplices. Good.
+
+Need include right simplex: θ=π/2, one simplex gives δ=3π/2. Four simplices around same triangle give δ=2π-4(π/2)=0. Good.
+
+Need maybe mention if k=3 with θ=2π/3 (120°) possible? Dihedral angle can be &gt;90? Internal dihedral in 4-simplex can approach π? Yes maybe. But right simplex enough.
+
+Need maybe include &quot;regular simplex no integer k&quot;: δ_reg(k)=2π - k arccos(1/4). k=4 δ≈0.976 rad (55.9°), k=5 δ≈-0.307 rad (-17.6°). So no exact zero. Irregular right simplex with k=4 exact.
+
+Need maybe mention &quot;full flat triangulation&quot; not just local. Need &quot;right simplex edge lengths: four 1, six sqrt2.&quot; It is irregular but symmetric.
+
+Need final in Finnish. Good.
+
+Need maybe mention &quot;δ_t→0&quot; vs exact. Answer: exact zero locally; no single simplex; global open.
+
+Let&#x27;s craft final. Use equations. Desired oververbosity 5. Include correction. End with &quot;Seuraava askel...&quot; maybe not necessary but okay. 
+
+Need ensure not too long. Use sections.</div></div></div></details>
+          <div class="md-body"><p>Tein A-laskun. Ensin on pakko korjata yksi aiempi virhe: <strong>4D Regge-laskussa kolmion deficit angle on</strong></p>
+<p>\[
+\delta_t=2\pi-\sum_{\sigma^4\supset t}\theta(\sigma^4,t),
+\]</p>
+<p>missä jokainen kolmion sisältävä 4-simplikaatio antaa <strong>yhden</strong> dihedral-kulman \(\theta\) (kahden tetraedrin välillä, jotka sisältävät kolmion). Ei kahta. Aiempi \(2\pi-2\theta\) oli väärä.</p>
+<hr>
+<h2>1. Yksittäinen 4-simplikaatio ei voi antaa \(\delta_t=0\)</h2>
+<p>Yksittäisessä 4-simplikaatiossa kolmio on kahden tetraedrin yhteinen, ja niiden välinen dihedral-kulma \(\theta\) toteuttaa \(0&lt;\theta&lt;\pi\). Siksi</p>
+<p>\[
+\delta_t=2\pi-\theta&gt;\pi.
+\]</p>
+<p>Ei ole olemassa epäsäännöllistäkään yksittäistä 4-simplikaatiota, jolla \(\delta_t=0\). Tämä on geometrinen este, ei laskuvirhe.</p>
+<h2>2. Konkreettinen epäsäännöllinen 4-simplikaatio: oikea 4-simplikaatio</h2>
+<p>Otetaan \(R^4\):n standardikanta ja 4-simplikaatio, jonka kärjet ovat</p>
+<p>\[
+v_0=0,\quad v_1=e_1,\quad v_2=e_2,\quad v_3=e_3,\quad v_4=e_4.
+\]</p>
+<p>Särmäpituudet: neljä särmää pituus \(1\) (origosta \(e_i\):hin) ja kuusi särmää pituus \(\sqrt2\) (\(e_i\):stä \(e_j\):hin). Tämä on <strong>epäsäännöllinen</strong> (ei säännöllinen) 4-simplikaatio.</p>
+<p>Tarkastellaan kolmiota \(t=(v_0,v_1,v_2)\). Sitä sisältävät tetraedrit:</p>
+<p>\[
+T_3=(v_0,v_1,v_2,v_3),\qquad T_4=(v_0,v_1,v_2,v_4).
+\]</p>
+<p>Näiden hyperpinnat ovat \(x_4=0\) ja \(x_3=0\). Simplexin sisäpuolella \(x_3\ge0\), \(x_4\ge0\), joten näiden välinen dihedral-kulma on</p>
+<p>\[
+\boxed{\;\theta=\frac{\pi}{2}\;}
+\]</p>
+<p>täsmälleen.</p>
+<p>Yksittäiselle simplikaatiolle \(\delta_t=2\pi-\pi/2=3\pi/2\), ei nolla.</p>
+<h2>3. Neljä oikeaa 4-simplikaatiota saman kolmion ympäri antaa \(\delta_t=0\)</h2>
+<p>Liimataan neljä oikeaa 4-simplikaatiota saman kolmion \(t\) ympärille. Jokainen antaa dihedral-kulman \(\pi/2\), joten</p>
+<p>\[
+\sum_{\sigma^4\supset t}\theta(\sigma^4,t)
+=4\cdot\frac{\pi}{2}=2\pi,
+\]</p>
+<p>ja siksi</p>
+<p>\[
+\boxed{\;\delta_t=2\pi-2\pi=0\;}
+\]</p>
+<p><strong>eksaktisti.</strong> Tämä on paikallinen flatness yhden kolmion ympärillä.</p>
+<p>Vertailu säännölliseen 4-simplikaatioon: \(\theta_{\rm reg}=\arccos(1/4)\approx1.3181\) rad. Silloin</p>
+<p>\[
+\delta_{\rm reg}(k)=2\pi-k\arccos(1/4),
+\]</p>
+<p>ja \(k=4\) antaa \(\delta\approx0.976\) rad, \(k=5\) antaa \(\delta\approx-0.307\) rad. <strong>Millään kokonaisluvulla \(k\) ei tule nollaa.</strong> Siksi säännöllinen 4-simplikaatio ei kelpaa; tarvitaan epäsäännöllinen, ja oikea 4-simplikaatio antaa tarkalleen oikean kulman.</p>
+<h2>4. Vastaus Q7b20:hen</h2>
+<p><strong>Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden \(\delta_t\to0\)?</strong></p>
 <ul>
-<li><a href="#1-keskeinen-lasku-dihedral-kulma-ei-skaalaa">1. Keskeinen lasku: dihedral-kulma ei skaalaa</a></li>
-<li><a href="#2-mita-tama-tarkoittaa-xmathblock9xlle">2. Mitä tämä tarkoittaa \(\delta(k)\):lle</a></li>
-<li><a href="#3-vertailu-2dhen-ja-3dhen">3. Vertailu 2D:hen ja 3D:hen</a></li>
-<li><a href="#4-miksi-4d-eroaa-2dsta-ja-3dsta">4. Miksi 4D eroaa 2D:stä ja 3D:stä</a></li>
-<li><a href="#5-mita-tama-tarkoittaa-xmathblock38xlle">5. Mitä tämä tarkoittaa \(S_{\rm Regge}\):lle</a></li>
-<li><a href="#6-vastaus-q7b16een">6. Vastaus Q7b16:een</a></li>
-<li><a href="#7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</a></li>
-<li><a href="#8-seuraava-askel">8. Seuraava askel</a></li>
+<li><strong>Yksittäiselle 4-simplikaatiolle:</strong> ei. \(\delta_t=2\pi-\theta&gt;\pi\) aina.</li>
+<li><strong>Paikallisesti triangulaatiossa:</strong> kyllä. Oikea 4-simplikaatio antaa \(\theta=\pi/2\), ja neljä sellaista saman kolmion ympäri antaa \(\delta_t=0\) eksaktisti.</li>
+<li><strong>Säännöllisille simplikaatioille:</strong> ei. \(2\pi/\arccos(1/4)\approx4.767\) ei ole kokonaisluku.</li>
+<li><strong>Globaalisti koko 4D-triangulaatiolle:</strong> tämä on avoin ongelma. Yhden kolmion flatness ei takaa, että kaikki kolmiot ovat flatteja. Tarvitaan triangulaatio, jossa jokaisen kolmion ympärillä dihedral-kulmat summautuvat \(2\pi\):hen. Tällaisen olemassaolo ja tiheys 4D:ssä on tunnettu avoin ongelma (Brewin–Gentle).</li>
 </ul>
+<h2>5. Merkitys</h2>
+<p>Tämä antaa ensimmäisen konkreettisen esimerkin siitä, että <strong>4D:ssä \(\delta_t=0\) on mahdollista paikallisesti, mutta vaatii epäsäännöllisiä simplikaatioita ja useita simplikaatioita saman kolmion ympäri.</strong> Se ei ratkaise globaalia kontinuontirajaa, mutta se osoittaa, ettei \(\delta_t=0\) ole geometrisesti mahdotonta — se vaatii vain oikean kombinatorisen ympäristön.</p>
+<p>Seuraava luonteva askel olisi yrittää liimata useita oikeita 4-simplikaatioita yhteen niin, että <strong>useampi kuin yksi kolmio</strong> on flat, ja katsoa, kuinka pitkälle paikallinen flatness voidaan viedä ennen kuin globaalit rajoitteet tulevat vastaan.</p></div>
+          
+          
+        </section>
+
+        <nav class="pager"><a href="025.html">← #025</a><a href="../index.html">↑ Arkisto</a><a href="027.html">#027 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
 </div>
-</nav>
-<div class="content-card"><p>Tein Q7b16-laskun. Tulos on <strong>osittain negatiivinen ja paljastaa 4D Regge-laskun tunnetun ongelman</strong>: \(\delta(k)\) ei suppene nollaan, kun triangulaatiota tarkennetaan säännöllisillä 4-simplikaatioilla. Se johtuu siitä, että 4D:ssä dihedral-kulma ei skaalaa koon mukana — toisin kuin 2D:ssä. Tämä on aito rakenteellinen ero, ei laskuvirhe.</p>
-<hr />
-<h2 id="1-keskeinen-lasku-dihedral-kulma-ei-skaalaa">1. Keskeinen lasku: dihedral-kulma ei skaalaa</h2>
-<p>Säännölliselle \(n\)-simplexille dihedral-kulma on \(\arccos(1/n)\), <strong>riippumaton särmän pituudesta \(\ell\)</strong>. Siis:</p>
-<ul>
-<li>2D: \(\theta=\arccos(1/2)=\pi/3=60^\circ\)</li>
-<li>3D: \(\theta=\arccos(1/3)\approx70.53^\circ\)</li>
-<li>4D: \(\theta=\arccos(1/4)\approx75.52^\circ\)</li>
-</ul>
-<p><strong>Tämä on ratkaisevaa.</strong> Kun triangulaatiota tarkennetaan (särmän pituus \(\ell\to0\)), dihedral-kulma pysyy samana. Siksi myöskään \(\delta=2\pi-\sum\theta\) ei skaalaa koon mukana.</p>
-<h2 id="2-mita-tama-tarkoittaa-xmathblock9xlle">2. Mitä tämä tarkoittaa \(\delta(k)\):lle</h2>
-<p>Aiemmin laskimme:</p>
-<p>\[
-\delta(k=2)\approx3.647\ \text{rad},\qquad
-\delta(k=3)\approx2.329\ \text{rad}.
-\]</p>
-<p>Nämä ovat <strong>kiinteitä lukuja</strong>, eivät skaalaa \(\ell\):n mukana. Kun triangulaatiota tarkennetaan, kullekin kolmiolle tulee enemmän ympäröiviä tetraedreja (kasvava \(k\)), mutta dihedral-kulma pysyy \(\arccos(1/4)\):ssä. Siis \(\delta(k)\to 2\pi-k\cdot\arccos(1/4)\), joka <strong>pienenee vain jos \(k\) kasvaa</strong> — ja \(k\):n kasvu on hidasta ja kombinatorisesti rajoitettua.</p>
-<p><strong>Johtopäätös:</strong> \(\delta(k)\):lla ei ole jatkuvaa rajaa, jossa \(\delta\to0\) pisteittäin. Se on aito ongelma 4D Regge-laskussa.</p>
-<h2 id="3-vertailu-2dhen-ja-3dhen">3. Vertailu 2D:hen ja 3D:hen</h2>
-<p><strong>(a) 2D:</strong> Säännöllinen kolmio, \(\theta=\pi/3\). Kuusi kolmiota kärjen ympäri antaa \(\delta=2\pi-6(\pi/3)=0\). <strong>Tasainen kolmioverkko on mahdollinen.</strong> Tarkennus ei muuta tätä — \(\delta=0\) pysyy nollana.</p>
-<p><strong>(b) 3D:</strong> Säännöllinen tetraedri, \(\theta=\arccos(1/3)\approx70.53^\circ\). Kärjen ympäri tarvitaan \(2\pi/\theta\approx5.105\) tetraedria — <strong>ei kokonaisluku.</strong> Tasainen tetraedri <strong>ei</strong> voi muodostaa tasaista 3D-avaruutta. Regge-laskussa tämä on tunnettu: säännöllinen tetraedri ei ole "flat", ja tasainen 3D-avaruus vaatii epäsäännöllisiä tetraedreja. Mutta 3D:ssä on olemassa epäsäännöllisiä tetraedreja, jotka antavat \(\delta=0\), ja Ponzano–Regge-raja toimii.</p>
-<p><strong>(c) 4D:</strong> Säännöllinen 4-simplikaatio, \(\theta=\arccos(1/4)\approx75.52^\circ\). Kärjen ympäri tarvitaan \(2\pi/\theta\approx4.767\) 4-simplikaatiota — ei kokonaisluku. <strong>Tasainen 4D-avaruus ei voi muodostua säännöllisistä 4-simplikaatioista.</strong> Sama ongelma kuin 3D:ssä, mutta pahempi:</p>
-<ul>
-<li>3D:ssä on tunnettu Ponzano–Regge-raja, jossa epäsäännölliset tetraedrit antavat \(\delta\to0\).</li>
-<li>4D:ssä vastaavaa rajaa <strong>ei ole todistettu</strong>. Brewin–Gentle (2001) ja Barrett–Williams osoittivat, että 4D Regge-laskun jatkuvuusraja on avoin ongelma: \(\delta\):n skaalautuminen on ongelmallista.</li>
-</ul>
-<h2 id="4-miksi-4d-eroaa-2dsta-ja-3dsta">4. Miksi 4D eroaa 2D:stä ja 3D:stä</h2>
-<p><strong>2D:ssä</strong> dihedral-kulma on \(\pi/3\), ja \(2\pi/(\pi/3)=6\) on kokonaisluku. Tasainen kolmioverkko on mahdollinen.</p>
-<p><strong>3D:ssä</strong> \(\theta=\arccos(1/3)\), ja \(2\pi/\theta\approx5.105\) ei ole kokonaisluku. Mutta 3D:ssä voidaan käyttää epäsäännöllisiä tetraedreja, joiden dihedral-kulmat summautuvat \(2\pi\):hen. Esim. tetraedri, jonka yksi dihedral-kulma on \(\pi/2\) ja muut \(\pi/4\), antaa \(2\cdot(\pi/2)+4\cdot(\pi/4)=2\pi\). Tällaisia on olemassa.</p>
-<p><strong>4D:ssä</strong> tilanne on monimutkaisempi: 4-simplikaation dihedral-kulmien on toteutettava <strong>useita yhtäaikaisia ehtoja</strong> (yksi kullekin kolmiolle, ja kolmioita on 10 per 4-simplikaatio). Epäsäännöllisten 4-simplikaatioiden avaruus on paljon rajoitetumpi, ja "flat"-konfiguraation olemassaolo on avoin kysymys. Brewin ja Gentle osoittivat, että 4D Regge-laskussa \(\delta\) ei skaalaa koon mukana edes epäsäännöllisille simplikaatioille — toisin kuin 3D:ssä.</p>
-<h2 id="5-mita-tama-tarkoittaa-xmathblock38xlle">5. Mitä tämä tarkoittaa \(S_{\rm Regge}\):lle</h2>
-<p>Regge-toiminto on</p>
-<p>\[
-S_{\rm Regge}=\sum_t\delta_t A_t.
-\]</p>
-<p>Jos \(\delta_t\) ei skaalaa \(\ell\):n mukana ja \(A_t\sim\ell^2\), niin \(S_{\rm Regge}\) skaalautuu kuten \(\ell^2\), ei \(\ell^4\) (kuten 4D-tilavuus). Tämä on ongelma: 4D:ssä toiminnon pitäisi skaalautua tilavuuden mukana, ja \(S_{\rm EH}\sim\int R\sqrt{-g}\,d^4x\sim\ell^4\) jos \(R\) on kiinteä.</p>
-<p><strong>Ratkaisu:</strong> 4D Regge-laskussa käytetään <strong>skaalattua</strong> toimintoa \(S\sim\sum\delta_t A_t/\ell^2\) tai vastaavaa, jotta jatkuvuusraja toimii. Tämä on tunnettu "Regge-laskun skaalausongelma". Se ei ole fysikaalinen ongelma vaan diskreetioiden valinta.</p>
-<h2 id="6-vastaus-q7b16een">6. Vastaus Q7b16:een</h2>
-<p><strong>Kysymys:</strong> "Miten \(\delta(k)\)-jakauma käyttäytyy kontinuontirajassa?"</p>
-<p><strong>Vastaus:</strong></p>
-<ol>
-<li>
-<p><strong>Säännöllisille 4-simplikaatioille \(\delta(k)\) ei suppene nollaan.</strong> Dihedral-kulma \(\arccos(1/4)\) on skaalariippumaton, ja \(\delta=2\pi-k\theta\) on kiinteä luku kullekin \(k\):lle. Ei ole rajaa, jossa \(\delta\to0\).</p>
-</li>
-<li>
-<p><strong>Epäsäännölliset 4-simplikaatiot voivat periaatteessa antaa \(\delta\to0\)</strong> (jos niiden dihedral-kulmat summautuvat \(2\pi\):hen), mutta 4D:ssä tällaisten konfiguraatioiden olemassaolo ja tiheys on <strong>avoin ongelma</strong> (Brewin–Gentle 2001).</p>
-</li>
-<li>
-<p><strong>\(S_{\rm Regge}\) ei skaalaa oikein</strong> ilman erityistä skaalausta: \(\delta\) skaalariippumaton ja \(A\sim\ell^2\) antavat \(S\sim\ell^2\), ei \(\ell^4\). Tämä on 4D Regge-laskun skaalausongelma.</p>
-</li>
-<li>
-<p><strong>Vertailu:</strong> 2D:ssä \(\delta=0\) tasaiselle verkolle; 3D:ssä \(\delta\to0\) epäsäännöllisille tetraedreille (Ponzano–Regge); 4D:ssä \(\delta\to0\):n olemassaolo on avoin.</p>
-</li>
-</ol>
-<p><strong>Johtopäätös:</strong> \(\delta(k)\):lla <strong>ei ole todistettua kontinuontirajaa 4D:ssä.</strong> Se on aito avoin ongelma, ei vain LQG:n vaan koko 4D Regge-laskun ongelma. Tämä koskee myös EPRL-mallia, koska EPRL:n semiclassical-rajassa \(\delta_t\) tulee Regge-geometriasta.</p>
-<h2 id="7-uudet-avoimet-kysymykset">7. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b20) Onko olemassa epäsäännöllisiä 4-simplikaatioita, joiden \(\delta_t\to0\)?</strong><br />
-Konkreettinen lasku: etsi 4-simplikaatio, jonka dihedral-kulmat summautuvat \(2\pi\):hen kaikilla 10 kolmiolla. Brewin–Gentle osoittivat, että tämä on vaikeaa — mutta onko olemassa rajoitettu perhe? Jos on, \(\delta\to0\) on mahdollinen.</p>
-<p><strong>(Q7b21) Miten EPRL:n asymptotiikka käsittelee tämän?</strong><br />
-EPRL:n asymptotiikka antaa \(S=\gamma\sum j_f\delta_f\). Jos \(\delta_f\) ei skaalaa, niin \(S\) skaalautuu kuten \(j_f\), ei \(j_f^2\) (kuten pinta-ala). Onko EPRL:ssä olemassa skaalaus, joka korjaa tämän? Kirjallisuudessa tämä on "EPRL scaling problem".</p>
-<p><strong>(Q7b22) Onko 4D:ssä olemassa erityinen raja, jossa \(\delta\to0\)?</strong><br />
-Kandidaatteja:
-- \(\gamma\to0\) (Immirzi-parametri): EPRL:n asymptotiikka muuttuu, mutta \(\delta_t\) on geometrinen eikä riipu \(\gamma\):sta.
-- Suuri \(j\) ja samanaikaisesti pieni \(\delta\): \(\delta\sim1/j\) — onko tämä mahdollista?
-- Tietty triangulaatio (esim. hypersimplex): onko olemassa erityinen 4D-triangulaatio, jossa \(\delta\to0\)?</p>
-<p><strong>(Q7b23) Miten tämä liittyy Penrosen ohjelmaan?</strong><br />
-Jos \(\delta_t\) ei skaalaa 4D:ssä, miten "geometria syntyy holonomiasta" voidaan ymmärtää? Onko \(\delta_t\) välttämättä skaalariippumaton, vai onko olemassa eri raja, jossa se skaalautuu?</p>
-<h2 id="8-seuraava-askel">8. Seuraava askel</h2>
-<p>Kaksi luontevaa jatkoa:</p>
-<p><strong>(A) Q7b20: etsi epäsäännöllinen 4-simplikaatio, jolla \(\delta_t=0\).</strong><br />
-Konkreettinen lasku: parametrisoi 4-simplikaatio särmäpituuksilla (10 kpl), laske dihedral-kulmat, ja etsi ratkaisu \(\sum\theta=2\pi\) kaikille 10 kolmiolle. Tämä on numeerisesti ratkaistavissa (Colabissa) ja antaisi vastauksen siihen, onko \(\delta\to0\) mahdollinen.</p>
-<p><strong>(B) Q7b21: EPRL:n skaalausongelma.</strong><br />
-Kirjallisuudessa tämä on tunnettu; voisimme katsoa, miten EPRL:n asymptotiikka käsittelee \(\delta\):n skaalausta ja onko olemassa korjaus (esim. \(j\)-riippuva prefaktori).</p>
-<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisesti laskettavissa ja se antaa suoran vastauksen Q7b20:een. Se on myös ensimmäinen kerta tässä ketjussa, kun voisimme käyttää numeerista ratkaisua — ja se sopisi hyvin siihen, mitä alussa sanoit Colab-simulaatioista.</p>
-<p>Kumpi — (A) epäsäännöllinen 4-simplikaatio vai (B) EPRL:n skaalausongelma?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (10.8 kt)</summary><div class="thinking-body tex2jax_ignore">用户希望我继续讨论 Q7b16——δ(k) 分布的连续极限。让我仔细想想这个问题。
-
-问题是：当细化解剖结构时，δ(k) 如何变化？在 4D 雷吉微积分中，这是一个已知的微妙问题。
-
-让我组织一下思路：
-
-在 4D 雷吉微积分中，单纯形是 4-单纯形，而亏格角位于三角形（2-面）上。
-
-对于正 4-单纯形，二面角 θ = arccos(1/4) ≈ 1.3181 弧度。
-
-亏格角 δ = 2π - (围绕该三角形的四面体二面角之和)。
-
-随着细化解剖结构，三角形周围会环绕更多的四面体。但是——这里有关键点——随着四面体变小，二面角会缩小吗？让我想想。
-
-对于一个正 n-单纯形，二面角是 arccos(1/n)。在 4D 中，正 4-单纯形的二面角是 arccos(1/4) ≈ 75.5°。
-
-但这是针对正单纯形的。当我们细化时，单个单纯形会变小。对于边长为 ℓ 的正 4-单纯形：
-
-体积 ~ ℓ⁴
-
-三角形面积 ~ ℓ²
-
-二面角仍然是 arccos(1/4)，与 ℓ 无关！
-
-这就是关键问题：正 4-单纯形的二面角并不随尺寸缩放。因此，如果我们用正 4-单纯形铺满空间，每个三角形周围环绕的二面角总和是 k·arccos(1/4)，而亏格角是 2π - k·arccos(1/4)。
-
-对于正 4-单纯形，arccos(1/4) ≈ 1.318 弧度。所以：
-
-k=2：δ = 2π - 2(1.318) = 3.647
-
-k=3：δ = 2π - 3(1.318) = 2.329
-
-k=4：δ = 2π - 4(1.318) = 1.011
-
-k=5：δ = 2π - 5(1.318) = -0.307（负值！）
-
-等等，所以如果我们想用正 4-单纯形铺满平坦空间，我们需要 k·arccos(1/4) = 2π，即 k = 2π/arccos(1/4) ≈ 4.767。这不是整数，所以我们无法用正 4-单纯形铺满平坦空间。
-
-事实上，在平坦空间中，三角形周围环绕的二面角之和必须恰好为 2π，而在 4D 中一个三角形周围的四面体数量必须恰好为 4（因为三角形在 4D 中的“链接”是一个圆，而在正单纯形铺砌中，每个三角形恰好被 4 个四面体包围……但等等，是这样吗？）。
-
-嗯，让我更仔细地想一想。在 4D 三角剖分中，每个三角形周围环绕的四面体数量取决于具体的三角剖分。对于正 4-单纯形铺砌（如果存在的话），每个三角形周围会有一定数量的四面体。
-
-实际上，关键的洞察在于：正 4-单纯形的二面角是 arccos(1/4)，而 arccos(1/4) 与 2π 不可公度。所以用正 4-单纯形进行规则铺砌会产生非零的亏格角。这是一个已知的现象。
-
-因此，当我们细化时（使用正 4-单纯形），亏格角并不会缩小。这意味着 δ(k) 分布不会收敛到零——它保持在有限值。
-
-但这是否真的是一个矛盾？在连续极限中，通过任何点的“曲面”的曲率应该是有限的，而离散的亏格角应该以某种方式缩放，使得 δ·A → 有限的积分（正是雷吉作用量）。
-
-实际上，雷吉作用量 S = ∑ δ_t A_t 在连续极限中应该收敛到爱因斯坦-希尔伯特作用量。所以总作用量是有限的，但单个 δ_t 并不缩小。这是 4D 雷吉微积分中一个已知的微妙问题。
-
-等等，让我再想想。在 2D 中，亏格角会缩小：对于边长为 ℓ 的规则三角形铺砌，每个顶点的亏格角是有限的，但如果细化，你需要更多的顶点，每个顶点的亏格角会缩小。
-
-在 3D 中，棱上的亏格角：对于边长为 ℓ 的规则四面体铺砌，二面角是 arccos(1/3) ≈ 70.5°。要铺满平坦空间，需要 2π/arccos(1/3) ≈ 5.1，这不是整数。所以正四面体也无法铺满平坦空间。但如果你使用更小的四面体，二面角仍然是 arccos(1/3)——不缩放。
-
-但是等等——在 3D 中，当我们细化解剖结构时，我们并不是用正四面体来铺砌；我们使用各种形状。关键是，在固定物理体积中，棱的数量会增长，而每个棱周围的亏格角会……嗯，这个角是 2π - 二面角之和。随着你添加更多的四面体，每个棱周围会有更多的四面体，所以总和会增长，可能超过 2π。
-
-实际上，我认为我在问题表述上犯了一个错误。让我重新考虑。
-
-在雷吉微积分中，亏格角是 δ = 2π - ∑_i θ_i，其中 θ_i 是围绕该单纯形的二面角。当我们细化时，通常会增加单纯形的数量，但单个单纯形的尺寸会缩小。
-
-在 2D 中：对于边长为 ℓ 的规则三角形铺砌，顶角是 π/3，所以每个顶点的亏格角是 2π - 6(π/3) = 0。平坦空间有 6 个三角形在每个顶点相遇。亏格角是零。曲率集中在顶点处，而细化时，你需要非平坦的排列。
-
-但在 4D 中，关键点是正 4-单纯形的二面角是 arccos(1/4)，与 2π 不可公度。所以正 4-单纯形不能铺满平坦空间。
-
-但当你细化时，你使用的是各种形状的 4-单纯形，而不是正单纯形。对于一般的 4-单纯形，二面角取决于形状（边长比），而不是整体尺度。所以细化解剖结构不一定给出正单纯形——它给出的是某种近似平坦空间的几何形状。
-
-关键问题：在平坦空间的细化中，每个三角形的亏格角会发生什么？
-
-让我们想一个具体的例子。在平坦的 4D 空间中，取一个细化的三角剖分。对于每一个三角形，围绕它的四面体的二面角之和必须等于 2π（平坦性条件）。但这只有在四面体的形状被调整以使其成立时才可能。对于一般的三角剖分，这是不可能的，这就是为什么雷吉微积分中的离散曲率是真实的。
-
-所以答案是：对于平坦空间中的正 4-单纯形铺砌，每个三角形周围不能恰好有整数个四面体给出总和为 2π。最小的“缺陷”是可测量的。
-
-例如，在平坦 4D 空间中，一个自然三角剖分是超立方体剖分为 16 个 4-单纯形……但这是一个固定三角剖分，而不是细化。
-
-关键在于：如果你取一个平坦的 4D 空间并用越来越小的 4-单纯形细化解剖结构，每个三角形周围的四面体数量可能会增加（更多的细分意味着更多的四面体），但二面角之和必须保持为 2π（对于平坦空间）。这意味着对于离散化来说，单独的四面体必须被形状调整，使得总和为 2π。
-
-实际上，在雷吉微积分的连续极限中，已知离散曲率 δ 并不在点态意义上收敛为零——相反，它会在三角形附近作为分布收敛，而积分 ∫ δ dA 是有限的。这是 4D 雷吉微积分中一个已知的微妙之处。
-
-让我试着具体地计算一些东西。
-
-考虑 4D 欧几里得空间的三角剖分。在平坦空间中，我们应该有 δ = 0 处处成立。但正 4-单纯形铺砌给出 δ ≠ 0。所以正 4-单纯形铺砌并不代表平坦空间——它是一个有曲率的空间。
-
-如果我们在平坦空间中取一个真正平坦的三角剖分，例如通过一个规则格点的超立方体剖分：
-
-超立方体可以剖分为 4-单纯形
-
-对于规则超立方体剖分，二面角不全是 arccos(1/4)（一些单纯形是“非正交的”）
-
-实际上，让我举一个更简单的例子。在 2D 中，一个规则正方形格点剖分为三角形：每个正方形给出 2 个三角形。在正方形格点中，每个顶点有 6 个三角形（来自 4 个正方形）……等等，实际上是 4 个正方形 = 8 个三角形？不，每个正方形分成 2 个三角形，所以一个顶点周围的 4 个正方形给出 8 个三角形。但角度是 45° + 45° = 90° 每个正方形，所以总共 4 × 90° = 360° = 2π。很好，平坦。
-
-现在在 4D 中，类似的构造。一个规则 4D 超立方体格点，剖分为 4-单纯形。但一个 4D 超立方体有 16 个顶点？不，4D 超立方体有 2⁴ = 16 个顶点，并剖分为 4! = 24 个 4-单纯形（或者 16 个，取决于剖分方式）。
-
-这变得复杂了。让我换个思路。
-
-关键的引用是 Brewin 和 Gentle 关于 4D 雷吉微积分连续极限的工作。他们的结果是：在 4D 雷吉微积分中，亏格角在细化解剖结构时不缩小。这导致了一个问题：雷吉作用量不收敛到爱因斯坦-希尔伯特作用量，除非采取特定的缩放。
-
-实际上，我认为正确的陈述是：在 4D 中，对于正 4-单纯形，二面角是 arccos(1/4)，这与 2π 不可公度。因此，用正 4-单纯形铺砌平坦空间是不可能的。亏格角不缩小到零。
-
-但这不是一个“问题”——它只是意味着在 4D 中，离散曲率不能通过简单地用正 4-单纯形细化来逼近平坦空间。必须使用非规则的 4-单纯形，其形状被调整为在平坦空间中给出 δ = 0。
-
-所以答案 Q7b16 是：
-
-对于正 4-单纯形，δ(k) 不随细化而缩放。δ = 2π - k·arccos(1/4)，不会收敛到零。
-
-连续极限要求非规则的 4-单纯形，其形状被调整。
-
-这是 4D 雷吉微积分中的一个已知现象。
-
-这是一个实质性的结果。让我组织一下回答。
-
-另外，我应该指出与 2D 和 3D 的对比：
-
-2D：正三角形铺砌，6 个三角形在每个顶点相遇，δ = 2π - 6(π/3) = 0。平坦。
-
-3D：正四面体铺砌，2π/arccos(1/3) ≈ 5.1，不是整数。所以平坦空间不能用正四面体铺砌。δ 不缩放。
-
-4D：正 4-单纯形铺砌，2π/arccos(1/4) ≈ 4.77，不是整数。δ 不缩放。
-
-所以实际上这个问题在 3D 中就已经出现了！3D 雷吉微积分中的正四面体铺砌不给出平坦空间。
-
-但是等等——在 3D 中，庞扎诺-雷吉模型确实有一个很好的连续极限（与 3D 爱因斯坦-希尔伯特作用量相关），尽管有这个“问题”。所以也许这不是一个致命的问题。
-
-让我再想想。在 3D 中，平坦空间不能用正四面体铺砌，但你可以用几乎平坦的四面体来近似平坦空间——具体来说，当四面体变得“更平”时（边长比趋于平坦铺砌所需的比率）。对于 3D 正四面体，二面角是 arccos(1/3)。要得到 2π，你需要 2π/arccos(1/3) ≈ 5.105 个四面体。所以如果你有 5 个四面体，总和是 5·arccos(1/3) ≈ 352.6°，亏格角是 7.4°。如果你有 6 个四面体，总和是 423.1°，亏格角是 -63.1°。
-
-在 3D 中，平坦空间铺砌不使用正四面体——它使用“非正”四面体，其形状被调整。随着你细化，你使用越来越非正的四面体，而亏格角缩小。
-
-实际上，我认为正确的陈述是：在 3D 中，你总是可以用非正四面体来铺砌平坦空间，而随着你细化，亏格角相对于边长缩小。但在 4D 中，情况更微妙，因为形状空间更大。
-
-让我得出结论：对于 Q7b16，答案是：
-
-对于正 4-单纯形，δ 不缩小（与尺度无关）。
-
-连续极限要求非正 4-单纯形，其形状被调整以给出 δ → 0。
-
-这是一个已知的现象，并且是 4D 雷吉微积分中未解决的问题的一部分：如何定义连续极限。
-
-让我写一下。</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="025.html">&larr; <strong>025</strong> Q7b11: Relationaalinen δ(k) ja triang...</a></div><div><a class="pager-btn" href="027.html"><strong>027</strong> Q7b20: Oikea 4-simplikaatio ja paikal... &rarr;</a></div></div></main>
-
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
 </body>
 </html>

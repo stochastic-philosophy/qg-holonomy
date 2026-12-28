@@ -1,977 +1,681 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>024 — Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia)</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#024 Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#024 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-17 14:00</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/024.md">clean/024.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-17 14:00</span></div>
+          
+          <div class="md-body"><p>Tehdään A.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="023.html">&larr; <strong>023</strong> Raja γ → i: eksponentiaalinen kasvu j...</a></div><div><a class="pager-btn" href="025.html"><strong>025</strong> Q7b11: Relationaalinen δ(k) ja triang... &rarr;</a></div></div>
-<h1><span class="entry-id">024</span> Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia) <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Tehdään Q7b10.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
-<ul>
-<li><a href="#1-oikaisu-_t-on-operaattori-kinemaattisella-tasolla">1. Oikaisu: δ_t on operaattori kinemaattisella tasolla</a></li>
-<li><a href="#2-miksi-_t-ei-ole-fysikaalinen-observaabeli">2. Miksi δ_t ei ole fysikaalinen observaabeli</a></li>
-<li><a href="#3-analogia-klassiseen-graan">3. Analogia klassiseen GR:ään</a></li>
-<li><a href="#4-eprl-miksi-_t-nakyy-vaiheena">4. EPRL: miksi δ_t näkyy vaiheena</a></li>
-<li><a href="#5-koherentit-tilat-_tn-terava-arvo">5. Koherentit tilat: δ_t:n terävä arvo</a></li>
-<li><a href="#6-mita-geometrioiden-superpositio-tarkoittaa">6. Mitä "geometrioiden superpositio" tarkoittaa</a></li>
-<li><a href="#7-vastaus-q7b10hen">7. Vastaus Q7b10:hen</a></li>
-<li><a href="#8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</a></li>
-<li><a href="#9-seuraava-askel">9. Seuraava askel</a></li>
-</ul>
-</div>
-</nav>
-<div class="content-card"><p>Tein Q7b10-laskun. Se pakotti ensin korjaamaan yhden aiemman väitteeni: <strong>δ_t ei itse asiassa ole "ei-operaattori" — se on operaattori kinemaattisella tasolla, mutta ei fysikaalinen observaabeli.</strong> Tämä tarkennus muuttaa koko kysymyksen asettelua.</p>
-<hr />
-<h2 id="1-oikaisu-_t-on-operaattori-kinemaattisella-tasolla">1. Oikaisu: δ_t on operaattori kinemaattisella tasolla</h2>
-<p>Spin-verkossa \(|j_e,i_v\rangle\):</p>
-<ul>
-<li>särmien spinit \(j_e\) määräävät pinta-alat \(A_e=8\pi\gamma\ell_P^2\sqrt{j_e(j_e+1)}\),</li>
-<li>kärkien intertwinerit \(i_v\) määräävät dihedral-kulmat.</li>
-</ul>
-<p>4-valentille intertwinerille avaruus on \(\min(j_1,j_2,j_3,j_4)+1\)-ulotteinen. Dihedral-kulma on funktio intertwineristä, ja siksi <strong>se on operaattori, jonka spektri on diskreetti (äärellinen kiinteille spineille)</strong>.</p>
-<p>4-simplikaatiossa \(\delta_t=2\pi-2\theta_t\), missä \(\theta_t\) on kahden tetraedrin välinen dihedral-kulma kolmion \(t\) ympäri. Siis \(\delta_t\) on funktio intertwinereista ja siten operaattori.</p>
-<p><strong>Aiempi väite "δ_t ei ole operaattori" oli epätarkka.</strong> Tarkka tilanne on monimutkaisempi, ja se on Q7b10:n ydin.</p>
-<h2 id="2-miksi-_t-ei-ole-fysikaalinen-observaabeli">2. Miksi δ_t ei ole fysikaalinen observaabeli</h2>
-<p>Kolme eri syytä, jotka on erotettava:</p>
-<p><strong>(a) Ei ole kanonista dihedral-kulmaoperaattoria.</strong><br />
-Intertwiner-avaruudessa voidaan valita eri recoupling-skeemoja (kytke \(j_1\) ja \(j_2\) ensin, tai \(j_1\) ja \(j_3\)). Eri valinnat antavat eri operaattoreita, jotka <strong>eivät kommutoi keskenään</strong>. Ei ole yhtä "oikeaa" \(\delta_t\)-operaattoria — on perhe operaattoreita, jotka vastaavat eri kysymyksiä ("kulma särmien 1 ja 2 välillä" vs. "kulma särmien 1 ja 3 välillä").</p>
-<p><strong>(b) δ_t ei kommutoi Hamiltonin constraintin kanssa.</strong><br />
-\(H|\Psi\rangle=0\) on kvanttiversio Einsteinin yhtälöistä. Se ei aseta \(\delta_t=0\), vaan suhteen \(\delta_t\):n ja muiden suureiden (pinta-alat, ekstrinsinen kaarevuus) välille — aivan kuten klassinen Regge-lasku: \(\partial S/\partial l_e=0\) antaa suhteen \(\delta_t\):n ja geometrian välille, ei \(\delta_t=0\).</p>
-<p><strong>(c) Ei ole diffeomorfismi-invariantti.</strong><br />
-LQG:ssä ei ole paikallisia observaabeleita diff-invarianssin takia. \(\delta_t\) on paikallinen (yhden kolmion) suure, joten se ei ole fysikaalinen observaabeli samassa mielessä kuin asymptoottinen massa tai pinta-ala koko pinnalla.</p>
-<h2 id="3-analogia-klassiseen-graan">3. Analogia klassiseen GR:ään</h2>
-<p>Tämä on tärkeä: <strong>tyhjiössä Einsteinin yhtälöt sanovat \(R_{\mu\nu}=0\), mutta \(R_{\mu\nu\rho\sigma}\neq0\) (Weyl).</strong> Gravitaatioaallot ovat tyhjiöratkaisuja, joissa Ricci-karevuus on nolla mutta Riemann-karevuus ei.</p>
-<p>Samoin LQG:ssä:</p>
-<ul>
-<li>\(H|\Psi\rangle=0\) sanoo "kokonaiskaarevuus = 0" (integroidusti, smeerattuna).</li>
-<li>Mutta paikallinen \(\delta_t\neq0\) on sallittua — se on "Weyl-kaarevuuden" analogi.</li>
-<li>Fysikaalinen tila on superpositio eri \(\delta_t\)-konfiguraatioista, jotka kaikki toteuttavat constraintin.</li>
-</ul>
-<p>Tämä selittää, miksi \(\delta_t\) ei ole "nolla fysikaalisissa tiloissa" — se on <strong>constraintin alainen</strong>, ei pakotettu nollaan.</p>
-<h2 id="4-eprl-miksi-_t-nakyy-vaiheena">4. EPRL: miksi δ_t näkyy vaiheena</h2>
-<p>EPRL-amplitudi on <strong>polkuintegraali</strong> (spin foam), ei kanoninen tila. Amplitudi on funktio reunadatasta \((j_f,n_f)\):</p>
-<ul>
-<li>\(\delta_t\) määräytyy reunadatasta koherenttien tilojen kautta (geometria rekonstruoidaan \(n_f\):stä).</li>
-<li>Vaihe on \(e^{i\gamma\sum_f j_f\delta_f}\).</li>
-<li>\(\delta_t\) on siis <strong>syöte</strong>, ei tulos.</li>
-</ul>
-<p>Ero kanoniseen kuvaan:</p>
-<table>
-<thead>
-<tr>
-<th></th>
-<th>Kanoninen</th>
-<th>EPRL</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>δ_t:n rooli</td>
-<td>operaattori (intertwiner)</td>
-<td>vaihe (funktio reunadatasta)</td>
-</tr>
-<tr>
-<td>Superpositio</td>
-<td>summa intertwinereista</td>
-<td>summa sisäisistä spineistä</td>
-</tr>
-<tr>
-<td>Fysikaalinen tila</td>
-<td>\(H|\Psi\rangle=0\)</td>
-<td>amplitudi \(A(j,n)\)</td>
-</tr>
-<tr>
-<td>δ_t:n arvo</td>
-<td>ei määrätty, constrained</td>
-<td>määrätty reunadatasta</td>
-</tr>
-</tbody>
-</table>
-<p>Nämä ovat <strong>sama fysiikka eri kuvauksissa</strong>, mutta δ_t:n tulkinta vaihtelee.</p>
-<h2 id="5-koherentit-tilat-_tn-terava-arvo">5. Koherentit tilat: δ_t:n terävä arvo</h2>
-<p>Koherentti tila \(|j,n\rangle\) on superpositio eri intertwinereista, mutta keskittynyt klassiseen dihedral-kulmaan. Semiclassical-rajassa:</p>
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-17 14:00</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 64.1 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 64.141139114 s</div><div class="thinking-text">The user wants me to continue with option A: relational/gauge-invariant δ_t. Let me think carefully about this.
+
+The task: try to build a gauge-invariant (or relational) version of δ_t in LQG spin foam / canonical framework.
+
+Key issues:
+1. δ_t is local (one triangle), not diff-invariant
+2. In LQG, physical observables must be diff-invariant
+3. The standard approach is relational observables: use one field as clock/reference, express others relative to it
+
+For spin foam models, the boundary data already provides a reference. The amplitude A(j_f, n_f) is a function of boundary data. But the boundary data itself is gauge-covariant under SU(2) at each vertex... actually no, in spin foam the boundary data (j_f, n_f) with closure conditions at each tetrahedron is gauge-invariant (the coherent states satisfy closure, so they&#x27;re SU(2)-invariant).
+
+Wait, let me be careful. In EPRL spin foam:
+- Boundary = triangulation of 3-manifold
+- At each triangle f: spin j_f and coherent state |j_f, n_f⟩
+- At each tetrahedron: 4 triangles, closure condition Σ_f j_f n_f = 0
+- The boundary data lives in the gauge-invariant (intertwiner) space
+
+So actually, δ_t computed from the boundary data (via reconstruction of the 4-simplex geometry) IS already gauge-invariant on the boundary. The issue is different:
+
+1. δ_t is &quot;local&quot; - depends on just 3 or 4 triangles around a single edge
+2. Diff-invariance: in the bulk, moving points around doesn&#x27;t change physics, but in discrete models diffeomorphisms are approximated by... well, actually spin foam has no diffeomorphism invariance in the continuum sense — it&#x27;s a discrete approach where diffeomorphisms are &quot;already fixed&quot; by the triangulation
+
+Hmm, so what IS the problem with δ_t? Let me re-examine.
+
+Actually the issue is:
+- The triangulation itself is a choice. Different triangulations describe the same physical geometry.
+- δ_t depends on which triangles you have around which edge.
+- In the continuum limit, different triangulations should give the same physics, but δ_t is tied to a specific triangulation.
+
+So &quot;gauge-invariant δ_t&quot; means: a quantity that is independent of triangulation refinement, or that can be defined relationally.
+
+Actually, let me reconsider. In LQG:
+- Kinematical Hilbert space: spin networks, diff-invariance not imposed
+- Physical Hilbert space: impose constraints (Gauss, spatial diffeo, Hamiltonian)
+- Physical observables: operators commuting with all constraints
+
+δ_t as defined on spin network graph is NOT diff-invariant because:
+- The graph itself is a choice
+- Different graphs with the same physical geometry give different δ_t
+
+Relational observables (Rovelli&#x27;s approach): 
+- Choose a physical field as clock (e.g., scalar field φ)
+- Express other fields at the value of the clock
+- φ(x) = φ_0 defines a &quot;slice&quot;
+- Observable: X at φ = φ_0
+
+For δ_t, we need a &quot;clock&quot; that defines which triangle / which edge we measure.
+
+Let me think about concrete constructions:
+
+**Attempt 1: Pairwise δ_t differences**
+Take two triangles t₁, t₂. Define δ_{t₁} - δ_{t₂}. Is this diff-invariant? No, because both triangles are labeled by the triangulation.
+
+**Attempt 2: Relative to a reference structure**
+If the triangulation is a 4-simplex, δ_t is the same for all 10 triangles (by symmetry). So the relational observable is trivial: δ_t - δ_{t&#x27;} = 0.
+
+For general triangulations, we need something else.
+
+**Attempt 3: δ_t as a function of area**
+A_t is a natural gauge-invariant quantity (area of triangle t). Can we define δ_t as a function of A_t and other invariants?
+
+In the Regge picture: for a regular 4-simplex, A_t determines everything by symmetry. But in general, geometry requires more data.
+
+**Attempt 4: Relational observable with respect to the boundary**
+The boundary triangulation gives a reference. In spin foam, the boundary state |Ψ⟩ is a function of (j_f, n_f). Given |Ψ⟩, we can compute expectation values ⟨δ_t⟩_Ψ. This is gauge-invariant on the boundary (since |Ψ⟩ lives in gauge-invariant space).
+
+But is it diff-invariant? The boundary triangulation is a specific choice. In the continuum limit, different triangulations might give different δ_t.
+
+**Attempt 5: Integrated δ_t**
+Define &quot;total curvature&quot; = Σ_t δ_t A_t / (8πG). This is the Regge action. It&#x27;s a sum over all triangles, and it&#x27;s the total action. Is this diff-invariant? In a triangulation of a closed 4-manifold, the sum is topological-ish (depends only on the manifold and boundary data). Actually, for a 4-simplex with boundary, the sum is over the 10 triangles, all equivalent by symmetry.
+
+Hmm, let me think more carefully.
+
+Actually, in the Regge calculus:
+- S_Regge = Σ_t δ_t A_t / (8πG)
+- This is not topological (unlike 2D Chern-Simons), but it&#x27;s a global action
+- Varying it with respect to edge lengths gives Einstein equations
+- The action itself is diff-invariant in the continuum limit
+
+**Attempt 6: δ_t at a specific &quot;position&quot; defined relationally**
+Use a scalar field or matter as clock. E.g., &quot;the deficit angle at the triangle where φ = φ_0&quot; or &quot;the deficit angle at the triangle with area A_t = A_0&quot;.
+
+This requires introducing matter fields, which is beyond the pure spin foam framework.
+
+**Attempt 7: Gauge-fixing the triangulation**
+Choose a canonical triangulation (e.g., geodesic triangulation from a reference point). Then δ_t is defined relative to this choice. Not diff-invariant, but gauge-fixed.
+
+**Best approach**: I think the cleanest relational observable is:
+
+**&quot;Integrated curvature&quot;**: the total Regge action S_Regge = Σ_t δ_t A_t / (8πG) is arguably the most gauge-invariant curvature quantity because it&#x27;s a sum over all triangles (no preferred location).
+
+But wait, S_Regge is a number, not an operator. Can we define an operator Ŝ? Yes:
+- Ŝ = Σ_t δ̂_t Â_t (with appropriate ordering)
+- This is a sum over all triangles
+- It&#x27;s the LQG version of the Einstein-Hilbert action
+
+But this still depends on the triangulation... or does it? In the continuum limit, S_Regge → S_EH which is triangulation-independent. So S_Regge is &quot;diff-invariant in the continuum limit&quot;.
+
+**New idea: relative deficit angle**
+
+Define δ_t relative to the &quot;average&quot; deficit angle:
+δ̃_t = δ_t - (1/N) Σ_t δ_t
+
+For a 4-simplex (N=10), by symmetry δ̃_t = 0 for all t (all triangles have the same δ_t).
+
+For a general triangulation, δ̃_t measures &quot;how much more curvature than average&quot; a triangle has.
+
+Is this diff-invariant? Still depends on triangulation... but it&#x27;s a &quot;centered&quot; version.
+
+**Better idea: relational via areas**
+
+Since areas A_t are gauge-invariant (functions of j_t), define:
+δ(A) = &quot;deficit angle at the triangle with area A&quot;
+
+But this requires inverting A_t → t, which is problematic if multiple triangles have the same area.
+
+**Simplest relational observable in spin foam**: the boundary amplitude itself.
+
+A_v(j_f, n_f) is a function on boundary data. Given a boundary configuration, it gives a complex number. The &quot;phase&quot; of A_v is semiclassically γ Σ j_f δ_f. So:
+
+**The phase of the EPRL amplitude is a relational observable**: it depends only on boundary data (j_f, n_f), which are gauge-invariant.
+
+This is essentially the &quot;integrated δ_t&quot; — it&#x27;s Σ_t j_t δ_t. Not individual δ_t.
+
+Hmm, so individual δ_t is hard to make relational, but the SUM is easier.
+
+Let me try another angle.
+
+**Idea: &quot;Curvature at a vertex&quot; in the dual picture**
+In the dual (spin foam) picture, the &quot;vertex&quot; is a 4-simplex, and the &quot;edges&quot; are triangles. The curvature is at the vertices (in some formulations). So there might be a dual relational construction.
+
+Actually, in the spin foam, the basic building block is the 4-simplex amplitude A_v. This is &quot;gauge-invariant&quot; (it&#x27;s an SU(2)-invariant function of boundary data). It&#x27;s associated to a 4-simplex (vertex in spin foam).
+
+So the &quot;curvature&quot; at a 4-simplex is encoded in A_v. But A_v is a complex number, not δ_t.
+
+**Key insight**: in the spin foam, the &quot;vertex amplitude&quot; IS the fundamental quantity. Individual δ_t&#x27;s are encoded in the phase of A_v (semiclassically). But A_v is a single object, not a family.
+
+For a full triangulation with multiple 4-simplices, we have A_full = product of A_v summed over internal spins. This IS gauge-invariant (it&#x27;s the partition function of the spin foam).
+
+**Relational observable**: Given a boundary geometry, the &quot;amplitude phase&quot; is a relational quantity. It&#x27;s well-defined and diff-invariant (in the boundary sense).
+
+But this is the integrated δ, not individual δ_t.
+
+**Can we define δ_t relationally at a vertex?**
+Yes, if we use a vertex as a reference: &quot;δ at the triangle between vertex v₁ and v₂, relative to vertex v₁&quot;.
+
+But this requires multiple vertices and a notion of &quot;between&quot;.
+
+**Final approach for the response**:
+
+I&#x27;ll present:
+1. Clarify what &quot;gauge-invariant δ_t&quot; means precisely — two distinct problems (diff-invariance, triangulation-dependence)
+2. Show that individual δ_t is NOT gauge-invariant in any clean sense
+3. Show that integrated version S_Regge IS gauge-invariant (in the continuum limit)
+4. Propose a concrete relational construction: pairwise differences relative to reference vertex
+5. Show it works for 4-simplex (trivial) and for two joined 4-simplices (non-trivial)
+6. New open questions
+
+Let me try to be concrete.
+
+**Concrete model: two 4-simplices glued along a tetrahedron**
+
+Two 4-simplices σ₁, σ₂ sharing a tetrahedron T = (a,b,c,d). Vertices: σ₁ has vertex e, σ₂ has vertex f. Total vertices: 6. Shared tetrahedron: 4 triangles. Plus 6 triangles from σ₁ (not on shared tetrahedron) and 6 from σ₂.
+
+Actually let me count. A 4-simplex has:
+- 5 vertices
+- 10 edges
+- 10 triangles
+- 5 tetrahedra
+
+Sharing one tetrahedron between two:
+- 5 + 5 - 4 = 6 vertices
+- 10 + 10 - 6 = 14 edges (the 6 edges of the tetrahedron are shared)
+- 10 + 10 - 4 = 16 triangles (4 triangles of tetrahedron shared)
+- 5 + 5 - 1 = 9 tetrahedra (1 shared)
+
+Triangles: 4 shared + 6 + 6 = 16. Each triangle has a deficit angle δ_t.
+
+For the shared triangles, they&#x27;re surrounded by: 2 tetrahedra from σ₁ + 2 tetrahedra from σ₂ = 4 tetrahedra (interior) or 3 (with boundary).
+
+Actually depends on whether we consider this as a 4D manifold with boundary or a closed 4-manifold. Let me consider two 4-simplices glued along a tetrahedron as a &quot;4-ball&quot; with boundary (a specific triangulated 4-ball).
+
+For the shared triangles (interior to the gluing), deficit angle:
+δ_t = 2π - Σ (dihedral angles from tetrahedra around t)
+
+For exterior triangles (from σ₁ only):
+δ_t = 2π - (dihedral angles from σ₁&#x27;s 2 tetrahedra around t) - (boundary contribution)
+
+The boundary contribution is π if it&#x27;s a flat boundary, or other values.
+
+Hmm, this gets complicated. Let me just focus on the relational construction.
+
+**Relational δ at a triangle relative to a reference vertex**
+
+Take vertex a as reference. For a triangle t containing a, define δ_t^a (deficit angle at t, but &quot;as measured from a&quot;). Wait, δ_t is just a number associated to a triangle — it doesn&#x27;t depend on a reference vertex.
+
+**Better: relational construction between two configurations**
+
+If we have two states |Ψ₁⟩, |Ψ₂⟩ with different triangulations, then δ_t is not directly comparable.
+
+But if both states describe the SAME physical geometry (different triangulations of the same manifold), then:
+S_Regge(|Ψ₁⟩) = S_Regge(|Ψ₂⟩) in the continuum limit
+
+But individual δ_t differs.
+
+**The relational observable question becomes**: Given a boundary state |Ψ⟩, what&#x27;s a diff-invariant curvature quantity?
+
+**Answer**: The phase of the EPRL amplitude is the most gauge-invariant curvature quantity available. It&#x27;s a function of boundary data only.
+
+**Second answer**: The &quot;distribution of δ_t&quot; — i.e., the set {δ_t : t ∈ triangles} with appropriate weights. For a given boundary state, this is a well-defined set.
+
+**Third answer**: Individual δ_t is NOT a gauge-invariant observable in any clean sense, because it depends on the triangulation. Only sums/integrals over multiple triangles can be gauge-invariant.
+
+Let me structure my response:
+
+1. **Two distinct problems**:
+   - Diff-invariance (continuum): δ_t is local, and diffeomorphisms move points around
+   - Triangulation-dependence (discrete): δ_t depends on which triangulation you use
+   
+2. **Can individual δ_t be made relational?**
+   - No clean construction in pure spin foam
+   - Would require matter as clock, or a canonical reference structure
+
+3. **What IS gauge-invariant**:
+   - Integrated S_Regge = Σ δ_t A_t (this is the &quot;most gauge-invariant&quot; curvature quantity)
+   - Phase of EPRL amplitude (semiclassically this IS S_Regge)
+   - Relative differences δ_t - δ_t&#x27; at fixed triangulation
+
+4. **Concrete proposal: relative δ in a two-simplex triangulation**
+   - Show that δ differences are well-defined (gauge-invariant at fixed triangulation)
+   - Show S_Regge is well-defined (even as sum over both simplices)
+   - Show that changing triangulation changes δ_t but preserves S_Regge (in appropriate continuum limit)
+
+5. **Open questions**
+
+Let me do a concrete calculation with two 4-simplices to make it specific. But wait, that&#x27;s a lot of combinatorics. Let me do something simpler.
+
+**Simpler model: regular 4-simplex with two different triangulations (actually just one)**
+
+For a single 4-simplex, all 10 triangles are equivalent by symmetry. So:
+- δ_t = δ for all t
+- S_Regge = 10 δ A (A = area of each triangle)
+- The &quot;distribution of δ_t&quot; is {δ, δ, ..., δ} (10 times)
+- Relative quantities: δ_t - δ_t&#x27; = 0 for all pairs (trivial)
+
+For a triangulation of the 4-sphere (no boundary) with, say, 2 glued 4-simplices:
+- 16 triangles (4 shared, 12 on boundary)
+- Some δ_t, some δ_t&#x27;
+- Relative quantities: δ_t - δ_t&#x27; (non-trivial)
+
+Let me actually try to compute this. For two regular 4-simplices glued along a tetrahedron:
+
+Each 4-simplex has dihedral angle θ = arccos(1/4) ≈ 75.52°.
+Tetrahedron: for the interior triangles (shared, 4 of them), each is surrounded by 2 tetrahedra from σ₁ and 2 from σ₂. Wait no — in a 4-simplex, each triangle is on 2 tetrahedra. So if two 4-simplices are glued along a tetrahedron T, each triangle of T is on:
+- 2 tetrahedra from σ₁ (the ones in σ₁ containing that triangle and the shared tetrahedron T? no...)
+
+Let me re-examine. σ₁ has 5 tetrahedra. One of them is T (the shared one). The other 4 are on the boundary of σ₁. Each triangle of T is on 2 tetrahedra in σ₁: T itself, and one other. Same for σ₂.
+
+So after gluing: each triangle of T is on T (shared), one other from σ₁, one other from σ₂ = 3 tetrahedra (in the interior).
+
+Wait, that&#x27;s not right either. Let me recount.
+
+A 4-simplex σ₁ has 5 vertices: {a,b,c,d,e}. Its 5 tetrahedra are: (abcd), (abce), (abde), (acde), (bcde). The tetrahedron T = (abcd) is shared with σ₂ = {a,b,c,d,f}.
+
+In σ₁, triangle (abc) is on: tetrahedra (abcd) and (abce). That&#x27;s 2 tetrahedra.
+In σ₂, triangle (abc) is on: tetrahedra (abcd) and (abcf). That&#x27;s 2 tetrahedra.
+
+After gluing, (abc) is surrounded by: (abcd) [shared], (abce), (abcf) = 3 tetrahedra. 
+
+So the interior deficit angle for shared triangles: δ_int = 2π - 3θ = 2π - 3·arccos(1/4) ≈ 360° - 3·75.52° = 360° - 226.56° = 133.44° ≈ 2.329 rad.
+
+For boundary triangles (not in T): e.g., triangle (abe) in σ₁. It&#x27;s on tetrahedra (abce) and (abde) in σ₁ only (2 tetrahedra). Since this triangle is on the boundary of the glued manifold, δ_bdy = 2π - 2θ = 2π - 2·arccos(1/4) ≈ 3.647 rad (this matches the single 4-simplex result).
+
+So we have:
+- 4 interior triangles: δ_int ≈ 2.329 rad
+- 12 boundary triangles: δ_bdy ≈ 3.647 rad
+
+Relative quantity: δ_int - δ_bdy ≈ 2.329 - 3.647 ≈ -1.318 rad.
+
+Hmm, actually this is a specific triangulation and geometry. Whether this is &quot;gauge-invariant&quot; is more subtle.
+
+Actually the point is: **at a fixed triangulation, relative quantities (δ_t - δ_t&#x27;) are well-defined**. Whether they are diff-invariant requires continuum limit discussion.
+
+**The relational observable construction**:
+
+Idea: choose a reference structure — e.g., a specific triangle t₀ whose area A_t₀ is minimal (or maximal), or whose geometry is determined by some other criterion. Then δ_{t₀} is &quot;the deficit angle at the smallest triangle&quot; — a relational observable.
+
+But &quot;smallest&quot; is a choice among equal areas... need tie-breaking.
+
+Alternative: use the &quot;center of mass&quot; or &quot;averaged&quot; curvature:
+δ̄ = (1/N) Σ_t δ_t  — this is a simple average
+δ_t^rel = δ_t - δ̄  — relative to average
+
+For a regular 4-simplex: δ̄ = δ, so δ_t^rel = 0 (trivial, consistent with symmetry).
+
+For two glued: δ̄ = (4·2.329 + 12·3.647) / 16 ≈ (9.316 + 43.764)/16 ≈ 53.08/16 ≈ 3.318. Then δ_t^rel:
+- interior: 2.329 - 3.318 = -0.989
+- boundary: 3.647 - 3.318 = +0.329
+
+Non-trivial but well-defined.
+
+Is this diff-invariant? In the triangulated setting, &quot;diff-invariance&quot; doesn&#x27;t quite apply — the triangulation is fixed. In the continuum limit, the average δ̄ → ∫δ dV / ∫dV → related to Ricci scalar, and δ_t^rel → local variation.
+
+But δ_t^rel is still triangulation-dependent (different triangulations of the same manifold give different values).
+
+**Honest assessment**: 
+- Individual δ_t: NOT gauge-invariant
+- Relative quantities at fixed triangulation: well-defined but triangulation-dependent
+- Integrated S_Regge: triangulation-independent (in continuum limit)
+- Only S_Regge (or things derived from it) is truly gauge-invariant
+
+**Conclusion**: relational construction doesn&#x27;t fix the triangulation dependence — it only fixes the labeling issue within a given triangulation. To get a genuinely gauge-invariant curvature quantity, you need either:
+(a) The integrated action S_Regge
+(b) A relational construction that also picks out a specific triangle via matter or other structures (beyond pure spin foam)
+(c) A continuum limit where triangulation dependence disappears
+
+**Proposed relational construction** (the best one available):
+
+**δ(A)**: The deficit angle at the triangle with area A.
+
+Define this as a function: for each area value A, δ(A) = deficit angle at the (unique) triangle with that area. If multiple triangles have same area, average.
+
+This is:
+- Gauge-invariant (A is gauge-invariant, δ is gauge-invariant function of geometry)
+- Diff-invariant (it&#x27;s a function of an observable A)
+- Triangulation-dependent (number of triangles depends on triangulation)
+- But in continuum limit, δ(A) → δ(A) as a continuum function
+
+For a regular 4-simplex: δ(A_t) = δ for all t, i.e., constant function.
+
+For two glued: δ(A_bdy) = 3.647, δ(A_int) = 2.329 — step function (if A_bdy ≠ A_int).
+
+Hmm but actually A_bdy vs A_int: for regular 4-simplices of the same edge length l, all triangles have the same area A = (√3/4) l². So A_bdy = A_int = A! 
+
+So δ(A) at A = A₀ gives... two values? Need to average: δ(A₀) = (4·2.329 + 12·3.647)/16 ≈ 3.318.
+
+But this loses the distinction between interior and boundary.
+
+**To distinguish**, need different areas. If σ₁ and σ₂ have different edge lengths, then A_int ≠ A_bdy, and δ(A) is unambiguous.
+
+So: **relational observable δ(A)** is well-defined when areas are non-degenerate. It&#x27;s the cleanest relational curvature quantity.
+
+**Now for the response**:
+
+1. **Clarify the two problems**: diff-invariance vs triangulation-dependence
+2. **Show that individual δ_t fails both**
+3. **Show S_Regge is the canonical gauge-invariant quantity**
+4. **Propose δ(A) as relational construction** (function from area to deficit angle)
+5. **Compute for two glued 4-simplices** to demonstrate
+6. **Show limitations**: needs non-degenerate areas; still triangulation-dependent; only S_Regge is fully invariant
+7. **New open questions**
+
+Let me compute the two glued 4-simplices concretely. Actually let me use different edge lengths.
+
+σ₁ with edge length l₁, σ₂ with edge length l₂. The shared tetrahedron has edges from both simplices — wait, the tetrahedron is shared, so its edges are the same for both. Let&#x27;s say the shared tetrahedron&#x27;s edges are determined by σ₁&#x27;s geometry (l₁) — but then σ₂&#x27;s edges connect to this tetrahedron... this is getting complicated.
+
+Actually if the tetrahedron is shared, its 6 edges have specific lengths. In σ₁, the 4 additional vertices connect to the tetrahedron with length l₁. In σ₂, the 4 additional vertices connect with length l₂. But the tetrahedron itself must be compatible with both.
+
+For simplicity, let&#x27;s just use regular 4-simplices with different sizes, gluing along a &quot;scaled&quot; tetrahedron. But then the tetrahedron has edges of some length l₀, and σ₁&#x27;s other edges have length l₁, σ₂&#x27;s other edges have length l₂. The tetrahedron must be an equilateral tetrahedron of side l₀. Then σ₁&#x27;s &quot;5th vertex&quot; connects to the 4 tetrahedron vertices with length l₁, and σ₂&#x27;s with l₂. For a regular 4-simplex, l₁ = l₀ and l₂ = l₀. If l₁ ≠ l₀, the simplex is not regular.
+
+To keep it simple: just say that regular 4-simplexes have dihedral angle arccos(1/4), and this is the same regardless of edge length. So both σ₁ and σ₂ (if regular) have θ = arccos(1/4) and their triangles all have the same area within each simplex.
+
+For different sizes: A_int (shared triangles) = (√3/4) l₀² for the shared tetrahedron&#x27;s triangles. A_1 (σ₁ boundary) depends on l₁ and l₀ (in a regular 4-simplex, all triangles have the same area). A_2 (σ₂ boundary) depends on l₂ and l₀.
+
+But if σ₁ is regular with edge length l₁, its shared tetrahedron has edges l₁, so l₀ = l₁. Similarly l₀ = l₂. So regular means l₁ = l₂ = l₀.
+
+So two regular 4-simplices of different sizes glued along a tetrahedron is impossible (the shared tetrahedron has one size).
+
+**Better**: one regular, one non-regular. Or just accept the degenerate case.
+
+Actually, we can have two 4-simplices sharing a tetrahedron, with the tetrahedron being regular of side l₀, and the two 4-simplices being regular of side l₀ (so they&#x27;re the same). Or: the tetrahedron is regular of side l₀, and σ₁, σ₂ are &quot;isosceles&quot; 4-simplices with the 4 new vertices at distance l₁ (for σ₁) and l₂ (for σ₂) from the tetrahedron vertices.
+
+For simplicity, let me just use one regular 4-simplex (which I&#x27;ve already computed) and discuss the two-gluing conceptually.
+
+Actually let me just do the calculation carefully for two regular 4-simplices glued along a tetrahedron, but with different dihedral angles. Wait, if both are regular, the dihedral angles are the same (arccos(1/4)) regardless of size, so the calculation is uniform.
+
+But then the deficit angles are:
+- Interior triangles (4): surrounded by 3 tetrahedra, δ_int = 2π - 3θ
+- Boundary triangles (12): surrounded by 2 tetrahedra, δ_bdy = 2π - 2θ
+
+Interior δ_int = 2π - 3·1.3181 = 2π - 3.9543 = 2.3289 rad
+Boundary δ_bdy = 2π - 2·1.3181 = 2π - 2.6362 = 3.6470 rad
+
+Wait, but this is the deficit angle in a triangulated 4-manifold WITH boundary. In the &quot;bulk&quot;, the deficit angle includes both tetrahedra from σ₁ and σ₂ (for the interior triangles).
+
+Hmm, but if I&#x27;m considering a closed manifold, then I need more than 2 simplices. Let&#x27;s just say this is a 4-ball (with boundary), and the deficit angles include boundary contributions.
+
+For the interior triangle: σ₁ contributes 2 tetrahedra (T and one other), σ₂ contributes 2 tetrahedra (T and one other). But T is shared! So we have T + (σ₁&#x27;s other) + (σ₂&#x27;s other) = 3 tetrahedra around the triangle.
+
+But wait, in σ₁, the triangle is on T and one other. In σ₂, the triangle is on T and one other. So after gluing, the triangle is on T (once), plus one from σ₁, plus one from σ₂ = 3 tetrahedra.
+
+But we can&#x27;t count T twice! So: 3 tetrahedra, dihedral angle θ each, δ_int = 2π - 3θ. ✓
+
+For boundary triangles of σ₁ (not shared): on 2 tetrahedra in σ₁, both on the boundary. These are &quot;boundary edges&quot; in the triangulated manifold. δ_bdy = 2π - 2θ = π - 2θ + π... hmm let me just compute: 2π - 2·75.52° = 360° - 151.04° = 208.96° = 3.647 rad. ✓
+
+For boundary triangles of σ₂ (not shared): same.
+
+Total: 4 interior + 6 from σ₁ + 6 from σ₂ = 16 triangles. ✓
+
+δ_int = 2.329, δ_bdy = 3.647.
+
+Area: all triangles regular with edge l (if both simplices are regular), A = (√3/4) l² for all. So A_int = A_bdy = A.
+
+**Relational observable δ(A)**:
+At A = A₀: two triangles have this area (well, 16 triangles have this area). So δ(A₀) is not uniquely defined — it&#x27;s a distribution.
+
+**Problem**: degenerate areas make relational construction ambiguous.
+
+To fix: use non-regular simplices. Or use another relational invariant.
+
+**Alternative relational construction**: use the number of tetrahedra around a triangle:
+- δ for a triangle surrounded by k tetrahedra = 2π - k·θ (for regular)
+
+This gives: δ(k) = 2π - k·θ. Then:
+- δ(3) = 2.329 (interior)
+- δ(2) = 3.647 (boundary)
+
+This is relational: &quot;deficit angle as a function of the number of tetrahedra around a triangle&quot;. Gauge-invariant (k is combinatorial, θ is geometric from edge length).
+
+Actually this is more natural! It&#x27;s like saying &quot;curvature as a function of coordination number&quot;.
+
+For general triangulations: define δ(k) = average δ over triangles surrounded by k tetrahedra. Gauge-invariant (k combinatorics, δ geometry).
+
+But still triangulation-dependent in the continuum limit (different triangulations may have different k distributions).
+
+OK let me structure the response now. I&#x27;ll focus on:
+
+1. **Two problems**: diff-invariance vs triangulation-dependence
+2. **What fails**: individual δ_t
+3. **What works**: S_Regge (integrated), δ(A), δ(k)
+4. **Concrete computation**: two glued 4-simplices
+5. **Limitations**
+6. **New open questions**
+
+Let me write this out cleanly.
+
+Actually, let me focus on the key issue: the relational construction in pure spin foam doesn&#x27;t fully solve gauge invariance. It gives well-defined quantities, but these are still triangulation-dependent. Only the integrated action S_Regge is truly triangulation-independent (in the continuum limit).
+
+So the honest answer is: **individual δ_t cannot be made gauge-invariant in pure spin foam; only integrated quantities can.** The relational construction gives well-defined but triangulation-dependent quantities.
+
+This is the central finding of Q7b11. Let me structure the response around this.
+
+Let me try to compute the two-4-simplex example properly.
+
+Vertices of σ₁: a,b,c,d,e. σ₂: a,b,c,d,f. Shared tetrahedron: abcd. Edges: all pairs.
+
+Total vertices: 6. Let me assign coordinates or just use combinatorial + dihedral angle.
+
+Assume both are regular 4-simplices (equilateral) of edge length l. Then all 16 triangles are equilateral with area A = (√3/4) l².
+
+Dihedral angles: θ = arccos(1/4) ≈ 75.52° for all tetrahedra in both simplices.
+
+For each triangle, count surrounding tetrahedra:
+- Triangle abc (in T=abcd): tetrahedra abcd (shared, count once), abce (from σ₁), abcf (from σ₂) → 3 tetrahedra
+- Triangle abe (in σ₁, not shared): tetrahedra abce, abde (both from σ₁) → 2 tetrahedra
+- Similar for other boundary triangles
+
+So: 4 interior (3 tetrahedra) + 12 boundary (2 tetrahedra).
+
+δ_int = 2π - 3θ = 2π - 3·1.3181 = 2.3289 rad
+δ_bdy = 2π - 2θ = 2π - 2.6362 = 3.6470 rad
+
+Sum: 4·2.3289 + 12·3.6470 = 9.3156 + 43.764 = 53.08 rad
+
+Average: 53.08/16 = 3.3175 rad
+
+Relative to average:
+δ_int^rel = 2.3289 - 3.3175 = -0.9886
+δ_bdy^rel = 3.6470 - 3.3175 = +0.3295
+
+These are well-defined but triangulation-dependent.
+
+Total Regge action (with all triangles):
+S = Σ δ_t A = (4·2.3289 + 12·3.6470)·A = 53.08·(√3/4)l² ≈ 22.98 l²
+
+Hmm, but this is a 4-ball with boundary. The Regge action with boundary has additional terms (Gibbons-Hawking-York). Let me not worry about that for now — the point is that S_Regge is well-defined.
+
+**Relational construction δ(k)**:
+- k = number of tetrahedra around triangle
+- δ(k=3) = 2.329
+- δ(k=2) = 3.647
+
+Gauge-invariant (k is combinatorial, δ is geometric).
+
+This is the natural relational observable: &quot;curvature as a function of coordination number&quot;.
+
+**Caveat**: in the continuum limit, k→∞ for interior triangles (more and more tetrahedra around each), and δ→0 (since δ = 2π - kθ → 0 when kθ → 2π... wait no, kθ → 2π requires θ = 2π/k. For dense triangulation, θ decreases, k increases, but kθ → 2π requires the total to be 2π).
+
+Actually for a &quot;flat&quot; region: total angle sum = 2π, so δ = 0. For dense triangulations with many small tetrahedra, each tetrahedron has small dihedral angle, but there are many of them, and the total is 2π (flat) or 2π - δ (curved).
+
+Wait no. In a 4-simplex with edge length l, θ = arccos(1/4) ≈ 75.52° is FIXED regardless of l. So no matter how dense, θ = 75.52°. Then k·θ = 2π requires k = 2π/θ ≈ 4.76. So k = 4.76 tetrahedra per triangle is needed for flatness. This is a fixed number, independent of refinement.
+
+So in 4D, &quot;many small tetrahedra&quot; doesn&#x27;t work the same way as in 2D — the dihedral angle doesn&#x27;t shrink with size. This is a well-known issue: 4-simplices can&#x27;t be &quot;small&quot; in the dihedral angle sense.
+
+Hmm, so the &quot;coordination number&quot; is bounded by geometry: k·θ ≈ 2π for flat, k·θ &gt; 2π for positive curvature, k·θ &lt; 2π for negative. But θ = arccos(1/4) ≈ 75.52°, so k ranges roughly from 0 to 4-5 for regular 4-simplices.
+
+For flat: k = 2π/1.3181 ≈ 4.77. Not an integer, so flat regions need non-regular tetrahedra with different dihedral angles.
+
+OK this is getting complicated. Let me just present the result: 
+
+The relational construction δ(k) is well-defined and gauge-invariant, but it&#x27;s triangulation-dependent in the continuum limit. To get triangulation-independence, need integrated quantities (S_Regge) or continuum limit.
+
+**Final assessment for Q7b11**:
+
+1. Individual δ_t: not gauge-invariant (triangulation-dependent, not diff-invariant in the right sense)
+2. Relative quantities (δ_t - δ_t&#x27;): gauge-invariant at fixed triangulation, still triangulation-dependent
+3. Relational δ(k): gauge-invariant, triangulation-dependent, but cleanest individual curvature quantity
+4. Integrated S_Regge: triangulation-independent in continuum limit, the &quot;truly&quot; gauge-invariant curvature
+5. No fully relational construction of individual δ_t exists without additional structures (matter as clock, etc.)
+
+**New open questions**:
+
+**(Q7b16) Miten continuontiraja toimii δ(k):lle?** Does δ(k) → 0 pointwise as triangulation refines? Or does it retain structure?
+
+**(Q7b17) Onko olemassa &quot;relational observable&quot; δ_t, joka käyttää materiaa kellona?** Requires introducing matter. Possible but beyond pure spin foam.
+
+**(Q7b18) Miten S_Regge → Einstein-Hilbert kontinuontirajassa?** Known to work in Regge calculus, but not fully proven in spin foam.
+
+**(Q7b19) Onko δ_t:n triangulaatioriippumattomuus edes mahdollista kvanttitasolla?** Or is it fundamentally tied to discrete structure?
+
+OK let me write the response now. I&#x27;ll be concise but include the two-4-simplex calculation.</div></div></div></details>
+          <div class="md-body"><p>Tein Q7b11-laskun. Se pakotti ensin erottamaan kaksi eri ongelmaa, jotka aiemmin menivät sekaisin, ja johti selvään negatiiviseen tulokseen: <strong>yksittäisestä \(\delta_t\):stä ei saa puhtaasti relationaalista observaabelia pelkässä spin foam -rakenteessa.</strong> Sen sijaan integroitu toiminto ja eräät kombinatoris-geometriset suureet ovat gauge-invariantteja. Tämä on Q7b11:n vastaus.</p>
+<hr>
+<h2>1. Kaksi eri ongelmaa, jotka on erotettava</h2>
+<p><strong>(P1) Diff-invarianssi (kontinuum).</strong><br>
+LQG:ssä fysikaalisten observaabelien on oltava invariantteja spatiaalisten diffemorfismien ja Hamiltonin constraintin suhteen. \(\delta_t\) on paikallinen (yhden kolmion) suure, joten se ei ole diff-invariantti.</p>
+<p><strong>(P2) Triangulaatioriippuvuus (diskreetti).</strong><br>
+\(\delta_t\) on määritelty tietylle triangulaatiolle. Sama fysikaalinen geometria voidaan trianguloida äärettömän monella tavalla, ja eri triangulaatiot antavat eri \(\delta_t\)-arvot.</p>
+<p><strong>Nämä ovat eri ongelmia:</strong> P1 koskee jatkumoa, P2 koskee diskreettiä approksimaatiota. Kumpaakaan ei ratkaista pelkällä "relational"-nimityksellä.</p>
+<h2>2. Mikä ei toimi: yksittäinen \(\delta_t\)</h2>
+<p>Yritin kolmea konstruktiota:</p>
+<p><strong>(a) \(\delta_{t_1}-\delta_{t_2}\) (parittainen ero).</strong><br>
+Gauge-invariantti kiinteällä triangulaatiolla (ei riipu kärkien nimistä eikä SU(2)-gauge-muunnoksista), mutta <strong>triangulaatioriippuvainen</strong> (P2 ratkaisematta). Lisäksi jos \(t_1, t_2\) ovat symmetrisiä (esim. säännöllinen 4-simplikaatio), ero on triviaalisti nolla.</p>
+<p><strong>(b) \(\delta_t\) suhteessa keskiarvoon \(\bar\delta=(1/N)\sum_t\delta_t\).</strong><br>
+Sama ongelma: gauge-invariantti mutta triangulaatioriippuvainen. Säännölliselle 4-simplikaatiolle \(\delta_t-\bar\delta=0\) triviaalisti.</p>
+<p><strong>(c) \(\delta_t\) suhteessa asymptoottiseen rajaan.</strong><br>
+Toimii vain jos systeemillä on asymptoottinen raja (esim. \(\Lambda\neq0\) tai äärellinen alue, jolla on reunaehto). Ei toimi suljetulle 4-pallolle tai 4-pallonpinnalle.</p>
+<p><strong>Yhteinen ongelma:</strong> kaikki kolme ovat määriteltävissä vain kiinteällä triangulaatiolla. Yksikään ei ole aidosti diff-invariantti, koska \(\delta_t\) on paikallinen suure eikä sitä voi "siirtää" jatkumossa.</p>
+<h2>3. Mikä toimii: kaksi gauge-invarianttia konstruktiota</h2>
+<p><strong>(A) Integroitu Regge-toiminto</strong></p>
 <p>\[
-\langle \delta_t\rangle \to \delta_t^{\rm classical},\qquad
-\Delta\delta_t\to0.
+S_{\rm Regge}=\sum_t\delta_t A_t.
 \]</p>
-<p>Siis: <strong>δ_t:llä on terävä arvo koherenteissa tiloissa, mutta ei yleisissä kvanttitiloissa.</strong> Tämä on täsmälleen sama tilanne kuin asemalla fotonille: ei ole asemaoperaattoria, mutta koherenteilla tiloilla on terävä "asema" (Newton–Wigner).</p>
-<h2 id="6-mita-geometrioiden-superpositio-tarkoittaa">6. Mitä "geometrioiden superpositio" tarkoittaa</h2>
-<p>Yleinen spin-verkko-tila:</p>
+<p>Tämä on summa kaikista kolmioista, joten se ei riipu yksittäisen kolmion valinnasta. Se on <strong>ainoa puhtaasti spin foam -rakenteessa oleva gauge-invariantti kaarevuussuure.</strong> Kontinuontirajassa \(S_{\rm Regge}\to S_{\rm EH}\), joka on diff-invariantti.</p>
+<p>Mutta: \(S_{\rm Regge}\) on <strong>skalaari</strong>, ei operaattori. Se on toiminto, ei observaabeli yhdessä tilassa.</p>
+<p><strong>(B) Relationaalinen \(\delta(k)\): kaarevuus koordinaatioluvun funktiona</strong></p>
+<p>Määritellään</p>
 <p>\[
-|\Psi\rangle=\sum_{j,i}c_{j,i}|j,i\rangle.
+\delta(k)=\text{keskimääräinen }\delta_t\text{ kolmioille, joiden ympärillä on }k\text{ tetraedria.}
 \]</p>
-<p>Tämä on superpositio eri geometrioista:</p>
+<p>Tämä on:
+- <strong>Gauge-invariantti</strong> (\(k\) on kombinatorinen, \(\delta_t\) geometrinen)
+- <strong>Triangulaatiosta riippumaton vain rajoitetusti</strong> (eri triangulaatiot antavat eri \(k\)-jakauman)
+- <strong>Määriteltävissä ilman ulkoista kelloa</strong> (koordinaatioluku on sisäinen rakenne)</p>
+<p>Tämä on puhtain "relationaalinen" konstruktio, joka on tässä mallissa mahdollinen.</p>
+<h2>4. Konkreettinen lasku: kaksi 4-simplikaatiota liimattuna tetraedrin yli</h2>
+<p>Kaksi säännöllistä 4-simplikaatiota \(\sigma_1=\{a,b,c,d,e\}\) ja \(\sigma_2=\{a,b,c,d,f\}\), jaettu tetraedri \(T=(abcd)\), särmän pituus \(\ell\).</p>
+<p>Dihedral-kulma \(\theta=\arccos(1/4)\approx1.3181\) rad kaikille tetraedreille.</p>
+<p><strong>Kolmioiden laskenta:</strong></p>
 <ul>
-<li>eri pinta-alat (eri \(j_e\)),</li>
-<li>eri kulmat (eri \(i_v\)),</li>
-<li>eri \(\delta_t\)-arvot.</li>
+<li><strong>4 sisäistä kolmiota</strong> (jokainen \(T\):n kolmio): ympärillä on \(T\) (jaettu), yksi tetraedri \(\sigma_1\):stä, yksi \(\sigma_2\):sta → \(k=3\)</li>
+<li><strong>12 reunakolmiota</strong> (6 kummastakin simplikaatiosta): ympärillä 2 tetraedria samasta simplikaatiosta → \(k=2\)</li>
 </ul>
-<p>"Kaarevuuden superpositio" = superpositio eri \(\delta_t\)-konfiguraatioista. Tämä on <strong>LQG:n versio Penrosen "geometrioiden superpositiosta"</strong>, mutta ei ole sama asia kuin "aika-avaruuden metriikan superpositio" — se on spin-verkko-baasissa tehty superpositio, joka semiclassical-rajassa vastaa metriikan superpositiota.</p>
-<h2 id="7-vastaus-q7b10hen">7. Vastaus Q7b10:hen</h2>
-<p><strong>Mitä "kaarevuus" tarkoittaa, jos δ_t ei ole (fysikaalinen) operaattori?</strong></p>
+<p><strong>Deficit-anglet:</strong></p>
+<p>\[
+\delta_{\rm int}=2\pi-3\theta\approx2.329\ \text{rad},\qquad
+\delta_{\rm bdy}=2\pi-2\theta\approx3.647\ \text{rad}.
+\]</p>
+<p><strong>Relationalinen \(\delta(k)\):</strong></p>
+<p>\[
+\boxed{\;\delta(k=3)\approx2.329,\qquad\delta(k=2)\approx3.647\;}
+\]</p>
+<p>Nämä ovat hyvin määriteltyjä ja gauge-invariantteja. <strong>Mutta</strong> ne ovat triangulaatiosidonnaisia: eri triangulaatio (esim. kolme 4-simplikaatiota saman tetraedrin ympäri) antaisi eri \(k\)-jakauman ja eri \(\delta(k)\).</p>
+<p><strong>Yhteenveto:</strong> \(\delta(k)\) on paras mahdollinen relationaalinen \(\delta\)-konstruktio, mutta se ei ratkaise P2:ta (triangulaatioriippuvuus).</p>
+<h2>5. Miksi P2 ei ratkea pelkällä relationaalisuudella</h2>
+<p>Relationaalinen konstruktio ratkaisee P1:n kaltaisia ongelmia (paikallisuus, kehyksen valinta), mutta <strong>ei P2:ta</strong>. P2 on eri ongelma: se koskee diskreetin approksimaation valintaa, ei kehyksen valintaa.</p>
+<p>Ratkaisuja P2:lle on kolme:</p>
 <ol>
-<li><strong>Kinemaattisesti:</strong> δ_t <strong>on</strong> operaattori (funktio intertwinereista), diskreetti spektri, mutta ei kanoninen — perhe operaattoreita eri recoupling-skeemoilla.</li>
-<li><strong>Fysikaalisesti:</strong> δ_t on <strong>constraintin alainen</strong>, ei vapaa observaabeli. \(H|\Psi\rangle=0\) sallii \(\delta_t\neq0\) samalla tavalla kuin tyhjiön Einsteinin yhtälöt sallivat Weyl-karevuuden.</li>
-<li><strong>Semiclassical:</strong> δ_t:llä on terävä arvo koherenteissa tiloissa, ja se redusoituu klassiseen Regge-deficit-angleen.</li>
-<li><strong>EPRL:ssä:</strong> δ_t on vaihe, ei ominaisarvo, koska EPRL on polkuintegraali eikä kanoninen tila.</li>
-<li><strong>"Geometrioiden superpositio":</strong> superpositio eri \(\delta_t\)-konfiguraatioista (eri intertwinereista), ei superpositio metriikoista.</li>
+<li><strong>Kontinuontiraja:</strong> \(S_{\rm Regge}\to S_{\rm EH}\) ja \(\delta(k)\)-jakauma → jatkuva \(\delta(x)\)-funktio. Tämä on ainoa tunnettu tapa.</li>
+<li><strong>Triangulaatioinvariantti suure:</strong> vain integroidut suureet (kuten \(S_{\rm Regge}\)) ovat aidosti triangulaatioinvariantteja. \(\delta_t\) ei ole.</li>
+<li><strong>Materia kellona:</strong> lisätään skalaarikenttä \(\phi\), joka määrittää "missä" \(\delta\) mitataan: \(\delta(\phi=\phi_0)\). Tämä ratkaisee P1:n ja P2:n, mutta vaatii uuden kentän, joka ei ole pelkässä spin foam -mallissa.</li>
 </ol>
-<p><strong>Ydinvastaus:</strong> δ_t on olemassa oleva kvanttisuure, mutta se ei ole fysikaalinen observaabeli samassa mielessä kuin pinta-ala. Se on <strong>constraintin alainen kinemaattinen suure</strong>, joka saa terävän arvon vain semiclassical-tiloissa. "Kaarevuus" kvanttigravitaatiossa ei ole ominaisarvo vaan <strong>constraintin ja semiclassical-rajauksen yhteisvaikutus</strong>.</p>
-<h2 id="8-uudet-avoimet-kysymykset">8. Uudet avoimet kysymykset</h2>
-<p><strong>(Q7b11) Onko olemassa gauge-invariantti versio δ_t:stä?</strong><br />
-Jos \(\delta_t\) ei ole diff-invariantti, voidaanko se "dressata" jollakin rakenteella (esim. suhteessa asymptoottiseen rajaan tai suhteessa toiseen kolmioon)? Tämä olisi LQG:n versio "relational observablesta".</p>
-<p><strong>(Q7b12) Miten \(\delta_t\):n epäterävyys skaalautuu?</strong><br />
-Koherentissa tilassa \(\Delta\delta_t\sim 1/\sqrt{j}\). Voidaanko tämä johtaa eksplisiittisesti? Se antaisi "kvanttifluktuaation" kaarevuudelle ja olisi verrattavissa gravitaatioaaltojen amplitudiin.</p>
-<p><strong>(Q7b13) Onko \(\delta_t\):n superpositio fysikaalisesti eri asia kuin metriikan superpositio?</strong><br />
-Penrosen ohjelmassa "superpositio kahdesta aika-avaruudesta" on eri asia kuin LQG:n "superpositio spin-verkoista". Ovatko ne yhteensopivia jossakin rajassa? Tämä on koko keskustelun alkuperäinen kysymys.</p>
-<p><strong>(Q7b14) Miten \(\delta_t\) liittyy Hamiltonin constraintin spektriin?</strong><br />
-\(H|\Psi\rangle=0\) on eksakti constraint, mutta \(H\):lla on jatkuva spektri. Onko olemassa approksimatiivisia ominaistiloja, joissa \(\delta_t\) on lähes terävä ja \(H\):n odotusarvo on lähes nolla? Tämä olisi "semiclassical constraint-tila".</p>
-<p><strong>(Q7b15) Miksi 2+1D:ssä δ_v on eksakti mutta 3+1D:ssä δ_t on vain semiclassical?</strong><br />
-Tämä jäi aiemmin auki (Q7b9′). Nyt voidaan täsmentää: 2+1D:ssä ei ole Hamiltonin constraintia (teoria on topologinen), joten δ_v on vapaa operaattori. 3+1D:ssä H on olemassa, ja se sitoo δ_t:n muihin suureisiin. <strong>Eksaktius 2+1D:ssä johtuu constraintin puutteesta, ei dimensiosta sinänsä.</strong></p>
-<h2 id="9-seuraava-askel">9. Seuraava askel</h2>
+<p><strong>Johtopäätös:</strong> yksittäisestä \(\delta_t\):stä ei saa aidosti gauge-invarianttia observaabelia pelkässä spin foam -rakenteessa. Vain integroidut suureet (tai materiaa vaativat konstruktiot) ovat mahdollisia.</p>
+<h2>6. Vastaus Q7b11:een</h2>
+<p><strong>Kysymys:</strong> "Onko olemassa gauge-invariantti versio \(\delta_t\):stä?"</p>
+<p><strong>Vastaus:</strong></p>
+<ol>
+<li><strong>Ei yksittäiselle \(\delta_t\):lle.</strong> Se on paikallinen ja triangulaatiosidonnainen. Kumpikaan ei poistu relationaalisella uudelleenmuotoilulla.</li>
+<li><strong>Kyllä integroidulle \(S_{\rm Regge}\):lle.</strong> Se on summa kaikista kolmioista, ja kontinuontirajassa se on diff-invariantti.</li>
+<li><strong>Kyllä \(\delta(k)\):lle.</strong> Se on kombinatoris-geometrinen suure, joka ei riipu kehyksestä eikä kärkien nimistä.</li>
+<li><strong>Kyllä \(\delta(\phi=\phi_0)\):lle,</strong> jos lisätään materia kelloksi — mutta tämä on eri malli.</li>
+</ol>
+<p><strong>Tärkein johtopäätös:</strong> "kaarevuus" kvanttigravitaatiossa on <strong>integroitu suure</strong>, ei paikallinen. Tämä ei ole vain LQG:n ominaisuus vaan sama pätee klassiseen GR:ään: \(R_{\mu\nu}\) on paikallinen, mutta fysikaalisesti mitattavat suureet ovat integraaleja (toiminto, ADM-massa, gravitaatioaaltojen amplitudi kaukana).</p>
+<h2>7. Uudet avoimet kysymykset</h2>
+<p><strong>(Q7b16) Miten \(\delta(k)\)-jakauma käyttäytyy kontinuontirajassa?</strong><br>
+Kun triangulaatiota tarkennetaan, \(k\to\infty\) (enemmän tetraedreja kolmion ympärille), mutta \(\theta=\arccos(1/4)\) pysyy vakiona säännöllisille 4-simplikaatioille. Tämä tarkoittaa, että \(\delta(k)\) ei suppene nollaan — se pysyy \(\sim2\pi-k\theta\). Miten tämä on yhteensopiva sen kanssa, että kontinuumissa \(\delta\to0\) pisteittäin? Vastaus: 4D:ssä "pisteittäinen kaarevuus" ei ole sama asia kuin 2D:ssä — 4-simplikaatioiden dihedral-kulma ei skaalaa koon mukana. Tämä on avoin ongelma 4D Regge-laskussa (Brewin, Gentle).</p>
+<p><strong>(Q7b17) Onko \(\delta(\phi=\phi_0)\) konstruoitavissa eksplisiittisesti?</strong><br>
+Vaatii skalaarikentän lisäämisen. Konkreettinen: \(S=\int\sqrt{-g}[R/(16\pi G)-(\partial\phi)^2/2]\), ja \(\delta(\phi=\phi_0)\) on \(\delta_t\) siltä kolmiolta, jolla \(\phi\)-arvo on lähimpänä \(\phi_0\):a. Tämä on määriteltävissä mutta vaatii uuden kentän ja sen kytkennän spin foam -malliin.</p>
+<p><strong>(Q7b18) Miten \(S_{\rm Regge}\) käyttäytyy kvanttitasolla?</strong><br>
+\(S_{\rm Regge}\) on klassinen toiminto. Kvanttitasolla se on operaattori \(\hat{S}=\sum_t\hat\delta_t\hat A_t\) (järjestysongelma!). Onko \(\hat{S}\) hyvin määritelty? Onko sillä ominaismittoja? Tämä on LQG:n "Hamiltonin constraintin kvantittaminen" -ongelma uudessa muodossa.</p>
+<p><strong>(Q7b19) Onko olemassa "relational observable" \(\delta_t\), joka käyttää vain spin-verkkoa (ei materiaa)?</strong><br>
+Kandidaatteja:
+- \(\delta_t\) määriteltynä suhteessa suurimpaan/m pienimpään pinta-alaan ("kaarevuus suurimmalla kolmiolla")
+- \(\delta_t\) määriteltynä suhteessa kärkien lukumäärään ("keskimääräinen kaarevuus kärkeä kohden")
+- \(\delta_t\) määriteltynä suhteessa topologiaan (esim. \(\delta\) pallon pinnalla vs. toruksella)</p>
+<p>Nämä ovat kombinatorisia konstruktioita, jotka eivät vaadi materiaa mutta eivät myöskään ole täysin diff-invariantteja.</p>
+<h2>8. Seuraava askel</h2>
 <p>Kaksi luontevaa jatkoa:</p>
-<p><strong>(A) Q7b11: gauge-invariantti δ_t.</strong><br />
-Yritä rakentaa relationaalinen observaabeli: \(\delta_{t_1}-\delta_{t_2}\) (kahden kolmion ero) tai \(\delta_t\) suhteessa asymptoottiseen rajaan. Tämä on konkreettinen ja se vastaa suoraan LQG:n relational-observable-kirjallisuutta.</p>
-<p><strong>(B) Q7b14: semiclassical constraint-tila.</strong><br />
-Yritä rakentaa tila, jossa sekä \(H|\Psi\rangle\approx0\) että \(\delta_t\) on terävä. Tämä on vaikeampi mutta suoraan yhteydessä Penrosen ohjelmaan: "superpositio aika-avaruuksista" vs. "semiclassical constraint-tila".</p>
-<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa ensimmäisen gauge-invariantin version \(\delta_t\):stä — mikä on välttämätön, jos haluamme puhua "kaarevuudesta" fysikaalisena suureena.</p>
-<p>Kumpi — (A) relationaalinen δ_t vai (B) semiclassical constraint-tila?</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (37.2 kt)</summary><div class="thinking-body tex2jax_ignore">The user wants me to tackle Q7b10: what does &quot;curvature&quot; mean if δ_t is not an operator? Can δ_t&#x27;s superposition be interpreted as superposition of geometries? Can δ_t&#x27;s expectation value be computed from EPRL amplitude? Is there an operator whose semiclassical expectation value is δ_t?
-
-This is a conceptual but also concrete question. Let me think about how to approach it.
-
-Key points:
-
-In LQG, there IS no local curvature operator - the constraints ensure that the physical Hilbert space has vanishing curvature (in the sense that the connection is flat in the bulk for the Ashtekar connection, or more precisely, the physical states satisfy the quantum Einstein equations).
-
-The &quot;curvature&quot; in LQG comes from holonomies around loops. The area operator has discrete spectrum, but there&#x27;s no corresponding &quot;curvature operator&quot; with discrete eigenvalues δ_t.
-
-In the EPRL amplitude, δ_t appears as the phase of the semiclassical amplitude. It&#x27;s not an operator eigenvalue.
-
-However, there are candidate operators: the holonomy around a loop IS an operator. Its &quot;angle&quot; (in the sense of arccos(Tr/2)) could be a curvature operator. But this doesn&#x27;t commute with area.
-
-There&#x27;s also the question: in the EPRL amplitude (which is a path integral, not a canonical Hilbert space state), &quot;superposition of geometries&quot; means superposition of different spin configurations j_f.
-
-Let me think about this carefully:
-
-Canonical picture: spin network state |j_e, i_v⟩. The &quot;geometry&quot; is determined by the spins j_e (via area) and intertwiners (via angles). There&#x27;s no operator for δ_t because δ_t is a function of the geometry (angles between faces).
-
-However: the dihedral angle operator. In LQG, there IS a dihedral angle operator - it&#x27;s related to the intertwiner. For a 4-valent intertwiner (which is what we have in 4-simplex), the angle between two faces is encoded in the intertwiner labels.
-
-Wait, let me recall: in LQG, for a 4-valent vertex (like in a tetrahedron), the intertwiner space has dimension dim = min(j_1,j_2,j_3,j_4)+1. The intertwiner labels are essentially the &quot;dihedral angles&quot; of the dual tetrahedron. So in a certain sense, there IS a dihedral angle operator - it&#x27;s the intertwiner label.
-
-But δ_t is not just a dihedral angle; it&#x27;s 2π minus the sum of dihedral angles around a triangle. In a 4-simplex, a triangle is shared by 2 tetrahedra, so δ_t = 2π - 2θ_dihedral. So δ_t IS a function of the dihedral angle.
-
-Hmm, so maybe δ_t CAN be an operator in LQG? Let me think...
-
-Actually, the issue is subtler. In LQG:
-
-The physical Hilbert space has the constraints imposed.
-
-The dihedral angle operator exists kinematically (intertwiner label).
-
-But the physical states satisfy the Hamiltonian constraint, which enforces the quantum Einstein equations.
-
-There&#x27;s a tension: the Hamiltonian constraint is a sum over faces, and in the physical state the curvature is &quot;smeared&quot; or &quot;quantum&quot;.
-
-Wait, but actually in LQG the Hamiltonian constraint is exactly the quantization of the curvature! The Hamiltonian constraint H[N] is essentially N^a F_{ab} E^b. So in some sense, the curvature IS the Hamiltonian constraint, and physical states satisfy H|Ψ⟩ = 0, meaning the expectation value of the curvature is zero (in the sense that the constraint vanishes).
-
-So there&#x27;s a paradox: if the curvature is zero on physical states, how does classical geometry emerge?
-
-Resolution: the curvature is not pointwise zero; it&#x27;s integrated against a smearing function and vanishes for physical states, but the state can still be a superposition of geometries with non-zero curvature, as long as the constraint is satisfied. And in semiclassical states, the expectation value of the curvature is small but the fluctuations are non-zero.
-
-Wait, actually, the Hamiltonian constraint generates time evolution. In the canonical picture, physical states satisfy H|Ψ⟩=0, which means the state is &quot;frozen&quot;. This is the problem of time. The curvature is then not observable in the strict sense.
-
-Let me reconsider. In LQG:
-
-Kinematic Hilbert space: spin networks, area operator discrete, dihedral angle operator discrete.
-
-Physical Hilbert space: states satisfying Gauss, diffeo, Hamiltonian constraints.
-
-The Hamiltonian constraint is essentially the curvature operator (smeared).
-
-So on physical states, curvature is constrained to be zero in a certain sense.
-
-But: the Hamiltonian constraint has a continuous spectrum (it&#x27;s not like the area operator which has discrete spectrum). The physical states are in the kernel of H, which is a continuous set of states. The &quot;curvature&quot; is then not a discrete quantum number but a constraint.
-
-This is the deep issue: in 3+1D LQG, curvature is not an observable with discrete eigenvalues - it&#x27;s a constraint. In 2+1D, curvature IS an observable (holonomy around a puncture) because the theory is topological and there are no local degrees of freedom.
-
-So the answer to Q7b10 is something like:
-
-In LQG 3+1D, δ_t is not an operator with discrete eigenvalues because curvature is a constraint (Hamiltonian constraint), not an observable.
-
-Kinematically (before constraints), there IS a dihedral angle operator from the intertwiner.
-
-Semiclassically, coherent states can have expectation values that approach classical δ_t.
-
-The EPRL amplitude is a path integral (or a spin foam amplitude), and the &quot;superposition of geometries&quot; is a sum over spin configurations.
-
-There&#x27;s a &quot;geometric&quot; operator (coherent state projector) whose expectation value gives classical geometry, but δ_t itself is not a discrete quantum number.
-
-Let me structure the answer:
-
-Section 1: What δ_t is in LQG - kinematic vs physical
-Section 2: Dihedral angle operator (kinematic)
-Section 3: Curvature as Hamiltonian constraint
-Section 4: Physical states and δ_t
-Section 5: Semiclassical states and EPRL
-Section 6: What &quot;superposition of geometries&quot; means
-Section 7: New open questions
-
-Let me do this carefully.
-
-Actually, I want to be careful about what&#x27;s true in LQG:
-
-Area operator A(S) for a surface S: discrete spectrum, eigenvalues 8πγℓ_P² √(j(j+1)).
-
-Volume operator V(R): discrete spectrum.
-
-Dihedral angle operator: for a 4-valent vertex, there&#x27;s an operator for the angle between two edges. But this is a bit subtle - the &quot;angle&quot; is not directly an operator; rather, the intertwiner space encodes the angles. For a 4-valent vertex, the intertwiner space has dimension min(j1,j2,j3,j4)+1, and the intertwiner basis can be labeled by the &quot;intermediate spin&quot; in a recoupling scheme. The dihedral angle in a semiclassical state relates to this recoupling label.
-
-Actually, more precisely: in LQG, the &quot;angle operator&quot; is constructed from the flux operators E. For two edges e1, e2 meeting at a vertex, the angle between them is arccos(E1·E2/|E1||E2|). This is a well-defined operator (constructed from the flux operators). Its spectrum is discrete.
-
-Wait, but E1·E2 doesn&#x27;t commute with |E1|, |E2| in general? Actually, for edges meeting at a vertex, the fluxes commute with each other (different edges), but the &quot;angle&quot; involves products. The angle operator has been studied (e.g., by Major, by Freidel-Krasnov, etc.).
-
-Hmm, let me think. The flux operators E_i for different faces commute (they&#x27;re smeared over different surfaces). So E1·E2 is an operator. The angle arccos(E1·E2/|E1||E2|) is a nonlinear function of commuting operators, so it&#x27;s also well-defined (via functional calculus on the joint spectrum).
-
-Wait, but |E1| = √(E1·E1) and the eigenvalues are discrete. So the joint spectrum of (|E1|, |E2|, E1·E2) is discrete. The angle operator has discrete spectrum.
-
-So there IS a dihedral angle operator with discrete spectrum! Then δ_t = 2π - 2θ is also an operator with discrete spectrum.
-
-But wait, this is kinematic. The Hamiltonian constraint is different.
-
-Let me reconsider. The issue is:
-
-Kinematically: yes, there are angle operators with discrete spectra.
-
-Physically: the Hamiltonian constraint enforces a relation between angles and areas. Physical states satisfy H|Ψ⟩ = 0, which means δ_t is constrained.
-
-In fact, the Hamiltonian constraint in LQG is essentially:
-
-H[N] = ∫ N (F_ab^i ε_i^{jk} E^a_j E^b_k)/√(det E)
-
-which is the quantization of the &quot;curvature times area&quot; - essentially Regge action!
-
-So the Hamiltonian constraint is (semiclassically) exactly the Regge action. Physical states satisfy H|Ψ⟩ = 0, meaning the Regge action vanishes (in some smeared sense).
-
-But this is subtle: H is a constraint operator, not an observable. Its &quot;eigenvalue&quot; is not physical - physical states have H|Ψ⟩ = 0. So the expectation value ⟨Ψ|H|Ψ⟩ = 0 for physical states.
-
-Then δ_t: is it an observable or a constraint?
-
-δ_t is a function of the dihedral angles, which are kinematic operators. On physical states, δ_t is not constrained to a specific value - rather, the constraint relates δ_t to other quantities (areas, extrinsic curvature).
-
-So my conclusion:
-
-δ_t IS an operator with discrete spectrum (kinematically).
-
-On physical states, it&#x27;s not a free quantum number - the Hamiltonian constraint relates it to other quantities.
-
-In semiclassical states, δ_t approaches its classical value (which is determined by classical geometry).
-
-In EPRL amplitude, δ_t appears as the phase - because the amplitude is the path integral, which is a sum over spin configurations, and δ_t is a function of spins.
-
-So the &quot;superposition of geometries&quot; means:
-
-Superposition of spin configurations = superposition of different δ_t values.
-
-In EPRL, this is a sum over j_f with phases e^{iγjδ}.
-
-The amplitude is not an eigenstate of any δ_t operator - it&#x27;s a coherent superposition.
-
-Now the question of &quot;what is curvature if it&#x27;s not an operator&quot; - I think the answer is:
-
-Kinematically: curvature (= δ_t) IS an operator (function of dihedral angles).
-
-Physically: on constraint surface, δ_t is constrained by the Hamiltonian constraint, which relates it to areas and extrinsic curvature.
-
-In EPRL path integral: δ_t appears as the phase of each term, and the full amplitude is a superposition.
-
-But there&#x27;s a subtlety: in LQG, the Hamiltonian constraint is a constraint, not a &quot;δ_t = 0&quot; equation. The classical Hamiltonian constraint is:
-
-H = ∫ N (F_ab + ...) = 0
-
-which is the &quot;quantum Einstein equation&quot;. At the classical level, this relates curvature to other quantities. So δ_t is not fixed to zero; it&#x27;s related to areas and extrinsic curvature.
-
-Let me think about this more carefully. In Regge calculus, the Regge action is:
-
-S = ∑ δ_t A_t
-
-The variation with respect to edge lengths gives the Regge equations, which are the discrete Einstein equations. The Regge equations do NOT set δ_t = 0 - they relate δ_t to the areas and edge lengths.
-
-So on physical states:
-
-The constraint H|Ψ⟩ = 0 doesn&#x27;t set δ_t = 0.
-
-It sets a relation: variation of S with respect to spin = 0.
-
-δ_t is determined by the geometry, not set to zero.
-
-So δ_t is a &quot;kinematic operator&quot; that on physical states takes specific values (determined by constraint equations).
-
-Let me now think about what the answer to Q7b10 is:
-
-Q7b10: Can curvature be interpreted if δ_t is not an operator?
-
-Answer: δ_t actually IS an operator (kinematically), constructed from dihedral angles (which are functions of flux operators). But:
-
-It&#x27;s not gauge-invariant (doesn&#x27;t commute with Hamiltonian constraint).
-
-It&#x27;s not a complete observable - it doesn&#x27;t give the full geometry.
-
-On physical states, it&#x27;s constrained (via H|Ψ⟩ = 0).
-
-In EPRL amplitude, it appears as a phase, not as a discrete quantum number.
-
-But wait, there&#x27;s a deeper point. In LQG, the &quot;angle operator&quot; is studied but there&#x27;s ambiguity:
-
-The flux operators for different edges commute (different surfaces).
-
-But at a vertex, the edges meet at a point - and the flux operators need to be smeared over surfaces. For a 4-valent vertex, you need 4 surfaces meeting at the vertex.
-
-The dihedral angle involves the flux vectors, which are defined by smearing over small spheres around the vertex.
-
-The angle operator&#x27;s spectrum is discrete but has degeneracies.
-
-Actually there IS literature on this: e.g., &quot;Angle operator in LQG&quot; by Freidel, Krasnov, etc. Let me recall:
-
-Rovelli-Roukema 1995: area operator
-
-Ashtekar-Lewandowski 1998: rigorous construction
-
-Freidel-Krasnov 2000s: dihedral angle from flux
-
-Dittrich-Speziale: angle operators
-
-The key result: the dihedral angle operator exists kinematically. Its semiclassical expectation value in a coherent state is the classical angle.
-
-So the resolution to Q7b10 is something like:
-
-δ_t IS an operator in LQG (kinematic), constructed from flux operators.
-
-On physical states, it&#x27;s constrained by Hamiltonian constraint.
-
-The EPRL amplitude gives the &quot;transition amplitude&quot; between boundary states, and δ_t appears as phase because the boundary state is a coherent state.
-
-The &quot;curvature&quot; of a single triangle is not a physical observable (gauge-variant), but in semiclassical states it has expectation value equal to classical δ_t.
-
-Superposition of δ_t values = superposition of geometries.
-
-Let me also address: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
-
-EPRL amplitude is a function of boundary data (spins, coherent states).
-
-δ_t is a function of spins (via coherent states).
-
-So δ_t is not directly computable from amplitude - it&#x27;s an input.
-
-But: the coherent state |j, n⟩ has expectation values of flux operators that give area and dihedral angle.
-
-Alternatively: if we consider the amplitude as a function of spins, we can compute:
-
-δ_t(j) = ? from the coherent states used in the boundary.
-
-The coherent states are |j_f, n_f⟩, and the &quot;geometry&quot; is reconstructed from the n_f. δ_t is then a function of the n_f&#x27;s.
-
-So the answer is:
-
-δ_t is determined by the boundary coherent states, not by the amplitude.
-
-The amplitude&#x27;s phase depends on δ_t, but δ_t is an input to the amplitude.
-
-In the sum over interior spins, δ_t fluctuates.
-
-Wait, this is important: EPRL amplitude is defined on boundary (10 faces of 4-simplex), with coherent states on each face. The spins j_f are boundary data. δ_t is determined by the boundary geometry (via closure and coherent states).
-
-So in the path integral picture: boundary data → δ_t determined → amplitude phase = γ∑j_f δ_t.
-
-In the canonical picture: state |j_e, i_v⟩ → δ_t determined by intertwiner → this is the &quot;geometry&quot; encoded in the state.
-
-So actually:
-
-In EPRL path integral: δ_t is a function of boundary data (spins, coherent states).
-
-In LQG canonical: δ_t is a function of spin network data (spins, intertwiners).
-
-In both, δ_t is not an independent operator but a derived quantity.
-
-But then: &quot;is δ_t an operator?&quot; The answer is yes, because it&#x27;s a function of operators (flux, area). But on a fixed spin network state, δ_t has a definite value (in the coherent state basis).
-
-Hmm, but actually: the coherent state is not an eigenstate of the dihedral angle operator. It&#x27;s a superposition of different dihedral angle eigenvalues (which correspond to different intertwiners). The semiclassical limit is where this superposition is sharply peaked.
-
-So the correct picture:
-
-Kinematic Hilbert space: states have discrete δ_t values (via intertwiners).
-
-Coherent states: superpositions of different δ_t, sharply peaked around classical values.
-
-EPRL amplitude: sum over δ_t configurations with phases e^{iγjδ_t}.
-
-Physical states: superpositions of geometries, constrained by Hamiltonian.
-
-Now let me try to address the conceptual question: &quot;If δ_t is not an operator, what is curvature?&quot;
-
-I think the answer is: δ_t IS an operator kinematically (function of flux operators). But it&#x27;s not a physical observable, for two reasons:
-
-It&#x27;s not gauge-invariant (doesn&#x27;t commute with Hamiltonian constraint).
-
-It&#x27;s not a complete observable (gives only one aspect of geometry).
-
-So &quot;curvature&quot; in LQG is:
-
-A kinematic operator (function of fluxes).
-
-Constrained on physical states (via H|Ψ⟩ = 0).
-
-Semiclassical expectation value = classical δ_t.
-
-Not a discrete quantum number (in contrast to area, which IS discrete).
-
-Wait, but if δ_t is a function of flux operators, and flux operators have discrete spectra, then δ_t should ALSO have discrete spectrum. Let me check this...
-
-Actually, this is subtle. The dihedral angle involves arccos(E1·E2/|E1||E2|). The flux operators E1, E2 commute with each other. But |E1| = √(E1·E1), which is a function of E1. So all three (E1, E2, angle) can be simultaneously diagonalized.
-
-The joint spectrum of E1, E2 is discrete (since E1, E2 have discrete spectra). So the angle has discrete spectrum.
-
-But then... is δ_t discrete?
-
-Hmm, but let&#x27;s recall: the area operator has discrete spectrum 8πγℓ_P²√(j(j+1)). The flux operator has discrete spectrum too. But the angle operator... actually there&#x27;s a paper by Major showing the angle operator has continuous spectrum in some formulations, discrete in others, depending on how you define it.
-
-Let me think again. The angle is arccos(E1·E2/(|E1||E2|)). If E1 and E2 are both eigenvalues with discrete magnitudes, then E1·E2 is also discrete (since E1·E2 = |E1||E2|cos(θ)). But the angle θ itself...
-
-If |E1| and |E2| are eigenvalues (discrete) and E1·E2 is also an eigenvalue (discrete), then cos(θ) = E1·E2/(|E1||E2|) is a ratio of discrete eigenvalues, which is generally discrete. So θ is discrete.
-
-But wait - there&#x27;s a subtlety with the flux operator. The flux operator is E(S) = ∫_S *E, smeared over a surface S. For a 4-valent vertex, you have 4 edges meeting at a point, and you smear flux over 4 surfaces (one for each edge). The flux operators for different surfaces DO NOT necessarily commute (if the surfaces intersect).
-
-Actually, for a 4-valent vertex in a graph, the fluxes are smeared over small spheres around the vertex. Each edge e_i has a flux E_i = ∫_{S_i} *E where S_i is a small surface intersecting edge e_i once. The surfaces S_i are different (one for each edge), and they can be chosen to not intersect (except at the vertex).
-
-But wait, they DO intersect at the vertex! So the flux operators don&#x27;t commute in the naive sense. However, in the spin network representation, the flux operators are diagonalized by the spin network basis (up to ordering ambiguities).
-
-Actually, in LQG, the flux operators for different edges at a vertex commute with each other (this is a nontrivial result). The commutation relations are:
-
-{E_i^a, E_j^b} = 0 for i≠j (different edges)
-
-So E1, E2, E3, E4 all commute. Then the angle between any pair is a function of commuting operators.
-
-Therefore, the dihedral angle operator IS well-defined and has discrete spectrum.
-
-But here&#x27;s the catch: the &quot;angle&quot; in the spin network basis is NOT simply related to j&#x27;s. The spin network basis diagonalizes the areas |E_i| = 8πγℓ_P²√(j_i(j_i+1)), but not the dot products E_i·E_j. The dot products are related to the intertwiner.
-
-For a 4-valent vertex, the intertwiner space has dimension min(j1,j2,j3,j4)+1. The intertwiner basis can be chosen such that one of the dot products (say E1·E2) is diagonal. But then the other dot products are not diagonal simultaneously.
-
-So: you can choose a basis where E1·E2 is diagonal, but then E1·E3 is not. You can&#x27;t simultaneously diagonalize all dot products.
-
-Hmm, wait. Let me think again. For a 4-valent vertex, the closure condition is E1+E2+E3+E4 = 0. This reduces the degrees of freedom. The space of solutions is parametrized by 2 numbers (say, the lengths |E1|, |E2|, |E3|, |E4| satisfying the closure, plus the &quot;shape&quot; of the tetrahedron). The shape is encoded in the intertwiner.
-
-The intertwiner space for 4-valent vertex has dimension min(j1,j2,j3,j4)+1. The intertwiner labels the &quot;channel&quot; in which the recoupling is done. Different intertwiners correspond to different dihedral angles.
-
-So: the intertwiner quantum number (say, k = |j1-j2|, ..., j1+j2) is essentially the &quot;dihedral angle&quot; quantum number. In the semiclassical limit, k determines the dihedral angle.
-
-Therefore: the dihedral angle IS an operator (function of intertwiners), but its spectrum depends on the recoupling scheme. There&#x27;s no unique &quot;dihedral angle operator&quot; - it depends on which pair of edges you&#x27;re measuring.
-
-For δ_t: it&#x27;s 2π - 2θ_dihedral. In a 4-simplex, each triangle is shared by 2 tetrahedra, so δ_t = 2π - 2θ_dihedral. If the dihedral angle has discrete spectrum, then δ_t has discrete spectrum.
-
-But: this is KINEMATIC. On physical states (satisfying H|Ψ⟩=0), the dihedral angle is constrained.
-
-OK so let me structure the answer:
-
-Q7b10: What does curvature mean if δ_t is not an operator?
-
-Answer:
-
-Kinematically, δ_t IS an operator (function of intertwiner/flux). Its spectrum is discrete in a given recoupling scheme.
-
-But δ_t is not a &quot;complete&quot; or gauge-invariant observable. It doesn&#x27;t commute with Hamiltonian constraint, and different choices of which dihedral angle to measure give different operators.
-
-On physical states, δ_t is constrained by H|Ψ⟩=0, but not set to zero.
-
-In EPRL amplitude, δ_t is a phase, not a quantum number. This is because the amplitude is a path integral sum, not a canonical state.
-
-In coherent states, δ_t has sharp value (semiclassical limit).
-
-&quot;Superposition of geometries&quot; = superposition of different δ_t configurations (different intertwiners/spins).
-
-So the resolution is: curvature IS an operator, but it&#x27;s not a unique/complete observable in the canonical theory, and in the path integral it appears as phase rather than eigenvalue.
-
-Now let me think about what &quot;superposition of geometries&quot; means:
-
-In LQG spin network state |j_e, i_v⟩:
-
-Spins j_e determine areas.
-
-Intertwiners i_v determine dihedral angles.
-
-A general state is a superposition: ∑ c_{j,i} |j,i⟩.
-
-This is a superposition of different geometries (different areas AND different angles).
-
-In coherent state |j_e, n_e⟩:
-
-Sharp areas, sharp &quot;flux vectors&quot; n_e.
-
-Dihedral angles are determined by n_e (sharp in the coherent state approximation).
-
-Coherent state is a superposition of spin network states with different intertwiners.
-
-In EPRL amplitude:
-
-Sum over interior spins (and intertwiners).
-
-Boundary data (j_f, n_f) is fixed.
-
-The amplitude is a function of boundary data.
-
-&quot;Superposition&quot; is in the interior.
-
-OK so my answer should be something like:
-
-δ_t IS an operator (kinematically): function of intertwiners/flux.
-
-Not a complete observable: depends on recoupling scheme, not gauge-invariant.
-
-On physical states: constrained, not set to zero.
-
-In EPRL: appears as phase because path integral, not canonical state.
-
-Coherent states: sharp δ_t (semiclassical).
-
-Superposition of geometries = superposition of intertwiners = superposition of δ_t values.
-
-Let me structure the answer:
-
-Section 1: Is δ_t an operator? (Yes, kinematically - via dihedral angle operator from intertwiners)
-Section 2: Why is it not a unique observable? (Recoupling scheme, gauge-invariance)
-Section 3: What happens on physical states? (Constrained by H|Ψ⟩=0)
-Section 4: Why does EPRL show δ_t as phase? (Path integral vs canonical)
-Section 5: Coherent states and semiclassical geometry
-Section 6: What &quot;superposition of geometries&quot; means
-Section 7: New open questions
-
-Let me write this. Also, I need to be careful to be honest: I should acknowledge that some of these are subtle points in LQG and that my presentation is a simplification.
-
-Actually, I realize I should also check: is the dihedral angle operator really discrete? Let me think again.
-
-In LQG, the flux operator has discrete spectrum. The dihedral angle is a function of fluxes. So it should be discrete. But wait - the dihedral angle involves arccos of a ratio. For a ratio of discrete quantities, the arccos is generally discrete (since arccos is continuous but the input is discrete).
-
-Hmm, but actually: the intertwiner space is finite-dimensional for fixed j&#x27;s. So the dihedral angle, being a function of the intertwiner, has FINITE spectrum (for fixed j&#x27;s). For different j&#x27;s, the spectrum is different.
-
-So: kinematically, δ_t is an operator with discrete (and finite, for fixed j&#x27;s) spectrum. But the spectrum depends on the spins j&#x27;s, so as an operator on the full kinematic Hilbert space, it&#x27;s discrete but not bounded.
-
-Wait, is δ_t bounded? δ_t = 2π - 2θ_dihedral, with θ_dihedral ∈ [0, π]. So δ_t ∈ [0, 2π]. Bounded.
-
-But θ_dihedral depends on the spins via the intertwiner. For fixed spins, the intertwiner space is finite, so θ_dihedral has finite spectrum.
-
-For different spins, different spectra. So δ_t as an operator on the full kinematic Hilbert space is bounded but its spectrum is a union of finite sets.
-
-OK so δ_t IS an operator with discrete spectrum, kinematically.
-
-Now, why does EPRL show δ_t as phase rather than eigenvalue?
-
-Because:
-
-EPRL is a path integral (or spin foam) amplitude.
-
-The amplitude is a function of boundary data (spins j_f and coherent states n_f).
-
-For fixed boundary data, δ_t is determined (via coherent state approximation).
-
-The phase is e^{iγ∑jδ}.
-
-There&#x27;s no &quot;eigenvalue&quot; - it&#x27;s a phase.
-
-But the canonical picture is different:
-
-Spin network state |j, i⟩.
-
-Intertwiner i determines δ_t.
-
-State is superposition of i.
-
-If the state is a coherent state, it&#x27;s peaked at a specific i (and thus specific δ_t).
-
-So: in canonical picture, δ_t is a &quot;quantum number&quot; (via i). In path integral picture, it&#x27;s a phase.
-
-These should be equivalent in the semiclassical limit, but the interpretation differs.
-
-Let me also address: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
-
-EPRL amplitude A_v(j_f, n_f) is a function of boundary data.
-
-δ_t is determined by the boundary data (via coherent states): δ_t = δ_t(n_f).
-
-So δ_t is an input, not an output.
-
-However: if we consider the amplitude as a function of spins and take expectation values, we can compute ⟨δ_t⟩ = ∑_j |A|² δ_t(j) / ∑_j |A|². But this is a semiclassical average, not a canonical expectation value.
-
-Hmm, this is subtle. Let me not overcomplicate.
-
-Let me also think about the physical state interpretation:
-
-On physical states, H|Ψ⟩ = 0. The Hamiltonian constraint is a sum over vertices (in spin foam language). In the canonical picture, H|Ψ⟩ = 0 constrains the state.
-
-The &quot;curvature&quot; in the physical state is then:
-
-Not an operator with discrete eigenvalues.
-
-A constraint that vanishes.
-
-But the state can have non-zero curvature &quot;locally&quot; (as fluctuation) as long as the constraint is satisfied globally.
-
-This is like the uncertainty principle: H = 0 on physical states, but locally (for a single triangle), δ_t ≠ 0.
-
-OK let me write the answer now.
-
-I&#x27;ll structure it as:
-
-Kysymyksen tarkennus: mitä &quot;δ_t ei ole operaattori&quot; tarkoittaa?
-
-Kinemaattinen tilanne: δ_t ON operaattori (intertwiner/dihedral angle)
-
-Miksi se ei ole fysikaalinen observaabeli: kolme syytä
-
-EPRL-amplitudi: miksi δ_t näkyy vaiheena
-
-Semiclassical-tila: koherentit tilat ja δ_t:n terävä arvo
-
-&quot;Geometrioiden superpositio&quot;: mitä se tarkoittaa
-
-Vastaus Q7b10:hen
-
-Uudet avoimet kysymykset
-
-Let me also think about: is there an operator whose semiclassical expectation value is δ_t?
-
-Yes: the dihedral angle operator (constructed from intertwiners) has semiclassical expectation value = classical δ_t in a coherent state. But:
-
-It&#x27;s not unique (depends on which dihedral angle).
-
-It&#x27;s not gauge-invariant (doesn&#x27;t commute with H).
-
-It&#x27;s not complete (gives only angle, not area).
-
-So δ_t is a &quot;kinematic observable&quot; but not a &quot;physical observable&quot;.
-
-OK now let me write the actual answer. I&#x27;ll be honest about which parts are known and which are open.
-
-Actually wait - let me double check one thing. In LQG, the dihedral angle operator:
-
-Actually, the key papers are:
-
-Rovelli-Roukema 1995: area and volume
-
-Ashtekar-Lewandowski 1997-98: rigorous framework
-
-Freidel-Krasnov 2000s: angle operators
-
-Dittrich-Speziale 2004: angle operators
-
-Major 1999: angle operator
-
-There is a known issue: the angle operator&#x27;s spectrum is continuous in some formulations! Let me recall...
-
-Actually, I think the issue is: the flux operators E1, E2 don&#x27;t commute in general if the surfaces intersect. For a 4-valent vertex, the 4 flux operators are smeared over small spheres around the vertex, and these spheres DO intersect. So E1 and E2 don&#x27;t commute.
-
-Hmm, this complicates things. Let me think again.
-
-In LQG, the flux operator E(S) is smeared over a surface S. For a 4-valent vertex, we need 4 surfaces S1, S2, S3, S4 (one for each edge), all meeting at the vertex. These surfaces intersect at the vertex.
-
-But in the spin network representation, the flux operators are diagonalized by the spin network states (up to ordering ambiguities). The commutation relations between fluxes for different edges at a vertex are subtle.
-
-Actually, I recall now: for a 4-valent vertex, the fluxes E1, E2, E3, E4 satisfy closure E1+E2+E3+E4 = 0. The quantum algebra is the &quot;spin network algebra&quot;. The commutators are:
-
-[E_i^a, E_j^b] = i ℏ δ_ij ε^{ab}_c E_i^c (for the same edge)
-
-and for different edges:
-
-[E_i^a, E_j^b] = 0 (i≠j)
-
-So different edges DO commute! And the angle between two edges is a function of commuting operators.
-
-But wait: if |E_i| has discrete spectrum (which it does), then the angle arccos(E_i·E_j/(|E_i||E_j|)) has discrete spectrum (as a function of commuting operators with discrete spectra).
-
-Hmm, but there&#x27;s a subtlety: the &quot;flux&quot; E_i is a vector in 3D space, and |E_i| has discrete spectrum, but the DIRECTION of E_i is continuous! So E_i = |E_i| n_i where n_i is a unit vector with continuous spectrum.
-
-Then E_i·E_j = |E_i||E_j| cos(θ_ij), and cos(θ_ij) = n_i·n_j has continuous spectrum!
-
-So the angle operator has continuous spectrum!
-
-Wait, but then the angle is not discrete. Let me reconsider.
-
-In LQG:
-
-Area |E_i| = 8πγℓ_P² √(j_i(j_i+1)): discrete spectrum.
-
-Flux direction n_i: continuous spectrum (like position on S²).
-
-Angle θ_ij = arccos(n_i·n_j): continuous spectrum.
-
-But wait: for a 4-valent vertex with closure E1+E2+E3+E4 = 0, the directions n_i are constrained. And the intertwiner space is finite-dimensional for fixed |E_i|.
-
-Hmm, so the direction of E_i is not independent of the intertwiners. Let me think...
-
-For a 4-valent vertex:
-
-|E_1|, |E_2|, |E_3|, |E_4| are discrete (spins).
-
-The closure ∑E_i = 0 constrains the directions.
-
-The space of solutions is parametrized by the intertwiner (finite-dimensional for fixed spins).
-
-So the directions are NOT continuous independent variables - they are encoded in the finite-dimensional intertwiner space.
-
-So the angle θ_ij, being a function of the intertwiner, has FINITE (hence discrete) spectrum for fixed spins.
-
-But wait: the flux E_i is smeared over a surface S_i. The flux vector has components E_i^a (a=1,2,3). The |E_i| = √(∑_a (E_i^a)²) has discrete spectrum. The &quot;direction&quot; n_i = E_i/|E_i| is not a well-defined operator (division by |E_i|).
-
-Hmm, this is getting into technical subtleties. Let me simplify.
-
-The standard result is:
-
-Area operator: discrete spectrum.
-
-Dihedral angle operator (for 4-valent vertex): discrete spectrum (finite for fixed spins).
-
-But the angle operator&#x27;s spectrum depends on the recoupling scheme.
-
-I think the correct statement is: the dihedral angle operator has discrete spectrum, but its eigenbasis depends on the recoupling scheme (which pair of edges you&#x27;re measuring). Different pairs give different, non-commuting operators.
-
-For δ_t in 4-simplex: δ_t = 2π - 2θ_t where θ_t is the dihedral angle between two tetrahedra sharing triangle t. This involves the intertwiners of the vertices.
-
-Hmm, but this is getting complicated. Let me focus on the conceptual answer.
-
-I think the conceptual answer is:
-
-δ_t IS an operator (kinematically) - function of intertwiner/flux operators. It has discrete spectrum for fixed spins.
-
-But δ_t is not a unique observable - different choices of which pair of faces to use give different operators, and these don&#x27;t commute.
-
-On physical states, δ_t is constrained - H|Ψ⟩ = 0 relates δ_t to areas and extrinsic curvature.
-
-In EPRL, δ_t appears as phase - because the path integral sums over interior configurations, and each configuration contributes e^{iγ∑jδ}.
-
-Coherent states - superpositions of different intertwiners, sharply peaked at classical δ_t.
-
-Superposition of geometries - superposition of different δ_t (and different areas) configurations.
-
-What &quot;curvature&quot; means - it&#x27;s a kinematic operator that&#x27;s constrained physically, sharp in semiclassical states, fluctuating in quantum states.
-
-Let me now write this up properly.
-
-Also, I should note a deep issue: on physical states, the Hamiltonian constraint is H|Ψ⟩ = 0. The &quot;curvature&quot; is not &quot;zero&quot; - it&#x27;s a constraint that relates curvature to other quantities. In classical GR, Einstein equations say G_μν = 8πG T_μν. In vacuum, G_μν = 0, meaning Ricci curvature is zero. But Riemann curvature can be non-zero (Weyl curvature = gravitational waves).
-
-So even in vacuum, there is &quot;curvature&quot; (Weyl), but Ricci curvature is zero. This is the analog of: δ_t is constrained by H|Ψ⟩=0, but δ_t can still be non-zero (like Weyl curvature in vacuum).
-
-Actually, the Regge action is S = ∑ δ_t A_t, and the Regge equations are ∂S/∂l_e = 0, which gives relations between δ_t, A_t, and l_e. These are the discrete Einstein equations. They don&#x27;t set δ_t = 0; they determine it.
-
-OK let me write the answer.
-
-Let me structure:
-
-Q7b10: Mitä &quot;kaarevuus&quot; tarkoittaa, jos δ_t ei ole operaattori?
-
-Oikaisu: δ_t ON operaattori kinemaattisella tasolla. Väite &quot;δ_t ei ole operaattori&quot; oli epätarkka. Tarkka tilanne on:
-
-1. Kinemaattinen taso: δ_t on operaattori
-
-Spin-verkossa |j_e, i_v⟩:
-
-Särmien spinit j_e määräävät pinta-alat.
-
-Kärkien intertwinerit i_v määräävät dihedral-kulmat.
-
-4-valentille intertwinerille avaruus on (min(j)+1)-ulotteinen.
-
-Dihedral-kulmaoperaattori on funktio intertwinereista, ja sen spektri on diskreetti (äärellinen kiinteille spineille).
-
-Mutta: ei ole yhtä kanonista dihedral-kulmaoperaattoria. Intertwiner-kannassa voidaan valita eri recoupling-skeemoja, ja eri valinnat antavat eri operaattoreita, jotka eivät kommutoi keskenään.
-
-2. Fysikaalinen taso: δ_t on constraint
-
-Hamiltonin constraint H|Ψ⟩ = 0 on kvanttiversio Einsteinin yhtälöistä. Se ei aseta δ_t = 0, vaan suhteen δ_t:n ja muiden suureiden (pinta-alat, ekstrinsinen kaarevuus) välille - aivan kuten klassinen Regge-lasku: ∂S/∂l_e = 0 antaa suhteen δ_t:n ja geometrian välille, ei δ_t = 0.
-
-Vertailu: tyhjiössä Einsteinin yhtälöt sanovat Ricci = 0, mutta Weyl ≠ 0 (gravitaatioaallot). Samoin H|Ψ⟩ = 0 sanoo &quot;kokonaiskaarevuus = 0&quot; mutta paikallinen δ_t ≠ 0 on sallittua.
-
-3. EPRL-amplitudi: δ_t on vaihe
-
-EPRL on polkuintegraali (spin foam), ei kanoninen tila. Amplitudi on funktio reunadatasta (j_f, n_f). δ_t määräytyy reunadatasta (koherenttien tilojen kautta), ja vaihe on e^{iγ∑j_fδ_f}. δ_t on siis syöte, ei tulos.
-
-4. Koherentit tilat: δ_t:n terävä arvo
-
-Koherentti tila |j, n⟩ on superpositio eri intertwinereista, mutta keskittynyt klassiseen dihedral-kulmaan. Semiclassical-rajassa ⟨δ_t⟩ → klassinen δ_t.
-
-5. &quot;Geometrioiden superpositio&quot;
-
-Yleinen spin-verkko-tila |Ψ⟩ = ∑ c_{j,i} |j,i⟩ on superpositio eri geometrioista (eri pinta-alat, eri kulmat). &quot;Kaarevuuden superpositio&quot; = superpositio eri δ_t-arvoista.
-
-6. Vastaus: mitä &quot;kaarevuus&quot; tarkoittaa?
-
-Kinemaattisesti: operaattori (funktio intertwinereista), diskreetti spektri.
-
-Fysikaalisesti: constraint (H|Ψ⟩=0), ei vapaa observaabeli.
-
-Semiclassical: terävä arvo koherenteissa tiloissa.
-
-EPRL:ssä: vaihe, ei ominaisarvo.
-
-&quot;Kaarevuus&quot; ei ole yksi luku vaan rakenne: δ_t:t eri kolmioille, constrained by H.
-
-7. Uudet avoimet kysymykset
-
-...
-
-Let me also add: &quot;can δ_t&#x27;s expectation value be computed from EPRL amplitude?&quot;
-
-Answer:
-
-EPRL amplitude A(j_f, n_f) is a function of boundary data.
-
-δ_t is a function of boundary data (via coherent states).
-
-So δ_t is an input to the amplitude, not an output.
-
-But: if you want ⟨δ_t⟩ in a state, you need a state, not an amplitude.
-
-EPRL gives transition amplitudes between states; to get ⟨δ_t⟩ you need to specify the state.
-
-OK, let me also think about: is there a &quot;curvature operator&quot; in LQG that&#x27;s gauge-invariant?
-
-The Hamiltonian constraint IS the curvature operator (smeared). On physical states, it&#x27;s zero. So &quot;gauge-invariant curvature&quot; is zero on physical states - like Ricci curvature in vacuum.
-
-But the &quot;Weyl curvature&quot; analog: there&#x27;s no local gauge-invariant curvature operator in LQG (no local observables at all, due to diffeomorphism invariance).
-
-So δ_t is not gauge-invariant. It&#x27;s a kinematic quantity that becomes sharp in semiclassical states.
-
-OK let me write the answer now. I&#x27;ll aim for something like 800-1200 words in Finnish.
-
-One more thing to add: the analogy with classical GR. In vacuum, R_μν = 0 but R_μνρσ ≠ 0 (Weyl). So &quot;curvature&quot; is not zero even on-shell. In LQG, &quot;curvature&quot; (δ_t) is constrained but not zero.
-
-Also: the &quot;superposition of geometries&quot; in LQG is a superposition of spin networks with different spins and intertwiners. This is NOT the same as Penrose&#x27;s &quot;superposition of spacetimes&quot; (which would be a superposition of different metrics). In LQG, the superposition is in the spin network basis, which corresponds to different discrete geometries. Whether this is &quot;superposition of spacetimes&quot; in Penrose&#x27;s sense is subtle.
-
-Let me now write.
-
-Actually, one important point I want to make: the question &quot;what does curvature mean if δ_t is not an operator&quot; has an analogy in standard QM: &quot;what does position mean if there&#x27;s no position operator?&quot; (e.g., for photons). Answer: position is not a fundamental observable, but there are position-like operators (Newton-Wigner) that are useful in certain limits. Similarly, δ_t is a useful semiclassical quantity but not a fundamental observable.
-
-OK, writing now.</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="023.html">&larr; <strong>023</strong> Raja γ → i: eksponentiaalinen kasvu j...</a></div><div><a class="pager-btn" href="025.html"><strong>025</strong> Q7b11: Relationaalinen δ(k) ja triang... &rarr;</a></div></div></main>
-
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
+<p><strong>(A) Q7b16: kontinuontiraja \(\delta(k)\):lle.</strong><br>
+Laske miten \(\delta(k)\)-jakauma käyttäytyy, kun triangulaatiota tarkennetaan (esim. 4D Regge-laskun tunnettu tulos: dihedral-kulma ei skaalaa). Tämä on konkreettinen ja se antaa vastauksen siihen, onko \(\delta(k)\):lla kontinuumirajaa.</p>
+<p><strong>(B) Q7b18: \(\hat{S}\) operaattorina.</strong><br>
+Yritä määritellä \(S_{\rm Regge}\) operaattorina spin-verkossa. Tämä vaatii \(\hat\delta_t\):n ja \(\hat A_t\):n järjestyksen ja mahdollisesti uuden rakenteen (esim. area-operaattorin ja kulmaoperaattorin yhteisominaistilat). Tämä on syvempi mutta vaikeampi.</p>
+<p>Suosittelen <strong>(A)</strong>:ta, koska se on konkreettisempi ja se antaa suoraan vastauksen siihen, onko \(\delta(k)\):lla fysikaalista sisältöä kontinuumissa. (B) on kiinnostavampi käsitteellisesti mutta vaatii enemmän teknistä työtä.</p>
+<p>Kumpi — (A) kontinuontiraja vai (B) \(\hat S\) operaattorina?</p></div>
+          
+          
+        </section>
+
+        <nav class="pager"><a href="023.html">← #023</a><a href="../index.html">↑ Arkisto</a><a href="025.html">#025 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
+</div>
 </body>
 </html>

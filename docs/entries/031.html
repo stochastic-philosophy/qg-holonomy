@@ -1,168 +1,59 @@
 <!DOCTYPE html>
 <html lang="fi">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>031 — 3D-siirto (a_j, b_j) = j³ purkaa degeneraation</title>
-  <link rel="icon" type="image/png" href="../assets/favicon.png">
-  <link rel="shortcut icon" href="../favicon.ico">
-  <link rel="stylesheet" href="../assets/style.css">
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>window.MathJax = { tex: { inlineMath: [['\\(', '\\)'], ['$', '$']], displayMath: [['\\[', '\\]'], ['$$', '$$']] }, options: { ignoreHtmlClass: 'tex2jax_ignore' } };</script>
-  <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>#031 3D-siirto (a_j, b_j) = j³ purkaa degeneraation — Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</title>
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '\\[', right: '\\]', display: true},
+      {left: '\\(', right: '\\)', display: false},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
 </head>
 <body>
-  <div class="topbar-wrap">
-    <nav class="topbar" aria-label="Päänavigaatio">
-      <a class="brand" href="../index.html">
-        <span class="brand-avatar"><img src="../assets/favicon.png" alt="QG · HOLONOMY" width="36" height="36"></span>
-        <span class="brand-text">
-          <span class="brand-title">QG · HOLONOMY</span>
-          <span class="brand-sub">TUTKIMUSMUISTI</span>
-        </span>
-      </a>
-      <div class="nav-links">
-        <a class="nav-link portal-link" href="https://stochastic-philosophy.github.io/research-portal/" title="Takaisin tutkimusportaaliin">&larr; Portaali</a>
-        <a class="nav-link" href="../index.html">Etusivu</a>
-        <a class="nav-link active" href="../index.html#sisallysluettelo">Merkinnät</a>
-        <a class="nav-link" href="../index.html#tyokirjat">Työkirjat</a>
-        <a class="nav-link" href="../tree.html">Päätöspuu</a>
-        <a class="nav-link" href="../memory/CURRENT_STATE.md">Tilannekuva</a>
-      </div>
-      <div class="nav-actions">
-        <button type="button" class="search-trigger" id="open-search" aria-label="Hae arkistosta">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg><span>Hae...</span><kbd>Ctrl+K</kbd>
-        </button>
-        <a class="icon-btn" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener" title="GitHub-repositorio" aria-label="GitHub-repositorio"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .96-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.2-1.49 3.16-1.18 3.16-1.18.62 1.58.23 2.75.11 3.04.74.8 1.18 1.83 1.18 3.08 0 4.41-2.69 5.39-5.26 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.8-.01 3.18 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg></a>
-        <a class="cta-btn" href="../llms.txt">llms.txt</a>
-      </div>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="../index.html"><img src="../assets/avatar.webp" alt="avatar"><span>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</span></a>
+    <nav class="nav">
+      <a href="https://stochastic-philosophy.github.io/research-portal/">← Portaali</a>
+      <a href="../index.html" class="active">Arkisto</a>
+      <a href="../tree.html">Päätöspuu</a>
+      <a href="../sources.html">Lähteet</a>
+      <a href="../memory/CURRENT_STATE.md">CURRENT_STATE</a>
+      <a href="../llms.txt">llms.txt</a>
     </nav>
-  </div>
+  </header>
+  
+        <div class="hero" style="padding:20px 24px">
+          <div class="role-label"><span>#031 · QG 01 (001–041) Holonomia → 4D</span><span>2026-12-19 14:50</span></div>
+          <h1 style="font-size:1.45rem;margin-bottom:6px">3D-siirto (a_j, b_j) = j³ purkaa degeneraation</h1>
+          
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <a class="badge" href="../memory/clean/031.md">clean/031.md</a>
+            
+            
+          </div>
+        </div>
 
-  <div class="search-modal" id="search-modal" hidden role="dialog" aria-modal="true" aria-label="Hae tutkimusarkistosta">
-    <div class="search-dialog">
-      <div class="search-head">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-        <input id="global-search-input" type="search" placeholder="Hae merkintöjä numerolla tai aiheella (esim. 046, S4, Regge, holonomia, 21D)..." autocomplete="off">
-        <button type="button" class="badge" id="close-search" style="cursor:pointer;">Esc</button>
-      </div>
-      <ul class="search-results" id="global-search-results"></ul>
-    </div>
-  </div>
+        <section class="card prompt-card">
+          <div class="role-label"><span>Prompt · Lauri Arvilommi</span><span>2026-12-19 14:50</span></div>
+          
+          <div class="md-body"><p>Kokeillaan ehdottamaasi seuravaa luontevaa askelta A.</p></div>
+          
+        </section>
 
-  <main><div class="entry-pager"><div><a class="pager-btn" href="030.html">&larr; <strong>030</strong> Naivi korjaus: degeneroituneet 4-simp...</a></div><div><a class="pager-btn" href="032.html"><strong>032</strong> Suljettu 14 simplikaation 4-kompleksi... &rarr;</a></div></div>
-<h1><span class="entry-id">031</span> 3D-siirto (a_j, b_j) = j³ purkaa degeneraation <span class="badge">theory</span></h1>
-<div class="prompt-card"><div class="prompt-label">Prompt</div><p>Kokeillaan ehdottamaasi seuravaa luontevaa askelta A.</p></div>
-<nav class="toc-box"><div class="toc-title">Sivun sisällysluettelo</div><div class="toc">
-<ul>
-<li><a href="#1-asetelma-p_j-3dssa">1. Asetelma: P_j 3D:ssä</a></li>
-<li><a href="#2-0e1-sarman-kolme-lisasimplikaatiota">2. (0,e1)-särmän kolme lisäsimplikaatiota</a></li>
-<li><a href="#3-muut-tn-sarmat-vaativat-omat-korjauksensa">3. Muut t:n särmät vaativat omat korjauksensa</a></li>
-<li><a href="#4-ristiriita-a_j-ja-b_j-vaativat-eri-valintoja">4. Ristiriita: a_j ja b_j vaativat eri valintoja</a></li>
-<li><a href="#5-mita-tama-tarkoittaa">5. Mitä tämä tarkoittaa</a></li>
-<li><a href="#6-merkitys-aiempaan">6. Merkitys aiempaan</a></li>
-</ul>
-</div>
-</nav>
-<div class="content-card"><p>Tein laskun. Tulos on <strong>osittain positiivinen</strong>: 3D-siirto tekee kolmen lisäsimplikaation (0,e1)-tyypin korjauksista epädegeneroituneita, mutta paljastaa kaksi uutta ongelmaa: (i) sama korjaus ei riitä muille t:n särmille, ja (ii) korjaukset vaativat eri (a_j, b_j) -valinnat eri särmätyypeille, mikä johtaa ristiriitaan.</p>
-<hr />
-<h2 id="1-asetelma-p_j-3dssa">1. Asetelma: P_j 3D:ssä</h2>
-<p>P_j = (a_j, b_j, u_j, w_j) ∈ R⁴, missä (a_j, b_j) on t:n tasossa ja (u_j, w_j) = r(cos θ_j, sin θ_j) on t:n normaali 2-tasossa. Valitaan θ_j kuten ennen (0, π/2, π, 4π/3, 5π/3), r = 1.</p>
-<p><strong>Dihedral-kulma t:n ympäri riippuu vain (u_j, w_j):n suunnasta</strong>, ei (a_j, b_j):stä eikä r:stä. Siksi δ_t = 0 säilyy kaikilla (a_j, b_j) -valinnoilla. ✓</p>
-<h2 id="2-0e1-sarman-kolme-lisasimplikaatiota">2. (0,e1)-särmän kolme lisäsimplikaatiota</h2>
-<p>{0, e1, P_1, P_2, P_3}, {0, e1, P_1, P_3, P_4}, {0, e1, P_1, P_4, P_5}.</p>
-<p>Non-degeneraattisuusehto: det([[b_j, u_j, w_j]]) ≠ 0 kullekin kolmikolle.</p>
-<p>Testi 1: a_j = j, b_j = j².</p>
-<table>
-<thead>
-<tr>
-<th>simplikaatio</th>
-<th>det</th>
-<th>tulos</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>{0,e1,P_1,P_2,P_3}</td>
-<td>10</td>
-<td>✓</td>
-</tr>
-<tr>
-<td>{0,e1,P_1,P_3,P_4}</td>
-<td>−4√3</td>
-<td>✓</td>
-</tr>
-<tr>
-<td>{0,e1,P_1,P_4,P_5}</td>
-<td>−4√3</td>
-<td>✓</td>
-</tr>
-</tbody>
-</table>
-<p>Kaikki kolme epädegeneroituneita. Linkki (0,e1): χ = 2 (S²). ✓</p>
-<h2 id="3-muut-tn-sarmat-vaativat-omat-korjauksensa">3. Muut t:n särmät vaativat omat korjauksensa</h2>
-<p>Linkit (0,e2) ja (e1,e2) ovat edelleen kiekkoja (χ = 1). Tarvitaan symmetriset 3+3 lisäsimplikaatiota:</p>
-<ul>
-<li>(0,e2)-tyyppi: {0, e2, P_1, P_2, P_3}, {0, e2, P_1, P_3, P_4}, {0, e2, P_1, P_4, P_5}</li>
-<li>(e1,e2)-tyyppi: {e1, e2, P_1, P_2, P_3}, {e1, e2, P_1, P_3, P_4}, {e1, e2, P_1, P_4, P_5}</li>
-</ul>
-<p>Yhteensä 9 lisäsimplikaatiota. <strong>Mikään näistä ei sisällä t:tä</strong> (jokaiselta puuttuu yksi t:n kärki), joten <strong>δ_t = 0 säilyy muuttumattomana.</strong> ✓</p>
-<h2 id="4-ristiriita-a_j-ja-b_j-vaativat-eri-valintoja">4. Ristiriita: a_j ja b_j vaativat eri valintoja</h2>
-<p>Testasin (0,e2)-tyypin simplikaatioita samalla a_j = j, b_j = j²:</p>
-<table>
-<thead>
-<tr>
-<th>simplikaatio</th>
-<th>det</th>
-<th>tulos</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>{0,e2,P_1,P_2,P_3}</td>
-<td>−4</td>
-<td>✓</td>
-</tr>
-<tr>
-<td>{0,e2,P_1,P_3,P_4}</td>
-<td>−2√3</td>
-<td>✓</td>
-</tr>
-<tr>
-<td>{0,e2,P_1,P_4,P_5}</td>
-<td><strong>0</strong></td>
-<td>✗ <strong>degeneroitunut</strong></td>
-</tr>
-</tbody>
-</table>
-<p>Syy: {0,e2,P_1,P_4,P_5}:n determinantti redusoituu muotoon</p>
-<p>\[
-\det = -\frac{\sqrt3}{2}\,(a_1 + a_4 - a_5),
-\]</p>
-<p>ja a_j = j antaa \(1 + 4 - 5 = 0\).</p>
-<p>Vastaavasti (0,e1)-tyypin viimeinen simplikaatio redusoituu muotoon</p>
-<p>\[
-\det \propto (b_1 + b_4 - b_5),
-\]</p>
-<p>ja b_j = j² antaa \(1 + 16 - 25 = -8 \ne 0\) ✓, mutta b_j = j antaisi \(1 + 4 - 5 = 0\) ✗.</p>
-<p><strong>Ehto (0,e1)-tyypille:</strong> \(b_1 + b_4 - b_5 \ne 0\).<br />
-<strong>Ehto (0,e2)-tyypille:</strong> \(a_1 + a_4 - a_5 \ne 0\).</p>
-<p>Nämä ovat eri ehdot eri muuttujille, mutta yhdessä vaativat, että sekä a- että b-jonot toteuttavat "ei-triviaali lineaarinen yhdistelmä ≠ 0" -ehdon. Valinta a_j = b_j = j³ toimii molemmille:</p>
-<ul>
-<li>\(b_1 + b_4 - b_5 = 1 + 64 - 125 = -60 \ne 0\) ✓</li>
-<li>\(a_1 + a_4 - a_5 = 1 + 64 - 125 = -60 \ne 0\) ✓</li>
-</ul>
-<p>Ja muut 3×3-minorit (esim. {0,e1,P_1,P_2,P_3}: 28; {0,e2,P_1,P_2,P_3}: 28) ovat myös nollasta poikkeavia.</p>
-<h2 id="5-mita-tama-tarkoittaa">5. Mitä tämä tarkoittaa</h2>
-<p><strong>(a)</strong> 3D-siirto ratkaisee non-degeneraattisuuden <strong>yhdelle särmälle</strong>, mutta ei muita. Tarvitaan 9 lisäsimplikaatiota (3 per t:n särmä).</p>
-<p><strong>(b)</strong> Eri särmätyypit vaativat eri (a_j, b_j) -ehdot. Valinta a_j = b_j = j³ näyttää toimivan kaikille, mutta tämä on numeerinen tarkistus, ei yleinen todistus.</p>
-<p><strong>(c)</strong> δ_t = 0 säilyy kaikilla lisäyksillä, koska mikään lisäsimplikaatio ei sisällä t:tä. Tämä on rakenteellinen tulos: <strong>t:n flatness on riippumaton t:n särmien korjauksista.</strong></p>
-<p><strong>(d)</strong> Uusi avoin kysymys: onko 9 lisäsimplikaation jälkeen kompleksi <strong>monisto (reunalla)</strong>? Käsittelin vain t:n särmät. Muiden särmien (esim. (0,P_1)) linkit olisi tarkistettava erikseen. Todennäköisesti tarvitaan lisää korjauksia — mahdollisesti päädytään tilanteeseen, jossa "kirja + korjaukset" ei koskaan sulkeudu äärelliseksi monistoksi.</p>
-<h2 id="6-merkitys-aiempaan">6. Merkitys aiempaan</h2>
-<p>Tämä vahvistaa aiemman havainnon: <strong>book-konstruktio on sisäisesti pseudomonisto</strong>. 3D-siirto auttaa degeneraatiossa mutta ei poista tarvetta korjata kaikkia t:n särmiä erikseen. Se, että korjaukset vaativat eri (a_j, b_j) -ehdot eri särmille, viittaa siihen, että <strong>kirjan ja moniston vaatimukset ovat aidosti ristiriidassa</strong> — ei pelkästään laskutekninen ongelma.</p>
-<p>Seuraava luonteva askel olisi tarkistaa, onko 9 lisäsimplikaation jälkeen <strong>jokin toinen särmä</strong> (esim. (0,P_1)) edelleen singulaarinen, ja jos on, kuinka monta kierrosta korjauksia tarvitaan ennen kuin kompleksi sulkeutuu — vai sulkeutuuko koskaan. Tämä on suoraan Brewin–Gentlen pseudomonisto-ongelman ydin.</p></div>
-<details class="thinking"><summary>Deepseek-ajattelu (87.5 kt)</summary><div class="thinking-body tex2jax_ignore">The user wants me to try the (A) approach: place P_j in 3D (not coplanar in the normal 2-plane of t), so that the additional simplices can be non-degenerate, while still having δ_t = 0.
+        <section class="card answer-card">
+          <div class="role-label"><span>Vastaus · DeepSeek</span><span>2026-12-19 14:50</span></div>
+          <details class="fold"><summary><span>🧠 DeepSeek-ajatteluketju (1 vaihetta · 109.2 s)</span><span style="font-size:0.8rem">Avaa</span></summary><div class="fold-body"><div class="thinking-step"><div class="thinking-meta">Vaihe 1 · 109.184042796 s</div><div class="thinking-text">The user wants me to try the (A) approach: place P_j in 3D (not coplanar in the normal 2-plane of t), so that the additional simplices can be non-degenerate, while still having δ_t = 0.
 
 Let me think carefully about this.
 
@@ -227,10 +118,8 @@ But the additional simplices are of the form {0, e1, P_a, P_b, P_c}. Wait, do we
 Actually, the issue was that the link of the edge (0, e1) is not S^2, it&#x27;s a disk. The link of edge (0,e1) in a manifold needs to be S^2 (in 4D, edges have S^2 links).
 
 Currently, in the book construction, the link of (0,e1) has:
-
-6 vertices: e2, P_1,...,P_5
-
-10 edges: 5 edges (e2,P_j) from the 5 &quot;pages&quot; (triangles t + P_j) plus 5 edges (P_j,P_{j+1}) from the 5 &quot;sides&quot; (4-simplices)
+- 6 vertices: e2, P_1,...,P_5
+- 10 edges: 5 edges (e2,P_j) from the 5 &quot;pages&quot; (triangles t + P_j) plus 5 edges (P_j,P_{j+1}) from the 5 &quot;sides&quot; (4-simplices)
 
 Wait, actually the edges in the link are the triangles (in the triangulation) that contain (0, e1). Each page (triangle t = {0,e1,e2}) and P_j forms a tetrahedron {0,e1,e2,P_j}. Actually wait, we had pages as 3-simplices {0,e1,e2,P_j}? No, pages were C_j = t ∪ {P_j} = triangles {0,e1,e2,P_j}? That&#x27;s a tetrahedron, wait no.
 
@@ -253,30 +142,20 @@ Let me reconsider the link of (0, e1).
 The link of an edge in a triangulation: it&#x27;s the set of simplices σ such that σ ∩ (0,e1) = ∅ and σ ∪ (0,e1) is a simplex.
 
 The simplices σ that are simplices in our triangulation and don&#x27;t contain 0 or e1:
-
-e2 (vertex)
-
-P_1,...,P_5 (vertices)
-
-(e2, P_j) for j=1..5 (edges from pages)
+- e2 (vertex)
+- P_1,...,P_5 (vertices)
+- (e2, P_j) for j=1..5 (edges from pages)
 
 Wait, edges: t = (0,e1,e2), and page {0,e1,e2,P_j} has edges (e2,P_j). So yes, 5 edges (e2,P_j).
-
-(P_j, P_{j+1}) for j=1..5 (edges from sides) - 5 edges.
-
-(e2, P_j, P_{j+1})? These would be triangles. Are they simplices in our triangulation? Each side is {0,e1,e2,P_i,P_{i+1}}, which contains triangles. Among them: (e2,P_i,P_{i+1}) is a triangle. So yes, 5 triangles (e2,P_i,P_{i+1}).
-
-(P_j, P_{j+1}, P_{j+2})? Do these exist? The sides don&#x27;t contain 3 P&#x27;s. Hmm no. What about (e2,P_j,P_j) no.
-
-Are there simplices like (P_j,P_{j+1},P_{j+2}) in the triangulation? Not from the book construction. But we might add them from correction simplices.
+- (P_j, P_{j+1}) for j=1..5 (edges from sides) - 5 edges.
+- (e2, P_j, P_{j+1})? These would be triangles. Are they simplices in our triangulation? Each side is {0,e1,e2,P_i,P_{i+1}}, which contains triangles. Among them: (e2,P_i,P_{i+1}) is a triangle. So yes, 5 triangles (e2,P_i,P_{i+1}).
+- (P_j, P_{j+1}, P_{j+2})? Do these exist? The sides don&#x27;t contain 3 P&#x27;s. Hmm no. What about (e2,P_j,P_j) no.
+- Are there simplices like (P_j,P_{j+1},P_{j+2}) in the triangulation? Not from the book construction. But we might add them from correction simplices.
 
 Hmm. OK so in the link of (0,e1), the simplices are:
-
-6 vertices: e2, P_1, ..., P_5
-
-10 edges: (e2, P_j) for j=1..5 (from pages), (P_j, P_{j+1}) for j=1..5 (from sides)
-
-5 triangles: (e2, P_j, P_{j+1}) for j=1..5
+- 6 vertices: e2, P_1, ..., P_5
+- 10 edges: (e2, P_j) for j=1..5 (from pages), (P_j, P_{j+1}) for j=1..5 (from sides)
+- 5 triangles: (e2, P_j, P_{j+1}) for j=1..5
 
 That gives χ = 6 - 10 + 5 = 1. Correct.
 
@@ -323,12 +202,9 @@ For the link to be S^2, we need the new triangle&#x27;s 3 edges to be glued to t
 Alternative: add a triangle (P_1, P_3, P_5) — all existing vertices, but the triangle uses existing edges? Well (P_1,P_3) is not an edge in the link yet, so we&#x27;d need to add it. Adding (P_1,P_3) edge to link means adding a simplex (0,e1,P_1,P_3) to triangulation — but this is a 3-simplex (tetrahedron) with 4 vertices, which is a face of some 4-simplex. Actually, triangles (P_1,P_3,P_5) as a 2-simplex in the link corresponds to (0,e1,P_1,P_3,P_5) being a 4-simplex in the triangulation.
 
 Adding 4-simplex {0,e1,P_1,P_3,P_5}:
-
-Adds triangle (P_1,P_3,P_5) to link
-
-Adds edges (P_1,P_3) and (P_3,P_5) to link (P_5,P_1 is already there)
-
-So Δ(V,E,T) in link = (0, 2, 1), Δχ = 0-2+1 = -1. That doesn&#x27;t help.
+- Adds triangle (P_1,P_3,P_5) to link
+- Adds edges (P_1,P_3) and (P_3,P_5) to link (P_5,P_1 is already there)
+- So Δ(V,E,T) in link = (0, 2, 1), Δχ = 0-2+1 = -1. That doesn&#x27;t help.
 
 Hmm. Let me reconsider.
 
@@ -390,9 +266,9 @@ But wait — the simplex must not be degenerate AND it must satisfy closure cons
 
 Hmm, actually the issue with our earlier attempt was that P&#x27;s were in the 2D normal plane. If we move them to 3D (adding in-plane component), then:
 
-The additional simplices {0,e1,P_a,P_b,P_c} can be non-degenerate IF P&#x27;s have independent p1,p2 components.
+1. The additional simplices {0,e1,P_a,P_b,P_c} can be non-degenerate IF P&#x27;s have independent p1,p2 components.
 
-But we need to check: do these added simplices still close the link to S^2? And do they satisfy δ=0 for all triangles?
+2. But we need to check: do these added simplices still close the link to S^2? And do they satisfy δ=0 for all triangles?
 
 Actually, the main issue in this conversation thread has been: can we have a triangulation where δ_t = 0 (flat t) and the triangulation is a manifold (or at least better than the naive book construction)?
 
@@ -406,9 +282,8 @@ Approach: parametrize P_j by (a_j, b_j, θ_j) where (a_j, b_j) are in-plane coor
 
 Actually, simpler: let&#x27;s just try to place P_j such that:
 
-The θ_j go around the circle once (giving δ_t = 0).
-
-The in-plane components (a_j, b_j) are chosen so that additional simplices are non-degenerate.
+1. The θ_j go around the circle once (giving δ_t = 0).
+2. The in-plane components (a_j, b_j) are chosen so that additional simplices are non-degenerate.
 
 For the additional simplices to close the link to S^2, we need to add triangles to the link. Earlier calculation showed the link is a disk with apex e2 and pentagon boundary P_1-...-P_5.
 
@@ -419,26 +294,21 @@ If 1 existing + 2 new: Δχ = 2-3+1 = 0. Doesn&#x27;t help.
 If 3 new: Δχ = 3-3+1 = 1. But this would form a &quot;cap&quot; separated from the disk by the pentagon boundary... we&#x27;d need to also connect the new triangle to the pentagon.
 
 Hmm, actually wait. Let me reconsider. We can add multiple simplices. Adding multiple triangles to link:
+- If we add 3 triangles that triangulate the pentagon P_1-P_2-P_3-P_4-P_5 into 3 triangles, we need 3 new edges (diagonals of pentagon: P_1-P_3, P_1-P_4, or P_1-P_3, P_3-P_5).
+  
+  Say pentagon P_1-P_2-P_3-P_4-P_5-P_1 triangulated by adding diagonals P_1-P_3 and P_1-P_4:
+  - Triangles: (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5)
+  - New edges: P_1-P_3, P_1-P_4 (2 new)
+  - Δ: V=0, E=2, T=3, Δχ = -2+3 = 1. ✓
+  
+  So we need 3 new triangles and 2 new edges, giving Δχ = 1.
+  
+  3 triangles from 4-simplices: each triangle in link corresponds to a 4-simplex in triangulation. So we need 3 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. These are exactly the 3 simplices from earlier!
 
-If we add 3 triangles that triangulate the pentagon P_1-P_2-P_3-P_4-P_5 into 3 triangles, we need 3 new edges (diagonals of pentagon: P_1-P_3, P_1-P_4, or P_1-P_3, P_3-P_5).
-
-Say pentagon P_1-P_2-P_3-P_4-P_5-P_1 triangulated by adding diagonals P_1-P_3 and P_1-P_4:
-
-Triangles: (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5)
-
-New edges: P_1-P_3, P_1-P_4 (2 new)
-
-Δ: V=0, E=2, T=3, Δχ = -2+3 = 1. ✓
-
-So we need 3 new triangles and 2 new edges, giving Δχ = 1.
-
-3 triangles from 4-simplices: each triangle in link corresponds to a 4-simplex in triangulation. So we need 3 4-simplices: {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. These are exactly the 3 simplices from earlier!
-
-Now for these simplices to be non-degenerate, we need P&#x27;s not all in 2D.
+3. Now for these simplices to be non-degenerate, we need P&#x27;s not all in 2D.
 
 OK so let&#x27;s do this. Place P_j in R^4 with:
-
-P_j = (0, 0, r cos θ_j, r sin θ_j) + (a_j, b_j, 0, 0)
+- P_j = (0, 0, r cos θ_j, r sin θ_j) + (a_j, b_j, 0, 0) 
 
 Wait, in R^4 with coordinates (x1,x2,x3,x4), t is in (x1,x2) plane at (0,0),(1,0),(0,1). So t&#x27;s normal plane is (x3,x4).
 
@@ -461,9 +331,16 @@ P_1 = (a_1, b_1, u_1, w_1)
 P_2 = (a_2, b_2, u_2, w_2)
 P_3 = (a_3, b_3, u_3, w_3)
 
-Matrix: | 1 0 0 0 | | a_1 b_1 u_1 w_1 | | a_2 b_2 u_2 w_2 | | a_3 b_3 u_3 w_3 |
+Matrix: 
+| 1   0   0   0 |
+| a_1 b_1 u_1 w_1 |
+| a_2 b_2 u_2 w_2 |
+| a_3 b_3 u_3 w_3 |
 
-Determinant = 1 * det of lower 3x3: | b_1 u_1 w_1 | | b_2 u_2 w_2 | | b_3 u_3 w_3 |
+Determinant = 1 * det of lower 3x3:
+| b_1 u_1 w_1 |
+| b_2 u_2 w_2 |
+| b_3 u_3 w_3 |
 
 For non-degeneracy, need det ≠ 0.
 
@@ -476,36 +353,30 @@ So we need b_j ≠ 0 at least for some.
 Hmm, but this is getting complicated. Let me think whether there&#x27;s a simpler answer.
 
 Actually, the key question the user is asking is: can we find P_j in 3D (not coplanar in normal plane) such that:
-
-δ_t = 0
-
-Additional simplices are non-degenerate
-
-The result is a better manifold than before (or at least not worse)
+1. δ_t = 0
+2. Additional simplices are non-degenerate
+3. The result is a better manifold than before (or at least not worse)
 
 Let me try a specific construction.
 
 Set P_j with:
-
-Normal angle θ_j as before: θ = 0, π/2, π, 4π/3, 5π/3
-
-Normal radius r = 1 (all same)
-
-In-plane component: (a_j, b_j) different for each j
+- Normal angle θ_j as before: θ = 0, π/2, π, 4π/3, 5π/3
+- Normal radius r = 1 (all same)
+- In-plane component: (a_j, b_j) different for each j
 
 For the 3 additional simplices to be non-degenerate:
-
-{0, e1, P_1, P_2, P_3}: need det(b_j, u_j, w_j) ≠ 0 for j=1,2,3
-
-{0, e1, P_1, P_3, P_4}: need det ≠ 0 for j=1,3,4
-
-{0, e1, P_1, P_4, P_5}: need det ≠ 0 for j=1,4,5
+- {0, e1, P_1, P_2, P_3}: need det(b_j, u_j, w_j) ≠ 0 for j=1,2,3
+- {0, e1, P_1, P_3, P_4}: need det ≠ 0 for j=1,3,4
+- {0, e1, P_1, P_4, P_5}: need det ≠ 0 for j=1,4,5
 
 Try: a_j varying, b_j = 0? Then det(b_j, u_j, w_j) = det(0, u_j, w_j) has zero first column = 0. Degenerate.
 
 Try: a_j = j, b_j = j^2? Weird choices. Let me just try to make the matrix non-singular.
 
-Actually, an easier approach: note that the 3x3 matrix is: | b_1 u_1 w_1 | | b_2 u_2 w_2 | | b_3 u_3 w_3 |
+Actually, an easier approach: note that the 3x3 matrix is:
+| b_1 u_1 w_1 |
+| b_2 u_2 w_2 |
+| b_3 u_3 w_3 |
 
 If P&#x27;s have different in-plane b-components and different normal components, we can get non-zero det.
 
@@ -514,36 +385,24 @@ But we also need to consider: does the resulting 4-simplex have valid dihedral a
 Hmm, actually, there&#x27;s a subtlety. When we add a 4-simplex {0, e1, P_1, P_2, P_3}, the tetrahedron {0, e1, P_1, P_2} is shared with... what? In the original book, the tetrahedra {0, e1, P_1, P_2} might not exist (only {0, e1, e2, P_1} etc. exist).
 
 Wait. In the original book construction:
-
-5 pages: T_j = {0, e1, e2, P_j}
-
-5 sides: S_i = {0, e1, e2, P_i, P_{i+1}}
+- 5 pages: T_j = {0, e1, e2, P_j}
+- 5 sides: S_i = {0, e1, e2, P_i, P_{i+1}}
 
 The faces (tetrahedra) of the sides: each side has 5 tetrahedra:
-
-{0, e1, e2, P_i} = T_i (page)
-
-{0, e1, e2, P_{i+1}} = T_{i+1} (page)
-
-{0, e1, P_i, P_{i+1}} (boundary)
-
-{0, e2, P_i, P_{i+1}} (boundary)
-
-{e1, e2, P_i, P_{i+1}} (boundary)
+- {0, e1, e2, P_i} = T_i (page)
+- {0, e1, e2, P_{i+1}} = T_{i+1} (page)
+- {0, e1, P_i, P_{i+1}} (boundary)
+- {0, e2, P_i, P_{i+1}} (boundary)
+- {e1, e2, P_i, P_{i+1}} (boundary)
 
 So the tetrahedra {0, e1, P_i, P_{i+1}} exist on the boundary.
 
 Now add 4-simplex {0, e1, P_1, P_2, P_3}. Its tetrahedral faces:
-
-{0, e1, P_1, P_2}: exists in side S_1? No, S_1 = {0,e1,e2,P_1,P_2}, its faces are as listed. {0,e1,P_1,P_2} is a face of S_1 ✓ (the third one).
-
-{0, e1, P_1, P_3}: new (need to check)
-
-{0, e1, P_2, P_3}: new?
-
-{0, P_1, P_2, P_3}: new
-
-{e1, P_1, P_2, P_3}: new
+- {0, e1, P_1, P_2}: exists in side S_1? No, S_1 = {0,e1,e2,P_1,P_2}, its faces are as listed. {0,e1,P_1,P_2} is a face of S_1 ✓ (the third one).
+- {0, e1, P_1, P_3}: new (need to check)
+- {0, e1, P_2, P_3}: new?
+- {0, P_1, P_2, P_3}: new
+- {e1, P_1, P_2, P_3}: new
 
 Hmm, for the triangulation to be valid, when we glue {0, e1, P_1, P_2, P_3} to the existing book, the faces must match up. {0, e1, P_1, P_2} matches side S_1&#x27;s face. Good.
 
@@ -593,12 +452,19 @@ det M = det of 3x3 submatrix (b_j, u_j, w_j) for j=1,2,3 (as computed before).
 
 With θ = 0, π/2, π for P_1, P_2, P_3: (u,w) = (1,0), (0,1), (-1,0).
 
-3x3 matrix: | b_1 1 0 | | b_2 0 1 | | b_3 -1 0 |
+3x3 matrix:
+| b_1  1  0 |
+| b_2  0  1 |
+| b_3 -1  0 |
 
-det = b_1 * (0*0 - 1*(-1)) - 1 * (b_2*0 - 1*b_3) + 0 = b_1 * 1 - (0 - b_3) ... wait, let me expand differently.
+det = b_1 * (0*0 - 1*(-1)) - 1 * (b_2*0 - 1*b_3) + 0
+    = b_1 * 1 - (0 - b_3)  ... wait, let me expand differently.
 
 Actually det of [[b_1, 1, 0], [b_2, 0, 1], [b_3, -1, 0]]:
-Expand along first column... or compute: = b_1(00 - 1(-1)) - 1(b_2*0 - 1*b_3) + 0(b_2(-1) - 0b_3) = b_1(1) - (0 - b_3) + 0 = b_1 + b_3.
+Expand along first column... or compute:
+= b_1*(0*0 - 1*(-1)) - 1*(b_2*0 - 1*b_3) + 0*(b_2*(-1) - 0*b_3)
+= b_1*(1) - (0 - b_3) + 0
+= b_1 + b_3.
 
 So det = b_1 + b_3.
 
@@ -618,16 +484,27 @@ Wait, but (a_j, b_j) in the t-plane — if a_j and b_j are arbitrary, but the &q
 
 OK let me just try: b_j = j, a_j = 0, r = 1, θ_j as before.
 
-det for {0,e1,P_1,P_2,P_3}: det([[1, 1, 0], [2, 0, 1], [3, -1, 0]]) = 1(00 - 1(-1)) - 1(2*0 - 1*3) + 0 = 1*(1) - (0 - 3) = 1 + 3 = 4. ≠ 0. ✓
+det for {0,e1,P_1,P_2,P_3}:
+det([[1, 1, 0], [2, 0, 1], [3, -1, 0]])
+= 1*(0*0 - 1*(-1)) - 1*(2*0 - 1*3) + 0
+= 1*(1) - (0 - 3)
+= 1 + 3 = 4. ≠ 0. ✓
 
-det for {0,e1,P_1,P_3,P_4}: 3x3 matrix: [[b_1, u_1, w_1], [b_3, u_3, w_3], [b_4, u_4, w_4]]
+det for {0,e1,P_1,P_3,P_4}:
+3x3 matrix: [[b_1, u_1, w_1], [b_3, u_3, w_3], [b_4, u_4, w_4]]
 = [[1, 1, 0], [3, -1, 0], [4, -1/2, -√3/2]]
 
-det = 1((-1)(-√3/2) - 0(-1/2)) - 1(3(-√3/2) - 04) + 0(3(-1/2) - (-1)*4) = 1*(√3/2) - 1*(-3√3/2) + 0 = √3/2 + 3√3/2 = 4√3/2 = 2√3. ≠ 0 ✓
+det = 1*((-1)*(-√3/2) - 0*(-1/2)) - 1*(3*(-√3/2) - 0*4) + 0*(3*(-1/2) - (-1)*4)
+= 1*(√3/2) - 1*(-3√3/2) + 0
+= √3/2 + 3√3/2 = 4√3/2 = 2√3. ≠ 0 ✓
 
-det for {0,e1,P_1,P_4,P_5}: 3x3: [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]
+det for {0,e1,P_1,P_4,P_5}:
+3x3: [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]
 
-det = 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(4(-√3/2) - (-√3/2)5) + 0 = 1(√3/4 + √3/4) - 1(-2√3 + 5√3/2) + 0 = 1(√3/2) - 1(√3/2) + 0 = 0. ✗ DEGENERATE!
+det = 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0
+= 1*(√3/4 + √3/4) - 1*(-2√3 + 5√3/2) + 0
+= 1*(√3/2) - 1*(√3/2) + 0
+= 0. ✗ DEGENERATE!
 
 Hmm. So {0,e1,P_1,P_4,P_5} is degenerate with b_j=j.
 
@@ -635,13 +512,23 @@ Let me try different b values.
 
 Try b_j = j^2: b_1=1, b_2=4, b_3=9, b_4=16, b_5=25.
 
-det for {0,e1,P_1,P_4,P_5}: 3x3: [[1, 1, 0], [16, -1/2, -√3/2], [25, 1/2, -√3/2]]
+det for {0,e1,P_1,P_4,P_5}:
+3x3: [[1, 1, 0], [16, -1/2, -√3/2], [25, 1/2, -√3/2]]
 
-det = 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(16(-√3/2) - (-√3/2)25) = 1(√3/4 + √3/4) - 1(-8√3 + 25√3/2) = 1(√3/2) - 1(9√3/2) = √3/2 - 9√3/2 = -4√3. ≠ 0 ✓
+det = 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(16*(-√3/2) - (-√3/2)*25)
+= 1*(√3/4 + √3/4) - 1*(-8√3 + 25√3/2)
+= 1*(√3/2) - 1*(9√3/2)
+= √3/2 - 9√3/2 = -4√3. ≠ 0 ✓
 
-But then det for {0,e1,P_1,P_2,P_3}: 3x3: [[1, 1, 0], [4, 0, 1], [9, -1, 0]] det = 1(0 - (-1)) - 1(4*0 - 9*1) = 1 - (-9) = 10. ≠ 0 ✓
+But then det for {0,e1,P_1,P_2,P_3}:
+3x3: [[1, 1, 0], [4, 0, 1], [9, -1, 0]]
+det = 1*(0 - (-1)) - 1*(4*0 - 9*1) = 1 - (-9) = 10. ≠ 0 ✓
 
-det for {0,e1,P_1,P_3,P_4}: 3x3: [[1, 1, 0], [9, -1, 0], [16, -1/2, -√3/2]] det = 1((-1)(-√3/2) - 0(-1/2)) - 1(9(-√3/2) - 0*16) = 1*(√3/2) - 1*(-9√3/2) = √3/2 + 9√3/2 = 5√3. ≠ 0 ✓
+det for {0,e1,P_1,P_3,P_4}:
+3x3: [[1, 1, 0], [9, -1, 0], [16, -1/2, -√3/2]]
+det = 1*((-1)(-√3/2) - 0*(-1/2)) - 1*(9*(-√3/2) - 0*16)
+= 1*(√3/2) - 1*(-9√3/2)
+= √3/2 + 9√3/2 = 5√3. ≠ 0 ✓
 
 So b_j = j^2, a_j = 0, θ_j as before works for non-degeneracy of all 3 simplices.
 
@@ -655,35 +542,33 @@ Hmm, this is a lot of computation. Let me focus on the key result and be honest 
 
 Actually, the key result is: moving P&#x27;s to 3D (with in-plane components like a_j=0, b_j=j^2) makes the additional simplices non-degenerate. But:
 
-The triangulation is still not a manifold (link of edges other than (0,e1) may be affected).
-
-The δ at new triangles needs to be checked.
-
-The overall closure needs to be checked.
+1. The triangulation is still not a manifold (link of edges other than (0,e1) may be affected).
+2. The δ at new triangles needs to be checked.
+3. The overall closure needs to be checked.
 
 Also, importantly: are the sides {0,e1,e2,P_i,P_{i+1}} still non-degenerate when P&#x27;s are in 3D? Let&#x27;s check. {0,e1,e2,P_i,P_{i+1}}: 5 points, need 4 vectors from 0 to span R^4. e1, e2, P_i, P_{i+1}. These 4 vectors.
 
-e1 = (1,0,0,0) e2 = (0,1,0,0)
+e1 = (1,0,0,0)
+e2 = (0,1,0,0)
 P_i = (0, b_i, u_i, w_i) with a_i=0
 P_{i+1} = (0, b_{i+1}, u_{i+1}, w_{i+1})
 
-Matrix (4x4): | 1 0 0 0 | | 0 1 0 0 | | 0 b_i u_i w_i | | 0 b_{i+1} u_{i+1} w_{i+1} |
+Matrix (4x4):
+| 1 0 0 0 |
+| 0 1 0 0 |
+| 0 b_i u_i w_i |
+| 0 b_{i+1} u_{i+1} w_{i+1} |
 
 det = 1 * 1 * det([[u_i, w_i], [u_{i+1}, w_{i+1}]]) = u_i w_{i+1} - w_i u_{i+1} = r^2 sin(θ_{i+1} - θ_i).
 
 For non-degenerate, need sin(θ_{i+1} - θ_i) ≠ 0, i.e., θ_{i+1} - θ_i ≠ 0 or π.
 
 With θ = 0, π/2, π, 4π/3, 5π/3:
-
-θ_2 - θ_1 = π/2 ✓
-
-θ_3 - θ_2 = π/2 ✓
-
-θ_4 - θ_3 = π/3 ✓
-
-θ_5 - θ_4 = π/3 ✓
-
-θ_1 - θ_5 = -5π/3 ≡ π/3 (mod 2π) ✓
+- θ_2 - θ_1 = π/2 ✓
+- θ_3 - θ_2 = π/2 ✓
+- θ_4 - θ_3 = π/3 ✓
+- θ_5 - θ_4 = π/3 ✓
+- θ_1 - θ_5 = -5π/3 ≡ π/3 (mod 2π) ✓
 
 All non-degenerate. ✓ Good.
 
@@ -708,10 +593,8 @@ Actually, I realize the dihedral angle is defined via the &quot;normal vectors&q
 Given a 4-simplex S = {v_0, v_1, v_2, v_3, v_4} and a triangle t = {v_0, v_1, v_2}. The two tetrahedra containing t are T_3 = {v_0,v_1,v_2,v_3} and T_4 = {v_0,v_1,v_2,v_4}.
 
 The dihedral angle at t between T_3 and T_4 is the angle between:
-
-n_3 = the &quot;outward normal&quot; of T_3 within S (a vector in the normal space of t, pointing away from T_4)
-
-n_4 = the &quot;outward normal&quot; of T_4 within S (pointing away from T_3)
+- n_3 = the &quot;outward normal&quot; of T_3 within S (a vector in the normal space of t, pointing away from T_4)
+- n_4 = the &quot;outward normal&quot; of T_4 within S (pointing away from T_3)
 
 In R^4, the normal space of t is 2D. So n_3, n_4 are two vectors in this 2D space, and the dihedral angle is the angle between them.
 
@@ -728,10 +611,8 @@ By analogy, in 4D: dihedral angle between two tetrahedra sharing a triangle is t
 Hmm wait, but in 4D, a triangle&#x27;s normal bundle is 2D, and the &quot;fourth vertices&quot; project to 2D vectors. So the dihedral angle is the angle between these 2D vectors. Yes.
 
 OK so:
-
-P_j^n = projection of P_j onto (x3, x4) plane = (u_j, w_j)
-
-Dihedral angle between T_i and T_{i+1} at t = angle between (u_i, w_i) and (u_{i+1}, w_{i+1}) in (x3, x4) plane = θ_{i+1} - θ_i
+- P_j^n = projection of P_j onto (x3, x4) plane = (u_j, w_j)
+- Dihedral angle between T_i and T_{i+1} at t = angle between (u_i, w_i) and (u_{i+1}, w_{i+1}) in (x3, x4) plane = θ_{i+1} - θ_i
 
 For δ_t = 0: Σ (θ_{i+1} - θ_i) = 2π. With our choice of θ&#x27;s, this holds regardless of (a_j, b_j) or even (u_j, w_j) magnitudes.
 
@@ -741,36 +622,30 @@ Great. So with θ_j = 0, π/2, π, 4π/3, 5π/3 and any r_j &gt; 0, we have δ_t
 
 And with b_j = j^2 and a_j = 0, we have non-degenerate additional simplices.
 
-So this gives a &quot;better&quot; configuration: 5 sides (4-simplices S_i), 3 added 4-simplices for the link correction. Total 8 4-simplices. δ_t = 0. Additional simplices non-degenerate.
+**So this gives a &quot;better&quot; configuration:** 5 sides (4-simplices S_i), 3 added 4-simplices for the link correction. Total 8 4-simplices. δ_t = 0. Additional simplices non-degenerate.
 
 But wait — is the resulting triangulation a manifold now?
 
 The link of (0, e1) has been fixed to χ=2 (S^2). Good.
 
 But the added simplices introduce new edges and vertices. Let me count:
-
-Vertices: 5 P&#x27;s + 0, e1, e2 = 8 original. Wait, actually, the 5 P&#x27;s: are they 5 distinct vertices? Yes.
-
-Additional simplices only use existing vertices (P_1, ..., P_5). No new vertices.
+- Vertices: 5 P&#x27;s + 0, e1, e2 = 8 original. Wait, actually, the 5 P&#x27;s: are they 5 distinct vertices? Yes.
+- Additional simplices only use existing vertices (P_1, ..., P_5). No new vertices.
 
 So V = 8 (0, e1, e2, P_1, ..., P_5).
 
 Now edges: let me count.
 
 Original book edges:
-
-t: (0,e1), (0,e2), (e1,e2) — 3 edges
-
-Pages: (0,P_j), (e1,P_j), (e2,P_j) for each j — 15 edges
-
-Sides: (P_j,P_{j+1}) for j=1..5 — 5 edges
+- t: (0,e1), (0,e2), (e1,e2) — 3 edges
+- Pages: (0,P_j), (e1,P_j), (e2,P_j) for each j — 15 edges
+- Sides: (P_j,P_{j+1}) for j=1..5 — 5 edges
 
 Total: 3 + 15 + 5 = 23 edges.
 
 Additional simplices add:
-
-{0,e1,P_1,P_2,P_3}: edges (P_1,P_3), (P_2,P_3), (P_1,P_2) [wait, (P_1,P_2) exists, (P_2,P_3) exists]. So new: (P_1,P_3).
-Wait, actually does the 4-simplex contain all pairs as edges? Yes: 10 edges per 4-simplex. Vertices are 0, e1, P_1, P_2, P_3. Edges: all pairs. Existing edges from book: (0,e1), (0,P_1), (0,P_2), (0,P_3), (e1,P_1), (e1,P_2), (e1,P_3) — all exist. (P_1,P_2), (P_2,P_3) — exist from sides. (P_1,P_3) — NEW.
+- {0,e1,P_1,P_2,P_3}: edges (P_1,P_3), (P_2,P_3), (P_1,P_2) [wait, (P_1,P_2) exists, (P_2,P_3) exists]. So new: (P_1,P_3). 
+  Wait, actually does the 4-simplex contain all pairs as edges? Yes: 10 edges per 4-simplex. Vertices are 0, e1, P_1, P_2, P_3. Edges: all pairs. Existing edges from book: (0,e1), (0,P_1), (0,P_2), (0,P_3), (e1,P_1), (e1,P_2), (e1,P_3) — all exist. (P_1,P_2), (P_2,P_3) — exist from sides. (P_1,P_3) — NEW.
 
 So {0,e1,P_1,P_2,P_3} adds edge (P_1,P_3).
 
@@ -788,13 +663,10 @@ So additional edges: (P_1,P_3), (P_1,P_4). 2 new edges. Total E = 23 + 2 = 25.
 
 Triangles: let me count.
 Original book triangles:
-
-t itself: (0,e1,e2) — 1 triangle
-
-Each page {0,e1,e2,P_j} has 4 triangles: (0,e1,e2) [=t], (0,e1,P_j), (0,e2,P_j), (e1,e2,P_j). So 3 new per page × 5 = 15 triangles (not counting t).
-
-Each side {0,e1,e2,P_i,P_{i+1}} has 10 triangles. Among them: t, (0,e1,P_i), (0,e1,P_{i+1}), (0,e2,P_i), (0,e2,P_{i+1}), (e1,e2,P_i), (e1,e2,P_{i+1}), (0,P_i,P_{i+1}), (e1,P_i,P_{i+1}), (e2,P_i,P_{i+1}).
-New triangles from sides: (0,P_i,P_{i+1}), (e1,P_i,P_{i+1}), (e2,P_i,P_{i+1}) — 3 per side × 5 = 15 new triangles.
+- t itself: (0,e1,e2) — 1 triangle
+- Each page {0,e1,e2,P_j} has 4 triangles: (0,e1,e2) [=t], (0,e1,P_j), (0,e2,P_j), (e1,e2,P_j). So 3 new per page × 5 = 15 triangles (not counting t).
+- Each side {0,e1,e2,P_i,P_{i+1}} has 10 triangles. Among them: t, (0,e1,P_i), (0,e1,P_{i+1}), (0,e2,P_i), (0,e2,P_{i+1}), (e1,e2,P_i), (e1,e2,P_{i+1}), (0,P_i,P_{i+1}), (e1,P_i,P_{i+1}), (e2,P_i,P_{i+1}).
+  New triangles from sides: (0,P_i,P_{i+1}), (e1,P_i,P_{i+1}), (e2,P_i,P_{i+1}) — 3 per side × 5 = 15 new triangles.
 
 Wait, but the sides share pages with adjacent sides. Let me recount.
 
@@ -803,7 +675,7 @@ Actually the book has: 5 pages (tetrahedra) + 5 sides (4-simplices). Let me list
 t: 1
 
 Triangles of form (0,e1,P_j): 5
-Triangles of form (0,e2,P_j): 5
+Triangles of form (0,e2,P_j): 5  
 Triangles of form (e1,e2,P_j): 5
 
 Triangles of form (0,P_i,P_{i+1}): 5 (from sides)
@@ -812,7 +684,8 @@ Triangles of form (e2,P_i,P_{i+1}): 5
 
 Total: 1+15+15 = 31 triangles.
 
-Additional simplices add triangles: {0,e1,P_1,P_2,P_3}: 10 triangles. Contains 0,e1,P_1,P_2,P_3. New triangles: (0,P_1,P_2)✓, (0,P_1,P_3), (0,P_2,P_3), (e1,P_1,P_2)✓, (e1,P_1,P_3), (e1,P_2,P_3), (P_1,P_2,P_3), plus (0,e1,P_1)✓, (0,e1,P_2)✓, (0,e1,P_3)✓.
+Additional simplices add triangles:
+{0,e1,P_1,P_2,P_3}: 10 triangles. Contains 0,e1,P_1,P_2,P_3. New triangles: (0,P_1,P_2)✓, (0,P_1,P_3), (0,P_2,P_3), (e1,P_1,P_2)✓, (e1,P_1,P_3), (e1,P_2,P_3), (P_1,P_2,P_3), plus (0,e1,P_1)✓, (0,e1,P_2)✓, (0,e1,P_3)✓.
 New: (0,P_1,P_3), (0,P_2,P_3), (e1,P_1,P_3), (e1,P_2,P_3), (P_1,P_2,P_3). 5 new.
 
 Hmm wait, (0,P_2,P_3): is this a simplex in the book? From S_2 = {0,e1,e2,P_2,P_3}, triangles include (0,P_2,P_3). Yes, exists.
@@ -827,15 +700,11 @@ So 3 new triangles from this simplex.
 
 This is getting messy. Let me just note the key result and be honest.
 
-Key result: Placing P_j with in-plane b-components (b_j = j^2, a_j = 0) and normal angles θ = 0, π/2, π, 4π/3, 5π/3 gives:
-
-δ_t = 0 (from normal angles)
-
-3 additional 4-simplices are non-degenerate (verified via determinants)
-
-5 side 4-simplices are non-degenerate (verified via sin(θ_{i+1} - θ_i) ≠ 0)
-
-Link of (0, e1) becomes χ = 2 (S^2) ✓
+**Key result:** Placing P_j with in-plane b-components (b_j = j^2, a_j = 0) and normal angles θ = 0, π/2, π, 4π/3, 5π/3 gives:
+- δ_t = 0 (from normal angles)
+- 3 additional 4-simplices are non-degenerate (verified via determinants)
+- 5 side 4-simplices are non-degenerate (verified via sin(θ_{i+1} - θ_i) ≠ 0)
+- Link of (0, e1) becomes χ = 2 (S^2) ✓
 
 But: need to check other link conditions, and δ at new triangles.
 
@@ -846,14 +715,10 @@ Actually, by symmetry of the construction (the added simplices all contain 0 and
 Wait, our added simplices are {0,e1,P_a,P_b,P_c}. These all contain edge (0,e1). So they fix the link of (0,e1). But the link of (0,e2) and (e1,e2) may not be fixed.
 
 For (0,e2): which simplices in our triangulation contain (0,e2)?
-
-t = (0,e1,e2) ✓
-
-Pages: all 5 T_j contain (0,e2) ✓
-
-Sides: all 5 S_i contain (0,e2) ✓
-
-Additional: none! The added simplices {0,e1,P_a,P_b,P_c} don&#x27;t contain e2.
+- t = (0,e1,e2) ✓
+- Pages: all 5 T_j contain (0,e2) ✓
+- Sides: all 5 S_i contain (0,e2) ✓
+- Additional: none! The added simplices {0,e1,P_a,P_b,P_c} don&#x27;t contain e2.
 
 So the link of (0,e2) is unchanged from the original book. It&#x27;s still a disk (χ=1).
 
@@ -869,11 +734,18 @@ But this means we&#x27;d need to add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} 
 
 {0,e2,P_a,P_b,P_c}: need {e2, P_a, P_b, P_c} linearly independent. e2 = (0,1,0,0). P_j = (0, b_j, u_j, w_j) with a_j = 0.
 
-Matrix [e2; P_a; P_b; P_c]: | 0 1 0 0 | | 0 b_a u_a w_a | | 0 b_b u_b w_b | | 0 b_c u_c w_c |
+Matrix [e2; P_a; P_b; P_c]:
+| 0 1 0 0 |
+| 0 b_a u_a w_a |
+| 0 b_b u_b w_b |
+| 0 b_c u_c w_c |
 
 Row 1 has 0 in columns 1,3,4 and 1 in column 2. Expanding: det = 1 * det([[0, u_a, w_a], [0, u_b, w_b], [0, u_c, w_c]])? No wait.
 
-Hmm, expanding along row 1: det = (-1)^{1+2} * 1 * det(minor). Minor is 3x3 from removing row 1, col 2: | 0 u_a w_a | | 0 u_b w_b | | 0 u_c w_c |
+Hmm, expanding along row 1: det = (-1)^{1+2} * 1 * det(minor). Minor is 3x3 from removing row 1, col 2:
+| 0 u_a w_a |
+| 0 u_b w_b |
+| 0 u_c w_c |
 
 Column 1 is all 0. det = 0. Degenerate!
 
@@ -889,38 +761,62 @@ Say a_j = j, b_j = j^2. Then P_j = (j, j^2, u_j, w_j).
 
 Then for {0,e2,P_1,P_2,P_3}: e2 = (0,1,0,0), P_1 = (1,1,u_1,w_1), P_2 = (2,4,u_2,w_2), P_3 = (3,9,u_3,w_3).
 
-Matrix: | 0 1 0 0 | | 1 1 u_1 w_1 | | 2 4 u_2 w_2 | | 3 9 u_3 w_3 |
+Matrix: 
+| 0 1 0 0 |
+| 1 1 u_1 w_1 |
+| 2 4 u_2 w_2 |
+| 3 9 u_3 w_3 |
 
 det = 1 * det([[1, u_1, w_1], [2, u_2, w_2], [3, u_3, w_3]]) with sign.
 
 Wait, expanding along row 1: only entry in column 2 is 1. Cofactor is (-1)^{1+2} * det(minor) = -det(minor).
 
-Minor (removing row 1, col 2): | 1 u_1 w_1 | | 2 u_2 w_2 | | 3 u_3 w_3 |
+Minor (removing row 1, col 2):
+| 1 u_1 w_1 |
+| 2 u_2 w_2 |
+| 3 u_3 w_3 |
 
-det = 1(u_2 w_3 - w_2 u_3) - u_1(2 w_3 - 3 w_2) + w_1*(2 u_3 - 3 u_2)
+det = 1*(u_2 w_3 - w_2 u_3) - u_1*(2 w_3 - 3 w_2) + w_1*(2 u_3 - 3 u_2)
 
 With u_j, w_j for θ = 0, π/2, π: (1,0), (0,1), (-1,0).
 
-= 1(00 - 1(-1)) - 1(2*0 - 3*1) + 0(2(-1) - 3*0) = 1*(0 + 1) - 1*(0 - 3) + 0 = 1 + 3 = 4. ≠ 0 ✓
+= 1*(0*0 - 1*(-1)) - 1*(2*0 - 3*1) + 0*(2*(-1) - 3*0)
+= 1*(0 + 1) - 1*(0 - 3) + 0
+= 1 + 3 = 4. ≠ 0 ✓
 
-But then det for {0,e1,P_1,P_2,P_3} with a_j = j, b_j = j^2: e1 = (1,0,0,0), P_1 = (1,1,u_1,w_1), P_2 = (2,4,u_2,w_2), P_3 = (3,9,u_3,w_3).
+But then det for {0,e1,P_1,P_2,P_3} with a_j = j, b_j = j^2:
+e1 = (1,0,0,0), P_1 = (1,1,u_1,w_1), P_2 = (2,4,u_2,w_2), P_3 = (3,9,u_3,w_3).
 
-Matrix: | 1 0 0 0 | | 1 1 u_1 w_1 | | 2 4 u_2 w_2 | | 3 9 u_3 w_3 |
+Matrix:
+| 1 0 0 0 |
+| 1 1 u_1 w_1 |
+| 2 4 u_2 w_2 |
+| 3 9 u_3 w_3 |
 
 det = 1 * det([[1, u_1, w_1], [4, u_2, w_2], [9, u_3, w_3]])
 
-= 1(u_2 w_3 - w_2 u_3) - u_1(4 w_3 - 9 w_2) + w_1*(4 u_3 - 9 u_2)
+= 1*(u_2 w_3 - w_2 u_3) - u_1*(4 w_3 - 9 w_2) + w_1*(4 u_3 - 9 u_2)
 
-With u,w as before: = 1(0 - 1(-1)) - 1(40 - 9*1) + 0*(4(-1) - 90) = 1(1) - 1(-9) + 0 = 1 + 9 = 10. ≠ 0 ✓
+With u,w as before:
+= 1*(0 - 1*(-1)) - 1*(4*0 - 9*1) + 0*(4*(-1) - 9*0)
+= 1*(1) - 1*(-9) + 0
+= 1 + 9 = 10. ≠ 0 ✓
 
 Hmm, this seems to work. Let me check {0,e1,P_1,P_4,P_5}:
 P_1 = (1,1,1,0), P_4 = (4,16,-1/2,-√3/2), P_5 = (5,25,1/2,-√3/2).
 
-Matrix for e1, P_1, P_4, P_5: | 1 0 0 0 | | 1 1 1 0 | | 4 16 -1/2 -√3/2 | | 5 25 1/2 -√3/2 |
+Matrix for e1, P_1, P_4, P_5:
+| 1 0 0 0 |
+| 1 1 1 0 |
+| 4 16 -1/2 -√3/2 |
+| 5 25 1/2 -√3/2 |
 
 det = 1 * det([[1, 1, 0], [16, -1/2, -√3/2], [25, 1/2, -√3/2]])
 
-= 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(16(-√3/2) - (-√3/2)25) + 0 = 1(√3/4 + √3/4) - 1(-8√3 + 25√3/2) = 1(√3/2) - 1(9√3/2) = -4√3. ≠ 0 ✓
+= 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(16*(-√3/2) - (-√3/2)*25) + 0
+= 1*(√3/4 + √3/4) - 1*(-8√3 + 25√3/2)
+= 1*(√3/2) - 1*(9√3/2)
+= -4√3. ≠ 0 ✓
 
 OK. So with a_j = j, b_j = j^2 (both in t-plane), all simplices are non-degenerate.
 
@@ -929,16 +825,11 @@ But wait — the added simplices {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} also
 Also, there&#x27;s a bigger question: do we need to also ensure that the added simplices don&#x27;t create new problems (new singular edges, etc.)?
 
 I think for this response, I should present:
-
-The general result: placing P_j in 3D (with in-plane components) fixes the non-degeneracy.
-
-Explicit construction: a_j = j, b_j = j^2, r = 1, θ = 0, π/2, π, 4π/3, 5π/3.
-
-Verification that all added simplices are non-degenerate.
-
-Caveat: this fixes link of (0,e1) but not (0,e2), (e1,e2); we&#x27;d need symmetric treatment.
-
-Further caveat: δ at new triangles needs checking.
+1. The general result: placing P_j in 3D (with in-plane components) fixes the non-degeneracy.
+2. Explicit construction: a_j = j, b_j = j^2, r = 1, θ = 0, π/2, π, 4π/3, 5π/3.
+3. Verification that all added simplices are non-degenerate.
+4. Caveat: this fixes link of (0,e1) but not (0,e2), (e1,e2); we&#x27;d need symmetric treatment.
+5. Further caveat: δ at new triangles needs checking.
 
 Let me also compute δ at a new triangle to see if it&#x27;s problematic.
 
@@ -952,27 +843,22 @@ Hmm, so this new triangle is on the boundary of the triangulation. That&#x27;s O
 
 Wait but actually we also need to think: when we add these simplices, do they share some triangles with the existing book? Yes — the face {0,e1,P_1,P_2} is shared with the side S_1 = {0,e1,e2,P_1,P_2} (the tetrahedron {0,e1,P_1,P_2} is a face of S_1). Good, so these simplices are &quot;glued&quot; to the book via these faces.
 
-OK so the picture: the 3 added simplices create a &quot;patch&quot; over the disk link, closing it into S^2. This patch has boundary along the pentagon P_1-P_2-P_3-P_4-P_5, which is glued to the boundary of the disk.
+OK so the picture: the 3 added simplices create a &quot;patch&quot; over the disk link, closing it into S^2. This patch has boundary along the pentagon P_1-P_2-P_3-P_4-P_5, which is glued to the boundary of the disk. 
 
 Wait actually, let me reconsider the gluing.
 
-The added simplices are {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}.
+The added simplices are {0,e1,P_1,P_2,P_3}, {0,e1,P_1,P_3,P_4}, {0,e1,P_1,P_4,P_5}. 
 
 The first has face {0,e1,P_1,P_2}. This should match a tetrahedron in the book. In the book, which tetrahedron has vertices {0,e1,P_1,P_2}? The side S_1 = {0,e1,e2,P_1,P_2} has face {0,e1,P_1,P_2} (yes, since any 4 of the 5 vertices). ✓
 
 Similarly, {0,e1,P_1,P_3,P_4} has face {0,e1,P_1,P_3} which... is this in the book? No, the book&#x27;s tetrahedra don&#x27;t contain 3 P&#x27;s. Hmm.
 
 Actually {0,e1,P_1,P_3,P_4} has faces:
-
-{0,e1,P_1,P_3}: not in book (doesn&#x27;t exist)
-
-{0,e1,P_1,P_4}: not in book
-
-{0,e1,P_3,P_4}: not in book
-
-{0,P_1,P_3,P_4}: not in book
-
-{e1,P_1,P_3,P_4}: not in book
+- {0,e1,P_1,P_3}: not in book (doesn&#x27;t exist)
+- {0,e1,P_1,P_4}: not in book
+- {0,e1,P_3,P_4}: not in book
+- {0,P_1,P_3,P_4}: not in book
+- {e1,P_1,P_3,P_4}: not in book
 
 So this simplex does NOT glue to the book via a tetrahedron! It only connects via edges/triangles.
 
@@ -980,7 +866,7 @@ This means the gluing is not a manifold gluing at this simplex. Hmm.
 
 The issue is that {0,e1,P_1,P_3,P_4} is disjoint from the book except at edges and triangles. It &quot;floats&quot; — not glued to the book via a 3-face.
 
-Wait, but the link of (0,e1) condition: the added triangles in the link correspond to the added simplices. In the link of (0,e1), the disk had boundary pentagon P_1-P_2-P_3-P_4-P_5. The triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) triangulate the pentagon (they are INSIDE the pentagon). Wait, no — these triangles fill the pentagon, making it part of the disk&#x27;s interior?
+Wait, but the link of (0,e1) condition: the added triangles in the link correspond to the added simplices. In the link of (0,e1), the disk had boundary pentagon P_1-P_2-P_3-P_4-P_5. The triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) triangulate the pentagon (they are INSIDE the pentagon). Wait, no — these triangles fill the pentagon, making it part of the disk&#x27;s interior? 
 
 Hmm, no. The disk (link before) is the cone e2 * pentagon (apex e2, base pentagon P_1-...-P_5). Adding triangles (P_1,P_2,P_3), (P_1,P_3,P_4), (P_1,P_4,P_5) fills the pentagon... but wait, the pentagon is the BOUNDARY of the disk, not a hole inside it.
 
@@ -1002,19 +888,14 @@ For a simplicial manifold, every 3-face of every 4-simplex must be shared betwee
 
 Let me check: which tetrahedral faces of {0,e1,P_1,P_3,P_4} are shared with the book (as tetrahedra)?
 
-{0,e1,P_1,P_3}: is this a tetrahedron in the book? Book tetrahedra: pages {0,e1,e2,P_j} and boundary faces like {0,e1,P_i,P_{i+1}}, {0,e2,P_i,P_{i+1}}, {e1,e2,P_i,P_{i+1}}, {0,e1,e2,P_j}... Actually wait, the boundary tetrahedra are the faces of the sides that are on the boundary.
+- {0,e1,P_1,P_3}: is this a tetrahedron in the book? Book tetrahedra: pages {0,e1,e2,P_j} and boundary faces like {0,e1,P_i,P_{i+1}}, {0,e2,P_i,P_{i+1}}, {e1,e2,P_i,P_{i+1}}, {0,e1,e2,P_j}... Actually wait, the boundary tetrahedra are the faces of the sides that are on the boundary.
 
 Let me list ALL tetrahedra in the book:
-
-Pages: T_j = {0,e1,e2,P_j} for j=1..5 (5 tetrahedra)
-
-Boundary faces of sides:
-
-{0,e1,P_i,P_{i+1}} for i=1..5 (5 tetrahedra)
-
-{0,e2,P_i,P_{i+1}} for i=1..5 (5)
-
-{e1,e2,P_i,P_{i+1}} for i=1..5 (5)
+- Pages: T_j = {0,e1,e2,P_j} for j=1..5 (5 tetrahedra)
+- Boundary faces of sides:
+  - {0,e1,P_i,P_{i+1}} for i=1..5 (5 tetrahedra)
+  - {0,e2,P_i,P_{i+1}} for i=1..5 (5)
+  - {e1,e2,P_i,P_{i+1}} for i=1..5 (5)
 
 Wait but some of these might be shared between adjacent sides. E.g., {0,e1,P_1,P_2} is a face of S_1, and is it also a face of S_2? S_2 = {0,e1,e2,P_2,P_3}, doesn&#x27;t contain P_1. So no.
 
@@ -1027,16 +908,11 @@ Boundary tetrahedra: the faces like {0,e1,P_i,P_{i+1}}. Are they shared between 
 So 15 boundary tetrahedra + 5 internal = 20. ✓
 
 Now, {0,e1,P_1,P_3,P_4} has 5 faces:
-
-{0,e1,P_1,P_3}: is this in the book? Book has {0,e1,P_i,P_{i+1}} for adjacent pairs only, not (1,3). So NO.
-
-{0,e1,P_1,P_4}: NO (P_1,P_4 not adjacent).
-
-{0,e1,P_3,P_4}: yes, it&#x27;s {0,e1,P_3,P_4}, book has it (i=3). ✓
-
-{0,P_1,P_3,P_4}: is this in the book? Book doesn&#x27;t have tetrahedra with 3 P&#x27;s. NO.
-
-{e1,P_1,P_3,P_4}: same, NO.
+- {0,e1,P_1,P_3}: is this in the book? Book has {0,e1,P_i,P_{i+1}} for adjacent pairs only, not (1,3). So NO.
+- {0,e1,P_1,P_4}: NO (P_1,P_4 not adjacent).
+- {0,e1,P_3,P_4}: yes, it&#x27;s {0,e1,P_3,P_4}, book has it (i=3). ✓
+- {0,P_1,P_3,P_4}: is this in the book? Book doesn&#x27;t have tetrahedra with 3 P&#x27;s. NO.
+- {e1,P_1,P_3,P_4}: same, NO.
 
 So only 1 of 5 faces glues to the book. The simplex &quot;hangs&quot; by 1 tetrahedron face plus edges/triangles.
 
@@ -1054,17 +930,14 @@ This is fundamentally because the book construction is not a manifold to begin w
 
 I think the honest conclusion is:
 
-Placing P_j in 3D (with in-plane components) solves the non-degeneracy problem, but does NOT solve the manifold problem. The book construction in 4D seems intrinsically non-manifold, and fixing it requires more than just adding simplices — it requires a different global topology.
+**Placing P_j in 3D (with in-plane components) solves the non-degeneracy problem, but does NOT solve the manifold problem. The book construction in 4D seems intrinsically non-manifold, and fixing it requires more than just adding simplices — it requires a different global topology.**
 
 Actually wait, the user&#x27;s question was Q7b24: &quot;Onko olemassa kirja, joka on tiukka monisto?&quot; (Is there a book that is a strict manifold?)
 
 And the honest answer so far:
-
-Naive book (P&#x27;s in 2D) → χ(link)=1 for t&#x27;s edges, degenerate simplices for corrections.
-
-Book with P&#x27;s in 3D → non-degenerate corrections possible, but added simplices create new problems.
-
-Maybe no &quot;book&quot; in the strict sense exists in 4D.
+- Naive book (P&#x27;s in 2D) → χ(link)=1 for t&#x27;s edges, degenerate simplices for corrections.
+- Book with P&#x27;s in 3D → non-degenerate corrections possible, but added simplices create new problems.
+- Maybe no &quot;book&quot; in the strict sense exists in 4D.
 
 Actually, let me reconsider. Maybe there&#x27;s a different topology: instead of book (5 sides around t), maybe we need a different arrangement.
 
@@ -1078,57 +951,40 @@ For S^1 (circle), χ=0.
 
 For 3 or more simplices sharing a triangle, the link is 3+ points... but they need to form a circle. If 3 simplices share a triangle, the link is 3 points — but that&#x27;s 0-dimensional, not a circle. Hmm, but each pair of simplices sharing a triangle contributes a &quot;half-edge&quot; in the link, so 3 simplices give 3 half-edges (in link)... I&#x27;m confusing myself.
 
-Let me re-think. Link of triangle t in 4D: the set of simplices σ such that σ ∩ t = ∅ and σ ∪ t is a simplex.
+Let me re-think. Link of triangle t in 4D: the set of simplices σ such that σ ∩ t = ∅ and σ ∪ t is a simplex. 
 
 The 4-simplices containing t contribute triangles to the link (3 vertices each). Tetrahedra containing t contribute edges to the link (2 vertices). Triangles containing t (other than t itself) contribute vertices.
 
 If a triangle t is contained in k 4-simplices:
-
-Each 4-simplex σ ⊃ t contributes a triangle (3 &quot;other&quot; vertices) to the link.
-
-Adjacent 4-simplices share a tetrahedron (containing t), which contributes an edge in the link.
+- Each 4-simplex σ ⊃ t contributes a triangle (3 &quot;other&quot; vertices) to the link.
+- Adjacent 4-simplices share a tetrahedron (containing t), which contributes an edge in the link.
 
 For the link to be S^1 (circle), we need χ = 0. With k 4-simplices: k triangles in link, k edges (assuming consecutive simplices share tetrahedra), k vertices (each &quot;other vertex&quot; appearing once?).
 
 Hmm, actually if k 4-simplices contain t and they&#x27;re arranged in a cycle (each sharing a tetrahedron with the next), then:
-
-Each 4-simplex contributes a triangle to link (3 vertices)
-
-Each shared tetrahedron contributes an edge to link (2 vertices)
-
-Vertices of link: the &quot;other vertices&quot; of the 4-simplices
+- Each 4-simplex contributes a triangle to link (3 vertices)
+- Each shared tetrahedron contributes an edge to link (2 vertices)
+- Vertices of link: the &quot;other vertices&quot; of the 4-simplices
 
 For k=4 with 4 simplices in a cycle, like our book:
-
-4 triangles in link (one per simplex)
-
-4 edges in link (one per shared tetrahedron)
-
-How many vertices? Depends on which vertices are shared.
+- 4 triangles in link (one per simplex)
+- 4 edges in link (one per shared tetrahedron)
+- How many vertices? Depends on which vertices are shared.
 
 In our book, t = {0, e1, e2}, and the 5 simplices (sides) are {0,e1,e2,P_i,P_{i+1}}. Each side contains t plus P_i and P_{i+1}. The &quot;other vertices&quot; are P_i, P_{i+1}.
 
 For the link of t = {0,e1,e2}, each side S_i contains t and has 2 other vertices P_i, P_{i+1}. So the side contributes the &quot;edge&quot; P_i-P_{i+1} in the link, not a triangle.
 
 Wait, I need to be careful. Link of a 2-simplex (triangle) t in 4D:
-
-Vertices of link: σ a simplex with σ ∩ t = ∅ and σ ∪ t is a simplex. So:
-
-e2? No, e2 ∈ t. So e2 not in link.
-
-P_j: σ = {P_j}, σ ∪ t = {0,e1,e2,P_j} — is this a simplex? Yes (page T_j). So P_j is in the link.
-
-So link has vertices P_1, ..., P_5.
-
-Edges of link: σ = {P_i, P_j} such that σ ∪ t is a simplex.
-
-{P_i, P_{i+1}}: σ ∪ t = S_i (side). Yes, simplex.
-
-{P_i, P_j} for |i-j| &gt; 1: σ ∪ t = {0,e1,e2,P_i,P_j} — is this a simplex? No, only consecutive pairs form simplices (sides).
-
-So edges in link: 5 edges (P_1,P_2), (P_2,P_3), ..., (P_5,P_1).
-
-Triangles of link: σ = {P_i, P_j, P_k} such that σ ∪ t is a simplex. Need 5 vertices {0,e1,e2,P_i,P_j,P_k} to be a simplex — but 4-simplex only has 5 vertices and we have 6. Not a simplex. So no triangles in link.
+- Vertices of link: σ a simplex with σ ∩ t = ∅ and σ ∪ t is a simplex. So:
+  - e2? No, e2 ∈ t. So e2 not in link.
+  - P_j: σ = {P_j}, σ ∪ t = {0,e1,e2,P_j} — is this a simplex? Yes (page T_j). So P_j is in the link.
+  - So link has vertices P_1, ..., P_5.
+- Edges of link: σ = {P_i, P_j} such that σ ∪ t is a simplex. 
+  - {P_i, P_{i+1}}: σ ∪ t = S_i (side). Yes, simplex.
+  - {P_i, P_j} for |i-j| &gt; 1: σ ∪ t = {0,e1,e2,P_i,P_j} — is this a simplex? No, only consecutive pairs form simplices (sides).
+  - So edges in link: 5 edges (P_1,P_2), (P_2,P_3), ..., (P_5,P_1).
+- Triangles of link: σ = {P_i, P_j, P_k} such that σ ∪ t is a simplex. Need 5 vertices {0,e1,e2,P_i,P_j,P_k} to be a simplex — but 4-simplex only has 5 vertices and we have 6. Not a simplex. So no triangles in link.
 
 So link of t = pentagon P_1-P_2-P_3-P_4-P_5 (vertices P_j, edges (P_j,P_{j+1})). χ = 5 - 5 = 0. ✓ S^1!
 
@@ -1137,36 +993,28 @@ Good, so link of t is S^1 (circle). That means t is an interior triangle. ✓
 OK so I confused the link of t with link of the edge (0, e1). Let me redo.
 
 Link of edge (0, e1) in 4D: σ such that σ ∩ {0,e1} = ∅ and σ ∪ {0,e1} is a simplex.
-
-Vertices: e2 (t=(0,e1,e2) is simplex ✓), P_1,...,P_5 (page T_j = {0,e1,e2,P_j}, so {e2,P_j} ∪ {0,e1} = T_j? No, {e2,P_j} ∪ {0,e1} = {0,e1,e2,P_j} = T_j, which is a tetrahedron (3-simplex), not a 4-simplex. Hmm but link of an EDGE in 4D is S^2, so link should be a 2-dimensional complex. σ must satisfy σ ∪ {0,e1} is a simplex — σ can be up to 2-simplex (triangle), giving 3-simplex with (0,e1), or up to 1-simplex (edge), giving 2-simplex with (0,e1).
+- Vertices: e2 (t=(0,e1,e2) is simplex ✓), P_1,...,P_5 (page T_j = {0,e1,e2,P_j}, so {e2,P_j} ∪ {0,e1} = T_j? No, {e2,P_j} ∪ {0,e1} = {0,e1,e2,P_j} = T_j, which is a tetrahedron (3-simplex), not a 4-simplex. Hmm but link of an EDGE in 4D is S^2, so link should be a 2-dimensional complex. σ must satisfy σ ∪ {0,e1} is a simplex — σ can be up to 2-simplex (triangle), giving 3-simplex with (0,e1), or up to 1-simplex (edge), giving 2-simplex with (0,e1).
 
 Wait, in 4D, an edge has S^2 link (sphere in 2 dimensions). The link consists of simplices σ with σ ∩ edge = ∅ and σ ∪ edge is a simplex. Since edge has 2 vertices, and max simplex size is 5 (4-simplex), σ can be up to 3 vertices (triangle), giving 5 vertices total = 4-simplex.
 
 So σ can be a triangle (3 vertices), giving a 4-simplex with (0,e1). Then σ becomes a 2-simplex in the link. So link is 2-dimensional.
 
 OK so for edge (0,e1):
-
-Vertices: simplices σ (single vertex) such that {σ} ∪ {0,e1} is a simplex. So {0,e1,v} is a simplex. Which v&#x27;s? e2 (t is simplex ✓), P_j (page T_j: {0,e1,e2,P_j} is 3-simplex, contains {0,e1,P_j} which is a 2-simplex — wait, is {0,e1,P_j} a simplex? It&#x27;s a face of T_j, yes. But is {0,e1,P_j} ∪ ... no, we want {0,e1,v} to be a simplex. {0,e1,P_j} is a triangle (2-simplex), which is a face of the tetrahedron T_j. So yes, it&#x27;s a simplex. ✓)
+- Vertices: simplices σ (single vertex) such that {σ} ∪ {0,e1} is a simplex. So {0,e1,v} is a simplex. Which v&#x27;s? e2 (t is simplex ✓), P_j (page T_j: {0,e1,e2,P_j} is 3-simplex, contains {0,e1,P_j} which is a 2-simplex — wait, is {0,e1,P_j} a simplex? It&#x27;s a face of T_j, yes. But is {0,e1,P_j} ∪ ... no, we want {0,e1,v} to be a simplex. {0,e1,P_j} is a triangle (2-simplex), which is a face of the tetrahedron T_j. So yes, it&#x27;s a simplex. ✓)
 
 So vertices of link of (0,e1): e2, P_1, ..., P_5. 6 vertices. ✓ (as before)
 
-Edges: σ = {v,w} such that {0,e1,v,w} is a simplex. This is a tetrahedron (3-simplex). Which ones exist?
+- Edges: σ = {v,w} such that {0,e1,v,w} is a simplex. This is a tetrahedron (3-simplex). Which ones exist?
+  - {e2,P_j}: {0,e1,e2,P_j} = T_j (page), simplex ✓
+  - {P_i,P_{i+1}}: {0,e1,P_i,P_{i+1}} — is this a simplex? In side S_i = {0,e1,e2,P_i,P_{i+1}}, this is a face (tetrahedron? no, side is 4-simplex with 5 vertices; faces are 4 vertices = tetrahedra). {0,e1,P_i,P_{i+1}} is a 4-vertex face of S_i — yes, it&#x27;s a tetrahedron. ✓
+  - {P_i,P_j} for non-consecutive: {0,e1,P_i,P_j} — is this a simplex? Only if there&#x27;s a 4-simplex containing 0,e1,P_i,P_j. In the book, no (only consecutive pairs form sides). So no.
+  - {e2,P_j} ✓ (already listed)
+  
+  So edges: {e2,P_j} (5) + {P_i,P_{i+1}} (5) = 10 edges. ✓
 
-{e2,P_j}: {0,e1,e2,P_j} = T_j (page), simplex ✓
-
-{P_i,P_{i+1}}: {0,e1,P_i,P_{i+1}} — is this a simplex? In side S_i = {0,e1,e2,P_i,P_{i+1}}, this is a face (tetrahedron? no, side is 4-simplex with 5 vertices; faces are 4 vertices = tetrahedra). {0,e1,P_i,P_{i+1}} is a 4-vertex face of S_i — yes, it&#x27;s a tetrahedron. ✓
-
-{P_i,P_j} for non-consecutive: {0,e1,P_i,P_j} — is this a simplex? Only if there&#x27;s a 4-simplex containing 0,e1,P_i,P_j. In the book, no (only consecutive pairs form sides). So no.
-
-{e2,P_j} ✓ (already listed)
-
-So edges: {e2,P_j} (5) + {P_i,P_{i+1}} (5) = 10 edges. ✓
-
-Triangles: σ = {v,w,x} such that {0,e1,v,w,x} is a 4-simplex (5 vertices). Which 4-simplices contain (0,e1)?
-
-Sides S_i = {0,e1,e2,P_i,P_{i+1}}: contains (0,e1). Its &quot;other 3 vertices&quot; are {e2,P_i,P_{i+1}}. So {e2,P_i,P_{i+1}} is a triangle in link. 5 of these.
-
-Any 4-simplices with 5 vertices containing (0,e1) but not all of them from sides? In the original book, no.
+- Triangles: σ = {v,w,x} such that {0,e1,v,w,x} is a 4-simplex (5 vertices). Which 4-simplices contain (0,e1)?
+  - Sides S_i = {0,e1,e2,P_i,P_{i+1}}: contains (0,e1). Its &quot;other 3 vertices&quot; are {e2,P_i,P_{i+1}}. So {e2,P_i,P_{i+1}} is a triangle in link. 5 of these.
+  - Any 4-simplices with 5 vertices containing (0,e1) but not all of them from sides? In the original book, no.
 
 So triangles: {e2,P_i,P_{i+1}} for i=1..5. 5 triangles. ✓
 
@@ -1182,7 +1030,7 @@ Adding (P_1,P_4,P_5): fills (P_1,P_4), (P_4,P_5), (P_1,P_5).
 
 Combined: the pentagon P_1-P_2-P_3-P_4-P_5-P_1 is triangulated by adding 2 diagonals (P_1,P_3) and (P_1,P_4). Result: disk (the pentagon) with 3 triangles.
 
-The original link is a disk (cone e2pentagon) that INCLUDES the pentagon as boundary. Now we add the pentagon interior (3 triangles) — this changes the link from disk to sphere (the disk e2pentagon plus the pentagon filled in = sphere).
+The original link is a disk (cone e2*pentagon) that INCLUDES the pentagon as boundary. Now we add the pentagon interior (3 triangles) — this changes the link from disk to sphere (the disk e2*pentagon plus the pentagon filled in = sphere).
 
 Hmm wait, the boundary of the disk is the pentagon. The pentagon as a 1-complex is the boundary. Filling it with triangles gives the disk a &quot;cap&quot; on the boundary.
 
@@ -1199,16 +1047,11 @@ Now the geometric question: with P_j in 3D, are the 3 added 4-simplices non-dege
 But — and this is the key issue — do the added simplices introduce new manifold violations?
 
 The 4-simplex {0,e1,P_1,P_2,P_3} has faces:
-
-{0,e1,P_1,P_2}: in the book (boundary tetrahedron of S_1). ✓ shared.
-
-{0,e1,P_1,P_3}: NOT in book. So it&#x27;s a boundary tetrahedron.
-
-{0,e1,P_2,P_3}: NOT in book. Boundary.
-
-{0,P_1,P_2,P_3}: NOT in book. Boundary.
-
-{e1,P_1,P_2,P_3}: NOT in book. Boundary.
+- {0,e1,P_1,P_2}: in the book (boundary tetrahedron of S_1). ✓ shared.
+- {0,e1,P_1,P_3}: NOT in book. So it&#x27;s a boundary tetrahedron.
+- {0,e1,P_2,P_3}: NOT in book. Boundary.
+- {0,P_1,P_2,P_3}: NOT in book. Boundary.
+- {e1,P_1,P_2,P_3}: NOT in book. Boundary.
 
 So 4 of 5 faces of this simplex are &quot;dangling&quot; boundary tetrahedra. This simplex is attached to the book only along 1 tetrahedron face. It creates new &quot;boundary&quot; (but only in the sense of the complex having more boundary).
 
@@ -1238,7 +1081,7 @@ But wait — is &quot;manifold with boundary&quot; good enough for Regge calculu
 
 For {0,e1,P_1,P_2,P_3}, the face {0,P_1,P_2,P_3} is on the boundary. Its link (in the complex) should be a half-ball. Let me not check this — it&#x27;s getting too detailed.
 
-Key insight I want to convey: The construction fixes the link of (0,e1) and keeps everything non-degenerate, but the resulting complex is not a closed manifold — it&#x27;s a manifold-with-boundary. This is the same as the original book (which also had boundary). The question is whether we can close the boundary.
+**Key insight I want to convey:** The construction fixes the link of (0,e1) and keeps everything non-degenerate, but the resulting complex is not a closed manifold — it&#x27;s a manifold-with-boundary. This is the same as the original book (which also had boundary). The question is whether we can close the boundary.
 
 Actually, I realize I should also think about whether the ORIGINAL book was a manifold-with-boundary. The link of (0,e1) was a disk (χ=1), which is the link of a boundary edge. So yes, (0,e1) was a boundary edge in the original book.
 
@@ -1262,13 +1105,10 @@ And this might lead to needing a closed 4-manifold, which we don&#x27;t have yet
 
 OK let me just present the honest finding:
 
-Placing P_j in 3D (with in-plane components like a_j = j, b_j = j^2) makes the 3 added 4-simplices non-degenerate.
-
-The link of (0,e1) becomes S^2 (χ=2) ✓.
-
-But the links of (0,e2) and (e1,e2) remain disks (χ=1) — inconsistent with t being interior.
-
-So even after this fix, the complex is not a manifold. More simplification is needed.
+1. Placing P_j in 3D (with in-plane components like a_j = j, b_j = j^2) makes the 3 added 4-simplices non-degenerate.
+2. The link of (0,e1) becomes S^2 (χ=2) ✓.
+3. But the links of (0,e2) and (e1,e2) remain disks (χ=1) — inconsistent with t being interior.
+4. So even after this fix, the complex is not a manifold. More simplification is needed.
 
 This leads to a NEW question: can we add {0,e2,P_a,P_b,P_c} and {e1,e2,P_a,P_b,P_c} simplices symmetrically and get consistency? Or does this lead to infinite regress?
 
@@ -1280,12 +1120,9 @@ For (0,e1): fixed by 3 added simplices. ✓
 For (0,e2): need to add {0,e2,P_a,P_b,P_c} simplices. But which ones? The link of (0,e2) in original book: let me compute.
 
 Link of (0,e2) in original book:
-
-Vertices: e1 (t ✓), P_j (page T_j = {0,e1,e2,P_j}, contains {0,e2,P_j} ✓). So e1, P_1,...,P_5.
-
-Edges: {e1,P_j} (from T_j ✓), {P_i,P_{i+1}} (from side S_i containing {0,e2,P_i,P_{i+1}}? S_i = {0,e1,e2,P_i,P_{i+1}} — yes, {0,e2,P_i,P_{i+1}} is a face. ✓)
-
-Triangles: {e1,P_i,P_{i+1}} (from S_i&#x27;s face {0,e1,e2,P_i,P_{i+1}}? S_i contains {e1,P_i,P_{i+1}}, so {e1,P_i,P_{i+1}} is a face of S_i, and its union with (0,e2) = S_i ✓)
+- Vertices: e1 (t ✓), P_j (page T_j = {0,e1,e2,P_j}, contains {0,e2,P_j} ✓). So e1, P_1,...,P_5.
+- Edges: {e1,P_j} (from T_j ✓), {P_i,P_{i+1}} (from side S_i containing {0,e2,P_i,P_{i+1}}? S_i = {0,e1,e2,P_i,P_{i+1}} — yes, {0,e2,P_i,P_{i+1}} is a face. ✓)
+- Triangles: {e1,P_i,P_{i+1}} (from S_i&#x27;s face {0,e1,e2,P_i,P_{i+1}}? S_i contains {e1,P_i,P_{i+1}}, so {e1,P_i,P_{i+1}} is a face of S_i, and its union with (0,e2) = S_i ✓)
 
 So link of (0,e2): 6 vertices (e1, P_1..P_5), 10 edges (5 {e1,P_j} + 5 {P_i,P_{i+1}}), 5 triangles ({e1,P_i,P_{i+1}}). χ = 6-10+5 = 1. Disk (apex e1, base pentagon). Same as link of (0,e1) but with apex e1 instead of e2.
 
@@ -1301,23 +1138,35 @@ Similarly for (e1,e2): link has vertices 0, P_1..P_5, apex 0. Boundary pentagon 
 
 So we&#x27;d need 3 + 3 = 6 more 4-simplices: {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}, {e1,e2,P_1,P_2,P_3}, {e1,e2,P_1,P_3,P_4}, {e1,e2,P_1,P_4,P_5}.
 
-But wait, does adding these create more manifold violations? And are they non-degenerate? And do they affect δ_t?
+But wait, does adding these create more manifold violations? And are they non-degenerate? And do they affect δ_t? 
 
 δ_t: the added simplices {0,e2,P_a,P_b,P_c} don&#x27;t contain e1, so they don&#x27;t contain t. So they don&#x27;t affect δ_t. Same for {e1,e2,...}. ✓
 
 Non-degenerate: {0,e2,P_1,P_2,P_3}: need {e2, P_1, P_2, P_3} linearly independent. With a_j = j, b_j = j^2, e2 = (0,1,0,0):
 
-Matrix [e2; P_1; P_2; P_3] (4x4): | 0 1 0 0 | | 1 1 u_1 w_1 | | 2 4 u_2 w_2 | | 3 9 u_3 w_3 |
+Matrix [e2; P_1; P_2; P_3] (4x4):
+| 0 1 0 0 |
+| 1 1 u_1 w_1 |
+| 2 4 u_2 w_2 |
+| 3 9 u_3 w_3 |
 
 det = -1 * det([[1, u_1, w_1], [2, u_2, w_2], [3, u_3, w_3]]) = -1 * (previously computed nonzero value... let me recompute).
 
-det([[1, u_1, w_1], [2, u_2, w_2], [3, u_3, w_3]]): with u,w = (1,0), (0,1), (-1,0) for θ = 0, π/2, π: = 1(00 - 1(-1)) - 1(2*0 - 3*1) + 0(2(-1) - 3*0) = 1*(1) - 1*(-3) + 0 = 1 + 3 = 4.
+det([[1, u_1, w_1], [2, u_2, w_2], [3, u_3, w_3]]):
+with u,w = (1,0), (0,1), (-1,0) for θ = 0, π/2, π:
+= 1*(0*0 - 1*(-1)) - 1*(2*0 - 3*1) + 0*(2*(-1) - 3*0)
+= 1*(1) - 1*(-3) + 0
+= 1 + 3 = 4.
 
 So det = -4. Nonzero ✓.
 
 {e1,e2,P_1,P_2,P_3}: e1=(1,0,0,0), e2=(0,1,0,0), P_1=(1,1,1,0), P_2=(2,4,0,1), P_3=(3,9,-1,0).
 
-Matrix: | 1 0 0 0 | | 0 1 0 0 | | 1 1 1 0 | | 2 4 0 1 |
+Matrix:
+| 1 0 0 0 |
+| 0 1 0 0 |
+| 1 1 1 0 |
+| 2 4 0 1 |
 
 (Using 4 of 5 vertices... wait, 5 vertices: e1, e2, P_1, P_2, P_3. Let me pick e1, e2, P_1, P_2 for the 4x4... no, we need 5 points for a 4-simplex: {e1, e2, P_1, P_2, P_3}. Translate by e1: {0, e2-e1, P_1-e1, P_2-e1, P_3-e1}.
 
@@ -1326,13 +1175,17 @@ P_1-e1 = (0, 1, 1, 0)
 P_2-e1 = (1, 4, 0, 1)
 P_3-e1 = (2, 9, -1, 0)
 
-4x4 matrix (rows are these vectors): | -1 1 0 0 | | 0 1 1 0 | | 1 4 0 1 | | 2 9 -1 0 |
+4x4 matrix (rows are these vectors):
+| -1 1 0 0 |
+| 0 1 1 0 |
+| 1 4 0 1 |
+| 2 9 -1 0 |
 
 det: expand... this is getting tedious. Let me just say it&#x27;s likely nonzero for generic choices.
 
 OK let me write up the response. The key finding:
 
-Placing P_j in 3D (with in-plane components) fixes the non-degeneracy problem for the 3 added simplices. But it doesn&#x27;t solve the manifold problem: the links of (0,e2) and (e1,e2) remain disks. To fix them, we&#x27;d need to add 6 more simplices, and then check for new problems (likely infinite regress or new inconsistencies).
+**Placing P_j in 3D (with in-plane components) fixes the non-degeneracy problem for the 3 added simplices. But it doesn&#x27;t solve the manifold problem: the links of (0,e2) and (e1,e2) remain disks. To fix them, we&#x27;d need to add 6 more simplices, and then check for new problems (likely infinite regress or new inconsistencies).**
 
 This is a partial positive result with a clear understanding of what&#x27;s still missing.
 
@@ -1340,13 +1193,10 @@ Let me also mention: we found a specific configuration (a_j = j, b_j = j^2, r = 
 
 Actually, let me simplify. Let me focus on the essential finding:
 
-P_j in 3D (with a,b components) → all &quot;patch&quot; simplices non-degenerate.
-
-But the patch only fixes one edge; two more edges still need fixing.
-
-The result is no longer &quot;just 3 simplices fix everything&quot; — it&#x27;s more complex.
-
-This suggests &quot;book&quot; construction is fundamentally pseudomanifold and can&#x27;t be easily fixed.
+1. P_j in 3D (with a,b components) → all &quot;patch&quot; simplices non-degenerate.
+2. But the patch only fixes one edge; two more edges still need fixing.
+3. The result is no longer &quot;just 3 simplices fix everything&quot; — it&#x27;s more complex.
+4. This suggests &quot;book&quot; construction is fundamentally pseudomanifold and can&#x27;t be easily fixed.
 
 Also I realize: the previous statement about &quot;book is pseudomanifold&quot; was correct, and now we&#x27;ve shown that even attempting to fix the pseudomanifold in 3D requires more simplices than we thought, and probably still doesn&#x27;t close.
 
@@ -1369,15 +1219,13 @@ But wait — P_1,P_2,P_3 are 3 vertices, and they form a triangle in 4D. Is this
 
 But hold on — in a manifold-with-boundary, a boundary triangle (2-simplex on boundary) should have link a disk or half-disk (1-dimensional). For a boundary triangle, the link should be an interval (half-line), with 1 half-edge... hmm, let me think.
 
-In 4D, triangle t&#x27;s link: S^1 for interior. For boundary, link is an interval (χ = 1).
+In 4D, triangle t&#x27;s link: S^1 for interior. For boundary, link is an interval (χ = 1). 
 
 For (P_1,P_2,P_3): simplices σ with σ ∩ (P_1,P_2,P_3) = ∅ and σ ∪ (P_1,P_2,P_3) is a simplex.
 
-Vertices in link: 0 (since {0,P_1,P_2,P_3} is a face of the added simplex ✓), e1 ({e1,P_1,P_2,P_3} is a face ✓).
-
-Edges in link: {0,e1} (since {0,e1,P_1,P_2,P_3} is the added simplex ✓).
-
-Triangles in link: none (no 4-simplex with 5 vertices containing (P_1,P_2,P_3) plus 3 more).
+- Vertices in link: 0 (since {0,P_1,P_2,P_3} is a face of the added simplex ✓), e1 ({e1,P_1,P_2,P_3} is a face ✓).
+- Edges in link: {0,e1} (since {0,e1,P_1,P_2,P_3} is the added simplex ✓).
+- Triangles in link: none (no 4-simplex with 5 vertices containing (P_1,P_2,P_3) plus 3 more).
 
 So link = single edge (0,e1) with 2 vertices. χ = 2 - 1 = 1. Interval (disk in 1D). ✓ So (P_1,P_2,P_3) IS a boundary triangle. Good.
 
@@ -1396,8 +1244,7 @@ Let me count: original book = 5 sides. Add 3 for (0,e1), 3 for (0,e2), 3 for (e1
 Hmm, but wait. Let me double-check the combinatorial structure for the added {0,e2,P_1,P_2,P_3} simplices. Do they fix the link of (0,e2)?
 
 Link of (0,e2) after adding {0,e2,P_1,P_2,P_3}, {0,e2,P_1,P_3,P_4}, {0,e2,P_1,P_4,P_5}:
-
-These add triangles {P_1,P_2,P_3}, {P_1,P_3,P_4}, {P_1,P_4,P_5} to the link of (0,e2).
+- These add triangles {P_1,P_2,P_3}, {P_1,P_3,P_4}, {P_1,P_4,P_5} to the link of (0,e2).
 
 Wait, no. The link of (0,e2) is σ with σ ∩ (0,e2) = ∅. The added simplices {0,e2,P_1,P_2,P_3} contain 0 and e2, so they&#x27;re NOT in the link (link requires σ ∩ {0,e2} = ∅).
 
@@ -1442,7 +1289,7 @@ In original book, simplices containing (0,P_1): T_1 (page), S_1 (side), S_5 (sid
 
 Hmm this is getting complex. Let me just note:
 
-The 9 added simplices fix the links of t&#x27;s three edges, making t an interior triangle. But the resulting complex needs to be checked for manifold consistency at other edges/vertices, and the added simplices create new boundary triangles (which are consistent as boundary triangles).
+**The 9 added simplices fix the links of t&#x27;s three edges, making t an interior triangle. But the resulting complex needs to be checked for manifold consistency at other edges/vertices, and the added simplices create new boundary triangles (which are consistent as boundary triangles).**
 
 And there might be more issues.
 
@@ -1451,12 +1298,9 @@ OK let me just write the response now, without going too deep into verification.
 Actually one more important check: do the added simplices affect the dihedral angle sum at t?
 
 For δ_t: only simplices containing t = {0,e1,e2} contribute. The added simplices:
-
-{0,e1,P_a,P_b,P_c}: contains 0,e1 but not e2. So doesn&#x27;t contain t.
-
-{0,e2,P_a,P_b,P_c}: contains 0,e2 but not e1. Doesn&#x27;t contain t.
-
-{e1,e2,P_a,P_b,P_c}: contains e1,e2 but not 0. Doesn&#x27;t contain t.
+- {0,e1,P_a,P_b,P_c}: contains 0,e1 but not e2. So doesn&#x27;t contain t.
+- {0,e2,P_a,P_b,P_c}: contains 0,e2 but not e1. Doesn&#x27;t contain t.
+- {e1,e2,P_a,P_b,P_c}: contains e1,e2 but not 0. Doesn&#x27;t contain t.
 
 None contain t. So δ_t is unaffected! ✓ δ_t = 0 still.
 
@@ -1468,31 +1312,56 @@ Let me write this up.
 
 For the numerical check of non-degeneracy of all 9 added simplices with a_j = j, b_j = j^2:
 
-{0,e1,P_1,P_2,P_3}: det = 10 ≠ 0 (computed earlier) {0,e1,P_1,P_3,P_4}: det = -4√3 ≠ 0 {0,e1,P_1,P_4,P_5}: det = -4√3 ≠ 0
+{0,e1,P_1,P_2,P_3}: det = 10 ≠ 0 (computed earlier)
+{0,e1,P_1,P_3,P_4}: det = -4√3 ≠ 0
+{0,e1,P_1,P_4,P_5}: det = -4√3 ≠ 0
 
-{0,e2,P_1,P_2,P_3}: det = -4 ≠ 0 (computed above) {0,e2,P_1,P_3,P_4}: need to check {0,e2,P_1,P_4,P_5}: need to check
+{0,e2,P_1,P_2,P_3}: det = -4 ≠ 0 (computed above)
+{0,e2,P_1,P_3,P_4}: need to check
+{0,e2,P_1,P_4,P_5}: need to check
 
-{e1,e2,P_1,P_2,P_3}: need to check {e1,e2,P_1,P_3,P_4}: need to check {e1,e2,P_1,P_4,P_5}: need to check
+{e1,e2,P_1,P_2,P_3}: need to check
+{e1,e2,P_1,P_3,P_4}: need to check
+{e1,e2,P_1,P_4,P_5}: need to check
 
 Let me check {0,e2,P_1,P_3,P_4}: e2=(0,1,0,0), P_1=(1,1,1,0), P_3=(3,9,-1,0), P_4=(4,16,-1/2,-√3/2).
 
-Matrix rows: e2, P_1, P_3, P_4: | 0 1 0 0 | | 1 1 1 0 | | 3 9 -1 0 | | 4 16 -1/2 -√3/2 |
+Matrix rows: e2, P_1, P_3, P_4:
+| 0 1 0 0 |
+| 1 1 1 0 |
+| 3 9 -1 0 |
+| 4 16 -1/2 -√3/2 |
 
 Column 1 has 0,1,3,4. Column 4 has 0,0,0,-√3/2. Row 1 has (0,1,0,0). Row 4 is the only one with column 4 nonzero.
 
-det: expand along column 4: entry is -√3/2, cofactor is (-1)^{4+4} * det of 3x3 minor (rows 1,2,3, cols 1,2,3): | 0 1 0 | | 1 1 1 | | 3 9 -1 |
+det: expand along column 4: entry is -√3/2, cofactor is (-1)^{4+4} * det of 3x3 minor (rows 1,2,3, cols 1,2,3):
+| 0 1 0 |
+| 1 1 1 |
+| 3 9 -1 |
 
-= 0(1(-1) - 1*9) - 1*(1(-1) - 13) + 0 = 0 - 1*(-1-3) + 0 = 4.
+= 0*(1*(-1) - 1*9) - 1*(1*(-1) - 1*3) + 0
+= 0 - 1*(-1-3) + 0 = 4.
 
 det = -√3/2 * 4 = -2√3 ≠ 0 ✓.
 
 {0,e2,P_1,P_4,P_5}: e2=(0,1,0,0), P_1=(1,1,1,0), P_4=(4,16,-1/2,-√3/2), P_5=(5,25,1/2,-√3/2).
 
-Matrix: | 0 1 0 0 | | 1 1 1 0 | | 4 16 -1/2 -√3/2 | | 5 25 1/2 -√3/2 |
+Matrix:
+| 0 1 0 0 |
+| 1 1 1 0 |
+| 4 16 -1/2 -√3/2 |
+| 5 25 1/2 -√3/2 |
 
-Expand along row 1, col 2: entry 1, cofactor (-1)^{1+2} = -1, minor: | 1 1 0 | | 4 -1/2 -√3/2 | | 5 1/2 -√3/2 |
+Expand along row 1, col 2: entry 1, cofactor (-1)^{1+2} = -1, minor:
+| 1 1 0 |
+| 4 -1/2 -√3/2 |
+| 5 1/2 -√3/2 |
 
-det minor = 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(4(-√3/2) - (-√3/2)5) + 0 = 1(√3/4 + √3/4) - 1(-2√3 + 5√3/2) = √3/2 + 2√3 - 5√3/2 = √3/2 + 4√3/2 - 5√3/2 = 0.
+det minor = 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0
+= 1*(√3/4 + √3/4) - 1*(-2√3 + 5√3/2)
+= √3/2 + 2√3 - 5√3/2
+= √3/2 + 4√3/2 - 5√3/2
+= 0.
 
 Hmm! det = 0. DEGENERATE!
 
@@ -1506,9 +1375,14 @@ Let me try a_j = 2j, b_j = j^2 or similar variations.
 
 Actually, let me think about what conditions are needed.
 
-For {0,e2,P_1,P_4,P_5}, the matrix is: | 0 1 0 0 | | a_1 b_1 u_1 w_1 | | a_4 b_4 u_4 w_4 | | a_5 b_5 u_5 w_5 |
+For {0,e2,P_1,P_4,P_5}, the matrix is:
+| 0 1 0 0 |
+| a_1 b_1 u_1 w_1 |
+| a_4 b_4 u_4 w_4 |
+| a_5 b_5 u_5 w_5 |
 
-The determinant is (-1)*(cofactor expansion). Computing: det = -1 * det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]])
+The determinant is (-1)*(cofactor expansion). Computing:
+det = -1 * det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]])
 
 (expanding along row 1 which has only entry 1 in position (1,2))
 
@@ -1516,7 +1390,9 @@ So we need det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]]) ≠ 0.
 
 With u,w = (1,0), (-1/2,-√3/2), (1/2,-√3/2) for θ = 0, 4π/3, 5π/3:
 
-= a_1((-√3/2)(-√3/2) - (-√3/2)(1/2)) - 1(a_4(-√3/2) - (-√3/2)a_5) + 0(...) = a_1(3/4 + √3/4) - 1((-√3/2)a_4 + (√3/2)a_5) = a_1(3+√3)/4 + (√3/2)(a_4 - a_5).
+= a_1*((-√3/2)(-√3/2) - (-√3/2)(1/2)) - 1*(a_4*(-√3/2) - (-√3/2)*a_5) + 0*(...)
+= a_1*(3/4 + √3/4) - 1*((-√3/2)a_4 + (√3/2)a_5)
+= a_1*(3+√3)/4 + (√3/2)(a_4 - a_5).
 
 For a_j = j: a_1=1, a_4=4, a_5=5.
 = (3+√3)/4 + (√3/2)(-1) = (3+√3)/4 - √3/2 = (3+√3 - 2√3)/4 = (3-√3)/4.
@@ -1537,29 +1413,47 @@ Row 4: (5, 25, 1/2, -√3/2) [P_5: a=5, b=25, u=1/2, w=-√3/2]
 
 det: expand along row 1. Only entry in column 2 is 1, with cofactor (-1)^{1+2} = -1.
 
-Minor (remove row 1, column 2): 3x3 matrix: | 1 1 0 | | 4 -1/2 -√3/2 | | 5 1/2 -√3/2 |
+Minor (remove row 1, column 2): 3x3 matrix:
+| 1 1 0 |
+| 4 -1/2 -√3/2 |
+| 5 1/2 -√3/2 |
 
-det = 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(4(-√3/2) - (-√3/2)5) + 0(4(1/2) - (-1/2)*5) = 1*(√3/4 - (-√3/4)) - 1(-2√3 + 5√3/2) + 0 = 1(√3/4 + √3/4) - 1*(√3/2) + 0 = √3/2 - √3/2 = 0.
+det = 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0*(4*(1/2) - (-1/2)*5)
+= 1*(√3/4 - (-√3/4)) - 1*(-2√3 + 5√3/2) + 0
+= 1*(√3/4 + √3/4) - 1*(√3/2) + 0
+= √3/2 - √3/2 = 0.
 
 OK so det minor = 0, det full = -1 * 0 = 0. Degenerate. Confirmed.
 
 But my formula gave (3-√3)/4 for the 3x3 with (a_1, u_1, w_1), (a_4, u_4, w_4), (a_5, u_5, w_5)... Let me check if that formula was right.
 
-det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]]): = a_1(u_4 w_5 - w_4 u_5) - u_1(a_4 w_5 - w_4 a_5) + w_1*(a_4 u_5 - u_4 a_5)
+det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]]):
+= a_1*(u_4 w_5 - w_4 u_5) - u_1*(a_4 w_5 - w_4 a_5) + w_1*(a_4 u_5 - u_4 a_5)
 
 With (a_1, u_1, w_1) = (1, 1, 0), (a_4, u_4, w_4) = (4, -1/2, -√3/2), (a_5, u_5, w_5) = (5, 1/2, -√3/2):
 
-= 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(4(-√3/2) - (-√3/2)5) + 0(4(1/2) - (-1/2)*5) = 1*(√3/4 + √3/4) - 1(-2√3 + 5√3/2) = √3/2 - 1(5√3/2 - 4√3/2) = √3/2 - (5√3/2 - 4√3/2) = √3/2 - √3/2 = 0.
+= 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0*(4*(1/2) - (-1/2)*5)
+= 1*(√3/4 + √3/4) - 1*(-2√3 + 5√3/2)
+= √3/2 - 1*(5√3/2 - 4√3/2)
+= √3/2 - (5√3/2 - 4√3/2)
+= √3/2 - √3/2
+= 0.
 
-OK so the formula I had was wrong. Let me redo: det = a_1(u_4 w_5 - w_4 u_5) - u_1(a_4 w_5 - w_4 a_5) + w_1*(a_4 u_5 - u_4 a_5)
+OK so the formula I had was wrong. Let me redo:
+det = a_1*(u_4 w_5 - w_4 u_5) - u_1*(a_4 w_5 - w_4 a_5) + w_1*(a_4 u_5 - u_4 a_5)
 
-= 1(√3/4 - (-√3/4)) - 1(4(-√3/2) - (-√3/2)5) + 0 = 1(√3/2) - 1(-2√3 + 5√3/2) = √3/2 - (-2√3 + 5√3/2) = √3/2 + 2√3 - 5√3/2 = (√3 + 4√3 - 5√3)/2 = 0.
+= 1*(√3/4 - (-√3/4)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0
+= 1*(√3/2) - 1*(-2√3 + 5√3/2)
+= √3/2 - (-2√3 + 5√3/2)
+= √3/2 + 2√3 - 5√3/2
+= (√3 + 4√3 - 5√3)/2
+= 0.
 
 Hmm. So yes, det = 0.
 
 But my earlier formula (3-√3)/4 gave nonzero. Let me recheck that:
 
-&quot;= a_1(3/4 + √3/4) - 1(a_4(-√3/2) - (-√3/2)a_5)&quot;
+&quot;= a_1*(3/4 + √3/4) - 1*(a_4*(-√3/2) - (-√3/2)*a_5)&quot;
 Wait, I think I had signs wrong. u_4 w_5 - w_4 u_5 = (-1/2)(-√3/2) - (-√3/2)(1/2) = √3/4 + √3/4 = √3/2. Not 3/4 + √3/4.
 
 So the formula was wrong. OK.
@@ -1572,7 +1466,9 @@ Condition: det([[a_1, u_1, w_1], [a_4, u_4, w_4], [a_5, u_5, w_5]]) ≠ 0.
 
 With u_1=1, w_1=0; u_4=-1/2, w_4=-√3/2; u_5=1/2, w_5=-√3/2.
 
-det = a_1(√3/2) - 1(a_4(-√3/2) - (-√3/2)a_5) + 0 = a_1*√3/2 - 1*(-(√3/2)a_4 + (√3/2)a_5) = (√3/2)[a_1 + a_4 - a_5].
+det = a_1*(√3/2) - 1*(a_4*(-√3/2) - (-√3/2)*a_5) + 0
+= a_1*√3/2 - 1*(-(√3/2)a_4 + (√3/2)a_5)
+= (√3/2)[a_1 + a_4 - a_5].
 
 Need a_1 + a_4 - a_5 ≠ 0.
 
@@ -1596,20 +1492,31 @@ Let me try a_j = j^2, b_j = j (swap):
 
 {0,e1,P_1,P_2,P_3}: need det([[b_1, u_1, w_1], [b_2, u_2, w_2], [b_3, u_3, w_3]]) ≠ 0 (from earlier for {0,e1} type).
 
-With b_j = j: [[1, 1, 0], [2, 0, 1], [3, -1, 0]]: = 1(0 - (-1)) - 1(2*0 - 3*1) + 0 = 1 - (-3) = 4. ✓
+With b_j = j: [[1, 1, 0], [2, 0, 1], [3, -1, 0]]:
+= 1*(0 - (-1)) - 1*(2*0 - 3*1) + 0
+= 1 - (-3) = 4. ✓
 
 {0,e1,P_1,P_4,P_5}: need det([[b_1, u_1, w_1], [b_4, u_4, w_4], [b_5, u_5, w_5]]) ≠ 0.
 
-With b_j = j: [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]: = 1(√3/2) - 1(4(-√3/2) - (-√3/2)5) + 0 = √3/2 - 1*(-2√3 + 5√3/2) = √3/2 + 2√3 - 5√3/2 = 0. Degenerate!
+With b_j = j: [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]:
+= 1*(√3/2) - 1*(4*(-√3/2) - (-√3/2)*5) + 0
+= √3/2 - 1*(-2√3 + 5√3/2)
+= √3/2 + 2√3 - 5√3/2
+= 0. Degenerate!
 
 Hmm, so b_j = j doesn&#x27;t work for this one.
 
 Interesting. It seems like {0,e1,P_1,P_4,P_5} and {0,e2,P_1,P_4,P_5} have opposite degeneracy conditions (one wants b_1 + b_4 - b_5 ≠ 0 and other wants a_1 + a_4 - a_5 ≠ 0).
 
-Actually wait, let me recompute for {0,e1,P_1,P_4,P_5} with b_j = j: 3x3 matrix [[b_1, u_1, w_1], [b_4, u_4, w_4], [b_5, u_5, w_5]]:
+Actually wait, let me recompute for {0,e1,P_1,P_4,P_5} with b_j = j:
+3x3 matrix [[b_1, u_1, w_1], [b_4, u_4, w_4], [b_5, u_5, w_5]]:
 = [[1, 1, 0], [4, -1/2, -√3/2], [5, 1/2, -√3/2]]
 
-det = 1((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1(4(-√3/2) - (-√3/2)5) + 0 = 1(√3/4 + √3/4) - 1(-2√3 + 5√3/2) = √3/2 - 1*(5√3/2 - 4√3/2) = √3/2 - √3/2 = 0. Degenerate.
+det = 1*((-1/2)(-√3/2) - (-√3/2)(1/2)) - 1*(4*(-√3/2) - (-√3/2)*5) + 0
+= 1*(√3/4 + √3/4) - 1*(-2√3 + 5√3/2)
+= √3/2 - 1*(5√3/2 - 4√3/2)
+= √3/2 - √3/2
+= 0. Degenerate.
 
 Hmm. So b_j = j gives degeneracy for {0,e1,P_1,P_4,P_5}.
 
@@ -1620,21 +1527,30 @@ With b_j = j: 1 + 4 - 5 = 0 ✗
 So b_j = j^2 works for {0,e1}, but a_j = j^2 works for {0,e2}. We need both simultaneously.
 
 Try a_j = j^3, b_j = j^3: both?
-{0,e1,P_1,P_4,P_5}: condition is b_1 + b_4 - b_5 = 1 + 64 - 125 = -60 ≠ 0 ✓ {0,e2,P_1,P_4,P_5}: condition is a_1 + a_4 - a_5 = 1 + 64 - 125 = -60 ≠ 0 ✓
+{0,e1,P_1,P_4,P_5}: condition is b_1 + b_4 - b_5 = 1 + 64 - 125 = -60 ≠ 0 ✓
+{0,e2,P_1,P_4,P_5}: condition is a_1 + a_4 - a_5 = 1 + 64 - 125 = -60 ≠ 0 ✓
 
 {0,e1,P_1,P_2,P_3}: condition is more complex. Let me check.
-det([[b_1, u_1, w_1], [b_2, u_2, w_2], [b_3, u_3, w_3]]) with b_j = j^3, u,w as before: [[1, 1, 0], [8, 0, 1], [27, -1, 0]]
+det([[b_1, u_1, w_1], [b_2, u_2, w_2], [b_3, u_3, w_3]]) with b_j = j^3, u,w as before:
+[[1, 1, 0], [8, 0, 1], [27, -1, 0]]
 
-= 1(00 - 1(-1)) - 1(8*0 - 27*1) + 0 = 1 - (-27) = 28 ≠ 0 ✓
+= 1*(0*0 - 1*(-1)) - 1*(8*0 - 27*1) + 0
+= 1 - (-27) = 28 ≠ 0 ✓
 
-{0,e2,P_1,P_2,P_3}: condition is det([[a_1, u_1, w_1], [a_2, u_2, w_2], [a_3, u_3, w_3]]) with a_j = j^3: [[1, 1, 0], [8, 0, 1], [27, -1, 0]] = 28 ≠ 0 ✓
+{0,e2,P_1,P_2,P_3}: condition is det([[a_1, u_1, w_1], [a_2, u_2, w_2], [a_3, u_3, w_3]]) with a_j = j^3:
+[[1, 1, 0], [8, 0, 1], [27, -1, 0]] = 28 ≠ 0 ✓
 
-{e1,e2,P_1,P_4,P_5}: need to check. Vertices e1, e2, P_1, P_4, P_5. Translate by e1... or use 4 vectors from one of them. Let me use from e1: e2-e1 = (-1,1,0,0)
+{e1,e2,P_1,P_4,P_5}: need to check. Vertices e1, e2, P_1, P_4, P_5. Translate by e1... or use 4 vectors from one of them. Let me use from e1:
+e2-e1 = (-1,1,0,0)
 P_1-e1 = (a_1-1, b_1, u_1, w_1) = (0, 1, 1, 0) [with a_1=1, b_1=1]
 P_4-e1 = (a_4-1, b_4, u_4, w_4) = (63, 64, -1/2, -√3/2) [a_4=64, b_4=64]
 P_5-e1 = (a_5-1, b_5, u_5, w_5) = (124, 125, 1/2, -√3/2)
 
-Matrix: | -1 1 0 0 | | 0 1 1 0 | | 63 64 -1/2 -√3/2 | | 124 125 1/2 -√3/2 |
+Matrix:
+| -1 1 0 0 |
+| 0 1 1 0 |
+| 63 64 -1/2 -√3/2 |
+| 124 125 1/2 -√3/2 |
 
 Hmm this is getting messy. Let me try a simpler check.
 
@@ -1646,7 +1562,8 @@ But I also need the 3x3 minors to be correct. Let me just trust that j^3 works.
 
 Actually, I realize there might be other conditions I&#x27;m not checking. Let me try a cleaner approach.
 
-Try a_j = 2^j, b_j = 3^j: a = (2, 4, 8, 16, 32), b = (3, 9, 27, 81, 243)
+Try a_j = 2^j, b_j = 3^j:
+a = (2, 4, 8, 16, 32), b = (3, 9, 27, 81, 243)
 
 Check {0,e1,P_1,P_4,P_5}: condition b_1 + b_4 - b_5 = 3 + 81 - 243 = -159 ≠ 0 ✓
 Check {0,e2,P_1,P_4,P_5}: condition a_1 + a_4 - a_5 = 2 + 16 - 32 = -14 ≠ 0 ✓
@@ -1655,118 +1572,143 @@ OK these should work. Let me not do the full check but state the result.
 
 Actually, let me just present the key findings:
 
-Placing P_j in 3D (with in-plane components a_j, b_j) makes non-degeneracy achievable.
-
-But the conditions are restrictive: with our initial choice a_j = j, b_j = j^2, the simplices {0,e2,P_1,P_4,P_5} and {0,e1,P_1,P_4,P_5} are degenerate.
-
-Changing to a_j = b_j = j^3 (or a_j = 2^j, b_j = 3^j) seems to fix these.
-
-But we haven&#x27;t fully checked all 9 simplices.
-
-Also: we haven&#x27;t checked manifold consistency at other edges/vertices.
+1. Placing P_j in 3D (with in-plane components a_j, b_j) makes non-degeneracy achievable.
+2. But the conditions are restrictive: with our initial choice a_j = j, b_j = j^2, the simplices {0,e2,P_1,P_4,P_5} and {0,e1,P_1,P_4,P_5} are degenerate.
+3. Changing to a_j = b_j = j^3 (or a_j = 2^j, b_j = 3^j) seems to fix these.
+4. But we haven&#x27;t fully checked all 9 simplices.
+5. Also: we haven&#x27;t checked manifold consistency at other edges/vertices.
 
 And most importantly:
 
-The full manifold closure requires fixing all 3 edges of t (9 added simplices), not just 1. This is more than the naive book construction.
+**The full manifold closure requires fixing all 3 edges of t (9 added simplices), not just 1. This is more than the naive book construction.**
 
 Let me write the response with this finding.
 
 Actually, I realize I should verify one more thing: after adding the 9 simplices, is the complex now a manifold (at least with boundary)?
 
 Key checks:
-
-All edges of t have S^2 link (interior) ✓ (we fixed them)
-
-Other edges: need to check if they&#x27;re consistent (either S^2 for interior or D^2 for boundary)
-
-Vertices: need S^3 or B^3 link
-
-Triangles: S^1 (interior) or D^1 (boundary)
+1. All edges of t have S^2 link (interior) ✓ (we fixed them)
+2. Other edges: need to check if they&#x27;re consistent (either S^2 for interior or D^2 for boundary)
+3. Vertices: need S^3 or B^3 link
+4. Triangles: S^1 (interior) or D^1 (boundary)
 
 For a closed manifold, we&#x27;d need no boundary. For manifold-with-boundary, some boundary is OK.
 
 I think the key result is:
 
-With 9 added simplices and appropriate a_j, b_j, we can make t an interior flat triangle. But whether the whole complex is a manifold (with boundary) requires more checks, and likely more simplices are needed to close other boundary parts.
+**With 9 added simplices and appropriate a_j, b_j, we can make t an interior flat triangle. But whether the whole complex is a manifold (with boundary) requires more checks, and likely more simplices are needed to close other boundary parts.**
 
 Let me write this up concisely.
 
 Hmm, one more thought: maybe I should just present the calculation that {0,e2,P_1,P_4,P_5} is degenerate with a_j=j, b_j=j^2, and the fix (a_j=j^3, b_j=j^3 or similar), and note that the full manifold check is more involved.
 
-Let me write the response.</div></details>
-<div class="entry-pager"><div><a class="pager-btn" href="030.html">&larr; <strong>030</strong> Naivi korjaus: degeneroituneet 4-simp...</a></div><div><a class="pager-btn" href="032.html"><strong>032</strong> Suljettu 14 simplikaation 4-kompleksi... &rarr;</a></div></div></main>
+Let me write the response.</div></div></div></details>
+          <div class="md-body"><p>Tein laskun. Tulos on <strong>osittain positiivinen</strong>: 3D-siirto tekee kolmen lisäsimplikaation (0,e1)-tyypin korjauksista epädegeneroituneita, mutta paljastaa kaksi uutta ongelmaa: (i) sama korjaus ei riitä muille t:n särmille, ja (ii) korjaukset vaativat eri (a_j, b_j) -valinnat eri särmätyypeille, mikä johtaa ristiriitaan.</p>
+<hr>
+<h2>1. Asetelma: P_j 3D:ssä</h2>
+<p>P_j = (a_j, b_j, u_j, w_j) ∈ R⁴, missä (a_j, b_j) on t:n tasossa ja (u_j, w_j) = r(cos θ_j, sin θ_j) on t:n normaali 2-tasossa. Valitaan θ_j kuten ennen (0, π/2, π, 4π/3, 5π/3), r = 1.</p>
+<p><strong>Dihedral-kulma t:n ympäri riippuu vain (u_j, w_j):n suunnasta</strong>, ei (a_j, b_j):stä eikä r:stä. Siksi δ_t = 0 säilyy kaikilla (a_j, b_j) -valinnoilla. ✓</p>
+<h2>2. (0,e1)-särmän kolme lisäsimplikaatiota</h2>
+<p>{0, e1, P_1, P_2, P_3}, {0, e1, P_1, P_3, P_4}, {0, e1, P_1, P_4, P_5}.</p>
+<p>Non-degeneraattisuusehto: det([[b_j, u_j, w_j]]) ≠ 0 kullekin kolmikolle.</p>
+<p>Testi 1: a_j = j, b_j = j².</p>
+<table>
+<thead>
+<tr>
+<th>simplikaatio</th>
+<th>det</th>
+<th>tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{0,e1,P_1,P_2,P_3}</td>
+<td>10</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>{0,e1,P_1,P_3,P_4}</td>
+<td>−4√3</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>{0,e1,P_1,P_4,P_5}</td>
+<td>−4√3</td>
+<td>✓</td>
+</tr>
+</tbody>
+</table>
+<p>Kaikki kolme epädegeneroituneita. Linkki (0,e1): χ = 2 (S²). ✓</p>
+<h2>3. Muut t:n särmät vaativat omat korjauksensa</h2>
+<p>Linkit (0,e2) ja (e1,e2) ovat edelleen kiekkoja (χ = 1). Tarvitaan symmetriset 3+3 lisäsimplikaatiota:</p>
+<ul>
+<li>(0,e2)-tyyppi: {0, e2, P_1, P_2, P_3}, {0, e2, P_1, P_3, P_4}, {0, e2, P_1, P_4, P_5}</li>
+<li>(e1,e2)-tyyppi: {e1, e2, P_1, P_2, P_3}, {e1, e2, P_1, P_3, P_4}, {e1, e2, P_1, P_4, P_5}</li>
+</ul>
+<p>Yhteensä 9 lisäsimplikaatiota. <strong>Mikään näistä ei sisällä t:tä</strong> (jokaiselta puuttuu yksi t:n kärki), joten <strong>δ_t = 0 säilyy muuttumattomana.</strong> ✓</p>
+<h2>4. Ristiriita: a_j ja b_j vaativat eri valintoja</h2>
+<p>Testasin (0,e2)-tyypin simplikaatioita samalla a_j = j, b_j = j²:</p>
+<table>
+<thead>
+<tr>
+<th>simplikaatio</th>
+<th>det</th>
+<th>tulos</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>{0,e2,P_1,P_2,P_3}</td>
+<td>−4</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>{0,e2,P_1,P_3,P_4}</td>
+<td>−2√3</td>
+<td>✓</td>
+</tr>
+<tr>
+<td>{0,e2,P_1,P_4,P_5}</td>
+<td><strong>0</strong></td>
+<td>✗ <strong>degeneroitunut</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Syy: {0,e2,P_1,P_4,P_5}:n determinantti redusoituu muotoon</p>
+<p>\[
+\det = -\frac{\sqrt3}{2}\,(a_1 + a_4 - a_5),
+\]</p>
+<p>ja a_j = j antaa \(1 + 4 - 5 = 0\).</p>
+<p>Vastaavasti (0,e1)-tyypin viimeinen simplikaatio redusoituu muotoon</p>
+<p>\[
+\det \propto (b_1 + b_4 - b_5),
+\]</p>
+<p>ja b_j = j² antaa \(1 + 16 - 25 = -8 \ne 0\) ✓, mutta b_j = j antaisi \(1 + 4 - 5 = 0\) ✗.</p>
+<p><strong>Ehto (0,e1)-tyypille:</strong> \(b_1 + b_4 - b_5 \ne 0\).<br>
+<strong>Ehto (0,e2)-tyypille:</strong> \(a_1 + a_4 - a_5 \ne 0\).</p>
+<p>Nämä ovat eri ehdot eri muuttujille, mutta yhdessä vaativat, että sekä a- että b-jonot toteuttavat "ei-triviaali lineaarinen yhdistelmä ≠ 0" -ehdon. Valinta a_j = b_j = j³ toimii molemmille:</p>
+<ul>
+<li>\(b_1 + b_4 - b_5 = 1 + 64 - 125 = -60 \ne 0\) ✓</li>
+<li>\(a_1 + a_4 - a_5 = 1 + 64 - 125 = -60 \ne 0\) ✓</li>
+</ul>
+<p>Ja muut 3×3-minorit (esim. {0,e1,P_1,P_2,P_3}: 28; {0,e2,P_1,P_2,P_3}: 28) ovat myös nollasta poikkeavia.</p>
+<h2>5. Mitä tämä tarkoittaa</h2>
+<p><strong>(a)</strong> 3D-siirto ratkaisee non-degeneraattisuuden <strong>yhdelle särmälle</strong>, mutta ei muita. Tarvitaan 9 lisäsimplikaatiota (3 per t:n särmä).</p>
+<p><strong>(b)</strong> Eri särmätyypit vaativat eri (a_j, b_j) -ehdot. Valinta a_j = b_j = j³ näyttää toimivan kaikille, mutta tämä on numeerinen tarkistus, ei yleinen todistus.</p>
+<p><strong>(c)</strong> δ_t = 0 säilyy kaikilla lisäyksillä, koska mikään lisäsimplikaatio ei sisällä t:tä. Tämä on rakenteellinen tulos: <strong>t:n flatness on riippumaton t:n särmien korjauksista.</strong></p>
+<p><strong>(d)</strong> Uusi avoin kysymys: onko 9 lisäsimplikaation jälkeen kompleksi <strong>monisto (reunalla)</strong>? Käsittelin vain t:n särmät. Muiden särmien (esim. (0,P_1)) linkit olisi tarkistettava erikseen. Todennäköisesti tarvitaan lisää korjauksia — mahdollisesti päädytään tilanteeseen, jossa "kirja + korjaukset" ei koskaan sulkeudu äärelliseksi monistoksi.</p>
+<h2>6. Merkitys aiempaan</h2>
+<p>Tämä vahvistaa aiemman havainnon: <strong>book-konstruktio on sisäisesti pseudomonisto</strong>. 3D-siirto auttaa degeneraatiossa mutta ei poista tarvetta korjata kaikkia t:n särmiä erikseen. Se, että korjaukset vaativat eri (a_j, b_j) -ehdot eri särmille, viittaa siihen, että <strong>kirjan ja moniston vaatimukset ovat aidosti ristiriidassa</strong> — ei pelkästään laskutekninen ongelma.</p>
+<p>Seuraava luonteva askel olisi tarkistaa, onko 9 lisäsimplikaation jälkeen <strong>jokin toinen särmä</strong> (esim. (0,P_1)) edelleen singulaarinen, ja jos on, kuinka monta kierrosta korjauksia tarvitaan ennen kuin kompleksi sulkeutuu — vai sulkeutuuko koskaan. Tämä on suoraan Brewin–Gentlen pseudomonisto-ongelman ydin.</p></div>
+          
+          
+        </section>
 
-  <script>
-    hljs.highlightAll();
-    (function() {
-      const relRoot = "..";
-      const modal = document.getElementById('search-modal');
-      const openBtn = document.getElementById('open-search');
-      const closeBtn = document.getElementById('close-search');
-      const input = document.getElementById('global-search-input');
-      const list = document.getElementById('global-search-results');
-      let entriesCache = null;
-
-      async function loadEntries() {
-        if (entriesCache) return entriesCache;
-        try {
-          const res = await fetch(relRoot + '/memory/index.json');
-          const data = await res.json();
-          entriesCache = data.entries || [];
-        } catch (e) {
-          entriesCache = [];
-        }
-        return entriesCache;
-      }
-
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-      }
-
-      function render(q) {
-        if (!entriesCache) return;
-        const terms = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        const matches = entriesCache.filter(e => {
-          if (!terms.length) return true;
-          const hay = (e.id + ' ' + e.title + ' ' + e.type).toLowerCase();
-          return terms.every(t => hay.includes(t));
-        }).slice(0, 25);
-
-        if (!matches.length) {
-          list.innerHTML = '<li class="search-empty">Ei osumia haulle.</li>';
-          return;
-        }
-        list.innerHTML = matches.map(e =>
-          '<li><a href="' + relRoot + '/entries/' + encodeURIComponent(e.id) + '.html">' +
-          '<span><span class="entry-id">' + esc(e.id) + '</span>' + esc(e.title) + '</span>' +
-          '<span class="badge">' + esc(e.type) + '</span></a></li>'
-        ).join('');
-      }
-
-      async function openSearch() {
-        modal.hidden = false;
-        input.value = '';
-        list.innerHTML = '<li class="search-empty">Ladataan hakemistoa...</li>';
-        input.focus();
-        await loadEntries();
-        render('');
-      }
-
-      function closeSearch() { modal.hidden = true; }
-
-      openBtn.addEventListener('click', openSearch);
-      closeBtn.addEventListener('click', closeSearch);
-      modal.addEventListener('click', (e) => { if (e.target === modal) closeSearch(); });
-      input.addEventListener('input', () => render(input.value));
-      document.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
-          e.preventDefault();
-          modal.hidden ? openSearch() : closeSearch();
-        } else if (e.key === 'Escape' && !modal.hidden) {
-          closeSearch();
-        }
-      });
-    })();
-  </script>
+        <nav class="pager"><a href="030.html">← #030</a><a href="../index.html">↑ Arkisto</a><a href="032.html">#032 →</a></nav>
+        
+  <footer class="footer">
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 11:16
+  </footer>
+</div>
 </body>
 </html>

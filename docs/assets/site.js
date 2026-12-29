@@ -112,3 +112,46 @@ document.addEventListener('DOMContentLoaded', () => {
     hydrateLiveStats();
   }
 });
+
+async function copyRexContext(btn) {
+  if (!btn) return;
+  const targetId = btn.dataset.rexTarget;
+  const previewId = btn.dataset.rexPreview;
+  const src = targetId ? document.getElementById(targetId) : null;
+  if (!src) return;
+  const text = src.textContent || '';
+  let ok = false;
+  if (navigator.clipboard && window.isSecureContext) {
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (_) {}
+  }
+  if (!ok) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { ok = document.execCommand('copy'); } catch (_) {}
+    document.body.removeChild(ta);
+  }
+  if (!ok && previewId) {
+    const det = document.getElementById(previewId);
+    if (det) {
+      det.open = true;
+      det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+  }
+  const orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  const okMsg = btn.dataset.copiedLabel || '✓ Kopioitu!';
+  const failMsg = btn.dataset.failLabel || '⚠ Kopioi esikatselusta';
+  btn.textContent = ok ? okMsg : failMsg;
+  if (ok) btn.classList.add('copied');
+  setTimeout(() => {
+    btn.textContent = orig;
+    btn.classList.remove('copied');
+  }, 2400);
+}

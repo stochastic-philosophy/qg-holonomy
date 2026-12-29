@@ -1,5 +1,6 @@
 Let's continue the research project: Quantum Gravity — Holonomy and 4D Regge Calculus.
 The full external research memory and log are published in this GitHub Pages archive (original primary logs in Finnish, English overview available).
+Glossary: Conversation = continuous thread · Turn = user prompt + model response · Message = single participant's message · Meta turn = administrative turn. Citation: Conversation · Turn NNN · Prompt / Response (machine key: turn_key).
 
 Please read these bootstrap files first:
 - Current state (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
@@ -13,7 +14,7 @@ Curated summaries:
 - Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
 - Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
 
-Most recent 5 research turns (clean .md files):
+Most recent 5 turns (clean .md files):
 - [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
 - [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
 - [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb

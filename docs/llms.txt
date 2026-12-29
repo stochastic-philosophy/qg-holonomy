@@ -2,9 +2,17 @@
 
 > Holonomia → kaarevuus → suljettu 4-kompleksi ja 21D-itsesimilaarisuus
 
+## Sanasto / Glossary
+- Keskustelu (Conversation): Yksi yhtenäinen keskusteluketju (esim. MATG 01).
+- Vuoro (Turn): Yhden käyttäjän kehotteen (Kehote / Prompt) ja kielimallin vastauksen (Vastaus / Response) muodostama kokonaisuus.
+- Viesti (Message): Yksittäisen osapuolen tuottama viesti.
+- Metavuoro (Meta turn): Keskustelun hallinnointia tai teknisiä järjestelyjä käsittelevä vuoro (`is_meta: true`).
+- Viittaus / Citation: `Keskustelu · Vuoro NNN · Kehote / Vastaus` (koneellinen tunniste: `turn_key`).
+
 ## Käynnistysmuisti / Bootstrap Memory (read these first)
 - [CURRENT_STATE.md (FI)](https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md): Verifioitu tilannekuva, tulokset ja seuraavat askeleet
 - [DECISION_TREE.md (FI)](https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md): Päätöspuu, hylätyt haarat ja avoimet paluupisteet
+- [KONTEKSTOI_PROMPT.md (FI)](https://stochastic-philosophy.github.io/qg-holonomy/memory/KONTEKSTOI_PROMPT.md): Lähtötilanteen lukukuittauskehote
 - [English Web Archive](https://stochastic-philosophy.github.io/qg-holonomy/en/index.html): Human-readable English version of this archive
 - [index.json](https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json): Machine-readable index (64 turns)
 - [sources.json](https://stochastic-philosophy.github.io/qg-holonomy/memory/sources.json): Deduplicated source index (15 unique URLs)
@@ -14,68 +22,68 @@
 - [Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne](https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md)
 - [Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto](https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md)
 
-## Merkinnät (puhtaat koneluettavat MD-tiedostot)
-- [#001] Kahden massattoman hiukkasen invariantti massa (keskustelu I): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/001.md
-- [#002] Systeemin kollektiiviset ja relationaaliset suureet: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/002.md
-- [#003] Kolmen hiukkasen muuttuvat etäisyydet ja suunnat: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/003.md
-- [#004] Comoving-koordinaatit ja geodeettinen poikkeama: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/004.md
-- [#005] Aika-avaruuden itsevuorovaikutus ja epälineaarisuus: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/005.md
-- [#006] Compton-taajuus, Penrosen kello ja Colab-reunaehdot: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/006.md
-- [#007] Kvanttimekaniikan ja gravitaation välisten yhteyksien tutkimusohjelman analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/007.md
-- [#008] Roolin selvennys: tutkimusohjelma, ei valmis teoria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/008.md
-- [#009] Vertaisarviointimoodin purku ja tutkimusohjelma: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/009.md
-- [#010] Vaihtoehto 5: Kolmen kubitin holonomia-toymalli: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/010.md
-- [#011] Constraint-avaruus ja korrelaatioetäisyys: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/011.md
-- [#012] Q4: Kärkikaarevuus ei synny kolmiossa → tetraedri: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/012.md
-- [#013] Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/013.md
-- [#014] Holonomia kärjen 1 ympäri ja projektion normivuoto: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/014.md
-- [#015] Q4f: Ei ei-triviaalia τ:ta unitaariselle projektiolle: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/015.md
-- [#016] Dressattu holonomia ja LQG-analogian katkeaminen: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/016.md
-- [#017] Z₂-hilagauge-teoria ja paikallinen gauge-symmetria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/017.md
-- [#018] 2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/018.md
-- [#019] Q7b: Siirtymä 3+1D:hen ja 4-simplikaation Regge-toiminto: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/019.md
-- [#020] Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/020.md
-- [#021] EPRL-amplitudin asymptotiikka ja Regge-vaihe: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/021.md
-- [#022] Raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/022.md
-- [#023] Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/023.md
-- [#024] Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/024.md
-- [#025] Q7b16: 4D-jatkuvuusraja — dihedral-kulma ei skaalaa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/025.md
-- [#026] Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/026.md
-- [#027] (4,0)-kirja: ensimmäinen eksplisiittinen flat-kolmio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/027.md
-- [#028] Yhteenveto I (001–028): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/028.md
-- [#029] Q7b24: (2,3)-sekakirja ja pseudomonistostatus (χ = 1): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/029.md
-- [#030] Naivi korjaus: degeneroituneet 4-simplikaatiot 2-tasossa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/030.md
-- [#031] 3D-siirto (a_j, b_j) = j³ purkaa degeneraation: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/031.md
-- [#032] Suljettu 14 simplikaation 4-kompleksi (χ = 2, 9 korjausta): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/032.md
-- [#033] Q7b30: Muiden kolmioiden δ_T ja P₁:n epäsymmetria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/033.md
-- [#034] j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/034.md
-- [#035] j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/035.md
-- [#036] 40 kolmion luokittelu käsin (kumottu kohdassa 040): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/036.md
-- [#037] Kaikkien 40 kolmion pinta-alat ja karkea S_Regge-arvio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/037.md
-- [#038] Käsinlaskun virhe ja Python-koodi 40 kolmiolle [Colab: qg_038_regge_action_full_spectrum.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/038.md
-- [#039] Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/039.md
-- [#040] Python-koodi (a_j, b_j)-herkkyystestille [Colab: qg_039_ab_coordinate_sensitivity.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/040.md
-- [#041] Geometrisen flatness-ilmiön topologinen luonne ja kulmarakenteiden analyysi [Colab: qg_040_phi_angle_perturbations.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/041.md
-- [#042] Flat-kolmioiden robustisuus ja geometriset rajoitteet perturbaatioanalyysissä: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/042.md
-- [#043] Uuden keskustelun aloitus ja GitHub Pages -muistin testaus (keskustelu II) [META]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/043.md
-- [#044] Tilannekuvan varmistus ja jatkosuunnitelma A → B → C → D (keskustelu II): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/044.md
-- [#045] Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1] [Colab: qg_044_two_perturbations_and_phi1_scan.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/045.md
-- [#046] Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/046.md
-- [#047] Python-koodi (A2+B): Tarkat 1D-transitiot, siirtosymmetria ja 2D-skannaus [Colab: qg_045_exact_1d_transitions_and_2d_scan.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/047.md
-- [#048] Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/048.md
-- [#049] Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi [Colab: qg_046_s4_topology_verification.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/049.md
-- [#050] Analyysi (C): Kompleksi verifioitu S⁴:ksi + Koodi (D): Regge-stationaarisuus [Colab: qg_047_regge_equations_and_stationarity.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/050.md
-- [#051] Analyysi (D): Perustaso ei stationaarinen; Λ=0 pakenee degeneraatteihin: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/051.md
-- [#052] Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio) [Colab: qg_048_lambda_expanded_regge_action.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/052.md
-- [#053] Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio [Colab: qg_048_v2_lambda_expanded_regge_action.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/053.md
-- [#054] Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi [Colab: qg_049_volume_constrained_minimization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/054.md
-- [#055] Analyysi (F): S ∝ V₄ itsesimilaari perhe ja flat=8-lokaaliminimi + Koodi (G): Geometrian karakterisointi [Colab: qg_050_geometry_characterization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/055.md
-- [#056] Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit [Colab: qg_051_hessian_and_symmetry_group.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/056.md
-- [#057] Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D [Colab: qg_052_lagrangian_hessian_and_20d.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/057.md
-- [#058] Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi [Colab: qg_053_20d_minimum_verification.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/058.md
-- [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti [Colab: qg_054_v4_scaling_test.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md
-- [#060] Konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä [META]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/060.md
-- [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) [Colab: qg_055_scale_invariant_21d_parametrization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md
-- [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) [Colab: qg_056_21d_characterization_and_multistart.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md
-- [#063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
-- [#064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md
+## Vuorot / Turns (puhtaat koneluettavat MD-tiedostot)
+- [Vuoro 001] Kahden massattoman hiukkasen invariantti massa (keskustelu I): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/001.md
+- [Vuoro 002] Systeemin kollektiiviset ja relationaaliset suureet: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/002.md
+- [Vuoro 003] Kolmen hiukkasen muuttuvat etäisyydet ja suunnat: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/003.md
+- [Vuoro 004] Comoving-koordinaatit ja geodeettinen poikkeama: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/004.md
+- [Vuoro 005] Aika-avaruuden itsevuorovaikutus ja epälineaarisuus: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/005.md
+- [Vuoro 006] Compton-taajuus, Penrosen kello ja Colab-reunaehdot: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/006.md
+- [Vuoro 007] Kvanttimekaniikan ja gravitaation välisten yhteyksien tutkimusohjelman analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/007.md
+- [Vuoro 008] Roolin selvennys: tutkimusohjelma, ei valmis teoria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/008.md
+- [Vuoro 009] Vertaisarviointimoodin purku ja tutkimusohjelma: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/009.md
+- [Vuoro 010] Vaihtoehto 5: Kolmen kubitin holonomia-toymalli: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/010.md
+- [Vuoro 011] Constraint-avaruus ja korrelaatioetäisyys: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/011.md
+- [Vuoro 012] Q4: Kärkikaarevuus ei synny kolmiossa → tetraedri: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/012.md
+- [Vuoro 013] Neljän kubitin tetraedri, dispenoidi ja metriikkaongelma: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/013.md
+- [Vuoro 014] Holonomia kärjen 1 ympäri ja projektion normivuoto: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/014.md
+- [Vuoro 015] Q4f: Ei ei-triviaalia τ:ta unitaariselle projektiolle: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/015.md
+- [Vuoro 016] Dressattu holonomia ja LQG-analogian katkeaminen: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/016.md
+- [Vuoro 017] Z₂-hilagauge-teoria ja paikallinen gauge-symmetria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/017.md
+- [Vuoro 018] 2+1D ISO(2,1)-holonomia ja eksakti Regge-reduktio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/018.md
+- [Vuoro 019] Q7b: Siirtymä 3+1D:hen ja 4-simplikaation Regge-toiminto: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/019.md
+- [Vuoro 020] Ashtekar-muuttujat, spin-verkko ja SU(2)-trace-kaava: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/020.md
+- [Vuoro 021] EPRL-amplitudin asymptotiikka ja Regge-vaihe: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/021.md
+- [Vuoro 022] Raja γ → i: eksponentiaalinen kasvu ja epäunitäärisyys: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/022.md
+- [Vuoro 023] Q7b10: δ_t kinemaattisena operaattorina (Weyl-analogia): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/023.md
+- [Vuoro 024] Q7b11: Relationaalinen δ(k) ja triangulaatioriippuvuus: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/024.md
+- [Vuoro 025] Q7b16: 4D-jatkuvuusraja — dihedral-kulma ei skaalaa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/025.md
+- [Vuoro 026] Q7b20: Oikea 4-simplikaatio ja paikallinen δ_t = 0: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/026.md
+- [Vuoro 027] (4,0)-kirja: ensimmäinen eksplisiittinen flat-kolmio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/027.md
+- [Vuoro 028] Yhteenveto I (001–028): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/028.md
+- [Vuoro 029] Q7b24: (2,3)-sekakirja ja pseudomonistostatus (χ = 1): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/029.md
+- [Vuoro 030] Naivi korjaus: degeneroituneet 4-simplikaatiot 2-tasossa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/030.md
+- [Vuoro 031] 3D-siirto (a_j, b_j) = j³ purkaa degeneraation: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/031.md
+- [Vuoro 032] Suljettu 14 simplikaation 4-kompleksi (χ = 2, 9 korjausta): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/032.md
+- [Vuoro 033] Q7b30: Muiden kolmioiden δ_T ja P₁:n epäsymmetria: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/033.md
+- [Vuoro 034] j = 2 eksakti algebrallinen todistus ja j = 1 syklipomppu: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/034.md
+- [Vuoro 035] j = 3 eksakti todistus; j = 4 ja j = 5 ei-flateja: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/035.md
+- [Vuoro 036] 40 kolmion luokittelu käsin (kumottu kohdassa 040): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/036.md
+- [Vuoro 037] Kaikkien 40 kolmion pinta-alat ja karkea S_Regge-arvio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/037.md
+- [Vuoro 038] Käsinlaskun virhe ja Python-koodi 40 kolmiolle [Colab: qg_038_regge_action_full_spectrum.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/038.md
+- [Vuoro 039] Regge-toiminnon laskenta ja flattien kolmioiden rakenteellinen analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/039.md
+- [Vuoro 040] Python-koodi (a_j, b_j)-herkkyystestille [Colab: qg_039_ab_coordinate_sensitivity.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/040.md
+- [Vuoro 041] Geometrisen flatness-ilmiön topologinen luonne ja kulmarakenteiden analyysi [Colab: qg_040_phi_angle_perturbations.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/041.md
+- [Vuoro 042] Flat-kolmioiden robustisuus ja geometriset rajoitteet perturbaatioanalyysissä: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/042.md
+- [Vuoro 043] Uuden keskustelun aloitus ja GitHub Pages -muistin testaus (keskustelu II) [METAVUORO]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/043.md
+- [Vuoro 044] Tilannekuvan varmistus ja jatkosuunnitelma A → B → C → D (keskustelu II): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/044.md
+- [Vuoro 045] Python-koodi (A+B): Kaksi perturbaatiota ja φ₁-skannaus [-1, +1] [Colab: qg_044_two_perturbations_and_phi1_scan.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/045.md
+- [Vuoro 046] Analyysi (A+B): Sama 4 uutta flatia (φ₁−φ₃) ja 3-vaiheinen φ₁-faasikaavio: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/046.md
+- [Vuoro 047] Python-koodi (A2+B): Tarkat 1D-transitiot, siirtosymmetria ja 2D-skannaus [Colab: qg_045_exact_1d_transitions_and_2d_scan.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/047.md
+- [Vuoro 048] Analyysi (A2+B): Universaalit rajat (−0.449, +0.502) ja 2D-flatnessin 3 hierarkiatasoa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/048.md
+- [Vuoro 049] Python-koodi (C): 14-simplikaation 4-kompleksin topologiaverifiointi [Colab: qg_046_s4_topology_verification.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/049.md
+- [Vuoro 050] Analyysi (C): Kompleksi verifioitu S⁴:ksi + Koodi (D): Regge-stationaarisuus [Colab: qg_047_regge_equations_and_stationarity.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/050.md
+- [Vuoro 051] Analyysi (D): Perustaso ei stationaarinen; Λ=0 pakenee degeneraatteihin: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/051.md
+- [Vuoro 052] Python-koodi (E): Λ-laajennettu Regge-toiminto (rajaamaton versio) [Colab: qg_048_lambda_expanded_regge_action.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/052.md
+- [Vuoro 053] Analyysi (E): Rajoittamaton −2ΛV₄ karkaa + Koodi (E-fix): Rajattu Λ-versio [Colab: qg_048_v2_lambda_expanded_regge_action.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/053.md
+- [Vuoro 054] Analyysi (E-fix): Pyöreä S⁴ on S_Λ:n satula + Koodi (F): Volyymirajoitettu minimointi [Colab: qg_049_volume_constrained_minimization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/054.md
+- [Vuoro 055] Analyysi (F): S ∝ V₄ itsesimilaari perhe ja flat=8-lokaaliminimi + Koodi (G): Geometrian karakterisointi [Colab: qg_050_geometry_characterization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/055.md
+- [Vuoro 056] Analyysi (G): Emergentti Z₂-symmetria (2 5)(3 4) ja 6/6 AB-flat + Koodi (H): Hessian ja automorfismit [Colab: qg_051_hessian_and_symmetry_group.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/056.md
+- [Vuoro 057] Analyysi (H): Molemmat 15D-pisteet satuloita ilman λH_V-termiä + Koodi (I): Lagrangen Hessian ja 20D [Colab: qg_052_lagrangian_hessian_and_20d.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/057.md
+- [Vuoro 058] Analyysi (I): λH_V korjasi 15D-diagnoosin; 20D pudotti S:n −51 % + Koodi (J): 20D-verifiointi [Colab: qg_053_20d_minimum_verification.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/058.md
+- [Vuoro 059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti [Colab: qg_054_v4_scaling_test.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md
+- [Vuoro 060] Konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä [METAVUORO]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/060.md
+- [Vuoro 061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) [Colab: qg_055_scale_invariant_21d_parametrization.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md
+- [Vuoro 062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) [Colab: qg_056_21d_characterization_and_multistart.ipynb]: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md
+- [Vuoro 063] Globaalin minimin vahvistus ja flat-konfiguraation geometrinen analyysi: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/063.md
+- [Vuoro 064] Algoritmin virheenkorjaus ja klusterointimenetelmän yhdenmukaistaminen datan analyysissa: https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/064.md

@@ -39,13 +39,14 @@
   <h1>Kvanttigravitaatio — Holonomia ja 4D Regge -lasku</h1>
 <p class="sub">Holonomia → kaarevuus → suljettu 4-kompleksi ja 21D-itsesimilaarisuus</p><p style="margin:0 0 14px;font-size:0.93rem">Iteratiivinen, tekoälyavusteinen (DeepSeek + Gemini) ja Google Colabissa numeerisesti verifioitu tutkimusarkisto. Lähtökohtana on Penrosen ajatus &#34;gravitize quantum mechanics&#34; ja kysymys siitä, kuinka pitkälle kvanttisysteemien välinen geometrinen vaihe (holonomia) kantaa kohti yleisen suhteellisuusteorian kaarevuutta.</p>  <div class="stats">
     <span class="stat"><strong>64</strong> vuoroa</span>
-    <span class="stat"><strong>2</strong> sessiota</span>
+    <span class="stat"><strong>2</strong> keskustelua</span>
     <span class="stat"><strong>15</strong> uniikkia lähdettä</span>
     <span class="stat"><strong>17</strong> Colab-työkirjaa</span>
     <a class="stat" href="https://github.com/stochastic-philosophy/qg-holonomy" target="_blank" rel="noopener">GitHub-repo ↗</a>
   </div>
   <div class="hero-actions">
     <button type="button" class="copy-btn" data-copied-label="✓ Kopioitu leikepöydälle!" data-fail-label="⚠ Kopioi esikatselusta" onclick="copyBootstrapPrompt(this)">📋 Kopioi DeepSeek-käynnistysprompti</button>
+    <button type="button" class="ghost-btn" data-rex-copy="1" data-rex-target="rex-check-state-src" data-rex-preview="rex-check-state-fold" data-copied-label="✓ Kopioitu leikepöydälle!" data-fail-label="⚠ Kopioi esikatselusta" onclick="copyRexContext(this)">🧭 Tarkista lähtötilanne (KONTEKSTOI)</button>
     <a class="ghost-btn" href="#current-state" onclick="openCurrentStateSection()">📄 Lue CURRENT_STATE</a>
     <a class="ghost-btn" href="tree.html">🌿 Päätöspuu</a>
   </div>
@@ -55,11 +56,13 @@
   <div class="state-header">
     <div>
       <div class="role-label" style="margin-bottom:2px"><span>Käynnistysmuisti &amp; tilannekuva</span></div>
-      <h2 style="margin:0;font-size:1.18rem">CURRENT_STATE &amp; uuden DeepSeek-session aloitus</h2>
+      <h2 style="margin:0;font-size:1.18rem">CURRENT_STATE &amp; uuden DeepSeek-keskustelun aloitus</h2>
     </div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <button type="button" class="copy-btn" data-copied-label="✓ Kopioitu leikepöydälle!" data-fail-label="⚠ Kopioi esikatselusta" onclick="copyBootstrapPrompt(this)">📋 Kopioi DeepSeek-käynnistysprompti</button>
+      <button type="button" class="ghost-btn" data-rex-copy="1" data-rex-target="rex-check-state-src" data-rex-preview="rex-check-state-fold" data-copied-label="✓ Kopioitu leikepöydälle!" data-fail-label="⚠ Kopioi esikatselusta" onclick="copyRexContext(this)">🧭 Tarkista lähtötilanne (KONTEKSTOI)</button>
 <a class="ghost-btn" href="memory/CURRENT_STATE.md">Raaka CURRENT_STATE.md</a>      <a class="ghost-btn" href="memory/BOOTSTRAP_PROMPT.md">Prompti .md</a>
+      <a class="ghost-btn" href="memory/KONTEKSTOI_PROMPT.md">KONTEKSTOI .md</a>
     </div>
   </div>
   <details id="current-state-fold" class="fold">
@@ -145,10 +148,11 @@
 <li><strong>(N3) Yhteys kvanttiamplitudiin (EPRL):</strong> Arvioi, mitä 21D-minimin $S_{\rm Regge}$- ja <code>flat = 8</code> -rakenne merkitsee EPRL-amplitudin vaiheen ($e^{i\gamma S_{\rm Regge}}$) ja semiclassical-dominanssin kannalta.</li>
 </ul></div>
   </details>
-  <details class="fold" style="margin-bottom:0">
+  <details class="fold">
     <summary><span>🚀 Esikatsele kopioitava käynnistysprompti (viimeiset 5 aktiivista vuoroa)</span><span style="font-size:0.8rem">Näytä</span></summary>
     <div class="fold-body"><pre class="prompt-preview"><code>Jatketaan tutkimusprojektia: Kvanttigravitaatio — Holonomia ja 4D Regge -lasku.
 Koko projektin ulkoinen muisti ja tutkimushistoria on julkaistu GitHub Pages -arkistossa.
+Sanasto: Keskustelu = yhtenäinen ketju · Vuoro = käyttäjän kehote + kielimallin vastaus · Viesti = yksittäisen osapuolen viesti · Metavuoro = hallinnollinen vuoro. Viittaus: Keskustelu · Vuoro NNN · Kehote / Vastaus (koneavain: turn_key).
 
 Lue ensin seuraavat käynnistystiedostot:
 - Tilannekuva (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
@@ -162,7 +166,7 @@ Kuratoidut yhteenvedot:
 - Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
 - Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
 
-Viimeisimmät 5 tutkimusvuoroa (puhtaat .md-tiedostot):
+Viimeisimmät 5 vuoroa (puhtaat .md-tiedostot):
 - [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
 - [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
 - [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
@@ -174,8 +178,28 @@ Kun olet lukenut käynnistysmuistin:
 2. Pidä jatkossakin selvä ero (i) tunnetun kirjallisuuden, (ii) tässä ketjussa eksplisiittisesti johdettujen/verifioitujen tulosten ja (iii) avoimien kysymysten tai konjektuurien välillä.
 3. Tiivistä nykytila lyhyesti ja ehdota, mikä on perustelluin seuraava askel CURRENT_STATE.md:n ja DECISION_TREE.md:n avoimien haarojen pohjalta.</code></pre></div>
   </details>
+  <details id="rex-check-state-fold" class="fold" style="margin-bottom:0">
+    <summary><span>🧭 Esikatsele lähtötilanteen tarkistusprompti (KONTEKSTOI)</span><span style="font-size:0.8rem">Näytä</span></summary>
+    <div class="fold-body"><pre class="prompt-preview"><code id="rex-check-state-src">KONTEKSTOI | qg-holonomy | Lähtötilanteen tarkistus ennen TUTKI-vaihetta
+Projekti: Kvanttigravitaatio — Holonomia ja 4D Regge -lasku
+Viimeinen katettu aktiivinen vuoro: #064 (2026-12-21 11:25, turn_key=2026-12-19T21:17__2026-12-21T11:25__01)
+Sanasto: Keskustelu = yhtenäinen ketju · Vuoro = käyttäjän kehote + kielimallin vastaus · Viesti = yksittäisen osapuolen viesti · Metavuoro = hallinnollinen vuoro. Viittaus: Keskustelu · Vuoro NNN · Kehote / Vastaus (koneavain: turn_key).
+
+Lähdelinkit (vain lukutarkistus):
+- Arkiston reittiopas (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
+- Tilannekuva (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
+- Päätöspuu (DECISION_TREE): https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Koneluettava indeksi (index.json): https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
+
+OHJE (PYSÄHDY KONTEKSTOI-VAIHEESEEN):
+1. Älä vielä ratkaise kysymystä äläkä käynnistä uutta tutkimusta.
+2. Palauta lyhyt lukukuittaus (n. 200 sanaa): erota itse avattu lähde, käyttäjän ote, pelkkä hakemistoviite ja puuttuva tieto.
+3. Paikanna viimeisin perusteltu tulos, mahdolliset myöhemmät rajaukset/korjaukset, avoimet ehdot sekä kattavuuden raja.
+4. Päätä tilaan READY, PARTIAL tai BLOCKED (ja tarvittaessa pienin SOURCE_REQUEST) ja odota TUTKI-käskyä.</code></pre></div>
+  </details>
   <script type="text/plain" id="bootstrap-prompt-src">Jatketaan tutkimusprojektia: Kvanttigravitaatio — Holonomia ja 4D Regge -lasku.
 Koko projektin ulkoinen muisti ja tutkimushistoria on julkaistu GitHub Pages -arkistossa.
+Sanasto: Keskustelu = yhtenäinen ketju · Vuoro = käyttäjän kehote + kielimallin vastaus · Viesti = yksittäisen osapuolen viesti · Metavuoro = hallinnollinen vuoro. Viittaus: Keskustelu · Vuoro NNN · Kehote / Vastaus (koneavain: turn_key).
 
 Lue ensin seuraavat käynnistystiedostot:
 - Tilannekuva (CURRENT_STATE): https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
@@ -189,7 +213,7 @@ Kuratoidut yhteenvedot:
 - Yhteenveto (029–043): Suljettu 4D-kompleksi, Colab-verifiointi ja flatnessin topologinen rakenne: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/041-yhteenveto(Gemini_Neon_4).md
 - Yhteenveto III (044–058): S⁴-verifiointi, 15D/20D-optimoinnit ja 21D-itsesimilaarisuuden läpimurto: https://stochastic-philosophy.github.io/qg-holonomy/artifacts/056-yhteenveto(Gemini_Neon_4).md
 
-Viimeisimmät 5 tutkimusvuoroa (puhtaat .md-tiedostot):
+Viimeisimmät 5 vuoroa (puhtaat .md-tiedostot):
 - [#059] Analyysi (J): Aito 20D-minimi ja emergentti Z₂×Z₂-symmetria + Koodi (K): V₄-skaalaustesti (2026-12-20 02:27): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/059.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_054_v4_scaling_test.ipynb
 - [#061] Analyysi (K): α ≠ 0.5 paljasti OAB-ankkuroinnin + Koodi (L): Skaalainvariantti 21D (vapaa ℓ) (2026-12-20 02:45): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/061.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_055_scale_invariant_21d_parametrization.ipynb
 - [#062] Analyysi (L): Läpimurto — täydellinen 21D itsesimilaarisuus + Koodi (M): 21D-karakterisointi (30× multi-start) (2026-12-20 03:53): https://stochastic-philosophy.github.io/qg-holonomy/memory/clean/062.md | Colab: https://stochastic-philosophy.github.io/qg-holonomy/notebooks/qg_056_21d_characterization_and_multistart.ipynb
@@ -202,6 +226,7 @@ Kun olet lukenut käynnistysmuistin:
 3. Tiivistä nykytila lyhyesti ja ehdota, mikä on perustelluin seuraava askel CURRENT_STATE.md:n ja DECISION_TREE.md:n avoimien haarojen pohjalta.</script>
 </section>
 
+
 <div class="card" style="padding:14px 18px">
   <div class="role-label"><span>Kuratoidut yhteenvedot</span></div>
   <div style="display:flex;gap:8px;flex-wrap:wrap">
@@ -211,12 +236,20 @@ Kun olet lukenut käynnistysmuistin:
   </div>
 </div>
 
+<details class="fold">
+  <summary><span>📖 Sanasto: Keskustelu, Vuoro, Kehote, Vastaus &amp; Metavuoro</span><span style="font-size:0.8rem">Näytä</span></summary>
+  <div class="fold-body">
+    <p style="margin:0 0 6px">Sanasto: Keskustelu = yhtenäinen ketju · Vuoro = käyttäjän kehote + kielimallin vastaus · Viesti = yksittäisen osapuolen viesti · Metavuoro = hallinnollinen tai tekninen vuoro.</p>
+    <p style="margin:0;color:var(--muted);font-size:0.84rem">Tarkka viittausmuoto: Keskustelu · Vuoro NNN · Kehote / Vastaus (koneellinen tunniste: turn_key).</p>
+  </div>
+</details>
+
 <div class="controls">
-  <input class="search-input" id="q" type="search" placeholder="Hae otsikoista, numeroista tai tiivistelmistä..." oninput="applyFilters()">
-  <label class="toggle-lbl"><input type="checkbox" id="showMeta" checked onchange="applyFilters()"> Näytä metaviestit (2)</label>
+  <input class="search-input" id="q" type="search" placeholder="Hae vuorojen otsikoista, numeroista tai tiivistelmistä..." oninput="applyFilters()">
+  <label class="toggle-lbl"><input type="checkbox" id="showMeta" checked onchange="applyFilters()"> Näytä metavuorot (2)</label>
 </div>
 
-<h2 class="phase-title">Sessio 1: QG 01 (001–041) Holonomia → 4D (2026-12-17 12:15 → 2026-12-20 15:27)</h2>
+<h2 class="phase-title">Keskustelu 1: QG 01 (001–041) Holonomia → 4D (2026-12-17 12:15 → 2026-12-20 15:27)</h2>
 <div class="entry-list">
   <a class="entry-row" data-meta="0" data-q="001 kahden massattoman hiukkasen invariantti massa (keskustelu i)  kahden massattoman hiukkasen invariantti massa (keskustelu i) " href="entries/001.html">
     <span class="entry-num">#001</span>
@@ -555,7 +588,7 @@ Kun olet lukenut käynnistysmuistin:
 <span class="badge ok">🖥️ Tuloste</span>    </span>
   </a>
 </div>
-<h2 class="phase-title">Sessio 2: QG 02 (042–056) S⁴ &amp; 21D Regge (2026-12-19 21:17 → 2026-12-21 11:26)</h2>
+<h2 class="phase-title">Keskustelu 2: QG 02 (042–056) S⁴ &amp; 21D Regge (2026-12-19 21:17 → 2026-12-21 11:26)</h2>
 <div class="entry-list">
   <a class="entry-row is-meta" data-meta="1" data-q="043 uuden keskustelun aloitus ja github pages -muistin testaus (keskustelu ii)  uuden keskustelun aloitus ja github pages -muistin testaus (keskustelu ii) " href="entries/043.html">
     <span class="entry-num">#043</span>
@@ -563,7 +596,7 @@ Kun olet lukenut käynnistysmuistin:
       <span class="entry-title">Uuden keskustelun aloitus ja GitHub Pages -muistin testaus (keskustelu II)</span>
     </span>
     <span class="badges">
-<span class="badge">🔗 2</span><span class="badge warn">Meta</span>    </span>
+<span class="badge">🔗 2</span><span class="badge warn">Metavuoro</span>    </span>
   </a>
   <a class="entry-row" data-meta="0" data-q="044 tilannekuvan varmistus ja jatkosuunnitelma a → b → c → d (keskustelu ii)  tilannekuvan varmistus ja jatkosuunnitelma a → b → c → d (keskustelu ii) " href="entries/044.html">
     <span class="entry-num">#044</span>
@@ -699,7 +732,7 @@ Kun olet lukenut käynnistysmuistin:
       <span class="entry-title">Konsolitulosteen puuttumisen aiheuttama pyyntö datan uudelleenlähetyksestä</span>
 <span class="entry-summary">Tutkija pyytää puuttuvaa konsolitulostetta skaalausanalyysin suorittamiseksi ja tulosten varmentamiseksi.</span>    </span>
     <span class="badges">
-<span class="badge warn">Meta</span>    </span>
+<span class="badge warn">Metavuoro</span>    </span>
   </a>
   <a class="entry-row" data-meta="0" data-q="061 analyysi (k): α ≠ 0.5 paljasti oab-ankkuroinnin + koodi (l): skaalainvariantti 21d (vapaa ℓ)  analyysi (k): α ≠ 0.5 paljasti oab-ankkuroinnin + koodi (l): skaalainvariantti 21d (vapaa ℓ) " href="entries/061.html">
     <span class="entry-num">#061</span>
@@ -735,7 +768,8 @@ Kun olet lukenut käynnistysmuistin:
   </a>
 </div>
   <footer class="footer">
-    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-28 17:55
+    <div style="margin-bottom:6px">Sanasto: Keskustelu = yhtenäinen ketju · Vuoro = käyttäjän kehote + kielimallin vastaus · Viesti = yksittäisen osapuolen viesti · Metavuoro = hallinnollinen tai tekninen vuoro.</div>
+    Stochastic Philosophy · Lauri Arvilommi · Sisältö CC BY 4.0 · Koodi MIT · Generoitu 2026-12-29 17:12
   </footer>
 </div>
 <script src="assets/site.js" defer></script>

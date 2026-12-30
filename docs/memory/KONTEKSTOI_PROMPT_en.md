@@ -5,8 +5,8 @@ Glossary: Conversation = continuous thread · Turn = user prompt + model respons
 
 Read-only bootstrap links:
 - Archive entry (llms.txt): https://stochastic-philosophy.github.io/qg-holonomy/llms.txt
-- Current state: https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE.md
-- Decision tree: https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE.md
+- Current state: https://stochastic-philosophy.github.io/qg-holonomy/memory/CURRENT_STATE_en.md
+- Decision tree: https://stochastic-philosophy.github.io/qg-holonomy/memory/DECISION_TREE_en.md
 - Machine index: https://stochastic-philosophy.github.io/qg-holonomy/memory/index.json
 
 INSTRUCTIONS (STOP AT KONTEKSTOI):
